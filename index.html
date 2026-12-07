@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Efek &amp; Animasi HTML</title>
+<meta name="description" content="Katalog efek dan animasi web: demo hidup, ikut kategori, dengan tapisan beban dan penggunaan GPU.">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/demos.css">
+</head>
+<body>
+
+<!-- SVG filter yang dikongsi oleh demo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/></filter>
+  <filter id="wave"><feTurbulence type="turbulence" baseFrequency="0.02 0.06" numOctaves="2" result="t"><animate attributeName="baseFrequency" dur="4s" values="0.02 0.06;0.03 0.1;0.02 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="10"/></filter>
+</svg>
+
+<div class="wrap">
+<header class="top">
+  <h1>Katalog Efek &amp; Animasi HTML</h1>
+  <p class="lead">Semua jenis efek web dalam satu tempat: CSS, SVG, JavaScript, Canvas/WebGL dan media. Setiap efek ada demo hidup, penerangan, contoh kod, tahap beban dan tahap penggunaan GPU. Tapis untuk cari efek yang sesuai dengan website anda.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="explain">
+  <div class="ex"><h3><span class="t g">Beban</span> keseluruhan</h3><p>Berapa banyak kerja browser untuk efek ini: <b>Ringan</b> boleh dipakai banyak, <b>Sederhana</b> pakai berpada, <b>Berat</b> sekali-sekala sahaja. Beban boleh datang dari CPU (layout, JavaScript) <i>atau</i> GPU.</p></div>
+  <div class="ex"><h3><span class="t gpu">GPU <i class="on"></i><i class="on"></i><i></i></span> penggunaan</h3><p><b>Rendah</b>: GPU cuma susun lapisan (transform/opacity).<br><b>Sederhana</b>: piksel dilukis semula setiap frame (warna, bayang).<br><b>Tinggi</b>: blur, backdrop, shader. GPU kerja keras, telefon cepat panas.</p></div>
+  <div class="ex"><h3><span class="t">Kerja browser</span></h3><p>Peringkat paling mahal yang efek itu paksa browser buat setiap frame: <b>Layout</b> → <b>Paint</b> → <b>Composite</b>. Lebih ke kanan, lebih murah. Label <b>JS</b> bermaksud efek perlukan JavaScript.</p></div>
+</section>
+
+<div class="pipe">
+  <h3>Bagaimana browser melukis satu frame</h3>
+  <div class="steps">
+    <div class="st"><b>JS</b><small>skrip jalan</small></div><span class="ar">→</span>
+    <div class="st"><b>Layout</b><small>kira saiz &amp; kedudukan</small></div><span class="ar">→</span>
+    <div class="st"><b>Paint</b><small>warnakan piksel</small></div><span class="ar">→</span>
+    <div class="st"><b>Composite</b><small>GPU susun lapisan</small></div>
+  </div>
+  <ul>
+    <li>Animasi <code>width</code>, <code>height</code>, <code>top</code>, <code>margin</code> mula dari <b>Layout</b>, jadi semua peringkat diulang setiap frame. CPU berat walaupun GPU rendah.</li>
+    <li>Animasi <code>transform</code> dan <code>opacity</code> hanya buat <b>Composite</b>. Ini paling murah.</li>
+    <li><code>blur()</code>, <code>backdrop-filter</code> dan shader WebGL memang dibuat oleh GPU, tapi kerjanya banyak. GPU tinggi.</li>
+  </ul>
+</div>
+
+<h2 class="big">Senarai Kategori</h2>
+<div class="catgrid" id="catgrid"></div>
+
+<div class="filters" id="filters">
+  <div class="frow">
+    <div class="fg" data-f="b"><span>Beban</span><button class="fb on" data-v="all">Semua</button><button class="fb" data-v="g">Ringan</button><button class="fb" data-v="y">Sederhana</button><button class="fb" data-v="r">Berat</button></div>
+    <div class="fg" data-f="g"><span>GPU</span><button class="fb on" data-v="all">Semua</button><button class="fb" data-v="1">Rendah</button><button class="fb" data-v="2">Sederhana</button><button class="fb" data-v="3">Tinggi</button></div>
+    <div class="fg"><span>Kategori</span><select class="fs" id="fcat"><option value="all">Semua kategori</option></select></div>
+    <div class="count" id="count"></div>
+  </div>
+</div>
+<p class="empty-msg" id="empty">Tiada efek yang padan dengan tapisan ini. <button class="reset" data-reset>Reset tapisan</button></p>
+
+<!-- =========================================================
+     1. TRANSITION
+     ========================================================= -->
+<section class="cat" id="transition" data-name="Transition" data-desc="Peralihan A → B bila keadaan berubah">
+<h2>1. CSS Transition</h2>
+<div class="ciri">
+  <div><b>Apa</b>Perubahan licin dari satu keadaan ke keadaan lain bila sesuatu berlaku: hover, klik, fokus atau class bertukar.</div>
+  <div><b>Bila guna</b>Butang, pautan, kad, menu: semua interaksi kecil harian.</div>
+  <div><b>Kerja browser</b>Bergantung pada sifat: transform/opacity = Composite, warna = Paint, saiz = Layout.</div>
+  <div><b>GPU biasa</b>Rendah. Ini kategori paling ringan.</div>
+  <div><b>Perlu JS?</b>Tidak. CSS sahaja.</div>
+  <div><b>Sokongan</b>Semua browser.</div>
+</div>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo tap t1"><div class="b"></div></div><div class="info"><h4>transition warna &amp; bentuk</h4><p>Warna dan bucu bertukar perlahan, bukan tiba-tiba. Tukar warna perlu dilukis semula (Paint), jadi lebih mahal sedikit daripada transform.</p><code>transition: background .5s, border-radius .5s;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap t2"><div class="b"></div></div><div class="info"><h4>transform: translate (gerak)</h4><p>Alihkan elemen tanpa ganggu susun atur sekeliling. Cara paling murah untuk menggerakkan sesuatu.</p><code>transform: translateX(60px);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap t3"><div class="b"></div></div><div class="info"><h4>transform: scale (besar/kecil)</h4><p>Besarkan atau kecilkan. Biasa untuk butang hover dan gambar zoom.</p><code>transform: scale(1.6);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap t4"><div class="b"></div></div><div class="info"><h4>transform: rotate (pusing)</h4><p>Pusing elemen ikut darjah, contohnya anak panah menu yang terbalik.</p><code>transform: rotate(180deg);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap t5"><div class="b"></div></div><div class="info"><h4>transform: skew (senget)</h4><p>Sengetkan bentuk untuk rasa laju atau dinamik.</p><code>transform: skew(-20deg, 8deg);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap t6"><div class="b"></div></div><div class="info"><h4>opacity (pudar)</h4><p>Elemen jadi lut sinar. Bersama transform, ini satu-satunya sifat yang hampir percuma untuk dianimasikan.</p><code>transition: opacity .5s; opacity: .15;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap t7">
+  <div class="r"><span>linear</span><i class="dot" style="transition-timing-function:linear"></i></div>
+  <div class="r"><span>ease</span><i class="dot" style="transition-timing-function:ease"></i></div>
+  <div class="r"><span>ease-in-out</span><i class="dot" style="transition-timing-function:ease-in-out"></i></div>
+  <div class="r"><span>cubic-bezier</span><i class="dot" style="transition-timing-function:cubic-bezier(.3,1.8,.5,1)"></i></div>
+</div><div class="info"><h4>Easing / timing-function</h4><p>Gaya pecutan. <b>linear</b> nampak robot, <b>ease</b> lebih semula jadi, <b>cubic-bezier</b> boleh buat efek lantun melebihi sasaran. Easing yang betul ialah rahsia animasi nampak mahal, dan ia percuma.</p><code>transition-timing-function: cubic-bezier(.3,1.8,.5,1);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap t8"><div class="b"></div></div><div class="info"><h4>steps() (gerak berpatah)</h4><p>Melompat dalam beberapa langkah, bukan licin. Asas efek mesin taip dan sprite sheet.</p><code>transition: transform 1.2s steps(5);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap t9"><i></i><i style="transition-delay:.08s"></i><i style="transition-delay:.16s"></i><i style="transition-delay:.24s"></i><i style="transition-delay:.32s"></i></div><div class="info"><h4>transition-delay (stagger)</h4><p>Setiap elemen mula sedikit lewat supaya nampak macam gelombang. Sesuai untuk senarai dan carta.</p><code>transition-delay: .08s; /* .16s, .24s ... */</code></div></article>
+<article class="fx" data-b="r" data-g="1" data-k="Layout"><div class="demo tap t10"><i></i><small>atas: width (Layout) · bawah: scaleX (Composite)</small><i></i></div><div class="info"><h4>Animasi width / height / top / left (cara salah)</h4><p>Nampak sama, tapi bar atas paksa browser kira semula layout seluruh page setiap frame. CPU berat walaupun GPU tak buat apa-apa. Bar bawah guna <code>scaleX</code>: hasil sama, hampir percuma.</p><code>/* elak */ width: 100%;  /* guna */ transform: scaleX(1);</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo tap t11"><a href="javascript:void 0">Pautan cantik</a></div><div class="info"><h4>Garis bawah beranimasi</h4><p>Garis bawah pautan "tumbuh" dari kiri. Dibuat dengan <code>background-size</code> pada gradient, bukan elemen tambahan.</p><code>background: linear-gradient(...) left bottom / 0 3px no-repeat;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap t12"><span class="fill">Hover saya</span></div><div class="info"><h4>Butang isi gelongsor</h4><p>Warna latar menyapu masuk dari kiri. Lapisan <code>::before</code> digerakkan dengan translate.</p><code>.btn::before{transform:translateX(-101%)} :hover::before{transform:none}</code></div></article>
+</section>
+
+<!-- =========================================================
+     2. KEYFRAMES
+     ========================================================= -->
+<section class="cat" id="keyframes" data-name="Keyframes" data-desc="Animasi berulang yang jalan sendiri">
+<h2>2. CSS @keyframes Animation</h2>
+<div class="ciri">
+  <div><b>Apa</b>Animasi dengan banyak titik (0%, 50%, 100%) yang jalan sendiri, boleh berulang tanpa henti.</div>
+  <div><b>Bila guna</b>Loader, ikon hidup, perhatian (notifikasi), elemen hiasan, animasi masuk.</div>
+  <div><b>Kerja browser</b>Sama macam transition: bergantung pada sifat yang diubah dalam keyframe.</div>
+  <div><b>GPU biasa</b>Rendah jika transform/opacity; sederhana jika warna atau bentuk.</div>
+  <div><b>Perlu JS?</b>Tidak.</div>
+  <div><b>Sokongan</b>Semua browser. Animasi berulang akan dijeda oleh browser bila tab tak dibuka.</div>
+</div>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k1"><div class="b"></div></div><div class="info"><h4>Fade (pudar)</h4><p>Muncul dan hilang berulang-ulang. <code>alternate</code> buat ia pergi dan balik.</p><code>animation: fade 1.4s infinite alternate;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k2"><div class="b"></div></div><div class="info"><h4>Slide (gelongsor)</h4><p>Bergerak dari sisi ke sisi.</p><code>@keyframes slide{from{transform:translateX(-70px)} to{transform:translateX(70px)}}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k3"><div class="dot"></div></div><div class="info"><h4>Bounce + squash</h4><p>Bola melantun dan dipenyekkan masa kena lantai supaya nampak hidup.</p><code>50%{transform:translateY(32px) scale(1.2,.8)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k4"><i></i></div><div class="info"><h4>Spin loader</h4><p>Bulatan berpusing: ikon "sedang memuat" paling biasa.</p><code>animation: spin .8s linear infinite;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k5"><div class="dot"></div></div><div class="info"><h4>Pulse / ping</h4><p>Gelang membesar dan hilang. Tanda "live" atau notifikasi baru.</p><code>to{transform:scale(3.2); opacity:0}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k6"><div class="b"></div></div><div class="info"><h4>Shake (gegar)</h4><p>Goyang kiri-kanan, contohnya bila kata laluan salah.</p><code>10%{transform:translateX(8px)} 15%{transform:translateX(-8px)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k7"><span>❤️</span></div><div class="info"><h4>Heartbeat (degup)</h4><p>Dua degupan pantas, kemudian rehat, macam jantung.</p><code>10%,30%{transform:scale(1.25)} 20%{transform:scale(1.05)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k8"><div class="b"></div></div><div class="info"><h4>Jello / wobble</h4><p>Bergoyang macam agar-agar dengan scale X dan Y yang bertentangan.</p><code>30%{transform:scale(1.25,.75)} 40%{transform:scale(.75,1.25)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k9"><div class="b"></div></div><div class="info"><h4>Float (terapung)</h4><p>Naik turun perlahan, sesuai untuk ilustrasi hero atau ikon produk.</p><code>50%{transform:translateY(8px)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k10"><span><i></i>REC · LIVE</span></div><div class="info"><h4>Blink (berkelip)</h4><p>Hidup-mati tanpa transisi guna <code>steps(1)</code>.</p><code>animation: blink 1s steps(1) infinite;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k11"><div class="b"></div></div><div class="info"><h4>Zoom-in masuk (entrance)</h4><p>Muncul dari kecil dan melantun sedikit. Selalu dipakai untuk modal dan kad baru.</p><code>0%{transform:scale(.2);opacity:0} 60%{transform:scale(1.1)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k12"><div class="sw"><i></i><b>SALE</b></div></div><div class="info"><h4>Swing (berayun)</h4><p>Berayun dari titik atas, macam papan tanda tergantung. Kuncinya ialah <code>transform-origin</code>.</p><code>transform-origin: top center; rotate(18deg) ↔ rotate(-18deg)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k13"><div class="b"></div></div><div class="info"><h4>Rubber band</h4><p>Regang dan mengecut macam getah.</p><code>15%{transform:scale(1.3,.75)} 25%{transform:scale(.8,1.2)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k14"><div class="b"></div></div><div class="info"><h4>Flip berulang</h4><p>Berpusing 3D pada paksi Y tanpa henti, macam syiling.</p><code>transform: perspective(400px) rotateY(360deg);</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo k15"></div><div class="info"><h4>Gradient bergerak</h4><p>Latar warna-warni yang mengalir. Animasi <code>background-position</code> perlu Paint setiap frame. Untuk kawasan besar, lebih ringan guna lapisan gradient yang digerakkan dengan transform.</p><code>background-size: 300%; animation: gpos 4s infinite alternate;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k16"><div class="tr"><span>JIMAT ✦ LAJU ✦ CANTIK ✦ RINGAN ✦</span><span>JIMAT ✦ LAJU ✦ CANTIK ✦ RINGAN ✦</span></div></div><div class="info"><h4>Marquee (teks berjalan)</h4><p>Barisan teks atau logo bergerak tanpa henti. Kandungan diulang dua kali dan digerakkan -50% supaya bersambung tanpa nampak putus.</p><code>@keyframes marq{to{transform:translateX(-50%)}}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k17"><i></i><i></i><i></i></div><div class="info"><h4>Skeleton shimmer</h4><p>Kotak kelabu berkilau sementara data dimuat, supaya pengguna rasa page lebih laju.</p><code>::after{animation: shim 1.3s infinite}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k18"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="info"><h4>Loader titik (animation-delay)</h4><p>Animasi sama, tapi setiap titik mula lewat sedikit. Itulah efek "sedang menaip…".</p><code>animation-delay: .15s; /* .3s */</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k19"><div class="track"><i></i></div></div><div class="info"><h4>Progress bar tak tentu</h4><p>Bar bergerak bila tempoh tunggu tak diketahui.</p><code>@keyframes indet{from{transform:translateX(-100%)} to{transform:translateX(250%)}}</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo k20"><div class="bl"></div></div><div class="info"><h4>Blob morph (border-radius)</h4><p>Bentuk organik yang berubah-ubah guna 8 nilai <code>border-radius</code>. Tiada SVG diperlukan.</p><code>border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo k21"><div><i class="b"></i>normal</div><div><i class="b a2"></i>alternate</div><div><i class="b a3"></i>reverse</div><div><i class="b a4"></i>alternate-reverse</div></div><div class="info"><h4>animation-direction &amp; fill-mode</h4><p>Arah ulangan animasi. <code>fill-mode: forwards</code> pula kekalkan frame terakhir bila animasi tamat.</p><code>animation-direction: alternate; animation-fill-mode: forwards;</code></div></article>
+</section>
+
+<!-- =========================================================
+     3. 3D
+     ========================================================= -->
+<section class="cat" id="tiga-d" data-name="Transform 3D" data-desc="Kedalaman sebenar dengan CSS">
+<h2>3. Transform 3D</h2>
+<div class="ciri">
+  <div><b>Apa</b>Ruang 3D dalam CSS: <code>perspective</code> beri kedalaman, <code>preserve-3d</code> kekalkan anak dalam 3D.</div>
+  <div><b>Bila guna</b>Kad terbalik, galeri pusing, mockup produk, efek pintu.</div>
+  <div><b>Kerja browser</b>Composite. GPU yang buat.</div>
+  <div><b>GPU biasa</b>Rendah. Masih transform, cuma ada paksi Z.</div>
+  <div><b>Perlu JS?</b>Tidak, kecuali mahu ikut tetikus.</div>
+  <div><b>Sokongan</b>Semua browser. Safari perlukan <code>-webkit-backface-visibility</code>.</div>
+</div>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap d1"><div class="c"><div class="f">DEPAN</div><div class="bk">BELAKANG</div></div></div><div class="info"><h4>Flip card</h4><p>Kad berpusing untuk tunjuk sisi belakang. <code>backface-visibility:hidden</code> sorokkan sisi yang membelakangi kita.</p><code>transform: rotateY(180deg); backface-visibility: hidden;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo d2"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="info"><h4>Kiub 3D</h4><p>Enam muka disusun dengan rotate + translateZ, kemudian seluruh kiub dipusingkan.</p><code>transform-style: preserve-3d; transform: rotateY(90deg) translateZ(28px);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap d3"><div class="b"></div></div><div class="info"><h4>Isometrik / perspektif</h4><p>Condongkan elemen supaya nampak terletak atas meja. Popular untuk mockup.</p><code>transform: rotateX(55deg) rotateZ(-40deg);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo d4"><div class="ring" id="ring3d"></div></div><div class="info"><h4>Carousel 3D (cincin)</h4><p>Kad disusun dalam bulatan dengan <code>rotateY(n°) translateZ(r)</code>, kemudian cincin dipusingkan.</p><code>item.style.transform = `rotateY(${i*60}deg) translateZ(90px)`;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap d5"><div class="room">🎁<div class="door"></div></div></div><div class="info"><h4>Pintu terbuka</h4><p>Pintu berpusing dari engsel kiri dengan <code>transform-origin: left</code>.</p><code>transform-origin: left; transform: rotateY(-110deg);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap d6"><div class="stack"><i></i><i></i><i></i></div></div><div class="info"><h4>Kad bertindan (fan)</h4><p>Kad bertindan yang terbuka macam kipas bila hover.</p><code>transform: translateX(-50px) rotate(-14deg);</code></div></article>
+</section>
+
+<!-- =========================================================
+     4. FILTER
+     ========================================================= -->
+<section class="cat" id="filter" data-name="CSS filter" data-desc="Efek ala Photoshop pada elemen">
+<h2>4. CSS filter</h2>
+<div class="ciri">
+  <div><b>Apa</b>Ubah rupa piksel elemen itu sendiri: kabur, cerah, hitam putih, tukar warna.</div>
+  <div><b>Bila guna</b>Gambar hover, logo kelabu jadi berwarna, keadaan "disabled".</div>
+  <div><b>Kerja browser</b>Paint. GPU proses piksel.</div>
+  <div><b>GPU biasa</b>Statik: rendah. Dianimasikan: sederhana. <b>blur</b>: tinggi.</div>
+  <div><b>Perlu JS?</b>Tidak.</div>
+  <div><b>Sokongan</b>Semua browser.</div>
+</div>
+<div class="minis">
+<article class="fx" data-b="r" data-g="3" data-k="Paint"><div class="demo"><div class="pic" style="filter:blur(3px)">🌴</div></div><div class="info"><h4>blur</h4><p>Kaburkan. Makin besar nilai, makin mahal.</p><code>filter: blur(3px)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo"><div class="pic" style="filter:brightness(1.6)">🌴</div></div><div class="info"><h4>brightness</h4><p>Cerahkan atau gelapkan.</p><code>filter: brightness(1.6)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo"><div class="pic" style="filter:contrast(2)">🌴</div></div><div class="info"><h4>contrast</h4><p>Kuatkan beza terang-gelap.</p><code>filter: contrast(2)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo"><div class="pic" style="filter:grayscale(1)">🌴</div></div><div class="info"><h4>grayscale</h4><p>Hitam putih.</p><code>filter: grayscale(1)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo"><div class="pic" style="filter:sepia(1)">🌴</div></div><div class="info"><h4>sepia</h4><p>Rona coklat gaya foto lama.</p><code>filter: sepia(1)</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo"><div class="pic f-hue">🌴</div></div><div class="info"><h4>hue-rotate (dianimasikan)</h4><p>Putar semua warna mengikut roda warna.</p><code>filter: hue-rotate(90deg)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo"><div class="pic" style="filter:invert(1)">🌴</div></div><div class="info"><h4>invert</h4><p>Terbalikkan warna (negatif). Kadang dipakai untuk mod gelap ringkas.</p><code>filter: invert(1)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo"><div class="pic" style="filter:saturate(3)">🌴</div></div><div class="info"><h4>saturate</h4><p>Pekatkan atau pudarkan warna.</p><code>filter: saturate(3)</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo"><div class="pic" style="background:#f0ece6"><span style="filter:drop-shadow(0 8px 4px rgba(0,0,0,.45))">⭐</span></div></div><div class="info"><h4>drop-shadow</h4><p>Bayang ikut bentuk sebenar (PNG/emoji), bukan bentuk kotak macam box-shadow.</p><code>filter: drop-shadow(0 8px 4px #0007)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo"><div class="pic" style="filter:opacity(.35)">🌴</div></div><div class="info"><h4>opacity()</h4><p>Lut sinar melalui filter. Biasanya lebih baik guna sifat <code>opacity</code> terus.</p><code>filter: opacity(.35)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo"><div class="pic" style="filter:sepia(.4) contrast(1.2) saturate(1.4) hue-rotate(-10deg)">🌴</div></div><div class="info"><h4>Gabungan filter (gaya Instagram)</h4><p>Beberapa filter disusun dalam satu baris untuk "preset" foto.</p><code>filter: sepia(.4) contrast(1.2) saturate(1.4);</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo tap f-hov"><div class="pic">🌴</div></div><div class="info"><h4>Kelabu → berwarna (hover)</h4><p>Logo atau gambar kelabu menjadi berwarna bila disentuh.</p><code>filter: grayscale(1); transition: filter .5s;</code></div></article>
+<article class="fx" data-b="r" data-g="3" data-k="Paint"><div class="demo f-unblur"><div class="pic">🌴</div></div><div class="info"><h4>Blur → jelas (masuk)</h4><p>Elemen masuk dari kabur ke jelas. Cantik, tapi blur yang berubah setiap frame adalah antara efek CSS paling mahal.</p><code>@keyframes{from{filter:blur(10px)} to{filter:blur(0)}}</code></div></article>
+</div>
+</section>
+
+<!-- =========================================================
+     5. BACKDROP
+     ========================================================= -->
+<section class="cat" id="backdrop" data-name="backdrop-filter" data-desc="Efek kaca: filter pada latar belakang">
+<h2>5. backdrop-filter (efek kaca)</h2>
+<div class="ciri">
+  <div><b>Apa</b>Filter pada apa yang ada <b>di belakang</b> elemen, bukan elemen itu sendiri.</div>
+  <div><b>Bila guna</b>Navbar lut sinar, modal, kad "glassmorphism", seperti gaya iOS.</div>
+  <div><b>Kerja browser</b>Paint + Composite. Latar dikaburkan semula setiap kali sesuatu bergerak di belakangnya.</div>
+  <div><b>GPU biasa</b>Tinggi. Ini punca utama page "glass" jadi lag.</div>
+  <div><b>Perlu JS?</b>Tidak.</div>
+  <div><b>Sokongan</b>Semua browser moden. Safari perlukan awalan <code>-webkit-</code>.</div>
+</div>
+<article class="fx" data-b="r" data-g="3" data-k="Paint"><div class="demo blobs"><i class="y"></i><div class="glass g-real">Kaca sebenar</div></div><div class="info"><h4>backdrop-filter: blur (glassmorphism)</h4><p>Kaburkan latar di belakang kad. Satu-dua kad OK; berpuluh kad atau kad atas video = lag.</p><code>background: rgba(255,255,255,.25); backdrop-filter: blur(14px);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo blobs"><i class="y"></i><div class="glass g-fake">Kaca palsu</div></div><div class="info"><h4>Kaca palsu (alternatif ringan)</h4><p>Tiada blur sebenar: putih separa lut sinar, border putih nipis dan bayang. Jika latar ialah gambar yang <b>dah dikaburkan siap-siap</b>, hasilnya hampir sama dengan kaca sebenar.</p><code>background: rgba(255,255,255,.72); border: 1px solid #fffb;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo blobs"><i class="y"></i><div class="glass g-gray">Kaca kelabu</div></div><div class="info"><h4>backdrop grayscale / brightness / saturate</h4><p>Semua fungsi filter boleh dipakai pada latar belakang. Tanpa blur, ia lebih murah.</p><code>backdrop-filter: grayscale(1) brightness(1.2);</code></div></article>
+<article class="fx" data-b="r" data-g="3" data-k="Paint"><div class="demo bk4"><div class="sbox"><div class="nav">☰ Navbar kaca (scroll ↓)</div><div class="cont"><i style="background:#ff4f7b"></i><i style="background:#6d4aff"></i><i style="background:#16b8a6"></i><i style="background:#ffb020"></i><i style="background:#3b82f6"></i><i style="background:#ff4f7b"></i></div></div></div><div class="info"><h4>Navbar frosted (sticky)</h4><p>Navbar melekat dan mengaburkan kandungan yang lalu di bawahnya. Setiap scroll = blur semula. Kalau mahu ringan, guna latar putih 90% tanpa blur.</p><code>position: sticky; backdrop-filter: blur(10px) saturate(1.6);</code></div></article>
+</section>
+
+<!-- =========================================================
+     6. BLEND / CLIP / MASK
+     ========================================================= -->
+<section class="cat" id="blend" data-name="Blend, Clip &amp; Mask" data-desc="Campur lapisan, potong bentuk, tepi pudar">
+<h2>6. Blend, Clip &amp; Mask</h2>
+<div class="ciri">
+  <div><b>Apa</b><b>Blend</b> campur warna antara lapisan. <b>Clip</b> potong bentuk tajam. <b>Mask</b> sorok sebahagian dengan gradient atau gambar.</div>
+  <div><b>Bila guna</b>Teks atas gambar, reveal, tepi pudar, gaya majalah, duotone.</div>
+  <div><b>Kerja browser</b>Paint (blend &amp; mask), Paint (clip-path animasi).</div>
+  <div><b>GPU biasa</b>Statik: rendah. Animasi: sederhana.</div>
+  <div><b>Perlu JS?</b>Tidak.</div>
+  <div><b>Sokongan</b>Semua browser moden. <code>mask</code> di Safari lama perlukan <code>-webkit-</code>.</div>
+</div>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo m1"><i class="blk"></i><h5>BLEND</h5></div><div class="info"><h4>mix-blend-mode: difference</h4><p>Teks sentiasa kontras sama ada atas latar hitam atau putih.</p><code>mix-blend-mode: difference;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo m2"><div class="mb1">multiply</div><div class="mb2">screen</div><div class="mb3">overlay</div><div class="mb4">dodge</div></div><div class="info"><h4>Mod blend lain</h4><p><b>multiply</b> gelapkan (macam dakwat), <b>screen</b> cerahkan (macam cahaya), <b>overlay</b> tambah kontras, <b>color-dodge</b> buat warna menyala.</p><code>mix-blend-mode: multiply | screen | overlay | color-dodge;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo m3"></div><div class="info"><h4>background-blend-mode</h4><p>Campur beberapa lapisan latar dalam satu elemen, contohnya corak garis dengan gradient.</p><code>background-blend-mode: multiply;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo m4"><div class="duo"><span>🗿</span></div></div><div class="info"><h4>Duotone</h4><p>Gambar dijadikan dua warna sahaja, gaya poster Spotify. Gabungan grayscale + multiply + lighten.</p><code>filter: grayscale(1); mix-blend-mode: multiply;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo m5"><div class="b"></div></div><div class="info"><h4>clip-path morph</h4><p>Bentuk bertukar dari segi tiga ke segi empat. Bilangan titik mesti sama untuk dianimasikan.</p><code>clip-path: polygon(50% 0, 100% 100%, 0 100%, 50% 100%);</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo tap m6"><span>ketik untuk reveal</span><div class="b"></div></div><div class="info"><h4>Circle reveal</h4><p>Kandungan terbuka dari tengah macam tingkap bulat. Sesuai untuk peralihan halaman dan menu.</p><code>clip-path: circle(0%) → circle(75%);</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo m7"><h5>Wipe reveal</h5></div><div class="info"><h4>Wipe (inset) reveal</h4><p>Teks atau gambar "disapu" masuk dari kiri ke kanan.</p><code>clip-path: inset(0 100% 0 0) → inset(0);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo m8"><div class="lst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="info"><h4>mask-image (tepi pudar)</h4><p>Tepi kiri dan kanan pudar dengan lembut. Sesuai untuk carousel dan marquee.</p><code>mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo m9"><div class="pic">🌴</div></div><div class="info"><h4>Mask sapuan bergerak</h4><p>Gradient mask digerakkan supaya gambar muncul dengan tepi yang lembut, bukan garis tajam.</p><code>mask-size: 250% 100%; animation: mpos 2.4s;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Layout"><div class="demo m10"><span class="shape"></span>Teks ini mengalir mengikut bentuk bulat di sebelah kiri, bukan kotak biasa. Ini gaya susun atur majalah yang dibuat dengan satu sifat CSS sahaja, tanpa gambar tambahan dan tanpa JavaScript langsung.</div><div class="info"><h4>shape-outside (teks ikut bentuk)</h4><p>Teks membalut bentuk bulat atau gambar PNG. Ia statik, jadi layout dikira sekali sahaja.</p><code>float: left; shape-outside: circle(50%);</code></div></article>
+</section>
+
+<!-- =========================================================
+     7. GRADIENT & SHADOW
+     ========================================================= -->
+<section class="cat" id="shadow" data-name="Gradient &amp; Shadow" data-desc="Warna peralihan dan bayang">
+<h2>7. Gradient &amp; Shadow</h2>
+<div class="ciri">
+  <div><b>Apa</b>Gradient (warna beralih) dan bayang-bayang: asas kepada rupa "premium" dan kedalaman.</div>
+  <div><b>Bila guna</b>Latar hero, butang, kad, efek cahaya dan neon.</div>
+  <div><b>Kerja browser</b>Paint. Bayang besar dan kabur paling mahal untuk dilukis.</div>
+  <div><b>GPU biasa</b>Statik: rendah. Bayang atau glow yang dianimasikan: sederhana. Aurora blur: tinggi.</div>
+  <div><b>Perlu JS?</b>Tidak.</div>
+  <div><b>Sokongan</b>Semua browser. <code>@property</code> kini disokong semua browser moden.</div>
+</div>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo s1"><i></i><i></i><i></i></div><div class="info"><h4>linear / radial / conic-gradient</h4><p><b>linear</b>: garis lurus. <b>radial</b>: dari tengah keluar (efek bola 3D). <b>conic</b>: berpusing macam jam (carta pai).</p><code>conic-gradient(#ff4f7b, #ffb020, #16b8a6, #6d4aff)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo s2"><div class="pole"></div></div><div class="info"><h4>Jalur bergerak (barber pole)</h4><p>Jalur gradient yang berulang, digerakkan dengan transform. Sesuai untuk bar "sedang diproses".</p><code>repeating-linear-gradient(-45deg, red 0 10px, #fff 10px 20px);</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo s3"><div class="bd"><div>Border berpusing</div></div></div><div class="info"><h4>Border gradient berpusing (@property)</h4><p>Border pelangi berputar. <code>@property</code> mendaftarkan sudut supaya CSS boleh animasikannya.</p><code>@property --ang{syntax:"&lt;angle&gt;"} conic-gradient(from var(--ang), ...)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo s4"></div><div class="info"><h4>Mesh gradient</h4><p>Beberapa radial-gradient disusun untuk latar lembut berbilang warna, gaya Stripe. Statik, jadi ringan.</p><code>background: radial-gradient(at 20% 20%, #ffb04a, transparent 50%), ...;</code></div></article>
+<article class="fx" data-b="r" data-g="3" data-k="Paint"><div class="demo s5"><i></i><i></i><i></i></div><div class="info"><h4>Aurora (blob kabur bergerak)</h4><p>Bulatan warna yang dikaburkan dan bergerak perlahan. Sangat popular, tapi blur besar yang bergerak = GPU tinggi. Alternatif ringan: guna gambar atau video aurora yang dah siap.</p><code>filter: blur(30px); animation: au1 7s infinite alternate;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo s6"><i></i><i></i></div><div class="info"><h4>box-shadow keras vs berlapis</h4><p>Kiri: bayang keras gaya neo-brutalism. Kanan: beberapa bayang lembut berlapis, rahsia kad nampak mahal.</p><code>box-shadow: 0 1px 2px #0001, 0 4px 8px #0001, 0 16px 32px #0002;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo tap s7"><i></i></div><div class="info"><h4>Neumorphism &amp; inset</h4><p>Bayang terang dan gelap buat butang nampak timbul. Bila ditekan, <code>inset</code> buat ia nampak tenggelam.</p><code>box-shadow: 8px 8px 16px #c2bdb6, -8px -8px 16px #fff;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo s8"><i></i></div><div class="info"><h4>Long shadow</h4><p>Bayang panjang bersudut 45° gaya flat design, dibuat dengan banyak lapisan bayang 1px.</p><code>box-shadow: 1px 1px 0 #c98400, 2px 2px 0 #c98400, ... 16px 16px 0 #c98400;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo tap s9"><span class="gb">Glow border</span></div><div class="info"><h4>Glow border (hover)</h4><p>Butang bercahaya bila disentuh, gaya UI gaming dan tech.</p><code>box-shadow: 0 0 22px #6d4aff, inset 0 0 14px #6d4aff99;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo s10"><div class="ph"></div></div><div class="info"><h4>Bayang berwarna</h4><p>Bayang yang ikut warna objek, dibuat daripada salinan yang dikaburkan di belakang. Lebih hidup daripada bayang hitam.</p><code>::before{filter: blur(16px); transform: translateY(12px)}</code></div></article>
+</section>
+
+<!-- =========================================================
+     8. TEKS
+     ========================================================= -->
+<section class="cat" id="teks" data-name="Teks &amp; Tipografi" data-desc="Efek pada huruf dan tajuk">
+<h2>8. Efek Teks &amp; Tipografi</h2>
+<div class="ciri">
+  <div><b>Apa</b>Efek pada huruf: warna gradient, outline, glitch, taip, huruf masuk satu-satu.</div>
+  <div><b>Bila guna</b>Tajuk hero, slogan, nombor penting. Jangan pakai pada perenggan panjang.</div>
+  <div><b>Kerja browser</b>Kebanyakannya Paint. <code>letter-spacing</code> dan lebar teks mencetuskan Layout.</div>
+  <div><b>GPU biasa</b>Rendah hingga sederhana.</div>
+  <div><b>Perlu JS?</b>Sebahagian (split text, scramble, typewriter tukar perkataan).</div>
+  <div><b>Sokongan</b>Semua browser.</div>
+</div>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo x1"><h5>Gradient Teks</h5></div><div class="info"><h4>Teks gradient (background-clip)</h4><p>Latar gradient dipotong ikut bentuk huruf, dan boleh digerakkan supaya warna mengalir.</p><code>background-clip: text; color: transparent;</code></div></article>
+<article class="fx" data-b="y" data-g="1" data-k="Layout"><div class="demo x2"><span>Hello, dunia!</span></div><div class="info"><h4>Typewriter (CSS)</h4><p>Huruf keluar satu-satu guna <code>steps()</code> dan unit <code>ch</code>, dengan kursor berkelip. Ia ubah <code>width</code>, jadi guna untuk teks pendek sahaja.</p><code>animation: type 2.6s steps(13), caret .7s step-end infinite;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo tap x3"><h5>OUTLINE</h5></div><div class="info"><h4>Teks outline (text-stroke)</h4><p>Huruf berongga dengan garis luar sahaja, dan diisi warna bila hover.</p><code>color: transparent; -webkit-text-stroke: 1.5px #1c1b1f;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo x4"><h5>3D TEKS</h5></div><div class="info"><h4>Teks 3D (text-shadow berlapis)</h4><p>Beberapa lapisan bayang 1px yang makin gelap buat huruf nampak tebal macam blok.</p><code>text-shadow: 1px 1px 0 #ff4f7b, 2px 2px 0 #ff4f7b, ...;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo x5"><h5 data-t="GLITCH">GLITCH</h5></div><div class="info"><h4>Glitch</h4><p>Dua salinan teks berwarna cyan dan magenta, dipotong dan digoyangkan sekejap-sekejap. Gaya cyberpunk.</p><code>::before{content:attr(data-t); clip-path:inset(0 0 60% 0)}</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo tap x6"><p>Ini <mark>penting sangat</mark> tau.</p></div><div class="info"><h4>Highlighter (penanda)</h4><p>Warna penanda mengecat perkataan dari kiri ke kanan.</p><code>background: linear-gradient(transparent 55%, #ffe066 55%) left/0 100%;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo x7"><h5 data-wavy>Ombak!</h5></div><div class="info"><h4>Teks beralun</h4><p>Setiap huruf melompat dengan delay berbeza, jadi teks nampak beralun.</p><code>span{animation: wavy 1.6s infinite; animation-delay: calc(i * .1s)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo x8"><div><div class="ln"><span>Reveal</span></div><div class="ln"><span>baris demi baris</span></div></div></div><div class="info"><h4>Reveal baris (slide up)</h4><p>Setiap baris naik dari bawah satu "tingkap" tersembunyi (<code>overflow: hidden</code>). Gaya laman agensi.</p><code>.ln{overflow:hidden} .ln span{transform:translateY(110%) → none}</code></div></article>
+<article class="fx" data-b="r" data-g="1" data-k="Layout"><div class="demo x9"><h5>SPACING</h5></div><div class="info"><h4>letter-spacing dianimasikan</h4><p>Huruf merenggang dan merapat. Setiap frame ubah layout teks, jadi elakkan dalam animasi berulang. Alternatif: guna <code>scaleX</code> pada tajuk.</p><code>@keyframes{from{letter-spacing:-.05em} to{letter-spacing:.4em}}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo x10"><div class="rw">Kami <span class="win"><span>reka.<br>bina.<br>lancar.<br>reka.</span></span></div></div><div class="info"><h4>Perkataan berputar (CSS)</h4><p>Senarai perkataan digelongsor ke atas dalam tingkap satu baris. Perkataan pertama diulang di hujung supaya gelung bersambung.</p><code>.win{height:1.3em; overflow:hidden} span{animation: words 6s infinite}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="JS" data-js="1"><div class="demo tap x11"><h5 id="scr">KATALOG</h5></div><div class="info"><h4>Text scramble (huruf rawak)</h4><p>Huruf bertukar rawak sebelum "terkunci" pada perkataan sebenar, gaya hacker atau Matrix.</p><code>el.textContent = text.split('').map(c =&gt; Math.random() &lt; p ? rawak() : c).join('')</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo tap x12" id="split"><h5>Animasi!</h5></div><div class="info"><h4>Split text (huruf masuk satu-satu)</h4><p>Teks dipecah jadi <code>span</code> setiap huruf, dan setiap huruf diberi delay supaya melompat masuk satu demi satu.</p><code>span.style.animationDelay = i * 0.06 + 's';</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint" data-js="1"><div class="demo x13"><span id="typer"></span></div><div class="info"><h4>Typewriter JS (tukar perkataan)</h4><p>Taip, padam dan taip perkataan seterusnya tanpa henti. Popular untuk tajuk hero.</p><code>el.textContent = word.slice(0, i++);</code></div></article>
+</section>
+
+<!-- =========================================================
+     9. SCROLL
+     ========================================================= -->
+<section class="cat" id="scroll" data-name="Efek Scroll" data-desc="Bertindak balas pada scroll">
+<h2>9. Efek Scroll</h2>
+<div class="ciri">
+  <div><b>Apa</b>Efek yang berlaku semasa pengguna scroll: melekat, muncul, parallax, bar kemajuan.</div>
+  <div><b>Bila guna</b>Landing page, cerita produk (storytelling), artikel panjang.</div>
+  <div><b>Kerja browser</b>CSS (sticky, snap, scroll-timeline) = Composite. JS pada event scroll = risiko lag.</div>
+  <div><b>GPU biasa</b>Rendah jika guna transform. Masalah biasanya datang dari JS yang buat terlalu banyak kerja masa scroll.</div>
+  <div><b>Perlu JS?</b>Sebahagian. Guna CSS dulu; jika perlu JS, guna IntersectionObserver dan <code>{passive:true}</code>.</div>
+  <div><b>Sokongan</b>Sticky dan snap: semua. Scroll-driven animation: Chrome/Edge penuh, browser lain sedang menyusul.</div>
+</div>
+<p class="note" style="margin:-4px 0 10px">Setiap demo di bawah ialah kotak kecil yang boleh di-scroll.</p>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo"><div class="sc-btn"><button data-sc="bot">↓ Bawah</button><button data-sc="top">↑ Atas</button></div><div class="sbox sc1" id="sc1"><p>Satu</p><p>Dua</p><p>Tiga</p><p>Empat</p><p>Lima</p><p>Enam</p><p>Tujuh — hujung</p></div></div><div class="info"><h4>scroll-behavior: smooth</h4><p>Klik pautan dan page meluncur dengan licin, tidak melompat. Satu baris CSS sahaja.</p><code>html { scroll-behavior: smooth; }</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo"><div class="sbox sc2"><h6>Bahagian A</h6><p>Isi 1</p><p>Isi 2</p><p>Isi 3</p><h6>Bahagian B</h6><p>Isi 4</p><p>Isi 5</p><p>Isi 6</p><h6>Bahagian C</h6><p>Isi 7</p><p>Isi 8</p></div></div><div class="info"><h4>position: sticky</h4><p>Tajuk melekat di atas, kemudian ditolak oleh tajuk seterusnya. Tiada JavaScript.</p><code>position: sticky; top: 0;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo"><div class="sc3"><i>1</i><i>2</i><i>3</i><i>4</i></div></div><div class="info"><h4>scroll-snap (carousel melekat)</h4><p>Bila berhenti swipe, kad melekat tepat di tengah. Carousel tanpa library.</p><code>scroll-snap-type: x mandatory; scroll-snap-align: center;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-new="1"><div class="demo"><div class="sbox sc4"><div class="bar"></div><p>Scroll ke bawah ↓</p><p>Kotak muncul</p><p>bila masuk</p><p>ke paparan</p><p>dan bar di atas</p><p>ikut kemajuan scroll</p><p>Tamat ✓</p></div></div><div class="info"><h4>Scroll-driven animation (CSS)</h4><p>Animasi dikawal terus oleh scroll, tanpa JavaScript. <code>scroll()</code> untuk bar kemajuan, <code>view()</code> untuk elemen yang muncul bila masuk skrin. Berjalan di luar main thread, jadi sangat licin.</p><code>animation-timeline: scroll(); /* atau view() */</code></div></article>
+<article class="fx" data-b="y" data-g="1" data-k="Composite" data-js="1"><div class="demo"><div class="sbox sc5" id="px" style="padding:0"><div class="stage"><div class="ly l1">☁️ ☁️</div><div class="ly l2">⛰️</div><div class="ly l3">🌲🏡🌲</div></div></div></div><div class="info"><h4>Parallax</h4><p>Lapisan bergerak pada kelajuan berbeza: jauh perlahan, dekat laju. Ini memberi rasa kedalaman. Guna transform sahaja dan listener <code>passive</code>.</p><code>layer.style.transform = `translateY(${scrollTop * 0.6}px)`;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo sc6"><div class="sbox" id="hz"><div class="tall"><div class="stick"><div class="row"><i style="background:#6d4aff">1</i><i style="background:#ff4f7b">2</i><i style="background:#16b8a6">3</i><i style="background:#ffb020">4</i><i style="background:#3b82f6">5</i></div></div></div></div></div><div class="info"><h4>Scroll menegak → gerak mendatar</h4><p>Pengguna scroll ke bawah, tapi kandungan bergerak ke tepi. Bahagian ini melekat (sticky) sementara barisan digerakkan dengan translateX.</p><code>row.style.transform = `translateX(${-progress * jarak}px)`;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo sc7"><div class="sbox"><div class="card">Kad 1</div><div class="card">Kad 2</div><div class="card">Kad 3</div><div class="card">Kad 4</div><div style="height:120px"></div></div></div><div class="info"><h4>Kad bertindan melekat</h4><p>Setiap kad melekat sedikit lebih rendah daripada kad sebelumnya, jadi ia bertindan masa scroll. CSS sahaja.</p><code>.card{position: sticky; top: 6px} /* 14px, 22px ... */</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo sc8"><div class="sbox" id="zm"><div class="stage"><div class="hero"><div></div></div></div></div></div><div class="info"><h4>Zoom ikut scroll</h4><p>Elemen membesar dan berpusing mengikut sejauh mana pengguna scroll. Selalu dipakai untuk pendedahan produk.</p><code>el.style.transform = `scale(${1 + p * 2}) rotate(${p * 90}deg)`;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo sc9"><div class="outer">Kotak luar (scroll)<div class="inner"><p>Kotak dalam</p><p>scroll sampai</p><p>hujung…</p><p>kotak luar</p><p>tak ikut bergerak.</p></div><p>Lagi kandungan luar</p><p>…</p><p>…</p><p>…</p></div></div><div class="info"><h4>overscroll-behavior</h4><p>Bila scroll dalam kotak kecil sampai hujung, page di belakang tak ikut bergerak. Ia juga boleh matikan "tarik untuk refresh".</p><code>overscroll-behavior: contain;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo sc10"><div class="sbox" id="iobox"><p>Scroll ↓</p><p>Setiap kotak</p><p>naik perlahan</p><p>hanya bila</p><p>ia masuk</p><p>ke paparan</p><p>✓</p></div></div><div class="info"><h4>Reveal on scroll (IntersectionObserver)</h4><p>Elemen muncul hanya bila sampai di skrin. Jauh lebih ringan daripada mendengar event scroll. Ini juga cara page ini jeda demo yang tak nampak.</p><code>new IntersectionObserver(e =&gt; el.classList.add('in'))</code></div></article>
+</section>
+
+<!-- =========================================================
+     10. KOMPONEN UI
+     ========================================================= -->
+<section class="cat" id="ui" data-name="Komponen UI" data-desc="Mikro-interaksi harian">
+<h2>10. Komponen UI &amp; Mikro-interaksi</h2>
+<div class="ciri">
+  <div><b>Apa</b>Animasi kecil pada komponen biasa: accordion, modal, toast, tooltip, tab, suis, checkbox.</div>
+  <div><b>Bila guna</b>Di setiap website dan sistem. Inilah yang buat UI rasa "hidup" dan responsif.</div>
+  <div><b>Kerja browser</b>Kebanyakannya Composite. Accordion mengubah tinggi, jadi Layout.</div>
+  <div><b>GPU biasa</b>Rendah.</div>
+  <div><b>Perlu JS?</b>Kadang-kadang, sekadar tukar class. Banyak kini boleh dibuat dengan HTML sahaja (<code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, <code>popover</code>).</div>
+  <div><b>Sokongan</b>Semua browser moden. Animasi masuk dan keluar <code>dialog</code>/<code>popover</code> perlukan browser terkini.</div>
+</div>
+<article class="fx" data-b="y" data-g="1" data-k="Layout" data-js="1"><div class="demo u1"><div style="width:100%"><details class="acd"><summary>Apa itu CSS?</summary><div class="acc"><div><p>Bahasa untuk gaya dan susun atur web.</p></div></div></details><details class="acd"><summary>Ringan tak?</summary><div class="acc"><div><p>Ya, jika animasikan transform.</p></div></div></details></div></div><div class="info"><h4>Accordion licin</h4><p>Kandungan terbuka dengan licin. Trik moden: <code>grid-template-rows</code> dari <code>0fr</code> ke <code>1fr</code> supaya tinggi automatik boleh dianimasikan.</p><code>.acc{display:grid; grid-template-rows:0fr} .open .acc{grid-template-rows:1fr}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-new="1"><div class="demo"><button class="btn" id="opendlg">Buka modal</button><dialog class="dlg" id="dlg"><h3>Modal &lt;dialog&gt;</h3><p>Masuk dengan fade + scale. Latar belakang digelapkan oleh <code>::backdrop</code>.</p><button class="btn" id="closedlg">Tutup</button></dialog></div><div class="info"><h4>Modal (&lt;dialog&gt;)</h4><p>Elemen HTML terbina untuk pop-up, lengkap dengan latar gelap dan kekunci Esc. Animasi masuk dibuat dengan <code>@starting-style</code>.</p><code>dialog[open]{opacity:1} @starting-style{dialog[open]{opacity:0}}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo u3"><button class="btn" id="toastbtn">+ Toast</button><div class="toasts" id="toasts"></div></div><div class="info"><h4>Toast / notifikasi</h4><p>Notifikasi kecil masuk dari tepi, kemudian keluar sendiri selepas beberapa saat.</p><code>@keyframes tin{from{transform:translateX(120%)}}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap u4"><span class="tip">Hover sini</span></div><div class="info"><h4>Tooltip</h4><p>Label kecil muncul dengan fade dan naik sedikit. CSS sahaja, guna <code>::after</code>.</p><code>.tip::after{opacity:0; transform:translate(-50%,6px)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap u5"><div class="dd"><button class="btn">Menu ▾</button><div class="menu"><a href="javascript:void 0">Profil</a><a href="javascript:void 0">Tetapan</a><a href="javascript:void 0">Log keluar</a></div></div></div><div class="info"><h4>Dropdown menu</h4><p>Menu "membuka" dari atas dengan scaleY dan sedikit lantunan.</p><code>transform-origin: top; transform: scaleY(.6) → none;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo u6"><div class="tabs" id="tabs"><span class="ind"></span><button class="on">Harian</button><button>Mingguan</button><button>Bulanan</button></div></div><div class="info"><h4>Tab dengan penunjuk gelongsor</h4><p>Latar tab aktif menggelongsor ke tab yang diklik.</p><code>ind.style.transform = `translateX(${btn.offsetLeft}px)`;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap u7"><div class="sw"></div></div><div class="info"><h4>Toggle switch</h4><p>Suis on/off dengan bulatan yang melantun ke sisi.</p><code>.on .sw::after{transform: translateX(28px)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap u8"><div class="hb"><i></i><i></i><i></i></div></div><div class="info"><h4>Hamburger → X</h4><p>Ikon menu tiga garis bertukar menjadi X bila dibuka.</p><code>i:nth-child(1){transform: translateY(13px) rotate(45deg)}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo tap u9"><div class="cb"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M7 18 L14 25 L27 10"/></svg></div></div><div class="info"><h4>Checkbox tanda dilukis</h4><p>Tanda ✓ "dilukis" bila ditanda, guna teknik dash SVG.</p><code>stroke-dasharray: 40; stroke-dashoffset: 40 → 0;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap u10"><div class="heart">❤️<i class="pt" style="--r:0deg;background:#ff4f7b"></i><i class="pt" style="--r:60deg;background:#ffb020"></i><i class="pt" style="--r:120deg;background:#6d4aff"></i><i class="pt" style="--r:180deg;background:#16b8a6"></i><i class="pt" style="--r:240deg;background:#ff4f7b"></i><i class="pt" style="--r:300deg;background:#ffb020"></i></div></div><div class="info"><h4>Like burst</h4><p>Hati melantun dan zarah kecil terpercik keluar, macam butang like media sosial.</p><code>transform: rotate(var(--r)) translateY(-46px);</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint" data-js="1"><div class="demo u11"><div class="ba" id="ba"><div class="pic">🏙️</div><div class="pic aft">🏙️</div><span class="ln"></span><input type="range" min="0" max="100" value="50" aria-label="Banding"></div></div><div class="info"><h4>Slider banding sebelum / selepas</h4><p>Seret untuk bandingkan dua gambar. Lapisan atas dipotong dengan <code>clip-path</code> mengikut nilai slider.</p><code>clip-path: inset(0 0 0 var(--cut));</code></div></article>
+<article class="fx u12" data-b="g" data-g="1" data-k="Composite" data-new="1"><div class="demo"><button class="btn" popovertarget="pop1">Buka popover</button><div popover id="pop1">👋 Saya popover. Klik di luar untuk tutup.</div></div><div class="info"><h4>Popover API</h4><p>Pop-up ringan dengan atribut HTML sahaja: tiada JavaScript, tutup automatik bila klik di luar.</p><code>&lt;button popovertarget="p"&gt; &lt;div popover id="p"&gt;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap u13"><button class="lb"><i></i>Hantar</button></div><div class="info"><h4>Butang loading</h4><p>Spinner kecil muncul dalam butang semasa menunggu, supaya pengguna tak klik dua kali.</p><code>.loading .lb i{display:block; animation: spin .7s linear infinite}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo u14"><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></div><div class="info"><h4>Rating bintang (hover)</h4><p>Bintang menyala hingga ke bintang yang disentuh. CSS sahaja dengan trik <code>row-reverse</code> dan <code>~</code>.</p><code>span:hover, span:hover ~ span { color: gold }</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo"><button class="btn ripbtn" id="ripbtn">Klik saya</button></div><div class="info"><h4>Ripple click (gaya Material)</h4><p>Gelombang bulat keluar dari tempat yang diklik. Satu span dicipta, dianimasikan, kemudian dibuang.</p><code>span.style.left = x; span.className = 'rp';</code></div></article>
+</section>
+
+<!-- =========================================================
+     11. KURSOR
+     ========================================================= -->
+<section class="cat" id="kursor" data-name="Kursor &amp; Tetikus" data-desc="Bertindak balas pada pergerakan tetikus">
+<h2>11. Efek Kursor &amp; Tetikus</h2>
+<div class="ciri">
+  <div><b>Apa</b>Efek yang mengikut kedudukan tetikus: condong, cahaya, tarikan magnet, kursor sendiri.</div>
+  <div><b>Bila guna</b>Portfolio, laman kreatif, kad produk. <b>Tiada kesan di telefon</b> (tiada kursor).</div>
+  <div><b>Kerja browser</b>JS pada <code>pointermove</code> + Composite.</div>
+  <div><b>GPU biasa</b>Rendah jika JS cuma tukar transform atau pemboleh ubah CSS.</div>
+  <div><b>Perlu JS?</b>Ya.</div>
+  <div><b>Sokongan</b>Semua browser desktop.</div>
+</div>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo c1" id="tilt"><div class="card">Gerakkan tetikus</div></div><div class="info"><h4>3D tilt ikut tetikus</h4><p>Kad condong ke arah kursor macam dipegang tangan.</p><code>card.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint" data-js="1"><div class="demo c2" id="spot"><span>Gerakkan tetikus di sini</span></div><div class="info"><h4>Spotlight ikut kursor</h4><p>Cahaya bulat mengikut kursor. JS hanya ubah <code>--x</code> dan <code>--y</code>; CSS buat lukisan.</p><code>el.style.setProperty('--x', e.offsetX + 'px');</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo c3" id="mag"><button class="btn">Butang Magnet</button></div><div class="info"><h4>Magnetic button</h4><p>Butang "ditarik" ke arah kursor bila dekat. Sentuhan kecil yang buat laman nampak premium.</p><code>btn.style.transform = `translate(${dx * .3}px, ${dy * .3}px)`;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo c4" id="cur"><span>Kursor sendiri di sini</span><i class="cr"></i><i class="cd"></i></div><div class="info"><h4>Kursor sendiri (titik + gelang)</h4><p>Kursor asal disorok dan diganti dengan titik yang mengikut tepat, serta gelang yang mengekor perlahan (lerp).</p><code>ring.x += (mouse.x - ring.x) * 0.15; // lerp</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint" data-js="1"><div class="demo" style="background:#120f1c"><canvas id="trail"></canvas><span style="position:absolute;color:#8a83a0;font-size:13px;pointer-events:none">Lukis dengan tetikus</span></div><div class="info"><h4>Jejak kursor (trail)</h4><p>Garis bercahaya mengekori tetikus dan pudar perlahan. Dilukis atas canvas.</p><code>points.push({x, y, life: 1}); ctx.lineTo(...)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo" id="mpar" style="background:linear-gradient(#bfe3ff,#fff6e8)"><span class="c6 ly" data-d="8" style="position:absolute;font-size:34px;top:20px">☁️</span><span class="c6 ly" data-d="18" style="position:absolute;font-size:56px">⛰️</span><span class="c6 ly" data-d="34" style="position:absolute;font-size:44px;bottom:10px">🌲🌲</span></div><div class="info"><h4>Parallax ikut tetikus</h4><p>Lapisan bergerak berlawanan dengan tetikus pada kelajuan berbeza, jadi gambar nampak berdimensi.</p><code>layer.style.transform = `translate(${-x * depth}px, ${-y * depth}px)`;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint" data-js="1"><div class="demo c7" id="bcur"><h5>HOVER</h5><i class="bc"></i></div><div class="info"><h4>Kursor blend (terbalik warna)</h4><p>Bulatan besar dengan <code>mix-blend-mode: difference</code> menterbalikkan warna apa sahaja di bawahnya.</p><code>.cursor{background:#fff; mix-blend-mode: difference}</code></div></article>
+</section>
+
+<!-- =========================================================
+     12. CSS MODEN
+     ========================================================= -->
+<section class="cat" id="moden" data-name="CSS Moden" data-desc="Ciri baru yang ganti JavaScript">
+<h2>12. CSS Moden</h2>
+<div class="ciri">
+  <div><b>Apa</b>Ciri-ciri baru CSS yang dulu perlukan JavaScript atau library.</div>
+  <div><b>Bila guna</b>Projek baru yang menyasarkan browser terkini. Sediakan fallback untuk browser lama.</div>
+  <div><b>Kerja browser</b>Kebanyakannya Composite, dan berjalan di luar main thread.</div>
+  <div><b>GPU biasa</b>Rendah.</div>
+  <div><b>Perlu JS?</b>Tidak, kecuali View Transitions (satu baris).</div>
+  <div><b>Sokongan</b>Berbeza-beza: lihat label <span class="t new">Baru</span>.</div>
+</div>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo n1"><div class="ring"></div></div><div class="info"><h4>@property (animasi pemboleh ubah)</h4><p>Daftar jenis pemboleh ubah CSS (nombor, sudut, warna) supaya ia boleh dianimasikan, contohnya gelang kemajuan ini.</p><code>@property --p { syntax: "&lt;number&gt;"; initial-value: 0 }</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo n2"><span></span></div><div class="info"><h4>Kiraan nombor dengan CSS sahaja</h4><p><code>@property</code> jenis integer + <code>counter()</code> = nombor naik 0 → 2026 tanpa JavaScript.</p><code>counter-reset: n var(--n); content: counter(n);</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1" data-new="1"><div class="demo tap n3" id="vt"><div class="gr"><i style="background:#6d4aff;view-transition-name:v1"></i><i style="background:#ff4f7b;view-transition-name:v2"></i><i style="background:#16b8a6;view-transition-name:v3"></i><i style="background:#ffb020;view-transition-name:v4"></i></div></div><div class="info"><h4>View Transitions API</h4><p>Browser ambil "gambar" sebelum dan selepas perubahan, kemudian animasikan secara automatik. Boleh juga dipakai untuk peralihan antara halaman.</p><code>document.startViewTransition(() =&gt; tukarSusunan());</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo n4"><div class="wrapp"><svg viewBox="0 0 220 130"><path d="M10,110 C60,-20 160,170 210,20" fill="none" stroke="#d8d2ca" stroke-width="2" stroke-dasharray="4 5"/></svg><div class="mover"></div></div></div><div class="info"><h4>offset-path (gerak ikut laluan)</h4><p>Elemen bergerak ikut lengkung yang dilukis, contohnya kapal terbang kertas atau titik pada peta.</p><code>offset-path: path("M10,110 C60,-20 ..."); offset-distance: 100%;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-new="1"><div class="demo n5"><button class="btn" id="addPill">+ Tambah</button><div class="pills" id="pills"></div></div><div class="info"><h4>@starting-style (animasi masuk)</h4><p>Tetapkan rupa elemen masa mula-mula muncul, dan browser animasikan ke rupa biasa. Dulu ini perlukan JS.</p><code>@starting-style { span { opacity: 0; transform: scale(.3) } }</code></div></article>
+<article class="fx" data-b="y" data-g="1" data-k="Layout" data-new="1"><div class="demo tap n6"><div class="box"><b>Ketik untuk buka ▾</b>Dengan <code>interpolate-size</code>, tinggi <code>auto</code> akhirnya boleh dianimasikan terus tanpa trik grid atau JavaScript.</div></div><div class="info"><h4>interpolate-size (animasi height: auto)</h4><p>Masalah lama CSS selesai: animasi ke <code>height: auto</code>. Masih Layout, jadi untuk komponen kecil sahaja.</p><code>interpolate-size: allow-keywords; height: 38px → auto;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Layout" data-new="1"><div class="demo n7"><span class="anc">Butang</span><span class="lab">Label melekat</span></div><div class="info"><h4>Anchor positioning</h4><p>Letak tooltip atau menu "melekat" pada elemen lain dengan CSS sahaja, tanpa library kedudukan macam Popper.</p><code>anchor-name: --a1; position-anchor: --a1; bottom: anchor(top);</code></div></article>
+</section>
+
+<!-- =========================================================
+     13. SVG
+     ========================================================= -->
+<section class="cat" id="svg" data-name="Animasi SVG" data-desc="Grafik vektor yang bergerak">
+<h2>13. Animasi SVG</h2>
+<div class="ciri">
+  <div><b>Apa</b>Grafik vektor yang tajam pada semua saiz, dan setiap garis atau bentuk boleh dianimasikan.</div>
+  <div><b>Bila guna</b>Ikon, logo, ilustrasi, loader, lukisan garis, carta.</div>
+  <div><b>Kerja browser</b>Paint (stroke, bentuk). SVG filter = Paint berat.</div>
+  <div><b>GPU biasa</b>Rendah hingga sederhana. SVG filter (goo, turbulence): tinggi.</div>
+  <div><b>Perlu JS?</b>Tidak: CSS atau SMIL <code>&lt;animate&gt;</code> sudah cukup.</div>
+  <div><b>Sokongan</b>Semua browser.</div>
+</div>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo v1"><svg width="220" height="120" viewBox="0 0 220 120"><path d="M15,80 C35,20 55,20 60,60 S85,100 100,50 S140,10 150,60 S190,90 205,40"/></svg></div><div class="info"><h4>Line drawing (lukisan garis)</h4><p>Garis seolah-olah dilukis secara langsung. Trik: <code>stroke-dasharray</code> sepanjang garis, kemudian animasikan <code>stroke-dashoffset</code> ke 0.</p><code>stroke-dasharray: 420; stroke-dashoffset: 420 → 0;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo"><svg width="140" height="120" viewBox="0 0 140 120"><path fill="#6d4aff"><animate attributeName="d" dur="3s" repeatCount="indefinite" values="M70,10 C110,10 130,40 130,60 C130,90 100,110 70,110 C40,110 10,90 10,60 C10,30 30,10 70,10Z;M70,20 C120,0 135,50 120,70 C105,100 95,115 60,105 C20,95 0,80 15,50 C30,20 40,30 70,20Z;M70,10 C110,10 130,40 130,60 C130,90 100,110 70,110 C40,110 10,90 10,60 C10,30 30,10 70,10Z"/><animate attributeName="fill" dur="3s" repeatCount="indefinite" values="#6d4aff;#ff4f7b;#6d4aff"/></path></svg></div><div class="info"><h4>SMIL &lt;animate&gt; (morph bentuk)</h4><p>Animasi ditulis terus dalam SVG: blob bertukar bentuk dan warna tanpa CSS atau JS.</p><code>&lt;animate attributeName="d" values="M...;M..." dur="3s"/&gt;</code></div></article>
+<article class="fx" data-b="r" data-g="3" data-k="Paint"><div class="demo v3"><div class="gw"><i></i><i></i></div></div><div class="info"><h4>Gooey effect</h4><p>Dua bulatan bercantum macam lendir bila dekat. Gabungan <code>feGaussianBlur</code> + <code>feColorMatrix</code>; blur setiap frame = mahal.</p><code>filter: url(#goo);</code></div></article>
+<article class="fx" data-b="r" data-g="3" data-k="Paint"><div class="demo v4"><h5>OMBAK</h5></div><div class="info"><h4>Distortion (turbulence + displacement)</h4><p>Teks berombak macam dalam air atau haba. Antara efek paling berat; guna untuk tajuk kecil sahaja.</p><code>&lt;feTurbulence/&gt; &lt;feDisplacementMap scale="10"/&gt;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo v5"><span>Tekstur grain</span></div><div class="info"><h4>Grain / noise overlay</h4><p>Bintik halus atas gradient buat rupa lebih "filem" dan kurang plastik. Ringan kerana statik: noise SVG dijadikan gambar latar.</p><code>background-image: url("data:image/svg+xml,...feTurbulence...");</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo"><svg width="220" height="140" viewBox="0 0 220 140"><path id="tp" d="M10,100 C60,10 160,10 210,100" fill="none" stroke="#e3ded6" stroke-width="2"/><text font-size="15" font-weight="700" fill="#6d4aff"><textPath href="#tp" startOffset="0%">✦ teks ikut laluan ✦<animate attributeName="startOffset" values="0%;45%;0%" dur="5s" repeatCount="indefinite"/></textPath></text></svg></div><div class="info"><h4>Teks ikut laluan (textPath)</h4><p>Teks mengikut lengkung dan bergerak di atasnya. Sesuai untuk lencana bulat dan logo.</p><code>&lt;textPath href="#path" startOffset="0%"&gt;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo v7"><div class="wv"><svg viewBox="0 0 220 70" preserveAspectRatio="none"><path fill="#6d4aff" d="M0,20 Q27.5,0 55,20 T110,20 T165,20 T220,20 V70 H0Z"/></svg><span>64%</span></div></div><div class="info"><h4>Liquid wave fill</h4><p>Gelombang cecair dalam bulatan, biasa untuk peratus bateri atau kemajuan. Gelombang SVG digerakkan dengan transform.</p><code>@keyframes wave{to{transform: translateX(-110px)}}</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo"><svg width="200" height="110"><defs><linearGradient id="lg"><stop offset="0" stop-color="#ff4f7b"><animate attributeName="stop-color" values="#ff4f7b;#16b8a6;#ff4f7b" dur="4s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#6d4aff"><animate attributeName="stop-color" values="#6d4aff;#ffb020;#6d4aff" dur="4s" repeatCount="indefinite"/></stop></linearGradient></defs><rect x="10" y="15" width="180" height="80" rx="20" fill="url(#lg)"/></svg></div><div class="info"><h4>Gradient SVG beranimasi</h4><p>Warna setiap hentian (stop) gradient dianimasikan, jadi latar berubah warna dengan licin.</p><code>&lt;stop&gt;&lt;animate attributeName="stop-color" values="..."/&gt;&lt;/stop&gt;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo"><svg width="200" height="130" viewBox="0 0 200 130"><defs><mask id="mk"><rect width="200" height="130" fill="#000"/><circle cx="100" cy="65" fill="#fff" r="10"><animate attributeName="r" values="10;110;10" dur="4s" repeatCount="indefinite"/></circle></mask></defs><g mask="url(#mk)"><rect width="200" height="130" fill="#16b8a6"/><text x="100" y="75" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">REVEAL</text></g></svg></div><div class="info"><h4>SVG mask reveal</h4><p>Bulatan dalam <code>&lt;mask&gt;</code> membesar dan mendedahkan kandungan di bawahnya.</p><code>&lt;mask&gt;&lt;circle r="10"&gt;&lt;animate attributeName="r" .../&gt;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo v10"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22"/></svg></div><div class="info"><h4>Spinner dash (gaya Material)</h4><p>Lengkok yang memanjang dan memendek sambil berpusing, gaya loader Google.</p><code>animation: spin 1.2s linear infinite, dash 1.8s ease-in-out infinite;</code></div></article>
+</section>
+
+<!-- =========================================================
+     14. JAVASCRIPT
+     ========================================================= -->
+<section class="cat" id="js" data-name="JavaScript" data-desc="Logik, data dan fizik">
+<h2>14. Efek JavaScript</h2>
+<div class="ciri">
+  <div><b>Apa</b>Animasi yang perlukan logik: ikut data, fizik, urutan kompleks, susun semula.</div>
+  <div><b>Bila guna</b>Bila CSS tak cukup: nombor sebenar dari server, drag, susunan dinamik.</div>
+  <div><b>Kerja browser</b>JS + Composite. Risiko utama ialah JS berat yang menyekat main thread.</div>
+  <div><b>GPU biasa</b>Rendah, jika JS hanya ubah transform/opacity.</div>
+  <div><b>Perlu JS?</b>Ya. Semua contoh di sini ditulis tanpa library.</div>
+  <div><b>Sokongan</b>Semua browser.</div>
+</div>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo tap" id="waapi"><div class="b"></div></div><div class="info"><h4>Web Animations API</h4><p>Keyframes yang dikawal dari JavaScript: boleh mula, jeda dan terbalikkan. Sama laju dengan CSS, dan banyak library moden dibina atasnya.</p><code>el.animate([{transform:'none'},{transform:'rotate(360deg)'}], 800)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint" data-js="1"><div class="demo tap" id="countup"><span style="font-size:34px;font-weight:800;font-variant-numeric:tabular-nums">0</span></div><div class="info"><h4>Count-up (requestAnimationFrame)</h4><p>Nombor naik dari 0 ke nilai sebenar. <code>requestAnimationFrame</code> ikut kadar skrin dan berhenti sendiri bila tab tak dibuka.</p><code>requestAnimationFrame(tick) // kira nilai ikut masa berlalu</code></div></article>
+<article class="fx" data-b="y" data-g="1" data-k="Composite" data-js="1"><div class="demo tap" id="odobox"><span class="odo" id="odo" style="display:inline-flex;overflow:hidden;height:1.15em;line-height:1.15em;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums"></span></div><div class="info"><h4>Odometer (digit bergolek)</h4><p>Setiap digit ialah lajur 0–9 yang digelongsor dengan <code>translateY</code>. Banyak elemen DOM, jadi guna untuk beberapa nombor penting sahaja.</p><code>col.style.transform = `translateY(-${digit}em)`;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo tap" id="flip"><div id="flipgrid" style="display:flex;flex-wrap:wrap;gap:6px;width:170px;justify-content:center"></div></div><div class="info"><h4>FLIP (susun semula licin)</h4><p><b>F</b>irst, <b>L</b>ast, <b>I</b>nvert, <b>P</b>lay: catat kedudukan lama, susun semula, kemudian animasikan dari lama ke baru dengan transform. Ini teknik di sebalik senarai yang menyusun diri dengan licin.</p><code>el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}], 400)</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite" data-js="1"><div class="demo" id="spring"><div class="b" style="cursor:grab;touch-action:none"></div></div><div class="info"><h4>Drag dengan spring (fizik)</h4><p>Seret kotak dan lepaskan: ia melantun balik ke tengah macam spring. Daya dan geseran dikira setiap frame.</p><code>v += (0 - x) * k; v *= 0.85; x += v;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint" data-js="1"><div class="demo tap" id="confbox"><canvas id="conf"></canvas><span style="position:absolute;font-size:13px;color:var(--mut);pointer-events:none">Ketik untuk confetti 🎉</span></div><div class="info"><h4>Confetti</h4><p>Ratusan kepingan kertas dengan graviti, dilukis atas <code>&lt;canvas&gt;</code>. Jauh lebih ringan daripada ratusan elemen HTML.</p><code>ctx.fillRect(x, y, w, h); vy += gravity;</code></div></article>
+</section>
+
+<!-- =========================================================
+     15. CANVAS & WEBGL
+     ========================================================= -->
+<section class="cat" id="canvas" data-name="Canvas &amp; WebGL" data-desc="Ribuan objek, partikel, 3D">
+<h2>15. Canvas &amp; WebGL</h2>
+<div class="ciri">
+  <div><b>Apa</b>Lukisan bebas piksel. Canvas 2D dilukis guna JavaScript; WebGL guna GPU terus melalui shader.</div>
+  <div><b>Bila guna</b>Partikel, latar hidup, game, visualisasi data besar, 3D.</div>
+  <div><b>Kerja browser</b>JS (Canvas 2D) atau GPU shader (WebGL), setiap frame.</div>
+  <div><b>GPU biasa</b>Canvas 2D: sederhana. WebGL: tinggi.</div>
+  <div><b>Perlu JS?</b>Ya.</div>
+  <div><b>Sokongan</b>Semua browser. Sentiasa jeda bila tak nampak dan kurangkan bilangan objek di telefon.</div>
+</div>
+<article class="fx" data-b="y" data-g="2" data-k="JS" data-js="1"><div class="demo" style="background:#120f1c"><canvas data-cv="net"></canvas></div><div class="info"><h4>Particle network</h4><p>Titik terapung yang bersambung bila dekat, latar popular laman tech. Berat bergantung pada bilangan titik, kerana setiap titik dibanding dengan semua titik lain.</p><code>ctx.arc(x, y, 2, 0, Math.PI*2); ctx.lineTo(...)</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="JS" data-js="1"><div class="demo" style="background:#05040a"><canvas data-cv="star"></canvas></div><div class="info"><h4>Starfield (terbang angkasa)</h4><p>Bintang meluru ke arah kita. Setiap bintang ada kedalaman <code>z</code> yang dikecilkan setiap frame.</p><code>sx = x / z * fov; z -= speed;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="JS" data-js="1"><div class="demo" style="background:#000"><canvas data-cv="matrix"></canvas></div><div class="info"><h4>Matrix rain</h4><p>Hujan huruf hijau gaya filem The Matrix. Lapisan hitam separa lut sinar dilukis setiap frame untuk menghasilkan ekor pudar.</p><code>ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.fillRect(...)</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="JS" data-js="1"><div class="demo" style="background:linear-gradient(#1b2a4a,#3b5a8a)"><canvas data-cv="snow"></canvas></div><div class="info"><h4>Salji / hujan</h4><p>Kepingan salji jatuh dengan kelajuan dan goyangan berbeza. Sesuai untuk musim perayaan.</p><code>y += speed; x += Math.sin(t + offset) * 0.5;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="JS" data-js="1"><div class="demo" style="background:#0f0c1a"><canvas data-cv="wave"></canvas></div><div class="info"><h4>Gelombang sinus</h4><p>Beberapa garis gelombang bergerak dan bertindih, gaya visualizer audio atau Siri.</p><code>y = mid + Math.sin(x * f + t) * amp;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="JS" data-js="1"><div class="demo tap" style="background:#0a0812"><canvas data-cv="fw"></canvas><span style="position:absolute;bottom:8px;left:10px;font-size:11px;color:#777;pointer-events:none">ketik untuk bunga api</span></div><div class="info"><h4>Bunga api</h4><p>Letupan zarah dengan graviti dan pudar. Zarah dibuang bila hilang supaya memori tak bertambah.</p><code>p.vy += 0.05; p.alpha -= 0.015;</code></div></article>
+<article class="fx" data-b="r" data-g="3" data-k="GPU shader" data-js="1"><div class="demo"><canvas id="gl"></canvas></div><div class="info"><h4>WebGL shader (gradient hidup)</h4><p>Setiap piksel dikira oleh GPU melalui program kecil (fragment shader). Boleh buat efek cecair, aurora atau 3D. Di komputer bagus sangat licin, tapi telefon lama boleh jadi panas. Three.js dibina atas teknologi ini.</p><code>gl_FragColor = vec4(0.5 + 0.5*cos(v + vec3(0,2,4)), 1.0);</code></div></article>
+</section>
+
+<!-- =========================================================
+     16. MEDIA
+     ========================================================= -->
+<section class="cat" id="media" data-name="Gambar &amp; Video" data-desc="Efek pada gambar dan video">
+<h2>16. Efek Gambar &amp; Video</h2>
+<div class="ciri">
+  <div><b>Apa</b>Efek pada gambar dan video: zoom, pan, muat secara beransur, latar video, sprite.</div>
+  <div><b>Bila guna</b>Galeri, hero, kad produk, portfolio.</div>
+  <div><b>Kerja browser</b>Composite (zoom/pan dengan transform). Video = penyahkod (decoder) perkakasan.</div>
+  <div><b>GPU biasa</b>Rendah hingga sederhana. Saiz fail biasanya lebih penting daripada efek.</div>
+  <div><b>Perlu JS?</b>Kebanyakannya tidak.</div>
+  <div><b>Sokongan</b>Semua browser. Video autoplay mesti <code>muted</code> dan <code>playsinline</code>.</div>
+</div>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo md1"><div class="pic">🏔️</div></div><div class="info"><h4>Ken Burns (zoom perlahan)</h4><p>Gambar statik dizoom dan digerakkan perlahan supaya nampak macam video.</p><code>@keyframes kb{to{transform: scale(1.35) translate(-8%,-6%)}}</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap md2"><div class="pic">🏔️</div></div><div class="info"><h4>Zoom gambar bila hover</h4><p>Gambar membesar dalam bingkainya (<code>overflow: hidden</code>). Efek kad produk paling biasa.</p><code>.frame{overflow:hidden} img:hover{transform: scale(1.25)}</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint" data-js="1"><div class="demo md3" id="blurup"><button class="btn">Muat semula</button><div class="pic">🏔️</div></div><div class="info"><h4>Blur-up (lazy load)</h4><p>Gambar kecil yang kabur dipapar dulu, kemudian diganti dengan gambar penuh yang jelas. Pengguna nampak sesuatu dengan segera. Blur cuma berlaku sekali sahaja.</p><code>img.onload = () =&gt; wrap.classList.add('loaded');</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Paint"><div class="demo md4"><div class="spr"></div></div><div class="info"><h4>Sprite sheet + steps()</h4><p>Satu gambar panjang mengandungi banyak frame, dan <code>steps()</code> lompat dari frame ke frame. Gaya game retro.</p><code>animation: spr .8s steps(6) infinite; background-position: -360px 0;</code></div></article>
+<article class="fx" data-b="g" data-g="1" data-k="Composite"><div class="demo tap md5"><div class="pic">🌅</div><div class="pic p2">🌃</div></div><div class="info"><h4>Tukar gambar bila hover</h4><p>Gambar kedua muncul dengan fade bila disentuh, contohnya produk sisi depan dan belakang.</p><code>.p2{opacity:0} :hover .p2{opacity:1}</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Paint"><div class="demo md6"><img alt="Pemandangan panorama" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='150'%3E%3Cdefs%3E%3ClinearGradient id='s' x2='1'%3E%3Cstop offset='0' stop-color='%23ffb04a'/%3E%3Cstop offset='.5' stop-color='%23ff4f7b'/%3E%3Cstop offset='1' stop-color='%236d4aff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='150' fill='url(%23s)'/%3E%3Cpath d='M0 150 L80 70 L150 120 L240 40 L330 110 L420 60 L510 115 L600 50 V150Z' fill='%23241a3a'/%3E%3C/svg%3E"></div><div class="info"><h4>Pan panorama (object-position)</h4><p>Gambar lebar digerakkan dalam bingkai kecil guna <code>object-position</code>. Untuk lebih ringan, guna transform pada gambar.</p><code>object-fit: cover; animation: pan 5s infinite alternate;</code></div></article>
+<article class="fx" data-b="y" data-g="2" data-k="Video decode"><div class="demo md7"><video src="assets/demo-loop.mp4" autoplay muted loop playsinline preload="metadata"></video><span>Latar video</span></div><div class="info"><h4>Latar video</h4><p>Video kecil sebagai latar hero. Penyahkod perkakasan buat kerja berat, jadi ia lebih ringan daripada animasi CSS yang kompleks. Video demo ini cuma 12KB. Mampatkan video dan sediakan gambar <code>poster</code>.</p><code>&lt;video autoplay muted loop playsinline poster="..."&gt;</code></div></article>
+</section>
+
+<!-- =========================================================
+     RUJUKAN: FORMAT & LIBRARY
+     ========================================================= -->
+<h2 class="big" id="format" style="margin-top:46px">Rujukan: Format Fail Animasi</h2>
+<div class="tw"><table>
+<tr><th>Format</th><th>Saiz</th><th>Lut sinar</th><th>GPU / beban</th><th>Bila guna</th></tr>
+<tr><td><b>GIF</b></td><td><span class="t r">Besar</span></td><td>Ya (kasar)</td><td>Rendah, tapi fail berat</td><td>Format lama dengan 256 warna. Elakkan; MP4 biasanya jauh lebih kecil.</td></tr>
+<tr><td><b>APNG</b></td><td><span class="t y">Sederhana</span></td><td>Ya (licin)</td><td>Rendah</td><td>PNG beranimasi, kualiti bagus untuk ikon kecil.</td></tr>
+<tr><td><b>WebP beranimasi</b></td><td><span class="t g">Kecil</span></td><td>Ya</td><td>Rendah</td><td>Pengganti GIF moden.</td></tr>
+<tr><td><b>AVIF beranimasi</b></td><td><span class="t g">Paling kecil</span></td><td>Ya</td><td>Sederhana (nyahkod)</td><td>Mampatan terbaik; sokongan masih berkembang.</td></tr>
+<tr><td><b>MP4 (H.264)</b></td><td><span class="t g">Kecil</span></td><td>Tidak</td><td>Rendah (decoder perkakasan)</td><td>Video latar dan demo produk.</td></tr>
+<tr><td><b>WebM (VP9/AV1)</b></td><td><span class="t g">Kecil</span></td><td>Ya (VP9)</td><td>Rendah–sederhana</td><td>Video dengan latar lut sinar.</td></tr>
+<tr><td><b>Lottie (.json / .lottie)</b></td><td><span class="t g">Kecil</span></td><td>Ya</td><td>Sederhana (CPU lukis vektor)</td><td>Animasi vektor dari After Effects. Perlukan pemain (library).</td></tr>
+<tr><td><b>Rive (.riv)</b></td><td><span class="t g">Kecil</span></td><td>Ya</td><td>Sederhana</td><td>Animasi vektor interaktif. Pemainnya agak besar.</td></tr>
+<tr><td><b>SVG beranimasi</b></td><td><span class="t g">Sangat kecil</span></td><td>Ya</td><td>Rendah</td><td>Ikon, logo dan ilustrasi ringkas.</td></tr>
+<tr><td><b>Sprite sheet</b></td><td><span class="t y">Sederhana</span></td><td>Ya</td><td>Rendah</td><td>Banyak frame dalam satu gambar + CSS <code>steps()</code>.</td></tr>
+<tr><td><b>glTF / GLB (3D)</b></td><td><span class="t r">Besar</span></td><td>—</td><td>Tinggi</td><td>Model 3D untuk Three.js atau Spline. Mampatkan dengan Draco.</td></tr>
+</table></div>
+
+<h2 class="big" id="library" style="margin-top:36px">Rujukan: Library Animasi Popular</h2>
+<p class="note" style="margin:-4px 0 10px">Saiz ialah anggaran kasar selepas mampatan, dan berubah ikut versi: <b>kecil</b> &lt;10KB, <b>sederhana</b> 10–60KB, <b>besar</b> &gt;100KB. GPU bergantung pada cara library itu digunakan.</p>
+<div class="tw"><table>
+<tr><th>Library</th><th>Guna untuk</th><th>Saiz</th><th>GPU biasa</th></tr>
+<tr><td><b>GSAP</b> (+ ScrollTrigger)</td><td>Timeline kompleks, animasi scroll, SVG morph. Standard laman "award".</td><td><span class="t y">Sederhana</span></td><td>Rendah–sederhana</td></tr>
+<tr><td><b>Motion</b> (Framer Motion)</td><td>Animasi React yang mudah (<code>whileHover</code>, <code>layout</code>). Ada versi JS biasa.</td><td><span class="t y">Sederhana</span></td><td>Rendah</td></tr>
+<tr><td><b>Anime.js</b></td><td>Library ringan serba boleh untuk CSS, SVG dan objek.</td><td><span class="t y">Sederhana</span></td><td>Rendah</td></tr>
+<tr><td><b>Animate.css</b></td><td>Koleksi animasi siap guna class.</td><td><span class="t g">Kecil</span></td><td>Rendah</td></tr>
+<tr><td><b>AOS</b></td><td>Animasi muncul masa scroll dengan atribut <code>data-aos</code>.</td><td><span class="t g">Kecil</span></td><td>Rendah</td></tr>
+<tr><td><b>Lenis</b></td><td>Smooth scroll yang licin.</td><td><span class="t g">Kecil</span></td><td>Rendah</td></tr>
+<tr><td><b>Locomotive Scroll</b></td><td>Smooth scroll + parallax.</td><td><span class="t y">Sederhana</span></td><td>Sederhana</td></tr>
+<tr><td><b>Barba.js</b> / <b>Swup</b></td><td>Peralihan halaman tanpa reload penuh.</td><td><span class="t g">Kecil</span></td><td>Rendah</td></tr>
+<tr><td><b>Swiper</b></td><td>Slider dan carousel lengkap dengan efek.</td><td><span class="t y">Sederhana</span></td><td>Rendah</td></tr>
+<tr><td><b>Typed.js</b></td><td>Efek mesin taip.</td><td><span class="t g">Kecil</span></td><td>Rendah</td></tr>
+<tr><td><b>SplitType</b> / Splitting.js</td><td>Pecah teks kepada huruf, perkataan atau baris.</td><td><span class="t g">Kecil</span></td><td>Rendah</td></tr>
+<tr><td><b>CountUp.js</b></td><td>Nombor kiraan naik.</td><td><span class="t g">Kecil</span></td><td>Rendah</td></tr>
+<tr><td><b>AutoAnimate</b></td><td>Animasi automatik bila senarai berubah.</td><td><span class="t g">Kecil</span></td><td>Rendah</td></tr>
+<tr><td><b>React Spring</b></td><td>Animasi fizik spring untuk React.</td><td><span class="t y">Sederhana</span></td><td>Rendah</td></tr>
+<tr><td><b>Mo.js</b></td><td>Letupan dan bentuk motion graphic.</td><td><span class="t y">Sederhana</span></td><td>Sederhana</td></tr>
+<tr><td><b>Lottie-web</b> / dotLottie</td><td>Pemain fail Lottie.</td><td><span class="t y">Sederhana</span></td><td>Sederhana</td></tr>
+<tr><td><b>Rive runtime</b></td><td>Pemain animasi Rive interaktif.</td><td><span class="t r">Besar</span></td><td>Sederhana</td></tr>
+<tr><td><b>tsParticles</b></td><td>Partikel, confetti, salji, bunga api.</td><td><span class="t y">Sederhana</span></td><td>Sederhana–tinggi</td></tr>
+<tr><td><b>Matter.js</b></td><td>Fizik 2D: jatuh, lantun, berlanggar.</td><td><span class="t y">Sederhana</span></td><td>Sederhana (CPU)</td></tr>
+<tr><td><b>PixiJS</b></td><td>Grafik 2D laju dengan WebGL; game dan efek berat.</td><td><span class="t r">Besar</span></td><td>Tinggi</td></tr>
+<tr><td><b>Three.js</b></td><td>3D penuh: model, cahaya, kamera.</td><td><span class="t r">Besar</span></td><td>Tinggi</td></tr>
+<tr><td><b>Vanta.js</b></td><td>Latar 3D siap (ombak, awan). Perlukan Three.js.</td><td><span class="t r">Besar</span></td><td>Tinggi</td></tr>
+<tr><td><b>Spline</b> runtime</td><td>Adegan 3D dari app Spline.</td><td><span class="t r">Besar</span></td><td>Tinggi</td></tr>
+<tr><td><b>Theatre.js</b></td><td>Editor timeline visual untuk animasi kompleks.</td><td><span class="t r">Besar</span></td><td>Bergantung</td></tr>
+</table></div>
+<p class="note">Petua: kebanyakan website cuma perlukan CSS. Tambah library hanya bila efek memang tak boleh dibuat tanpanya, dan muatkan pada halaman yang memerlukannya sahaja.</p>
+
+<footer>Katalog Efek &amp; Animasi HTML · Tiada library luar · Semua demo dijeda bila tak kelihatan</footer>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/demos.js"></script>
+</body>
+</html>
