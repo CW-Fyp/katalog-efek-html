@@ -1,0 +1,19 @@
+{
+  "name": "Katalog Efek & Animasi HTML",
+  "short_name": "Katalog Efek",
+  "description": "158 efek dan animasi web dengan demo hidup, ikut kategori, dengan tapisan beban dan GPU.",
+  "lang": "ms",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f4f1",
+  "theme_color": "#6d4aff",
+  "categories": ["education", "developer", "design"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

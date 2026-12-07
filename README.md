@@ -9,6 +9,15 @@ Katalog 158 efek dan animasi web dalam 16 kategori. Setiap efek ada demo hidup, 
 
 Boleh ditapis ikut beban, GPU dan kategori. Tiada library luar dan tiada proses build: HTML, CSS dan JavaScript biasa.
 
+## Install ke telefon (PWA)
+
+Laman ini ialah PWA: boleh dipasang ke skrin utama telefon tanpa APK, dan boleh dibuka tanpa internet selepas kali pertama.
+
+- **Android (Chrome):** buka laman → menu ⋮ → **Tambah ke skrin utama / Install app**.
+- **iPhone (Safari):** buka laman → butang Kongsi → **Add to Home Screen**.
+
+Bila fail dikemas kini, naikkan `VERSION` dalam `sw.js` supaya telefon ambil versi baru.
+
 ## Jalankan secara lokal
 
 Buka `index.html` terus dalam browser, atau:
@@ -34,6 +43,9 @@ css/demos.css     Gaya setiap demo efek
 js/main.js        Label, senarai kategori, tapisan, jeda animasi di luar skrin
 js/demos.js       Logik demo interaktif (canvas, WebGL, kursor, scroll, UI)
 assets/           Video demo kecil (12KB)
+manifest.webmanifest  Maklumat PWA (nama, ikon, warna)
+sw.js             Service worker (cache offline)
+icons/            Ikon app 192/512/maskable/apple/favicon
 ```
 
 ## Tambah efek baru
