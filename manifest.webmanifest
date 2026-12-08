@@ -1,7 +1,7 @@
 {
-  "name": "Katalog Efek & Animasi HTML",
-  "short_name": "Katalog Efek",
-  "description": "158 efek dan animasi web dengan demo hidup, ikut kategori, dengan tapisan beban dan GPU.",
+  "name": "Katalog Web — Efek, Reka Bentuk, Teknologi & Templat",
+  "short_name": "Katalog Web",
+  "description": "183 efek & animasi, gaya reka bentuk, 62 teknologi web dan 17 templat website, dengan demo hidup.",
   "lang": "ms",
   "id": "./",
   "start_url": "./",
@@ -15,5 +15,11 @@
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Efek & Animasi", "url": "efek.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Reka Bentuk", "url": "reka-bentuk.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Teknologi", "url": "teknologi.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Templat", "url": "templat.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

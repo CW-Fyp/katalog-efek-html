@@ -1,13 +1,15 @@
-# Katalog Efek & Animasi HTML
+# Katalog Web — Efek, Reka Bentuk, Teknologi & Templat
 
-Katalog 158 efek dan animasi web dalam 16 kategori. Setiap efek ada demo hidup, penerangan dalam Bahasa Melayu, contoh kod dan label prestasi:
+Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://cw-fyp.github.io/katalog-efek-html/
 
-- **Beban**: Ringan / Sederhana / Berat
-- **GPU**: Rendah / Sederhana / Tinggi
-- **Kerja browser**: Layout / Paint / Composite / JS
-- **Perlu JS** atau **CSS/HTML sahaja**, dan label **Baru** untuk ciri yang sokongan browsernya belum penuh
+| Page | Isi |
+|---|---|
+| `efek.html` | 183 efek & animasi dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori |
+| `reka-bentuk.html` | 20 gaya reka bentuk, 16 palet warna, 11 pasangan font, 12 corak susun atur |
+| `teknologi.html` | 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…) + perbandingan + stack disyorkan |
+| `templat.html` | 17 templat website satu-fail dalam 7 kategori (folder `templates/`) |
 
-Boleh ditapis ikut beban, GPU dan kategori. Tiada library luar dan tiada proses build: HTML, CSS dan JavaScript biasa.
+Tiada library luar dan tiada proses build: HTML, CSS dan JavaScript biasa.
 
 ## Install ke telefon (PWA)
 
@@ -37,7 +39,14 @@ python3 -m http.server 8000
 ## Struktur
 
 ```
-index.html        Semua kategori dan efek (setiap efek = <article class="fx">)
+index.html        Hub utama
+efek.html         Katalog efek (setiap efek = <article class="fx">)
+reka-bentuk.html  Gaya, palet, font, corak layout (data: js/design.js)
+teknologi.html    Katalog teknologi (data: js/tech.js)
+templat.html      Galeri templat (thumbnail: templates/thumbs/)
+templates/        17 templat website, satu fail setiap satu
+css/site.css      Nav kongsi + komponen page baru
+js/site.js        Nav kongsi, butang salin, service worker
 css/main.css      Gaya katalog: header, senarai kategori, tapisan, kad
 css/demos.css     Gaya setiap demo efek
 js/main.js        Label, senarai kategori, tapisan, jeda animasi di luar skrin

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konvensyen Digital 2027 — Acara &amp; Persidangan (Templat)</title>
+<style>
+:root{--bg:#0e0b1f;--card:#18142e;--line:#2c2650;--ink:#f1efff;--mut:#a39fc4;--a:#7c5cff;--b:#ff6b9d;--c:#2ee6c5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+nav b{font-size:18px}nav b span{color:var(--c)}
+nav ul{display:flex;gap:24px;list-style:none;font-size:14px;color:var(--mut)}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
+.btn.o{border:1px solid var(--line)}
+.hero{position:relative;text-align:center;padding:70px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 0,rgba(124,92,255,.35),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 80px);pointer-events:none}
+.hero .in{position:relative}
+.date{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mut)}
+.date i{width:8px;height:8px;border-radius:50%;background:var(--c);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.3}}
+.hero h1{font-size:clamp(42px,8vw,96px);line-height:.95;letter-spacing:-.04em;margin:18px 0}
+.hero h1 span{background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gp 5s linear infinite}
+@keyframes gp{to{background-position:200% 0}}
+.hero p{color:var(--mut);max-width:560px;margin:0 auto 26px;font-size:17px}
+.cd{display:flex;justify-content:center;gap:12px;margin:34px 0 30px}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:16px;width:92px;padding:14px 0}
+.cd b{display:block;font-size:36px;font-variant-numeric:tabular-nums;line-height:1}
+.cd small{color:var(--mut);font-size:12px}
+section{padding:70px 0}
+.kick{color:var(--c);font-weight:700;font-size:13px;letter-spacing:.14em}
+h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.02em;margin:6px 0 26px}
+.spk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center;transition:transform .3s,border-color .3s}
+.sp:hover{transform:translateY(-6px);border-color:var(--a)}
+.sp .av{width:96px;height:96px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;font-size:42px;position:relative}
+.sp .av::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed var(--a);opacity:0;transition:opacity .3s;animation:sp 8s linear infinite}
+.sp:hover .av::after{opacity:1}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sp b{display:block}.sp small{color:var(--mut);font-size:13px}
+.days{display:flex;gap:8px;margin-bottom:18px}
+.days button{font:600 14px system-ui;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:12px;cursor:pointer}
+.days button.on{background:var(--a);border-color:var(--a)}
+.sch{display:grid;gap:10px}
+.ses{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateX(-12px)}}
+.ses time{font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
+.ses b{display:block}.ses small{color:var(--mut)}
+.ses .tg{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(124,92,255,.2);color:#c4b5ff;white-space:nowrap}
+.tix{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;position:relative}
+.tk.hot{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--a),var(--b)) border-box;transform:scale(1.03)}
+.tk .rb{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--b);font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px}
+.tk h3{font-size:18px}.tk .pr{font-size:40px;font-weight:900;letter-spacing:-.03em}.tk .pr small{font-size:14px;color:var(--mut);font-weight:500}
+.tk ul{list-style:none;color:var(--mut);font-size:14px;display:grid;gap:6px;flex:1}
+.tk li::before{content:"✓ ";color:var(--c)}
+.tk .btn{text-align:center}
+.venue{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.map{aspect-ratio:4/3;border-radius:22px;background:linear-gradient(135deg,#1c1840,#0e0b1f);border:1px solid var(--line);position:relative;overflow:hidden}
+.map::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,transparent 0 40px,rgba(255,255,255,.04) 40px 42px),repeating-linear-gradient(-55deg,transparent 0 60px,rgba(255,255,255,.04) 60px 62px)}
+.pin{position:absolute;left:52%;top:44%;font-size:40px;animation:bo 1.6s ease-in-out infinite}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;width:30px;height:8px;margin-left:-15px;border-radius:50%;background:rgba(46,230,197,.4)}
+@keyframes bo{50%{transform:translateY(-10px)}}
+.venue ul{list-style:none;display:grid;gap:12px;color:var(--mut)}
+.venue li b{color:var(--ink)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:40px 0}
+@media (max-width:860px){nav ul{display:none}.spk{grid-template-columns:1fr 1fr}.tix,.venue{grid-template-columns:1fr}.tk.hot{transform:none}.ses{grid-template-columns:70px 1fr}.ses .tg{display:none}.cd div{width:72px}.cd b{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>KD<span>27</span></b><ul><li><a href="#penceramah">Penceramah</a></li><li><a href="#jadual">Jadual</a></li><li><a href="#tiket">Tiket</a></li><li><a href="#lokasi">Lokasi</a></li></ul><a class="btn p" href="#tiket">Beli tiket</a></div></nav>
+<header class="hero"><div class="in w"><span class="date"><i></i>14–15 Mac 2027 · Kuala Lumpur</span><h1>Konvensyen<br><span>Digital 2027</span></h1><p>Dua hari, 30 penceramah, 1,500 pembina produk, pereka dan usahawan. AI, web, reka bentuk dan bisnes digital.</p>
+<div class="cd" id="cd"><div><b>00</b><small>Hari</small></div><div><b>00</b><small>Jam</small></div><div><b>00</b><small>Minit</small></div><div><b>00</b><small>Saat</small></div></div>
+<a class="btn p" href="#tiket">Dapatkan tiket →</a> <a class="btn o" href="#jadual">Lihat jadual</a></div></header>
+
+<section id="penceramah" class="w"><span class="kick">PENCERAMAH</span><h2>Belajar dari yang dah buat</h2>
+<div class="spk"><div class="sp"><div class="av" style="background:#2d2163">👩🏽‍💻</div><b>Dr. Aisyah Rahim</b><small>Ketua AI, Syarikat Rekaan</small></div><div class="sp"><div class="av" style="background:#3a1f3f">👨🏻‍🎨</div><b>Daniel Wong</b><small>Pengarah Reka Bentuk</small></div><div class="sp"><div class="av" style="background:#163a3a">👨🏾‍💼</div><b>Ravi Kumar</b><small>Pengasas Startup Fintech</small></div><div class="sp"><div class="av" style="background:#3a2d16">👩🏻‍🔬</div><b>Mei Ling Tan</b><small>Penyelidik Data</small></div></div></section>
+
+<section id="jadual" class="w"><span class="kick">JADUAL</span><h2>Agenda</h2><div class="days" id="days"><button class="on" data-d="0">Hari 1 · 14 Mac</button><button data-d="1">Hari 2 · 15 Mac</button></div><div class="sch" id="sch"></div></section>
+
+<section id="tiket" class="w"><span class="kick">TIKET</span><h2>Pilih pas anda</h2>
+<div class="tix"><div class="tk"><h3>Pelajar</h3><div class="pr">RM 99 <small>/ 2 hari</small></div><ul><li>Semua ceramah utama</li><li>Rakaman sesi</li><li>Sijil penyertaan</li></ul><a class="btn o" href="#">Pilih</a></div><div class="tk hot"><span class="rb">PALING LARIS</span><h3>Standard</h3><div class="pr">RM 299 <small>/ 2 hari</small></div><ul><li>Semua ceramah &amp; bengkel</li><li>Makan tengah hari</li><li>Sesi networking</li><li>Rakaman sesi</li></ul><a class="btn p" href="#">Pilih</a></div><div class="tk"><h3>VIP</h3><div class="pr">RM 799 <small>/ 2 hari</small></div><ul><li>Semua dalam Standard</li><li>Tempat duduk depan</li><li>Makan malam bersama penceramah</li></ul><a class="btn o" href="#">Pilih</a></div></div></section>
+
+<section id="lokasi" class="w"><span class="kick">LOKASI</span><h2>Jumpa di sana</h2><div class="venue"><div class="map"><span class="pin">📍</span></div><ul><li><b>Dewan Konvensyen Contoh</b><br>Jalan Contoh 1, 50000 Kuala Lumpur</li><li><b>🚆 Pengangkutan awam</b><br>5 minit berjalan dari stesen LRT</li><li><b>🅿️ Parkir</b><br>1,200 petak, RM 5 sehari</li><li><b>🏨 Hotel rakan</b><br>Diskaun 20% untuk pemegang tiket</li></ul></div></section>
+<footer>© 2027 Konvensyen Digital (acara rekaan) · Templat Acara</footer>
+<script>
+const target=new Date('2027-03-14T09:00:00+08:00').getTime(),cd=[...document.querySelectorAll('#cd b')];
+function tick(){let s=Math.max(0,(target-Date.now())/1000|0);const v=[s/86400|0,(s%86400)/3600|0,(s%3600)/60|0,s%60];v.forEach((n,i)=>cd[i].textContent=String(n).padStart(2,'0'))}tick();setInterval(tick,1000);
+const S=[[['09:00','Pendaftaran & kopi','Lobi utama','Umum'],['10:00','Ucaptama: Masa depan web dengan AI','Dr. Aisyah Rahim','Ucaptama'],['11:30','Reka bentuk yang menjual','Daniel Wong','Reka Bentuk'],['14:00','Bengkel: Bina PWA dalam 90 minit','Dewan B','Bengkel'],['16:30','Panel: Startup tempatan ke serantau','Ravi Kumar & rakan','Panel']],
+[['09:30','Data untuk PKS tanpa pening','Mei Ling Tan','Data'],['11:00','Bengkel: Automasi dengan AI','Dewan B','Bengkel'],['14:00','Pitch: 10 startup, 5 minit setiap satu','Pentas utama','Pertandingan'],['17:00','Penutup & cabutan bertuah','Pentas utama','Umum']]];
+const sch=document.getElementById('sch');
+function show(d){sch.innerHTML=S[d].map((x,i)=>`<div class="ses" style="animation-delay:${i*.06}s"><time>${x[0]}</time><div><b>${x[1]}</b><small>${x[2]}</small></div><span class="tg">${x[3]}</span></div>`).join('')}
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#days button').forEach(x=>x.classList.toggle('on',x===b));show(+b.dataset.d)});show(0);
+</script>
+</body>
+</html>

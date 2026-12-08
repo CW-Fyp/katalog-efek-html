@@ -1,37 +1,42 @@
-# CLAUDE.md — Katalog Efek & Animasi HTML
+# CLAUDE.md — Katalog Web (Efek, Reka Bentuk, Teknologi & Templat)
 
 ## Ringkasan
-Laman statik (GitHub Pages) yang mengumpulkan 158 efek/animasi web dalam 16 kategori, dengan demo hidup, penerangan Bahasa Melayu, dan tapisan ikut **beban**, **GPU** dan **kategori**. Tiada library, tiada build step.
+Laman statik berbilang page (GitHub Pages + PWA) sebagai katalog peribadi untuk bina website:
+- **Efek & Animasi** — 183 efek dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori.
+- **Reka Bentuk** — 20 gaya visual (pratonton hidup), 16 palet warna, 11 pasangan font, 12 corak susun atur, 8 prinsip.
+- **Teknologi** — 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…), tapis ikut jenis & cPanel, perbandingan "butang sama 6 cara", 8 stack disyorkan.
+- **Templat** — 17 templat satu-fail dalam 7 kategori, dengan thumbnail dan tapisan.
+Tiada library, tiada build step. Bahasa Melayu.
 
 - Repo: `CW-Fyp/katalog-efek-html` (branch `main`)
-- Pages (bila dihidupkan): `https://cw-fyp.github.io/katalog-efek-html/`
+- Live: `https://cw-fyp.github.io/katalog-efek-html/`
 
 ## Struktur fail
-- `index.html` — semua `<section class="cat">` (16 kategori). Setiap kategori ada blok `.ciri` (6 ciri: Apa, Bila guna, Kerja browser, GPU biasa, Perlu JS?, Sokongan). Setiap efek ialah `<article class="fx">` dengan `data-b` (g/y/r), `data-g` (1/2/3), `data-k` (kerja browser), `data-js`, `data-new`. Di hujung ada jadual rujukan Format Fail dan Library.
-- `css/main.css` — UI katalog (header, kad kategori, bar tapisan sticky, kad efek, mobile).
-- `css/demos.css` — gaya demo, dikelaskan ikut kategori (t*, k*, d*, m*, s*, x*, sc*, u*, c*, n*, v*, md*).
-- `js/main.js` — jana label dari `data-*`, statistik, senarai kategori, dropdown, tapisan, `IntersectionObserver` untuk jeda animasi luar skrin, `window.isShown(el)`.
-- `js/demos.js` — semua demo interaktif; gelung canvas/WebGL guna `canvasLoop()` dan berhenti bila `isShown()` false.
-- `assets/demo-loop.mp4` — video gradient 12KB untuk demo latar video.
-- `manifest.webmanifest` — maklumat PWA (nama, ikon, `display: standalone`, warna). Semua laluan relatif (`./`) supaya berfungsi di subfolder GitHub Pages.
-- `sw.js` — service worker: cache 13 fail app untuk guna offline. Halaman = network-first, fail lain = cache-first + kemas kini di belakang.
-- `icons/` — ikon 192, 512, maskable 512, apple-touch-icon 180, favicon 32.
+- `index.html` — hub (pautan ke 4 page).
+- `efek.html` — katalog efek (dulu `index.html`). `<section class="cat">` + blok `.ciri`; setiap efek `<article class="fx" data-b data-g data-k data-js data-new>`.
+- `reka-bentuk.html` — gaya (HTML statik `.st`), palet/font/layout dijana dari data dalam `js/design.js`.
+- `teknologi.html` — data teknologi & perbandingan dalam `js/tech.js`.
+- `templat.html` — data templat (senarai `T`) dalam skrip inline; thumbnail di `templates/thumbs/*.jpg` (640×400).
+- `templates/*.html` — 17 templat berdiri sendiri. 6 asal dari folder `D:\Claude Try pages\katalog-ui-demo` (nama pengguna ditukar ke "Aina"); `portfolio-sinematik.html` dari portfolio sebenar pengguna dengan SEMUA maklumat peribadi diganti rekaan ("Nadia Hanis", Teknika Industri, dll.).
+- `css/main.css` (UI katalog efek), `css/demos.css` (gaya demo efek), `css/site.css` (nav kongsi + komponen page baru), `css/design.css`.
+- `js/site.js` — nav atas kongsi (disuntik), butang Salin, daftar service worker. Semua page muat fail ini.
+- `js/main.js`, `js/demos.js` — logik katalog efek & demo.
+- `manifest.webmanifest` (dengan shortcuts ke 4 page), `sw.js`, `icons/`, `assets/demo-loop.mp4`.
 
 ## Keputusan penting
-- HTML/CSS/JS biasa sahaja supaya ringan dan mudah dihos di Pages.
-- Label dijana JS dari atribut, supaya tambah efek = salin satu `<article>`.
-- Demo hover juga boleh diketik (class `.on`) supaya berfungsi di telefon.
-- Semua animasi CSS dijeda (`.off`) dan gelung rAF berhenti bila kad tak kelihatan.
-- Hormat `prefers-reduced-motion`.
-- Bar tapisan di mobile jadi satu baris boleh geser; kiraan dipapar melalui `data-count`.
-- PWA: boleh install ke skrin telefon tanpa APK. **Setiap kali fail berubah, naikkan `VERSION` dalam `sw.js`** (cth. `katalog-v2`) dan tambah fail baru ke senarai `FILES`.
+- Templat = satu fail HTML setiap satu supaya mudah disalin/dimuat naik ke cPanel. Jenama & data rekaan.
+- Efek templat ringan sahaja (transform/opacity); kecuali portfolio-sinematik (karusel 3D dll., masih tanpa blur).
+- Page Reka Bentuk muat Google Fonts untuk pratonton font (offline → font sistem).
+- Service worker v2: halaman network-first (dicache ikut URL), fail lain cache-first; templat/thumbnail dicache bila dibuka. **Naikkan `VERSION` dalam `sw.js` setiap kali kemas kini.**
+- Nav atas dijana oleh `js/site.js` — tambah page baru di senarai `pages` dalam fail itu.
 
 ## Status
-- v1.1: ditambah PWA (manifest, service worker offline, ikon). Diuji: SW aktif dalam subfolder, 13 fail dicache, page penuh dimuat semasa offline, tiada error.
-- v1 siap: 158 efek (105 ringan, 43 sederhana, 10 berat; 8 GPU tinggi). Diuji dengan Playwright (desktop 1200px & mobile 390px), tiada error JS.
+- v2 (2026-12-09): susun semula berbilang page; +25 efek (Layout, Tema, Borang, Navigasi); page Reka Bentuk, Teknologi, Templat; 11 templat baru. Diuji Playwright desktop 1280 & mobile 390: 0 error JS, tiada limpahan mendatar, semua 5 page dibuka offline.
+- v1.1: PWA. v1: 158 efek.
 
 ## Isu tertunggak / nota
-- Efek berlabel **Baru** (scroll-driven, View Transitions, @starting-style, interpolate-size, anchor positioning, animasi dialog/popover) paling lancar di Chrome/Edge; browser lain mungkin papar tanpa animasi.
-- Saiz library dalam jadual ialah anggaran kasar (kecil/sederhana/besar).
-- Efek kursor tiada kesan di telefon (tiada tetikus).
-- GitHub Pages perlu dihidupkan secara manual di Settings → Pages.
+- Efek label **Baru** paling lancar di Chrome/Edge.
+- Status cPanel dalam page Teknologi ialah panduan umum.
+- Saiz library dalam jadual ialah anggaran kasar.
+- portfolio-sinematik: gambar hero ialah siluet SVG; muzik perlukan fail `audio/music.mp3` sendiri.
+- Templat: borang & butang hanya demo (tiada backend).

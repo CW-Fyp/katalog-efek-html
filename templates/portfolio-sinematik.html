@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Templat dari portfolio sebenar; semua nama, tempat, pautan dan pencapaian telah diganti dengan maklumat rekaan. -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadia Hanis · Portfolio Sinematik (Templat)</title>
+<meta name="description" content="Templat portfolio sinematik. Nama dan maklumat dalam halaman ini adalah rekaan.">
+<meta property="og:title" content="Nadia Hanis · Portfolio">
+<meta property="og:description" content="Templat portfolio. Maklumat rekaan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23c1123a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3ENH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<noscript><style>.loader{display:none}body.loading{overflow:auto}body:not(.ready) *{opacity:1!important;translate:none!important}</style></noscript>
+<style>
+/* =====================================================
+   TEMPLAT PORTFOLIO SINEMATIK (maklumat rekaan)
+   HTML sahaja. Tiada PHP, tiada pangkalan data.
+   Ganti: gambar hero (src .hero-img), img/portrait.jpg, dan letak muzik anda di audio/music.mp3
+   ===================================================== */
+:root{
+  --red:#c1123a; --red2:#e0194a; --ink:#070707; --paper:#f8f8f6;
+  --pad:clamp(18px,3.2vw,48px);
+  --rad:clamp(28px,6vw,90px);
+  --display:'Bebas Neue','Anton','Oswald','Roboto Condensed','Liberation Sans Narrow','Arial Narrow',Impact,sans-serif;
+  --ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hp:0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#fff;font-family:var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased;line-height:1.4}
+body.loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+
+/* ---------- LOADER + PINTU MASUK ---------- */
+.loader{position:fixed;inset:0;z-index:200;background:#050505;display:grid;place-content:center;justify-items:center;gap:clamp(26px,5vh,46px);border-radius:0 0 50% 50%/0 0 14vh 14vh;transition:translate 1s cubic-bezier(.76,0,.24,1)}
+.loader.out{translate:0 -108%}
+.lt{display:flex;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(32px,7.4vw,100px);letter-spacing:.04em;color:#fff;white-space:pre}
+.lt span{display:inline-block;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));animation:lIn 1.1s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*70ms)}
+.gate{display:grid;justify-items:center;gap:14px;opacity:0;animation:fadeUp .9s cubic-bezier(.2,.9,.2,1) 1.7s forwards}
+.gbtn{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6);padding:8px 10px;transition:color .3s}
+.gbtn:hover{color:#fff}
+.gbtn.main{font-family:var(--display);font-size:22px;letter-spacing:.06em;color:#fff;padding:14px 34px 12px;border-radius:999px;background:var(--red);box-shadow:0 14px 40px -10px rgba(193,18,58,.8);transition:background .35s,scale .35s cubic-bezier(.2,.9,.2,1.4)}
+.gbtn.main:hover{background:var(--red2);scale:1.06}
+.lbar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--red);transform-origin:left;scale:0 1;animation:lbar 1.9s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes lIn{60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes lbar{to{scale:1 1}}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px var(--pad);color:#fff;--inv:#070707;transition:color .5s}
+.nav.on-light{color:#0b0b0b;--inv:#fff}
+.nav.menu-open{color:#fff;--inv:var(--red)}
+.nav::before,.nav::after{content:"";position:absolute;inset:0 0 -26px 0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s}
+.nav::before{background:linear-gradient(#f8f8f6 62%,rgba(248,248,246,0))}
+.nav::after{background:linear-gradient(#070707 55%,rgba(7,7,7,0))}
+.nav.on-light::before{opacity:1}
+.nav.scrolled:not(.on-light):not(.menu-open)::after{opacity:1}
+.nav.menu-open::before{opacity:0}
+.nav.menu-open .logo i{color:#fff}
+.logo{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:.02em;display:inline-flex;align-items:baseline}
+.logo i{font-style:normal;color:var(--red)}
+.links{position:relative;display:flex;gap:clamp(12px,2vw,34px);font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;padding-bottom:16px}
+.links a{opacity:.62;transition:opacity .3s}
+.links a:hover,.links a.active{opacity:1}
+.links .dot{position:absolute;left:0;bottom:2px;width:5px;height:5px;border-radius:50%;background:var(--red);transition:translate .6s cubic-bezier(.2,.9,.2,1)}
+.tools{justify-self:end;display:flex;gap:10px}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .35s,background .35s}
+.ibtn:hover{transform:scale(1.1);background:rgba(127,127,127,.25)}
+.bars{display:flex;align-items:flex-end;gap:2.5px;height:14px}
+.bars i{width:2.5px;height:4px;background:currentColor;border-radius:1px}
+.playing .bars i{animation:eq .9s ease-in-out infinite}
+.playing .bars i:nth-child(2){animation-delay:-.3s}.playing .bars i:nth-child(3){animation-delay:-.6s}.playing .bars i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.mbtn{background:currentColor;border-color:transparent;position:relative}
+.mbtn:hover{background:currentColor}
+.mbtn span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--inv);transition:transform .5s cubic-bezier(.2,.9,.2,1),top .5s}
+.mbtn span:nth-child(1){top:15px}.mbtn span:nth-child(2){top:22px}
+.nav.menu-open .mbtn span:nth-child(1){top:19px;transform:rotate(45deg)}
+.nav.menu-open .mbtn span:nth-child(2){top:19px;transform:rotate(-45deg)}
+
+/* ---------- MENU ---------- */
+.menu{position:fixed;inset:0;z-index:90;background:var(--red);color:#fff;display:grid;place-content:center;clip-path:circle(0 at calc(100% - 48px) 42px);transition:clip-path .9s cubic-bezier(.76,0,.24,1),visibility 0s .9s;visibility:hidden}
+.menu.open{clip-path:circle(150% at calc(100% - 48px) 42px);visibility:visible;transition:clip-path .9s cubic-bezier(.76,0,.24,1)}
+.menu nav{display:grid;padding:0 var(--pad)}
+.menu p{padding:0 var(--pad)}
+.menu a{font-family:var(--display);font-size:clamp(46px,min(10vw,11vh),118px);line-height:.95;opacity:0;translate:0 40px;transition:opacity .6s,translate .6s cubic-bezier(.2,.9,.2,1),color .3s}
+.menu.open a{opacity:1;translate:0 0}
+.menu.open a:nth-child(1){transition-delay:.35s}.menu.open a:nth-child(2){transition-delay:.42s}.menu.open a:nth-child(3){transition-delay:.49s}.menu.open a:nth-child(4){transition-delay:.56s}.menu.open a:nth-child(5){transition-delay:.63s}.menu.open a:nth-child(6){transition-delay:.7s}.menu.open a:nth-child(7){transition-delay:.77s}
+.menu a:hover{color:#0b0b0b}
+.menu p{margin-top:24px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+
+/* ---------- COMMON ---------- */
+.dark{background:var(--ink);color:#fff}
+.light{background:var(--paper);color:#0b0b0b;position:relative}
+.ic{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--red);position:relative;flex:none}
+.ic::after{content:"";position:absolute;inset:4.5px;border-radius:50%;background:#fff}
+.kick{display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.3em;font-weight:500;text-transform:uppercase}
+.count{width:34px;height:34px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-family:var(--display);font-size:15px;letter-spacing:.04em;flex:none}
+.rings{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.rings i{position:absolute;left:50%;top:48%;border-radius:50%;border:1px solid rgba(255,255,255,.07);translate:-50% -50%}
+.rings i:nth-child(1){width:min(125vh,82vw);aspect-ratio:1}
+.rings i:nth-child(2){width:min(82vh,56vw);aspect-ratio:1}
+.rings::before,.rings::after{content:"";position:absolute;background:rgba(255,255,255,.055)}
+.rings::before{left:0;right:0;top:48%;height:1px}
+.rings::after{top:0;bottom:0;left:50%;width:1px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:max(100svh,700px);padding:100px var(--pad) var(--pad);display:flex;flex-direction:column;overflow:hidden}
+.meta{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span,.release{font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.tags span{padding:3px 10px 1px;border:1px solid rgba(255,255,255,.55);border-radius:99px}
+.cast{position:relative;z-index:5;display:flex;justify-content:space-between;gap:clamp(14px,2.4vw,40px);margin-top:clamp(26px,8vh,84px);font-family:var(--display);font-size:clamp(17px,2vw,32px);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transform:translateY(calc(var(--hp)*-90px));opacity:calc(1 - var(--hp)*1.5)}
+.cast li{transition:color .3s,translate .3s}
+.cast li:hover{color:var(--red2);translate:0 -4px}
+.cast .gap{flex:1 1 18vw;max-width:26vw}
+.titlewrap{position:relative;display:flex;justify-content:center;align-items:center;margin-top:clamp(0px,1.2vh,12px);padding-right:calc(clamp(14px,1.6vw,22px) + 14px);transform:translateY(calc(var(--hp)*-50px))}
+.disc{position:absolute;left:50%;top:50%;height:clamp(300px,58vh,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#e0194a,var(--red) 55%,#860a27);translate:-50% -50%;transform:scale(calc(1 + var(--hp)*.3));z-index:1;box-shadow:0 0 120px rgba(193,18,58,.35)}
+.title{position:relative;z-index:2;font-family:var(--display);font-weight:400;line-height:.84;white-space:nowrap;display:inline-block;overflow:hidden;padding:.035em 0 .012em;letter-spacing:-.005em;text-transform:uppercase}
+.title .ch{display:inline-block}
+.title .sp{display:inline-block;width:1.05em}
+.year{position:absolute;right:0;top:50%;translate:0 -50%;writing-mode:vertical-rl;font-family:var(--display);font-size:clamp(14px,1.6vw,22px);letter-spacing:.08em;z-index:3}
+.hero-img{position:absolute;left:50%;bottom:0;height:74%;width:auto;max-width:none;z-index:3;pointer-events:none;transform:translate(-50%,calc(var(--hp)*-140px));-webkit-mask-image:linear-gradient(#000 80%,transparent 98%);mask-image:linear-gradient(#000 80%,transparent 98%)}
+.ribbon{position:relative;z-index:4;margin:auto calc(var(--pad)*-1 - 4vw) 0;height:clamp(34px,5.2vh,52px);background:#0d0d0d;border-block:2px dashed rgba(255,255,255,.35);display:flex;align-items:center;overflow:hidden;transform:rotate(calc(var(--hp)*-3.4deg)) translateY(calc(var(--hp)*-34px));box-shadow:0 6px 30px rgba(193,18,58,calc(var(--hp)*.4))}
+.ribbon::before{content:"";position:absolute;inset:0;background:var(--red);opacity:min(1,calc(var(--hp)*2.2))}
+.track{position:relative;display:flex;width:max-content;animation:mq 26s linear infinite;font-family:var(--display);font-size:clamp(17px,2.2vh,22px);letter-spacing:.14em;white-space:nowrap;color:rgb(255 255 255 / calc(.5 + var(--hp)*.5))}
+.track span{padding-right:.8em}
+.hero-bottom{position:relative;z-index:5;margin-top:clamp(18px,3.5vh,36px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.story{max-width:320px}
+.story .kick{margin-bottom:10px;color:rgba(255,255,255,.85)}
+.story p{font-size:11px;line-height:1.6;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:.02em}
+.hb-right{display:flex;align-items:center;gap:clamp(18px,3vw,44px)}
+.book{display:inline-flex;align-items:center;gap:12px;padding:13px 28px 11px;border:1px solid rgba(255,255,255,.7);border-radius:999px;font-family:var(--display);font-size:22px;letter-spacing:.05em;transition:background .4s,color .4s,border-color .4s}
+.book svg{transition:rotate .4s}
+.book:hover{background:#fff;color:#000;border-color:#fff}
+.book:hover svg{rotate:45deg}
+.badge-wrap{display:flex;align-items:center}
+.badge-wrap .count{margin-right:-13px;background:var(--ink);z-index:2}
+.badge{position:relative;width:92px;height:92px;border-radius:50%}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite;fill:#fff;font-family:var(--display);font-size:12.5px;letter-spacing:.13em}
+.badge .core{position:absolute;inset:16px;border-radius:50%;background:conic-gradient(from 200deg,#860a27,#e0194a,#141414,#860a27);display:grid;place-items:center;font-family:var(--display);font-size:24px;font-style:italic;rotate:-12deg;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+
+/* ---------- ABOUT (dark, bawah melengkung) ---------- */
+.details{position:relative;z-index:3;padding:clamp(70px,12vh,120px) var(--pad) clamp(110px,17vh,170px);border-radius:0 0 var(--rad) var(--rad);box-shadow:0 3px 0 #c2185b,0 12px 50px -8px rgba(214,36,92,.55)}
+.d-grid{position:relative;display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"prod stats quote" "lead lead lead" "idx . soc";gap:clamp(36px,8vh,84px) 4vw;align-items:start}
+.prod{grid-area:prod}
+.prod .kick{margin-bottom:16px}
+.studio{display:inline-block;background:var(--red);font-family:var(--display);font-size:clamp(22px,2.4vw,34px);line-height:.92;letter-spacing:.03em;padding:7px 12px 5px;border-radius:3px;text-transform:uppercase;box-shadow:0 0 0 2px rgba(255,255,255,.9) inset}
+.prod p{margin-top:14px;font-size:11px;line-height:1.6;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.7);max-width:260px}
+.stats3{grid-area:stats;display:flex;gap:clamp(12px,1.8vw,26px);align-items:center;justify-content:center}
+.circ{width:clamp(86px,9vw,128px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;font-family:var(--display);rotate:-7deg;transition:rotate .5s,scale .5s cubic-bezier(.2,.9,.2,1.4);animation:floaty 6s ease-in-out infinite;cursor:default}
+.circ:nth-child(2){rotate:4deg;animation-delay:-2s}
+.circ:nth-child(3){rotate:-3deg;animation-delay:-4s}
+.circ small{font-size:clamp(10px,1vw,14px);letter-spacing:.06em;opacity:.78;font-style:italic;line-height:1}
+.circ b{font-weight:400;font-size:clamp(28px,3.4vw,48px);line-height:.95;font-style:italic;white-space:nowrap}
+.circ.w{background:#fff;color:#000}
+.circ.r{background:var(--red)}
+.circ.k{background:#161616;border:1px solid #2a2a2a}
+.circ:hover{rotate:0deg;scale:1.1}
+.quote{grid-area:quote;justify-self:end;display:flex;gap:14px;max-width:290px;min-height:5.2em;font-family:var(--display);font-size:clamp(17px,1.65vw,24px);line-height:1.22;letter-spacing:.01em;text-transform:uppercase}
+.quote::before{content:"";width:2px;background:var(--red);flex:none}
+.quote p{transition:opacity .4s,translate .4s}
+.quote p.swap{opacity:0;translate:0 10px}
+.lead{grid-area:lead;justify-self:center;max-width:980px;text-align:center;font-family:var(--display);font-size:clamp(24px,3.3vw,50px);line-height:1.04;letter-spacing:.01em;text-transform:uppercase}
+.lead em{font-style:normal;color:var(--red2)}
+.idx{grid-area:idx;display:flex;gap:12px;align-items:center;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.soc{grid-area:soc;justify-self:end;display:flex;gap:8px}
+.soc a{font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:9px 14px;border:1px solid rgba(255,255,255,.35);border-radius:99px;transition:background .3s,border-color .3s}
+.soc a:hover{background:var(--red);border-color:var(--red)}
+.slide-btn{position:absolute;bottom:-31px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;z-index:6;transition:transform .4s cubic-bezier(.2,.9,.2,1.4)}
+.slide-btn.prev{left:clamp(24px,7vw,110px);background:var(--red);box-shadow:0 14px 34px -8px rgba(193,18,58,.75)}
+.slide-btn.next{right:clamp(24px,7vw,110px);background:#fff;color:#000;box-shadow:0 14px 34px -10px rgba(0,0,0,.55)}
+.slide-btn:hover{transform:scale(1.12)}
+
+/* ---------- EXPERIENCE (light) ---------- */
+.directed{z-index:1;margin-top:calc(var(--rad)*-1);padding:calc(var(--rad) + clamp(90px,15vh,160px)) var(--pad) clamp(50px,9vh,100px);--dp:0;overflow:hidden}
+.dir-row{display:flex;align-items:flex-end;gap:.16em;white-space:nowrap;font-family:var(--display);line-height:.8;width:max-content}
+.dir-row .w1{font-size:1em;translate:calc((1 - var(--dp))*-22vw) 0;opacity:calc(.1 + var(--dp)*.9)}
+.dir-row .by{font-size:.4em;padding-bottom:.04em;opacity:var(--dp);color:var(--red)}
+.dir-row .w2{font-size:.84em;background:linear-gradient(90deg,#0a0a0a 38%,#a3a3a3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;translate:calc((1 - var(--dp))*22vw) 0;opacity:calc(.1 + var(--dp)*.9)}
+.gallery{margin-top:clamp(22px,4.5vh,44px);font-size:10px;letter-spacing:.3em;color:#555;text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.gallery::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d6d6d6,transparent)}
+.xp-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,34px);margin-top:clamp(26px,5vh,50px)}
+.xp.wide{grid-column:1/-1}
+.xp.wide ul{columns:2;column-gap:clamp(24px,3vw,48px)}
+.xp.wide li{break-inside:avoid}
+.xp .now{display:inline-flex;align-items:center;gap:7px;margin-left:10px;padding:3px 10px;border-radius:99px;background:#0b0b0b;color:#fff;font-size:9px;letter-spacing:.22em}
+.xp .now i{width:6px;height:6px;border-radius:50%;background:#5dd39e;animation:blink 1.1s steps(1) infinite}
+.xp{position:relative;overflow:hidden;background:#fff;border:1px solid #e4e3df;border-radius:26px;padding:clamp(22px,2.6vw,38px);transition:transform .5s cubic-bezier(.2,.9,.2,1),box-shadow .5s,border-color .5s}
+.xp:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(0,0,0,.4);border-color:#0b0b0b}
+.xp .no{position:absolute;right:22px;top:16px;font-family:var(--display);font-size:clamp(64px,8vw,120px);line-height:.8;color:transparent;-webkit-text-stroke:1px #cfcec9;transition:-webkit-text-stroke-color .5s}
+.xp:hover .no{-webkit-text-stroke-color:var(--red)}
+.xp .when{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--red);font-weight:600}
+.xp h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.4vw,50px);line-height:.95;margin:10px 0 6px;max-width:80%;text-transform:uppercase}
+.xp .org{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#555;margin-bottom:18px}
+.xp li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.55;color:#2a2a2a;margin-top:9px}
+.xp li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+
+/* ---------- EDUCATION / CERTS / SKILLS / CONTACT (light) ---------- */
+.info{padding:clamp(40px,7vh,80px) var(--pad) clamp(60px,10vh,120px);overflow:hidden}
+.headline{text-align:center;max-width:900px;margin:0 auto;font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,70px);line-height:.98;text-transform:uppercase}
+.headline em{font-style:normal;color:var(--red)}
+.stage{display:grid;grid-template-columns:1fr minmax(260px,340px) 1fr;column-gap:clamp(18px,3.4vw,56px);row-gap:34px;margin-top:clamp(34px,7vh,70px);align-items:start}
+.col .kick{margin-bottom:20px;color:#111}
+.tl li{position:relative;padding:0 0 22px 22px;border-left:1px solid #d5d4d0}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-5px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--paper)}
+.tl .yr{font-family:var(--display);font-size:20px;line-height:1;color:var(--red);letter-spacing:.04em}
+.tl b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(19px,1.7vw,24px);line-height:1.05;margin:4px 0;text-transform:uppercase}
+.tl span{display:block;font-size:12.5px;line-height:1.5;color:#444}
+.tl .tag{display:inline-block;margin-top:7px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:#0b0b0b;color:#fff}
+.ticket{position:relative;z-index:2;background:#0e0e0e;color:#fff;border-radius:28px;padding:54px 16px 16px;text-align:center;box-shadow:0 34px 70px -22px rgba(0,0,0,.6);transition:transform .25s ease-out;margin-top:44px}
+.ticket .pic{position:absolute;left:50%;top:-44px;translate:-50% 0;width:88px;height:88px;border-radius:50%;overflow:hidden;border:3px solid var(--red);background:#222}
+.ticket .pic img{width:100%;height:100%;object-fit:cover}
+.ticket small{display:block;font-size:8px;letter-spacing:.3em;color:#9a9a9a;text-transform:uppercase}
+.ticket h3{font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.02em;margin:4px 0 16px;line-height:1}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tcell{background:#1a1a1a;border-radius:16px;padding:12px 8px;display:grid;place-content:center;gap:5px;min-height:78px;transition:background .3s}
+a.tcell:hover{background:#262626}
+.tcell b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.05;letter-spacing:.02em;overflow-wrap:anywhere}
+.bookbtn{margin-top:10px;display:flex;justify-content:space-between;align-items:center;background:var(--red);padding:13px 16px;border-radius:12px;font-size:13px;font-weight:500;transition:background .35s,padding .35s}
+.bookbtn:hover{background:var(--red2);padding-right:22px}
+.mailtxt{margin-top:12px;font-size:11px;letter-spacing:.06em;color:#bdbdbd;overflow-wrap:anywhere}
+.skills{margin-top:clamp(40px,8vh,84px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);border-top:1px solid #dddcd8;padding-top:clamp(28px,5vh,48px)}
+.sk .kick{margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:11.5px;letter-spacing:.04em;padding:7px 13px;border:1px solid #c9c8c4;border-radius:99px;transition:background .3s,color .3s,border-color .3s,translate .3s}
+.chips span:hover{background:#0b0b0b;color:#fff;border-color:#0b0b0b;translate:0 -3px}
+.interest{margin-top:clamp(26px,5vh,44px);text-align:center;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#555}
+.interest b{color:#0b0b0b;font-weight:600}
+footer{position:relative;z-index:2;background:#0b0b0b;color:#fff;padding:26px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
+footer .logo{font-size:24px}
+footer span{opacity:.6}
+footer a:hover{color:var(--red2)}
+
+
+/* =====================================================
+   TAMBAHAN: 13 EFEK RINGAN (dari katalog-efek-html)
+   Semua guna transform / opacity / CSS variable sahaja.
+   ===================================================== */
+
+/* [1] BLINK — status "available" & kursor */
+.live{display:inline-flex;align-items:center;gap:7px;margin-right:14px;color:var(--red2)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--red2);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.caret{display:inline-block;width:.09em;height:.72em;background:var(--red2);margin-left:.06em;vertical-align:baseline;animation:blink 1s steps(1) infinite}
+
+/* ---------- STORY (light) ---------- */
+.story2{padding:clamp(70px,12vh,130px) var(--pad);overflow:hidden}
+.rot-head .kick{margin-bottom:18px;color:#111}
+.rot-head h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,6.6vw,104px);line-height:.92;text-transform:uppercase}
+/* [9] PERKATAAN BERPUTAR (CSS sahaja) */
+.rotw{display:inline-block;height:.92em;overflow:hidden;vertical-align:bottom;color:var(--red)}
+.rotw>span{display:flex;flex-direction:column;animation:rw 10s cubic-bezier(.76,0,.24,1) infinite}
+.rotw b{font-weight:400;height:.92em;line-height:.92;white-space:nowrap}
+@keyframes rw{0%,18%{translate:0 0}25%,43%{translate:0 -20%}50%,68%{translate:0 -40%}75%,93%{translate:0 -60%}100%{translate:0 -80%}}
+.story-grid{display:grid;grid-template-columns:1fr 290px;gap:clamp(30px,6vw,90px);margin-top:clamp(40px,7vh,70px);align-items:start}
+.story-text p{font-size:clamp(15px,1.25vw,18px);line-height:1.75;color:#2a2a2a;margin-bottom:1.1em}
+/* [7] SHAPE-OUTSIDE — teks mengikut bentuk bulat */
+.shape{float:left;width:clamp(160px,19vw,240px);aspect-ratio:1;border-radius:50%;shape-outside:circle(50%);shape-margin:22px;margin:4px 24px 8px 0;position:relative;overflow:hidden;background:radial-gradient(circle at 34% 28%,#e0194a,var(--red) 55%,#860a27)}
+.shape span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:64px;color:#fff}
+.shape img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+/* [10] HIGHLIGHTER — penanda dilukis bila muncul */
+mark.hl{color:inherit;padding:0 .12em;background:linear-gradient(transparent 56%,rgba(224,25,74,.3) 56%) no-repeat 0 0/0% 100%;transition:background-size 1.1s cubic-bezier(.2,.9,.2,1) var(--hd,.3s)}
+.in mark.hl{background-size:100% 100%}
+/* [2] SWING — pas intern tergantung berayun */
+.lanyard{position:relative;justify-self:center;width:250px;padding-top:128px;transform-origin:50% 0;animation:swing 3.6s ease-in-out infinite alternate}
+@keyframes swing{from{rotate:5deg}to{rotate:-5deg}}
+.lanyard::before{content:"";position:absolute;left:50%;top:0;width:16px;height:136px;translate:-50% 0;border-radius:3px;background:repeating-linear-gradient(0deg,var(--red) 0 12px,#860a27 12px 14px)}
+.lanyard .clip{position:absolute;left:50%;top:122px;width:36px;height:22px;translate:-50% 0;border-radius:6px;background:#c9c9c9;box-shadow:inset 0 -3px 0 #8f8f8f;z-index:2}
+.idcard{position:relative;background:#0e0e0e;color:#fff;border-radius:22px;padding:30px 20px 20px;text-align:center;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.idcard .hole{width:46px;height:8px;border-radius:9px;background:var(--paper);margin:-14px auto 18px}
+.idcard small{display:block;font-size:9px;letter-spacing:.3em;color:#9a9a9a;text-transform:uppercase}
+.idcard h4{font-family:var(--display);font-weight:400;font-size:34px;line-height:.95;margin:6px 0 4px}
+.idcard .role{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red2)}
+.idcard .acc{display:grid;gap:6px;margin:18px 0 16px;text-align:left}
+.idcard .acc div{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:#1a1a1a;border-radius:10px;padding:9px 12px}
+.idcard .acc b{color:#5dd39e;font-weight:600}
+.barcode{height:34px;border-radius:6px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 7px,transparent 7px 9px,#fff 9px 10px,transparent 10px 13px)}
+.idcard .valid{margin-top:8px;font-size:9px;letter-spacing:.3em;color:#777;text-transform:uppercase}
+
+/* ---------- HIGHLIGHTS (dark) ---------- */
+.proj{position:relative;padding:clamp(80px,13vh,140px) var(--pad);overflow:hidden}
+.proj::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(42vw 42vw at 12% 78%,rgba(193,18,58,.5),transparent 62%),radial-gradient(32vw 32vw at 88% 18%,rgba(224,25,74,.32),transparent 62%)}
+.proj .headline{position:relative;color:#fff}
+.proj .sub2{position:relative;text-align:center;margin-top:14px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+/* [4] CAROUSEL 3D (cincin) */
+.scene{position:relative;height:clamp(340px,46vh,400px);perspective:1200px;margin-top:clamp(20px,5vh,50px)}
+.ring3d{--z:420px;position:absolute;left:50%;top:50%;width:220px;height:290px;margin:-145px 0 0 -110px;transform-style:preserve-3d;animation:ry 44s linear infinite}
+.scene:hover .ring3d{animation-play-state:paused}
+@keyframes ry{from{transform:translateZ(calc(var(--z)*-1)) rotateX(-6deg) rotateY(0)}to{transform:translateZ(calc(var(--z)*-1)) rotateX(-6deg) rotateY(-360deg)}}
+.pc3{position:absolute;inset:0;border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(calc(var(--i)*36deg)) translateZ(var(--z));background:linear-gradient(160deg,#1d1d1d,#0b0b0b);border:1px solid #2e2e2e}
+.pc3.r{background:linear-gradient(160deg,#e0194a,#860a27);border-color:#ff5a7e}
+.pc3 .n{font-family:var(--display);font-size:56px;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+.pc3 h4{font-family:var(--display);font-weight:400;font-size:30px;line-height:.95;text-transform:uppercase}
+.pc3 p{font-size:12px;line-height:1.5;color:rgba(255,255,255,.75);margin-top:6px}
+.pc3 .t{align-self:flex-start;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:5px 10px}
+/* [6] KACA PALSU — tanpa backdrop-filter */
+.glass3{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(30px,6vh,60px)}
+.gl{position:relative;overflow:hidden;border-radius:24px;padding:clamp(22px,2.4vw,32px);background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);transition:transform .5s cubic-bezier(.2,.9,.2,1),border-color .5s}
+.gl:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.5)}
+.gl::after{content:"";position:absolute;top:-60%;left:-40%;width:50%;height:220%;rotate:20deg;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:translateX(-120%);transition:transform 1s cubic-bezier(.2,.9,.2,1)}
+.gl:hover::after{transform:translateX(420%)}
+.gl .em{font-size:26px}
+.gl h4{font-family:var(--display);font-weight:400;font-size:clamp(30px,3vw,42px);line-height:.95;margin:14px 0 8px;text-transform:uppercase}
+.gl p{font-size:13px;line-height:1.6;color:rgba(255,255,255,.78)}
+
+/* ---------- WINS (light) ---------- */
+.wins{padding:clamp(70px,12vh,130px) var(--pad) clamp(40px,7vh,80px);overflow:hidden}
+.wins-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;margin-top:clamp(30px,6vh,60px)}
+/* [5] KAD BERTINDAN (fan) */
+.fan{position:relative;height:380px;display:grid;place-items:center;cursor:pointer}
+.fc{position:absolute;width:200px;height:280px;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;transform-origin:50% 125%;transform:rotate(calc(var(--k)*5deg));transition:transform .6s cubic-bezier(.2,.9,.2,1.15);box-shadow:0 22px 44px -22px rgba(0,0,0,.55);background:#0e0e0e;color:#fff}
+.fan:hover .fc,.fan.open .fc{transform:rotate(calc(var(--k)*15deg)) translateY(-8px)}
+.fan:hover .fc:hover{transform:rotate(calc(var(--k)*15deg)) translateY(-34px)}
+.fc.r{background:var(--red)}.fc.w{background:#fff;color:#0b0b0b;border:1px solid #e1e0dc}
+.fc .md{font-size:40px}
+.fc small{font-size:9px;letter-spacing:.28em;text-transform:uppercase;opacity:.7}
+.fc h4{font-family:var(--display);font-weight:400;font-size:28px;line-height:.95;text-transform:uppercase;margin-top:4px}
+.fan-hint{text-align:center;margin-top:8px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#777}
+/* [8] NEUMORPHISM & INSET */
+.neu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.neu{border-radius:26px;background:var(--paper);padding:24px 22px;box-shadow:9px 9px 20px #dbdad5,-9px -9px 20px #fff}
+.neu b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(46px,5vw,72px);line-height:.9;color:#0b0b0b}
+.neu b i{font-style:normal;color:var(--red)}
+.neu>span{display:block;margin-top:6px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#555}
+.pills-h{margin:30px 0 14px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#555}
+.pills{display:flex;gap:12px;flex-wrap:wrap}
+.pill{font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:13px 18px;border-radius:99px;background:var(--paper);color:#333;box-shadow:5px 5px 12px #dbdad5,-5px -5px 12px #fff;transition:box-shadow .3s,color .3s}
+.pill.on{color:var(--red);box-shadow:inset 4px 4px 9px #dbdad5,inset -4px -4px 9px #fff}
+
+/* ---------- SKILLS LAB ---------- */
+.lab{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,90px);align-items:center;margin-top:clamp(40px,8vh,84px);border-top:1px solid #dddcd8;padding-top:clamp(36px,6vh,56px)}
+/* [3] KIUB 3D */
+.cube-wrap{display:grid;justify-items:center;gap:26px}
+.cube-scene{width:160px;height:160px;perspective:700px;margin:10px 30px}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:cube 16s linear infinite}
+.cube-scene:hover .cube{animation-play-state:paused}
+@keyframes cube{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(338deg) rotateY(360deg)}}
+.cube b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.04em;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:#0e0e0e;color:#fff}
+.cube b:nth-child(1){transform:translateZ(80px)}
+.cube b:nth-child(2){transform:rotateY(90deg) translateZ(80px);background:var(--red)}
+.cube b:nth-child(3){transform:rotateY(180deg) translateZ(80px)}
+.cube b:nth-child(4){transform:rotateY(-90deg) translateZ(80px);background:var(--red)}
+.cube b:nth-child(5){transform:rotateX(90deg) translateZ(80px);background:#fff;color:#0b0b0b;border-color:#ddd}
+.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(80px);background:#fff;color:#0b0b0b;border-color:#ddd}
+.cube-wrap p{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#555}
+/* [13] LIQUID WAVE FILL */
+.waves .kick{margin-bottom:22px;color:#111}
+.wvs{display:flex;gap:clamp(16px,2.6vw,40px);flex-wrap:wrap}
+.wv{text-align:center}
+.bub{position:relative;width:clamp(100px,9vw,126px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#ebeae6;border:2px solid #0b0b0b}
+.liq{position:absolute;inset:0;background:var(--red);transform:translateY(100%);transition:transform 2.2s cubic-bezier(.2,.9,.2,1)}
+.in .liq{transform:translateY(calc(100% - var(--lv)*1%))}
+.liq svg{position:absolute;left:0;bottom:100%;width:200%;height:14px;margin-bottom:-1px;animation:wave 2.6s linear infinite}
+.liq svg.b{height:18px;opacity:.45;animation-duration:4s;animation-direction:reverse}
+.liq path{fill:var(--red)}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.bub .pct{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:32px;color:#0b0b0b}
+.wv small{display:block;margin-top:12px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#333}
+
+/* ---------- HIRE (dark) — [11] SPOTLIGHT ---------- */
+.spot{position:relative;padding:clamp(100px,18vh,180px) var(--pad);text-align:center;overflow:hidden;--mx:50%;--my:50%;cursor:default}
+.spot::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(193,18,58,.28),transparent 62%)}
+.spot .kick{justify-content:center;margin-bottom:22px;color:rgba(255,255,255,.8)}
+.spot h2{position:relative;display:inline-block;font-family:var(--display);font-weight:400;font-size:clamp(56px,11vw,176px);line-height:.86;text-transform:uppercase;color:#202020;--lx:50%;--ly:50%}
+.spot h2 .lit{position:absolute;inset:0;color:#fff;-webkit-mask-image:radial-gradient(circle 230px at var(--lx) var(--ly),#000 35%,transparent 75%);mask-image:radial-gradient(circle 230px at var(--lx) var(--ly),#000 35%,transparent 75%)}
+.spot h2 em{font-style:normal}.spot h2 .lit em{color:var(--red2)}
+.spot p{position:relative;margin:26px auto 34px;max-width:520px;font-size:12px;line-height:1.7;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.spot .book{position:relative}
+@media (hover:none){.spot h2 .lit{-webkit-mask-image:none;mask-image:none}}
+
+/* jeda animasi bila seksyen di luar skrin (jimat GPU) */
+.paused,.paused *{animation-play-state:paused!important}
+
+@media (max-width:900px){
+  .story-grid,.wins-grid,.lab{grid-template-columns:1fr}
+  .lanyard{margin-top:10px}
+  .glass3{grid-template-columns:1fr}
+  .ring3d{--z:300px;width:180px;height:250px;margin:-125px 0 0 -90px}.pc3 h4{font-size:26px}
+  .fan{height:340px}.fc{width:170px;height:240px}
+  .lab{justify-items:center}.wvs{justify-content:center}.waves .kick{justify-content:center}
+  .rot-head h2{font-size:clamp(34px,10vw,60px)}
+}
+
+/* ---------- REVEAL ---------- */
+[data-r]{opacity:0;translate:0 34px;transition:opacity .9s cubic-bezier(.2,.9,.2,1) var(--d,0ms),translate .9s cubic-bezier(.2,.9,.2,1) var(--d,0ms)}
+[data-r].in{opacity:1;translate:0 0}
+
+/* ---------- INTRO ---------- */
+body:not(.ready) .title .ch{translate:0 105%}
+body:not(.ready) :is(.meta,.cast li,.disc,.ribbon,.hero-bottom,.nav,.hero-img){opacity:0}
+.ready .title .ch{animation:chIn 1s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*60ms + .1s)}
+.ready .cast li{animation:fadeUp .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--n)*90ms + .55s)}
+.ready :is(.meta,.hero-bottom){animation:fadeUp 1s cubic-bezier(.2,.9,.2,1) .7s both}
+.ready .hero-img{animation:fadeUp 1.3s cubic-bezier(.2,.9,.2,1) .45s both}
+.ready .disc{animation:discIn 1.3s cubic-bezier(.2,.9,.2,1) .15s both}
+.ready .ribbon{animation:ribIn 1.1s cubic-bezier(.2,.9,.2,1) .55s both}
+.ready .nav{animation:navIn .9s cubic-bezier(.2,.9,.2,1) .3s both}
+@keyframes chIn{from{translate:0 105%}to{translate:0 0}}
+@keyframes fadeUp{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes discIn{from{scale:.25;opacity:0}to{scale:1;opacity:1}}
+@keyframes ribIn{from{translate:-105% 0;opacity:1}to{translate:0 0;opacity:1}}
+@keyframes navIn{from{opacity:0;translate:0 -20px}to{opacity:1;translate:0 0}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes floaty{50%{translate:0 -10px}}
+@keyframes mq{to{translate:-50% 0}}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px){
+  .links{display:none}
+  .nav{grid-template-columns:1fr auto}
+}
+@media (max-width:900px){
+  .logo{font-size:24px}
+  .hero{min-height:0;padding-bottom:26px}
+  .meta{flex-direction:column;align-items:flex-start;gap:10px}
+  .cast{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:18px;white-space:nowrap;margin-top:26px}
+  .cast .gap{display:none}.cast li:nth-child(odd){text-align:right}.cast li:first-child{text-align:left}.cast li:nth-child(4){text-align:left}
+  .title .sp{width:.22em}
+  .titlewrap{margin-top:14px;padding-right:0}
+  .year{display:none}
+  .disc{top:auto;bottom:-52vh;height:min(78vw,46vh);translate:-50% 0}
+  .hero-img{position:relative;left:auto;bottom:auto;align-self:center;height:min(52svh,440px);margin-top:-2vw;transform:translateY(calc(var(--hp)*-30px))}
+  .ribbon{margin-top:-46px}
+  .hero-bottom{flex-direction:column;align-items:flex-start}
+  .hb-right{width:100%;justify-content:space-between}
+  .d-grid{grid-template-columns:1fr;grid-template-areas:"prod" "stats" "lead" "quote" "idx" "soc";gap:34px}
+  .quote,.soc{justify-self:start}.soc{flex-wrap:wrap}
+  .stats3{justify-content:flex-start}
+  .lead{text-align:left}
+  .dir-row{flex-direction:column;align-items:flex-start;gap:.1em}
+  .xp-grid{grid-template-columns:1fr}
+  .xp.wide ul{columns:1}
+  .stage{grid-template-columns:1fr}
+  .ticket{max-width:360px;width:100%;justify-self:center;order:3}
+  .skills{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="loading">
+
+<!-- LOADER + PINTU MASUK (klik diperlukan supaya pelayar benarkan muzik) -->
+<div class="loader" id="loader">
+  <div class="lt" id="lt" aria-hidden="true"></div>
+  <div class="gate">
+    <button class="gbtn main" id="enterSound">Enter with music ♪</button>
+    <button class="gbtn" id="enterMute">Enter without sound</button>
+  </div>
+  <div class="lbar"></div>
+</div>
+
+<audio id="bgm" src="audio/music.mp3" loop preload="none"></audio>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a class="logo" href="#home" aria-label="nadia.dev">NADIA<i>.</i>DEV</a>
+  <nav class="links" aria-label="Main">
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#highlights">Projects</a>
+    <a href="#wins">Wins</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+    <span class="dot"></span>
+  </nav>
+  <div class="tools">
+    <button class="ibtn" id="musicBtn" aria-label="Play music" aria-pressed="false" title="Music"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+    <a class="ibtn" href="mailto:hello@contoh.dev" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+    <button class="ibtn mbtn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- MENU -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#highlights">Projects</a><a href="#wins">Wins</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+  <p>Currently interning at Teknika Industri</p>
+</div>
+
+<main>
+<div class="dark-wrap">
+
+  <!-- HERO -->
+  <section class="hero dark" id="home" data-theme="dark">
+    <div class="rings"><i></i><i></i></div>
+
+    <div class="meta">
+      <div class="tags"><span>IT Undergraduate</span><span>Intelligent Systems</span><span>Front-End</span></div>
+      <div class="release"><span class="live"><i></i>Interning now</span>Graduating [2027]</div>
+    </div>
+
+    <ul class="cast">
+      <li style="--n:0">Web Development</li>
+      <li style="--n:1">AI Integration</li>
+      <li class="gap" aria-hidden="true"></li>
+      <li style="--n:2">IT Support</li>
+      <li style="--n:3">UI/UX Design</li>
+    </ul>
+
+    <div class="titlewrap">
+      <div class="disc"></div>
+      <h1 class="title" id="title" aria-label="Nadia Hanis">NADIA HANIS</h1>
+      <span class="year">[PORTFOLIO]</span>
+    </div>
+
+    <img class="hero-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 608 1100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23262626'/%3E%3Cstop offset='1' stop-color='%230b0b0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='304' cy='330' r='150' fill='url(%23g)' stroke='%23e0194a' stroke-width='4'/%3E%3Cpath d='M40 1100 C40 760 160 560 304 560 C448 560 568 760 568 1100Z' fill='url(%23g)' stroke='%23e0194a' stroke-width='4'/%3E%3C/svg%3E" alt="Portrait placeholder" width="608" height="1100">
+
+    <div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
+
+    <div class="hero-bottom">
+      <div class="story">
+        <div class="kick"><i class="ic"></i>About me</div>
+        <p>Information Technology undergraduate at Universiti Teknologi Nusantara, focused on Intelligent Systems, front-end development and AI. Now interning at Teknika Industri.</p>
+      </div>
+      <div class="hb-right">
+        <a class="book" href="#contact" data-magnet>HIRE ME <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <div class="badge-wrap">
+          <span class="count">01</span>
+          <div class="badge">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cp1" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#cp1">INTERN @ TEKNIKA INDUSTRI • </textPath></text></svg>
+            <div class="core">NH</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="details dark" id="about" data-theme="dark">
+    <div class="rings"><i></i><i></i></div>
+    <div class="d-grid">
+      <div class="prod" data-r>
+        <div class="kick"><i class="ic"></i>Studying at</div>
+        <div class="studio">Universiti<br>Teknologi Nusantara</div>
+        <p>BSc (Hons) Information Technology · Minor in Intelligent System</p>
+      </div>
+
+      <div class="stats3" data-r style="--d:120ms">
+        <div class="circ w"><small>DIPLOMA<br>CGPA</small><b data-count="3.68" data-dec="2">0.00</b></div>
+        <div class="circ r"><small>MEDALS</small><b data-count="2">0</b></div>
+        <div class="circ k"><small>CERTS</small><b data-count="3">0</b></div>
+      </div>
+
+      <div class="quote" data-r style="--d:240ms"><p id="quoteText" aria-live="polite">Gold medal at INNOVATION HACKATHON 2026, competing with AI skills on a professional platform.</p></div>
+
+      <p class="lead" data-r>Skilled in core programming languages, UI/UX design tools and web standards. A proven track record in <em>project coordination</em> and <em>community leadership</em>, now putting it to work as an intern building real systems at Teknika Industri.</p>
+
+      <div class="idx" data-r><span class="count">02</span>Ipoh, Perak, Malaysia</div>
+      <div class="soc" data-r style="--d:120ms">
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener">Pinjam project</a>
+        <a href="mailto:hello@contoh.dev">Email</a>
+      </div>
+    </div>
+
+    <button class="slide-btn prev" id="prevQ" aria-label="Previous highlight"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17 4v16L5 12z"/></svg></button>
+    <button class="slide-btn next" id="nextQ" aria-label="Next highlight"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l12-8z"/></svg></button>
+  </section>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="light directed" id="experience" data-theme="light">
+  <div class="dir-row" id="dirRow"><span class="w1">EXPERIENCE</span><span class="by">&amp;</span><span class="w2">LEADERSHIP</span></div>
+  <div class="gallery" data-r>Work 02 · Involvement 01</div>
+
+  <div class="xp-grid">
+    <article class="xp wide" data-r>
+      <span class="no" aria-hidden="true">01</span>
+      <div class="when">21 September 2026 – 22 March 2027 <span class="now"><i></i>NOW</span></div>
+      <h3>IT &amp; Web Development Intern</h3>
+      <div class="org">Teknika Industri · Shah Alam, Selangor</div>
+      <ul>
+        <li>Developed and maintained the company website, teknika.example.</li>
+        <li>Built and launched an in-house HR system, hr.teknika.example, now used by the company every day.</li>
+        <li>Delivered several more websites and systems for other projects, all successfully published live.</li>
+        <li>Acted as IT support: maintaining systems, fixing errors and keeping company websites and tools running.</li>
+        <li>Used AI daily, especially Claude, to plan, build, debug and document work faster.</li>
+        <li>Learned API and AI integration, plus the marketing, sales and business side of a real company.</li>
+      </ul>
+    </article>
+
+    <article class="xp" data-r style="--d:120ms">
+      <span class="no" aria-hidden="true">02</span>
+      <div class="when">May 2022 – November 2022</div>
+      <h3>IT Support</h3>
+      <div class="org">Cetak Pantas · Ipoh, Perak</div>
+      <ul>
+        <li>Resolved hardware and software incidents for 10+ onsite users, keeping daily business operations running without interruption.</li>
+        <li>Troubleshot network connectivity issues and installed structured cabling for new workstations, giving the whole office reliable internet access.</li>
+        <li>Configured and deployed operating systems, applications and IT peripherals for new employees, for a seamless onboarding process.</li>
+        <li>Learned business operations in fields beyond IT.</li>
+      </ul>
+    </article>
+
+    <article class="xp" data-r style="--d:240ms">
+      <span class="no" aria-hidden="true">03</span>
+      <div class="when">May 2025 – July 2026</div>
+      <h3>Student Leadership &amp; Development Committee</h3>
+      <div class="org">Kolej Kediaman · Universiti Teknologi Nusantara</div>
+      <ul>
+        <li>Organised monthly student engagement workshops with university departments to build community, leadership skills and personal development among residents.</li>
+        <li>Served as programme director and completed a moderate-impact programme that benefits students and the local community.</li>
+        <li>Coordinated residence safety drills with campus security, educating residents on emergency preparedness.</li>
+        <li>Developed and distributed a quarterly digital newsletter with residence updates, student achievements and upcoming campus initiatives.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+
+<!-- STORY: perkataan berputar · shape-outside · highlighter · swing -->
+<section class="light story2" id="story" data-theme="light">
+  <div class="rot-head" data-r>
+    <div class="kick"><i class="ic"></i>What I do</div>
+    <h2>I build <span class="rotw"><span><b>websites</b><b>dashboards</b><b>AI tools</b><b>IT systems</b><b>websites</b></span></span><br>that people actually use.</h2>
+  </div>
+  <div class="story-grid">
+    <div class="story-text" data-r>
+      <div class="shape"><span>NH</span><!-- Gambar anda: <img src="img/portrait.jpg" alt="" width="400" height="400" loading="lazy"> --></div>
+      <p>My journey in tech started behind the counter, not behind a screen. At Cetak Pantas in Ipoh I kept <mark class="hl">10+ users running every single day</mark>, fixing hardware, pulling network cables and setting up new workstations. That job taught me one thing: technology only matters when it quietly works for the people using it.</p>
+      <p>At Universiti Teknologi Nusantara I moved closer to the code. I study Information Technology with a minor in Intelligent System, build web projects like <mark class="hl" style="--hd:.6s">Pinjam</mark>, and bring AI into real problems, which earned a <mark class="hl" style="--hd:.9s">gold medal at INNOVATION HACKATHON 2026</mark>.</p>
+      <p>Outside class, I lead. As programme director on the Student Leadership &amp; Development Committee I learned to plan, coordinate and deliver for <mark class="hl" style="--hd:1.2s">real communities</mark>. Those three habits, support, build and lead, are what I use every day now.</p>
+      <p>Today I am interning at <mark class="hl" style="--hd:1.5s">Teknika Industri</mark>, where I look after the company website, built an <mark class="hl" style="--hd:1.8s">HR system the whole company uses</mark>, ship websites for other projects and fix whatever breaks. With Claude and other AI tools by my side, I am learning APIs, AI integration, marketing, sales and how a business really runs.</p>
+    </div>
+    <div class="lanyard-wrap" data-r style="--d:150ms">
+      <div class="lanyard">
+        <span class="clip"></span>
+        <div class="idcard">
+          <div class="hole"></div>
+          <small>Intern pass · Teknika Industri</small>
+          <h4>NADIA<br>HANIS</h4>
+          <div class="role">IT &amp; web intern</div>
+          <div class="acc"><div>Web development<b>✓</b></div><div>AI integration<b>✓</b></div><div>IT support<b>✓</b></div><div>Claude · AI tools<b>✓</b></div></div>
+          <div class="barcode"></div>
+          <div class="valid">21 Sep 2026 – 22 Mar 2027</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS: carousel 3D (cincin) · kaca palsu -->
+<section class="dark proj" id="highlights" data-theme="dark">
+  <h2 class="headline" data-r>Ten moments that <em>shaped</em> how I work</h2>
+  <p class="sub2" data-r>Hover to pause the ring</p>
+  <div class="scene" data-r>
+    <div class="ring3d">
+      <article class="pc3" style="--i:8"><span class="n">09</span><div><h4>Teknika website</h4><p>The company website I develop and maintain during my internship.</p></div><span class="t">Intern · Web</span></article>
+      <article class="pc3 r" style="--i:9"><span class="n">10</span><div><h4>Teknika HR system</h4><p>An in-house HR system I built, launched and the company now uses daily.</p></div><span class="t">Intern · System</span></article>
+      <article class="pc3" style="--i:0"><span class="n">01</span><div><h4>Pinjam</h4><p>A live web project of mine: a campus equipment-loan system.</p></div><span class="t">Web project</span></article>
+      <article class="pc3 r" style="--i:1"><span class="n">02</span><div><h4>Hackathon 2026</h4><p>Gold medal, competing with AI skills alongside a lecturer and an expert.</p></div><span class="t">Gold · AI</span></article>
+      <article class="pc3" style="--i:2"><span class="n">03</span><div><h4>Innovate IT Showcase</h4><p>Silver medal at the campus technology showcase.</p></div><span class="t">Silver · Campus</span></article>
+      <article class="pc3 r" style="--i:3"><span class="n">04</span><div><h4>nadia.dev</h4><p>This portfolio. Hand-coded in HTML, CSS and JavaScript. No templates.</p></div><span class="t">Front-end</span></article>
+      <article class="pc3" style="--i:4"><span class="n">05</span><div><h4>Residence newsletter</h4><p>A quarterly digital newsletter on updates, achievements and campus plans.</p></div><span class="t">Digital media</span></article>
+      <article class="pc3 r" style="--i:5"><span class="n">06</span><div><h4>Safety drills</h4><p>Coordinated with campus security to prepare residents for emergencies.</p></div><span class="t">Leadership</span></article>
+      <article class="pc3" style="--i:6"><span class="n">07</span><div><h4>IT Support</h4><p>Cetak Pantas. Hardware, cabling and onboarding for 10+ onsite users.</p></div><span class="t">Work · 2022</span></article>
+      <article class="pc3 r" style="--i:7"><span class="n">08</span><div><h4>Diploma 3.68</h4><p>Computer System and Networking, Kolej Teknologi Contoh.</p></div><span class="t">Education</span></article>
+    </div>
+  </div>
+  <div class="glass3">
+    <div class="gl" data-r><span class="em">🛠️</span><h4>The builder</h4><p>Websites and systems that go live and stay live, from company sites to an HR system, built with AI where it truly helps.</p></div>
+    <div class="gl" data-r style="--d:120ms"><span class="em">🔌</span><h4>The fixer</h4><p>From hardware and networks to live systems at Teknika, I stay calm when something breaks and find the cause.</p></div>
+    <div class="gl" data-r style="--d:240ms"><span class="em">🎤</span><h4>The leader</h4><p>Workshops, programmes and teams. I can plan the work, explain it clearly and see it through.</p></div>
+  </div>
+</section>
+
+<!-- WINS: kad bertindan (fan) · neumorphism & inset · count-up -->
+<section class="light wins" id="wins" data-theme="light">
+  <h2 class="headline" data-r>Small wins, <em>stacked</em> up</h2>
+  <div class="wins-grid">
+    <div data-r>
+      <div class="fan" id="fan" aria-label="Awards and certifications">
+        <div class="fc w" style="--k:-2"><span class="md">🎓</span><div><small>Diploma · 2022</small><h4>CGPA 3.68</h4></div></div>
+        <div class="fc" style="--k:-1"><span class="md">🤖</span><div><small>Future Lab · 2026</small><h4>AI Future Skills Accelerator</h4></div></div>
+        <div class="fc w" style="--k:0"><span class="md">✨</span><div><small>AI Academy · 2026</small><h4>Generative AI Foundations</h4></div></div>
+        <div class="fc" style="--k:1"><span class="md">🥈</span><div><small>Campus · Showcase</small><h4>Silver medal Innovate IT</h4></div></div>
+        <div class="fc r" style="--k:2"><span class="md">🥇</span><div><small>Hackathon · 2026</small><h4>Gold medal Hackathon</h4></div></div>
+      </div>
+      <p class="fan-hint">Hover or tap to spread the deck</p>
+    </div>
+    <div data-r style="--d:150ms">
+      <div class="neu-grid">
+        <div class="neu"><b><span data-count="10">0</span><i>+</i></b><span>Users supported daily</span></div>
+        <div class="neu"><b><span data-count="14">0</span></b><span>Months leading programmes</span></div>
+        <div class="neu"><b><span data-count="3">0</span></b><span>Certifications in 2026</span></div>
+        <div class="neu"><b><span data-count="2">0</span></b><span>Innovation medals</span></div>
+      </div>
+      <div class="pills-h">Currently focused on</div>
+      <div class="pills"><button class="pill on">Front-end</button><button class="pill on">AI integration</button><button class="pill">Help desk</button><button class="pill">UI/UX</button><button class="pill on">API integration</button><button class="pill on">Claude AI</button><button class="pill">Marketing &amp; sales</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION / CERTS / SKILLS / CONTACT -->
+<section class="light info" id="education" data-theme="light">
+  <h2 class="headline" data-r>Education, certifications <em>&amp;</em> skills, everything in one place</h2>
+
+  <div class="stage">
+    <div class="col" data-r>
+      <div class="kick"><i class="ic"></i>Education</div>
+      <ol class="tl">
+        <li><div class="yr">2027 · EXPECTED</div><b>BSc (Hons) Information Technology</b><span>Universiti Teknologi Nusantara · Minor in Intelligent System</span><span class="tag">Silver medal · Innovate IT Technology Showcase</span></li>
+        <li><div class="yr">2022</div><b>Diploma in Computer System and Networking</b><span>Kolej Teknologi Contoh · Minor in Website Programming and Application</span><span class="tag">CGPA 3.68</span></li>
+        <li><div class="yr">2019</div><b>Science Stream</b><span>SMK Contoh, Ipoh</span></li>
+      </ol>
+    </div>
+
+    <div class="ticket" id="contact" data-r style="--d:150ms">
+      <div class="pic" style="display:grid;place-items:center;font-family:var(--display);font-size:34px">NH<!-- Gambar anda: <img src="img/portrait.jpg" alt="Nama anda" width="400" height="400" loading="lazy"> --></div>
+      <small>Get in touch</small>
+      <h3>NADIA HANIS</h3>
+      <div class="tgrid">
+        <div class="tcell"><small>Based in</small><b>IPOH,<br>PERAK</b></div>
+        <div class="tcell"><small>Status</small><b>INTERN AT<br>TEKNIKA</b></div>
+        <a class="tcell" href="#" target="_blank" rel="noopener"><small>LinkedIn</small><b>VIEW PROFILE ↗</b></a>
+        <a class="tcell" href="#" target="_blank" rel="noopener"><small>Project · pinjam.contoh.dev</small><b>PINJAM ↗</b></a>
+      </div>
+      <a class="bookbtn" href="mailto:hello@contoh.dev">Email me <span>→</span></a>
+      <div class="mailtxt">hello@contoh.dev</div>
+    </div>
+
+    <div class="col" data-r style="--d:250ms">
+      <div class="kick"><i class="ic"></i>Certifications</div>
+      <ol class="tl">
+        <li><div class="yr">2026 · HACKATHON</div><b>INNOVATION HACKATHON 2026</b><span>Certified and awarded a gold medal. Applied AI skills on a professional platform and in competition, in a team with a professional lecturer and an expert.</span><span class="tag">Gold medal</span></li>
+        <li><div class="yr">2026 · AI ACADEMY</div><b>Generative AI Foundations</b><span>Certified in AI generation and tools, with hands-on AI prompt skills.</span></li>
+        <li><div class="yr">2026 · FUTURE LAB</div><b>AI Future Skills Accelerator</b><span>Artificial Intelligence (AI) and Machine Learning programme participant.</span></li>
+      </ol>
+    </div>
+  </div>
+
+<div class="lab">
+    <div class="cube-wrap" data-r>
+      <div class="cube-scene"><div class="cube"><b>HTML</b><b>CSS</b><b>JS</b><b>PHP</b><b>PYTHON</b><b>AI</b></div></div>
+      <p>My daily toolbox</p>
+    </div>
+    <div class="waves" data-r style="--d:150ms">
+      <div class="kick"><i class="ic"></i>Where my focus goes</div>
+      <div class="wvs">
+        <div class="wv"><div class="bub"><div class="liq" style="--lv:90"><svg class="b" viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M0 9 Q25 0 50 9 T100 9 T150 9 T200 9 V18 H0Z"/></svg><svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M0 7 Q25 0 50 7 T100 7 T150 7 T200 7 V14 H0Z"/></svg></div><span class="pct"><span data-count="90">0</span>%</span></div><small>Front-end</small></div>
+        <div class="wv"><div class="bub"><div class="liq" style="--lv:85"><svg class="b" viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M0 9 Q25 0 50 9 T100 9 T150 9 T200 9 V18 H0Z"/></svg><svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M0 7 Q25 0 50 7 T100 7 T150 7 T200 7 V14 H0Z"/></svg></div><span class="pct"><span data-count="85">0</span>%</span></div><small>IT support</small></div>
+        <div class="wv"><div class="bub"><div class="liq" style="--lv:75"><svg class="b" viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M0 9 Q25 0 50 9 T100 9 T150 9 T200 9 V18 H0Z"/></svg><svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M0 7 Q25 0 50 7 T100 7 T150 7 T200 7 V14 H0Z"/></svg></div><span class="pct"><span data-count="75">0</span>%</span></div><small>AI integration</small></div>
+        <div class="wv"><div class="bub"><div class="liq" style="--lv:70"><svg class="b" viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M0 9 Q25 0 50 9 T100 9 T150 9 T200 9 V18 H0Z"/></svg><svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M0 7 Q25 0 50 7 T100 7 T150 7 T200 7 V14 H0Z"/></svg></div><span class="pct"><span data-count="70">0</span>%</span></div><small>UI/UX design</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills">
+    <div class="sk" data-r>
+      <div class="kick"><i class="ic"></i>Development</div>
+      <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>Python</span><span>Java</span><span>AI integration</span><span>API integration</span><span>Claude (AI-assisted development)</span><span>Web development</span><span>SQL / MySQL (basic)</span><span>WordPress</span><span>Webflow</span><span>Drupal</span></div>
+    </div>
+    <div class="sk" data-r style="--d:120ms">
+      <div class="kick"><i class="ic"></i>Design &amp; UX</div>
+      <div class="chips"><span>Figma</span><span>Adobe XD</span><span>Sketch</span><span>Canva</span><span>Wireframing</span><span>Prototyping</span><span>User research</span><span>Usability testing</span></div>
+    </div>
+    <div class="sk" data-r style="--d:240ms">
+      <div class="kick"><i class="ic"></i>IT &amp; Systems</div>
+      <div class="chips"><span>Hardware troubleshooting &amp; repair</span><span>Windows</span><span>Linux</span><span>IT asset management</span><span>Inventory management</span><span>Networking &amp; cabling</span></div>
+    </div>
+  </div>
+  <p class="interest" data-r>Field of interest: <b>Information Technology · Technical Support · Help Desk</b></p>
+</section>
+<!-- HIRE: spotlight ikut kursor · blink -->
+<section class="dark spot" id="hire" data-theme="dark">
+  <div class="kick" data-r><i class="ic"></i>Interning at Teknika Industri</div>
+  <h2 data-r>Let's build<br>something that <em>works</em><span class="caret"></span><span class="lit" aria-hidden="true">Let's build<br>something that <em>works</em><span class="caret"></span></span></h2>
+  <p data-r>Move your cursor to light it up. Then send me an email and let's talk about what your team needs next.</p>
+  <a class="book" href="mailto:hello@contoh.dev" data-magnet data-r>EMAIL ME <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#home">NADIA<i>.</i>DEV</a>
+  <span>© 2026 Nadia Hanis (rekaan)</span>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const rand = (a, b) => Math.random() * (b - a) + a;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const body = document.body;
+  const FIRST = 'NADIA', LAST = 'HANIS';
+
+  /* ---------- tajuk: NAMA [ruang gambar] NAMA ---------- */
+  const title = $('#title');
+  let n = 0;
+  const chars = w => [...w].map(c => `<span class="ch" style="--i:${n++}">${c}</span>`).join('');
+  title.innerHTML = chars(FIRST) + '<span class="sp"></span>' + chars(LAST);
+
+  /* ---------- riben ---------- */
+  $('#track').innerHTML = '<span>★ INTERN @ TEKNIKA INDUSTRI ★ WEB DEVELOPMENT ★ AI INTEGRATION ★ IT SUPPORT ★ UI/UX DESIGN</span>'.repeat(8);
+
+  /* ---------- muzik latar ---------- */
+  const bgm = $('#bgm'), musicBtn = $('#musicBtn');
+  let fadeT;
+  function setMusic(on) {
+    clearInterval(fadeT);
+    if (on) {
+      bgm.volume = 0;
+      bgm.play().then(() => {
+        fadeT = setInterval(() => { bgm.volume = Math.min(.45, bgm.volume + .03); if (bgm.volume >= .45) clearInterval(fadeT); }, 80);
+      }).catch(() => syncMusic());
+    } else bgm.pause();
+  }
+  function syncMusic() {
+    const on = !bgm.paused;
+    musicBtn.classList.toggle('playing', on);
+    musicBtn.setAttribute('aria-pressed', on);
+    musicBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+  }
+  bgm.addEventListener('play', syncMusic); bgm.addEventListener('pause', syncMusic);
+  musicBtn.addEventListener('click', () => setMusic(bgm.paused));
+
+  /* ---------- loader + pintu masuk ---------- */
+  const loader = $('#loader');
+  $('#lt').innerHTML = [...(FIRST + ' ' + LAST)].map((c, i) =>
+    `<span style="--i:${i};--x:${rand(-500, 500).toFixed(0)}px;--y:${rand(-320, 320).toFixed(0)}px;--r:${rand(-200, 200).toFixed(0)}deg;--s:${rand(.2, 2.6).toFixed(2)}">${c}</span>`).join('');
+  let entered = false;
+  function enter(sound) {
+    if (entered) return; entered = true;
+    if (sound) setMusic(true);
+    body.classList.remove('loading');
+    loader.classList.add('out');
+    setTimeout(() => body.classList.add('ready'), reduce ? 0 : 500);
+    setTimeout(() => loader.remove(), 1500);
+  }
+  $('#enterSound').addEventListener('click', () => enter(true));
+  $('#enterMute').addEventListener('click', () => enter(false));
+
+  /* ---------- fit teks gergasi ---------- */
+  function fit() {
+    const box = title.parentElement;
+    const pr = parseFloat(getComputedStyle(box).paddingRight) || 0;
+    const avail = box.clientWidth - pr;
+    title.style.fontSize = '100px';
+    const w = title.scrollWidth || 1;
+    title.style.fontSize = Math.min(100 * avail / w, innerHeight * 0.5).toFixed(1) + 'px';
+    const row = $('#dirRow'), sec = row.parentElement, cs = getComputedStyle(sec);
+    const av2 = sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    row.style.fontSize = '100px';
+    const w2 = row.scrollWidth || 1;
+    row.style.fontSize = Math.min(100 * av2 / w2, 330).toFixed(1) + 'px';
+    moveDot();
+  }
+
+  /* ---------- nav ---------- */
+  const nav = $('#nav');
+  const links = $$('.links a');
+  const dot = $('.links .dot');
+  const secs = ['home', 'about', 'experience', 'highlights', 'wins', 'education', 'contact'].map(id => document.getElementById(id));
+  const themed = $$('[data-theme]');
+  let cur = 0, hover = -1, menuOpen = false;
+  function moveDot() {
+    const a = links[hover > -1 ? hover : cur];
+    if (!a || !dot) return;
+    const box = $('.links').getBoundingClientRect(), r = a.getBoundingClientRect();
+    dot.style.translate = (r.left - box.left + r.width / 2 - 2.5) + 'px 0';
+  }
+  links.forEach((a, i) => {
+    a.addEventListener('mouseenter', () => { hover = i; moveDot(); });
+    a.addEventListener('mouseleave', () => { hover = -1; moveDot(); });
+  });
+
+  /* ---------- scroll ---------- */
+  const hero = $('.hero'), directed = $('.directed');
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const y = scrollY, vh = innerHeight;
+    hero.style.setProperty('--hp', clamp(y / (hero.offsetHeight * .9), 0, 1).toFixed(4));
+    const rr = directed.getBoundingClientRect();
+    directed.style.setProperty('--dp', ease(clamp((vh * .95 - rr.top) / (vh * .7), 0, 1)).toFixed(4));
+    const under = themed.find(s => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
+    nav.classList.toggle('scrolled', y > vh * .6);
+    nav.classList.toggle('on-light', !!under && under.dataset.theme === 'light' && !menuOpen);
+    let idx = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= vh * .45) idx = i; });
+    if (idx !== cur) { cur = idx; links.forEach((a, j) => a.classList.toggle('active', j === cur)); moveDot(); }
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', () => { fit(); req(); });
+
+  /* ---------- reveal ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); $$('[data-count]', e.target).forEach(countUp); if (e.target.dataset.count) countUp(e.target); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  $$('[data-r]').forEach(el => io.observe(el));
+
+  /* ---------- menu ---------- */
+  const menu = $('#menu'), mbtn = $('#menuBtn');
+  function toggleMenu(open) {
+    menuOpen = open;
+    menu.classList.toggle('open', open);
+    nav.classList.toggle('menu-open', open);
+    mbtn.setAttribute('aria-expanded', open);
+    menu.setAttribute('aria-hidden', !open);
+    body.style.overflow = open ? 'hidden' : '';
+    req();
+  }
+  mbtn.addEventListener('click', () => toggleMenu(!menuOpen));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) toggleMenu(false); });
+
+  /* ---------- sorotan (butang kiri/kanan) ---------- */
+  const notes = [
+    'Gold medal at INNOVATION HACKATHON 2026, competing with AI skills on a professional platform.',
+    'Silver medal at the campus Technology Showcase.',
+    'Programme director on the Student Leadership and Development Committee.',
+    'Three certifications in 2026: AI Academy, Hackathon and Future Lab.',
+    'Built and launched an in-house HR system now used across Teknika Industri.'
+  ];
+  let qi = 0;
+  const qt = $('#quoteText');
+  function setNote(d) {
+    qi = (qi + d + notes.length) % notes.length;
+    qt.classList.add('swap');
+    setTimeout(() => { qt.textContent = notes[qi]; qt.classList.remove('swap'); }, 320);
+  }
+  $('#nextQ').addEventListener('click', () => setNote(1));
+  $('#prevQ').addEventListener('click', () => setNote(-1));
+
+  /* ---------- tilt kad + magnet butang ---------- */
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    const tk = $('.ticket');
+    tk.addEventListener('pointermove', e => {
+      const r = tk.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      tk.style.transform = `perspective(900px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`;
+    });
+    tk.addEventListener('pointerleave', () => tk.style.transform = '');
+    $$('[data-magnet],.slide-btn').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.translate = `${((e.clientX - r.left - r.width / 2) * .25).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px`;
+      });
+      el.addEventListener('pointerleave', () => el.style.translate = '');
+    });
+  }
+
+
+  /* ---------- [12] count-up (requestAnimationFrame) ---------- */
+  function countUp(el) {
+    if (el.dataset.done) return; el.dataset.done = 1;
+    const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), t0 = performance.now(), D = reduce ? 0 : 1600;
+    const step = t => { const p = D ? clamp((t - t0) / D, 0, 1) : 1; el.textContent = (to * ease(p)).toFixed(dec); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- [5] fan: ketik untuk buka (telefon) ---------- */
+  const fan = $('#fan');
+  if (fan) fan.addEventListener('click', () => fan.classList.toggle('open'));
+
+  /* ---------- [8] pil neumorphism: tekan / lepas ---------- */
+  $$('.pill').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
+
+  /* ---------- [11] spotlight ikut kursor (tukar CSS variable sahaja) ---------- */
+  const spot = $('#hire'), sh = $('#hire h2');
+  if (spot && matchMedia('(hover:hover)').matches) {
+    spot.addEventListener('pointermove', e => {
+      const r = spot.getBoundingClientRect(), h = sh.getBoundingClientRect();
+      spot.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      spot.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      sh.style.setProperty('--lx', (e.clientX - h.left) + 'px');
+      sh.style.setProperty('--ly', (e.clientY - h.top) + 'px');
+    });
+  }
+
+  /* ---------- jeda animasi bila seksyen di luar skrin ---------- */
+  const pio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('paused', !e.isIntersecting)));
+  $$('.hero,.story2,.proj,.lab,.spot').forEach(el => pio.observe(el));
+
+  /* ---------- init ---------- */
+  fit(); update();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); update(); });
+  addEventListener('load', () => { fit(); update(); });
+})();
+</script>
+</body>
+</html>

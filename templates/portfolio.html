@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakim Rahman — Portfolio Developer (Templat)</title>
+<style>
+:root{--bg:#0c0c10;--card:#15151c;--line:#26262f;--ink:#ecebf3;--mut:#8b8a99;--acc:#7cf5c4;--acc2:#8b7dff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(12,12,16,.9);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav b{font-family:ui-monospace,Menlo,monospace;color:var(--acc)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--mut)}
+nav ul a:hover{color:var(--ink)}
+.hero{padding:110px 0 80px}
+.hero .hi{font-family:ui-monospace,Menlo,monospace;color:var(--acc);font-size:14px}
+.hero h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.035em;margin:14px 0}
+.hero h1 .role{color:var(--acc2)}
+.hero h1 .role::after{content:"▍";color:var(--acc);animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--mut);max-width:560px;font-size:17px}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .2s,background .2s}
+.btn.p{background:var(--acc);color:#0c0c10}.btn.o{border:1px solid var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.stat{display:flex;gap:40px;margin-top:56px;flex-wrap:wrap}
+.stat b{font-size:34px;display:block;letter-spacing:-.02em}.stat span{color:var(--mut);font-size:13px}
+section{padding:70px 0}
+h2{font-size:13px;font-family:ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.08em;margin-bottom:8px}
+h3.t{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin-bottom:28px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.2,1),border-color .3s}
+.pj:hover{transform:translateY(-6px);border-color:#3a3a48}
+.pj .th{height:190px;display:grid;place-items:center;font-size:56px;position:relative;overflow:hidden}
+.pj .th::after{content:"Lihat projek ↗";position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,12,16,.7);font-size:15px;font-weight:600;opacity:0;transition:opacity .3s}
+.pj:hover .th::after{opacity:1}
+.pj .tx{padding:18px 20px 20px}
+.pj h4{font-size:18px}.pj p{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:11.5px;font-family:ui-monospace,Menlo,monospace;background:#1e1e27;border:1px solid var(--line);padding:3px 9px;border-radius:999px;color:#c9c8d6}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sk b{display:block;margin-bottom:8px}
+.bar{height:6px;background:#22222c;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.9,.2,1)}
+.in .bar i{transform:scaleX(var(--v))}
+.tl{border-left:2px solid var(--line);margin-left:6px}
+.tl div{position:relative;padding:0 0 28px 26px}
+.tl div::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl small{color:var(--acc);font-family:ui-monospace,Menlo,monospace}
+.tl b{display:block;font-size:17px}.tl p{color:var(--mut);font-size:14px}
+.contact{background:linear-gradient(135deg,#15151c,#1b1830);border:1px solid var(--line);border-radius:28px;padding:56px 36px;text-align:center}
+.contact h3{font-size:clamp(30px,5vw,48px);letter-spacing:-.03em}
+.contact p{color:var(--mut);margin:8px 0 24px}
+.mail{font-family:ui-monospace,Menlo,monospace;font-size:clamp(16px,2.5vw,22px);border-bottom:2px solid var(--acc);padding-bottom:2px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 50px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:760px){nav ul{display:none}.projects{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}.hero{padding:70px 0 50px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>&lt;hakim/&gt;</b><ul><li><a href="#projek">Projek</a></li><li><a href="#kemahiran">Kemahiran</a></li><li><a href="#pengalaman">Pengalaman</a></li><li><a href="#hubungi">Hubungi</a></li></ul></div></nav>
+
+<header class="hero w">
+  <span class="hi">// hai, saya Hakim 👋</span>
+  <h1>Saya bina <span class="role" id="role">website laju</span><br>untuk bisnes tempatan.</h1>
+  <p>Full-stack developer di Johor Bahru. 6 tahun membina sistem PHP, web app moden dan PWA untuk kilang, kedai runcit dan klinik.</p>
+  <div class="cta"><a class="btn p" href="#projek">Lihat projek →</a><a class="btn o" href="#hubungi">Hubungi saya</a></div>
+  <div class="stat"><div><b data-n="48">0</b><span>projek siap</span></div><div><b data-n="31">0</b><span>pelanggan</span></div><div><b data-n="6">0</b><span>tahun pengalaman</span></div></div>
+</header>
+
+<section id="projek" class="w">
+  <h2>01 / PROJEK</h2><h3 class="t">Kerja terpilih</h3>
+  <div class="projects">
+    <a class="pj rv" href="#"><div class="th" style="background:linear-gradient(135deg,#1f3b34,#0f1f1b)">🏭</div><div class="tx"><h4>Sistem Pengurusan Kilang</h4><p>Pesanan, stok bahan mentah dan jadual pengeluaran dalam satu dashboard.</p><div class="tags"><span>PHP 8.2</span><span>MySQL</span><span>Alpine.js</span></div></div></a>
+    <a class="pj rv" href="#"><div class="th" style="background:linear-gradient(135deg,#2b2350,#151229)">🛒</div><div class="tx"><h4>Kedai Runcit Online</h4><p>Katalog 2,000 produk, troli, bayaran FPX dan penghantaran dalam 1 jam.</p><div class="tags"><span>Laravel</span><span>Tailwind</span><span>Redis</span></div></div></a>
+    <a class="pj rv" href="#"><div class="th" style="background:linear-gradient(135deg,#3b2a1a,#1d150d)">☕</div><div class="tx"><h4>POS Kafe (PWA)</h4><p>Tablet di kaunter, paparan dapur, cetak resit thermal, berfungsi offline.</p><div class="tags"><span>PWA</span><span>IndexedDB</span><span>JS</span></div></div></a>
+    <a class="pj rv" href="#"><div class="th" style="background:linear-gradient(135deg,#123247,#0a1924)">🩺</div><div class="tx"><h4>Tempahan Klinik</h4><p>Pesakit tempah slot, terima peringatan WhatsApp, doktor lihat jadual harian.</p><div class="tags"><span>Vue</span><span>FastAPI</span><span>PostgreSQL</span></div></div></a>
+  </div>
+</section>
+
+<section id="kemahiran" class="w">
+  <h2>02 / KEMAHIRAN</h2><h3 class="t">Alat yang saya guna setiap hari</h3>
+  <div class="skills rv">
+    <div class="sk"><b>HTML &amp; CSS</b><div class="bar"><i style="--v:.95"></i></div></div>
+    <div class="sk"><b>JavaScript</b><div class="bar"><i style="--v:.88"></i></div></div>
+    <div class="sk"><b>PHP / Laravel</b><div class="bar"><i style="--v:.9"></i></div></div>
+    <div class="sk"><b>MySQL</b><div class="bar"><i style="--v:.82"></i></div></div>
+    <div class="sk"><b>Vue</b><div class="bar"><i style="--v:.7"></i></div></div>
+    <div class="sk"><b>Python</b><div class="bar"><i style="--v:.6"></i></div></div>
+    <div class="sk"><b>UI / Figma</b><div class="bar"><i style="--v:.75"></i></div></div>
+    <div class="sk"><b>DevOps / cPanel</b><div class="bar"><i style="--v:.8"></i></div></div>
+  </div>
+</section>
+
+<section id="pengalaman" class="w">
+  <h2>03 / PENGALAMAN</h2><h3 class="t">Perjalanan setakat ini</h3>
+  <div class="tl rv">
+    <div><small>2023 — kini</small><b>Freelance Full-stack Developer</b><p>Membina sistem dalaman dan web app untuk 20+ PKS di Johor.</p></div>
+    <div><small>2020 — 2023</small><b>Web Developer, Agensi Digital</b><p>Lebih 30 laman korporat dan kedai online; ketua pasukan frontend.</p></div>
+    <div><small>2019</small><b>Diploma Sains Komputer</b><p>Projek akhir: sistem kehadiran pelajar dengan kod QR.</p></div>
+  </div>
+</section>
+
+<section id="hubungi" class="w">
+  <div class="contact rv"><h3>Ada projek dalam kepala?</h3><p>Ceritakan idea anda. Saya balas dalam 24 jam.</p><a class="mail" href="mailto:hai@contoh.my">hai@contoh.my</a></div>
+</section>
+<footer>© 2026 Hakim Rahman (contoh) · Templat Portfolio · HTML + CSS + JS kecil</footer>
+
+<script>
+const roles=['website laju','sistem PHP','web app PWA','dashboard cantik'];let ri=0;const r=document.getElementById('role');
+setInterval(()=>{ri=(ri+1)%roles.length;r.textContent=roles[ri]},2600);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-n]').forEach(el=>{const to=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+'+';if(p<1)requestAnimationFrame(f)})(t0)});
+</script>
+</body>
+</html>

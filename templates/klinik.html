@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klinik Sihat Sentosa — Klinik &amp; Tempahan (Templat)</title>
+<style>
+:root{--brand:#0fa39a;--brand2:#0c7f78;--soft:#e8f7f5;--ink:#0f2e2b;--mut:#5a7470;--line:#d7ebe8;--warm:#ff7a59}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fbfefd;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+nav .w{display:flex;align-items:center;gap:26px;height:68px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:800}
+.lg i{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14.5px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14px;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn.p{background:var(--brand);color:#fff}.btn.p:hover{background:var(--brand2)}
+.btn.o{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+nav .btn{margin-left:auto}
+.hero{background:linear-gradient(180deg,var(--soft),#fbfefd);padding:60px 0}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.open{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.open.cl i{background:#9ca3af;animation:none}
+.open i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e88;animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #22c55e00}}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-.02em;margin:16px 0}
+.hero h1 span{color:var(--brand)}
+.hero p{color:var(--mut);font-size:17px;margin-bottom:24px;max-width:500px}
+.trust{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
+.trust b{font-size:24px;display:block}.trust small{color:var(--mut);font-size:13px}
+.hv{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
+.hv .blob{position:absolute;inset:6%;background:linear-gradient(145deg,#7fd8cf,var(--brand));border-radius:42% 58% 63% 37%/41% 44% 56% 59%;display:grid;place-items:center;font-size:clamp(100px,16vw,160px);animation:blob 10s ease-in-out infinite}
+@keyframes blob{50%{border-radius:58% 42% 37% 63%/56% 59% 41% 44%}}
+.hv .cd{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 12px 30px rgba(15,46,43,.12);font-size:13px;display:flex;gap:10px;align-items:center;animation:fl 5s ease-in-out infinite}
+.hv .cd b{display:block;font-size:14px}
+.hv .c1{left:-6%;top:18%}.hv .c2{right:-4%;bottom:14%;animation-delay:-2.5s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+section{padding:70px 0}
+.kick{color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.12em}
+h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;margin:6px 0 24px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .3s,box-shadow .3s}
+.sv:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(15,46,43,.08)}
+.sv i{font-style:normal;font-size:26px;width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;margin-bottom:10px}
+.sv b{display:block}.sv p{color:var(--mut);font-size:13.5px}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:center}
+.doc .av{width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:32px;flex-shrink:0}
+.doc b{display:block}.doc small{color:var(--mut);font-size:13px;display:block}
+.doc .on{color:#16a34a;font-weight:700;font-size:12px}
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px}
+.steps{display:grid;gap:14px}
+.steps div{display:flex;gap:12px;align-items:flex-start}
+.steps span{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--brand);font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.bf{display:grid;gap:14px}
+.bf label{font-size:13px;font-weight:600;color:var(--mut);display:grid;gap:6px}
+.bf select,.bf input{font:14px system-ui;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfefd}
+.dates,.slots{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.dates button,.slots button{font:600 13px system-ui;flex-shrink:0;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--ink);transition:background .2s,border-color .2s,color .2s}
+.dates button{display:grid;text-align:center;min-width:58px}
+.dates button small{font-size:11px;color:var(--mut)}
+.dates .on,.slots .on{background:var(--brand);border-color:var(--brand);color:#fff}.dates .on small{color:#d8fffb}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.done{background:var(--soft);border-radius:12px;padding:12px;font-size:14px;display:none}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px}
+.faq summary{padding:16px 0;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";font-size:20px;color:var(--brand);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mut);padding-bottom:16px;font-size:14.5px}
+.em{background:var(--warm);color:#fff;border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.em b{font-size:18px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0 40px}
+@media (max-width:860px){nav ul{display:none}.hero .w,.book{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.docs{grid-template-columns:1fr}.book{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="lg" href="#"><i>✚</i>Klinik Sihat Sentosa</a><ul><li><a href="#servis">Servis</a></li><li><a href="#doktor">Doktor</a></li><li><a href="#tempah">Tempahan</a></li><li><a href="#soalan">Soalan</a></li></ul><a class="btn p" href="#tempah">Tempah janji temu</a></div></nav>
+<header class="hero"><div class="w"><div><span class="open"><i></i><span id="st">Dibuka sekarang · hingga 10 malam</span></span><h1>Rawatan keluarga yang <span>mesra dan pantas</span>.</h1><p>Tempah janji temu dalam 1 minit. Kurang menunggu, lebih banyak masa untuk keluarga.</p><a class="btn p" href="#tempah">Tempah sekarang →</a> <a class="btn o" href="tel:0312345678">📞 Hubungi klinik</a>
+<div class="trust"><div><b>15+</b><small>tahun berkhidmat</small></div><div><b>4.9★</b><small>2,100 ulasan</small></div><div><b>&lt;15 min</b><small>purata menunggu</small></div></div></div>
+<div class="hv"><div class="blob">🩺</div><div class="cd c1">✅<div><b>Janji temu disahkan</b>Esok, 10:30 pagi</div></div><div class="cd c2">💊<div><b>Ubat sedia diambil</b>Kaunter 2</div></div></div></div></header>
+
+<section id="servis" class="w"><span class="kick">SERVIS</span><h2>Apa yang kami rawat</h2><div class="svc"><div class="sv"><i>🤒</i><b>Rawatan am</b><p>Demam, batuk, selesema, sakit perut.</p></div><div class="sv"><i>👶</i><b>Kesihatan kanak-kanak</b><p>Vaksin, pemeriksaan tumbesaran.</p></div><div class="sv"><i>❤️</i><b>Penyakit kronik</b><p>Darah tinggi, kencing manis, kolesterol.</p></div><div class="sv"><i>🧪</i><b>Ujian darah</b><p>Keputusan dalam 24 jam.</p></div><div class="sv"><i>🤰</i><b>Kesihatan wanita</b><p>Pemeriksaan kehamilan &amp; pap smear.</p></div><div class="sv"><i>💉</i><b>Vaksinasi</b><p>Influenza, hepatitis, perjalanan.</p></div><div class="sv"><i>🩹</i><b>Prosedur kecil</b><p>Jahitan, cuci luka, buang ketuat.</p></div><div class="sv"><i>📋</i><b>Pemeriksaan kerja</b><p>Untuk majikan dan permit.</p></div></div></section>
+
+<section id="doktor" class="w"><span class="kick">DOKTOR</span><h2>Kenali doktor kami</h2><div class="docs"><div class="doc"><span class="av">👩🏽‍⚕️</span><div><b>Dr. Nurul Huda</b><small>Pegawai Perubatan · 12 tahun</small><span class="on">● Bertugas hari ini</span></div></div><div class="doc"><span class="av">👨🏻‍⚕️</span><div><b>Dr. Jason Lim</b><small>Perubatan Keluarga · 9 tahun</small><span class="on">● Bertugas hari ini</span></div></div><div class="doc"><span class="av">👨🏾‍⚕️</span><div><b>Dr. Arjun Pillai</b><small>Kesihatan Kanak-kanak · 7 tahun</small><small>Bertugas Isnin, Rabu, Jumaat</small></div></div></div></section>
+
+<section id="tempah" class="w"><div class="book"><div><span class="kick">TEMPAHAN</span><h2>Tempah dalam 3 langkah</h2><div class="steps"><div><span>1</span><p><b>Pilih servis &amp; doktor</b><br><small style="color:var(--mut)">Atau "mana-mana doktor" untuk slot terawal.</small></p></div><div><span>2</span><p><b>Pilih tarikh &amp; masa</b><br><small style="color:var(--mut)">Slot yang penuh dipotong.</small></p></div><div><span>3</span><p><b>Terima pengesahan</b><br><small style="color:var(--mut)">Melalui SMS dan WhatsApp.</small></p></div></div></div>
+<form class="bf" id="bf"><label>Servis<select><option>Rawatan am</option><option>Kesihatan kanak-kanak</option><option>Penyakit kronik</option><option>Vaksinasi</option></select></label><label>Tarikh<div class="dates" id="dates"></div></label><label>Masa<div class="slots" id="slots"></div></label><label>Nama &amp; telefon<input required placeholder="Nama penuh"><input required type="tel" placeholder="01x-xxx xxxx"></label><button class="btn p" style="justify-content:center">Sahkan tempahan</button><div class="done" id="done"></div></form></div></section>
+
+<section id="soalan" class="w faq"><span class="kick">SOALAN LAZIM</span><h2>Ada soalan?</h2><details><summary>Perlukah saya tempah dulu?</summary><p>Tidak wajib. Pesakit tanpa tempahan dialu-alukan, tetapi pesakit bertempah diberi keutamaan.</p></details><details><summary>Adakah klinik menerima panel syarikat?</summary><p>Ya, kami menerima lebih 30 panel syarikat dan insurans. Bawa kad panel anda.</p></details><details><summary>Berapa lama keputusan ujian darah?</summary><p>Kebanyakan keputusan siap dalam 24 jam dan dihantar melalui WhatsApp.</p></details>
+<div class="em"><div><b>🚨 Kecemasan?</b><br>Untuk kecemasan yang mengancam nyawa, hubungi 999 atau pergi ke hospital terdekat.</div><a class="btn o" href="tel:999">Hubungi 999</a></div></section>
+<footer>© 2026 Klinik Sihat Sentosa (klinik rekaan) · Templat Klinik · Jalan Contoh, Johor Bahru</footer>
+<script>
+const days=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],dw=document.getElementById('dates'),sw=document.getElementById('slots');let selD,selS;
+for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const b=document.createElement('button');b.type='button';b.innerHTML=`<small>${i?days[d.getDay()]:'Hari ini'}</small>${d.getDate()}`;b.dataset.l=d.toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long'});dw.appendChild(b)}
+const times=['9:00','9:30','10:00','10:30','11:00','2:00','2:30','3:00','4:00','8:00'];
+function slots(seed){sw.innerHTML=times.map((t,i)=>`<button type="button" ${(i*7+seed)%4===0?'disabled':''}>${t}</button>`).join('');selS=null}
+dw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));selD=b.dataset.l;slots([...dw.children].indexOf(b))});
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));selS=b.textContent});
+dw.firstChild.click();
+document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();const d=document.getElementById('done');d.style.display='block';d.textContent=selS?`✅ Tempahan disahkan: ${selD}, ${selS}. Pengesahan dihantar melalui SMS.`:'⚠️ Sila pilih masa dahulu.'});
+const h=new Date().getHours();const op=h>=8&&h<22;document.getElementById('st').textContent=op?'Dibuka sekarang · hingga 10 malam':'Ditutup · dibuka 8 pagi';document.querySelector('.open').classList.toggle('cl',!op);
+</script>
+</body>
+</html>

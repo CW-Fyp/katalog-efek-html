@@ -215,3 +215,46 @@ canvasLoop($('[data-cv=wave]'), () => ({}),
 (() => { const b = $('#blurup'); const load = () => { b.classList.remove('loaded'); setTimeout(() => b.classList.add('loaded'), 900); };
   on(b.querySelector('.btn'), 'click', load);
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { load(); o.disconnect(); } }).observe(b); })();
+
+/* ---------- 17. LAYOUT ---------- */
+$$('.lyw').forEach(r => on(r, 'input', () => r.nextElementSibling.style.setProperty('--w', r.value)));
+
+/* ---------- 18. TEMA ---------- */
+(() => { const d = $('.th1'); on(d, 'click', () => d.querySelector('b').textContent = d.classList.contains('on') ? '🌙 Mod gelap' : '☀️ Mod cerah'); })();
+(() => { const d = $('.th3'), r = d.querySelector('input'); const set = () => d.style.setProperty('--c', `hsl(${r.value} 80% 60%)`); on(r, 'input', set); set(); })();
+(() => { const d = $('.th4'), c = ['#6d4aff', '#ff4f7b', '#16b8a6', '#ffb020']; let i = 0;
+  on(d, 'click', e => { if (e.target.closest('input,label')) return; d.style.setProperty('--ac', c[++i % c.length]); }); })();
+(() => { const d = $('.th5'), r = d.querySelector('input'); on(r, 'input', () => d.style.setProperty('--h', r.value)); })();
+
+/* ---------- 19. BORANG ---------- */
+(() => { const i = $('#pwi'), m = $('#pwm'), l = $('#pwl'), cols = ['#e0445a', '#f08a24', '#f0b429', '#2fb36b'], txt = ['Lemah', 'Sederhana', 'Baik', 'Kuat 💪'];
+  on(i, 'input', () => { const v = i.value; let s = 0;
+    if (v.length >= 8) s++; if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++; if (/\d/.test(v)) s++; if (/[^\w]/.test(v)) s++;
+    m.style.transform = `scaleX(${v ? Math.max(s, 1) / 4 : 0})`; m.style.background = cols[Math.max(s - 1, 0)]; l.textContent = v ? txt[Math.max(s - 1, 0)] : 'Taip kata laluan'; });
+  on('#pwt', 'click', () => { i.type = i.type === 'password' ? 'text' : 'password'; }); })();
+(() => { const ins = $$('#otp input');
+  ins.forEach((x, k) => { on(x, 'input', () => { x.value = x.value.replace(/\D/g, '').slice(-1); if (x.value && ins[k + 1]) ins[k + 1].focus(); });
+    on(x, 'keydown', e => { if (e.key === 'Backspace' && !x.value && ins[k - 1]) ins[k - 1].focus(); }); }); })();
+(() => { const r = $('#rgi'), o = $('#rgo'), w = r.parentNode;
+  const set = () => { const p = r.value / r.max * 100; w.style.setProperty('--p', p); o.textContent = 'RM ' + r.value; }; on(r, 'input', set); set(); })();
+(() => { const d = $('#drop'), f = d.querySelector('input'), b = d.querySelector('b');
+  const show = n => { b.textContent = '✅ ' + n; };
+  ['dragenter', 'dragover'].forEach(ev => on(d, ev, e => { e.preventDefault(); d.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => on(d, ev, e => { e.preventDefault(); d.classList.remove('over'); }));
+  on(d, 'drop', e => { const x = e.dataTransfer.files[0]; if (x) show(x.name); });
+  on(f, 'change', () => f.files[0] && show(f.files[0].name)); })();
+
+/* ---------- 20. NAVIGASI ---------- */
+(() => { const s = $('#shrink'), h = s.querySelector('.hdr'); on(s, 'scroll', () => h.classList.toggle('small', s.scrollTop > 10), { passive: true }); })();
+(() => { const s = $('#headroom'), h = s.querySelector('.hdr'); let last = 0;
+  on(s, 'scroll', () => { const y = s.scrollTop; h.classList.toggle('hide', y > last && y > 40); last = y; }, { passive: true }); })();
+(() => { const d = $('#drawer'); on(d, 'click', e => { if (e.target.closest('[data-open]')) d.classList.add('open'); if (e.target.closest('[data-close]')) d.classList.remove('open'); }); })();
+(() => { const s = $('#totop'), b = $('#ttb'), pr = b.querySelector('.pr');
+  on(s, 'scroll', () => { const p = s.scrollTop / (s.scrollHeight - s.clientHeight); b.classList.toggle('show', s.scrollTop > 30); pr.style.strokeDashoffset = 107 * (1 - p); }, { passive: true });
+  on(b, 'click', () => s.scrollTo({ top: 0, behavior: 'smooth' })); })();
+(() => { const n = $('#bn'), bs = $$('button', n), ind = n.querySelector('.ind'), scr = $('#bnscr'), lab = ['🏠 Utama', '🔍 Cari', '🛒 Troli', '👤 Profil'];
+  bs.forEach((b, i) => on(b, 'click', () => { bs.forEach(x => x.classList.toggle('on', x === b)); ind.style.transform = `translateX(${i * 100}%)`; scr.textContent = lab[i]; })); })();
+(() => { const box = $('#spy'), links = $$('#spyn a');
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.t === e.target.id)); }), { root: box, threshold: .6 });
+  $$('section', box).forEach(s => o.observe(s));
+  links.forEach(a => on(a, 'click', () => { const t = document.getElementById(a.dataset.t); box.scrollTo({ top: t.offsetTop - box.offsetTop, behavior: 'smooth' }); })); })();

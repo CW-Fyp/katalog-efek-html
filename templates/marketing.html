@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jualan Mega 12.12 — Halaman Marketing (Demo Efek Ringan)</title>
+<style>
+/* Halaman kempen gaya berani: merah jambu panas + kuning + hitam. Efek ringan sahaja. */
+:root{--hot:#ff2e63;--hot2:#ff6b9a;--yl:#ffe14d;--ink:#120a0f;--cream:#fff8f0;--bl:#2e5bff;--gr:#00c48c;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+.nav{position:absolute;top:0;left:0;right:0;z-index:10}
+.nav .w{display:flex;align-items:center;height:76px;gap:20px;color:#fff}
+.nav .lg{font-weight:900;font-size:22px;letter-spacing:-.04em}
+.nav .lg span{color:var(--yl)}
+.nav .sp{flex:1}
+.nav a.cta{background:var(--yl);color:var(--ink);font-weight:800;padding:10px 18px;border-radius:99px;font-size:14px;transition:transform .25s var(--ease)}
+.nav a.cta:hover{transform:rotate(-3deg) scale(1.05)}
+
+/* HERO */
+.hero{background:var(--hot);color:#fff;padding:130px 0 120px;position:relative;overflow:hidden;
+  background-image:radial-gradient(circle at 80% 20%,var(--hot2),transparent 45%),radial-gradient(circle at 10% 90%,#d4144b,transparent 50%)}
+/* corak titik statik */
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.5px);background-size:26px 26px}
+.hero .w{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.kicker{display:inline-flex;gap:8px;align-items:center;background:var(--ink);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:20px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--yl);animation:kelip 1s steps(1) infinite}
+@keyframes kelip{50%{opacity:0}}
+.hero h1{font-size:clamp(56px,10vw,140px);line-height:.86;letter-spacing:-.06em;font-weight:900;text-transform:uppercase}
+.hero h1 .ol{color:transparent;-webkit-text-stroke:2.5px #fff}
+.hero h1 .yl{color:var(--yl);display:inline-block;animation:goyang 2.4s ease-in-out infinite;transform-origin:bottom center}
+@keyframes goyang{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.hero p{font-size:19px;max-width:500px;margin:22px 0 30px;opacity:.95}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;padding:16px 26px;border-radius:16px;transition:transform .25s var(--ease),box-shadow .25s}
+.b.y{background:var(--yl);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.b.y:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.b.y:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.b.o{border:2.5px solid #fff}
+.b.o:hover{transform:translateY(-3px)}
+
+/* lencana bulat berputar */
+.seal{position:relative;width:min(340px,80vw);aspect-ratio:1;margin:0 auto}
+.seal .disc{position:absolute;inset:0;border-radius:50%;background:var(--yl);color:var(--ink);display:grid;place-items:center;text-align:center;box-shadow:10px 10px 0 var(--ink)}
+.seal .disc b{display:block;font-size:clamp(70px,9vw,110px);font-weight:900;letter-spacing:-.06em;line-height:.85}
+.seal .disc small{font-size:16px;font-weight:800;letter-spacing:.05em}
+.seal svg{position:absolute;inset:-34px;width:calc(100% + 68px);height:calc(100% + 68px);animation:putar 18s linear infinite}
+.seal text{font-size:15px;font-weight:900;letter-spacing:4px;fill:#fff}
+@keyframes putar{to{transform:rotate(360deg)}}
+.spark{position:absolute;font-size:34px;animation:apung 3s ease-in-out infinite}
+.spark.s1{top:-10px;left:-20px}.spark.s2{bottom:10px;right:-24px;animation-delay:1s}.spark.s3{top:40%;right:-40px;animation-delay:.5s;font-size:24px}
+@keyframes apung{50%{transform:translateY(-12px) rotate(10deg)}}
+
+/* COUNTDOWN */
+.cd-wrap{position:relative;margin-top:-56px;z-index:5}
+.cd{background:var(--ink);color:#fff;border-radius:28px;padding:26px 30px;display:flex;align-items:center;gap:30px;flex-wrap:wrap;justify-content:space-between;box-shadow:0 20px 40px -20px rgba(18,10,15,.6)}
+.cd h3{font-size:18px}.cd h3 small{display:block;font-size:13px;color:#b59aa6;font-weight:500}
+.units{display:flex;gap:12px}
+.u{text-align:center}
+.u .box{width:78px;height:82px;border-radius:16px;background:#2a1820;overflow:hidden;position:relative;font-size:40px;font-weight:900;font-variant-numeric:tabular-nums}
+.u .box span{position:absolute;inset:0;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.u .box::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.5)}
+.u small{display:block;font-size:11.5px;color:#b59aa6;margin-top:6px;letter-spacing:.08em;text-transform:uppercase}
+.sep{font-size:34px;font-weight:900;color:var(--hot);align-self:center;margin-top:-18px;animation:kelip 1s steps(1) infinite}
+
+/* JALUR MARQUEE bersilang */
+.bands{position:relative;height:170px;margin:70px 0 40px;overflow:hidden}
+.band{position:absolute;left:-5%;width:110%;padding:14px 0;overflow:hidden;white-space:nowrap}
+.band.a{background:var(--yl);top:40px;transform:rotate(-3deg)}
+.band.b{background:var(--ink);color:#fff;top:60px;transform:rotate(2.5deg)}
+.band .t{display:inline-flex;gap:40px;font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:-.02em;animation:marq 22s linear infinite}
+.band.b .t{animation-direction:reverse;animation-duration:26s}
+.band .t span{display:inline-flex;align-items:center;gap:40px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* TAJUK SEKSYEN */
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.sh h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.05em;line-height:.95;font-weight:900;text-transform:uppercase}
+.sh h2 .ol{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.sh p{max-width:360px;color:#5e4a54}
+
+/* KAD TAWARAN */
+.deals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dl{background:#fff;border:2.5px solid var(--ink);border-radius:24px;padding:16px;position:relative;transition:transform .3s var(--ease),box-shadow .3s}
+.dl:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:8px 8px 0 var(--ink)}
+.dl .im{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:84px;margin-bottom:12px;overflow:hidden}
+.dl .im span{transition:transform .5s var(--ease)}.dl:hover .im span{transform:scale(1.15) rotate(8deg)}
+.dl .stamp{position:absolute;top:-14px;right:-12px;width:70px;height:70px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;font-size:19px;line-height:.9;transform:rotate(12deg);border:2.5px solid var(--ink)}
+.dl .stamp small{display:block;font-size:10px}
+.dl b{font-size:16px;display:block}
+.dl .pr{display:flex;gap:8px;align-items:baseline;margin-top:4px}
+.dl .pr strong{font-size:22px;color:var(--hot)}.dl .pr s{color:#9a8790;font-size:14px}
+.claim{margin-top:12px;font-size:12px;color:#5e4a54}
+.claim .tr{height:10px;border-radius:9px;background:#ffe3eb;overflow:hidden;margin-top:5px;border:1.5px solid var(--ink)}
+.claim .tr i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--hot) 0 8px,#ff5a85 8px 16px);transform-origin:left;transform:scaleX(0);transition:transform 1.3s var(--ease)}
+.in .claim .tr i{transform:scaleX(var(--v))}
+
+/* BAUCER */
+.vouchers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:80px}
+.vc{display:flex;border-radius:20px;overflow:hidden;border:2.5px solid var(--ink);background:#fff;position:relative;transition:transform .3s var(--ease)}
+.vc:hover{transform:translateY(-5px)}
+.vc .l{background:var(--c);width:120px;display:grid;place-items:center;text-align:center;font-weight:900;color:var(--ink);font-size:30px;line-height:.9;border-right:2.5px dashed var(--ink);position:relative}
+.vc .l small{display:block;font-size:12px}
+.vc .l::before,.vc .l::after{content:"";position:absolute;right:-13px;width:24px;height:24px;border-radius:50%;background:var(--cream);border:2.5px solid var(--ink)}
+.vc .l::before{top:-14px}.vc .l::after{bottom:-14px}
+.vc .r{padding:16px 18px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.vc .r b{font-size:15px}.vc .r small{color:#5e4a54;font-size:12.5px}
+.code{margin-top:8px;display:flex;align-items:center;gap:8px}
+.code span{font-family:ui-monospace,Consolas,monospace;font-weight:700;border:1.5px dashed var(--ink);padding:4px 10px;border-radius:8px;font-size:13px}
+.copy{background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;position:relative;overflow:hidden;min-width:68px}
+.copy .a,.copy .b2{display:block;transition:transform .35s var(--ease)}
+.copy .b2{position:absolute;inset:0;display:grid;place-items:center;transform:translateY(100%);background:var(--gr)}
+.copy.ok .b2{transform:none}
+
+/* SEBELUM / SELEPAS */
+.ba-sec{margin-top:100px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+.ba{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;border:2.5px solid var(--ink);user-select:none;touch-action:none;cursor:ew-resize}
+.ba .side{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:900}
+.ba .bf{background:repeating-linear-gradient(45deg,#ddd 0 14px,#e8e8e8 14px 28px);color:#777}
+.ba .af{background:linear-gradient(135deg,var(--hot),#ff9a3c);color:#fff;clip-path:inset(0 0 0 var(--x,50%))}
+.ba .side div{font-size:22px}.ba .side span{display:block;font-size:70px}
+.ba .side small{font-size:13px;font-weight:600;opacity:.8}
+.ba .knob{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%)}
+.ba .knob::after{content:"⇆";position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);transform:translate(-50%,-50%);display:grid;place-items:center;font-weight:900;border:2.5px solid var(--ink)}
+.ba .lb{position:absolute;top:14px;font-size:12px;font-weight:800;background:var(--ink);color:#fff;padding:4px 10px;border-radius:99px}
+.ba .lb.l{left:14px}.ba .lb.r{right:14px;background:var(--yl);color:var(--ink)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:100px;border:2.5px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff}
+.st{padding:30px 24px;border-right:2.5px solid var(--ink)}
+.st:last-child{border-right:0}
+.st b{font-size:clamp(36px,4.4vw,58px);font-weight:900;letter-spacing:-.05em;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.st:nth-child(2) b{color:var(--hot)}.st:nth-child(3) b{color:var(--bl)}
+.st span{font-size:14px;color:#5e4a54}
+
+/* SOSIAL — scroll snap */
+.social{margin-top:100px}
+.snap{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:none}
+.snap::-webkit-scrollbar{display:none}
+.post{flex:0 0 260px;scroll-snap-align:start;aspect-ratio:9/14;border-radius:22px;border:2.5px solid var(--ink);padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;position:relative;overflow:hidden;transition:transform .3s var(--ease)}
+.post:hover{transform:translateY(-6px) rotate(1deg)}
+.post .big{font-size:90px;text-align:center}
+.post .usr{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.post .usr i{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:12px}
+.post p{font-size:14px;font-weight:600}
+.post .likes{font-size:12px;opacity:.85;margin-top:6px}
+
+/* CTA AKHIR */
+.final{margin:100px 0 0;background:var(--ink);color:#fff;padding:90px 0;text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(44px,8vw,110px);line-height:.88;letter-spacing:-.06em;font-weight:900;text-transform:uppercase}
+.final h2 .yl{color:var(--yl)}
+.final p{margin:20px auto 34px;max-width:520px;color:#c8b3bd;font-size:17px}
+.confetti{position:absolute;width:10px;height:16px;border-radius:2px;top:-20px;animation:jatuh linear infinite}
+@keyframes jatuh{to{transform:translateY(560px) rotate(540deg)}}
+footer{background:var(--ink);color:#7d6a73;text-align:center;font-size:12.5px;padding:0 0 30px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.paused,.paused *{animation-play-state:paused!important}
+
+@media(max-width:980px){
+  .hero .w{grid-template-columns:1fr}.seal{width:260px;margin-top:30px}
+  .deals{grid-template-columns:1fr 1fr}.vouchers{grid-template-columns:1fr}.ba-sec{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:2.5px solid var(--ink)}
+  .cd{justify-content:center;text-align:center}
+}
+@media(max-width:520px){
+  .u .box{width:58px;height:64px;font-size:30px}.units{gap:6px}.sep{font-size:24px}
+  .deals{gap:12px}.dl{padding:10px}.dl .im{font-size:56px}.dl .stamp{width:54px;height:54px;font-size:15px}
+  .band .t{font-size:20px}.bands{height:120px;margin:30px 0 10px}.band.a{top:20px}.band.b{top:40px}.nav a.cta{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.claim .tr i{transform:scaleX(var(--v))}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="w"><span class="lg">kedai<span>.</span>ku</span><div class="sp"></div><a href="#deals" class="cta">Rebut sekarang ⚡</a></div></header>
+
+<section class="hero" id="hero"><div class="w">
+  <div>
+    <span class="kicker"><i></i> LIVE · Pra-jualan bermula sekarang</span>
+    <h1>Jualan<br><span class="ol">Mega</span> <span class="yl">12.12</span></h1>
+    <p>Diskaun sehingga 70%, penghantaran percuma tanpa minimum, dan baucer RM12 setiap jam. 4 hari sahaja.</p>
+    <div class="btns"><a href="#deals" class="b y">Lihat tawaran →</a><a href="#baucer" class="b o">Kumpul baucer</a></div>
+  </div>
+  <div class="seal">
+    <svg viewBox="0 0 400 400"><defs><path id="c" d="M200,200 m-180,0 a180,180 0 1,1 360,0 a180,180 0 1,1 -360,0"/></defs><text><textPath href="#c">★ DISKAUN BESAR ★ PENGHANTARAN PERCUMA ★ BAUCER SETIAP JAM </textPath></text></svg>
+    <div class="disc"><div><small>SEHINGGA</small><b>70%</b><small>DISKAUN</small></div></div>
+    <span class="spark s1">✨</span><span class="spark s2">🎁</span><span class="spark s3">⚡</span>
+  </div>
+</div></section>
+
+<div class="w cd-wrap rv"><div class="cd">
+  <h3>Jualan besar bermula dalam<small>12 Disember 2026, 12:00 tengah malam</small></h3>
+  <div class="units" id="units">
+    <div class="u"><div class="box" data-k="d"><span>00</span></div><small>Hari</small></div><span class="sep">:</span>
+    <div class="u"><div class="box" data-k="h"><span>00</span></div><small>Jam</small></div><span class="sep">:</span>
+    <div class="u"><div class="box" data-k="m"><span>00</span></div><small>Minit</small></div><span class="sep">:</span>
+    <div class="u"><div class="box" data-k="s"><span>00</span></div><small>Saat</small></div>
+  </div>
+  <a href="#" class="b y" style="padding:13px 20px">🔔 Ingatkan saya</a>
+</div></div>
+
+<div class="bands" id="bands">
+  <div class="band a"><div class="t"><span>⚡ Flash sale tiap jam ⚡ Penghantaran percuma ⚡ Cashback 12% ⚡ Baucer RM12 </span><span>⚡ Flash sale tiap jam ⚡ Penghantaran percuma ⚡ Cashback 12% ⚡ Baucer RM12 </span></div></div>
+  <div class="band b"><div class="t"><span>★ 12.12 ★ JANGAN TERLEPAS ★ STOK TERHAD ★ 12.12 ★ JANGAN TERLEPAS ★ STOK TERHAD </span><span>★ 12.12 ★ JANGAN TERLEPAS ★ STOK TERHAD ★ 12.12 ★ JANGAN TERLEPAS ★ STOK TERHAD </span></div></div>
+</div>
+
+<main class="w">
+  <section id="deals">
+    <div class="sh rv"><h2>Tawaran<br><span class="ol">paling panas</span></h2><p>Harga istimewa hanya untuk 12.12. Bila stok habis, habislah.</p></div>
+    <div class="deals">
+      <div class="dl rv"><span class="stamp"><div>-60%<small>HARI INI</small></div></span><div class="im" style="background:#ffe3eb"><span>👟</span></div><b>Kasut Lari Ultra</b><div class="pr"><strong>RM 119</strong><s>RM 299</s></div><div class="claim">87% dituntut<div class="tr"><i style="--v:.87"></i></div></div></div>
+      <div class="dl rv"><span class="stamp" style="background:var(--yl);color:var(--ink)"><div>-45%<small>HARI INI</small></div></span><div class="im" style="background:#e5ecff"><span>🎒</span></div><b>Beg Komuter Pro</b><div class="pr"><strong>RM 89</strong><s>RM 159</s></div><div class="claim">62% dituntut<div class="tr"><i style="--v:.62"></i></div></div></div>
+      <div class="dl rv"><span class="stamp"><div>-70%<small>HARI INI</small></div></span><div class="im" style="background:#fff3c2"><span>🕶️</span></div><b>Cermin Mata Retro</b><div class="pr"><strong>RM 39</strong><s>RM 129</s></div><div class="claim">94% dituntut<div class="tr"><i style="--v:.94"></i></div></div></div>
+      <div class="dl rv"><span class="stamp" style="background:var(--gr)"><div>-35%<small>HARI INI</small></div></span><div class="im" style="background:#d9f7ec"><span>🧴</span></div><b>Set Penjagaan Kulit</b><div class="pr"><strong>RM 65</strong><s>RM 99</s></div><div class="claim">41% dituntut<div class="tr"><i style="--v:.41"></i></div></div></div>
+    </div>
+  </section>
+
+  <section class="vouchers" id="baucer">
+    <div class="vc rv" style="--c:var(--yl)"><div class="l"><div><small>RM</small>12<small>OFF</small></div></div><div class="r"><b>Baucer setiap jam</b><small>Min. belanja RM60</small><div class="code"><span>JAM12</span><button class="copy"><span class="a">Salin</span><span class="b2">✓ Disalin</span></button></div></div></div>
+    <div class="vc rv" style="--c:#ffc2d4"><div class="l"><div>12<small>% CASHBACK</small></div></div><div class="r"><b>Cashback e-wallet</b><small>Maksimum RM30</small><div class="code"><span>CB1212</span><button class="copy"><span class="a">Salin</span><span class="b2">✓ Disalin</span></button></div></div></div>
+    <div class="vc rv" style="--c:#b9f0dc"><div class="l"><div>🚚<small>PERCUMA</small></div></div><div class="r"><b>Penghantaran percuma</b><small>Tiada minimum belanja</small><div class="code"><span>FREESHIP</span><button class="copy"><span class="a">Salin</span><span class="b2">✓ Disalin</span></button></div></div></div>
+  </section>
+
+  <section class="ba-sec">
+    <div class="rv"><div class="sh" style="margin-bottom:16px"><h2>Belanja<br><span class="ol">lebih bijak</span></h2></div><p style="color:#5e4a54;font-size:17px;max-width:420px">Tarik penggelongsor untuk lihat beza bakul belanja biasa dengan bakul 12.12 — barang sama, harga jauh lebih rendah.</p></div>
+    <div class="ba rv" id="ba">
+      <div class="side bf"><div><span>🛒</span>RM 687<br><small>Harga biasa</small></div></div>
+      <div class="side af"><div><span>🛍️</span>RM 312<br><small>Harga 12.12 — jimat RM 375!</small></div></div>
+      <span class="lb l">SEBELUM</span><span class="lb r">12.12</span><span class="knob"></span>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="st rv"><b><span class="cu" data-to="2">0</span>J+</b><span>pembeli tahun lepas</span></div>
+    <div class="st rv"><b><span class="cu" data-to="70">0</span>%</b><span>diskaun maksimum</span></div>
+    <div class="st rv"><b><span class="cu" data-to="12000">0</span></b><span>jenama terlibat</span></div>
+    <div class="st rv"><b><span class="cu" data-to="96">0</span></b><span>jam jualan nonstop</span></div>
+  </section>
+
+  <section class="social">
+    <div class="sh rv"><h2>#Haul<span class="ol">1212</span></h2><p>Apa orang beli tahun lepas. Tag kami untuk masuk senarai!</p></div>
+    <div class="snap">
+      <div class="post" style="background:linear-gradient(160deg,#ff2e63,#ff9a3c)"><div class="usr"><i>AI</i>@aina.shop</div><div class="big">👗</div><div><p>"Dapat 5 helai dress bawah RM100 😭"</p><div class="likes">♥ 12.4k · 💬 340</div></div></div>
+      <div class="post" style="background:linear-gradient(160deg,#2e5bff,#8fb0ff)"><div class="usr"><i>RZ</i>@razak.tech</div><div class="big">🎮</div><div><p>"Controller baru separuh harga!"</p><div class="likes">♥ 8.1k · 💬 211</div></div></div>
+      <div class="post" style="background:linear-gradient(160deg,#00c48c,#a6f0d4)"><div class="usr"><i>SF</i>@sofea.home</div><div class="big">🪴</div><div><p>"Rumah baru siap hias dengan baucer"</p><div class="likes">♥ 15.9k · 💬 502</div></div></div>
+      <div class="post" style="background:linear-gradient(160deg,#120a0f,#5a2a3c)"><div class="usr"><i>HK</i>@hakim.fit</div><div class="big">🏋️</div><div><p>"Set gym lengkap, cashback lagi"</p><div class="likes">♥ 6.7k · 💬 128</div></div></div>
+      <div class="post" style="background:linear-gradient(160deg,#ffb800,#ffe14d);color:var(--ink)"><div class="usr"><i style="background:var(--ink);color:#fff">ML</i>@melissa.bake</div><div class="big">🍰</div><div><p>"Oven idaman akhirnya!"</p><div class="likes">♥ 9.3k · 💬 276</div></div></div>
+    </div>
+  </section>
+</main>
+
+<section class="final" id="final"><div class="w" style="position:relative">
+  <h2>Jumpa<br>pada <span class="yl">12.12</span></h2>
+  <p>Simpan barang dalam troli dari sekarang. Bila jam berdetik 12 malam — terus checkout.</p>
+  <a href="#" class="b y">Mula isi troli →</a>
+</div></section>
+<footer>Demo UI · kedai.ku (jenama rekaan) · HTML + CSS + JS kecil · Tiada library</footer>
+
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // countdown ke 12.12 (MYT) — nombor gelongsor bila berubah
+  const target=new Date('2026-12-12T00:00:00+08:00').getTime();
+  const boxes={};document.querySelectorAll('#units .box').forEach(b=>boxes[b.dataset.k]=b);
+  const setBox=(b,v)=>{const cur=b.lastElementChild;if(cur.textContent===v)return;const n=document.createElement('span');n.textContent=v;n.style.transform='translateY(-100%)';
+    b.appendChild(n);requestAnimationFrame(()=>{cur.style.transform='translateY(100%)';n.style.transform='none'});setTimeout(()=>cur.remove(),520)};
+  const tick=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;
+    const v={d:d,h:Math.floor(s/3600),m:Math.floor(s%3600/60),s:s%60};for(const k in v)setBox(boxes[k],String(v[k]).padStart(2,'0'))};
+  tick();setInterval(tick,1000);
+  // salin kod (demo visual)
+  document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{const code=b.previousElementSibling.textContent;try{navigator.clipboard&&navigator.clipboard.writeText(code)}catch(e){}
+    b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1600)});
+  // sebelum/selepas — tukar --x sahaja
+  const ba=document.getElementById('ba');let drag=false;
+  const setX=e=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--x',Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100))+'%')};
+  ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);setX(e)});
+  ba.addEventListener('pointermove',e=>{if(drag)setX(e)});ba.addEventListener('pointerup',()=>drag=false);
+  // count-up + reveal
+  const cu=el=>{if(el.dataset.d)return;el.dataset.d=1;const to=+el.dataset.to,t0=performance.now(),D=reduce?1:1500;
+    const s=t=>{const p=Math.min(1,(t-t0)/D);el.textContent=Math.round(to*(1-Math.pow(1-p,4))).toLocaleString('en-MY');if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.cu').forEach(cu)}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+  // konfeti CSS (transform sahaja) di CTA akhir
+  const fin=document.getElementById('final'),cols=['#ffe14d','#ff2e63','#2e5bff','#00c48c','#fff'];
+  if(!reduce)for(let i=0;i<22;i++){const c=document.createElement('span');c.className='confetti';
+    c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-duration:${4+Math.random()*4}s;animation-delay:${-Math.random()*6}s`;fin.appendChild(c)}
+  // jeda animasi bila luar skrin
+  const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));
+  ['hero','bands','final'].forEach(id=>pio.observe(document.getElementById(id)));
+})();
+</script>
+</body>
+</html>

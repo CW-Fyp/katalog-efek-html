@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resitku — Landing Page (Demo Efek Ringan)</title>
+<style>
+/* RESITKU — landing page gaya editorial krim + oren. Efek ringan sahaja. */
+:root{--bg:#fbf7ef;--ink:#16130f;--ink2:#5c564c;--ink3:#9a9285;--line:#e8e1d3;--card:#fff;
+  --or:#ff5a1f;--un:#6d4aff;--hj:#19a974;--kn:#ffd23f;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:30;background:rgba(251,247,239,.94);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.sc{border-color:var(--line)}
+.nav .w{display:flex;align-items:center;gap:28px;height:70px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:var(--kn);font-style:normal;font-size:15px}
+.menu{display:flex;gap:26px;font-size:14.5px;color:var(--ink2)}
+.menu a{position:relative}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:14.5px;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.ln{border:1.5px solid var(--ink)}
+.btn .ar{transition:transform .25s var(--ease)}.btn:hover .ar{transform:translateX(4px)}
+
+/* HERO */
+.hero{padding:70px 0 40px;position:relative}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 14px 5px 5px;font-size:13px;color:var(--ink2);margin-bottom:22px}
+.pill b{background:var(--or);color:#fff;border-radius:99px;padding:3px 10px;font-size:11.5px}
+h1{font-size:clamp(38px,5.6vw,70px);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.hl{position:relative;display:inline-block;white-space:nowrap}
+.hl svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.4em;overflow:visible}
+.hl path{fill:none;stroke:var(--or);stroke-width:7;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:lukis 1.2s .6s var(--ease) forwards}
+@keyframes lukis{to{stroke-dashoffset:0}}
+.lead{font-size:18px;color:var(--ink2);max-width:500px;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.proof{display:flex;align-items:center;gap:14px;margin-top:32px;font-size:13.5px;color:var(--ink2)}
+.faces{display:flex}.faces span{width:36px;height:36px;border-radius:50%;border:3px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.faces span:first-child{margin-left:0}
+.stars{color:#f5a300;letter-spacing:2px}
+
+/* mockup dibina dengan CSS */
+.stage{position:relative;height:500px}
+.blobbg{position:absolute;inset:30px 10px 20px 40px;border-radius:40px;background:linear-gradient(135deg,#ffd9c7,#e6deff 60%,#d5f5e6);transform:rotate(-4deg)}
+.mock{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 40px -24px rgba(40,30,10,.35)}
+.m1{left:0;top:60px;width:320px;padding:20px;animation:apung 6s ease-in-out infinite}
+.m2{right:0;top:0;width:180px;padding:16px;animation:apung 5s 1s ease-in-out infinite}
+.m3{left:30px;bottom:10px;width:230px;padding:14px 16px;display:flex;gap:12px;align-items:center;animation:apung 5.5s .5s ease-in-out infinite}
+.m4{right:0;bottom:110px;width:210px;padding:16px;animation:apung 6.5s 1.5s ease-in-out infinite}
+@keyframes apung{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.inv-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.inv-h b{font-size:15px}.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px}
+.tag.g{background:#ddf6ea;color:#0f8a5c}.tag.o{background:#ffe6db;color:#c8420f}
+.inv-l{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px dashed var(--line)}
+.inv-t{display:flex;justify-content:space-between;margin-top:12px;font-weight:800;font-size:18px}
+.paybtn{margin-top:14px;background:var(--ink);color:#fff;border-radius:11px;text-align:center;padding:10px;font-weight:700;font-size:13px;position:relative;overflow:hidden}
+.paybtn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-100%);animation:kilau 3s 1.5s ease-in-out infinite}
+@keyframes kilau{60%,100%{transform:translateX(100%)}}
+.m2 small{font-size:11.5px;color:var(--ink3)}.m2 b{display:block;font-size:24px;letter-spacing:-.03em}
+.minibars{display:flex;align-items:flex-end;gap:5px;height:50px;margin-top:10px}
+.minibars i{flex:1;border-radius:4px;background:var(--un);opacity:.85;transform-origin:bottom;animation:tumbuh 1s var(--ease) both}
+@keyframes tumbuh{from{transform:scaleY(0)}}
+.ok{width:40px;height:40px;border-radius:12px;background:#ddf6ea;display:grid;place-items:center;flex:none}
+.ok path{fill:none;stroke:var(--hj);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:lukis .6s 1.4s var(--ease) forwards}
+.m3 b{font-size:13.5px;display:block}.m3 small{font-size:12px;color:var(--ink3)}
+.m4 .rw{display:flex;align-items:center;gap:10px;font-size:12.5px;margin-top:8px}
+.m4 .dt{width:8px;height:8px;border-radius:50%}
+.sticker{position:absolute;left:300px;top:410px;width:86px;height:86px;border-radius:50%;background:var(--kn);display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.1;transform:rotate(12deg)}
+.sticker svg{position:absolute;inset:-14px;width:114px;height:114px;animation:putar 14s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.sticker text{font-size:9.5px;font-weight:700;letter-spacing:2.3px;fill:var(--ink)}
+
+/* MARQUEE logo */
+.logos{padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.logos p{text-align:center;font-size:13px;color:var(--ink3);margin-bottom:18px}
+.lt{display:flex;gap:56px;width:max-content;animation:marq 30s linear infinite}
+.lt span{font-weight:800;font-size:22px;color:#b5ad9f;letter-spacing:-.02em;white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* SEKSYEN umum */
+section.blk{padding:90px 0}
+.eyebrow{font-size:13px;font-weight:700;color:var(--or);letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;line-height:1.08;margin:10px 0 14px}
+.sub{color:var(--ink2);font-size:17px;max-width:560px}
+.center{text-align:center}.center .sub{margin:0 auto}
+
+/* BENTO features */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:46px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;position:relative;overflow:hidden;transition:transform .35s var(--ease)}
+.f:hover{transform:translateY(-5px)}
+.f h4{font-size:19px;letter-spacing:-.02em;margin:14px 0 6px}.f p{font-size:14.5px;color:var(--ink2)}
+.f .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px}
+.f.a{grid-column:span 4;background:var(--ink);color:#fff}.f.a p{color:#bdb5a6}
+.f.b{grid-column:span 2;background:#ffe6db}
+.f.c,.f.d,.f.e{grid-column:span 2}
+.f.c{background:#e6deff}.f.e{background:#ddf6ea}
+/* kad flip 3D */
+.flip{perspective:900px;padding:0;background:none;border:0}
+.flip .fi{position:relative;height:100%;min-height:230px;transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.flip:hover .fi{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;border-radius:24px;padding:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.flip .fa{background:#fff}.flip .fb{background:var(--un);color:#fff;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center}
+.flip .fb p{color:#e6deff}
+.chat{display:flex;flex-direction:column;gap:8px;margin-top:20px;max-width:420px}
+.bub{align-self:flex-start;background:#2a251e;border-radius:16px 16px 16px 4px;padding:9px 14px;font-size:13.5px;opacity:0;transform:translateY(8px)}
+.bub.me{align-self:flex-end;background:var(--or);border-radius:16px 16px 4px 16px}
+.in .bub{animation:naik .5s var(--ease) forwards}
+.in .bub:nth-child(2){animation-delay:.5s}.in .bub:nth-child(3){animation-delay:1s}
+@keyframes naik{to{opacity:1;transform:none}}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#bdb5a6;animation:lompat 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes lompat{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+
+/* LANGKAH */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;position:relative}
+.steps svg.con{position:absolute;top:34px;left:16%;width:68%;height:20px;overflow:visible}
+.steps .con path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 8}
+.st{text-align:center;padding:0 10px}
+.st .n{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:22px;position:relative;z-index:1;transition:transform .3s var(--ease),background .3s}
+.st:hover .n{transform:scale(1.08) rotate(-6deg);background:var(--kn)}
+.st h4{font-size:18px;margin-bottom:6px}.st p{font-size:14.5px;color:var(--ink2)}
+
+/* STATISTIK */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.sx{border-top:2px solid var(--ink);padding-top:16px}
+.sx b{font-size:clamp(34px,4vw,50px);letter-spacing:-.04em;display:block;line-height:1;font-variant-numeric:tabular-nums}
+.sx>span{font-size:14px;color:var(--ink2)}
+
+/* HARGA */
+.toggle{display:inline-flex;position:relative;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;margin-top:26px}
+.toggle button{position:relative;z-index:1;padding:9px 20px;font-size:14px;font-weight:600;border-radius:99px;transition:color .3s}
+.toggle button.on{color:#fff}
+.toggle .k{position:absolute;top:4px;bottom:4px;left:4px;border-radius:99px;background:var(--ink);transition:transform .4s var(--ease),width .4s var(--ease)}
+.save{font-size:11px;background:var(--hj);color:#fff;border-radius:99px;padding:2px 7px;margin-left:6px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;text-align:left;align-items:stretch}
+.pc{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;display:flex;flex-direction:column;transition:transform .35s var(--ease)}
+.pc:hover{transform:translateY(-6px)}
+.pc h4{font-size:17px}.pc .d{font-size:13.5px;color:var(--ink3);margin-top:4px}
+.amt{font-size:46px;font-weight:800;letter-spacing:-.04em;margin:18px 0 4px;display:flex;align-items:baseline;gap:4px;height:56px;overflow:hidden}
+.amt small{font-size:14px;color:var(--ink3);font-weight:500}
+.amt .num{display:inline-block;transition:transform .45s var(--ease),opacity .3s}
+.amt .num.swap{transform:translateY(-60%);opacity:0}
+.pc ul{list-style:none;margin:20px 0 26px;display:flex;flex-direction:column;gap:10px;font-size:14px;flex:1}
+.pc li::before{content:"✓";color:var(--hj);font-weight:800;margin-right:10px}
+.pc .btn{justify-content:center}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.pc.pop{border:0;padding:2px;background:conic-gradient(from var(--ang),var(--or),var(--un),var(--kn),var(--or));animation:rot 5s linear infinite}
+@keyframes rot{to{--ang:360deg}}
+.pc.pop>.pi{background:var(--ink);color:#fff;border-radius:24px;padding:28px;height:100%;display:flex;flex-direction:column}
+.pc.pop .d,.pc.pop .amt small{color:#bdb5a6}
+.pc.pop .btn{background:var(--or);color:#fff}
+.badge{align-self:flex-start;font-size:11.5px;font-weight:700;background:var(--kn);color:var(--ink);padding:3px 10px;border-radius:99px;margin-bottom:10px}
+
+/* TESTIMONI — scroll snap */
+.tst{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 20px;margin-top:40px;scrollbar-width:none}
+.tst::-webkit-scrollbar{display:none}
+.tc{flex:0 0 360px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px}
+.tc p{font-size:15.5px;margin:14px 0 20px}
+.who{display:flex;align-items:center;gap:12px;font-size:13.5px}.who small{display:block;color:var(--ink3)}
+.who span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+
+/* FAQ — details */
+.faq{max-width:760px;margin:40px auto 0}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary i{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-style:normal;transition:transform .35s var(--ease),background .3s}
+details[open] summary i{transform:rotate(45deg);background:var(--kn)}
+details p{color:var(--ink2);margin-top:12px;font-size:15px;animation:buka .4s var(--ease)}
+@keyframes buka{from{opacity:0;transform:translateY(-6px)}}
+
+/* CTA akhir */
+.final{margin:20px 24px 0;border-radius:36px;background:var(--ink);color:#fff;padding:80px 24px;text-align:center;position:relative;overflow:hidden}
+.final h2{color:#fff;max-width:700px;margin:0 auto 14px}
+.final .sub{color:#bdb5a6;margin:0 auto 30px}
+.final .btn.dk{background:var(--or)}
+.final .btn.ln{border-color:#fff}
+.final .sh{position:absolute;border-radius:50%}
+.sh.s1{width:220px;height:220px;border:28px solid rgba(255,90,31,.25);left:-70px;top:-60px;animation:apung 8s ease-in-out infinite}
+.sh.s2{width:150px;height:150px;background:rgba(109,74,255,.35);right:-40px;bottom:-40px;animation:apung 7s 1s ease-in-out infinite}
+footer{padding:40px 24px;text-align:center;color:var(--ink3);font-size:13px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.paused,.paused *{animation-play-state:paused!important}
+
+@media(max-width:980px){
+  .hero .w{grid-template-columns:1fr}.stage{height:440px;max-width:520px;margin:0 auto;width:100%}
+  .menu{display:none}.bento{grid-template-columns:1fr 1fr}.f.a,.f.b,.f.c,.f.d,.f.e{grid-column:span 2}
+  .steps,.prices{grid-template-columns:1fr}.steps svg.con{display:none}.stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .nav .btn.ln{display:none}.stage{height:420px}.m1{width:290px;top:70px}.m2{width:150px}.m4,.sticker{display:none}.m3{left:auto;right:0;bottom:0}
+  section.blk{padding:64px 0}.tc{flex-basis:86%}.final{margin:10px 12px 0;padding:60px 20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}.hl path,.ok path{stroke-dashoffset:0}.bub{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="w">
+  <a href="#" class="logo"><i>R</i>Resitku</a>
+  <nav class="menu"><a href="#ciri">Ciri</a><a href="#cara">Cara guna</a><a href="#harga">Harga</a><a href="#faq">Soalan</a></nav>
+  <div class="sp"></div>
+  <a href="#" class="btn ln">Log masuk</a>
+  <a href="#harga" class="btn dk">Cuba percuma <span class="ar">→</span></a>
+</div></header>
+
+<section class="hero"><div class="w">
+  <div>
+    <span class="pill rv"><b>Baru</b> Bayar terus melalui DuitNow QR</span>
+    <h1 class="rv d1">Invois siap, duit masuk <span class="hl">lebih cepat.<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M4 14 C60 4 140 4 296 10"/></svg></span></h1>
+    <p class="lead rv d2">Resitku bantu kedai dan bisnes kecil hantar invois cantik dalam 30 saat, ingatkan pelanggan automatik, dan terima bayaran terus ke akaun.</p>
+    <div class="cta rv d3"><a href="#" class="btn dk">Mula percuma 14 hari <span class="ar">→</span></a><a href="#" class="btn ln">▶ Tonton demo</a></div>
+    <div class="proof rv d3">
+      <div class="faces"><span style="background:#ff5a1f">AZ</span><span style="background:#6d4aff">ML</span><span style="background:#19a974">KH</span><span style="background:#16130f">+</span></div>
+      <div><span class="stars">★★★★★</span><br>Dipercayai 8,000+ peniaga</div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="blobbg"></div>
+    <div class="mock m1">
+      <div class="inv-h"><b>Invois #INV-2041</b><span class="tag g">Dibayar</span></div>
+      <div class="inv-l"><span>Kotak packaging × 200</span><span>RM 480</span></div>
+      <div class="inv-l"><span>Cetakan logo</span><span>RM 150</span></div>
+      <div class="inv-l"><span>Penghantaran</span><span>RM 25</span></div>
+      <div class="inv-t"><span>Jumlah</span><span>RM 655</span></div>
+      <div class="paybtn">Bayar dengan DuitNow</div>
+    </div>
+    <div class="mock m2"><small>Kutipan bulan ini</small><b>RM 18.4k</b>
+      <div class="minibars"><i style="height:40%;animation-delay:.2s"></i><i style="height:65%;animation-delay:.3s"></i><i style="height:50%;animation-delay:.4s"></i><i style="height:80%;animation-delay:.5s"></i><i style="height:70%;animation-delay:.6s"></i><i style="height:100%;background:var(--or);animation-delay:.7s"></i></div>
+    </div>
+    <div class="mock m3"><span class="ok"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5 L8.5 15 L16 5"/></svg></span><div><b>Bayaran diterima</b><small>Kedai Mesra · RM 655</small></div></div>
+    <div class="mock m4"><b style="font-size:13.5px">Peringatan auto</b>
+      <div class="rw"><span class="dt" style="background:var(--hj)"></span>3 hari sebelum — dihantar</div>
+      <div class="rw"><span class="dt" style="background:var(--kn)"></span>Hari tarikh — dijadual</div>
+      <div class="rw"><span class="dt" style="background:var(--or)"></span>Lewat 7 hari — dijadual</div>
+    </div>
+    <div class="sticker"><svg viewBox="0 0 114 114"><defs><path id="cp" d="M57,57 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#cp">PERCUMA • 14 HARI • TANPA KAD • </textPath></text></svg>RM0<br>mula</div>
+  </div>
+</div></section>
+
+<div class="logos"><p>Digunakan oleh kedai, kilang & agensi seluruh Malaysia</p>
+  <div class="lt" id="lt"><span>◆ Kedai Mesra</span><span>● Sinar Packaging</span><span>▲ Laju Logistik</span><span>■ Kopi Tepi</span><span>✦ Bunga Raya Co.</span><span>◐ Teknik Jaya</span><span>✚ Klinik Sihat</span></div>
+</div>
+
+<section class="blk" id="ciri"><div class="w">
+  <div class="center rv"><span class="eyebrow">Ciri utama</span><h2>Semua yang bisnes kecil perlukan.<br>Tiada yang menyusahkan.</h2><p class="sub">Dibina untuk peniaga yang sibuk — bukan untuk akauntan.</p></div>
+  <div class="bento">
+    <div class="f a rv"><span class="ic" style="background:#2a251e">💬</span><h4>Hantar invois terus ke WhatsApp</h4><p>Pelanggan terima pautan, tekan, bayar. Siap.</p>
+      <div class="chat"><div class="bub me">Hi Encik Ali, ini invois #2041 ya 🙏</div><div class="bub">Ok terima kasih, saya bayar sekarang</div><div class="bub"><span class="typing"><i></i><i></i><i></i></span></div></div>
+    </div>
+    <div class="f b rv d1"><span class="ic" style="background:#fff">⚡</span><h4>30 saat siap</h4><p>Simpan produk & pelanggan sekali, guna berulang kali.</p></div>
+    <div class="f c rv"><span class="ic" style="background:#fff">🔔</span><h4>Peringatan automatik</h4><p>Tak perlu segan kejar hutang lagi.</p></div>
+    <div class="f d flip rv d1"><div class="fi"><div class="fa"><span class="ic" style="background:#fff3c4">📊</span><h4>Laporan jelas</h4><p>Hover kad ini →</p></div><div class="fb"><h4>Untung bersih, cukai, aliran tunai</h4><p>Satu klik untuk eksport ke Excel atau PDF.</p></div></div></div>
+    <div class="f e rv d2"><span class="ic" style="background:#fff">🔒</span><h4>Selamat & patuh</h4><p>Format e-Invois LHDN disokong.</p></div>
+  </div>
+</div></section>
+
+<section class="blk" id="cara" style="padding-top:20px"><div class="w">
+  <div class="center rv"><span class="eyebrow">Cara guna</span><h2>Tiga langkah. Itu sahaja.</h2></div>
+  <div class="steps">
+    <svg class="con" viewBox="0 0 600 20" preserveAspectRatio="none"><path d="M0 10 Q150 -6 300 10 T600 10"/></svg>
+    <div class="st rv"><div class="n">1</div><h4>Daftar akaun</h4><p>Isi nama bisnes dan logo. 2 minit.</p></div>
+    <div class="st rv d1"><div class="n">2</div><h4>Cipta invois</h4><p>Pilih pelanggan, pilih produk, hantar.</p></div>
+    <div class="st rv d2"><div class="n">3</div><h4>Terima bayaran</h4><p>Duit masuk terus, status dikemas kini sendiri.</p></div>
+  </div>
+  <div class="stats">
+    <div class="sx rv"><b><span class="cu" data-to="8200">0</span>+</b><span>peniaga aktif</span></div>
+    <div class="sx rv d1"><b>RM <span class="cu" data-to="42">0</span>J</b><span>diproses setiap bulan</span></div>
+    <div class="sx rv d2"><b><span class="cu" data-to="3">0</span>x</b><span>lebih cepat dibayar</span></div>
+    <div class="sx rv d3"><b><span class="cu" data-to="98">0</span>%</b><span>pelanggan berpuas hati</span></div>
+  </div>
+</div></section>
+
+<section class="blk" id="harga" style="background:#f4eee2"><div class="w center">
+  <div class="rv"><span class="eyebrow">Harga</span><h2>Harga telus, tiada kejutan.</h2><p class="sub">Mula percuma. Naik taraf bila bisnes berkembang.</p></div>
+  <div class="toggle rv" id="tog"><span class="k"></span><button class="on" data-m="1">Bulanan</button><button data-m="0">Tahunan<span class="save">-20%</span></button></div>
+  <div class="prices">
+    <div class="pc rv"><h4>Asas</h4><p class="d">Untuk peniaga baru</p><div class="amt">RM<span class="num" data-m="0" data-y="0">0</span><small>/bulan</small></div>
+      <ul><li>10 invois sebulan</li><li>Hantar WhatsApp & emel</li><li>1 pengguna</li></ul><a href="#" class="btn ln">Mula percuma</a></div>
+    <div class="pc pop rv d1"><div class="pi"><span class="badge">Paling popular</span><h4>Bisnes</h4><p class="d">Untuk kedai yang sedang membesar</p><div class="amt">RM<span class="num" data-m="39" data-y="31">39</span><small>/bulan</small></div>
+      <ul><li>Invois tanpa had</li><li>Peringatan automatik</li><li>DuitNow QR & FPX</li><li>3 pengguna</li></ul><a href="#" class="btn">Cuba 14 hari →</a></div></div>
+    <div class="pc rv d2"><h4>Syarikat</h4><p class="d">Untuk pasukan & kilang</p><div class="amt">RM<span class="num" data-m="99" data-y="79">99</span><small>/bulan</small></div>
+      <ul><li>Semua dalam Bisnes</li><li>e-Invois LHDN</li><li>Pengguna tanpa had</li><li>Sokongan keutamaan</li></ul><a href="#" class="btn ln">Hubungi kami</a></div>
+  </div>
+</div></section>
+
+<section class="blk"><div class="w">
+  <div class="rv"><span class="eyebrow">Kata mereka</span><h2>Peniaga suka. Pelanggan pun suka.</h2></div>
+  <div class="tst">
+    <div class="tc"><span class="stars">★★★★★</span><p>"Dulu kejar hutang guna buku. Sekarang semua auto, pelanggan bayar dalam sehari."</p><div class="who"><span style="background:#ff5a1f">AZ</span><div><b>Azman</b><small>Kedai Runcit, Kempas</small></div></div></div>
+    <div class="tc"><span class="stars">★★★★★</span><p>"Invois nampak profesional. Pelanggan korporat terus percaya dengan bisnes kecil kami."</p><div class="who"><span style="background:#6d4aff">ML</span><div><b>Mei Ling</b><small>Agensi Kreatif, KL</small></div></div></div>
+    <div class="tc"><span class="stars">★★★★★</span><p>"Laporan bulanan senang. Akauntan saya pun suka sebab semua tersusun."</p><div class="who"><span style="background:#19a974">KH</span><div><b>Khairul</b><small>Bengkel Kereta, Ipoh</small></div></div></div>
+    <div class="tc"><span class="stars">★★★★★</span><p>"Setup tak sampai 5 minit. Staf yang tak pandai IT pun boleh guna."</p><div class="who"><span style="background:#16130f">SR</span><div><b>Suria</b><small>Katering, Shah Alam</small></div></div></div>
+  </div>
+</div></section>
+
+<section class="blk" id="faq" style="padding-top:20px"><div class="w">
+  <div class="center rv"><span class="eyebrow">Soalan lazim</span><h2>Ada soalan?</h2></div>
+  <div class="faq rv">
+    <details open><summary>Perlu kad kredit untuk cuba? <i>+</i></summary><p>Tidak. Cuba percuma 14 hari tanpa sebarang maklumat kad.</p></details>
+    <details><summary>Boleh guna di telefon? <i>+</i></summary><p>Boleh. Resitku berfungsi penuh di telefon, tablet dan komputer.</p></details>
+    <details><summary>Adakah ia menyokong e-Invois LHDN? <i>+</i></summary><p>Ya, untuk pelan Syarikat. Format dihantar terus mengikut keperluan semasa.</p></details>
+    <details><summary>Boleh batal bila-bila masa? <i>+</i></summary><p>Boleh. Tiada kontrak, tiada caj tersembunyi.</p></details>
+  </div>
+</div></section>
+
+<div class="final rv"><span class="sh s1"></span><span class="sh s2"></span>
+  <h2>Sedia untuk dibayar lebih cepat?</h2><p class="sub">Sertai 8,000+ peniaga yang dah berhenti kejar hutang.</p>
+  <div class="cta" style="justify-content:center"><a href="#" class="btn dk">Mula percuma <span class="ar">→</span></a><a href="#" class="btn ln">Bercakap dengan kami</a></div>
+</div>
+<footer>Demo UI · Resitku (jenama rekaan) · HTML + CSS + JS kecil · Tiada library</footer>
+
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>10),{passive:true});
+  const lt=document.getElementById('lt');lt.innerHTML+=lt.innerHTML;
+  const cu=el=>{if(el.dataset.d)return;el.dataset.d=1;const to=+el.dataset.to,t0=performance.now(),D=reduce?1:1600;
+    const s=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e).toLocaleString('en-MY');if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.cu').forEach(cu);if(e.target.classList.contains('cu'))cu(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+  // jeda animasi hero & logo bila luar skrin
+  const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));
+  document.querySelectorAll('.stage,.logos,.final,.pc.pop').forEach(e=>pio.observe(e));
+  // toggle harga
+  const tog=document.getElementById('tog'),k=tog.querySelector('.k');
+  const mv=b=>{k.style.width=b.offsetWidth+'px';k.style.transform=`translateX(${b.offsetLeft-4}px)`};
+  tog.querySelectorAll('button').forEach(b=>b.onclick=()=>{tog.querySelector('.on').classList.remove('on');b.classList.add('on');mv(b);
+    const m=b.dataset.m==='1';document.querySelectorAll('.amt .num').forEach(n=>{n.classList.add('swap');setTimeout(()=>{n.textContent=m?n.dataset.m:n.dataset.y;n.classList.remove('swap')},220)})});
+  mv(tog.querySelector('.on'));addEventListener('resize',()=>mv(tog.querySelector('.on')));
+})();
+</script>
+</body>
+</html>

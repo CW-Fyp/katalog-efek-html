@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reka Bentuk — Katalog Web</title>
+<meta name="description" content="Gaya reka bentuk web, palet warna, pasangan font dan corak susun atur, dengan pratonton hidup.">
+<meta name="theme-color" content="#6d4aff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;700&family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400&family=Space+Grotesk:wght@700&family=IBM+Plex+Sans:wght@400&family=Poppins:wght@700&family=Lora:wght@400&family=Archivo+Black&family=Work+Sans:wght@400&family=Fraunces:wght@700&family=Manrope:wght@400;800&family=Bebas+Neue&family=Nunito:wght@400;800&family=JetBrains+Mono:wght@400&family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400&display=swap">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/design.css">
+</head>
+<body>
+<div class="wrap">
+<header class="pg-head">
+  <h1>Reka Bentuk</h1>
+  <p>Bahan visual untuk website: gaya reka bentuk dengan pratonton hidup, palet warna yang boleh disalin, pasangan font dan corak susun atur. Gabungkan satu gaya + satu palet + satu pasangan font untuk rupa yang konsisten.</p>
+</header>
+
+<div class="bar">
+  <div class="grp"><span class="lbl">Bahagian</span><a class="chip" href="#gaya">Gaya</a><a class="chip" href="#palet">Palet</a><a class="chip" href="#font">Font</a><a class="chip" href="#layout">Corak layout</a><a class="chip" href="#prinsip">Prinsip</a></div>
+  <div class="grp"><span class="lbl">Prestasi gaya</span><button class="chip on" data-p="all">Semua</button><button class="chip" data-p="g">Ringan</button><button class="chip" data-p="y">Sederhana</button><button class="chip" data-p="r">Berat</button></div>
+  <input type="search" id="q" placeholder="Cari: gelap, mewah, kedai…" aria-label="Cari">
+</div>
+
+<!-- ================= GAYA ================= -->
+<h2 class="sec-h" id="gaya">1. Gaya Reka Bentuk</h2>
+<p class="sec-p">Setiap kad menunjukkan butang dan kad yang sama dalam gaya berbeza. Label prestasi menunjukkan sama ada gaya tu ringan untuk telefon.</p>
+<div class="dgrid" id="styles">
+
+<article class="st" data-p="g" data-k="minimalis bersih putih korporat"><div class="pv s-min"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Minimalis <span class="t g">Ringan</span></h3><p>Banyak ruang kosong, satu warna aksen, tipografi jadi tumpuan. Tak pernah ketinggalan zaman.</p><p class="use"><b>Sesuai:</b> SaaS, portfolio, korporat, produk premium.</p>
+<pre class="code">.card{background:#fff;border:1px solid #eee;border-radius:12px;padding:32px}
+.btn{background:#111;color:#fff;border-radius:8px}</pre></div></article>
+
+<article class="st" data-p="r" data-k="glassmorphism kaca blur ios moden"><div class="pv s-glass"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Glassmorphism <span class="t r">Berat</span></h3><p>Kad lut sinar dengan latar dikaburkan, macam kaca frosted. Cantik atas latar berwarna.</p><p class="use"><b>Sesuai:</b> hero, kad tunggal, modal. Jangan guna pada puluhan kad.</p>
+<pre class="code">.card{background:rgba(255,255,255,.2);backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.4);border-radius:20px}</pre></div></article>
+
+<article class="st" data-p="g" data-k="kaca palsu glass ringan"><div class="pv s-fglass"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Kaca palsu (versi ringan) <span class="t g">Ringan</span></h3><p>Rupa hampir sama dengan glassmorphism, tapi tiada blur sebenar: putih lut sinar dan border cerah.</p><p class="use"><b>Sesuai:</b> pengganti glassmorphism untuk laman dengan banyak kad atau pengguna telefon.</p>
+<pre class="code">.card{background:rgba(255,255,255,.7);border:1px solid #fffc;
+  box-shadow:0 8px 30px rgba(0,0,0,.08);border-radius:20px}</pre></div></article>
+
+<article class="st" data-p="g" data-k="neumorphism lembut timbul soft"><div class="pv s-neu"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Neumorphism <span class="t g">Ringan</span></h3><p>Elemen nampak timbul dari permukaan, dengan bayang terang dan gelap. Kontras rendah, jadi jaga kebolehbacaan.</p><p class="use"><b>Sesuai:</b> kawalan app (suis, dial), UI pemain muzik.</p>
+<pre class="code">.card{background:#e6e1da;border-radius:24px;
+  box-shadow:10px 10px 20px #c4bfb8,-10px -10px 20px #fff}</pre></div></article>
+
+<article class="st" data-p="g" data-k="neo brutalism berani tebal border hitam"><div class="pv s-brut"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Neo-brutalism <span class="t g">Ringan</span></h3><p>Border hitam tebal, bayang keras tanpa kabur, warna terang. Berani dan mudah diingat.</p><p class="use"><b>Sesuai:</b> startup, kempen, laman kreatif, produk untuk anak muda.</p>
+<pre class="code">.card{background:#ffe066;border:3px solid #111;border-radius:6px;
+  box-shadow:6px 6px 0 #111}</pre></div></article>
+
+<article class="st" data-p="g" data-k="claymorphism 3d comel lembut bulat"><div class="pv s-clay"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Claymorphism <span class="t g">Ringan</span></h3><p>Bentuk bulat gebu seperti tanah liat, dengan bayang dalam dan luar. Mesra dan ceria.</p><p class="use"><b>Sesuai:</b> app kanak-kanak, fintech santai, game.</p>
+<pre class="code">.card{background:#c9b8ff;border-radius:32px;
+  box-shadow:inset -8px -8px 16px #a28ff0,inset 8px 8px 16px #e6dcff,0 16px 30px #a28ff066}</pre></div></article>
+
+<article class="st" data-p="g" data-k="bento grid kotak apple dashboard"><div class="pv s-bento"><div class="bg"><i class="a"><b>Pelan Pro</b></i><i class="b">📈</i><i class="c2">⚡ Laju</i><i class="d"><span class="bt">Mula</span></i></div></div>
+<div class="tx"><h3>Bento grid <span class="t g">Ringan</span></h3><p>Kandungan dalam kotak pelbagai saiz macam kotak bento. Setiap kotak satu mesej.</p><p class="use"><b>Sesuai:</b> senarai ciri produk, portfolio, dashboard ringkas.</p>
+<pre class="code">.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.big{grid-column:span 2;grid-row:span 2}</pre></div></article>
+
+<article class="st" data-p="g" data-k="flat material google warna bayang"><div class="pv s-mat"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Material / Flat <span class="t g">Ringan</span></h3><p>Permukaan rata dengan bayang lembut untuk tunjuk lapisan, warna jelas, butang tegas.</p><p class="use"><b>Sesuai:</b> sistem dalaman, app Android, borang.</p>
+<pre class="code">.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px #0002,0 4px 12px #0001}
+.btn{background:#1a73e8;border-radius:999px}</pre></div></article>
+
+<article class="st" data-p="g" data-k="skeuomorphism realistik tekstur kulit kayu"><div class="pv s-skeu"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Skeuomorphism <span class="t y">Sederhana</span></h3><p>Meniru objek sebenar: tekstur, gradient berkilat, butang macam boleh ditekan. Banyak gradient dan bayang.</p><p class="use"><b>Sesuai:</b> app muzik/kamera retro, game, nostalgia.</p>
+<pre class="code">.btn{background:linear-gradient(#ffb347,#e07b00);border:1px solid #a35800;
+  box-shadow:inset 0 1px 0 #fff8,0 2px 4px #0005}</pre></div></article>
+
+<article class="st" data-p="y" data-k="gelap neon cyberpunk gaming dark"><div class="pv s-neon"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Gelap neon / Cyberpunk <span class="t y">Sederhana</span></h3><p>Latar hampir hitam dengan cahaya neon. Glow guna bayang, jadi jangan dianimasikan terlalu banyak.</p><p class="use"><b>Sesuai:</b> gaming, crypto, tech, acara malam.</p>
+<pre class="code">body{background:#0b0a12;color:#e9e6ff}
+.btn{border:1px solid #00f0ff;box-shadow:0 0 12px #00f0ff88,inset 0 0 8px #00f0ff55}</pre></div></article>
+
+<article class="st" data-p="g" data-k="editorial majalah serif klasik berita blog"><div class="pv s-edit"><div class="c"><small class="k">EDISI 12</small><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Baca lagi →</span></div></div>
+<div class="tx"><h3>Editorial / Majalah <span class="t g">Ringan</span></h3><p>Huruf serif besar, garis halus, susun atur ala surat khabar. Nampak berwibawa dan mewah.</p><p class="use"><b>Sesuai:</b> blog, berita, restoran mewah, jenama fesyen.</p>
+<pre class="code">h1{font-family:"Playfair Display",serif;font-size:56px;line-height:1}
+.rule{border-top:1px solid #111}</pre></div></article>
+
+<article class="st" data-p="g" data-k="swiss international grid helvetica merah"><div class="pv s-swiss"><div class="c"><b>Pelan<br>Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula</span></div></div>
+<div class="tx"><h3>Swiss / International <span class="t g">Ringan</span></h3><p>Grid ketat, sans-serif tebal, merah + hitam + putih, susunan asimetri. Klasik reka bentuk grafik.</p><p class="use"><b>Sesuai:</b> agensi, poster acara, portfolio pereka.</p>
+<pre class="code">h1{font:800 64px/0.9 "Inter",sans-serif;letter-spacing:-.04em}
+.accent{background:#e30613}</pre></div></article>
+
+<article class="st" data-p="g" data-k="retro y2k 2000 krom pelangi nostalgia"><div class="pv s-y2k"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Retro Y2K <span class="t g">Ringan</span></h3><p>Warna pastel-pelangi, bentuk bulat, kesan krom dan bintang. Nostalgia era 2000.</p><p class="use"><b>Sesuai:</b> fesyen, muzik, produk Gen Z.</p>
+<pre class="code">.card{background:linear-gradient(135deg,#ffd6f6,#c7f0ff);border:2px solid #fff;border-radius:28px}</pre></div></article>
+
+<article class="st" data-p="g" data-k="memphis corak geometri ceria 80an"><div class="pv s-memph"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Memphis <span class="t g">Ringan</span></h3><p>Corak geometri, zig-zag, titik dan warna bertembung. Gaya 80-an yang ceria.</p><p class="use"><b>Sesuai:</b> acara, kanak-kanak, kempen promosi.</p>
+<pre class="code">.bg{background:radial-gradient(#111 2px,transparent 2px) 0 0/16px 16px,#ffcf33}</pre></div></article>
+
+<article class="st" data-p="y" data-k="gradient mesh aurora warna lembut stripe"><div class="pv s-mesh"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Gradient mesh <span class="t y">Sederhana</span></h3><p>Latar campuran beberapa warna lembut yang bergabung. Statik = ringan; versi beranimasi berblur = berat.</p><p class="use"><b>Sesuai:</b> hero SaaS, AI, fintech.</p>
+<pre class="code">background:radial-gradient(at 20% 20%,#ffb04a,transparent 50%),
+  radial-gradient(at 80% 30%,#ff4f7b,transparent 50%),radial-gradient(at 50% 90%,#6d4aff,transparent 55%),#fff;</pre></div></article>
+
+<article class="st" data-p="g" data-k="monokrom hitam putih minimal kontras"><div class="pv s-mono"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Monokrom <span class="t g">Ringan</span></h3><p>Hitam, putih dan kelabu sahaja. Tegas dan elegan; gambar produk jadi tumpuan.</p><p class="use"><b>Sesuai:</b> fesyen, arkitek, jurugambar.</p>
+<pre class="code">:root{--ink:#0a0a0a;--paper:#fafafa;--line:#d4d4d4}</pre></div></article>
+
+<article class="st" data-p="g" data-k="organik semula jadi earthy krim hijau kafe"><div class="pv s-org"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Mula sekarang</span></div></div>
+<div class="tx"><h3>Organik / Earthy <span class="t g">Ringan</span></h3><p>Warna tanah (krim, hijau zaitun, terakota), bentuk lengkung organik, serif lembut.</p><p class="use"><b>Sesuai:</b> kafe, produk semula jadi, spa, pertanian.</p>
+<pre class="code">.card{background:#f4ecdf;border-radius:40px 12px 40px 12px;color:#3d4a2f}</pre></div></article>
+
+<article class="st" data-p="g" data-k="korporat profesional biru syarikat b2b industri"><div class="pv s-corp"><div class="c"><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Hubungi jualan</span></div></div>
+<div class="tx"><h3>Korporat profesional <span class="t g">Ringan</span></h3><p>Biru dipercayai, susunan kemas, ikon ringkas. Fokus kepada kredibiliti dan maklumat.</p><p class="use"><b>Sesuai:</b> B2B, kilang, perundingan, kewangan, kerajaan.</p>
+<pre class="code">:root{--brand:#0b4fd6;--ink:#0f1b2d;--bg:#f5f8fc}
+.btn{background:var(--brand);border-radius:6px}</pre></div></article>
+
+<article class="st" data-p="g" data-k="playful ceria kanak-kanak bulat warna"><div class="pv s-play"><div class="c"><b>Pelan Pro 🎉</b><small>Semua ciri, tanpa had.</small><span class="bt">Jom mula!</span></div></div>
+<div class="tx"><h3>Playful / Ceria <span class="t g">Ringan</span></h3><p>Bucu sangat bulat, warna gula-gula, emoji, sedikit senget. Rasa mesra dan santai.</p><p class="use"><b>Sesuai:</b> pendidikan kanak-kanak, app sosial, makanan ringan.</p>
+<pre class="code">.btn{border-radius:999px;transform:rotate(-2deg);background:#ff7ab6;font-weight:800}</pre></div></article>
+
+<article class="st" data-p="g" data-k="mewah luxury hitam emas premium hotel"><div class="pv s-lux"><div class="c"><small class="k">EKSKLUSIF</small><b>Pelan Pro</b><small>Semua ciri, tanpa had.</small><span class="bt">Tempah</span></div></div>
+<div class="tx"><h3>Mewah / Luxury <span class="t g">Ringan</span></h3><p>Hitam pekat dengan emas, serif nipis, huruf jarang (letter-spacing). Sedikit elemen, banyak ruang.</p><p class="use"><b>Sesuai:</b> hotel, barang kemas, kereta, hartanah mewah.</p>
+<pre class="code">body{background:#0d0d0d;color:#e8dcc2}
+.k{letter-spacing:.3em;color:#c9a55a;font-size:11px}</pre></div></article>
+
+</div>
+
+<!-- ================= PALET ================= -->
+<h2 class="sec-h" id="palet">2. Palet Warna</h2>
+<p class="sec-p">Ketik satu warna untuk salin kod hex, atau salin semua sebagai CSS variables. Peraturan mudah: <b>60%</b> warna latar, <b>30%</b> warna kedua, <b>10%</b> warna aksen.</p>
+<div class="pgrid" id="palettes"></div>
+
+<!-- ================= FONT ================= -->
+<h2 class="sec-h" id="font">3. Pasangan Font</h2>
+<p class="sec-p">Satu font untuk tajuk, satu untuk teks. Semua percuma di Google Fonts. Untuk laman paling ringan, guna font sistem (pasangan terakhir) yang tak perlu dimuat turun langsung.</p>
+<div class="fgrid" id="fonts"></div>
+
+<!-- ================= LAYOUT ================= -->
+<h2 class="sec-h" id="layout">4. Corak Susun Atur</h2>
+<p class="sec-p">Rangka (wireframe) susun atur yang biasa dipakai. Pilih corak dulu, kemudian isi dengan gaya dan kandungan.</p>
+<div class="lgrid" id="layouts"></div>
+
+<!-- ================= PRINSIP ================= -->
+<h2 class="sec-h" id="prinsip">5. Prinsip Asas Supaya Nampak "Mahal"</h2>
+<div class="tips">
+  <div><b>Ruang 8px</b>Guna jarak gandaan 8 (8, 16, 24, 32, 48, 64). Ruang yang konsisten terus buat laman nampak kemas.</div>
+  <div><b>Skala tipografi</b>Saiz huruf ikut nisbah tetap, contoh 14 → 16 → 20 → 25 → 31 → 39. Tajuk besar dan berat, teks 16px.</div>
+  <div><b>Satu warna aksen</b>Pilih satu warna untuk semua butang dan pautan. Terlalu banyak warna aksen = keliru.</div>
+  <div><b>Kontras cukup</b>Teks atas latar perlu nisbah kontras sekurang-kurangnya 4.5:1. Kelabu cair atas putih susah dibaca di luar rumah.</div>
+  <div><b>Bucu konsisten</b>Pilih satu nilai border-radius (contoh 12px) dan guna di semua kad, butang dan input.</div>
+  <div><b>Bayang berlapis</b>Bayang kecil + bayang besar yang lembut lebih realistik daripada satu bayang gelap.</div>
+  <div><b>Hierarki jelas</b>Setiap skrin ada satu perkara paling penting. Buat ia paling besar atau paling berwarna.</div>
+  <div><b>Gerakan bermakna</b>Animasi 150–400ms dengan easing yang baik. Gerak kerana ada sebab, bukan kerana boleh.</div>
+</div>
+
+<footer>Katalog Web · Reka Bentuk</footer>
+</div>
+<script src="js/site.js"></script>
+<script src="js/design.js"></script>
+</body>
+</html>

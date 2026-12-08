@@ -1,9 +1,11 @@
 /* Service worker: simpan fail dalam cache supaya app boleh dibuka tanpa internet.
    Tukar VERSION setiap kali fail dikemas kini supaya telefon ambil versi baru. */
-const VERSION = 'katalog-v1';
+const VERSION = 'katalog-v2';
 const FILES = [
-  './', './index.html', './manifest.webmanifest',
-  './css/main.css', './css/demos.css', './js/main.js', './js/demos.js',
+  './', './index.html', './efek.html', './reka-bentuk.html', './teknologi.html', './templat.html',
+  './manifest.webmanifest',
+  './css/main.css', './css/demos.css', './css/site.css', './css/design.css',
+  './js/main.js', './js/demos.js', './js/site.js', './js/design.js', './js/tech.js',
   './assets/demo-loop.mp4',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png'
@@ -19,22 +21,23 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
-/* Halaman: cuba internet dulu (dapat versi terbaru), jika gagal guna cache.
-   Fail lain: guna cache dulu (laju), kemas kini cache di belakang. */
+/* Halaman: cuba internet dulu (dapat versi terbaru), simpan salinan; jika offline guna salinan.
+   Fail lain (CSS, JS, gambar, templat): guna cache dulu (laju), kemas kini cache di belakang.
+   Templat & thumbnail dicache bila pertama kali dibuka. */
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
 
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req)
-      .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
-      .catch(() => caches.match('./index.html')));
+      .then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; })
+      .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html'))));
     return;
   }
 
   e.respondWith(caches.match(req).then(hit => {
     const net = fetch(req).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+      if (res.ok && res.status === 200) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => hit);
     return hit || net;

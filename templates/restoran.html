@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dapur Serai — Restoran Melayu (Templat)</title>
+<style>
+:root{--cream:#f7efe3;--ink:#2a1d14;--mut:#7a6656;--brand:#b5502b;--leaf:#5f7a3a;--card:#fffaf2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:absolute;inset:0 0 auto;z-index:5;color:#fff}
+header .w{display:flex;justify-content:space-between;align-items:center;height:72px}
+header b{font-family:Georgia,serif;font-size:22px;font-style:italic}
+header nav{display:flex;gap:22px;font-size:14px}
+.book{background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;color:#fff;position:relative;overflow:hidden;background:#2a1d14}
+.hero .bg{position:absolute;inset:-5%;background:radial-gradient(circle at 30% 40%,#c86a3c 0,transparent 45%),radial-gradient(circle at 75% 65%,#5f7a3a 0,transparent 40%),radial-gradient(circle at 60% 20%,#e0a24f 0,transparent 30%),#2a1d14;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translate(-2%,-2%)}}
+.hero .bg::after{content:"🍛🌿🥥🌶️🍚";position:absolute;inset:0;display:grid;place-items:center;font-size:min(18vw,180px);letter-spacing:-.1em;opacity:.18;filter:saturate(0)}
+.hero .in{position:relative;padding:0 20px}
+.hero small{letter-spacing:.3em;font-size:12px;opacity:.85}
+.hero h1{font-family:Georgia,serif;font-size:clamp(44px,8vw,92px);line-height:1;margin:16px 0;font-weight:400}
+.hero h1 em{color:#f3c27a}
+.hero p{max-width:520px;margin:0 auto 26px;opacity:.9}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--brand);color:#fff}.btn.o{border:1px solid rgba(255,255,255,.6);color:#fff;margin-left:8px}
+section{padding:80px 0}
+.kicker{color:var(--brand);font-size:12px;letter-spacing:.25em;font-weight:700}
+h2{font-family:Georgia,serif;font-size:clamp(32px,5vw,48px);font-weight:400;line-height:1.1;margin:8px 0 14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about .pic{aspect-ratio:4/5;border-radius:200px 200px 20px 20px;background:linear-gradient(160deg,#e0a24f,#b5502b 60%,#5f7a3a);display:grid;place-items:center;font-size:110px}
+.about p{color:var(--mut);margin-bottom:12px}
+.sig{font-family:Georgia,serif;font-style:italic;font-size:22px;color:var(--brand)}
+.tabs{display:flex;gap:8px;justify-content:center;margin:24px 0 30px;flex-wrap:wrap}
+.tabs button{font:600 14px system-ui;border:1px solid #dccbb5;background:transparent;padding:9px 18px;border-radius:999px;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px}
+.mi{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed #dccbb5;animation:in .45s both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.mi .e{font-size:30px;width:52px;height:52px;border-radius:14px;background:var(--card);display:grid;place-items:center;flex-shrink:0}
+.mi b{font-size:16px}.mi small{display:block;color:var(--mut);font-size:13px}
+.mi .pr{margin-left:auto;font-family:Georgia,serif;font-size:18px;color:var(--brand);white-space:nowrap}
+.tag{font-size:10px;font-weight:700;background:var(--leaf);color:#fff;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:10px}
+.gal div{border-radius:16px;display:grid;place-items:center;font-size:48px;overflow:hidden;transition:transform .4s}
+.gal div:hover{transform:scale(1.03)}
+.gal .big{grid-column:span 2;grid-row:span 2;font-size:90px}
+.res{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;background:var(--ink);color:#f7efe3;border-radius:28px;padding:44px}
+.res h2{color:#fff}
+.res p{opacity:.8}
+.res form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res input,.res select{font:14px system-ui;padding:12px 14px;border-radius:12px;border:1px solid #4a3a2e;background:#3a2a1f;color:#fff;width:100%}
+.res .full{grid-column:span 2}
+.res button{grid-column:span 2;font:700 15px system-ui;padding:14px;border:0;border-radius:12px;background:#f3c27a;color:var(--ink);cursor:pointer}
+.ok{grid-column:span 2;background:#2f4a1f;border-radius:12px;padding:12px;font-size:14px;display:none}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.info div{background:var(--card);border-radius:18px;padding:20px}
+.info b{display:block;font-family:Georgia,serif;font-size:19px;margin-bottom:4px}
+.info p{color:var(--mut);font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:40px 0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:760px){header nav{display:none}.about,.res,.menu{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.info{grid-template-columns:1fr}.res{padding:28px 20px}.btn.o{margin:10px 0 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><b>Dapur Serai</b><nav><a href="#kisah">Kisah</a><a href="#menu">Menu</a><a href="#galeri">Galeri</a><a href="#tempah">Lokasi</a></nav><a class="book" href="#tempah">Tempah meja</a></div></header>
+
+<section class="hero"><div class="bg"></div><div class="in"><small>MASAKAN MELAYU WARISAN · SEJAK 1998</small><h1>Rasa kampung,<br><em>suasana</em> kota.</h1><p>Gulai dimasak perlahan atas dapur kayu, sambal dikisar setiap pagi, nasi dari padi tempatan.</p><a class="btn p" href="#menu">Lihat menu</a><a class="btn o" href="#tempah">Tempah meja</a></div></section>
+
+<section id="kisah" class="w"><div class="about"><div class="pic rv">👵🏽</div><div class="rv"><span class="kicker">KISAH KAMI</span><h2>Resipi Mak Tok yang tak pernah berubah</h2><p>Bermula sebagai gerai kecil di tepi sawah, Dapur Serai kini menghidangkan resipi tiga generasi. Rempah ditumbuk sendiri, santan diperah segar, dan setiap lauk dimasak dalam kuantiti kecil supaya rasanya kekal.</p><p>Kami percaya makanan yang baik perlukan masa. Sebab itu gulai kawah kami dimasak lima jam.</p><span class="sig">— Keluarga Serai</span></div></div></section>
+
+<section id="menu" class="w" style="text-align:center"><span class="kicker">MENU</span><h2>Hidangan pilihan</h2>
+<div class="tabs" id="tabs"><button class="on" data-t="nasi">Nasi &amp; Utama</button><button data-t="lauk">Lauk</button><button data-t="manis">Pencuci mulut</button><button data-t="minum">Minuman</button></div>
+<div class="menu" id="menuList" style="text-align:left"></div></section>
+
+<section id="galeri" class="w"><span class="kicker">GALERI</span><h2>Dari dapur kami</h2>
+<div class="gal rv"><div class="big" style="background:linear-gradient(135deg,#e0a24f,#b5502b)">🍛</div><div style="background:#dfe8cf">🥗</div><div style="background:#f3d9b5">🥥</div><div style="background:#e9c7b8">🍢</div><div style="background:#cfe0d8">🍵</div></div></section>
+
+<section id="tempah" class="w"><div class="res rv"><div><span class="kicker" style="color:#f3c27a">TEMPAHAN</span><h2>Tempah meja anda</h2><p>Untuk kumpulan lebih 12 orang atau majlis, hubungi kami terus. Tempahan disahkan melalui WhatsApp dalam 30 minit.</p></div>
+<form id="f"><input required placeholder="Nama" aria-label="Nama"><input required type="tel" placeholder="No. telefon" aria-label="Telefon"><input required type="date" aria-label="Tarikh"><select aria-label="Masa"><option>12:00 tengah hari</option><option>1:00 petang</option><option>7:30 malam</option><option>8:30 malam</option></select><select class="full" aria-label="Bilangan"><option>2 orang</option><option>4 orang</option><option>6 orang</option><option>8+ orang</option></select><button>Hantar tempahan</button><div class="ok" id="ok">✅ Terima kasih! Kami akan sahkan tempahan melalui WhatsApp.</div></form></div>
+<div class="info"><div><b>📍 Lokasi</b><p>No. 12, Jalan Serai Wangi, 81200 Johor Bahru (contoh)</p></div><div><b>🕑 Waktu buka</b><p>Isnin – Sabtu: 11 pagi – 10 malam<br>Ahad: 5 petang – 10 malam</p></div><div><b>📞 Hubungi</b><p>012-345 6789 (contoh)<br>hai@dapurserai.contoh</p></div></div></section>
+
+<footer>© 2026 Dapur Serai (jenama rekaan) · Templat Restoran</footer>
+<script>
+const M={nasi:[['🍚','Nasi Lemak Rendang','Rendang daging tok, sambal, telur, ikan bilis','18.90','Popular'],['🍛','Nasi Kerabu','Nasi biru, ulam, ikan goreng, solok lada','16.50'],['🍲','Gulai Kawah Kambing','Dimasak 5 jam, dengan nasi minyak','24.90','Chef'],['🍜','Laksa Johor','Spageti, kuah ikan, ulam segar','14.90']],
+lauk:[['🐔','Ayam Masak Merah','Kuah tomato pedas manis','9.90'],['🐟','Ikan Bakar Petai','Siakap, sambal petai, air asam','28.00','Popular'],['🥬','Pucuk Paku Lemak','Masak lemak cili api','7.50'],['🦐','Udang Galah Sambal','Udang segar, sambal tumis','32.00']],
+manis:[['🍮','Puding Roti Gula Melaka','Hangat, dengan kastard','8.90'],['🍧','ABC Istimewa','Ais batu campur, jagung, cendol','7.90','Popular'],['🥥','Seri Muka','Kuih pulut pandan','4.50']],
+minum:[['🍵','Teh Tarik','Ditarik tinggi','3.50'],['🥤','Sirap Bandung Cincau','Sejuk dan manis','4.50'],['🍋','Air Kelapa Laici','Kelapa muda, laici','6.90','Baru']]};
+const list=document.getElementById('menuList');
+function show(t){list.innerHTML=M[t].map(([e,n,d,p,g],i)=>`<div class="mi" style="animation-delay:${i*.06}s"><span class="e">${e}</span><div><b>${n}</b>${g?`<span class="tag">${g}</span>`:''}<small>${d}</small></div><span class="pr">RM ${p}</span></div>`).join('')}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));show(b.dataset.t)});show('nasi');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

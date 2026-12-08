@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura Buds Pro — Halaman Produk (Demo Efek Ringan)</title>
+<style>
+/* Halaman produk gaya bersih + warna ikut varian. Efek ringan sahaja. */
+:root{--ink:#111318;--ink2:#555a66;--ink3:#979caa;--line:#eceef3;--bg:#fff;--soft:#f6f7fa;
+  --tone:#7c5cff;--tone-bg:#efeaff;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* bar promo + nav */
+.promo{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;overflow:hidden;height:34px}
+.promo .rot{display:block;animation:promo 9s var(--ease) infinite}
+.promo .rot span{display:block;height:34px;line-height:34px}
+@keyframes promo{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-34px)}66%,95%{transform:translateY(-68px)}100%{transform:translateY(-102px)}}
+.nav{display:flex;align-items:center;gap:26px;height:66px;border-bottom:1px solid var(--line)}
+.nav .lg{font-weight:800;font-size:20px;letter-spacing:-.03em}
+.nav nav{display:flex;gap:22px;font-size:14px;color:var(--ink2)}
+.nav .sp{flex:1}
+.ib{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:17px;transition:background .2s}
+.ib:hover{background:var(--soft)}
+.cnt{position:absolute;top:2px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--tone);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 5px;transition:background .5s}
+.cnt.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.5)}}
+.crumb{font-size:13px;color:var(--ink3);padding:18px 0}.crumb b{color:var(--ink)}
+
+/* PRODUK UTAMA */
+.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;padding-bottom:60px}
+.gal{display:grid;grid-template-columns:84px 1fr;gap:14px;position:sticky;top:20px;align-self:start}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.th{aspect-ratio:1;border-radius:16px;background:var(--tone-bg);display:grid;place-items:center;font-size:30px;border:2px solid transparent;transition:border-color .25s,transform .25s var(--ease),background .5s}
+.th:hover{transform:translateY(-2px)}.th.on{border-color:var(--tone)}
+.main-img{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:var(--tone-bg);transition:background .6s;cursor:zoom-in}
+.main-img .art{position:absolute;inset:0;display:grid;place-items:center;transition:transform .35s var(--ease)}
+.main-img:hover .art{transform:scale(1.35)}
+.art .em{font-size:min(220px,36vw);line-height:1;transition:opacity .3s,transform .5s var(--ease)}
+.art .em.out{opacity:0;transform:scale(.85) rotate(-8deg)}
+.ring{position:absolute;border-radius:50%;border:2px dashed var(--tone);opacity:.3;transition:border-color .5s}
+.ring.r1{width:70%;height:70%;left:15%;top:15%;animation:spin 30s linear infinite}
+.ring.r2{width:90%;height:90%;left:5%;top:5%;animation:spin 45s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chipi{position:absolute;background:#fff;border-radius:14px;padding:8px 12px;font-size:12.5px;font-weight:600;box-shadow:0 8px 20px -10px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center;animation:apung 5s ease-in-out infinite}
+.chipi.c1{left:18px;top:22px}.chipi.c2{right:18px;bottom:26px;animation-delay:1.2s}
+@keyframes apung{50%{transform:translateY(-8px)}}
+.badge360{position:absolute;right:18px;top:22px;background:var(--ink);color:#fff;border-radius:99px;font-size:11.5px;padding:5px 11px;font-weight:600}
+
+.info .brand{font-size:13px;font-weight:700;color:var(--tone);letter-spacing:.06em;text-transform:uppercase;transition:color .5s}
+.info h1{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.04em;line-height:1.08;margin:6px 0 10px}
+.rate{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink2)}
+.stars{position:relative;display:inline-block;color:#e2e4ea;letter-spacing:2px;font-size:16px}
+.stars::before{content:"★★★★★";position:absolute;inset:0;color:#ffb400;width:var(--w);overflow:hidden;white-space:nowrap}
+.price{display:flex;align-items:baseline;gap:12px;margin:20px 0 6px}
+.price b{font-size:34px;letter-spacing:-.03em}
+.price s{color:var(--ink3);font-size:17px}
+.off{background:#ffe5ea;color:#e0294f;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:99px}
+.desc{color:var(--ink2);font-size:15.5px;margin:12px 0 24px;max-width:520px}
+.lbl{font-size:13.5px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between}
+.lbl span{font-weight:500;color:var(--ink2)}
+.sw{display:flex;gap:12px;margin-bottom:24px}
+.sw button{width:42px;height:42px;border-radius:50%;background:var(--c);position:relative;transition:transform .25s var(--ease)}
+.sw button::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--c);opacity:0;transform:scale(.8);transition:opacity .25s,transform .3s var(--ease)}
+.sw button.on::after{opacity:1;transform:none}
+.sw button:hover{transform:scale(1.08)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:left;transition:border-color .25s,background .25s}
+.opt b{display:block;font-size:14px}.opt small{font-size:12px;color:var(--ink3)}
+.opt.on{border-color:var(--tone);background:var(--tone-bg)}
+.buy{display:flex;gap:12px;margin-bottom:18px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.qty button{width:44px;height:52px;font-size:18px;transition:background .2s}.qty button:hover{background:var(--soft)}
+.qty .n{width:34px;height:52px;overflow:hidden;text-align:center;font-weight:700;position:relative}
+.qty .n span{position:absolute;inset:0;display:grid;place-items:center;transition:transform .3s var(--ease),opacity .3s}
+.add{flex:1;height:54px;border-radius:14px;background:var(--tone);color:#fff;font-weight:700;font-size:15px;position:relative;overflow:hidden;transition:background .5s,transform .2s}
+.add:active{transform:scale(.98)}
+.add .t1,.add .t2{position:absolute;inset:0;display:grid;place-items:center;transition:transform .45s var(--ease)}
+.add .t2{transform:translateY(100%)}
+.add.done .t1{transform:translateY(-100%)}.add.done .t2{transform:none}
+.add::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35),transparent 70%);transform:translateX(-100%);animation:kilau 3.5s 2s ease-in-out infinite}
+@keyframes kilau{50%,100%{transform:translateX(100%)}}
+.wish{width:54px;height:54px;border-radius:14px;border:1.5px solid var(--line);font-size:20px;position:relative}
+.wish .h{display:inline-block;transition:transform .3s var(--ease)}
+.wish.on .h{color:#ff3b6b;animation:degup .5s var(--ease)}
+@keyframes degup{40%{transform:scale(1.4)}}
+.wish i{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#ff3b6b;opacity:0}
+.wish.on i{animation:pecah .6s var(--ease)}
+@keyframes pecah{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.3)}}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.perk{display:flex;gap:10px;align-items:center;font-size:13px;background:var(--soft);border-radius:14px;padding:12px}
+.perk span{font-size:18px}
+.stock{display:flex;align-items:center;gap:10px;font-size:13px;color:#d97706;margin-bottom:14px}
+.stock .mt{flex:1;max-width:160px;height:6px;border-radius:9px;background:#fdecc8;overflow:hidden}
+.stock .mt i{display:block;height:100%;width:100%;background:#f59e0b;transform-origin:left;transform:scaleX(.22)}
+
+/* CIRI dengan ikon */
+.feat{background:var(--ink);color:#fff;border-radius:36px;padding:70px 50px;margin-bottom:70px;position:relative;overflow:hidden}
+.feat h2{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.04em;line-height:1.1;max-width:640px}
+.feat h2 em{font-style:normal;color:var(--tone);transition:color .5s}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.fc{border:1px solid #2a2d36;border-radius:22px;padding:22px;transition:transform .35s var(--ease),border-color .3s}
+.fc:hover{transform:translateY(-6px);border-color:var(--tone)}
+.fc b{font-size:34px;letter-spacing:-.03em;display:block;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.fc small{color:#9aa0ad;font-size:13px}
+.fc .ico{font-size:24px}
+.wave{position:absolute;right:-40px;top:30px;width:340px;opacity:.5}
+.wave path{fill:none;stroke:var(--tone);stroke-width:2;transition:stroke .5s}
+.wave path{animation:gel 3s ease-in-out infinite;transform-origin:center}
+.wave path:nth-child(2){animation-delay:.3s;opacity:.6}.wave path:nth-child(3){animation-delay:.6s;opacity:.3}
+@keyframes gel{50%{transform:scaleY(.6)}}
+
+/* TAB */
+.tabs{position:relative;display:flex;gap:30px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.tabs button{padding:14px 0;font-weight:600;font-size:15px;color:var(--ink3);transition:color .25s}
+.tabs button.on{color:var(--ink)}
+.tabs .ind{position:absolute;bottom:-1px;left:0;height:2.5px;background:var(--tone);transition:transform .4s var(--ease),width .4s var(--ease),background .5s}
+.pane{display:none;animation:muncul .45s var(--ease)}.pane.on{display:block}
+@keyframes muncul{from{opacity:0;transform:translateY(8px)}}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.spec div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.spec span{color:var(--ink3)}
+.rv-sum{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;margin-bottom:30px}
+.big{font-size:60px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.rb{display:flex;align-items:center;gap:10px;font-size:13px;margin:6px 0}
+.rb .tr{flex:1;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.rb .tr i{display:block;height:100%;background:#ffb400;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.in .rb .tr i{transform:scaleX(var(--v))}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rc{border:1px solid var(--line);border-radius:20px;padding:20px;font-size:14px}
+.rc .who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.rc .who span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.rc small{color:var(--ink3);display:block;font-size:12px}
+.ver{color:#16a34a;font-size:11.5px;font-weight:600}
+
+/* BELI BERSAMA */
+.sec-h{display:flex;justify-content:space-between;align-items:end;margin:70px 0 22px}
+.sec-h h3{font-size:26px;letter-spacing:-.03em}
+.rel{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:80px}
+.rp{border-radius:22px;transition:transform .35s var(--ease)}
+.rp:hover{transform:translateY(-6px)}
+.rp .im{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;font-size:70px;margin-bottom:12px;position:relative;overflow:hidden}
+.rp .im span{transition:transform .5s var(--ease)}.rp:hover .im span{transform:scale(1.12) rotate(-6deg)}
+.rp b{font-size:14.5px;display:block}.rp small{color:var(--ink2);font-size:13.5px}
+.qa{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:12px;text-align:center;font-size:13px;font-weight:700;padding:9px;transform:translateY(130%);transition:transform .35s var(--ease)}
+.rp:hover .qa{transform:none}
+
+/* bar beli melekat */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:40;transform:translateY(110%);transition:transform .45s var(--ease)}
+.sticky.show{transform:none}
+.sticky .w{display:flex;align-items:center;gap:14px;height:72px}
+.sticky .ti{width:46px;height:46px;border-radius:12px;background:var(--tone-bg);display:grid;place-items:center;font-size:24px;transition:background .5s}
+.sticky b{font-size:14.5px;display:block}.sticky small{color:var(--ink2);font-size:13px}
+.sticky .sp{flex:1}
+.sticky .add{flex:none;width:200px;height:46px}
+
+/* toast */
+.toast{position:fixed;left:50%;top:20px;z-index:60;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;display:flex;gap:10px;align-items:center;transform:translate(-50%,-160%);transition:transform .5s var(--ease)}
+.toast.show{transform:translate(-50%,0)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.paused,.paused *{animation-play-state:paused!important}
+footer{text-align:center;color:var(--ink3);font-size:12.5px;padding:20px 0 100px}
+
+@media(max-width:960px){
+  .pd{grid-template-columns:1fr;gap:28px}.gal{position:static;grid-template-columns:1fr}.thumbs{flex-direction:row;order:2}.th{width:70px}
+  .nav nav{display:none}.fgrid{grid-template-columns:1fr 1fr}.revs{grid-template-columns:1fr}.rel{grid-template-columns:1fr 1fr}
+  .rv-sum{grid-template-columns:1fr;gap:16px}.spec{grid-template-columns:1fr}.feat{padding:44px 24px}
+}
+@media(max-width:520px){
+  .opts{grid-template-columns:1fr 1fr 1fr}.opt{padding:10px 8px}.perks{grid-template-columns:1fr}
+  .sticky .ti,.sticky .txt{display:none}.sticky .add{flex:1;width:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rb .tr i{transform:scaleX(var(--v))}}
+</style>
+</head>
+<body>
+<div class="promo"><span class="rot"><span>🚚 Penghantaran PERCUMA untuk pesanan atas RM150</span><span>🔁 Pulangan mudah dalam 30 hari</span><span>💳 Bayar ansuran 0% dengan Atome</span><span>🚚 Penghantaran PERCUMA untuk pesanan atas RM150</span></span></div>
+<div class="w">
+  <header class="nav"><a class="lg" href="#">aura.</a><nav><a href="#">Audio</a><a href="#">Jam Pintar</a><a href="#">Aksesori</a><a href="#">Jualan</a></nav><div class="sp"></div>
+    <button class="ib" aria-label="Cari">🔍</button><button class="ib" aria-label="Akaun">👤</button><button class="ib" aria-label="Troli">🛍️<span class="cnt" id="cnt">2</span></button></header>
+  <div class="crumb">Laman utama / Audio / <b>Aura Buds Pro</b></div>
+
+  <section class="pd">
+    <div class="gal">
+      <div class="thumbs" id="thumbs">
+        <button class="th on" data-e="🎧">🎧</button><button class="th" data-e="🎵">🎵</button><button class="th" data-e="🔋">🔋</button><button class="th" data-e="📦">📦</button>
+      </div>
+      <div class="main-img" id="mainImg">
+        <span class="ring r1"></span><span class="ring r2"></span>
+        <div class="art" id="art"><span class="em" id="em">🎧</span></div>
+        <span class="chipi c1">🔇 ANC 45dB</span><span class="chipi c2">🔋 40 jam</span>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="brand">Aura Audio · Baru 2026</div>
+      <h1>Aura Buds Pro</h1>
+      <div class="rate"><span class="stars" style="--w:94%">★★★★★</span><b>4.8</b> · 2,381 ulasan · 12k terjual</div>
+      <div class="price"><b>RM 349</b><s>RM 499</s><span class="off">-30%</span></div>
+      <p class="desc">Bunyi jernih, bass dalam, dan sunyi sepenuhnya bila awak perlukan fokus. Ringan 4.8g sebelah, selesa dipakai sepanjang hari.</p>
+
+      <div class="lbl">Warna <span id="cname">Ungu Lavender</span></div>
+      <div class="sw" id="sw">
+        <button class="on" style="--c:#7c5cff" data-bg="#efeaff" data-n="Ungu Lavender" aria-label="Ungu"></button>
+        <button style="--c:#ff5c8a" data-bg="#ffe8ef" data-n="Merah Jambu Sakura" aria-label="Merah jambu"></button>
+        <button style="--c:#10b39b" data-bg="#dcf6f1" data-n="Hijau Mint" aria-label="Hijau"></button>
+        <button style="--c:#f59e0b" data-bg="#fff1d6" data-n="Kuning Mentari" aria-label="Kuning"></button>
+        <button style="--c:#111318" data-bg="#e9eaee" data-n="Hitam Tengah Malam" aria-label="Hitam"></button>
+      </div>
+
+      <div class="lbl">Pakej</div>
+      <div class="opts" id="opts">
+        <button class="opt on"><b>Standard</b><small>Kotak + kabel</small></button>
+        <button class="opt"><b>+ Casing</b><small>+RM 29</small></button>
+        <button class="opt"><b>Bundle</b><small>+RM 59</small></button>
+      </div>
+
+      <div class="stock">🔥 Hanya 11 unit lagi <span class="mt"><i></i></span></div>
+      <div class="buy">
+        <div class="qty"><button id="qm" aria-label="Kurang">−</button><div class="n" id="qn"><span>1</span></div><button id="qp" aria-label="Tambah">+</button></div>
+        <button class="add" id="add"><span class="t1">Tambah ke troli</span><span class="t2">✓ Ditambah!</span></button>
+        <button class="wish" id="wish" aria-label="Simpan"><span class="h">♥</span></button>
+      </div>
+      <div class="perks">
+        <div class="perk"><span>🚚</span>Sampai dalam 1–3 hari bekerja</div>
+        <div class="perk"><span>🛡️</span>Waranti rasmi 12 bulan</div>
+        <div class="perk"><span>🔁</span>Pulangan percuma 30 hari</div>
+        <div class="perk"><span>💳</span>Ansuran 0% x3 bulan</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feat rv">
+    <svg class="wave" viewBox="0 0 340 120"><path d="M0 60 Q20 10 40 60 T80 60 T120 60 T160 60 T200 60 T240 60 T280 60 T320 60 T360 60"/><path d="M0 60 Q20 25 40 60 T80 60 T120 60 T160 60 T200 60 T240 60 T280 60 T320 60 T360 60"/><path d="M0 60 Q20 40 40 60 T80 60 T120 60 T160 60 T200 60 T240 60 T280 60 T320 60 T360 60"/></svg>
+    <h2>Direka untuk telinga awak. <em>Diuji untuk hidup harian.</em></h2>
+    <div class="fgrid">
+      <div class="fc"><span class="ico">🔇</span><b><span class="cu" data-to="45">0</span>dB</b><small>Pembatalan bunyi aktif</small></div>
+      <div class="fc"><span class="ico">🔋</span><b><span class="cu" data-to="40">0</span>j</b><small>Bateri dengan casing</small></div>
+      <div class="fc"><span class="ico">⚡</span><b><span class="cu" data-to="10">0</span>min</b><small>Cas = 2 jam main</small></div>
+      <div class="fc"><span class="ico">💧</span><b>IP<span class="cu" data-to="55">0</span></b><small>Kalis peluh & hujan</small></div>
+    </div>
+  </section>
+
+  <section class="rv" id="det">
+    <div class="tabs" id="tabs"><span class="ind"></span><button class="on" data-p="p1">Ulasan</button><button data-p="p2">Spesifikasi</button><button data-p="p3">Dalam kotak</button></div>
+    <div class="pane on" id="p1">
+      <div class="rv-sum"><div><div class="big">4.8</div><span class="stars" style="--w:96%">★★★★★</span><p style="font-size:13px;color:var(--ink3)">2,381 ulasan disahkan</p></div>
+        <div><div class="rb">5★<div class="tr"><i style="--v:.82"></i></div>82%</div><div class="rb">4★<div class="tr"><i style="--v:.12"></i></div>12%</div><div class="rb">3★<div class="tr"><i style="--v:.04"></i></div>4%</div><div class="rb">2★<div class="tr"><i style="--v:.01"></i></div>1%</div><div class="rb">1★<div class="tr"><i style="--v:.01"></i></div>1%</div></div></div>
+      <div class="revs">
+        <div class="rc"><div class="who"><span style="background:#7c5cff">NS</span><div><b>Nadia S.</b><small>Ungu · <span class="ver">✓ Pembeli sah</span></small></div></div><span class="stars" style="--w:100%">★★★★★</span><p>ANC dia memang power, naik LRT pun senyap. Warna ungu cantik sangat!</p></div>
+        <div class="rc"><div class="who"><span style="background:#10b39b">FA</span><div><b>Faiz A.</b><small>Hijau · <span class="ver">✓ Pembeli sah</span></small></div></div><span class="stars" style="--w:100%">★★★★★</span><p>Bateri tahan lama. Guna untuk gym 5 hari baru cas casing.</p></div>
+        <div class="rc"><div class="who"><span style="background:#f59e0b">LW</span><div><b>Lim W.</b><small>Kuning · <span class="ver">✓ Pembeli sah</span></small></div></div><span class="stars" style="--w:80%">★★★★★</span><p>Bunyi bagus, cuma app perlu masa sikit nak biasakan.</p></div>
+      </div>
+    </div>
+    <div class="pane" id="p2"><div class="spec">
+      <div><span>Bluetooth</span>5.4, multipoint</div><div><span>Pemacu</span>11mm dinamik</div>
+      <div><span>ANC</span>Hibrid, sehingga 45dB</div><div><span>Bateri</span>8j + 32j casing</div>
+      <div><span>Pengecasan</span>USB-C & tanpa wayar</div><div><span>Berat</span>4.8g sebelah</div>
+      <div><span>Kalis air</span>IP55</div><div><span>Codec</span>AAC, LDAC</div></div></div>
+    <div class="pane" id="p3"><div class="spec">
+      <div><span>1×</span>Aura Buds Pro (kiri & kanan)</div><div><span>1×</span>Casing pengecas</div>
+      <div><span>3×</span>Saiz tip telinga (S/M/L)</div><div><span>1×</span>Kabel USB-C</div></div></div>
+  </section>
+
+  <div class="sec-h rv"><h3>Sering dibeli bersama</h3><a href="#" style="font-size:14px;font-weight:600">Lihat semua →</a></div>
+  <section class="rel">
+    <div class="rp rv"><div class="im" style="background:#ffe8ef"><span>⌚</span><div class="qa">+ Tambah cepat</div></div><b>Aura Watch Lite</b><small>RM 279</small></div>
+    <div class="rp rv"><div class="im" style="background:#dcf6f1"><span>🔌</span><div class="qa">+ Tambah cepat</div></div><b>Pengecas 35W GaN</b><small>RM 89</small></div>
+    <div class="rp rv"><div class="im" style="background:#fff1d6"><span>🧳</span><div class="qa">+ Tambah cepat</div></div><b>Casing Kulit</b><small>RM 39</small></div>
+    <div class="rp rv"><div class="im" style="background:#e9eaee"><span>🔊</span><div class="qa">+ Tambah cepat</div></div><b>Aura Speaker Mini</b><small>RM 199</small></div>
+  </section>
+  <footer>Demo UI · Aura (jenama rekaan) · HTML + CSS + JS kecil · Tiada library</footer>
+</div>
+
+<div class="sticky" id="sticky"><div class="w"><span class="ti" id="sti">🎧</span><div class="txt"><b>Aura Buds Pro</b><small id="sname">Ungu Lavender · RM 349</small></div><div class="sp"></div><button class="add" id="add2"><span class="t1">Tambah ke troli</span><span class="t2">✓ Ditambah!</span></button></div></div>
+<div class="toast" id="toast">🛍️ <span>Aura Buds Pro ditambah ke troli</span></div>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),root=document.documentElement;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // galeri
+  const em=$('#em');
+  $$('#thumbs .th').forEach(t=>t.onclick=()=>{$('#thumbs .on').classList.remove('on');t.classList.add('on');
+    em.classList.add('out');setTimeout(()=>{em.textContent=t.dataset.e;em.classList.remove('out')},250)});
+  // zoom ikut tetikus (transform-origin)
+  const mi=$('#mainImg'),art=$('#art');
+  mi.addEventListener('pointermove',e=>{const r=mi.getBoundingClientRect();art.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`});
+  // warna — tukar CSS variable sahaja
+  $$('#sw button').forEach(b=>b.onclick=()=>{$('#sw .on').classList.remove('on');b.classList.add('on');
+    root.style.setProperty('--tone',b.style.getPropertyValue('--c'));root.style.setProperty('--tone-bg',b.dataset.bg);
+    $('#cname').textContent=b.dataset.n;$('#sname').textContent=b.dataset.n+' · RM 349'});
+  $$('#opts .opt').forEach(o=>o.onclick=()=>{$('#opts .on').classList.remove('on');o.classList.add('on')});
+  // kuantiti dengan nombor gelongsor
+  let q=1;const qn=$('#qn');
+  const setQ=d=>{const n=Math.max(1,Math.min(9,q+d));if(n===q)return;const old=qn.firstElementChild,nw=document.createElement('span');
+    nw.textContent=n;nw.style.transform=`translateY(${d>0?100:-100}%)`;qn.appendChild(nw);
+    requestAnimationFrame(()=>{old.style.transform=`translateY(${d>0?-100:100}%)`;old.style.opacity=0;nw.style.transform='none'});
+    setTimeout(()=>old.remove(),320);q=n};
+  $('#qp').onclick=()=>setQ(1);$('#qm').onclick=()=>setQ(-1);
+  // tambah ke troli
+  const cnt=$('#cnt'),toast=$('#toast');let c=2;
+  const addCart=btn=>{if(btn.classList.contains('done'))return;btn.classList.add('done');c+=q;cnt.textContent=c;
+    cnt.classList.remove('bump');void cnt.offsetWidth;cnt.classList.add('bump');toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'),2200);setTimeout(()=>btn.classList.remove('done'),1800)};
+  $('#add').onclick=()=>addCart($('#add'));$('#add2').onclick=()=>addCart($('#add2'));
+  // wishlist pecah
+  const w=$('#wish');[[0,-26],[22,-14],[22,14],[0,26],[-22,14],[-22,-14]].forEach(([x,y])=>{const i=document.createElement('i');i.style.setProperty('--x',x+'px');i.style.setProperty('--y',y+'px');w.appendChild(i)});
+  w.onclick=()=>w.classList.toggle('on');
+  // tab
+  const tabs=$('#tabs'),ind=tabs.querySelector('.ind');
+  const mv=b=>{ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`};
+  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{tabs.querySelector('.on').classList.remove('on');b.classList.add('on');mv(b);
+    $$('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+  mv(tabs.querySelector('.on'));addEventListener('resize',()=>mv(tabs.querySelector('.on')));
+  // reveal + count-up
+  const cu=el=>{if(el.dataset.d)return;el.dataset.d=1;const to=+el.dataset.to,t0=performance.now(),D=reduce?1:1300;
+    const s=t=>{const p=Math.min(1,(t-t0)/D);el.textContent=Math.round(to*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.cu').forEach(cu)}}),{threshold:.12});
+  $$('.rv').forEach(e=>io.observe(e));
+  const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));
+  $$('.main-img,.feat,.promo').forEach(e=>pio.observe(e));
+  // bar beli melekat bila butang utama hilang dari skrin
+  const sio=new IntersectionObserver(([e])=>$('#sticky').classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0));
+  sio.observe($('#add'));
+})();
+</script>
+</body>
+</html>

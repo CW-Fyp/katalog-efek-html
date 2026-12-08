@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akademi Kod — Kursus Online (Templat)</title>
+<style>
+:root{--bg:#fffbea;--ink:#1f1d4a;--mut:#5f5c86;--a:#5b5bd6;--y:#ffd23f;--p:#ff7ab6;--g:#2ec4b6;--line:#ece4c4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:70px}
+nav b{font-size:20px;font-weight:900}nav b span{background:var(--y);padding:0 6px;border-radius:6px}
+nav ul{display:flex;gap:22px;list-style:none;font-weight:600;font-size:14.5px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:13px 22px;border-radius:14px;font-weight:800;font-size:14.5px;border:2.5px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.a{background:var(--a);color:#fff}.btn.y{background:var(--y)}
+.hero{padding:50px 0 70px}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,66px);line-height:1;letter-spacing:-.03em;font-weight:900}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 60%,var(--p) 60%)}
+.hero p{color:var(--mut);font-size:18px;margin:18px 0 26px;max-width:480px}
+.hero .avs{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:var(--mut)}
+.hero .avs span{display:flex}
+.hero .avs i{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-style:normal;font-size:18px}
+.hero .avs i:first-child{margin-left:0}
+.code{background:var(--ink);color:#e7e5ff;border-radius:22px;padding:20px;font:13.5px/1.7 ui-monospace,Menlo,monospace;box-shadow:8px 8px 0 var(--a);transform:rotate(1.5deg);position:relative}
+.code .dots{display:flex;gap:6px;margin-bottom:12px}.code .dots i{width:11px;height:11px;border-radius:50%}
+.code .k{color:var(--p)}.code .s{color:var(--y)}.code .c{color:#8c89c4}
+.code .cur::after{content:"▍";color:var(--g);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.code .st{position:absolute;right:-14px;bottom:-18px;background:var(--y);color:var(--ink);border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;font:800 13px system-ui;transform:rotate(-6deg);animation:wb 3s ease-in-out infinite}
+@keyframes wb{50%{transform:rotate(-2deg) translateY(-6px)}}
+section{padding:60px 0}
+h2{font-size:clamp(30px,4.5vw,44px);font-weight:900;letter-spacing:-.02em;margin-bottom:24px}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cr{background:#fff;border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cr:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.cr .im{height:140px;display:grid;place-items:center;font-size:60px;border-bottom:2.5px solid var(--ink)}
+.cr .tx{padding:16px}
+.cr .lv{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;border:2px solid var(--ink);display:inline-block}
+.cr h3{font-size:18px;margin:8px 0 4px}
+.cr small{color:var(--mut)}
+.pg{height:10px;border:2px solid var(--ink);border-radius:6px;margin:12px 0 6px;overflow:hidden;background:#fff}
+.pg i{display:block;height:100%;background:var(--g);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.9,.2,1)}
+.in .pg i{transform:scaleX(var(--v))}
+.cur2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.mod{background:#fff;border:2.5px solid var(--ink);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.mod button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 16px system-ui;padding:16px 18px;background:none;border:0;cursor:pointer;color:var(--ink);text-align:left}
+.mod button span{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:transform .3s,background .3s;flex-shrink:0}
+.mod.open button span{transform:rotate(45deg);background:var(--y)}
+.mod .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.mod.open .bd{grid-template-rows:1fr}
+.mod .bd>div{overflow:hidden}
+.mod ul{list-style:none;padding:0 18px 14px}
+.mod li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.mod li small{color:var(--mut)}
+.inst{background:var(--a);color:#fff;border:2.5px solid var(--ink);border-radius:24px;padding:26px;box-shadow:6px 6px 0 var(--ink)}
+.inst .av{width:80px;height:80px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:42px;border:2.5px solid var(--ink);margin-bottom:12px}
+.inst p{opacity:.9;margin:8px 0 14px}
+.inst .st2{display:flex;gap:20px}.inst .st2 b{display:block;font-size:24px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px;margin:0 auto}
+.pl{background:#fff;border:2.5px solid var(--ink);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.pl.hot{background:var(--y);box-shadow:8px 8px 0 var(--ink)}
+.pl .pr{font-size:42px;font-weight:900;letter-spacing:-.03em}.pl .pr small{font-size:14px;font-weight:600;color:var(--mut)}
+.pl ul{list-style:none;display:grid;gap:6px;flex:1}.pl li::before{content:"✔ ";color:var(--a);font-weight:900}
+.tst{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px}
+.tq{flex:0 0 min(340px,85%);scroll-snap-align:start;background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:20px}
+.tq p{font-size:15px}.tq b{display:block;margin-top:10px;font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0 40px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){nav ul{display:none}.hero .w,.cur2,.price{grid-template-columns:1fr}.courses{grid-template-columns:1fr}.code{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b><span>Akademi</span> Kod</b><ul><li><a href="#kursus">Kursus</a></li><li><a href="#silibus">Silibus</a></li><li><a href="#harga">Harga</a></li></ul><a class="btn y" href="#harga">Mula belajar</a></div></nav>
+<header class="hero"><div class="w"><div><h1>Belajar bina <u>website sendiri</u> dari kosong.</h1><p>Kursus video dalam Bahasa Melayu. Projek sebenar, mentor sebenar, dan sijil bila tamat. Belajar ikut masa sendiri.</p><a class="btn a" href="#harga">Daftar percuma →</a> <a class="btn" href="#silibus">Lihat silibus</a><div class="avs"><span><i style="background:#ffd6e8">👩🏽</i><i style="background:#d6f5f1">👨🏻</i><i style="background:#e6e6ff">🧕🏻</i><i style="background:#fff0c2">👨🏾</i></span>12,400+ pelajar dah mula</div></div>
+<div class="code"><div class="dots"><i style="background:#ff6b6b"></i><i style="background:#ffd23f"></i><i style="background:#2ec4b6"></i></div><span class="c">&lt;!-- Projek pertama anda --&gt;</span><br><span class="k">&lt;h1&gt;</span>Kedai Saya<span class="k">&lt;/h1&gt;</span><br><span class="k">&lt;button</span> <span class="s">class="beli"</span><span class="k">&gt;</span><br>&nbsp;&nbsp;Beli sekarang<br><span class="k">&lt;/button&gt;</span><span class="cur"></span><span class="st">🎉 Website pertama siap!</span></div></div></header>
+
+<section id="kursus" class="w"><h2>Kursus popular</h2><div class="courses rv"><div class="cr"><div class="im" style="background:#ffe3ef">🌐</div><div class="tx"><span class="lv" style="background:#d6f5f1">Pemula</span><h3>HTML &amp; CSS dari Kosong</h3><small>24 pelajaran · 6 jam</small><div class="pg"><i style="--v:.72"></i></div><small>72% siap</small></div></div><div class="cr"><div class="im" style="background:#e6e6ff">⚡</div><div class="tx"><span class="lv" style="background:#fff0c2">Pertengahan</span><h3>JavaScript Praktikal</h3><small>32 pelajaran · 9 jam</small><div class="pg"><i style="--v:.35"></i></div><small>35% siap</small></div></div><div class="cr"><div class="im" style="background:#d6f5f1">🐘</div><div class="tx"><span class="lv" style="background:#ffd6e8">Lanjutan</span><h3>PHP &amp; MySQL: Bina Sistem</h3><small>40 pelajaran · 12 jam</small><div class="pg"><i style="--v:.08"></i></div><small>Belum mula</small></div></div></div></section>
+
+<section id="silibus" class="w"><h2>Silibus: HTML &amp; CSS dari Kosong</h2><div class="cur2"><div id="mods"></div>
+<div class="inst rv"><div class="av">👩🏽‍🏫</div><b style="font-size:20px">Cikgu Farah Aziz</b><p>Pembangun web 10 tahun. Pernah ajar 300+ pelajar di bengkel bersemuka sebelum buka Akademi Kod.</p><div class="st2"><div><b>4.9★</b><small>purata</small></div><div><b>12k</b><small>pelajar</small></div><div><b>8</b><small>kursus</small></div></div></div></div></section>
+
+<section id="harga" class="w"><h2 style="text-align:center">Pilih pelan</h2><div class="price"><div class="pl"><b style="font-size:18px">Percuma</b><div class="pr">RM 0</div><ul><li>5 pelajaran pertama setiap kursus</li><li>Komuniti pelajar</li></ul><a class="btn" href="#">Mula percuma</a></div><div class="pl hot"><b style="font-size:18px">Pro ⭐</b><div class="pr">RM 39 <small>/ bulan</small></div><ul><li>Semua kursus &amp; projek</li><li>Semakan kod oleh mentor</li><li>Sijil tamat kursus</li></ul><a class="btn a" href="#">Langgan Pro</a></div></div></section>
+
+<section class="w"><h2>Kata pelajar</h2><div class="tst"><div class="tq"><p>"Dalam 3 minggu saya dah siapkan website kedai kek sendiri. Penerangan sangat mudah faham."</p><b>— Siti, Melaka</b></div><div class="tq"><p>"Mentor semak kod saya dan bagi komen yang betul-betul membantu. Berbaloi."</p><b>— Haziq, Kuantan</b></div><div class="tq"><p>"Saya kerani. Sekarang saya buat sistem borang kecil untuk pejabat sendiri."</p><b>— Mei, Ipoh</b></div><div class="tq"><p>"Projek PHP tu yang buat saya dapat kerja pertama sebagai junior dev."</p><b>— Arvind, Klang</b></div></div></section>
+<footer>© 2026 Akademi Kod (platform rekaan) · Templat Kursus Online</footer>
+<script>
+const M=[['Modul 1 · Asas HTML',[['Apa itu website?','6 min'],['Tag pertama anda','9 min'],['Gambar & pautan','11 min']]],['Modul 2 · Gaya dengan CSS',[['Warna & font','10 min'],['Box model','12 min'],['Flexbox','15 min']]],['Modul 3 · Responsif',[['Media query','9 min'],['Grid layout','14 min'],['Ujian di telefon','7 min']]],['Modul 4 · Projek akhir',[['Rancang laman kedai','8 min'],['Bina & terbitkan','25 min']]]];
+const box=document.getElementById('mods');
+box.innerHTML=M.map(([t,l],i)=>`<div class="mod ${i?'':'open'}"><button>${t}<span>+</span></button><div class="bd"><div><ul>${l.map(x=>`<li>▶ ${x[0]}<small>${x[1]}</small></li>`).join('')}</ul></div></div></div>`).join('');
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.parentNode.classList.toggle('open')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

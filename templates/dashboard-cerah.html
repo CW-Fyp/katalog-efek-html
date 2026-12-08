@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadi — Dashboard Demo (Efek Ringan)</title>
+<style>
+/* =========================================================
+   NADI DASHBOARD — demo UI sahaja (tiada fungsi sebenar)
+   Prinsip: animasi hanya guna transform / opacity / SVG stroke.
+   TIADA backdrop-filter, filter:blur, canvas, WebGL, library luar.
+   ========================================================= */
+:root{
+  --ungu:#6d4aff; --ungu2:#8f74ff; --pink:#ff4f7b; --amber:#ffb020;
+  --teal:#16b8a6; --kuning:#ffe066; --biru:#3b82f6;
+  --ink:#1c1b1f; --ink2:#5b5866; --ink3:#9a96a6;
+  --bg:#f5f3fb; --card:#ffffff; --line:#ece9f5;
+  --r:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shadow:0 1px 2px rgba(28,27,31,.04),0 6px 18px -8px rgba(76,52,180,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+/* gradient statik latar — dilukis sekali, ringan */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(600px 400px at 0% 0%, #e9e2ff 0%, transparent 60%),
+    radial-gradient(500px 380px at 100% 10%, #ffe3ea 0%, transparent 60%),
+    radial-gradient(600px 420px at 60% 100%, #dcf7f2 0%, transparent 60%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+
+/* ---------------- SIDEBAR ---------------- */
+.side{
+  position:sticky; top:0; height:100vh; padding:22px 16px;
+  display:flex; flex-direction:column; gap:6px;
+  background:#1a1530; color:#d9d4f0;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 22px}
+.logo{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:conic-gradient(from 210deg,var(--ungu),var(--pink),var(--amber),var(--teal),var(--ungu));
+  font-weight:800;color:#fff;font-size:18px;
+}
+.brand b{font-size:19px;color:#fff;letter-spacing:-.02em}
+.brand small{display:block;font-size:11px;color:#8d86ad;margin-top:-2px}
+.nav-lbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6f6894;padding:14px 12px 6px}
+.nav{position:relative;display:flex;flex-direction:column;gap:2px}
+.nav a{
+  position:relative;z-index:1;display:flex;align-items:center;gap:12px;
+  padding:10px 12px;border-radius:12px;font-size:14px;font-weight:500;
+  transition:color .25s;
+}
+.nav a:hover{color:#fff}
+.nav a.on{color:#fff}
+.nav a .ic{width:20px;text-align:center;font-size:16px}
+.nav a .badge{margin-left:auto;font-size:11px;font-weight:700;background:var(--pink);color:#fff;border-radius:99px;padding:1px 8px}
+/* penunjuk aktif gelongsor — transform sahaja */
+.nav .pill{
+  position:absolute;left:0;right:0;top:0;height:42px;border-radius:12px;z-index:0;
+  background:linear-gradient(90deg,rgba(109,74,255,.9),rgba(143,116,255,.55));
+  transition:transform .45s var(--ease);
+}
+.upgrade{
+  margin-top:auto;border-radius:18px;padding:18px;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#6d4aff,#a45cff 55%,#ff4f7b);color:#fff;
+}
+.upgrade h4{font-size:15px;margin-bottom:4px}
+.upgrade p{font-size:12px;opacity:.85;margin-bottom:12px}
+.upgrade .btn{background:#fff;color:var(--ungu);font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:10px;display:inline-block}
+/* kilauan kaca palsu: transform sahaja */
+.upgrade::after{
+  content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:rotate(20deg) translateX(0);animation:kilau 4.5s ease-in-out infinite;
+}
+@keyframes kilau{0%,60%{transform:rotate(20deg) translateX(0)}100%{transform:rotate(20deg) translateX(520%)}}
+.float-emoji{position:absolute;right:12px;top:10px;font-size:26px;animation:apung 3.2s ease-in-out infinite}
+@keyframes apung{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* ---------------- MAIN ---------------- */
+.main{padding:22px 28px 40px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.search{
+  flex:1;max-width:420px;display:flex;align-items:center;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;
+  color:var(--ink3);font-size:14px;box-shadow:var(--shadow);
+}
+.search{min-width:0}
+.search span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search kbd{margin-left:auto;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:inherit}
+.top .sp{flex:1}
+.icon-btn{
+  position:relative;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-size:17px;
+  transition:transform .2s var(--ease);
+}
+.icon-btn:hover{transform:translateY(-2px)}
+.icon-btn:active{transform:scale(.94)}
+/* ping notifikasi — transform/opacity */
+.dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--pink);animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(3);opacity:0}}
+.me{display:flex;align-items:center;gap:10px;padding:5px 12px 5px 5px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff}
+.me b{font-size:13px;display:block;line-height:1.1}
+.me small{font-size:11px;color:var(--ink3)}
+
+/* ---------------- HERO ---------------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:26px;padding:30px 32px;color:#fff;
+  display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;margin-bottom:22px;
+  /* mesh gradient statik — ringan */
+  background:
+    radial-gradient(420px 260px at 15% 20%, #8f74ff 0%, transparent 70%),
+    radial-gradient(380px 260px at 85% 0%, #ff6f96 0%, transparent 70%),
+    radial-gradient(420px 300px at 70% 110%, #ffb020 0%, transparent 65%),
+    #4b2fd6;
+}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:99px;margin-bottom:12px}
+.live{width:7px;height:7px;border-radius:50%;background:#5dffc5;animation:kelip 1.4s ease-in-out infinite}
+@keyframes kelip{50%{opacity:.25}}
+.hero h1{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.03em;margin-bottom:8px}
+/* teks gradient */
+.grad-txt{background:linear-gradient(90deg,#fff,#ffe066 50%,#ffd0dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* perkataan berputar — transform */
+.rot{display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom}
+.rot span{display:block;animation:putar 8s var(--ease) infinite}
+@keyframes putar{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-100%)}50%,70%{transform:translateY(-200%)}75%,95%{transform:translateY(-300%)}100%{transform:translateY(-400%)}}
+.hero p{font-size:14px;opacity:.88;max-width:460px;margin-bottom:18px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.b1,.b2{padding:11px 18px;border-radius:13px;font-weight:700;font-size:13.5px;transition:transform .25s var(--ease)}
+.b1{background:#fff;color:var(--ungu)}
+.b2{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff}
+.b1:hover,.b2:hover{transform:translateY(-3px)}
+/* kaca palsu: putih lut sinar TANPA backdrop-filter */
+.glass{
+  background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.10));
+  border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:18px;
+}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-stats .glass small{font-size:11.5px;opacity:.85}
+.hero-stats .glass b{display:block;font-size:24px;letter-spacing:-.02em;margin-top:2px}
+.hero-stats .glass .up{font-size:11.5px;color:#b8ffe6;font-weight:600}
+/* bentuk terapung hiasan */
+.blob{position:absolute;border-radius:50%;pointer-events:none;opacity:.5}
+.blob.b-a{width:120px;height:120px;right:-30px;bottom:-40px;border:18px solid rgba(255,255,255,.18);animation:apung 6s ease-in-out infinite}
+.blob.b-b{width:14px;height:14px;left:46%;top:18px;background:#ffe066;opacity:.9;animation:apung 4s ease-in-out infinite reverse}
+.blob.b-c{width:9px;height:9px;left:56%;bottom:26px;background:#5dffc5;opacity:.9;animation:apung 5s ease-in-out infinite}
+
+/* ---------------- MARQUEE ---------------- */
+.ticker{
+  overflow:hidden;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:22px;box-shadow:var(--shadow);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.track{display:flex;gap:36px;width:max-content;padding:11px 0;animation:marq 32s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.tk{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;color:var(--ink2)}
+.tk b{color:var(--ink)}
+.tk .g{color:var(--teal);font-weight:700}.tk .r{color:var(--pink);font-weight:700}
+
+/* ---------------- KAD ---------------- */
+.grid{display:grid;gap:18px}
+.kpis{grid-template-columns:repeat(4,1fr);margin-bottom:18px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+/* tilt 3D + spotlight — JS hanya tukar CSS variable */
+.tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease)}
+.tilt::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(109,74,255,.10),transparent 60%);
+}
+.tilt:hover::before{opacity:1}
+.rv.in.tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .7s var(--ease),transform .4s var(--ease)}
+.kpi .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.kpi .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.chip{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px}
+.chip.up{background:#e3f8f3;color:#0f8d7f}.chip.dn{background:#ffe7ed;color:#d9345f}
+.kpi small{font-size:12.5px;color:var(--ink2)}
+.kpi .val{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.spark{display:block;width:100%;height:42px;margin-top:8px;overflow:visible}
+/* lukisan garisan SVG */
+.draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600)}
+.in .draw{animation:lukis 1.6s var(--ease) forwards}
+@keyframes lukis{to{stroke-dashoffset:0}}
+.fadeA{opacity:0}.in .fadeA{animation:muncul .9s .5s ease forwards}
+@keyframes muncul{to{opacity:1}}
+
+.row2{grid-template-columns:1.75fr 1fr;margin-bottom:18px}
+.row3{grid-template-columns:1fr 1fr 1fr}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ch h3{font-size:16px;letter-spacing:-.01em}
+.ch small{display:block;font-size:12px;color:var(--ink3);font-weight:500}
+/* tab dengan penunjuk gelongsor */
+.tabs{position:relative;display:flex;background:#f3f0fb;border-radius:12px;padding:4px}
+.tabs button{position:relative;z-index:1;font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:9px;color:var(--ink2);transition:color .25s}
+.tabs button.on{color:#fff}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:9px;background:var(--ungu);transition:transform .4s var(--ease),width .4s var(--ease)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{width:100%;height:240px;display:block}
+.chart text{font-size:11px;fill:var(--ink3);font-family:inherit}
+.chart .gl{stroke:var(--line);stroke-dasharray:3 4}
+.pt{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.in .pt{animation:pop .5s var(--ease) forwards}
+@keyframes pop{to{transform:scale(1)}}
+.tip{
+  position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:7px 10px;border-radius:9px;
+  transform:translate(-50%,-120%);white-space:nowrap;opacity:0;transition:opacity .2s;
+}
+.tip b{color:var(--kuning)}
+
+/* donut dengan @property — animasi nombor dalam conic-gradient */
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+.donut-wrap{display:grid;place-items:center;padding:6px 0 14px}
+.donut{
+  --p:0;width:168px;height:168px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--ungu) calc(var(--p)*1%),var(--pink) 0 calc(var(--p)*1% + 22%),var(--amber) 0 calc(var(--p)*1% + 34%),#efecf8 0);
+  transition:--p 1.6s var(--ease);
+}
+.in .donut{--p:58}
+.donut .hole{width:120px;height:120px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.donut .hole b{font-size:26px;letter-spacing:-.03em;display:block;line-height:1}
+.donut .hole small{font-size:11.5px;color:var(--ink3)}
+.split{display:flex;flex-direction:column;gap:10px}
+.split .ln{display:flex;align-items:center;gap:10px;font-size:13px}
+.split .ln i{width:10px;height:10px;border-radius:3px}
+.split .ln b{margin-left:auto}
+
+/* bar kemajuan — scaleX (bukan width) */
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.bar .t span{color:var(--ink3)}
+.bar .tr{height:9px;border-radius:99px;background:#f0edf8;overflow:hidden}
+.bar .fl{height:100%;border-radius:99px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.in .bar .fl{transform:scaleX(var(--v))}
+/* shimmer pada bar */
+.bar .fl{position:relative;overflow:hidden}
+.bar .fl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:shim 2.6s 1.6s ease-in-out infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+
+/* aktiviti */
+.feed{display:flex;flex-direction:column}
+.fi{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);opacity:0;transform:translateY(10px)}
+.fi:last-child{border-bottom:0}
+.in .fi{animation:naik .6s var(--ease) forwards;animation-delay:calc(var(--i)*90ms + 200ms)}
+@keyframes naik{to{opacity:1;transform:none}}
+.fi .av{width:36px;height:36px;flex:none}
+.fi p{font-size:13px;color:var(--ink2)}.fi p b{color:var(--ink)}
+.fi small{font-size:11.5px;color:var(--ink3)}
+
+/* tugasan — semakan lukis */
+.todo{display:flex;flex-direction:column;gap:6px}
+.td{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;font-size:13.5px;cursor:pointer;transition:background .2s}
+.td:hover{background:#f7f5fd}
+.cb{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid #d6d0ea;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.cb svg{width:13px;height:13px}
+.cb path{stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s .1s var(--ease)}
+.td.ok .cb{background:var(--teal);border-color:var(--teal)}
+.td.ok .cb path{stroke-dashoffset:0}
+.td .tx{transition:color .25s}
+.td.ok .tx{color:var(--ink3);text-decoration:line-through}
+.td .tag{margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px}
+
+/* toggle */
+.toggles{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.tg{display:flex;align-items:center;justify-content:space-between;font-size:13.5px}
+.sw{width:44px;height:26px;border-radius:99px;background:#dcd7ec;position:relative;transition:background .3s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .35s var(--ease)}
+.sw.on{background:var(--ungu)}.sw.on::after{transform:translateX(18px)}
+
+/* pasukan — avatar bertindih */
+.team{display:flex;margin:4px 0 14px}
+.team .av{width:40px;height:40px;border-radius:50%;border:3px solid #fff;margin-left:-10px;transition:transform .25s var(--ease)}
+.team .av:first-child{margin-left:0}
+.team .av:hover{transform:translateY(-5px)}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* toast */
+.toast{
+  position:fixed;right:22px;bottom:22px;display:flex;align-items:center;gap:12px;
+  background:var(--ink);color:#fff;padding:13px 16px;border-radius:15px;font-size:13.5px;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.4);transform:translateY(140%);transition:transform .6s var(--ease);z-index:50;
+}
+.toast.show{transform:none}
+.toast .e{font-size:20px;animation:goyang 1s 0.8s ease}
+@keyframes goyang{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+
+footer{margin-top:26px;text-align:center;font-size:12px;color:var(--ink3)}
+
+/* hentikan animasi bila kad di luar skrin (jimat GPU/CPU) */
+.off, .off *{animation-play-state:paused !important}
+
+/* ---------------- RESPONSIF ---------------- */
+@media (max-width:1180px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .row2,.row3{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;padding:24px}
+  .main{padding:16px 14px 30px}
+  .me div{display:none}
+  .search kbd{display:none}
+  .top .sp{display:none}
+  .top{gap:10px}
+}
+@media (max-width:480px){
+  .kpis{grid-template-columns:1fr 1fr;gap:12px}
+  .kpi .val{font-size:21px}
+  .card{padding:14px}
+}
+/* hormat tetapan "kurangkan gerakan" */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .rv,.fi{opacity:1;transform:none}.draw{stroke-dashoffset:0}.pt{transform:none}.fadeA{opacity:1}
+  .bar .fl{transform:scaleX(var(--v))}.donut{--p:58}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">N</div>
+      <div><b>Nadi</b><small>Business Pulse</small></div>
+    </div>
+    <div class="nav-lbl">Menu</div>
+    <nav class="nav" id="nav">
+      <span class="pill"></span>
+      <a href="#" class="on"><span class="ic">◉</span>Dashboard</a>
+      <a href="#"><span class="ic">📈</span>Analitik</a>
+      <a href="#"><span class="ic">🧾</span>Jualan <span class="badge">12</span></a>
+      <a href="#"><span class="ic">👥</span>Pelanggan</a>
+      <a href="#"><span class="ic">📦</span>Inventori</a>
+      <a href="#"><span class="ic">💬</span>Mesej <span class="badge">3</span></a>
+    </nav>
+    <div class="nav-lbl">Lain-lain</div>
+    <nav class="nav">
+      <a href="#"><span class="ic">⚙️</span>Tetapan</a>
+      <a href="#"><span class="ic">❓</span>Bantuan</a>
+    </nav>
+    <div class="upgrade">
+      <span class="float-emoji">🚀</span>
+      <h4>Nadi Pro</h4>
+      <p>Laporan automatik & AI insight.</p>
+      <a href="#" class="btn">Naik taraf</a>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="top">
+      <div class="search">🔍 <span>Cari laporan, pelanggan, produk…</span><kbd>Ctrl K</kbd></div>
+      <div class="sp"></div>
+      <button class="icon-btn" aria-label="Notifikasi">🔔<span class="dot"></span></button>
+      <button class="icon-btn" aria-label="Kalendar">📅</button>
+      <div class="me">
+        <span class="av" style="background:linear-gradient(135deg,#6d4aff,#ff4f7b)">AI</span>
+        <div><b>Aina</b><small>Admin</small></div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero rv">
+      <span class="blob b-a"></span><span class="blob b-b"></span><span class="blob b-c"></span>
+      <div>
+        <span class="eyebrow"><span class="live"></span> Data langsung · Selasa, 8 Dis</span>
+        <h1>Selamat malam, Aina 👋<br><span class="grad-txt">Bisnes awak sedang
+          <span class="rot"><span>naik&nbsp;🔥<br>stabil&nbsp;💪<br>laju&nbsp;⚡<br>hebat&nbsp;✨<br>naik&nbsp;🔥</span></span></span></h1>
+        <p>Jualan minggu ini melepasi sasaran 18%. Tiga tugasan penting menunggu tindakan awak hari ini.</p>
+        <div class="cta"><a href="#" class="b1">Lihat laporan</a><a href="#" class="b2">+ Tambah jualan</a></div>
+      </div>
+      <div class="hero-stats">
+        <div class="glass"><small>Sasaran bulan</small><b><span class="cu" data-to="82">0</span>%</b><span class="up">▲ 12% vs Nov</span></div>
+        <div class="glass"><small>Pesanan hari ini</small><b class="cu" data-to="146">0</b><span class="up">▲ 23 baru</span></div>
+        <div class="glass"><small>Rating pelanggan</small><b>4.<span class="cu" data-to="9">0</span> ★</b><span class="up">312 ulasan</span></div>
+        <div class="glass"><small>Masa respon</small><b><span class="cu" data-to="4">0</span> min</b><span class="up">▼ 2 min lebih pantas</span></div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="ticker rv">
+      <div class="track" id="track">
+        <span class="tk">🛒 <b>Pesanan #4821</b> RM 1,240 <span class="g">✓ dibayar</span></span>
+        <span class="tk">📦 <b>Stok rendah:</b> Kotak 30cm (12 unit) <span class="r">!</span></span>
+        <span class="tk">⭐ <b>Ulasan baru</b> 5★ dari Johor Bahru</span>
+        <span class="tk">💸 <b>Bayaran masuk</b> RM 8,900 <span class="g">+</span></span>
+        <span class="tk">👤 <b>Pelanggan baru:</b> Kedai Mesra Sdn Bhd</span>
+        <span class="tk">🚚 <b>Penghantaran</b> 18 selesai hari ini <span class="g">✓</span></span>
+      </div>
+    </div>
+
+    <!-- KPI -->
+    <section class="grid kpis">
+      <div class="card kpi tilt rv" data-anim>
+        <div class="hd"><span class="ico" style="background:#efeaff">💰</span><span class="chip up">▲ 18.2%</span></div>
+        <small>Hasil jualan</small>
+        <div class="val">RM <span class="cu" data-to="128450" data-fmt="1">0</span></div>
+        <svg class="spark" viewBox="0 0 200 42" preserveAspectRatio="none">
+          <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d4aff" stop-opacity=".25"/><stop offset="1" stop-color="#6d4aff" stop-opacity="0"/></linearGradient></defs>
+          <path class="fadeA" d="M0 34 L25 30 L50 32 L75 22 L100 25 L125 14 L150 18 L175 8 L200 6 V42 H0Z" fill="url(#s1)"/>
+          <path class="draw" style="--len:230" d="M0 34 L25 30 L50 32 L75 22 L100 25 L125 14 L150 18 L175 8 L200 6" fill="none" stroke="#6d4aff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <div class="card kpi tilt rv" data-anim>
+        <div class="hd"><span class="ico" style="background:#ffe7ed">🧾</span><span class="chip up">▲ 9.4%</span></div>
+        <small>Jumlah pesanan</small>
+        <div class="val"><span class="cu" data-to="3482" data-fmt="1">0</span></div>
+        <svg class="spark" viewBox="0 0 200 42" preserveAspectRatio="none">
+          <defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f7b" stop-opacity=".25"/><stop offset="1" stop-color="#ff4f7b" stop-opacity="0"/></linearGradient></defs>
+          <path class="fadeA" d="M0 30 L25 26 L50 28 L75 18 L100 22 L125 20 L150 12 L175 16 L200 10 V42 H0Z" fill="url(#s2)"/>
+          <path class="draw" style="--len:230" d="M0 30 L25 26 L50 28 L75 18 L100 22 L125 20 L150 12 L175 16 L200 10" fill="none" stroke="#ff4f7b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <div class="card kpi tilt rv" data-anim>
+        <div class="hd"><span class="ico" style="background:#e3f8f3">👥</span><span class="chip up">▲ 4.1%</span></div>
+        <small>Pelanggan aktif</small>
+        <div class="val"><span class="cu" data-to="1209" data-fmt="1">0</span></div>
+        <svg class="spark" viewBox="0 0 200 42" preserveAspectRatio="none">
+          <defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16b8a6" stop-opacity=".25"/><stop offset="1" stop-color="#16b8a6" stop-opacity="0"/></linearGradient></defs>
+          <path class="fadeA" d="M0 28 L25 30 L50 24 L75 26 L100 20 L125 22 L150 16 L175 14 L200 12 V42 H0Z" fill="url(#s3)"/>
+          <path class="draw" style="--len:230" d="M0 28 L25 30 L50 24 L75 26 L100 20 L125 22 L150 16 L175 14 L200 12" fill="none" stroke="#16b8a6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <div class="card kpi tilt rv" data-anim>
+        <div class="hd"><span class="ico" style="background:#fff3d6">↩️</span><span class="chip dn">▼ 1.3%</span></div>
+        <small>Kadar pulangan</small>
+        <div class="val"><span class="cu" data-to="2.4" data-dec="1">0</span>%</div>
+        <svg class="spark" viewBox="0 0 200 42" preserveAspectRatio="none">
+          <defs><linearGradient id="s4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020" stop-opacity=".3"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></linearGradient></defs>
+          <path class="fadeA" d="M0 10 L25 14 L50 12 L75 20 L100 18 L125 24 L150 22 L175 28 L200 30 V42 H0Z" fill="url(#s4)"/>
+          <path class="draw" style="--len:230" d="M0 10 L25 14 L50 12 L75 20 L100 18 L125 24 L150 22 L175 28 L200 30" fill="none" stroke="#ffb020" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- CHART + DONUT -->
+    <section class="grid row2">
+      <div class="card rv" data-anim style="position:relative">
+        <div class="ch">
+          <h3>Prestasi jualan<small>Hasil vs sasaran, 2026</small></h3>
+          <div class="tabs" id="tabs"><span class="ind"></span><button class="on">Tahun</button><button>Suku</button><button>Bulan</button></div>
+        </div>
+        <div class="legend"><span><i style="background:#6d4aff"></i>Hasil</span><span><i style="background:#ff4f7b"></i>Sasaran</span></div>
+        <svg class="chart" id="chart" viewBox="0 0 640 240" preserveAspectRatio="none"></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="card rv" data-anim>
+        <div class="ch"><h3>Sumber jualan<small>Bulan ini</small></h3></div>
+        <div class="donut-wrap"><div class="donut"><div class="hole"><div><b>RM 42k</b><small>jumlah</small></div></div></div></div>
+        <div class="split">
+          <div class="ln"><i style="background:#6d4aff"></i>Kedai fizikal<b>58%</b></div>
+          <div class="ln"><i style="background:#ff4f7b"></i>Online / WhatsApp<b>22%</b></div>
+          <div class="ln"><i style="background:#ffb020"></i>Pengedar<b>12%</b></div>
+          <div class="ln"><i style="background:#e4e0f0"></i>Lain-lain<b>8%</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 3 -->
+    <section class="grid row3">
+      <div class="card rv" data-anim>
+        <div class="ch"><h3>Produk terlaris<small>Pencapaian sasaran</small></h3></div>
+        <div class="bars">
+          <div class="bar"><div class="t">Kotak Premium<span>92%</span></div><div class="tr"><div class="fl" style="--v:.92;background:linear-gradient(90deg,#6d4aff,#a58cff)"></div></div></div>
+          <div class="bar"><div class="t">Pita Pembungkus<span>78%</span></div><div class="tr"><div class="fl" style="--v:.78;background:linear-gradient(90deg,#ff4f7b,#ff9ab3)"></div></div></div>
+          <div class="bar"><div class="t">Label Custom<span>64%</span></div><div class="tr"><div class="fl" style="--v:.64;background:linear-gradient(90deg,#16b8a6,#6fe0d2)"></div></div></div>
+          <div class="bar"><div class="t">Bubble Wrap<span>51%</span></div><div class="tr"><div class="fl" style="--v:.51;background:linear-gradient(90deg,#ffb020,#ffd479)"></div></div></div>
+          <div class="bar"><div class="t">Sampul Kertas<span>37%</span></div><div class="tr"><div class="fl" style="--v:.37;background:linear-gradient(90deg,#3b82f6,#93c0ff)"></div></div></div>
+        </div>
+      </div>
+
+      <div class="card rv" data-anim>
+        <div class="ch"><h3>Aktiviti terkini<small>Masa nyata</small></h3></div>
+        <div class="feed">
+          <div class="fi" style="--i:0"><span class="av" style="background:#6d4aff">AF</span><div><p><b>Aiman</b> menutup jualan <b>RM 3,200</b></p><small>2 minit lalu</small></div></div>
+          <div class="fi" style="--i:1"><span class="av" style="background:#ff4f7b">SN</span><div><p><b>Siti</b> menambah 40 produk ke stok</p><small>15 minit lalu</small></div></div>
+          <div class="fi" style="--i:2"><span class="av" style="background:#16b8a6">HR</span><div><p><b>Hafiz</b> menghantar 6 pesanan</p><small>1 jam lalu</small></div></div>
+          <div class="fi" style="--i:3"><span class="av" style="background:#ffb020">NZ</span><div><p><b>Nurul</b> membalas 12 mesej pelanggan</p><small>2 jam lalu</small></div></div>
+        </div>
+      </div>
+
+      <div class="card rv" data-anim>
+        <div class="ch"><h3>Tugasan hari ini<small>Klik untuk tanda</small></h3></div>
+        <div class="team">
+          <span class="av" style="background:#6d4aff">AF</span><span class="av" style="background:#ff4f7b">SN</span>
+          <span class="av" style="background:#16b8a6">HR</span><span class="av" style="background:#ffb020">NZ</span>
+          <span class="av" style="background:#1c1b1f;font-size:11px">+5</span>
+        </div>
+        <div class="todo">
+          <div class="td ok"><span class="cb"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span><span class="tx">Semak invois Disember</span><span class="tag" style="background:#e3f8f3;color:#0f8d7f">Siap</span></div>
+          <div class="td"><span class="cb"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span><span class="tx">Hubungi 5 pelanggan lama</span><span class="tag" style="background:#ffe7ed;color:#d9345f">Penting</span></div>
+          <div class="td"><span class="cb"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span><span class="tx">Kemas kini harga katalog</span><span class="tag" style="background:#fff3d6;color:#a86d00">Esok</span></div>
+        </div>
+        <div class="toggles">
+          <div class="tg">Notifikasi WhatsApp<span class="sw on"></span></div>
+          <div class="tg">Laporan mingguan email<span class="sw"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Demo UI · HTML + CSS + sedikit JS · Tiada library luar · Animasi berhenti bila di luar skrin</footer>
+  </main>
+</div>
+
+<div class="toast" id="toast"><span class="e">🎉</span><div><b>Sasaran harian tercapai!</b><br><span style="opacity:.75;font-size:12px">Tahniah pasukan — 146 pesanan hari ini</span></div></div>
+
+<script>
+/* JS kecil sahaja: tukar class / CSS variable. Tiada library. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1) Carta SVG dijana sekali */
+  const svg = document.getElementById('chart');
+  const bln = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+  const hasil = [42,48,45,58,62,55,70,74,68,82,88,96];
+  const sasar = [45,47,50,52,55,58,62,65,68,72,76,80];
+  const W=640,H=240,L=34,R=10,T=14,B=26, max=100;
+  const x=i=>L+i*(W-L-R)/(bln.length-1), y=v=>T+(1-v/max)*(H-T-B);
+  const smooth=d=>d.map((v,i)=>{ if(!i) return `M${x(0)} ${y(v)}`;
+      const x0=x(i-1),y0=y(d[i-1]),x1=x(i),y1=y(v),cx=(x0+x1)/2;
+      return `C${cx} ${y0} ${cx} ${y1} ${x1} ${y1}`; }).join(' ');
+  let g='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d4aff" stop-opacity=".28"/><stop offset="1" stop-color="#6d4aff" stop-opacity="0"/></linearGradient></defs>';
+  [0,25,50,75,100].forEach(v=>{ g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="0" y="${y(v)+4}">${v}k</text>`; });
+  bln.forEach((m,i)=>{ g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`; });
+  const ph=smooth(hasil);
+  g+=`<path class="fadeA" d="${ph} L${x(11)} ${H-B} L${x(0)} ${H-B}Z" fill="url(#ga)"/>`;
+  g+=`<path class="draw" style="--len:900" d="${smooth(sasar)}" fill="none" stroke="#ff4f7b" stroke-width="2" opacity=".8"/>`;
+  g+=`<path class="draw" style="--len:900" d="${ph}" fill="none" stroke="#6d4aff" stroke-width="3" stroke-linecap="round"/>`;
+  hasil.forEach((v,i)=>{ g+=`<circle class="pt" data-i="${i}" cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#fff" stroke="#6d4aff" stroke-width="2.5" style="animation-delay:${.6+i*.06}s"/>`; });
+  svg.innerHTML=g;
+  const tip=document.getElementById('tip');
+  svg.addEventListener('mousemove',e=>{
+    const r=svg.getBoundingClientRect(), px=(e.clientX-r.left)/r.width*W;
+    const i=Math.max(0,Math.min(11,Math.round((px-L)/((W-L-R)/11))));
+    tip.style.left=(r.left-svg.parentElement.getBoundingClientRect().left + x(i)/W*r.width)+'px';
+    tip.style.top=(svg.offsetTop + y(hasil[i])/H*r.height)+'px';
+    tip.innerHTML=`${bln[i]} · <b>RM ${hasil[i]}k</b> / sasaran ${sasar[i]}k`;
+    tip.style.opacity=1;
+  });
+  svg.addEventListener('mouseleave',()=>tip.style.opacity=0);
+
+  /* 2) Count-up (requestAnimationFrame, tukar teks sahaja) */
+  const countUp=el=>{
+    if(el.dataset.done) return; el.dataset.done=1;
+    const to=+el.dataset.to, dec=+(el.dataset.dec||0), fmt=el.dataset.fmt, t0=performance.now(), d=reduce?0:1400;
+    const f=n=>fmt?n.toLocaleString('en-MY',{maximumFractionDigits:dec}):n.toFixed(dec);
+    const step=t=>{ const p=d?Math.min(1,(t-t0)/d):1, e=1-Math.pow(1-p,4);
+      el.textContent=f(dec?to*e:Math.round(to*e)); if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+
+  /* 3) Reveal on scroll + jeda animasi bila luar skrin */
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    const el=en.target;
+    if(en.isIntersecting){ el.classList.add('in'); el.classList.remove('off'); el.querySelectorAll('.cu').forEach(countUp); }
+    else if(el.classList.contains('in')) el.classList.add('off');
+  }),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  /* 4) Tilt 3D + spotlight (desktop sahaja, tukar CSS variable) */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
+    document.querySelectorAll('.tilt').forEach(c=>{
+      c.addEventListener('pointermove',e=>{
+        const r=c.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+        c.style.setProperty('--ry',((px-.5)*8)+'deg'); c.style.setProperty('--rx',((.5-py)*8)+'deg');
+        c.style.setProperty('--mx',px*100+'%'); c.style.setProperty('--my',py*100+'%');
+      });
+      c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});
+    });
+  }
+
+  /* 5) Penunjuk gelongsor: sidebar & tab */
+  const nav=document.getElementById('nav'), pill=nav.querySelector('.pill');
+  const movePill=a=>{pill.style.transform=`translateY(${a.offsetTop}px)`;};
+  nav.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click',e=>{e.preventDefault();nav.querySelector('.on').classList.remove('on');a.classList.add('on');movePill(a);});
+  });
+  movePill(nav.querySelector('.on'));
+  const tabs=document.getElementById('tabs'), ind=tabs.querySelector('.ind');
+  const moveInd=b=>{ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`;};
+  tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{tabs.querySelector('.on').classList.remove('on');b.classList.add('on');moveInd(b);}));
+  moveInd(tabs.querySelector('.on'));
+  addEventListener('resize',()=>{moveInd(tabs.querySelector('.on'));movePill(nav.querySelector('.on'));});
+
+  /* 6) Tugasan & toggle — tukar class sahaja (demo visual) */
+  document.querySelectorAll('.td').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('ok')));
+  document.querySelectorAll('.sw').forEach(s=>s.addEventListener('click',()=>s.classList.toggle('on')));
+
+  /* 7) Marquee: gandakan kandungan untuk loop lancar */
+  const tr=document.getElementById('track'); tr.innerHTML+=tr.innerHTML;
+
+  /* 8) Toast muncul sekali */
+  const toast=document.getElementById('toast');
+  setTimeout(()=>toast.classList.add('show'),1800);
+  setTimeout(()=>toast.classList.remove('show'),7000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segar — Halaman Shopping (Demo Efek Ringan)</title>
+<style>
+/* Halaman kedai gaya segar hijau + pastel. Efek ringan sahaja. */
+:root{--gr:#0f9d58;--gr2:#18c26e;--grbg:#e7f7ee;--ink:#14201a;--ink2:#56645c;--ink3:#93a199;--line:#e5ece8;--bg:#f6faf7;--card:#fff;
+  --or:#ff7a2f;--pk:#ff5c8a;--yl:#ffcc33;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.w{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* HEADER */
+.hd{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd .w{display:flex;align-items:center;gap:20px;height:72px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:var(--gr);letter-spacing:-.03em}
+.lg i{font-style:normal;display:inline-block;animation:goyang 3s ease-in-out infinite;transform-origin:bottom}
+@keyframes goyang{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.loc{font-size:12px;color:var(--ink2);line-height:1.2}.loc b{display:block;color:var(--ink);font-size:13.5px}
+.srch{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:0 6px 0 14px;height:46px;transition:border-color .25s}
+.srch:focus-within{border-color:var(--gr)}
+.srch input{flex:1;border:0;background:none;font:inherit;font-size:14px;outline:none;min-width:0}
+.srch button{background:var(--gr);color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;font-size:13px}
+.hd .sp{flex:1}
+.ib{position:relative;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:19px;transition:background .2s}
+.ib:hover{background:var(--bg)}
+.cartbtn{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:0 16px 0 12px;height:46px;font-weight:700;font-size:14px}
+.cartbtn .n{background:var(--yl);color:var(--ink);border-radius:9px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.cartbtn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.12)}}
+
+/* kategori — scroll snap */
+.cats{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:18px 0 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px 8px 8px;font-size:14px;font-weight:600;transition:all .25s var(--ease)}
+.cat span{width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:16px;transition:transform .3s var(--ease)}
+.cat:hover span{transform:rotate(-12deg) scale(1.1)}
+.cat.on{background:var(--gr);color:#fff;border-color:var(--gr)}.cat.on span{background:rgba(255,255,255,.2)}
+
+/* banner karusel */
+.banners{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:16px 0 24px}
+.car{position:relative;border-radius:26px;overflow:hidden;height:250px}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.sl h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.04em;line-height:1.05;max-width:340px}
+.sl p{margin:8px 0 18px;font-size:14.5px;opacity:.85}
+.sl .em{font-size:150px;line-height:1;animation:apung 4s ease-in-out infinite}
+@keyframes apung{50%{transform:translateY(-12px) rotate(4deg)}}
+.sl .bb{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:12px;transition:transform .25s var(--ease)}
+.sl .bb:hover{transform:translateY(-2px)}
+.sl .ring{position:absolute;right:30px;width:230px;height:230px;border-radius:50%;border:30px solid rgba(255,255,255,.35)}
+.dots{position:absolute;left:40px;bottom:18px;display:flex;gap:6px}
+.dots button{width:8px;height:8px;border-radius:99px;background:rgba(20,32,26,.25);transition:width .35s var(--ease),background .3s}
+.dots button.on{width:26px;background:var(--ink)}
+.side-b{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.sb{border-radius:22px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
+.sb b{font-size:18px;letter-spacing:-.02em;display:block}.sb small{font-size:13px;opacity:.8}
+.sb .em{font-size:60px;transition:transform .4s var(--ease)}.sb:hover .em{transform:scale(1.15) rotate(-10deg)}
+
+/* flash deal */
+.flash{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff1e8,#ffe6ef);border-radius:18px;padding:12px 18px;margin-bottom:24px;flex-wrap:wrap}
+.flash b{font-size:17px}
+.flash .bolt{font-size:22px;display:inline-block;animation:kilat 1.2s ease-in-out infinite}
+@keyframes kilat{50%{transform:scale(1.25) rotate(-12deg)}}
+.timer{display:flex;gap:4px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer span{background:var(--ink);color:#fff;border-radius:8px;padding:4px 8px;font-size:14px}
+.flash .sp{flex:1}.flash a{font-weight:700;font-size:14px;color:var(--or)}
+
+/* LAYOUT utama */
+.layout{display:grid;grid-template-columns:250px 1fr;gap:24px;padding-bottom:60px}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;align-self:start;position:sticky;top:90px}
+.fg{border-bottom:1px solid var(--line);padding:14px 0}.fg:first-child{padding-top:0}.fg:last-child{border:0;padding-bottom:0}
+.fg h4{font-size:14px;margin-bottom:10px}
+.ck{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:5px 0;cursor:pointer;color:var(--ink2)}
+.ck .bx{width:20px;height:20px;border-radius:6px;border:2px solid #cfd9d3;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.ck .bx svg{width:12px}.ck path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s var(--ease)}
+.ck.on .bx{background:var(--gr);border-color:var(--gr)}.ck.on path{stroke-dashoffset:0}
+.ck.on{color:var(--ink)}
+.ck small{margin-left:auto;color:var(--ink3);font-size:12px}
+.range{position:relative;height:6px;border-radius:9px;background:var(--line);margin:18px 6px 12px}
+.range i{position:absolute;left:15%;right:30%;top:0;bottom:0;background:var(--gr);border-radius:9px}
+.range b{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--gr);transform:translate(-50%,-50%)}
+.rl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
+.stars-f{display:flex;flex-direction:column;gap:4px}
+
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.top h3{font-size:20px;letter-spacing:-.02em}.top small{color:var(--ink3);font-size:13px;margin-left:6px;font-weight:500}
+.top .sp{flex:1}
+.view{position:relative;display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.view button{position:relative;z-index:1;width:36px;height:32px;border-radius:9px;font-size:15px;transition:color .25s}
+.view .k{position:absolute;top:3px;left:3px;width:36px;height:32px;border-radius:9px;background:var(--grbg);transition:transform .35s var(--ease)}
+.sort{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{display:flex;align-items:center;gap:6px;background:var(--grbg);color:var(--gr);font-size:12.5px;font-weight:700;border-radius:99px;padding:5px 8px 5px 12px;animation:masuk .35s var(--ease)}
+.chip button{width:18px;height:18px;border-radius:50%;background:rgba(15,157,88,.15);font-size:11px;line-height:1}
+@keyframes masuk{from{opacity:0;transform:scale(.8)}}
+
+/* GRID produk */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;position:relative;transition:transform .3s var(--ease),border-color .3s;opacity:0;transform:translateY(14px)}
+.pc.in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .3s}
+.pc:hover{transform:translateY(-5px);border-color:#cfe6d8}
+.pc .im{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:72px;position:relative;overflow:hidden;margin-bottom:10px}
+.pc .im .e1,.pc .im .e2{position:absolute;transition:transform .45s var(--ease),opacity .35s}
+.pc .im .e2{opacity:0;transform:scale(.6) rotate(20deg)}
+.pc:hover .im .e1{opacity:0;transform:scale(1.3) rotate(-15deg)}
+.pc:hover .im .e2{opacity:1;transform:none}
+.tagp{position:absolute;left:10px;top:10px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;z-index:1}
+.heart{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;color:#c3ccc7;z-index:1;transition:transform .2s}
+.heart.on{color:var(--pk);animation:degup .45s var(--ease)}
+@keyframes degup{40%{transform:scale(1.35)}}
+.pc .nm{font-size:14px;font-weight:600;line-height:1.3;height:36px;overflow:hidden}
+.pc .meta{font-size:12px;color:var(--ink3);margin:4px 0 8px;display:flex;gap:6px;align-items:center}
+.pc .meta .st{color:#f5a300}
+.pc .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pc .pr b{font-size:17px;letter-spacing:-.02em}.pc .pr s{display:block;font-size:12px;color:var(--ink3);line-height:1}
+/* butang tambah → stepper */
+.addw{position:relative;height:38px;width:38px;transition:width .35s var(--ease)}
+.addw.has{width:100px}
+.addb{position:absolute;inset:0;border-radius:12px;background:var(--gr);color:#fff;font-size:20px;font-weight:600;transition:opacity .25s,transform .25s var(--ease)}
+.addb:hover{transform:scale(1.06)}
+.stp{position:absolute;inset:0;border-radius:12px;background:var(--grbg);display:flex;align-items:center;justify-content:space-between;opacity:0;pointer-events:none;transition:opacity .25s}
+.addw.has .addb{opacity:0;pointer-events:none}.addw.has .stp{opacity:1;pointer-events:auto}
+.stp button{width:32px;height:38px;color:var(--gr);font-size:18px;font-weight:700}
+.stp span{font-weight:800;font-size:14px;color:var(--gr)}
+/* mod senarai */
+.grid.list{grid-template-columns:1fr 1fr}
+.grid.list .pc{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.grid.list .pc .im{margin:0;font-size:56px}
+
+/* skeleton */
+.sk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px}
+.sk div{border-radius:12px;background:#eef3f0;position:relative;overflow:hidden}
+.sk div::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:shim 1.2s ease-in-out infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+
+/* item terbang */
+.fly{position:fixed;z-index:80;font-size:42px;pointer-events:none;left:0;top:0}
+
+/* LACI TROLI */
+.ov{position:fixed;inset:0;background:rgba(20,32,26,.4);opacity:0;pointer-events:none;transition:opacity .35s;z-index:90}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:#fff;z-index:91;transform:translateX(105%);transition:transform .5s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:19px}
+.x{width:36px;height:36px;border-radius:50%;background:var(--bg);font-size:16px;transition:transform .3s var(--ease)}.x:hover{transform:rotate(90deg)}
+.ship{padding:16px 22px;background:var(--grbg);font-size:13px}
+.ship .tr{height:8px;border-radius:9px;background:#fff;margin-top:8px;overflow:hidden}
+.ship .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--gr2));transform-origin:left;transform:scaleX(var(--v,0));transition:transform .6s var(--ease)}
+.items{flex:1;overflow:auto;padding:10px 22px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);animation:masuk .35s var(--ease)}
+.it .ti{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:30px;flex:none}
+.it div{flex:1;font-size:13.5px}.it small{color:var(--ink3);display:block}
+.it b{font-size:14px}
+.empty{text-align:center;color:var(--ink3);padding:50px 0;font-size:14px}
+.empty span{font-size:50px;display:block;margin-bottom:10px;animation:apung 3s ease-in-out infinite}
+.df{padding:18px 22px;border-top:1px solid var(--line)}
+.df .tot{display:flex;justify-content:space-between;font-size:15px;margin-bottom:14px}.df .tot b{font-size:20px}
+.co{width:100%;height:52px;border-radius:14px;background:var(--gr);color:#fff;font-weight:800;font-size:15px}
+
+.paused,.paused *{animation-play-state:paused!important}
+footer{text-align:center;color:var(--ink3);font-size:12.5px;padding:10px 0 30px}
+
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}.filters{display:none}.banners{grid-template-columns:1fr}.side-b{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .loc,.hd .ib{display:none}
+}
+@media(max-width:620px){
+  .hd .w{flex-wrap:wrap;height:auto;padding:12px 16px;gap:10px}.srch{order:3;max-width:none;flex-basis:100%}.w{padding:0 14px}
+  .grid,.grid.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.list .pc{display:block}
+  .car{height:200px}.sl{padding:22px}.sl .em{font-size:84px}.sl .ring{display:none}.dots{left:22px}
+  .side-b{grid-template-columns:1fr}.cartbtn .lbl{display:none}.pc .im{font-size:56px}
+  .addw.has{width:84px}.stp button{width:26px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pc{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w">
+  <a href="#" class="lg"><i>🥬</i>segar</a>
+  <div class="loc">Hantar ke<b>Bandar Baru, JB ▾</b></div>
+  <label class="srch">🔍<input placeholder="Cari buah, sayur, susu, roti…"><button>Cari</button></label>
+  <div class="sp"></div>
+  <button class="ib" aria-label="Kegemaran">♡</button>
+  <button class="cartbtn" id="cartBtn">🧺 <span class="lbl">Troli</span> <span class="n" id="cn">0</span></button>
+</div></header>
+
+<main class="w">
+  <div class="cats" id="cats">
+    <button class="cat on"><span>🛒</span>Semua</button><button class="cat"><span>🍎</span>Buah</button><button class="cat"><span>🥦</span>Sayur</button>
+    <button class="cat"><span>🥩</span>Daging</button><button class="cat"><span>🐟</span>Makanan laut</button><button class="cat"><span>🥛</span>Tenusu</button>
+    <button class="cat"><span>🍞</span>Roti</button><button class="cat"><span>🥤</span>Minuman</button><button class="cat"><span>🍫</span>Snek</button><button class="cat"><span>🧴</span>Rumah</button>
+  </div>
+
+  <section class="banners">
+    <div class="car">
+      <div class="slides" id="slides">
+        <div class="sl" style="background:#c9f2d9"><div><h2>Buah segar terus dari ladang</h2><p>Diskaun 25% untuk semua buah tempatan.</p><a href="#" class="bb">Beli sekarang →</a></div><span class="ring"></span><span class="em">🍉</span></div>
+        <div class="sl" style="background:#ffe1cc"><div><h2>Sarapan siap dalam 5 minit</h2><p>Roti, telur & susu — beli 2 percuma 1.</p><a href="#" class="bb">Lihat set →</a></div><span class="ring"></span><span class="em">🥐</span></div>
+        <div class="sl" style="background:#e1e4ff"><div><h2>Hantar dalam 1 jam</h2><p>Untuk kawasan Johor Bahru & sekitar.</p><a href="#" class="bb">Semak kawasan →</a></div><span class="ring"></span><span class="em">🛵</span></div>
+      </div>
+      <div class="dots" id="dots"><button class="on" aria-label="Slaid 1"></button><button aria-label="Slaid 2"></button><button aria-label="Slaid 3"></button></div>
+    </div>
+    <div class="side-b">
+      <a href="#" class="sb" style="background:#fff3c4"><div><b>Pengguna baru</b><small>RM10 off pesanan pertama</small></div><span class="em">🎁</span></a>
+      <a href="#" class="sb" style="background:#ffd9e5"><div><b>Ahli Segar+</b><small>Penghantaran percuma setahun</small></div><span class="em">💚</span></a>
+    </div>
+  </section>
+
+  <div class="flash"><span class="bolt">⚡</span><b>Flash deal</b><span style="font-size:13px;color:var(--ink2)">tamat dalam</span>
+    <div class="timer" id="timer"><span>02</span>:<span>14</span>:<span>37</span></div><div class="sp"></div><a href="#">Lihat semua →</a></div>
+
+  <div class="layout">
+    <aside class="filters">
+      <div class="fg"><h4>Kategori</h4>
+        <div class="ck on" data-f="Buah"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>Buah<small>124</small></div>
+        <div class="ck" data-f="Sayur"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>Sayur<small>98</small></div>
+        <div class="ck on" data-f="Tenusu"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>Tenusu<small>56</small></div>
+        <div class="ck" data-f="Roti"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>Roti<small>41</small></div>
+      </div>
+      <div class="fg"><h4>Harga</h4><div class="range"><i></i><b style="left:15%"></b><b style="left:70%"></b></div><div class="rl"><span>RM 3</span><span>RM 35</span></div></div>
+      <div class="fg"><h4>Ciri</h4>
+        <div class="ck" data-f="Organik"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>🌱 Organik</div>
+        <div class="ck" data-f="Halal"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>✅ Halal disahkan</div>
+        <div class="ck" data-f="Tempatan"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>🇲🇾 Produk tempatan</div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="top"><h3>Pilihan untuk awak<small>48 produk</small></h3><div class="sp"></div>
+        <div class="view" id="view"><span class="k"></span><button class="on" data-v="grid" aria-label="Grid">▦</button><button data-v="list" aria-label="Senarai">☰</button></div>
+        <button class="sort">Susun: Paling popular ▾</button></div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+  <footer>Demo UI · Segar (jenama rekaan) · HTML + CSS + JS kecil · Tiada library</footer>
+</main>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><h3>Troli awak 🧺</h3><button class="x" id="x" aria-label="Tutup">✕</button></div>
+  <div class="ship" id="ship">Tambah <b id="need">RM 60.00</b> lagi untuk penghantaran PERCUMA<div class="tr"><i id="shipbar"></i></div></div>
+  <div class="items" id="items"><div class="empty"><span>🧺</span>Troli masih kosong</div></div>
+  <div class="df"><div class="tot"><span>Jumlah kecil</span><b id="tot">RM 0.00</b></div><button class="co">Teruskan ke pembayaran →</button></div>
+</aside>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P=[
+    ['Tembikai Merah Tanpa Biji','🍉','🍈','#ffe3e3',12.9,15.9,'-20%','#ff5c8a','4.8','1kg'],
+    ['Pisang Berangan Organik','🍌','🌴','#fff6cc',5.5,null,'Organik','#0f9d58','4.7','1 sikat'],
+    ['Alpukat Hass Premium','🥑','🥗','#e3f5d9',9.9,12.5,'-21%','#ff5c8a','4.6','2 biji'],
+    ['Susu Segar Penuh Krim','🥛','🐄','#e8f0ff',7.2,null,'Baru','#3b6cff','4.9','1L'],
+    ['Strawberi Cameron','🍓','🧁','#ffe0e8',14.9,18.9,'Hot','#ff7a2f','4.8','250g'],
+    ['Roti Sourdough Artisan','🍞','🥪','#fbecd9',11.5,null,null,null,'4.5','1 buku'],
+    ['Telur Ayam Gred A','🥚','🍳','#fff3e0',13.8,14.9,'-7%','#ff5c8a','4.7','30 biji'],
+    ['Brokoli Tanah Tinggi','🥦','🥗','#dff5e6',6.9,null,'Tempatan','#0f9d58','4.6','500g'],
+    ['Keju Cheddar Matang','🧀','🍕','#fff4c7',18.9,22.0,'-14%','#ff5c8a','4.8','200g'],
+    ['Oren Mandarin Manis','🍊','🧃','#ffe9d6',8.5,null,null,null,'4.4','1kg'],
+    ['Lobak Merah Organik','🥕','🍲','#ffe6d4',4.2,5.0,'Organik','#0f9d58','4.5','1kg'],
+    ['Jus Epal Asli','🧃','🍏','#eaf7d9',6.5,null,'Baru','#3b6cff','4.3','1L']];
+  // skeleton dulu → kemudian produk (macam loading sebenar)
+  const grid=$('#grid');grid.innerHTML=Array(8).fill('<div class="sk"><div style="aspect-ratio:1;margin-bottom:10px"></div><div style="height:14px;width:80%;margin-bottom:8px"></div><div style="height:12px;width:50%;margin-bottom:12px"></div><div style="height:32px"></div></div>').join('');
+  const render=()=>{grid.innerHTML=P.map((p,i)=>`<div class="pc" style="transition-delay:${i*50}ms">
+      ${p[6]?`<span class="tagp" style="background:${p[7]}1f;color:${p[7]}">${p[6]}</span>`:''}<button class="heart" aria-label="Suka">♥</button>
+      <div class="im" style="background:${p[3]}"><span class="e1">${p[1]}</span><span class="e2">${p[2]}</span></div>
+      <div><div class="nm">${p[0]}</div><div class="meta"><span class="st">★</span>${p[8]} · ${p[9]}</div>
+      <div class="row"><div class="pr"><b>RM${p[4].toFixed(2)}</b>${p[5]?`<s>RM${p[5].toFixed(2)}</s>`:''}</div>
+      <div class="addw" data-i="${i}"><button class="addb" aria-label="Tambah">+</button><div class="stp"><button data-d="-1">−</button><span>1</span><button data-d="1">+</button></div></div></div></div></div>`).join('');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.pc').forEach(c=>c.classList.add('in'))));
+    $$('.heart').forEach(h=>h.onclick=()=>h.classList.toggle('on'));
+    $$('.addw').forEach(w=>{const i=+w.dataset.i;
+      w.querySelector('.addb').onclick=e=>{w.classList.add('has');setQty(i,1);fly(w.closest('.pc').querySelector('.im'),P[i][1])};
+      w.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{const n=(cart[i]||0)+ +b.dataset.d;setQty(i,n);if(n<=0)w.classList.remove('has');else if(b.dataset.d==='1')fly(w.closest('.pc').querySelector('.im'),P[i][1])})});
+  };
+  setTimeout(render,reduce?0:1100);
+  // troli
+  const cart={};const cn=$('#cn'),cb=$('#cartBtn');
+  const setQty=(i,n)=>{if(n<=0)delete cart[i];else cart[i]=n;const w=document.querySelector(`.addw[data-i="${i}"]`);if(w)w.querySelector('.stp span').textContent=n;draw()};
+  const draw=()=>{const ks=Object.keys(cart);let count=0,sum=0;
+    $('#items').innerHTML=ks.length?ks.map(k=>{const p=P[k],q=cart[k];count+=q;sum+=q*p[4];
+      return `<div class="it"><span class="ti" style="background:${p[3]}">${p[1]}</span><div>${p[0]}<small>${q} × RM${p[4].toFixed(2)}</small></div><b>RM${(q*p[4]).toFixed(2)}</b></div>`}).join(''):'<div class="empty"><span>🧺</span>Troli masih kosong</div>';
+    cn.textContent=count;$('#tot').textContent='RM '+sum.toFixed(2);
+    const need=Math.max(0,60-sum);$('#need').textContent='RM '+need.toFixed(2);$('#shipbar').style.setProperty('--v',Math.min(1,sum/60));
+    $('#ship').firstChild.textContent=need?'Tambah ':'🎉 Tahniah! ';$('#ship').childNodes[2].textContent=need?' lagi untuk penghantaran PERCUMA':' — penghantaran PERCUMA dibuka';
+    $('#need').style.display=need?'':'none'};
+  // item terbang ke troli (Web Animations API, transform sahaja)
+  const fly=(fromEl,emoji)=>{if(reduce){bump();return}const a=fromEl.getBoundingClientRect(),b=cb.getBoundingClientRect();
+    const f=document.createElement('span');f.className='fly';f.textContent=emoji;document.body.appendChild(f);
+    const x0=a.left+a.width/2-21,y0=a.top+a.height/2-25,x1=b.left+b.width/2-21,y1=b.top+b.height/2-25;
+    f.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-80}px) scale(1.2)`,offset:.45},{transform:`translate(${x1}px,${y1}px) scale(.3)`,opacity:.6}],{duration:750,easing:'cubic-bezier(.5,0,.5,1)'}).onfinish=()=>{f.remove();bump()}};
+  const bump=()=>{cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')};
+  // laci
+  const open=v=>{$('#drawer').classList.toggle('on',v);$('#ov').classList.toggle('on',v)};
+  cb.onclick=()=>open(true);$('#x').onclick=()=>open(false);$('#ov').onclick=()=>open(false);
+  // kategori
+  $$('.cat').forEach(c=>c.onclick=()=>{$('.cat.on').classList.remove('on');c.classList.add('on')});
+  // penapis + chip
+  const chips=()=>{$('#chips').innerHTML=[...$$('.ck.on')].map(c=>`<span class="chip">${c.dataset.f}<button data-f="${c.dataset.f}" aria-label="Buang">✕</button></span>`).join('');
+    $$('#chips button').forEach(b=>b.onclick=()=>{document.querySelector(`.ck[data-f="${b.dataset.f}"]`).classList.remove('on');chips()})};
+  $$('.ck').forEach(c=>c.onclick=()=>{c.classList.toggle('on');chips()});chips();
+  // paparan grid/senarai
+  const view=$('#view'),k=view.querySelector('.k');
+  view.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{k.style.transform=`translateX(${i*36}px)`;grid.classList.toggle('list',b.dataset.v==='list')});
+  // karusel: dot ikut scroll, auto-gerak
+  const sl=$('#slides'),dots=[...$$('#dots button')];
+  sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);dots.forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
+  dots.forEach((d,i)=>d.onclick=()=>sl.scrollTo({left:i*sl.clientWidth}));
+  let cur=0;if(!reduce)setInterval(()=>{if(document.hidden||sl.closest('.paused'))return;cur=(Math.round(sl.scrollLeft/sl.clientWidth)+1)%3;sl.scrollTo({left:cur*sl.clientWidth})},4500);
+  // pemasa flash
+  let t=2*3600+14*60+37;const tm=$('#timer');
+  setInterval(()=>{t=t>0?t-1:0;const h=String(Math.floor(t/3600)).padStart(2,'0'),m=String(Math.floor(t%3600/60)).padStart(2,'0'),s=String(t%60).padStart(2,'0');tm.innerHTML=`<span>${h}</span>:<span>${m}</span>:<span>${s}</span>`},1000);
+  const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));
+  $$('.banners,.flash').forEach(e=>pio.observe(e));
+})();
+</script>
+</body>
+</html>

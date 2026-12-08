@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumahku — Senarai Hartanah (Templat)</title>
+<style>
+:root{--ink:#1d1b16;--mut:#6f695e;--bg:#faf7f2;--line:#e8e1d5;--brand:#c2643d;--dark:#26302b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:68px}
+nav b{font-size:20px;letter-spacing:-.02em}nav b span{color:var(--brand)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14.5px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn.p{background:var(--brand);color:#fff}.btn.d{background:var(--ink);color:#fff}
+.hero{margin:10px 20px 0;border-radius:28px;background:linear-gradient(160deg,#3b4a40,#26302b);color:#fff;padding:60px 40px 90px;position:relative;overflow:hidden}
+.hero::after{content:"🏡";position:absolute;right:4%;bottom:-6%;font-size:clamp(140px,22vw,280px);opacity:.9;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.03em;max-width:640px;position:relative;z-index:1}
+.hero p{max-width:460px;opacity:.8;margin-top:12px;position:relative;z-index:1}
+.search{max-width:1080px;margin:-46px auto 0;position:relative;z-index:2;background:#fff;border-radius:20px;box-shadow:0 20px 50px rgba(29,27,22,.12);padding:14px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
+.search label{min-width:0;font-size:11.5px;font-weight:700;color:var(--mut);display:grid;gap:4px;text-transform:uppercase;letter-spacing:.06em}
+.search input,.search select{width:100%;min-width:0;font:14.5px system-ui;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tabs{display:flex;gap:6px;margin:40px 0 18px;align-items:center;flex-wrap:wrap}
+.tabs button{font:600 13.5px system-ui;border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs .n{margin-left:auto;color:var(--mut);font-size:14px}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .3s,box-shadow .3s;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(29,27,22,.1)}
+.card .im{height:190px;display:grid;place-items:center;font-size:72px;position:relative;overflow:hidden}
+.card .im span{transition:transform .6s}
+.card:hover .im span{transform:scale(1.15)}
+.card .tg{position:absolute;left:12px;top:12px;background:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.card .hrt{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:#fff;border:0;cursor:pointer;font-size:15px;transition:transform .2s}
+.card .hrt.on{transform:scale(1.15)}
+.card .tx{padding:16px}
+.card .pr{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.card .pr small{font-size:13px;font-weight:500;color:var(--mut)}
+.card h3{font-size:15.5px;margin:2px 0}
+.card .loc{color:var(--mut);font-size:13px}
+.card .ft{display:flex;gap:14px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13px;color:var(--mut)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:30px;background:var(--dark);color:#fff;border-radius:28px;padding:36px;margin:60px 0}
+.calc h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.02em}
+.calc p{opacity:.75}
+.calc label{display:grid;gap:6px;font-size:13px;margin-bottom:14px;opacity:.9}
+.calc label span{display:flex;justify-content:space-between}
+.calc input[type=range]{accent-color:var(--brand);width:100%}
+.res{background:#fff;color:var(--ink);border-radius:20px;padding:24px;text-align:center;display:grid;align-content:center}
+.res b{font-size:clamp(36px,5vw,50px);letter-spacing:-.03em;color:var(--brand);display:block}
+.res .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.agent{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:40px;flex-wrap:wrap}
+.agent .av{width:60px;height:60px;border-radius:50%;background:#f3e3d8;display:grid;place-items:center;font-size:30px}
+.agent div{flex:1;min-width:180px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 0 40px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px}
+@media (max-width:900px){nav ul{display:none}.hero::after{font-size:110px;opacity:.22;right:-4%}.search{grid-template-columns:1fr 1fr;margin:-46px 20px 0}.search .btn{grid-column:span 2;justify-content:center}.list{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr;padding:24px}.hero{padding:40px 24px 80px}}
+@media (max-width:560px){.list{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>Rumah<span>ku</span></b><ul><li><a href="#senarai">Beli</a></li><li><a href="#senarai">Sewa</a></li><li><a href="#kira">Kalkulator</a></li><li><a href="#ejen">Ejen</a></li></ul><a class="btn d" href="#ejen">Senaraikan hartanah</a></div></nav>
+<header class="hero"><h1>Cari rumah yang betul-betul sesuai dengan hidup anda.</h1><p>Lebih 12,000 hartanah di Johor, Selangor dan Pulau Pinang. Disahkan, dengan gambar sebenar dan harga telus.</p></header>
+<form class="search" id="sf"><label>Lokasi<input id="q" placeholder="Contoh: Johor Bahru"></label><label>Jenis<select id="jenis"><option value="">Semua</option><option>Teres</option><option>Kondominium</option><option>Semi-D</option><option>Banglo</option></select></label><label>Bilik<select id="bilik"><option value="0">Mana-mana</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label><label>Harga maks<select id="max"><option value="99999999">Tiada had</option><option value="500000">RM 500k</option><option value="800000">RM 800k</option><option value="1500000">RM 1.5j</option></select></label><button class="btn p">🔍 Cari</button></form>
+
+<main class="w" id="senarai"><div class="tabs" id="tabs"><button class="on" data-t="beli" type="button">Untuk dijual</button><button data-t="sewa" type="button">Untuk disewa</button><span class="n" id="n"></span></div><div class="list" id="list"></div>
+
+<section class="calc" id="kira"><div><h2>Kalkulator pinjaman rumah</h2><p style="margin-bottom:18px">Anggaran bayaran bulanan. Kadar sebenar bergantung pada bank dan profil anda.</p>
+<label><span>Harga rumah <b id="vh"></b></span><input type="range" id="h" min="200000" max="2000000" step="10000" value="650000"></label>
+<label><span>Bayaran pendahuluan <b id="vd"></b></span><input type="range" id="d" min="0" max="30" value="10"></label>
+<label><span>Kadar faedah setahun <b id="vr"></b></span><input type="range" id="r" min="2" max="7" step=".05" value="4.2"></label>
+<label><span>Tempoh <b id="vt"></b></span><input type="range" id="t" min="5" max="35" value="35"></label></div>
+<div class="res"><small style="color:var(--mut)">Bayaran bulanan anggaran</small><b id="m">RM 0</b><div class="row"><span>Jumlah pinjaman</span><span id="loan"></span></div><div class="row"><span>Jumlah faedah</span><span id="int"></span></div></div></section>
+
+<div class="agent" id="ejen"><span class="av">👩🏻‍💼</span><div><b>Perlukan bantuan?</b><br><small style="color:var(--mut)">Ejen berdaftar kami boleh atur lawatan dalam 24 jam.</small></div><a class="btn p" href="#">💬 WhatsApp ejen</a></div></main>
+<footer>© 2026 Rumahku (platform rekaan) · Templat Hartanah</footer>
+<script>
+const P=[['beli','Teres','Teres 2 Tingkat, Taman Molek','Johor Bahru, Johor',680000,4,3,1850,'#e8d9c6','🏘️','Baru'],['beli','Kondominium','Kondo Pemandangan Laut','Pulau Pinang',920000,3,2,1200,'#d4e3ea','🏢','Hot'],['beli','Semi-D','Semi-D Sudut, Laman Hijau','Shah Alam, Selangor',1350000,5,4,3200,'#dde6d3','🏡',''],['beli','Banglo','Banglo Moden Tepi Tasik','Iskandar Puteri, Johor',2450000,6,6,5400,'#efd9cf','🏰','Mewah'],['beli','Teres','Teres 1 Tingkat Ubah Suai','Kulai, Johor',398000,3,2,1400,'#ece3d3','🏠',''],['beli','Kondominium','Studio Dekat MRT','Petaling Jaya, Selangor',455000,1,1,560,'#dad6ea','🏙️','Baru'],
+['sewa','Kondominium','Kondo Berperabot Penuh','Johor Bahru, Johor',2300,3,2,1100,'#d4e3ea','🛋️',''],['sewa','Teres','Teres Dekat Sekolah','Seremban, N. Sembilan',1500,3,2,1500,'#e8d9c6','🏘️','Baru'],['sewa','Semi-D','Semi-D dengan Taman','Ipoh, Perak',2800,4,3,2600,'#dde6d3','🏡','']];
+const fmt=n=>'RM '+n.toLocaleString('en');let tab='beli';const fav=new Set();
+function render(){const q=document.getElementById('q').value.toLowerCase(),j=document.getElementById('jenis').value,b=+document.getElementById('bilik').value,mx=+document.getElementById('max').value;
+const r=P.filter(p=>p[0]===tab&&(!q||p[3].toLowerCase().includes(q)||p[2].toLowerCase().includes(q))&&(!j||p[1]===j)&&p[5]>=b&&(tab==='sewa'||p[4]<=mx));
+document.getElementById('n').textContent=r.length+' hartanah';
+document.getElementById('list').innerHTML=r.length?r.map((p,i)=>`<article class="card" style="animation-delay:${i*.05}s"><div class="im" style="background:${p[8]}"><span>${p[9]}</span>${p[10]?`<b class="tg">${p[10]}</b>`:''}<button class="hrt ${fav.has(p[2])?'on':''}" data-k="${p[2]}" aria-label="Simpan">${fav.has(p[2])?'❤️':'🤍'}</button></div><div class="tx"><div class="pr">${fmt(p[4])}${tab==='sewa'?' <small>/ bulan</small>':''}</div><h3>${p[2]}</h3><div class="loc">📍 ${p[3]} · ${p[1]}</div><div class="ft"><span>🛏️ ${p[5]}</span><span>🛁 ${p[6]}</span><span>📐 ${p[7].toLocaleString('en')} kp</span></div></div></article>`).join(''):'<p class="empty">Tiada hartanah padan. Cuba ubah tapisan.</p>'}
+document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();render()});
+['q','jenis','bilik','max'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));tab=b.dataset.t;render()});
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.hrt');if(!b)return;const k=b.dataset.k;fav.has(k)?fav.delete(k):fav.add(k);render()});render();
+const $=id=>document.getElementById(id);
+function calc(){const h=+$('h').value,d=+$('d').value,r=+$('r').value/1200,n=+$('t').value*12,L=h*(1-d/100),m=r?L*r/(1-Math.pow(1+r,-n)):L/n;
+$('vh').textContent=fmt(h);$('vd').textContent=d+'%';$('vr').textContent=(+$('r').value).toFixed(2)+'%';$('vt').textContent=$('t').value+' tahun';
+$('m').textContent=fmt(Math.round(m));$('loan').textContent=fmt(Math.round(L));$('int').textContent=fmt(Math.round(m*n-L))}
+['h','d','r','t'].forEach(id=>$(id).addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
