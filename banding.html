@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satu Komponen, 3 Cara — Katalog Web</title>
+<meta name="description" content="Komponen web yang sama dibina 3 cara: CSS biasa, Tailwind CSS dan Bootstrap 5. Demo hidup, kod siap salin dan perbandingan saiz.">
+<meta name="theme-color" content="#6d4aff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
+.sum3 div{background:#fff;border:1px solid #e7e2db;border-radius:16px;padding:16px}
+.sum3 b{display:flex;gap:8px;align-items:center;font-size:16px;margin-bottom:6px}
+.sum3 i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:14px}
+.sum3 p{font-size:13.5px;color:#45413c;margin:0}
+.sum3>div{min-width:0}.sum3 pre{word-break:break-all;overflow-x:auto}
+.sum3 ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:#45413c}
+.cmp-c{background:#fff;border:1px solid #e7e2db;border-radius:18px;margin:18px 0;overflow:hidden}
+.cmp-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 18px 10px}
+.cmp-h h2{font-size:20px;margin:0}
+.cmp-h p{font-size:13.5px;color:#5c5750;margin:4px 0 0;max-width:640px}
+.ftabs{display:inline-flex;background:#f3f0ea;border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
+.ftabs button{border:0;background:none;padding:8px 12px;border-radius:9px;font:600 13px system-ui;cursor:pointer;color:#5c5750}
+.ftabs button.on{background:#fff;color:#1c1b1f;box-shadow:0 1px 3px #0002}
+.cmp-b{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee}
+.cmp-b.side{grid-template-columns:1fr}
+.pv{border-right:1px solid #eee;background:repeating-conic-gradient(#faf8f5 0 25%,#fff 0 50%) 0 0/20px 20px;min-width:0}
+.pv iframe{display:block;width:100%;border:0;background:transparent}
+.cd{min-width:0;display:flex;flex-direction:column}
+.cd .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;font-size:12px}
+.cd .meta span{background:#f3f0ea;border-radius:999px;padding:3px 9px}
+.cd .meta .copy{margin-left:auto}
+.cd pre{margin:0;padding:12px 14px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:340px;flex:1;background:#1c1b1f;color:#e9e6f5}
+.side3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.side3>div{border-right:1px solid #eee;min-width:0}.side3>div:last-child{border-right:0}
+.side3 h4{margin:0;padding:8px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6f6a64;border-bottom:1px solid #eee;background:#fff}
+.note{font-size:13px;background:#fff8e6;border:1px solid #f5dfa8;border-radius:12px;padding:10px 14px;color:#6b4e0e;margin-top:10px}
+.stat{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px;background:#fff;border-radius:12px;overflow:hidden}
+.stat th,.stat td{padding:9px 12px;border-bottom:1px solid #eee;text-align:left}
+.stat th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6f6a64;background:#faf8f5}
+.stat td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tsc{overflow-x:auto}
+@media (max-width:860px){.sum3{grid-template-columns:1fr}.cmp-b{grid-template-columns:1fr}.pv{border-right:0;border-bottom:1px solid #eee}.side3{grid-template-columns:1fr}.side3>div{border-right:0;border-bottom:1px solid #eee}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="pg-head"><h1>Satu komponen, 3 cara</h1><p>Komponen yang sama dibina dengan <b>CSS biasa</b>, <b>Tailwind CSS</b> dan <b>Bootstrap 5</b>. Tekan tab untuk tukar cara, atau "Sebelah-menyebelah" untuk lihat ketiga-tiga serentak. Setiap demo hidup boleh diklik, dan kodnya siap disalin.</p></header>
+
+<div class="sum3">
+  <div><b><i style="background:#e8590c">C</i>CSS biasa</b><p>Tulis kelas sendiri dalam fail .css. Tiada fail luaran, paling ringan, kawalan penuh.</p><ul><li>Sesuai: laman kecil, templat cPanel, belajar asas</li><li>Kurang: perlu reka nama kelas &amp; susun fail sendiri</li></ul></div>
+  <div><b><i style="background:#0ea5e9">T</i>Tailwind CSS</b><p>Kelas utiliti kecil terus dalam HTML. Fail CSS akhir hanya ada kelas yang digunakan (dibina dengan CLI).</p><ul><li>Sesuai: projek besar, React/Vue, reka bentuk unik</li><li>Kurang: HTML panjang, perlu langkah build</li></ul></div>
+  <div><b><i style="background:#7952b3">B</i>Bootstrap 5</b><p>Komponen siap (navbar, modal, tab) dengan JS terbina. Muat dari CDN, terus guna.</p><ul><li>Sesuai: sistem admin, prototaip cepat, pasukan</li><li>Kurang: semua laman nampak serupa, fail lebih besar</li></ul></div>
+</div>
+<div class="note">ℹ️ Pratonton Bootstrap dimuat dari CDN jsDelivr, jadi perlukan internet. Tailwind di page ini dibina terlebih dahulu (<code>css/tw-banding.css</code>), sama seperti projek sebenar yang guna Tailwind CLI, jadi berfungsi offline.</div>
+
+<div class="bar" style="margin-top:16px"><div class="grp"><span class="lbl">Paparan</span><button class="chip on" id="vTab">Tab</button><button class="chip" id="vSide">Sebelah-menyebelah</button></div><input type="search" id="q" placeholder="Cari komponen: modal, tab, jadual…" aria-label="Cari"><span class="cnt" id="cnt"></span></div>
+<div id="list"></div>
+
+<section style="margin-top:30px"><h2 style="font-size:22px">📏 Perbandingan saiz kod</h2><p style="font-size:14px;color:#5c5750">Bilangan aksara HTML (+ CSS/JS sendiri) untuk setiap komponen. Fail luaran tidak dikira dalam baris komponen.</p>
+<div class="tsc"><table class="stat" id="stat"></table></div>
+<p style="font-size:13px;color:#6f6a64;margin-top:10px">Fail luaran (anggaran, dimampatkan gzip): Bootstrap 5.3 CSS ≈ 30 KB + JS bundle ≈ 23 KB. Tailwind: hanya kelas digunakan, contoh page ini ≈ <span id="twkb">?</span> KB sebelum gzip (preflight termasuk). CSS biasa: hanya apa yang ditulis.</p></section>
+
+<section style="margin-top:30px"><h2 style="font-size:22px">🧭 Cara mula guna dalam projek</h2>
+<div class="sum3">
+<div><b><i style="background:#e8590c">C</i>CSS biasa</b><pre style="white-space:pre-wrap;font:12px ui-monospace,monospace;background:#1c1b1f;color:#e9e6f5;padding:10px;border-radius:10px">&lt;link rel="stylesheet" href="css/gaya.css"&gt;</pre></div>
+<div><b><i style="background:#0ea5e9">T</i>Tailwind</b><pre style="white-space:pre-wrap;font:12px ui-monospace,monospace;background:#1c1b1f;color:#e9e6f5;padding:10px;border-radius:10px">&lt;!-- prototaip cepat (CDN, bukan untuk produksi) --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+
+# produksi: bina CSS sekali
+npx @tailwindcss/cli -i input.css -o gaya.css --minify</pre></div>
+<div><b><i style="background:#7952b3">B</i>Bootstrap</b><pre style="white-space:pre-wrap;font:12px ui-monospace,monospace;background:#1c1b1f;color:#e9e6f5;padding:10px;border-radius:10px">&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</pre></div>
+</div></section>
+<footer>Katalog Web · Satu komponen, 3 cara · Lihat juga <a href="pustaka.html">Pustaka Animasi</a> dan <a href="teknologi.html">Teknologi</a></footer>
+</div>
+<script src="js/site.js"></script>
+<script src="js/banding-data.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const BS_CSS='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css',BS_JS='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js';
+const twHref=new URL('css/tw-banding.css',location.href).href;
+const FW={css:'CSS biasa',tw:'Tailwind',bs:'Bootstrap'};
+const base='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{background:transparent}body{margin:0;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111827}</style>';
+const doc=(c,f)=>{const v=c[f];
+  if(f==='css')return `<!doctype html><html><head>${base}<style>${v.style}</style></head><body>${v.html}${v.js?`<script>${v.js}<\/script>`:''}</body></html>`;
+  if(f==='tw')return `<!doctype html><html><head>${base}<link rel="stylesheet" href="${twHref}"></head><body>${v.html}${v.js?`<script>${v.js}<\/script>`:''}</body></html>`;
+  return `<!doctype html><html><head>${base}<link rel="stylesheet" href="${BS_CSS}"></head><body>${v.html}<script src="${BS_JS}"><\/script>${v.js?`<script>${v.js}<\/script>`:''}</body></html>`};
+const code=(c,f)=>{const v=c[f];let s='';
+  if(f==='css')s=`<style>\n${v.style}\n</style>\n\n${v.html}`;
+  else if(f==='tw')s=`<!-- Perlu Tailwind CSS v4 -->\n${v.html}`;
+  else s=`<!-- Perlu Bootstrap 5.3 CSS + bootstrap.bundle.min.js -->\n${v.html}`;
+  if(v.js)s+=`\n\n<script>\n${v.js}\n<\/script>`;return s};
+const size=(c,f)=>{const v=c[f];return (v.html.length+(v.style||'').length+(v.js||'').length)};
+const lines=(c,f)=>code(c,f).split('\n').length;
+const ext=f=>f==='css'?'Tiada fail luaran':f==='tw'?'Perlu Tailwind (build)':'Perlu Bootstrap CSS + JS';
+const L=window.BANDING;
+$('#list').innerHTML=L.map((c,i)=>`<article class="cmp-c" id="k-${c.id}" data-k="${esc((c.nama+' '+c.id+' '+c.nota).toLowerCase())}">
+<div class="cmp-h"><div><h2>${i+1}. ${esc(c.nama)}</h2><p>${esc(c.nota)}</p></div><div class="ftabs">${Object.keys(FW).map((f,j)=>`<button data-f="${f}" class="${j?'':'on'}">${FW[f]}</button>`).join('')}</div></div>
+<div class="cmp-b" data-i="${i}"></div></article>`).join('');
+let side=false;
+function frame(c,f){const fr=document.createElement('iframe');fr.title=c.nama+' — '+FW[f];fr.loading='lazy';fr.style.height=c.h+'px';fr.srcdoc=doc(c,f);return fr}
+function render(card,f){const i=+card.querySelector('.cmp-b').dataset.i,c=L[i],b=card.querySelector('.cmp-b');card.dataset.f=f;
+  if(side){b.className='cmp-b side';b.innerHTML=`<div class="side3">${Object.keys(FW).map(k=>`<div data-s="${k}"><h4>${FW[k]} · ${size(c,k)} aksara</h4></div>`).join('')}</div>`;
+    Object.keys(FW).forEach(k=>b.querySelector(`[data-s="${k}"]`).appendChild(frame(c,k)));return}
+  b.className='cmp-b';b.innerHTML=`<div class="pv"></div><div class="cd"><div class="meta"><span>${lines(c,f)} baris</span><span>${size(c,f)} aksara</span><span>${ext(f)}</span><button class="copy" data-copy="${esc(code(c,f))}">Salin kod</button></div><pre>${esc(code(c,f))}</pre></div>`;
+  b.querySelector('.pv').appendChild(frame(c,f))}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done=1;render(e.target,'css')}}),{rootMargin:'300px'});
+$$('.cmp-c').forEach(c=>io.observe(c));
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.ftabs button');if(!b)return;const card=b.closest('.cmp-c');card.querySelectorAll('.ftabs button').forEach(x=>x.classList.toggle('on',x===b));
+  if(side){side=false;$('#vTab').classList.add('on');$('#vSide').classList.remove('on');$$('.cmp-c[data-done]').forEach(c=>{if(c!==card)render(c,c.dataset.f||'css')})}
+  card.dataset.done=1;render(card,b.dataset.f)});
+function setView(s){side=s;$('#vTab').classList.toggle('on',!s);$('#vSide').classList.toggle('on',s);$$('.ftabs').forEach(t=>t.style.visibility=s?'hidden':'');$$('.cmp-c[data-done]').forEach(c=>render(c,c.dataset.f||'css'))}
+$('#vTab').onclick=()=>setView(false);$('#vSide').onclick=()=>setView(true);
+const apply=()=>{const q=$('#q').value.trim().toLowerCase();let n=0;$$('.cmp-c').forEach(c=>{const ok=!q||c.dataset.k.includes(q);c.classList.toggle('hidden',!ok);if(ok)n++});$('#cnt').textContent=`${n} / ${L.length} komponen`};
+$('#q').addEventListener('input',apply);apply();
+let tot={css:0,tw:0,bs:0};
+$('#stat').innerHTML='<thead><tr><th>Komponen</th><th class="n">CSS biasa</th><th class="n">Tailwind</th><th class="n">Bootstrap</th><th>Paling pendek</th></tr></thead><tbody>'+L.map(c=>{const s={css:size(c,'css'),tw:size(c,'tw'),bs:size(c,'bs')};Object.keys(s).forEach(k=>tot[k]+=s[k]);const m=Object.keys(s).sort((a,b)=>s[a]-s[b])[0];
+  return `<tr><td><a href="#k-${c.id}">${esc(c.nama)}</a></td><td class="n">${s.css}</td><td class="n">${s.tw}</td><td class="n">${s.bs}</td><td>${FW[m]}</td></tr>`}).join('')+`<tr><td><b>Jumlah</b></td><td class="n"><b>${tot.css}</b></td><td class="n"><b>${tot.tw}</b></td><td class="n"><b>${tot.bs}</b></td><td></td></tr></tbody>`;
+fetch(twHref).then(r=>r.text()).then(t=>$('#twkb').textContent=(t.length/1024).toFixed(0)).catch(()=>{});
+})();
+</script>
+</body>
+</html>

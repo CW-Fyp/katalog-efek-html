@@ -20,6 +20,7 @@
     { "name": "Efek & Animasi", "url": "efek.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Pustaka Animasi", "url": "pustaka.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Reka Bentuk", "url": "reka-bentuk.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Satu Komponen, 3 Cara", "url": "banding.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Teknologi", "url": "teknologi.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Templat", "url": "templat.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]

@@ -5,7 +5,9 @@ Laman statik berbilang page (GitHub Pages + PWA) sebagai katalog peribadi untuk 
 - **Efek & Animasi** — 183 efek dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori.
 - **Reka Bentuk** — 20 gaya visual (pratonton hidup), 16 palet warna, 11 pasangan font, 12 corak susun atur, 8 prinsip.
 - **Teknologi** — 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…), tapis ikut jenis & cPanel, perbandingan "butang sama 6 cara", 8 stack disyorkan.
-- **Pustaka Animasi** — 325 demo hidup (keyframes masuk/keluar/perhatian/gelung, easing, butang, kad, loader, teks, latar) + 210 baris rujukan (sifat CSS ikut kos, Tailwind, Bootstrap, JS API, GSAP, Motion, AOS). Tapis ikut kos C/P/L/H + carian.
+- **Pustaka Animasi** — 461 demo hidup (keyframes masuk/keluar/perhatian/gelung, easing, butang, kad, loader, teks, 156 latar & corak dalam 8 kumpulan termasuk 10 aurora) + Penjana corak (warna/saiz) + 210 baris rujukan (sifat CSS ikut kos, Tailwind, Bootstrap, JS API, GSAP, Motion, AOS). Tapis ikut kos C/P/L/H + carian.
+- **Satu Komponen, 3 Cara** (`banding.html`) — 14 komponen dalam CSS biasa / Tailwind v4 / Bootstrap 5.3, demo iframe, kod, perbandingan saiz.
+- **Kit PHP** (`php-kit/`) — korporat.html ditukar ke PHP berbilang page dengan header.php/footer.php berasingan.
 - **Templat** — 32 templat satu-fail dalam 8 kategori, dengan thumbnail dan tapisan. Setiap templat ada blok **"Apa yang digunakan dalam templat ini"** di bawah sekali.
 Tiada library, tiada build step. Bahasa Melayu.
 
@@ -20,7 +22,10 @@ Tiada library, tiada build step. Bahasa Melayu.
 - `templat.html` — data templat (senarai `T`) dalam skrip inline; thumbnail di `templates/thumbs/*.jpg` (640×400).
 - `templates/*.html` — 32 templat berdiri sendiri. 6 asal dari folder `D:\Claude Try pages\katalog-ui-demo` (nama pengguna ditukar ke "Aina"); `portfolio-sinematik.html` dari portfolio sebenar pengguna dengan SEMUA maklumat peribadi diganti rekaan ("Nadia Hanis", Teknika Industri, dll.).
 - `pustaka.html` + `css/pustaka.css` + `js/pustaka-data.js` (data `window.PK`) + `js/pustaka.js` (renderer; CSS disuntik ke satu `<style>`, keyframes bernama `pk-<nama>`).
-- `tools/tpl_info.py` — jana/kemas kini blok "Apa yang digunakan" (antara `<!--TPL-INFO-->` dan `<!--/TPL-INFO-->`) dalam setiap templat. Metadata manual (efek, fungsi JS, prestasi, komponen→Tailwind/Bootstrap) dalam dict `M`; teknik CSS/JS dikesan automatik dengan regex. **Templat baru mesti ditambah ke `M`, kemudian jalankan `python3 tools/tpl_info.py`.**
+- `js/pustaka-bg.js` — `window.PKBG`: corak latar `{g,n,f(a,b,s),k,extra,d}`; `extra` guna placeholder `§` untuk pemilih (BUKAN `&`/`%`). Fungsi dengan parameter muncul dalam Penjana corak. Renderer dalam `js/pustaka.js` (bahagian 3b) juga gabung `PK.bg` lama (aurora + 8 corak asas; yang bertindih dibuang dengan regex `DUP`).
+- `banding.html` + `js/banding-data.js` (`window.BANDING`: id, nama, nota, h, css{style,html,js}, tw{html,js}, bs{html,js}). Tailwind dibina tempatan: `TW_FROM=<node_modules dengan tailwindcss v4>/ node tools/build-tw.mjs` → `css/tw-banding.css`. **Jalankan semula bila tukar kelas Tailwind dalam banding-data.js.** Bootstrap dimuat dari CDN jsDelivr 5.3.3 (perlu internet).
+- `php-kit/korporat/` — index/produk/tentang/hubungi.php + includes/{config,header,footer}.php; `php-kit/korporat-php-kit.zip` (jana semula dengan `cd php-kit && zip -qr korporat-php-kit.zip korporat README.md -x 'korporat/data/*.csv'`). Diuji dengan `php -S` (PHP 8.3).
+- `tools/tpl_info.py` — jana/kemas kini blok "Apa yang digunakan" (antara `<!--TPL-INFO-->` dan `<!--/TPL-INFO-->`) dalam setiap templat. Metadata manual (efek, fungsi JS, prestasi, komponen→Tailwind/Bootstrap) dalam dict `M`; juga menyuntik **mod Salin seksyen** (`<style id=tcp-css>` + `<script id=tcp-js>`, buka dengan butang dalam blok info atau `#salin` di URL); teknik CSS/JS dikesan automatik dengan regex. **Templat baru mesti ditambah ke `M`, kemudian jalankan `python3 tools/tpl_info.py`.**
 - `css/main.css` (UI katalog efek), `css/demos.css` (gaya demo efek), `css/site.css` (nav kongsi + komponen page baru), `css/design.css`.
 - `js/site.js` — nav atas kongsi (disuntik), butang Salin, daftar service worker. Semua page muat fail ini.
 - `js/main.js`, `js/demos.js` — logik katalog efek & demo.
@@ -34,6 +39,7 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Nav atas dijana oleh `js/site.js` — tambah page baru di senarai `pages` dalam fail itu.
 
 ## Status
+- v4 (2026-12-09): mod Salin seksyen dalam 32 templat; page `banding.html` (14 komponen × 3 cara); kit PHP korporat; Pustaka latar 20→156 + Penjana corak + 10 aurora; sw `katalog-v4`. Diuji Playwright (page, templat, salin, banding dengan Bootstrap tiruan tempatan) + `php -S`.
 - v3 (2026-12-09): page Pustaka Animasi (535 item); +15 templat (laporan-sales, saas-ai, gym, salon, travel, hotel, kahwin, tadika, bengkel, kurier, login, kanban, invois, resume, coming-soon); kategori templat baru "Alat & Borang" (`util`); blok "Apa yang digunakan" pada semua 32 templat; sw `katalog-v3`; shortcut Pustaka dalam manifest. Diuji Playwright: 6 page + 32 templat, desktop & mobile 390, 0 error JS, tiada limpahan; ujian klik templat baru; offline OK.
 - v2 (2026-12-09): susun semula berbilang page; +25 efek (Layout, Tema, Borang, Navigasi); page Reka Bentuk, Teknologi, Templat; 11 templat baru. Diuji Playwright desktop 1280 & mobile 390: 0 error JS, tiada limpahan mendatar, semua 5 page dibuka offline.
 - v1.1: PWA. v1: 158 efek.
@@ -44,7 +50,10 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Saiz library dalam jadual ialah anggaran kasar.
 - portfolio-sinematik: gambar hero ialah siluet SVG; muzik perlukan fail `audio/music.mp3` sendiri.
 - Templat: borang & butang hanya demo (tiada backend).
-- Jumlah item belajar ≈ 718 (183 efek + 535 pustaka), bukan beribu.
+- Jumlah item belajar ≈ 868 (183 efek + 671 pustaka + 14 komponen banding); penjana corak boleh hasilkan variasi tanpa had.
+- banding.html: pratonton Bootstrap perlukan internet (CDN). Ujian tempatan guna Bootswatch 5.3.2 sebagai ganti, jadi warna sebenar di live sedikit berbeza.
+- Mod salin: salin HTML seksyen + CSS penuh templat (bukan CSS seksyen itu sahaja).
+- Kit PHP: php -S tidak baca .htaccess; di cPanel (Apache) folder data/ & includes/ dihalang.
 - Kanban simpan data dalam localStorage pelayar sahaja (tiada sync).
 - kahwin.html: muzik hanya ikon (tiada fail audio); countdown tetap ke 2027-03-20.
 - dashboard-cerah & portfolio-sinematik guna sedikit backdrop-filter (ditanda ⚠️ dalam blok info).

@@ -8,6 +8,7 @@ Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://cw-fyp.g
 | `reka-bentuk.html` | 20 gaya reka bentuk, 16 palet warna, 11 pasangan font, 12 corak susun atur |
 | `teknologi.html` | 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…) + perbandingan + stack disyorkan |
 | `pustaka.html` | Pustaka animasi: 325 demo hidup + 210 baris rujukan (Tailwind, Bootstrap, JS API, GSAP, Motion, AOS) |
+| `banding.html` | Satu komponen, 3 cara: 14 komponen dalam CSS biasa, Tailwind dan Bootstrap, dengan demo hidup |
 | `templat.html` | 32 templat website satu-fail dalam 8 kategori (folder `templates/`); setiap templat ada nota "apa yang digunakan" di bawah |
 
 Tiada library luar dan tiada proses build: HTML, CSS dan JavaScript biasa.
@@ -47,6 +48,9 @@ teknologi.html    Katalog teknologi (data: js/tech.js)
 templat.html      Galeri templat (thumbnail: templates/thumbs/)
 pustaka.html      Pustaka animasi (js/pustaka-data.js, js/pustaka.js, css/pustaka.css)
 templates/        32 templat website, satu fail setiap satu
+banding.html      Satu komponen 3 cara (js/banding-data.js, css/tw-banding.css)
+php-kit/          Kit PHP korporat (header.php/footer.php) untuk cPanel + ZIP
+tools/build-tw.mjs Bina css/tw-banding.css (Tailwind v4)
 tools/tpl_info.py Jana blok "Apa yang digunakan" dalam setiap templat
 css/site.css      Nav kongsi + komponen page baru
 js/site.js        Nav kongsi, butang salin, service worker

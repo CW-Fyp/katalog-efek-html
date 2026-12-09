@@ -2,7 +2,7 @@
 (function () {
   const pages = [
     ['index.html', 'Utama'], ['efek.html', 'Efek & Animasi'], ['reka-bentuk.html', 'Reka Bentuk'],
-    ['pustaka.html', 'Pustaka Animasi'], ['teknologi.html', 'Teknologi'], ['templat.html', 'Templat']
+    ['pustaka.html', 'Pustaka Animasi'], ['banding.html', '3 Cara'], ['teknologi.html', 'Teknologi'], ['templat.html', 'Templat']
   ];
   const here = (location.pathname.split('/').pop() || 'index.html');
   const nav = document.createElement('header');

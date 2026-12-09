@@ -51,3 +51,22 @@ h3.sub small{font-size:12px;color:#6f6a64;font-weight:500}
 .rgrid h3{font-size:16px;margin:0 0 8px}
 @media (max-width:760px){.er{grid-template-columns:44px 1fr;row-gap:6px}.er .track{grid-column:1/-1}.er .copy{display:none}.er .cv{width:40px;height:40px}.rgrid{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
 @media (prefers-reduced-motion:reduce){.tile *,.er .track i{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Latar & corak + penjana */
+.tile:not(.vis) .pbg::before,.tile:not(.vis) .pbg::after{animation-play-state:paused}
+.pbg{width:100%;height:100%;position:relative;overflow:hidden}
+.meta .gen{border:1px solid #e3ded6;background:#fff;border-radius:8px;cursor:pointer;padding:2px 6px;font-size:13px}
+.gen#gen{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;background:#fff;border:1px solid #e7e2db;border-radius:18px;padding:14px;margin:14px 0 6px}
+.g-pv{min-height:300px;border-radius:12px;border:1px solid #e7e2db;position:relative;overflow:hidden}
+.g-ctl{display:grid;gap:10px;align-content:start;font-size:14px}
+.g-ctl label{display:grid;gap:4px;font-weight:600}
+.g-ctl select,.g-ctl input[type=range]{width:100%}
+.g-ctl select{padding:8px;border:1px solid #e3ded6;border-radius:8px;font:14px system-ui;background:#fff}
+.g-row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.g-row input[type=color]{width:56px;height:34px;border:1px solid #e3ded6;border-radius:8px;padding:2px;background:#fff}
+.g-row button{border:1px solid #e3ded6;background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font:600 13px system-ui}
+.g-pal{display:flex;flex-wrap:wrap;gap:6px}
+.g-pal span{width:28px;height:28px;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--a) 50%,var(--b) 0);border:1px solid #0002;transition:transform .15s}
+.g-pal span:hover{transform:scale(1.15)}
+#g-code{width:100%;min-height:120px;font:12px ui-monospace,monospace;border:1px solid #e3ded6;border-radius:8px;padding:8px;resize:vertical;background:#faf8f5}
+@media (max-width:760px){.gen#gen{grid-template-columns:1fr}.g-pv{min-height:200px}}

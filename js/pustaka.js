@@ -42,7 +42,45 @@
         <div class="meta"><b>${n}</b><div class="row">${tag(k)}<button class="copy" data-copy="${esc(code)}">Salin CSS</button></div></div></div>`;
     }).join('');
   };
-  gal('#btn', D.btn, 'pb'); gal('#card', D.card, 'pc'); gal('#load', D.loaders, ''); gal('#txt', D.text, 'px'); gal('#bgs', D.bg, 'pbg');
+  gal('#btn', D.btn, 'pb'); gal('#card', D.card, 'pc'); gal('#load', D.loaders, ''); gal('#txt', D.text, 'px');
+
+  /* --- 3b. Latar & corak (berkumpulan) + penjana --- */
+  const DEF = { a: '#6d4aff', b: '#f6f3ff', s: 24 };
+  const DUP = /^(Titik \(polka\)|Blueprint|Jalur serong|Papan dam|Zig-zag|Segi tiga|Mesh gradient|Sunburst \(conic\)|Vignette spotlight|Grain \(noise SVG\)|Jalur bergerak|Gradien beranimasi)$/;
+  const legacy = D.bg.filter(x => !DUP.test(x[0])).map(([n, k, c]) => ({ g: /urora/.test(n) ? 'Aurora' : 'Asas', n, k, raw: c }));
+  const BG = [...legacy.filter(x => x.g === 'Aurora'), ...(window.PKBG || []), ...legacy.filter(x => x.g === 'Asas')];
+  const bgCss = (x, a, b, sz, sel) => x.raw ? x.raw.split('&').join(sel)
+    : `${sel}{${x.f(a, b, sz)}}` + (typeof x.extra === 'function' ? x.extra(a, b, sz) : x.extra || '').split('§').join(sel);
+  const pretty = c => c.replace(/}(?!$)/g, '}\n').replace(/;(?![^(]*\))/g, ';\n  ').replace(/{/g, ' {\n  ');
+  const BGG = [...new Set(BG.map(x => x.g))];
+  $('#bgs').innerHTML = BGG.map(g => `<h3 class="sub">${g} <small>${BG.filter(x => x.g === g).length}</small></h3><div class="tiles w">${BG.map((x, i) => {
+    if (x.g !== g) return '';
+    const d = x.d || DEF, cls = `bgx-${i}`, k = x.raw ? x.k : (x.k === 'A' ? 'P' : x.k);
+    css += bgCss(x, d.a, d.b, d.s, '.' + cls);
+    const code = pretty(bgCss(x, d.a, d.b, d.s, '.latar'));
+    const gen = !x.raw && x.f.length > 0;
+    return `<div class="tile gl" data-k="${esc((x.n + ' ' + g).toLowerCase())}" data-c="${k}"><div class="stg"><div class="pbg ${cls}"></div></div>
+      <div class="meta"><b>${esc(x.n)}</b><div class="row">${tag(k)}${gen ? `<button class="gen" data-i="${i}" title="Ubah warna & saiz">🎛️</button>` : ''}<button class="copy" data-copy="${esc(code)}">Salin CSS</button></div></div></div>`;
+  }).join('')}</div>`).join('');
+  D.bg = BG;
+
+  /* Penjana corak */
+  const GI = BG.map((x, i) => [x, i]).filter(([x]) => !x.raw && x.f.length > 0);
+  const gsel = $('#g-pat'), gpv = $('#g-pv'), gcode = $('#g-code');
+  if (gsel) {
+    gsel.innerHTML = BGG.map(g => { const o = GI.filter(([x]) => x.g === g); return o.length ? `<optgroup label="${g}">${o.map(([x, i]) => `<option value="${i}">${esc(x.n)}</option>`).join('')}</optgroup>` : ''; }).join('');
+    const gst = document.createElement('style'); document.head.appendChild(gst);
+    const draw = () => { const x = BG[+gsel.value], a = $('#g-a').value, b = $('#g-b').value, sz = +$('#g-s').value;
+      $('#g-sv').textContent = sz + 'px'; gst.textContent = bgCss(x, a, b, sz, '#g-pv'); gcode.value = pretty(bgCss(x, a, b, sz, '.latar')); };
+    const load = i => { const x = BG[i], d = x.d || DEF; gsel.value = i; $('#g-a').value = d.a.length === 4 ? '#' + [...d.a.slice(1)].map(c => c + c).join('') : d.a; $('#g-b').value = d.b.length === 4 ? '#' + [...d.b.slice(1)].map(c => c + c).join('') : d.b; $('#g-s').value = d.s || 24; draw(); };
+    ['#g-a', '#g-b', '#g-s'].forEach(id => $(id).addEventListener('input', draw)); gsel.addEventListener('change', () => load(+gsel.value));
+    $('#g-pal').addEventListener('click', e => { const p = e.target.closest('[data-p]'); if (!p) return; const [a, b] = p.dataset.p.split(','); $('#g-a').value = a; $('#g-b').value = b; draw(); });
+    $('#g-swap').addEventListener('click', () => { const a = $('#g-a').value; $('#g-a').value = $('#g-b').value; $('#g-b').value = a; draw(); });
+    $('#g-rand').addEventListener('click', () => { const [x, i] = GI[Math.random() * GI.length | 0]; load(i); const pals = $$('#g-pal [data-p]'); pals[Math.random() * pals.length | 0].click(); });
+    $('#g-copy').addEventListener('click', () => { navigator.clipboard ? navigator.clipboard.writeText(gcode.value).then(() => { $('#g-copy').textContent = '✅ Disalin'; setTimeout(() => $('#g-copy').textContent = 'Salin CSS', 1200); }) : (gcode.select(), document.execCommand('copy')); });
+    $('#bgs').addEventListener('click', e => { const b = e.target.closest('.gen'); if (!b) return; load(+b.dataset.i); $('#gen').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    load(GI[0][1]);
+  }
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* --- 4. Jadual rujukan --- */
