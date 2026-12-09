@@ -12,6 +12,16 @@
     <a class="gh" href="https://github.com/CW-Fyp/katalog-efek-html" target="_blank" rel="noopener">GitHub ↗</a></div>`;
   document.body.prepend(nav);
 
+  /* Header melekat (sticky): ukur tinggi sebenar supaya bar tapisan melekat di bawahnya
+     dan pautan #anchor tidak tersorok di bawah header. */
+  const root = document.documentElement;
+  const ukur = () => {
+    const h = nav.offsetHeight, bar = document.querySelector('.filters, .bar');
+    root.style.setProperty('--navh', h + 'px');
+    root.style.setProperty('--stick', (h + (bar ? bar.offsetHeight : 0)) + 'px');
+  };
+  ukur(); addEventListener('resize', ukur, { passive: true }); addEventListener('load', ukur);
+
   /* Butang salin: <button class="copy" data-copy="teks"> atau dalam <pre class="code"> */
   document.querySelectorAll('pre.code').forEach(p => {
     if (p.querySelector('.copy')) return;

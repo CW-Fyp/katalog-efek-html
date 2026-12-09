@@ -44,9 +44,10 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Efek templat ringan sahaja (transform/opacity); kecuali portfolio-sinematik (karusel 3D dll., masih tanpa blur).
 - Page Reka Bentuk muat Google Fonts untuk pratonton font (offline → font sistem).
 - Service worker v2: halaman network-first (dicache ikut URL), fail lain cache-first; templat/thumbnail dicache bila dibuka. **Naikkan `VERSION` dalam `sw.js` setiap kali kemas kini.**
-- Nav atas dijana oleh `js/site.js` — tambah page baru di senarai `pages` dalam fail itu.
+- Nav atas dijana oleh `js/site.js` — tambah page baru di senarai `pages` dalam fail itu. Nav **melekat (sticky)**; `site.js` ukur tinggi sebenar ke `--navh` (bar tapisan `.filters`/`.bar` melekat di bawahnya) dan `--stick` (untuk `scroll-padding-top` pautan #anchor).
 
 ## Status
+- v6.1 (2026-12-09): header nav sticky di semua page; bar tapisan melekat di bawahnya; sw `katalog-v7`. Diuji 8 page × desktop/mobile.
 - v6 (2026-12-09): masjid waktu solat JAKIM ikut zon (+ proksi PHP); Salin JS seksyen (`tools/secjs.js`); kit restoran: notifikasi e-mel/Telegram, WhatsApp sahkan, semak.php, menu mobile, FOR UPDATE; folder `php-kit/sql/`; `demo-restoran.html` (localStorage); 11 motif Nusantara dengan nota; sw `katalog-v6`. Diuji: 7 page + 44 templat desktop/mobile, salin 44/44, demo restoran (kapasiti/admin/WA), kit PHP (kapasiti, semak), offline.
 - v5 (2026-12-09): +12 templat (fesyen, kek, raya, harijadi, guaman, jurugambar, kafe, tuisyen, derma, masjid, app-landing, admin-kedai) → 44; kategori baru jemputan/pro/komuniti; page Panduan; Pustaka +24 corak motif (180) + 44 mikro-interaksi; Bootstrap tempatan; salin CSS seksyen sahaja; kit PHP restoran + MySQL; sw `katalog-v5`. Diuji: 7 page + 44 templat desktop/mobile, mod salin 44/44, ujian klik templat baru, kit restoran end-to-end (SQLite), offline.
 - v4 (2026-12-09): mod Salin seksyen dalam 32 templat; page `banding.html` (14 komponen × 3 cara); kit PHP korporat; Pustaka latar 20→156 + Penjana corak + 10 aurora; sw `katalog-v4`. Diuji Playwright (page, templat, salin, banding dengan Bootstrap tiruan tempatan) + `php -S`.
