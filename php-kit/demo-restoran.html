@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Kit PHP Restoran (tanpa pelayan) — Katalog Web</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--br:#2a1d14;--cr:#f3ede3;--or:#b5502b;--gd:#f3c27a;--mut:#7a6a58;--line:#e6dccd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cr);color:var(--br);line-height:1.6}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+.top{background:var(--br);color:#fff}
+.top .w{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.top b{font-size:22px;font-style:italic}
+.tabs{display:inline-flex;background:#ffffff1a;border-radius:12px;padding:4px}
+.tabs button{border:0;background:none;color:#fff;font:600 14px system-ui;padding:8px 14px;border-radius:9px;cursor:pointer}
+.tabs button.on{background:var(--gd);color:var(--br)}
+.note{background:#fff8e6;border:1px solid #f5dfa8;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#6b4e0e;margin:18px 0}
+.note a{color:var(--or)}
+.pane{display:none}.pane.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.res{background:var(--br);color:#fff;border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1.1fr;gap:24px;margin-bottom:30px}
+.res h2{font-size:30px;font-weight:400;margin:6px 0}
+.res p{opacity:.85;font-size:14.5px}
+form.bk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form.bk input,form.bk select{padding:11px 12px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font:15px system-ui;width:100%;color-scheme:dark}
+form.bk .f{grid-column:1/-1}
+form.bk button{grid-column:1/-1;padding:12px;border:0;border-radius:10px;background:var(--gd);color:var(--br);font:700 15px system-ui;cursor:pointer}
+.slots{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.slots span{background:#ffffff14;border-radius:99px;padding:4px 10px}
+.slots span.full{background:#9b1c1c88}
+.msg{grid-column:1/-1;border-radius:10px;padding:10px 12px;font-size:14px}
+.msg.ok{background:#e7f4e4;color:#2f6b2a}.msg.err{background:#fdecea;color:#9b1c1c}
+.msg ul{margin:4px 0 0 18px}
+.adm h1{font-size:24px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.bar input,.bar select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:14px system-ui;background:#fff}
+.btn{padding:8px 13px;border:0;border-radius:8px;background:var(--or);color:#fff;font:600 13.5px system-ui;cursor:pointer}
+.btn.g{background:#fff;color:var(--br);border:1px solid var(--line)}
+.sum{display:flex;gap:10px;flex-wrap:wrap}.sum div{background:#fff;border-radius:12px;padding:12px 16px;font-size:13px}.sum b{display:block;font-size:22px}
+.tw{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px;min-width:720px}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+th{background:#faf6ef;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+tr.new{animation:hl 1.6s ease}
+@keyframes hl{from{background:#fff3c4}}
+.st{padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.st-baru{background:#e0f2fe;color:#075985}.st-sah{background:#dcfce7;color:#166534}.st-batal{background:#fee2e2;color:#991b1b}.st-hadir{background:#ede9fe;color:#5b21b6}
+a.wa{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;color:#15803d;text-decoration:none}
+.login{background:#fff;border-radius:14px;padding:22px;max-width:360px;margin:40px auto;box-shadow:0 10px 30px #0001;display:grid;gap:10px}
+.login input{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:15px system-ui}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);background:var(--br);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:9;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0}
+@media (max-width:760px){.res,form.bk{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><b class="serif">Dapur Serai · demo</b><div class="tabs" role="tablist"><button class="on" data-p="cust">🍽️ Pelanggan</button><button data-p="adm">🔒 Admin</button></div></div></div>
+<div class="w">
+<p class="note">ℹ️ <b>Demo tanpa pelayan.</b> GitHub Pages hanya boleh hos HTML, jadi demo ini meniru aliran kit PHP restoran (tempahan → had kapasiti → admin tukar status) menggunakan <b>localStorage pelayar anda</b> sebagai ganti MySQL. Logik dan peraturan sama dengan <code>tempah.php</code> dan <code>admin/index.php</code>. Untuk versi sebenar dengan MySQL, muat turun <a href="restoran-php-kit.zip">restoran-php-kit.zip</a> dan pasang di cPanel. Fail SQL rujukan: <a href="https://github.com/CW-Fyp/katalog-efek-html/tree/main/php-kit/sql" target="_blank" rel="noopener">folder sql/</a> (<a href="sql/restoran-1-jadual.sql">jadual</a> · <a href="sql/restoran-3-pertanyaan.sql">pertanyaan</a>).</p>
+
+<section class="pane on" id="cust"><div class="res"><div><span style="letter-spacing:.3em;font-size:12px;color:var(--gd)">TEMPAHAN</span><h2 class="serif">Tempah meja anda</h2><p>Slot: 12:00, 13:00, 19:30, 20:30. Maksimum 40 tetamu setiap slot, 12 orang setiap tempahan.</p></div>
+<form class="bk" id="bk" novalidate><div id="out" style="display:contents"></div><input id="nama" placeholder="Nama" aria-label="Nama" autocomplete="name"><input id="tel" type="tel" placeholder="No. telefon" aria-label="Telefon" autocomplete="tel"><input id="tarikh" type="date" aria-label="Tarikh"><select id="masa" aria-label="Masa"></select><select id="pax" class="f" aria-label="Bilangan"></select><input id="nota" class="f" placeholder="Nota (kerusi bayi, alahan…)" aria-label="Nota"><div class="slots" id="slots"></div><button>Hantar tempahan</button></form></div></section>
+
+<section class="pane adm" id="adm"><div id="admIn"></div></section>
+<footer>Demo kit PHP restoran · data hanya dalam pelayar ini · jenama rekaan</footer></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const SLOT=['12:00','13:00','19:30','20:30'],KAP=40,MAKS=12,ST={baru:'Baru',sah:'Disahkan',hadir:'Hadir',batal:'Dibatal'},KEY='demo-restoran-v1';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'}),today=iso(new Date()),plus=n=>iso(new Date(Date.now()+n*864e5));
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB){DB={seq:3,rows:[{id:1,nama:'Keluarga Hamid',telefon:'0123456789',tarikh:plus(1),masa:'19:30',pax:6,nota:'Sambut hari jadi',status:'sah',dibuat:new Date().toISOString()},{id:2,nama:'Mei Ling',telefon:'0198765432',tarikh:plus(1),masa:'12:00',pax:2,nota:'',status:'baru',dibuat:new Date().toISOString()},{id:3,nama:'Rizal & rakan',telefon:'0112223333',tarikh:plus(1),masa:'19:30',pax:12,nota:'Meja panjang',status:'baru',dibuat:new Date().toISOString()}]}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const used=(t,m)=>DB.rows.filter(r=>r.tarikh===t&&r.masa===m&&r.status!=='batal').reduce((a,r)=>a+r.pax,0);
+const waNo=t=>{const d=t.replace(/\D/g,'');return d.startsWith('60')?d:d.startsWith('0')?'6'+d:'60'+d};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+/* ---- Pelanggan ---- */
+$('masa').innerHTML=SLOT.map(s=>`<option>${s}</option>`).join('');$('pax').innerHTML=Array.from({length:MAKS},(_,i)=>`<option value="${i+1}"${i===1?' selected':''}>${i+1} orang</option>`).join('');
+$('tarikh').value=plus(1);$('tarikh').min=today;$('tarikh').max=plus(60);
+function slots(){const t=$('tarikh').value;$('slots').innerHTML=SLOT.map(s=>{const u=used(t,s);return `<span class="${u>=KAP?'full':''}">${s}: baki ${Math.max(0,KAP-u)}</span>`}).join('')}
+$('tarikh').addEventListener('input',slots);slots();
+$('bk').addEventListener('submit',e=>{e.preventDefault();const v={nama:$('nama').value.trim(),telefon:$('tel').value.trim(),tarikh:$('tarikh').value,masa:$('masa').value,pax:+$('pax').value,nota:$('nota').value.trim()},er=[];
+ if(v.nama.length<2)er.push('Nama diperlukan.');if(!/^[0-9+\-\s]{9,15}$/.test(v.telefon))er.push('Nombor telefon tidak sah.');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(v.tarikh))er.push('Tarikh tidak sah.');else if(v.tarikh<today)er.push('Tarikh sudah berlalu.');else if(v.tarikh>plus(60))er.push('Tempahan dibuka 60 hari ke hadapan sahaja.');
+ if(!SLOT.includes(v.masa))er.push('Slot masa tidak sah.');if(v.pax<1||v.pax>MAKS)er.push(`Bilangan 1–${MAKS} orang.`);if(v.nota.length>500)er.push('Nota terlalu panjang.');
+ if(!er.length){const u=used(v.tarikh,v.masa);if(u+v.pax>KAP)er.push(`Slot ${v.masa} pada tarikh itu hampir penuh (baki ${Math.max(0,KAP-u)} tempat). Sila pilih masa lain.`)}
+ if(er.length){$('out').innerHTML=`<div class="msg err" role="alert"><b>Sila semak:</b><ul>${er.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;return}
+ const id=++DB.seq;DB.rows.push({id,...v,status:'baru',dibuat:new Date().toISOString(),baru:1});save();slots();
+ $('out').innerHTML=`<div class="msg ok">✅ Terima kasih, ${esc(v.nama)}! No. tempahan #${id} untuk ${v.pax} orang pada ${v.tarikh.split('-').reverse().join('/')} jam ${v.masa}.</div>`;
+ ['nama','tel','nota'].forEach(k=>$(k).value='');toast('🔔 Notifikasi (demo): tempahan baru #'+id+' dihantar ke e-mel/Telegram pemilik')});
+/* ---- Admin ---- */
+let login=false,tarikhA=plus(1);
+function admin(){const box=$('admIn');
+ if(!login){box.innerHTML=`<form class="login" id="lg"><h1>🔒 Admin tempahan</h1><p style="color:var(--mut);font-size:13px">Demo: nama pengguna <b>admin</b>, kata laluan <b>demo</b></p><input id="u" placeholder="Nama pengguna" autocomplete="username" aria-label="Nama pengguna"><input id="p" type="password" placeholder="Kata laluan" autocomplete="current-password" aria-label="Kata laluan"><button class="btn">Log masuk</button><small id="le" style="color:#9b1c1c"></small></form>`;
+  $('lg').onsubmit=e=>{e.preventDefault();if($('u').value==='admin'&&$('p').value==='demo'){login=true;admin()}else $('le').textContent='Nama pengguna atau kata laluan salah.'};return}
+ const rows=DB.rows.filter(r=>r.tarikh===tarikhA).sort((a,b)=>a.masa.localeCompare(b.masa)||a.id-b.id),tot=rows.filter(r=>r.status!=='batal').reduce((a,r)=>a+r.pax,0);
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px"><h1>📋 Tempahan meja</h1><span><button class="btn g" id="reset">Set semula data demo</button> <button class="btn g" id="out2">Log keluar</button></span></div>
+ <div class="bar"><label>Tarikh <input type="date" id="ta" value="${tarikhA}"></label><button class="btn g" data-d="0">Hari ini</button><button class="btn g" data-d="1">Esok</button></div>
+ <div class="sum"><div><b>${rows.length}</b>tempahan</div><div><b>${tot}</b>tetamu dijangka</div>${SLOT.map(s=>`<div><b>${used(tarikhA,s)}/${KAP}</b>slot ${s}</div>`).join('')}</div>
+ <div class="tw"><table><thead><tr><th>#</th><th>Masa</th><th>Nama</th><th>Telefon</th><th>Orang</th><th>Nota</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr class="${r.baru?'new':''}"><td>${r.id}</td><td>${r.masa}</td><td>${esc(r.nama)}</td><td>${esc(r.telefon)}<br><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${waNo(r.telefon)}?text=${encodeURIComponent(`Salam ${r.nama}, tempahan #${r.id} untuk ${r.pax} orang pada ${r.tarikh.split('-').reverse().join('/')} jam ${r.masa} di Dapur Serai telah DISAHKAN. Jumpa nanti! 🙏`)}">💬 Sahkan via WhatsApp</a></td><td>${r.pax}</td><td>${esc(r.nota)}</td><td><span class="st st-${r.status}">${ST[r.status]}</span></td><td><select data-id="${r.id}" aria-label="Status">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${k===r.status?' selected':''}>${v}</option>`).join('')}</select> <button class="btn" data-save="${r.id}">Simpan</button></td></tr>`).join(''):'<tr><td colspan="8" style="text-align:center;color:var(--mut);padding:24px">Tiada tempahan pada tarikh ini.</td></tr>'}</tbody></table></div>`;
+ DB.rows.forEach(r=>delete r.baru);save();
+ $('ta').onchange=e=>{tarikhA=e.target.value;admin()};box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{tarikhA=plus(+b.dataset.d);admin()});
+ box.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const id=+b.dataset.save,r=DB.rows.find(x=>x.id===id),v=box.querySelector(`select[data-id="${id}"]`).value;r.status=v;save();admin();toast(`Tempahan #${id} dikemas kini kepada "${ST[v]}".`)});
+ $('out2').onclick=()=>{login=false;admin()};$('reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}
+admin();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));if(b.dataset.p==='adm')admin();else slots()});
+</script>
+</body>
+</html>

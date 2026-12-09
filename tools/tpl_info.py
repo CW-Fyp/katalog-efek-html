@@ -49,7 +49,7 @@ M = {
 'kafe': ('Ringan', ['Wap cawan kopi', 'Biji kopi terapung', 'Status dibuka berdenyut', 'Dialog muncul (spring)', 'Toast'], ['Status buka/tutup ikut jam', 'Menu bertab', 'Pilihan minuman (<dialog>: saiz, suhu, gula)', 'Troli pesanan + jumlah', 'Waktu operasi (hari ini diserlah)'], ['navbar', 'tabs', 'card', 'modal', 'list', 'toast']),
 'tuisyen': ('Ringan', ['Papan hitam menaip (steps)', 'Statistik count-up', 'Bar keputusan tumbuh', 'Kad subjek dipilih (:has)'], ['Kalkulator yuran (subjek × tahap)', 'Diskaun pakej & adik-beradik', 'Jadual mingguan dijana', 'Borang kelas percubaan'], ['navbar', 'button-group', 'grid', 'card', 'table', 'progress', 'form']),
 'derma': ('Ringan', ['Titisan air (ilustrasi)', 'Bar sasaran berkilau', 'Jumlah count-up', 'Suapan penderma masuk', 'Hati berdenyut (terima kasih)'], ['Pilih jumlah / jumlah sendiri', 'Teks impak ikut jumlah', 'Derma tanpa nama', 'Kemas kini bar & penderma langsung (demo)', 'Salin pautan'], ['grid', 'card', 'progress', 'form', 'list', 'modal']),
-'masjid': ('Ringan', ['Kubah SVG dilukis (stroke-dashoffset)', 'Corak Islamik (SVG)', 'Waktu solat seterusnya diserlah', 'Bar tabung tumbuh'], ['Waktu solat seterusnya + kiraan detik', 'Jadual kuliah (hari ini diserlah)', 'Tabung count-up', 'QR ilustrasi dijana'], ['navbar', 'grid', 'card', 'list', 'progress']),
+'masjid': ('Ringan', ['Kubah SVG dilukis (stroke-dashoffset)', 'Corak Islamik (SVG)', 'Waktu solat seterusnya diserlah', 'Bar tabung tumbuh'], ['Waktu solat JAKIM sebenar ikut zon (fetch api.waktusolat.app → proksi php-kit/waktu-solat jika disekat → contoh statik jika luar talian)', 'Pilih zon (59 zon, disimpan localStorage) + cache sebulan', 'Waktu solat seterusnya + kiraan detik (Asia/Kuala_Lumpur)', 'Jadual kuliah (hari ini diserlah)', 'Tabung count-up', 'QR ilustrasi dijana'], ['navbar', 'grid', 'card', 'list', 'progress']),
 'app-landing': ('Ringan', ['Telefon terapung + cahaya', 'Skrin aplikasi bertukar (slide)', 'Bar kemajuan ciri', 'CTA conic berputar', 'Teks gradient'], ['Ciri dipaut ke skrin telefon', 'Autoplay 4 saat', 'Testimoni scroll-snap', 'FAQ <details>'], ['navbar', 'grid', 'card', 'carousel', 'accordion', 'button']),
 'admin-kedai': ('Ringan', ['Carta garisan dilukis + kawasan pudar', 'Tooltip carta', 'KPI count-up', 'Laci butiran pesanan', 'Mod gelap'], ['Tapis status + carian', 'Susun lajur (sort)', 'Penomboran (pagination)', 'Laci pesanan + kemas kini status', 'Tema gelap (localStorage)', 'Menu sisi mudah alih'], ['sidebar', 'grid', 'card', 'table', 'badge', 'offcanvas', 'select', 'progress']),
 }
@@ -143,8 +143,10 @@ CSS = '''<style id="tpl-info-css">
 
 COPY = """<style id="tcp-css">
 .tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
-.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.tcp-btn:hover{background:#4338ca}.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
 #tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
 #tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
 #tcp-bar button.x{background:#e11d48}
@@ -181,11 +183,13 @@ function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.ca
  var extra='';prop.forEach(function(r){var n=r.cssText.split(/\\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\\n'});
  kf.forEach(function(r){if(new RegExp('(animation(-name)?\\\\s*:[^;]*\\\\b)'+r.name.replace(/[-]/g,'\\\\-')+'\\\\b').test(body))extra+=r.cssText+'\\n'});
  return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\\n'+ff+extra+body}
+/*SECJS*/
 function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\\n\\n')}
 function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\\n\\n')}
 function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
- var b=document.createElement('button');b.className='tcp-btn';b.type='button';b.innerHTML='📋 Salin HTML+CSS <small>'+lb+'</small>';
- b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\\n<style>\\n'+secCss(e)+'</style>\\n\\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});e.appendChild(b)});
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\\n<style>\\n'+secCss(e)+'</style>\\n\\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
  var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
  var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
  bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\\n'+styles()+'\\n</style>\\n'+parts.map(clean).join('\\n')+'\\n<script>\\n'+scripts()+'\\n<\\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
@@ -196,6 +200,8 @@ document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.targe
 if(location.hash==='#salin')setTimeout(start,600);
 })();
 </script>"""
+
+SECJS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'secjs.js'), encoding='utf-8').read().strip()
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -225,10 +231,10 @@ def block(name, src):
 </div>
 <div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
-<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Jika seksyen ada fungsi, salin JS juga.</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
 <div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/{esc(name)}.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
 </div></div>
-{COPY.replace('<script id="tcp-js">', '<script id="tcp-js" data-t="'+esc(name)+'">')}
+{COPY.replace('/*SECJS*/', SECJS).replace('<script id="tcp-js">', '<script id="tcp-js" data-t="'+esc(name)+'">')}
 <!--/TPL-INFO-->'''
 
 def main():

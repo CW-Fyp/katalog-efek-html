@@ -7,7 +7,7 @@ Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://cw-fyp.g
 | `efek.html` | 183 efek & animasi dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori |
 | `reka-bentuk.html` | 20 gaya reka bentuk, 16 palet warna, 11 pasangan font, 12 corak susun atur |
 | `teknologi.html` | 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…) + perbandingan + stack disyorkan |
-| `pustaka.html` | Pustaka animasi: 529 demo hidup (termasuk 180 latar & corak, 44 mikro-interaksi) + 210 baris rujukan (Tailwind, Bootstrap, JS API, GSAP, Motion, AOS) |
+| `pustaka.html` | Pustaka animasi: 537 demo hidup (termasuk 188 latar & corak, 44 mikro-interaksi) + 210 baris rujukan (Tailwind, Bootstrap, JS API, GSAP, Motion, AOS) |
 | `panduan.html` | Panduan UI/UX, WCAG 2.2, motion design, tipografi & font, warna (penyemak kontras), borang, mudah alih, prestasi, senarai semak |
 | `banding.html` | Satu komponen, 3 cara: 14 komponen dalam CSS biasa, Tailwind dan Bootstrap, dengan demo hidup |
 | `templat.html` | 44 templat website satu-fail dalam 11 kategori (folder `templates/`); setiap templat ada nota "apa yang digunakan" di bawah |
@@ -50,7 +50,7 @@ templat.html      Galeri templat (thumbnail: templates/thumbs/)
 pustaka.html      Pustaka animasi (js/pustaka-data.js, js/pustaka.js, css/pustaka.css)
 templates/        44 templat website, satu fail setiap satu
 banding.html      Satu komponen 3 cara (js/banding-data.js, css/tw-banding.css)
-php-kit/          Kit PHP: korporat (header/footer) & restoran (tempahan MySQL + admin) + ZIP
+php-kit/          Kit PHP: korporat, restoran (MySQL + admin + notifikasi + semak.php), waktu-solat, sql/ (rujukan), demo-restoran.html + ZIP
 vendor/bootstrap/ Bootstrap 5.3.3 (MIT) untuk pratonton offline
 tools/build-tw.mjs Bina css/tw-banding.css (Tailwind v4)
 tools/tpl_info.py Jana blok "Apa yang digunakan" dalam setiap templat

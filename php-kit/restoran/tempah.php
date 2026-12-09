@@ -5,6 +5,7 @@
 session_start();
 $pageTitle = 'Tempah meja';
 require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/notify.php';
 
 $old    = ['nama' => '', 'telefon' => '', 'tarikh' => date('Y-m-d', strtotime('+1 day')), 'masa' => SLOT_MASA[0], 'pax' => '2', 'nota' => ''];
 $errors = [];
@@ -31,7 +32,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $pdo = db();
             $pdo->beginTransaction();
-            $q = $pdo->prepare("SELECT COALESCE(SUM(pax),0) FROM tempahan WHERE tarikh = ? AND masa = ? AND status <> 'batal'");
+            // MySQL: FOR UPDATE kunci baris slot ini sehingga commit, supaya dua tempahan serentak tidak melebihi kapasiti.
+            $kunci = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
+            $q = $pdo->prepare("SELECT COALESCE(SUM(pax),0) FROM tempahan WHERE tarikh = ? AND masa = ? AND status <> 'batal'" . $kunci);
             $q->execute([$old['tarikh'], $old['masa']]);
             $ada = (int)$q->fetchColumn();
             if ($ada + $pax > KAPASITI) {
@@ -42,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $ins->execute([$old['nama'], $old['telefon'], $old['tarikh'], $old['masa'], $pax, $old['nota'], 'baru', date('Y-m-d H:i:s')]);
                 $id = (int)$pdo->lastInsertId();
                 $pdo->commit();
+                notify_tempahan(['id' => $id, 'nama' => $old['nama'], 'telefon' => $old['telefon'], 'tarikh' => $old['tarikh'], 'masa' => $old['masa'], 'pax' => $pax, 'nota' => $old['nota']]);
                 $okMsg = 'Terima kasih, ' . $old['nama'] . '! No. tempahan #' . $id . ' untuk ' . $pax . ' orang pada ' . $d->format('d/m/Y') . ' jam ' . $old['masa'] . '. Kami akan sahkan melalui WhatsApp.';
                 $old = ['nama' => '', 'telefon' => '', 'tarikh' => $old['tarikh'], 'masa' => $old['masa'], 'pax' => '2', 'nota' => ''];
                 unset($_SESSION['csrf']);

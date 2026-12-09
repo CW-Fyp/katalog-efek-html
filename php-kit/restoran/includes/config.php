@@ -20,6 +20,12 @@ define('DB_PASS', getenv('DB_PASS') ?: 'TUKAR_KATA_LALUAN_DB');
 const ADMIN_USER = 'admin';
 const ADMIN_HASH = '$2y$10$JfV5zDm7N26/CG5AEJygXOae5wqZN0YnlIAW46foW6fitIiQVi3x6';
 
+// --- Notifikasi tempahan baru (kosongkan untuk matikan) ---
+const NOTIFY_EMAIL   = '';            // contoh: 'pemilik@dapurserai.com' (guna mail() cPanel)
+const MAIL_FROM      = '';            // contoh: 'noreply@dapurserai.com' (mesti e-mel domain anda)
+const TELEGRAM_TOKEN = '';            // token bot dari @BotFather
+const TELEGRAM_CHAT  = '';            // chat id pemilik/kumpulan staf
+
 // --- Tetapan tempahan ---
 const SLOT_MASA   = ['12:00', '13:00', '19:30', '20:30'];
 const KAPASITI    = 40;   // jumlah tetamu maksimum bagi setiap slot
@@ -78,6 +84,15 @@ function db(): PDO
         ]);
     }
     return $pdo;
+}
+
+/** Tukar no. telefon Malaysia kepada format wa.me (60XXXXXXXXX). */
+function wa_no(string $tel): string
+{
+    $d = preg_replace('/\D/', '', $tel);
+    if (str_starts_with($d, '60')) { return $d; }
+    if (str_starts_with($d, '0'))  { return '6' . $d; }
+    return '60' . $d;
 }
 
 function csrf_token(): string

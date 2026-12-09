@@ -1,13 +1,18 @@
 # Kit PHP untuk cPanel
 
-Dua kit:
+Dua kit + satu alat:
 
 | Kit | Isi | Pangkalan data |
 |---|---|---|
 | `korporat/` | Laman syarikat 4 page, borang sebut harga | Tiada (simpan ke CSV) |
-| `restoran/` | Laman restoran, menu, **tempahan meja dengan had kapasiti**, **panel admin** | MySQL (PDO) |
+| `restoran/` | Laman restoran, menu, **tempahan meja dengan had kapasiti**, **panel admin**, notifikasi e-mel/Telegram, semakan pemasangan | MySQL (PDO) |
+| `waktu-solat/` | Proksi + cache waktu solat JAKIM (untuk templat masjid) | Tiada (cache fail) |
 
-Muat turun: `korporat-php-kit.zip`, `restoran-php-kit.zip`.
+Muat turun: `korporat-php-kit.zip`, `restoran-php-kit.zip`, `waktu-solat-php.zip`.
+
+**Fail SQL rujukan** ada dalam folder [`sql/`](sql/) (jadual, data contoh, semua pertanyaan yang dipakai PHP). Ia tidak berjalan di GitHub Pages — salin ke phpMyAdmin di cPanel.
+
+**Kenapa MySQL tetapi ada demo HTML?** GitHub Pages hanya boleh hos fail statik (HTML/CSS/JS), tiada PHP atau SQL. Jadi kit sebenar guna **PHP + MySQL di cPanel**, manakala `demo-restoran.html` meniru aliran yang sama (tempah → had kapasiti → admin tukar status → pautan WhatsApp) menggunakan **localStorage** pelayar supaya boleh dicuba terus di GitHub Pages.
 
 ---
 
@@ -92,11 +97,13 @@ restoran/
 ├── install.sql        Cipta jadual `tempahan` (jalankan sekali di phpMyAdmin)
 ├── includes/
 │   ├── config.php     DB_*, ADMIN_USER/ADMIN_HASH, SLOT_MASA, KAPASITI, MENU, db(), e(), csrf_*()
-│   ├── header.php     <head> + menu (aktif ikut page)
+│   ├── notify.php     Notifikasi tempahan baru (e-mel mail() + Telegram bot), pilihan
+│   ├── header.php     <head> + menu (aktif ikut page) + menu hamburger mobile (CSS sahaja)
 │   └── footer.php     Footer + data menu ke JS (json_encode)
 ├── admin/
 │   ├── login.php      Log masuk (password_verify, had 5 cubaan setiap sesi)
-│   ├── index.php      Senarai tempahan ikut tarikh, ringkasan slot, tukar status
+│   ├── index.php      Senarai tempahan ikut tarikh, ringkasan slot, tukar status, butang "Sahkan via WhatsApp"
+│   ├── semak.php      Semakan pemasangan: versi PHP, pdo_mysql, sambungan DB, jadual, uji INSERT (rollback), HTTPS
 │   ├── logout.php
 │   └── _auth.php      Sesi selamat + wajib log masuk
 ├── css/style.css · js/main.js
@@ -113,22 +120,36 @@ restoran/
    - **Tukar kata laluan admin.** Kata laluan asal ialah `tukar-kata-laluan-ini`. Jana hash baru:
      `php -r "echo password_hash('kata-laluan-baru', PASSWORD_DEFAULT);"` (atau guna mana-mana fail PHP sekali guna), kemudian tampal ke `ADMIN_HASH`.
    - `SLOT_MASA`, `KAPASITI` (tetamu maksimum setiap slot), `MAKS_KUMPULAN`, dan `MENU`.
-5. Buka `domain-anda/admin/` untuk lihat tempahan.
+   - Pilihan: `NOTIFY_EMAIL` (+ `MAIL_FROM` dengan domain anda) dan/atau `TELEGRAM_TOKEN` + `TELEGRAM_CHAT` untuk notifikasi tempahan baru.
+5. Buka `domain-anda/admin/` → log masuk → klik **🩺 Semak pemasangan**. Semua baris patut ✅ (MySQL disambung, jadual wujud, INSERT berjaya). Ini cara sahkan kit berfungsi dengan MySQL sebenar di cPanel.
+
+## Notifikasi
+
+- **E-mel**: guna `mail()` cPanel. Isi `NOTIFY_EMAIL`. Tetapkan `MAIL_FROM` kepada alamat di domain anda (contoh `noreply@domain-anda.com`) supaya tidak masuk spam.
+- **Telegram** (percuma, segera ke telefon): cipta bot dengan @BotFather → dapat token; hantar mesej ke bot, kemudian buka `https://api.telegram.org/bot<TOKEN>/getUpdates` untuk dapat `chat.id`.
+- **WhatsApp**: hantar automatik memerlukan WhatsApp Business API berbayar, jadi kit guna pautan `wa.me` — admin klik **💬 Sahkan via WhatsApp** dan mesej pengesahan sudah siap ditaip.
+- Kegagalan notifikasi hanya ditulis ke `error_log`; tempahan tetap disimpan.
 
 ## Keselamatan yang sudah ada
 
 - Semua SQL guna **prepared statement** (PDO, `EMULATE_PREPARES` dimatikan) → elak SQL injection.
 - Semua output guna `e()` (`htmlspecialchars`) → elak XSS. Data menu ke JS guna `json_encode(... JSON_HEX_TAG)`.
 - **CSRF token** pada borang tempahan, log masuk dan kemas kini status. Honeypot untuk bot mudah.
-- Semakan kapasiti dalam **transaksi** supaya dua tempahan serentak kurang berisiko melebihi had.
+- Semakan kapasiti dalam **transaksi** dengan `SELECT … FOR UPDATE` (MySQL) supaya dua tempahan serentak tidak melebihi had.
 - Admin: `password_hash/password_verify`, `session_regenerate_id` selepas log masuk, kuki `HttpOnly` (dan `Secure` bila HTTPS), had cubaan, `noindex`.
 - Ralat pangkalan data ditulis ke log pelayan (`error_log`), bukan dipapar kepada pelawat.
 
 ## Diuji
 
-Diuji dengan `php -S` (PHP 8.3) menggunakan **SQLite** sebagai ganti MySQL (pembolehubah persekitaran `DB_DSN=sqlite:...`), kerana MySQL tiada dalam persekitaran ujian. SQL yang digunakan (SELECT/INSERT/UPDATE asas, `COALESCE`, `SUM`) sama untuk MySQL. Uji sekali lagi di cPanel selepas memasang `install.sql`.
+Diuji dengan `php -S` (PHP 8.3) menggunakan **SQLite** sebagai ganti MySQL (pembolehubah persekitaran `DB_DSN=sqlite:...`), kerana MySQL tiada dalam persekitaran ujian. SQL yang digunakan (SELECT/INSERT/UPDATE asas, `COALESCE`, `SUM`) sama untuk MySQL. Selepas pasang di cPanel, buka `admin/semak.php` — ia menguji sambungan MySQL, jadual dan INSERT sebenar (dibatalkan dengan rollback).
 
 ## Had & cadangan
 
-- Belum hantar notifikasi automatik (WhatsApp/e-mel). Butang telefon di admin membuka WhatsApp kepada pelanggan.
+- WhatsApp automatik perlukan API berbayar; kit guna pautan `wa.me` (klik sekali oleh admin).
 - Untuk ramai admin, tukar `ADMIN_USER/ADMIN_HASH` kepada jadual `pengguna` dalam MySQL.
+
+---
+
+# Alat: waktu-solat (proksi JAKIM)
+
+`waktu-solat/waktu-solat.php` — letak di folder sama dengan `masjid.html`. Templat masjid cuba API `api.waktusolat.app` terus dari pelayar; jika disekat (CORS/rangkaian), ia memanggil `waktu-solat.php?zon=SGR01` yang mengambil data dan menyimpan cache 7 hari dalam `cache/`. Lihat `waktu-solat/README.md`.

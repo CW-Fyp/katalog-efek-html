@@ -59,8 +59,8 @@
     css += bgCss(x, d.a, d.b, d.s, '.' + cls);
     const code = pretty(bgCss(x, d.a, d.b, d.s, '.latar'));
     const gen = !x.raw && x.f.length > 0;
-    return `<div class="tile gl" data-k="${esc((x.n + ' ' + g).toLowerCase())}" data-c="${k}"><div class="stg"><div class="pbg ${cls}"></div></div>
-      <div class="meta"><b>${esc(x.n)}</b><div class="row">${tag(k)}${gen ? `<button class="gen" data-i="${i}" title="Ubah warna & saiz">🎛️</button>` : ''}<button class="copy" data-copy="${esc(code)}">Salin CSS</button></div></div></div>`;
+    return `<div class="tile gl" data-k="${esc((x.n + ' ' + g + ' ' + (x.t || '')).toLowerCase())}" data-c="${k}"><div class="stg"><div class="pbg ${cls}"></div></div>
+      <div class="meta"><b>${esc(x.n)}</b>${x.t ? `<small class="nt">${esc(x.t)}</small>` : ''}<div class="row">${tag(k)}${gen ? `<button class="gen" data-i="${i}" title="Ubah warna & saiz">🎛️</button>` : ''}<button class="copy" data-copy="${esc(code)}">Salin CSS</button></div></div></div>`;
   }).join('')}</div>`).join('');
   D.bg = BG;
 
