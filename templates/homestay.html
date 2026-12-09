@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teratak.my — Tempahan Homestay (Templat)</title>
+<meta name="description" content="Templat laman tempahan homestay: carian, kategori, pilihan editor, penapis, butiran homestay, semakan tarikh bertindih dan chatbot.">
+<meta name="theme-color" content="#0b3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Teratak.my — tema zamrud gelap + emas + krim */
+:root{--e9:#06231b;--e8:#0b3b2e;--e7:#10513f;--e6:#176b53;--e1:#e3efe9;--gold:#c9a24a;--gl:#e6c97e;--gd:#a8832f;--cream:#faf6ee;--sand:#f2ead9;--ink:#16201c;--muted:#66746e;--line:#e7e1d3;--danger:#c0392b;--rad:18px;--sh:0 10px 30px -12px rgba(6,35,27,.25);--shl:0 30px 60px -20px rgba(6,35,27,.45);--serif:"Fraunces",Georgia,serif;--sans:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:var(--e6);text-decoration:none}a:hover{color:var(--gd)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--gold)}
+.container{width:min(1200px,100% - 32px);margin-inline:auto}
+.muted{color:var(--muted)}
+/* Butang */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;background:var(--e8);color:#fff;font:600 .95rem var(--sans);padding:11px 20px;border-radius:999px;transition:transform .2s var(--ease),box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{background:var(--e7);color:#fff;transform:translateY(-2px);box-shadow:var(--sh)}
+.btn-gold{background:linear-gradient(135deg,var(--gl),var(--gold) 55%,var(--gd));color:var(--e9)}
+.btn-gold:hover{background:linear-gradient(135deg,#f0d892,var(--gl) 50%,var(--gold));color:var(--e9)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-line{background:transparent;color:var(--e8);border:1.5px solid var(--e8)}
+.btn-line:hover{background:var(--e8);color:#fff}
+.btn-sm{padding:7px 14px;font-size:.85rem}.btn-lg{padding:15px 28px;font-size:1rem}.btn-block{width:100%}
+/* Navigasi */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:linear-gradient(rgba(0,0,0,.35),transparent);transition:background .35s,box-shadow .35s}
+.nav.scrolled{background:rgba(11,59,46,.96);box-shadow:0 6px 24px -10px rgba(0,0,0,.4)}
+.nav-inner{width:min(1200px,100% - 32px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font:700 1.45rem var(--serif);letter-spacing:-.02em}
+.brand:hover{color:#fff}.brand em{color:var(--gold);font-style:normal}
+.links{display:flex;align-items:center;gap:4px}
+.links>a:not(.btn),.links>button.lk{color:rgba(255,255,255,.85);padding:8px 14px;border-radius:999px;font:500 .95rem var(--sans);background:none;border:0;cursor:pointer;transition:.2s}
+.links>a:not(.btn):hover,.links>button.lk:hover{color:#fff;background:rgba(255,255,255,.12)}
+.links .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--gold);color:var(--e9);font-size:.72rem;font-weight:700;margin-left:4px;padding:0 5px}
+.links .cnt[hidden]{display:none}
+.nav-toggle{display:none;background:none;border:0;padding:8px;cursor:pointer}
+.nav-toggle span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:.3s;border-radius:2px}
+.avatar{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--gl),var(--gd));color:var(--e9);font:700 .8rem var(--sans)}
+/* Toast */
+.toast{position:fixed;top:84px;left:0;right:0;margin-inline:auto;width:fit-content;z-index:300;padding:14px 22px;border-radius:18px;font-weight:600;box-shadow:var(--shl);max-width:calc(100% - 32px);background:var(--e8);color:#fff;transform:translateY(-20px);opacity:0;pointer-events:none;transition:.4s var(--ease);text-align:center}
+.toast.on{opacity:1;transform:none}.toast.err{background:var(--danger)}
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;padding:120px 0 90px;background:radial-gradient(ellipse at 70% 20%,#176b53,#06231b 70%)}
+.hero-bg{position:absolute;inset:-5%;background-size:cover;background-position:center;animation:kenburns 24s ease-in-out infinite alternate}
+.hero-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 80%,rgba(201,162,74,.25),transparent 50%),linear-gradient(180deg,rgba(6,35,27,.55) 0%,rgba(6,35,27,.35) 40%,rgba(6,35,27,.85) 100%)}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translate(-1%,-2%)}}
+.hero-inner{position:relative;z-index:1}
+.eyebrow{display:inline-block;font:600 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gl);padding:7px 14px;border:1px solid rgba(230,201,126,.4);border-radius:999px;background:rgba(6,35,27,.45);margin-bottom:18px}
+.eyebrow.dark{color:var(--gd);background:rgba(201,162,74,.1);border-color:rgba(201,162,74,.35)}
+.hero h1{font-size:clamp(2.6rem,6.5vw,5.4rem);max-width:900px;margin-bottom:20px;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero .lead{font-size:clamp(1.02rem,1.6vw,1.22rem);max-width:620px;color:rgba(255,255,255,.88);margin-bottom:34px}
+.searchbar{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:6px;background:rgba(255,255,255,.96);padding:8px;border-radius:22px;box-shadow:var(--shl);max-width:920px}
+.searchbar label{display:flex;flex-direction:column;padding:8px 16px;border-radius:14px;color:var(--ink);margin:0;transition:background .2s;cursor:text}
+.searchbar label:hover{background:var(--cream)}
+.searchbar label+label{border-left:1px solid var(--line)}
+.searchbar span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.searchbar input[type=text],.searchbar select{border:0;background:transparent;padding:2px 0;font:500 1rem var(--sans);color:var(--ink);outline:none;width:100%;margin:0;box-shadow:none}
+.searchbar .btn{border-radius:16px}
+.hero-stats{display:flex;gap:44px;margin-top:46px;flex-wrap:wrap}
+.hero-stats b{display:block;font:600 2.4rem var(--serif);color:var(--gl);line-height:1}
+.hero-stats span{font-size:.85rem;color:rgba(255,255,255,.75)}
+.scroll-cue{position:absolute;bottom:28px;left:50%;translate:-50% 0;width:26px;height:42px;border:2px solid rgba(255,255,255,.6);border-radius:14px;z-index:1}
+.scroll-cue span{position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;background:var(--gl);border-radius:2px;animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+/* Seksyen */
+.section{padding:96px 0}
+.section-dark{background:var(--e9);color:#fff;position:relative;overflow:hidden}
+.section-dark::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(201,162,74,.18),transparent 40%),radial-gradient(circle at 10% 90%,rgba(23,107,83,.5),transparent 45%)}
+.section-dark>*{position:relative}
+.section-dark p{color:rgba(255,255,255,.7)}
+.section-cream{background:var(--sand)}
+.section-head{text-align:center;max-width:680px;margin:0 auto 48px}
+.section-head h2{font-size:clamp(2rem,4vw,3.1rem)}
+.section-head p{color:var(--muted);font-size:1.05rem}
+/* Kategori */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--rad);padding:26px 14px;text-align:center;color:var(--ink);transition:.35s var(--ease);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit}
+.cat:hover,.cat.active{transform:translateY(-6px);border-color:var(--gold);box-shadow:var(--sh);color:var(--ink)}
+.cat.active{background:var(--e8);color:#fff}.cat.active small{color:var(--gl)}
+.cat-icon{font-size:2.3rem;margin-bottom:6px;transition:transform .4s var(--ease)}
+.cat:hover .cat-icon{transform:scale(1.2) rotate(-6deg)}
+.cat strong{font-family:var(--serif);font-size:1.1rem;font-weight:600}
+.cat small{color:var(--muted);font-size:.82rem}
+/* Pilihan editor */
+.featured{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:18px}
+.feat{position:relative;border-radius:var(--rad);overflow:hidden;color:#fff;isolation:isolate;background:linear-gradient(135deg,var(--e7),var(--e9))}
+.feat-xl{grid-column:span 2;grid-row:span 2}
+.feat:nth-child(4){grid-column:span 2}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease);z-index:-1}
+.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(6,35,27,.92));z-index:-1}
+.feat:hover img{transform:scale(1.08)}
+.feat-info{position:absolute;inset:auto 0 0 0;padding:22px}
+.feat h3{font-size:1.35rem;margin:10px 0 4px;color:#fff}
+.feat-xl h3{font-size:2.1rem}
+.feat p{font-size:.88rem;margin:0;color:rgba(255,255,255,.8)!important}
+.feat:hover{color:#fff}
+/* Gambar gagal dimuat → latar + emoji kategori */
+.ph{position:relative}
+.ph.noimg img{display:none}
+.ph.noimg::before{content:attr(data-emo);position:absolute;inset:0;display:grid;place-items:center;font-size:3.2rem;background:radial-gradient(circle at 30% 20%,rgba(230,201,126,.35),transparent 55%),linear-gradient(135deg,var(--e6),var(--e9));z-index:-1}
+.card-media.ph.noimg::before{z-index:0}
+/* Tag */
+.tag{display:inline-block;font:700 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--e8)}
+.tag-gold{background:linear-gradient(135deg,var(--gl),var(--gold));color:var(--e9)}
+.tag-soft{background:var(--e1);color:var(--e7)}
+/* Input */
+input[type=text],input[type=tel],input[type=date],input[type=search],textarea,select{width:100%;padding:12px 14px;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;font:500 .95rem var(--sans);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,74,.18)}
+label{display:block;font-weight:600;font-size:.88rem;color:var(--ink)}
+/* Penapis */
+.filters{display:flex;flex-wrap:wrap;gap:10px;background:#fff;padding:12px;border-radius:20px;box-shadow:var(--sh);margin-bottom:36px;border:1px solid var(--line)}
+.filters input,.filters select{flex:1 1 150px;margin:0}
+.filters input[type=search]{flex:2 1 220px}
+/* Kad */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px}
+.card{background:#fff;border-radius:var(--rad);overflow:hidden;border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shl)}
+.card-media{position:relative;aspect-ratio:4/3;overflow:hidden;display:block;background:linear-gradient(135deg,var(--e7),var(--e9))}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .card-media img{transform:scale(1.08)}
+.card-media .tag{position:absolute;top:14px;left:14px;z-index:1}
+.card-media .tag-gold{left:auto;right:14px}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.card-top{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted)}
+.loc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rating{font-weight:700;color:var(--ink);white-space:nowrap}.rating small{color:var(--muted);font-weight:500}
+.card h3{font-size:1.28rem;margin:8px 0 4px}.card h3 a{color:var(--ink)}.card h3 a:hover{color:var(--e6)}
+.meta{font-size:.88rem;color:var(--muted);margin:0 0 14px}
+.card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px dashed var(--line)}
+.price{font:700 1.3rem var(--serif);color:var(--e8)}.price small{font:500 .8rem var(--sans);color:var(--muted)}
+.empty{text-align:center;padding:60px 20px;background:#fff;border-radius:var(--rad);border:1px dashed var(--line)}
+.empty-icon{font-size:3.4rem;margin-bottom:10px}
+/* Destinasi */
+.dests{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.dest{position:relative;height:150px;border-radius:var(--rad);overflow:hidden;color:#fff;display:flex;align-items:flex-end;isolation:isolate;cursor:pointer;border:0;padding:0;text-align:left;font:inherit;background:linear-gradient(135deg,var(--e7),var(--e9))}
+.dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease)}
+.dest::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(6,35,27,.88));z-index:-1}
+.dest:hover img{transform:scale(1.1)}
+.dest div{padding:16px 18px}
+.dest strong{display:block;font:600 1.25rem var(--serif)}
+.dest small{color:var(--gl);font-size:.8rem}
+/* Testimoni */
+.testis{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.testi{margin:0;background:#fff;padding:28px;border-radius:var(--rad);border:1px solid var(--line);position:relative}
+.testi::before{content:"\201C";position:absolute;top:-12px;right:22px;font:700 6rem/1 var(--serif);color:var(--gold);opacity:.25}
+.testi blockquote{margin:12px 0 20px;font:500 1.05rem/1.6 var(--serif);font-style:italic}
+.testi figcaption{display:flex;align-items:center;gap:12px}
+.testi figcaption small{display:block;color:var(--muted);font-size:.8rem}
+.stars{color:var(--gold);letter-spacing:2px}
+/* Kenapa kami */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.why-item{padding:28px;border-radius:var(--rad);background:linear-gradient(180deg,#fff,var(--cream));border:1px solid var(--line)}
+.why-item span{font-size:2rem;display:inline-grid;place-items:center;width:60px;height:60px;border-radius:16px;background:var(--e1);margin-bottom:14px}
+.why-item h4{font-size:1.2rem}.why-item p{color:var(--muted);font-size:.92rem;margin:0}
+/* CTA */
+.cta{padding:0 0 96px}
+.cta-inner{background:linear-gradient(120deg,var(--e9),var(--e7));color:#fff;border-radius:28px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-inner::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(var(--gold),transparent 70%);opacity:.35}
+.cta-inner h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.cta-inner p{color:rgba(255,255,255,.75);margin:0}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+/* Butiran homestay (paparan penuh atas laman) */
+.dv{position:fixed;inset:0;z-index:90;background:var(--cream);overflow-y:auto;overscroll-behavior:contain;animation:dvIn .45s var(--ease)}
+.dv[hidden]{display:none}
+@keyframes dvIn{from{opacity:0;transform:translateY(24px)}}
+.dv-bar{position:sticky;top:0;z-index:5;background:rgba(11,59,46,.97);color:#fff}
+.dv-bar .container{display:flex;align-items:center;gap:12px;padding:12px 0}
+.dv-bar b{font:600 1.05rem var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dv-bar .btn{flex:none}
+.detail-head{padding:28px 0 0}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:14px}.crumbs button{background:none;border:0;padding:0;color:var(--muted);font:inherit;cursor:pointer}
+.detail-title{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.detail-title h1{font-size:clamp(2rem,4.5vw,3.2rem);margin:12px 0 6px}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:10px;border-radius:22px;overflow:hidden}
+.g-item{border:0;padding:0;cursor:zoom-in;overflow:hidden;background:var(--e8);isolation:isolate}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .3s}
+.g-item:hover img{transform:scale(1.06);filter:brightness(1.08)}
+.g-main{grid-row:span 2}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:56px;align-items:start;padding:40px 0 80px}
+.detail-main h2{font-size:1.7rem;margin-top:42px}
+.detail-main h2 small{font:500 .9rem var(--sans);margin-left:8px}
+.prose{font-size:1.04rem;color:#33413b}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:22px;background:#fff;border-radius:var(--rad);border:1px solid var(--line)}
+.facts div{text-align:center;display:flex;flex-direction:column}
+.facts span{font-size:1.5rem}.facts strong{font:700 1.15rem var(--serif)}.facts small{color:var(--muted);font-size:.78rem}
+.amenities{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.amenities span{padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:500;font-size:.92rem}
+.booked{display:flex;flex-wrap:wrap;gap:8px}
+.booked span{padding:6px 12px;border-radius:999px;background:#fdf1e3;color:#9a6216;font-size:.85rem;font-weight:600}
+.book-card{position:sticky;top:76px;background:#fff;border-radius:22px;padding:26px;box-shadow:var(--shl);border:1px solid var(--line)}
+.book-price{display:flex;align-items:baseline;gap:6px;margin-bottom:18px;color:var(--muted)}
+.book-price strong{font:700 2rem var(--serif);color:var(--e8)}
+.book-price .rating{margin-left:auto}
+.book-card label{margin-bottom:12px}
+.date-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.summary{background:var(--cream);padding:14px 16px;border-radius:12px;margin:4px 0 16px;font-size:.92rem}
+.summary div{display:flex;justify-content:space-between;padding:4px 0}
+.summary .total{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:700;font-size:1.05rem}
+.alert{padding:12px 16px;border-radius:10px;margin-bottom:16px;font-size:.92rem;background:#fdecea;color:#962d22;border:1px solid #f5c6c0}
+.wa{display:block;text-align:center;margin-top:16px;font-weight:600;font-size:.9rem;color:#128c4a}
+.reviews{display:grid;gap:16px}
+.review{display:flex;gap:14px;padding:18px;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.review p{margin:6px 0 0;color:#33413b}.review small{margin-left:6px}
+.lightbox{position:fixed;inset:0;background:rgba(4,20,15,.94);z-index:200;display:grid;place-items:center;padding:30px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-height:88vh;border-radius:14px;box-shadow:var(--shl)}
+.lightbox button{position:absolute;top:20px;right:24px;background:none;color:#fff;border:0;font-size:2rem;cursor:pointer}
+/* Tempahan Saya (laci) */
+.drawer{position:fixed;inset:0;z-index:150;background:rgba(6,35,27,.5);display:flex;justify-content:flex-end}
+.drawer[hidden]{display:none}
+.drawer-in{width:min(440px,100%);height:100%;background:var(--cream);overflow-y:auto;padding:24px;animation:drIn .4s var(--ease)}
+@keyframes drIn{from{transform:translateX(100%)}}
+.drawer-in header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.drawer-in header button{background:#fff;border:1px solid var(--line);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
+.trip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.trip h4{font-size:1.05rem;margin:0 0 4px}.trip p{margin:0;font-size:.88rem;color:var(--muted)}
+.trip .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.st{padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:700}
+.st-pending{background:#fdf1e3;color:#9a6216}.st-cancelled{background:#eee;color:#777}
+/* Footer */
+.footer{background:var(--e9);color:rgba(255,255,255,.7);padding:70px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px}
+.footer h4{color:#fff;font-size:1.05rem;margin-bottom:16px}
+.footer a:not(.brand),.footer button.fl{display:block;color:rgba(255,255,255,.7);padding:4px 0;font:400 .92rem var(--sans);background:none;border:0;cursor:pointer;text-align:left}
+.footer a:not(.brand):hover,.footer button.fl:hover{color:var(--gl)}
+.footer p{margin:4px 0;font-size:.92rem}
+.footer-about{margin-top:16px!important;max-width:320px}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem}
+/* Muncul semasa skrol */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+/* Chatbot */
+.chatbot{position:fixed;right:22px;bottom:22px;z-index:120;font-family:var(--sans)}
+.chat-fab{width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;position:relative;background:linear-gradient(135deg,var(--gl),var(--gd));box-shadow:0 14px 30px -8px rgba(168,131,47,.7);transition:transform .3s var(--ease)}
+.chat-fab:hover{transform:scale(1.08) rotate(-6deg)}
+.chat-fab svg{display:block;margin:auto}
+.chat-ping{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#2ecc71;border:2px solid #fff}
+.chat-ping::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:#2ecc71;animation:ping 1.8s infinite}
+@keyframes ping{to{transform:scale(2.4);opacity:0}}
+.chatbot.open .chat-fab{transform:scale(0)}
+.chat-window{position:absolute;right:0;bottom:0;width:420px;max-width:calc(100vw - 28px);height:min(640px,calc(100vh - 44px));background:var(--cream);border-radius:24px;box-shadow:0 30px 80px -20px rgba(6,35,27,.55);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);transform-origin:bottom right;animation:chatIn .4s var(--ease)}
+.chat-window[hidden]{display:none}
+@keyframes chatIn{from{opacity:0;transform:scale(.6) translateY(30px)}}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(120deg,var(--e9),var(--e7));color:#fff}
+.chat-head strong{display:block;font:600 1.1rem var(--serif)}
+.chat-head small{font-size:.78rem;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:6px}
+.chat-head .dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;display:inline-block}
+.chat-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 .9rem var(--serif);background:linear-gradient(135deg,var(--gl),var(--gd));color:var(--e9)}
+.chat-close{margin-left:auto;background:rgba(255,255,255,.12);border:0;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem}
+.chat-body{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{flex:none;max-width:86%;padding:11px 15px;border-radius:18px;font-size:.92rem;line-height:1.5;animation:msgIn .35s var(--ease);white-space:pre-line;overflow-wrap:anywhere}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.user{background:var(--e8);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.msg.typing{display:flex;gap:4px;padding:14px 16px}
+.msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.msg.typing i:nth-child(2){animation-delay:.2s}.msg.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1;transform:translateY(-3px)}}
+.chat-cards{flex:none;display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;align-self:stretch}
+.chat-card{flex:0 0 200px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);scroll-snap-align:start;color:var(--ink);cursor:pointer;text-align:left;padding:0;font:inherit;isolation:isolate}
+.chat-card:hover{box-shadow:var(--sh)}
+.chat-card img{height:100px;width:100%;object-fit:cover}
+.chat-card .ph{height:100px}
+.chat-card div.t{padding:10px 12px}
+.chat-card strong{display:block;font:600 .95rem var(--serif);line-height:1.25}
+.chat-card small{display:block;color:var(--muted);font-size:.75rem;margin:2px 0 4px}
+.chat-card span{font-weight:700;color:var(--e7);font-size:.85rem}
+.chat-chips{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 4px;background:#fff;border-top:1px solid var(--line)}
+.chat-chips:empty{display:none}
+.chat-chips button{border:1.5px solid var(--gold);background:#fffaf0;color:var(--gd);padding:6px 12px;border-radius:999px;font:600 .8rem var(--sans);cursor:pointer}
+.chat-chips button:hover{background:var(--gold);color:var(--e9)}
+.chat-input{flex:none;display:flex;gap:8px;padding:10px 14px 14px;background:#fff}
+.chat-input input{margin:0;border-radius:999px;padding:11px 16px}
+.chat-input button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--e8);color:#fff;cursor:pointer}
+/* Responsif */
+@media (max-width:1024px){.cats{grid-template-columns:repeat(3,1fr)}.featured{grid-template-columns:repeat(2,1fr)}.feat:nth-child(4){grid-column:span 1}.why{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:minmax(0,1fr)}.book-card{position:static}.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.nav-toggle{display:block}.links{position:fixed;inset:64px 12px auto 12px;flex-direction:column;align-items:stretch;background:var(--e9);padding:14px;border-radius:20px;box-shadow:var(--shl);opacity:0;pointer-events:none;transform:translateY(-10px);transition:.3s var(--ease)}.links.open{opacity:1;pointer-events:auto;transform:none}.links>a:not(.btn),.links>button.lk{padding:12px 16px;text-align:left}.nav-toggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav-toggle[aria-expanded=true] span:nth-child(2){opacity:0}.nav-toggle[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}.searchbar{grid-template-columns:1fr 1fr}.searchbar label:first-child{grid-column:span 2}.searchbar label+label{border-left:0}.searchbar .btn{grid-column:span 2}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:240px 140px}.g-main{grid-column:span 2;grid-row:auto}.g-item:nth-child(n+4){display:none}}
+@media (max-width:560px){.section{padding:70px 0}.cats{grid-template-columns:repeat(2,1fr)}.featured{grid-template-columns:1fr;grid-auto-rows:240px}.feat-xl{grid-column:auto;grid-row:auto}.why{grid-template-columns:1fr}.hero-stats{gap:26px}.hero-stats b{font-size:1.9rem}.facts{grid-template-columns:repeat(2,1fr)}.date-pair{grid-template-columns:1fr}.cta-inner{padding:34px 24px}.footer-grid{grid-template-columns:1fr}.detail-title{flex-direction:column;align-items:flex-start}.chatbot{right:14px;bottom:14px}.testis{grid-template-columns:1fr}}
+@media (max-width:640px){.chat-window{position:fixed;inset:0;width:auto;max-width:none;height:auto;border-radius:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#utama" aria-label="Teratak.my">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c97e"/><stop offset=".55" stop-color="#c9a24a"/><stop offset="1" stop-color="#a8832f"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b3b2e"/><path d="M10 33 32 13l22 20" fill="none" stroke="url(#lg)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 36 32 11l26 25" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="M17 31v19h30V31" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linejoin="round"/><path d="M27 50V39a5 5 0 0 1 10 0v11" fill="url(#lg)"/><path d="M15 50h34" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Teratak<em>.my</em></span>
+    </a>
+    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" id="navToggle"><span></span><span></span><span></span></button>
+    <nav class="links" id="navLinks">
+      <a href="#utama">Utama</a>
+      <a href="#senarai">Homestay</a>
+      <a href="#destinasi">Destinasi</a>
+      <button class="lk" id="myBtn" type="button">Tempahan Saya<span class="cnt" id="myCnt" hidden>0</span></button>
+      <a href="#senarai" class="btn btn-gold btn-sm">Tempah Sekarang</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="utama">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=2000&q=80&auto=format&fit=crop')"></div>
+  <div class="hero-shade"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow rv">✦ Lebih <span id="stH">32</span> homestay terpilih di <span id="stS">16</span> negeri</span>
+    <h1 class="rv">Rasai <em>Malaysia</em><br>dari pintu rumah yang istimewa.</h1>
+    <p class="lead rv">Rumah kampung warisan, chalet tepi laut dan villa di puncak bukit. Tempah dalam beberapa saat, terus dengan tuan rumah.</p>
+    <form class="searchbar rv" id="heroForm">
+      <label><span>Destinasi</span><input type="text" id="hq" placeholder="Langkawi, Cameron, Melaka..." list="destList"></label>
+      <label><span>Negeri</span><select id="hs"><option value="">Semua negeri</option></select></label>
+      <label><span>Tetamu</span><select id="hg"><option value="">Berapa orang?</option><option value="2">2+ orang</option><option value="4">4+ orang</option><option value="6">6+ orang</option><option value="8">8+ orang</option><option value="10">10+ orang</option><option value="12">12+ orang</option></select></label>
+      <button class="btn btn-gold btn-lg" type="submit">🔍 Cari</button>
+      <datalist id="destList"></datalist>
+    </form>
+    <div class="hero-stats rv">
+      <div><b data-count="32" id="cH">0</b><span>Homestay</span></div>
+      <div><b data-count="388" id="cS">0</b><span>Penginapan berjaya</span></div>
+      <div><b id="cR">4.5★</b><span>Purata ulasan</span></div>
+    </div>
+  </div>
+  <a href="#kategori" class="scroll-cue" aria-label="Skrol ke bawah"><span></span></a>
+</section>
+
+<section class="section" id="kategori">
+  <div class="container">
+    <div class="section-head rv"><span class="eyebrow dark">Pilih gaya percutian</span><h2>Setiap jiwa ada <em>teratak</em>nya</h2></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="section section-dark" id="pilihan">
+  <div class="container">
+    <div class="section-head rv"><span class="eyebrow">Koleksi eksklusif</span><h2>Pilihan <em>editor</em> musim ini</h2><p>Diinap, dinilai dan disayangi. Enam kediaman yang membuatkan tetamu kembali lagi.</p></div>
+    <div class="featured" id="featured"></div>
+  </div>
+</section>
+
+<section class="section" id="senarai">
+  <div class="container">
+    <div class="section-head rv"><span class="eyebrow dark" id="lsEye">Semua homestay</span><h2><span id="lsN">32</span> tempat menanti <em>anda</em></h2></div>
+    <form class="filters rv" id="flt" onsubmit="return false">
+      <input type="search" id="fq" placeholder="Cari nama atau lokasi..." aria-label="Cari">
+      <select id="fs" aria-label="Negeri"><option value="">Semua negeri</option></select>
+      <select id="fc" aria-label="Kategori"><option value="">Semua kategori</option></select>
+      <select id="fp" aria-label="Harga"><option value="">Semua harga</option><option value="150">Bawah RM150</option><option value="200">Bawah RM200</option><option value="300">Bawah RM300</option><option value="400">Bawah RM400</option></select>
+      <select id="fo" aria-label="Susunan"><option value="popular">Paling popular</option><option value="rating">Rating tertinggi</option><option value="price_low">Harga: rendah ke tinggi</option><option value="price_high">Harga: tinggi ke rendah</option><option value="newest">Terbaru</option></select>
+      <button class="btn btn-line" type="button" id="freset" hidden>Set semula</button>
+    </form>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><div class="empty-icon">🧭</div><h3>Tiada homestay sepadan</h3><p>Cuba longgarkan penapis, atau tanya Mak Teh di butang chat untuk cadangan.</p><button class="btn" type="button" id="freset2">Lihat semua</button></div>
+  </div>
+</section>
+
+<section class="section section-cream" id="destinasi">
+  <div class="container">
+    <div class="section-head rv"><span class="eyebrow dark">Jelajah negeri</span><h2>Dari <em>Perlis</em> ke <em>Sabah</em></h2></div>
+    <div class="dests" id="dests"></div>
+  </div>
+</section>
+
+<section class="section" id="testimoni">
+  <div class="container">
+    <div class="section-head rv"><span class="eyebrow dark">Kata tetamu</span><h2>Kenangan yang <em>dibawa pulang</em></h2></div>
+    <div class="testis" id="testis"></div>
+  </div>
+</section>
+
+<section class="section" id="kenapa">
+  <div class="container">
+    <div class="why">
+      <div class="why-item rv"><span>🔒</span><h4>Tempahan selamat</h4><p>Tiada pertindihan tarikh. Sistem menyemak kekosongan secara masa nyata.</p></div>
+      <div class="why-item rv"><span>⚡</span><h4>Sah dalam masa singkat</h4><p>Tuan rumah mengesahkan tempahan anda terus melalui panel admin.</p></div>
+      <div class="why-item rv"><span>💬</span><h4>Mak Teh sedia membantu</h4><p>Pembantu chat yang kenal setiap homestay, 24 jam sehari.</p></div>
+      <div class="why-item rv"><span>📱</span><h4>Pasang sebagai app</h4><p>Simpan di skrin utama telefon dan buka walaupun talian lemah.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="app">
+  <div class="container cta-inner rv">
+    <div><h2>Bawa <em>Teratak</em> dalam poket anda</h2><p>Pasang app kami untuk akses pantas, notifikasi tempahan dan mod luar talian.</p></div>
+    <div class="cta-actions"><button class="btn btn-gold btn-lg" type="button" id="installBtn">📲 Pasang App Percuma</button><a class="btn btn-ghost btn-lg" href="#senarai">Lihat Homestay</a></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="#utama"><span>Teratak<em>.my</em></span></a>
+      <p class="footer-about">Menghubungkan anda dengan homestay paling istimewa di seluruh Malaysia, dari rumah kampung warisan hingga villa tepi laut.</p>
+    </div>
+    <div><h4>Terokai</h4><button class="fl" data-cat="Pantai">Homestay Pantai</button><button class="fl" data-cat="Tanah Tinggi">Tanah Tinggi</button><button class="fl" data-cat="Kampung">Rumah Kampung</button><button class="fl" data-cat="Villa">Villa Mewah</button></div>
+    <div><h4>Akaun</h4><button class="fl" data-my>Tempahan Saya</button><a href="#senarai">Cari homestay</a><a href="#destinasi">Destinasi</a></div>
+    <div><h4>Hubungi</h4><p>📞 +60 12-345 6789</p><p>✉️ hello@teratak.my</p><p>🕘 Setiap hari, 8 pagi – 11 malam</p></div>
+  </div>
+  <div class="container footer-bottom"><span>&copy; <span id="yr">2026</span> Teratak.my · Homestay Booking System</span><span>Dibina dengan ❤️ di Malaysia</span></div>
+</footer>
+
+<!-- Butiran homestay -->
+<div class="dv" id="dv" hidden role="dialog" aria-modal="true" aria-labelledby="dvTitle"></div>
+<div class="lightbox" id="lightbox" hidden><button type="button" aria-label="Tutup">✕</button><img src="" alt=""></div>
+<!-- Tempahan Saya -->
+<div class="drawer" id="drawer" hidden><div class="drawer-in" role="dialog" aria-label="Tempahan Saya"><header><h3 style="margin:0">🧳 Tempahan Saya</h3><button type="button" id="drClose" aria-label="Tutup">✕</button></header><div id="drList"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Chatbot -->
+<div class="chatbot" id="chatbot">
+  <button class="chat-fab" id="chatFab" aria-label="Buka pembantu chat"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#06231b" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.4 1.2 4.6 3.2 6.1L4.5 21l4-2.1c1.1.3 2.3.5 3.5.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3Zm-4.5 9.7a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm4.5 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm4.5 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></svg><span class="chat-ping"></span></button>
+  <section class="chat-window" id="chatWindow" aria-label="Chat dengan Mak Teh" hidden>
+    <header class="chat-head"><div class="chat-avatar">MT</div><div><strong>Mak Teh</strong><small><span class="dot"></span> Pembantu maya · dalam talian</small></div><button class="chat-close" id="chatClose" aria-label="Tutup chat">✕</button></header>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form class="chat-input" id="chatForm" autocomplete="off"><input type="text" id="chatText" placeholder="Tanya apa sahaja..." maxlength="300" aria-label="Mesej"><button type="submit" aria-label="Hantar">➤</button></form>
+  </section>
+</div>
+
+<script id="data" type="application/json">{"H":[{"id":1,"n":"Homestay Seri Kampung","loc":"Kuala Terengganu, Terengganu","st":"Terengganu","cat":"Kampung","d":"Rumah kampung tradisional berlantai kayu cengal, hanya 5 minit ke Pantai Batu Buruk. Sarapan nasi dagang boleh ditempah.","am":["WiFi","Dapur","Parkir","Penghawa dingin","Kanak-kanak mesra","TV"],"p":150,"g":8,"r":3,"img":["photo-1568605114967-8130f3a36994","photo-1570129477492-45c003edd2be","photo-1600585154340-be6161a56a0c","photo-1564013799919-ab600027ffc6","photo-1580587771525-78b9dba3b914"],"f":0},{"id":2,"n":"Teratak Bukit Indah","loc":"Cameron Highlands, Pahang","st":"Pahang","cat":"Tanah Tinggi","d":"Suasana sejuk 18°C dengan pemandangan ladang teh BOH dari balkoni. Ada pendiang api untuk malam yang dingin.","am":["WiFi","Dapur","Parkir","Mesin basuh","BBQ","Kolam renang","Pemandangan gunung"],"p":220,"g":6,"r":2,"img":["photo-1570129477492-45c003edd2be","photo-1580587771525-78b9dba3b914","photo-1512917774080-9991f1c4c750","photo-1613490493576-7fde63acd811","photo-1600596542815-ffad4c1539a9"],"f":0},{"id":3,"n":"Villa Tepi Sawah","loc":"Langkawi, Kedah","st":"Kedah","cat":"Villa","d":"Villa moden menghadap sawah padi dengan kolam renang infiniti persendirian, 10 minit ke Pantai Cenang.","am":["WiFi","Dapur","Parkir","Pendiang api","Sarapan","Penghawa dingin"],"p":380,"g":10,"r":4,"img":["photo-1600585154340-be6161a56a0c","photo-1600596542815-ffad4c1539a9","photo-1600607687939-ce8a6c25118c","photo-1605276374104-dee2a0ed3cd6","photo-1582268611958-ebfd161ef9cf"],"f":1},{"id":4,"n":"Rumah Tok Wan Heritage","loc":"Kota Bharu, Kelantan","st":"Kelantan","cat":"Kampung","d":"Rumah warisan Kelantan berusia 80 tahun yang dipulihara, dekat Pasar Siti Khadijah dan kedai nasi kerabu terkenal.","am":["WiFi","Dapur","Parkir","Kolam renang","Mesin basuh","Kanak-kanak mesra"],"p":130,"g":8,"r":3,"img":["photo-1564013799919-ab600027ffc6","photo-1582268611958-ebfd161ef9cf","photo-1449844908441-8829872d2607","photo-1502672260266-1c1ef2d93688","photo-1522708323590-d24dbb6b0267"],"f":0},{"id":5,"n":"Casa Laut Biru","loc":"Pulau Perhentian, Terengganu","st":"Terengganu","cat":"Pantai","d":"Chalet tepi laut dengan akses terus ke pantai pasir putih. Snorkeling bersama penyu di hadapan rumah.","am":["WiFi","Dapur","Parkir","Pemandangan gunung","Mesin basuh","Jakuzi","Pemandangan laut"],"p":420,"g":6,"r":3,"img":["photo-1580587771525-78b9dba3b914","photo-1522708323590-d24dbb6b0267","photo-1501785888041-af3ef285b470","photo-1499793983690-e29da59ef1c2","photo-1520250497591-112f2f40a3f4"],"f":1},{"id":6,"n":"Pinewood Retreat","loc":"Bukit Tinggi, Pahang","st":"Pahang","cat":"Tanah Tinggi","d":"Kabin kayu gaya Eropah di tengah hutan pain, dekat Colmar Tropicale dan Taman Jepun.","am":["WiFi","Dapur","Parkir","Mesin basuh","Pemandangan laut","Pendiang api","TV","Penghawa dingin","BBQ","Pemandangan gunung"],"p":260,"g":8,"r":3,"img":["photo-1512917774080-9991f1c4c750","photo-1520250497591-112f2f40a3f4","photo-1542314831-068cd1dbfeeb","photo-1571896349842-33c89424de2d","photo-1566073771259-6a8506099945"],"f":0},{"id":7,"n":"The Straits Loft","loc":"Bandar Hilir, Melaka","st":"Melaka","cat":"Bandar","d":"Loft industri di rumah kedai peranakan, berjalan kaki ke Jonker Street dan Sungai Melaka.","am":["WiFi","Dapur","Parkir","Surau berdekatan","TV","BBQ","Mesin basuh","Haiwan dibenarkan","Kolam renang"],"p":190,"g":4,"r":2,"img":["photo-1613490493576-7fde63acd811","photo-1566073771259-6a8506099945","photo-1584132967334-10e028bd69f7","photo-1520608421741-68228b76b6df","photo-1449844908441-8829872d2607"],"f":0},{"id":8,"n":"D'Kinabalu Highland Lodge","loc":"Kundasang, Sabah","st":"Sabah","cat":"Tanah Tinggi","d":"Pemandangan terus ke Gunung Kinabalu dari tingkap bilik. Dekat Desa Dairy Farm.","am":["WiFi","Dapur","Parkir","Sarapan","Kolam renang","Surau berdekatan","Pemandangan gunung"],"p":280,"g":8,"r":3,"img":["photo-1600596542815-ffad4c1539a9","photo-1449844908441-8829872d2607","photo-1505693416388-ac5ce068fe85","photo-1586023492125-27b2c045efd7","photo-1560448204-e02f11c3d0e2"],"f":0},{"id":9,"n":"Chalet Pantai Cherating","loc":"Cherating, Pahang","st":"Pahang","cat":"Pantai","d":"Chalet santai di syurga peluncur ombak Cherating. Kayak dan papan luncur percuma.","am":["WiFi","Dapur","Parkir","Pendiang api","TV","Penghawa dingin","Pemandangan laut","Pemandangan gunung"],"p":200,"g":6,"r":2,"img":["photo-1600607687939-ce8a6c25118c","photo-1560448204-e02f11c3d0e2","photo-1493809842364-78817add7ffb","photo-1507089947368-19c1da9775ae","photo-1551882547-ff40c63fe5fa"],"f":0},{"id":10,"n":"Villa Damai Tioman","loc":"Pulau Tioman, Pahang","st":"Pahang","cat":"Villa","d":"Villa mewah atas bukit menghadap Laut China Selatan dengan jakuzi dan dek matahari.","am":["WiFi","Dapur","Parkir","Sarapan","Kolam renang","Pemandangan gunung"],"p":520,"g":10,"r":4,"img":["photo-1605276374104-dee2a0ed3cd6","photo-1551882547-ff40c63fe5fa","photo-1596394516093-501ba68a0ba6","photo-1544984243-ec57ea16fe25","photo-1518780664697-55e3ad937233"],"f":1},{"id":11,"n":"Rumah Limas Johor","loc":"Muar, Johor","st":"Johor","cat":"Kampung","d":"Rumah limas tradisional Johor dengan halaman luas, sesuai untuk kenduri dan keluarga besar.","am":["WiFi","Dapur","Parkir","Jakuzi","Pendiang api","Surau berdekatan","Kanak-kanak mesra","Mesin basuh"],"p":140,"g":10,"r":4,"img":["photo-1582268611958-ebfd161ef9cf","photo-1518780664697-55e3ad937233","photo-1475855581690-80accde3ae2b","photo-1523217582562-09d0def993a6","photo-1576941089067-2de3c901e126"],"f":0},{"id":12,"n":"Penang Shophouse Suite","loc":"George Town, Pulau Pinang","st":"Pulau Pinang","cat":"Bandar","d":"Rumah kedai 1920an di kawasan Warisan UNESCO, dekat mural Armenian Street dan gerai char kuey teow.","am":["WiFi","Dapur","Parkir","Penghawa dingin","Jakuzi","Mesin basuh"],"p":240,"g":4,"r":2,"img":["photo-1449844908441-8829872d2607","photo-1576941089067-2de3c901e126","photo-1598928506311-c55ded91a20c","photo-1559599238-308793637427","photo-1540541338287-41700207dee6"],"f":0},{"id":13,"n":"Ipoh Old Town Residence","loc":"Ipoh, Perak","st":"Perak","cat":"Bandar","d":"Kediaman kolonial dekat Concubine Lane. Kopi putih Ipoh percuma setiap pagi.","am":["WiFi","Dapur","Parkir","Kolam renang","Mesin basuh","Haiwan dibenarkan","Sarapan","TV"],"p":170,"g":6,"r":3,"img":["photo-1502672260266-1c1ef2d93688","photo-1540541338287-41700207dee6","photo-1520608421741-68228b76b6df","photo-1566073771259-6a8506099945","photo-1501117716987-c8c394bb29df"],"f":0},{"id":14,"n":"Teratak Air Terjun","loc":"Hulu Langat, Selangor","st":"Selangor","cat":"Chalet","d":"Chalet tepi sungai dengan kolam air terjun semula jadi, 45 minit dari Kuala Lumpur.","am":["WiFi","Dapur","Parkir","Jakuzi","Surau berdekatan","BBQ","Kanak-kanak mesra","Pendiang api","Mesin basuh"],"p":230,"g":12,"r":4,"img":["photo-1522708323590-d24dbb6b0267","photo-1501117716987-c8c394bb29df","photo-1506974210756-8e1b8985d348","photo-1600566753190-17f0baa2a6c3","photo-1600210492486-724fe5c67fb0"],"f":0},{"id":15,"n":"KLCC Skyline Suite","loc":"Kuala Lumpur, Kuala Lumpur","st":"Kuala Lumpur","cat":"Bandar","d":"Suite tingkat 38 dengan pemandangan Menara Berkembar Petronas dan kolam renang infiniti di bumbung.","am":["WiFi","Dapur","Parkir","Kanak-kanak mesra","Jakuzi","Haiwan dibenarkan","Kolam renang","BBQ"],"p":350,"g":4,"r":2,"img":["photo-1501785888041-af3ef285b470","photo-1600210492486-724fe5c67fb0","photo-1416331108676-a22ccb276e35","photo-1505691938895-1758d7feb511","photo-1484154218962-a197022b5858"],"f":1},{"id":16,"n":"Rumah Panjang Batang Ai","loc":"Lubok Antu, Sarawak","st":"Sarawak","cat":"Kampung","d":"Pengalaman rumah panjang Iban sebenar di tepi Tasik Batang Ai, termasuk persembahan tarian ngajat.","am":["WiFi","Dapur","Parkir","BBQ","Pemandangan laut","Sarapan","TV"],"p":160,"g":12,"r":5,"img":["photo-1499793983690-e29da59ef1c2","photo-1484154218962-a197022b5858","photo-1556912172-45b7abe8b7e1","photo-1595521624992-48a59aef95e3","photo-1602343168117-bb8ffe3e2e9f"],"f":0},{"id":17,"n":"Semporna Water Villa","loc":"Semporna, Sabah","st":"Sabah","cat":"Pantai","d":"Villa atas air gaya Bajau Laut dengan tangga terus ke laut biru jernih. Dekat Pulau Sipadan.","am":["WiFi","Dapur","Parkir","Jakuzi","Surau berdekatan","Penghawa dingin","Mesin basuh","Pemandangan laut"],"p":480,"g":4,"r":2,"img":["photo-1520250497591-112f2f40a3f4","photo-1602343168117-bb8ffe3e2e9f","photo-1568605114967-8130f3a36994","photo-1570129477492-45c003edd2be","photo-1600585154340-be6161a56a0c"],"f":1},{"id":18,"n":"Kampung Kraftangan Homestay","loc":"Kuala Kangsar, Perak","st":"Perak","cat":"Kampung","d":"Belajar menganyam tekat dan membuat labu sayong bersama tuan rumah di tebing Sungai Perak.","am":["WiFi","Dapur","Parkir","Haiwan dibenarkan","Surau berdekatan","Sarapan"],"p":120,"g":8,"r":3,"img":["photo-1542314831-068cd1dbfeeb","photo-1600585154340-be6161a56a0c","photo-1564013799919-ab600027ffc6","photo-1580587771525-78b9dba3b914","photo-1512917774080-9991f1c4c750"],"f":0},{"id":19,"n":"Port Dickson Beach House","loc":"Port Dickson, Negeri Sembilan","st":"Negeri Sembilan","cat":"Pantai","d":"Rumah pantai dua tingkat dengan BBQ pit dan akses terus ke Pantai Teluk Kemang.","am":["WiFi","Dapur","Parkir","Kolam renang","Mesin basuh","Pendiang api","Surau berdekatan","Kanak-kanak mesra","Pemandangan laut"],"p":280,"g":10,"r":4,"img":["photo-1571896349842-33c89424de2d","photo-1512917774080-9991f1c4c750","photo-1613490493576-7fde63acd811","photo-1600596542815-ffad4c1539a9","photo-1600607687939-ce8a6c25118c"],"f":0},{"id":20,"n":"Rumah Minang Seri Menanti","loc":"Kuala Pilah, Negeri Sembilan","st":"Negeri Sembilan","cat":"Kampung","d":"Rumah beratap gonjong Minangkabau dekat Istana Lama Seri Menanti. Masak lemak cili api disediakan.","am":["WiFi","Dapur","Parkir","Sarapan","Jakuzi","Pemandangan laut","BBQ","TV","Pendiang api"],"p":150,"g":8,"r":3,"img":["photo-1566073771259-6a8506099945","photo-1600607687939-ce8a6c25118c","photo-1605276374104-dee2a0ed3cd6","photo-1582268611958-ebfd161ef9cf","photo-1449844908441-8829872d2607"],"f":0},{"id":21,"n":"Fraser's Hill Cottage","loc":"Bukit Fraser, Pahang","st":"Pahang","cat":"Tanah Tinggi","d":"Kotej batu kolonial berusia seabad, syurga pemerhati burung dengan taman bunga Inggeris.","am":["WiFi","Dapur","Parkir","Kanak-kanak mesra","Pemandangan gunung","Haiwan dibenarkan","TV"],"p":300,"g":6,"r":3,"img":["photo-1584132967334-10e028bd69f7","photo-1449844908441-8829872d2607","photo-1502672260266-1c1ef2d93688","photo-1522708323590-d24dbb6b0267","photo-1501785888041-af3ef285b470"],"f":0},{"id":22,"n":"Kuching Riverside Studio","loc":"Kuching, Sarawak","st":"Sarawak","cat":"Bandar","d":"Studio minimalis menghadap Waterfront Sungai Sarawak dan Bangunan DUN yang bercahaya pada waktu malam.","am":["WiFi","Dapur","Parkir","Pendiang api","Sarapan","Surau berdekatan","Mesin basuh","BBQ","Pemandangan laut"],"p":160,"g":3,"r":1,"img":["photo-1520608421741-68228b76b6df","photo-1501785888041-af3ef285b470","photo-1499793983690-e29da59ef1c2","photo-1520250497591-112f2f40a3f4","photo-1542314831-068cd1dbfeeb"],"f":0},{"id":23,"n":"Villa Kayu Putrajaya","loc":"Putrajaya, Putrajaya","st":"Putrajaya","cat":"Villa","d":"Villa kontemporari tepi tasik dengan kolam persendirian dan basikal percuma untuk berkeliling taman.","am":["WiFi","Dapur","Parkir","Haiwan dibenarkan","Penghawa dingin","Kolam renang"],"p":400,"g":8,"r":4,"img":["photo-1449844908441-8829872d2607","photo-1542314831-068cd1dbfeeb","photo-1571896349842-33c89424de2d","photo-1566073771259-6a8506099945","photo-1584132967334-10e028bd69f7"],"f":0},{"id":24,"n":"Chalet Tasik Kenyir","loc":"Hulu Terengganu, Terengganu","st":"Terengganu","cat":"Chalet","d":"Rumah bot dan chalet terapung di tasik buatan manusia terbesar Asia Tenggara. Pakej memancing tersedia.","am":["WiFi","Dapur","Parkir","Jakuzi","BBQ","Haiwan dibenarkan","Sarapan"],"p":250,"g":8,"r":3,"img":["photo-1505693416388-ac5ce068fe85","photo-1584132967334-10e028bd69f7","photo-1520608421741-68228b76b6df","photo-1449844908441-8829872d2607","photo-1505693416388-ac5ce068fe85"],"f":0},{"id":25,"n":"Perlis Harumanis Farmstay","loc":"Kangar, Perlis","st":"Perlis","cat":"Kampung","d":"Inap di tengah dusun mangga Harumanis. Musim April hingga Jun boleh petik sendiri!","am":["WiFi","Dapur","Parkir","Sarapan","Haiwan dibenarkan","Pendiang api"],"p":110,"g":6,"r":2,"img":["photo-1586023492125-27b2c045efd7","photo-1505693416388-ac5ce068fe85","photo-1586023492125-27b2c045efd7","photo-1560448204-e02f11c3d0e2","photo-1493809842364-78817add7ffb"],"f":0},{"id":26,"n":"Desaru Coast Villa","loc":"Desaru, Johor","st":"Johor","cat":"Villa","d":"Villa resort lima bilik dengan kolam renang, dekat Adventure Waterpark dan padang golf.","am":["WiFi","Dapur","Parkir","Pemandangan gunung","TV","Haiwan dibenarkan","Penghawa dingin","Kolam renang","Kanak-kanak mesra"],"p":460,"g":12,"r":5,"img":["photo-1560448204-e02f11c3d0e2","photo-1493809842364-78817add7ffb","photo-1507089947368-19c1da9775ae","photo-1551882547-ff40c63fe5fa","photo-1596394516093-501ba68a0ba6"],"f":1},{"id":27,"n":"Bagan Lalang Beach Chalet","loc":"Sepang, Selangor","st":"Selangor","cat":"Pantai","d":"Chalet tepi pantai dengan pemandangan matahari terbenam, 20 minit dari KLIA.","am":["WiFi","Dapur","Parkir","Kolam renang","TV","Sarapan","BBQ","Pemandangan laut"],"p":210,"g":6,"r":2,"img":["photo-1493809842364-78817add7ffb","photo-1596394516093-501ba68a0ba6","photo-1544984243-ec57ea16fe25","photo-1518780664697-55e3ad937233","photo-1475855581690-80accde3ae2b"],"f":0},{"id":28,"n":"Janda Baik Forest Cabin","loc":"Janda Baik, Pahang","st":"Pahang","cat":"Chalet","d":"Kabin tersembunyi dalam hutan hujan dengan sungai jernih. Hanya 40 minit dari KL.","am":["WiFi","Dapur","Parkir","Kanak-kanak mesra","Haiwan dibenarkan","TV"],"p":270,"g":8,"r":3,"img":["photo-1507089947368-19c1da9775ae","photo-1475855581690-80accde3ae2b","photo-1523217582562-09d0def993a6","photo-1576941089067-2de3c901e126","photo-1598928506311-c55ded91a20c"],"f":0},{"id":29,"n":"Rumah Kebun Sungai Lembing","loc":"Sungai Lembing, Pahang","st":"Pahang","cat":"Kampung","d":"Rumah kebun di pekan lombong bijih timah lama, dekat Bukit Panorama untuk lautan awan pagi.","am":["WiFi","Dapur","Parkir","Pemandangan gunung","Kolam renang","Jakuzi","TV"],"p":130,"g":6,"r":2,"img":["photo-1551882547-ff40c63fe5fa","photo-1598928506311-c55ded91a20c","photo-1559599238-308793637427","photo-1540541338287-41700207dee6","photo-1520608421741-68228b76b6df"],"f":0},{"id":30,"n":"Melaka Peranakan Mansion","loc":"Jonker Walk, Melaka","st":"Melaka","cat":"Villa","d":"Rumah agam Baba Nyonya penuh perabot antik, jubin Inggeris dan halaman dalam bersejarah.","am":["WiFi","Dapur","Parkir","BBQ","Surau berdekatan","Haiwan dibenarkan","Pemandangan gunung"],"p":450,"g":10,"r":5,"img":["photo-1596394516093-501ba68a0ba6","photo-1520608421741-68228b76b6df","photo-1566073771259-6a8506099945","photo-1501117716987-c8c394bb29df","photo-1506974210756-8e1b8985d348"],"f":0},{"id":31,"n":"Labuan Ocean Breeze","loc":"Labuan, Labuan","st":"Labuan","cat":"Pantai","d":"Apartmen tepi laut di pulau bebas cukai, dekat Pantai Pancur Hitam.","am":["WiFi","Dapur","Parkir","Pendiang api","Surau berdekatan","Pemandangan laut"],"p":230,"g":6,"r":2,"img":["photo-1544984243-ec57ea16fe25","photo-1506974210756-8e1b8985d348","photo-1600566753190-17f0baa2a6c3","photo-1600210492486-724fe5c67fb0","photo-1416331108676-a22ccb276e35"],"f":0},{"id":32,"n":"Taiping Lake Garden Home","loc":"Taiping, Perak","st":"Perak","cat":"Bandar","d":"Rumah teres berseni bertentangan Taman Tasik Taiping yang dipayungi pokok hujan-hujan.","am":["WiFi","Dapur","Parkir","Kolam renang","Surau berdekatan","TV"],"p":150,"g":6,"r":3,"img":["photo-1518780664697-55e3ad937233","photo-1416331108676-a22ccb276e35","photo-1505691938895-1758d7feb511","photo-1484154218962-a197022b5858","photo-1556912172-45b7abe8b7e1"],"f":0}],"R":[[17,"Aina S.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-04-20"],[16,"Zulaikha A.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-04-23"],[10,"Nur A.",5,"Pemandangan memang cantik gila, anak-anak seronok sangat.","2026-04-18"],[23,"Hidayah M.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-05-03"],[14,"Pengguna Demo",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-04-22"],[22,"Khairul A.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-05-11"],[16,"Amirul H.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-05-04"],[29,"Farah N.",4,"Suasana tenang, sesuai untuk rehatkan minda.","2026-04-30"],[2,"Nur A.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-05-23"],[11,"Aina S.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-05-18"],[11,"Farah N.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-05-27"],[4,"Amirul H.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-05-29"],[13,"Zulaikha A.",5,"Pemandangan memang cantik gila, anak-anak seronok sangat.","2026-05-23"],[3,"Daniel W.",4,"Suasana tenang, sesuai untuk rehatkan minda.","2026-05-17"],[2,"Nabilah H.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-05-31"],[23,"Pengguna Demo",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-05-09"],[31,"Nabilah H.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-06-01"],[12,"Rajesh K.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-05-18"],[17,"Jason L.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-05-24"],[27,"Tan W.",3,"Okay untuk harga ini, tapi boleh diperbaiki dari segi kebersihan bilik air.","2026-05-27"],[25,"Tan W.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-05-12"],[4,"Zulaikha A.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-05-17"],[20,"Amirul H.",4,"Tuan rumah responsif, harga berbaloi.","2026-05-18"],[32,"Aina S.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-05-09"],[13,"Nur A.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-06-01"],[15,"Aina S.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-05-21"],[21,"Amirul H.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-06-15"],[29,"Zulaikha A.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-05-14"],[6,"Nurul I.",4,"Tuan rumah responsif, harga berbaloi.","2026-06-12"],[18,"Farah N.",5,"Pemandangan memang cantik gila, anak-anak seronok sangat.","2026-06-20"],[14,"Jason L.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-05-17"],[16,"Syafiq A.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-06-17"],[12,"Rajesh K.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-05-24"],[15,"Siti N.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-06-20"],[5,"Rajesh K.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-05-30"],[19,"Jason L.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-06-21"],[30,"Farah N.",3,"Lokasi agak jauh dari jalan utama, tapi tempatnya cantik.","2026-06-16"],[9,"Irfan H.",4,"Tuan rumah responsif, harga berbaloi.","2026-06-12"],[3,"Muhammad H.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-05-30"],[5,"Muhammad H.",5,"Pemandangan memang cantik gila, anak-anak seronok sangat.","2026-06-17"],[8,"Muhammad H.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-06-28"],[7,"Lim M.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-06-10"],[29,"Muhammad H.",3,"Lokasi agak jauh dari jalan utama, tapi tempatnya cantik.","2026-06-14"],[25,"Irfan H.",4,"Tuan rumah responsif, harga berbaloi.","2026-06-19"],[6,"Nurul I.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-06-27"],[24,"Irfan H.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-06-15"],[27,"Jason L.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-06-17"],[18,"Nur A.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-07-05"],[22,"Khairul A.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-07-02"],[23,"Zulaikha A.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-06-23"],[28,"Priya S.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-06-27"],[24,"Nabilah H.",4,"Tuan rumah responsif, harga berbaloi.","2026-07-13"],[9,"Hidayah M.",5,"Pemandangan memang cantik gila, anak-anak seronok sangat.","2026-07-03"],[13,"Farah N.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-06-24"],[27,"Muhammad H.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-07-07"],[9,"Irfan H.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-06-24"],[23,"Syafiq A.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-07-08"],[32,"Nurul I.",4,"Suasana tenang, sesuai untuk rehatkan minda.","2026-07-25"],[17,"Zulaikha A.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-07-02"],[3,"Khairul A.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-06-27"],[6,"Ahmad F.",3,"Lokasi agak jauh dari jalan utama, tapi tempatnya cantik.","2026-07-22"],[20,"Khairul A.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-08-01"],[4,"Pengguna Demo",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-07-29"],[6,"Lim M.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-06-30"],[30,"Irfan H.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-07-24"],[11,"Rajesh K.",4,"Tuan rumah responsif, harga berbaloi.","2026-07-19"],[13,"Daniel W.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-07-14"],[19,"Tan W.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-07-10"],[19,"Amirul H.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-08-08"],[27,"Tan W.",3,"Okay untuk harga ini, tapi boleh diperbaiki dari segi kebersihan bilik air.","2026-07-20"],[2,"Lim M.",3,"Lokasi agak jauh dari jalan utama, tapi tempatnya cantik.","2026-07-27"],[3,"Nur A.",4,"Suasana tenang, sesuai untuk rehatkan minda.","2026-08-02"],[18,"Muhammad H.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-07-23"],[31,"Nur A.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-08-03"],[32,"Pengguna Demo",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-08-03"],[5,"Daniel W.",4,"Suasana tenang, sesuai untuk rehatkan minda.","2026-08-14"],[20,"Rajesh K.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-07-15"],[16,"Daniel W.",5,"Pemandangan memang cantik gila, anak-anak seronok sangat.","2026-07-29"],[22,"Nurul I.",5,"Pemandangan memang cantik gila, anak-anak seronok sangat.","2026-08-03"],[18,"Syafiq A.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-08-08"],[7,"Daniel W.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-07-23"],[12,"Aina S.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-07-19"],[8,"Pengguna Demo",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-08-20"],[9,"Aina S.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-08-05"],[5,"Daniel W.",4,"Tuan rumah responsif, harga berbaloi.","2026-07-25"],[17,"Jason L.",5,"Pemandangan memang cantik gila, anak-anak seronok sangat.","2026-07-27"],[25,"Amirul H.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-07-29"],[20,"Lim M.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-08-24"],[24,"Lim M.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-07-28"],[30,"Nur A.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-08-08"],[2,"Pengguna Demo",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-08-13"],[8,"Irfan H.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-07-31"],[13,"Amirul H.",4,"Tuan rumah responsif, harga berbaloi.","2026-07-30"],[31,"Nur A.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-09-02"],[26,"Zulaikha A.",4,"Tuan rumah responsif, harga berbaloi.","2026-08-24"],[7,"Lim M.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-08-23"],[4,"Siti N.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-08-14"],[9,"Khairul A.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-08-29"],[26,"Muhammad H.",3,"Lokasi agak jauh dari jalan utama, tapi tempatnya cantik.","2026-08-01"],[5,"Hidayah M.",3,"Okay untuk harga ini, tapi boleh diperbaiki dari segi kebersihan bilik air.","2026-09-08"],[27,"Farah N.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-08-08"],[14,"Siti N.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-08-19"],[20,"Priya S.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-09-03"],[21,"Daniel W.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-09-10"],[19,"Nur A.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-09-08"],[29,"Muhammad H.",4,"Tuan rumah responsif, harga berbaloi.","2026-08-27"],[21,"Daniel W.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-08-05"],[29,"Nurul I.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-08-19"],[11,"Nur A.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-08-11"],[15,"Muhammad H.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-08-25"],[4,"Tan W.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-08-29"],[11,"Tan W.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-08-25"],[4,"Daniel W.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-09-09"],[10,"Amirul H.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-09-11"],[27,"Tan W.",4,"Tuan rumah responsif, harga berbaloi.","2026-09-04"],[9,"Jason L.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-09-13"],[30,"Hidayah M.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-09-06"],[1,"Lim M.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-08-29"],[12,"Pengguna Demo",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-08-20"],[30,"Hidayah M.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-09-15"],[6,"Siti N.",4,"Tuan rumah responsif, harga berbaloi.","2026-08-25"],[16,"Irfan H.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-09-21"],[27,"Muhammad H.",5,"Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!","2026-08-31"],[18,"Amirul H.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-08-28"],[18,"Khairul A.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-09-21"],[16,"Khairul A.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-09-28"],[29,"Hidayah M.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-09-27"],[29,"Pengguna Demo",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-09-12"],[12,"Farah N.",5,"Pemandangan memang cantik gila, anak-anak seronok sangat.","2026-09-17"],[1,"Daniel W.",4,"Suasana tenang, sesuai untuk rehatkan minda.","2026-09-15"],[15,"Aina S.",4,"Tuan rumah responsif, harga berbaloi.","2026-10-14"],[23,"Priya S.",4,"Tuan rumah responsif, harga berbaloi.","2026-10-09"],[21,"Amirul H.",5,"Kemudahan lengkap, check-in mudah. 10/10.","2026-09-16"],[7,"Pengguna Demo",3,"Lokasi agak jauh dari jalan utama, tapi tempatnya cantik.","2026-09-26"],[22,"Jason L.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-10-07"],[26,"Tan W.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-10-13"],[9,"Hidayah M.",5,"Pemandangan memang cantik gila, anak-anak seronok sangat.","2026-10-03"],[3,"Khairul A.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-09-25"],[4,"Rajesh K.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-10-14"],[8,"Rajesh K.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-10-09"],[11,"Siti N.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-09-25"],[17,"Farah N.",4,"Suasana tenang, sesuai untuk rehatkan minda.","2026-09-26"],[3,"Khairul A.",4,"Suasana tenang, sesuai untuk rehatkan minda.","2026-10-14"],[20,"Aina S.",4,"Rumah selesa dan bersih, cuma parkir agak terhad.","2026-09-28"],[5,"Syafiq A.",5,"Terbaik! Sama macam dalam gambar, malah lagi cantik.","2026-10-04"],[22,"Amirul H.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-10-14"],[25,"Lim M.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-10-06"],[29,"Nabilah H.",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-10-10"],[10,"Siti N.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-10-11"],[20,"Pengguna Demo",5,"Pengalaman paling best tahun ni. Highly recommended untuk family!","2026-10-15"],[25,"Zulaikha A.",4,"Overall bagus, WiFi kadang-kadang perlahan.","2026-10-15"],[30,"Aina S.",5,"Lokasi strategik, dekat dengan semua tempat makan sedap.","2026-10-15"]],"B":[[1,"2027-01-04","2027-01-08"],[3,"2026-12-15","2026-12-18"],[6,"2026-12-10","2026-12-12"],[11,"2026-12-15","2026-12-17"],[11,"2027-01-05","2027-01-09"],[12,"2026-12-06","2026-12-10"],[13,"2026-12-13","2026-12-14"],[14,"2026-12-07","2026-12-11"],[15,"2026-12-11","2026-12-13"],[17,"2026-12-09","2026-12-10"],[17,"2026-12-26","2026-12-30"],[20,"2027-01-08","2027-01-10"],[22,"2026-12-06","2026-12-09"],[25,"2027-01-06","2027-01-08"],[26,"2026-12-17","2026-12-18"],[3,"2026-12-28","2026-12-30"],[10,"2027-01-04","2027-01-07"],[14,"2027-01-03","2027-01-06"],[15,"2026-12-31","2027-01-04"],[19,"2026-12-09","2026-12-10"],[22,"2027-01-09","2027-01-12"],[28,"2027-01-09","2027-01-12"],[31,"2026-12-29","2027-01-02"],[1,"2026-12-21","2026-12-23"],[2,"2027-01-05","2027-01-07"],[4,"2026-12-13","2026-12-14"],[7,"2027-01-01","2027-01-04"],[8,"2026-12-12","2026-12-16"],[14,"2026-12-24","2026-12-28"],[16,"2027-01-02","2027-01-03"],[21,"2026-12-13","2026-12-15"],[21,"2026-12-27","2026-12-29"],[24,"2026-12-09","2026-12-13"],[27,"2026-12-21","2026-12-22"],[29,"2026-12-29","2027-01-01"],[30,"2027-01-08","2027-01-12"],[2,"2026-12-24","2026-12-26"],[4,"2026-12-26","2026-12-30"],[5,"2026-12-07","2026-12-11"],[6,"2026-12-30","2027-01-02"],[13,"2027-01-18","2027-01-21"],[18,"2026-12-08","2026-12-12"],[19,"2027-01-05","2027-01-09"],[23,"2026-12-11","2026-12-12"],[23,"2027-01-02","2027-01-04"],[25,"2026-12-08","2026-12-09"],[27,"2027-01-06","2027-01-09"],[28,"2026-12-18","2026-12-19"],[30,"2026-12-18","2026-12-20"],[31,"2026-12-21","2026-12-25"],[6,"2026-12-19","2026-12-21"],[7,"2026-12-10","2026-12-13"],[13,"2026-12-26","2026-12-27"],[16,"2026-12-24","2026-12-28"],[18,"2026-12-28","2027-01-01"],[19,"2026-12-22","2026-12-26"],[24,"2026-12-17","2026-12-19"],[26,"2027-01-09","2027-01-10"],[28,"2026-12-23","2026-12-24"],[29,"2026-12-15","2026-12-17"],[30,"2026-12-25","2026-12-27"],[31,"2026-12-11","2026-12-15"],[32,"2026-12-26","2026-12-29"],[8,"2027-01-01","2027-01-04"],[9,"2026-12-11","2026-12-12"],[9,"2027-01-16","2027-01-19"],[20,"2026-12-18","2026-12-21"],[22,"2026-12-24","2026-12-25"],[24,"2027-01-01","2027-01-03"],[25,"2026-12-21","2026-12-22"]],"stays":388}</script>
+<script>
+/* Teratak.my — versi templat (tanpa pelayan). Data contoh dari database.sql asal; tempahan disimpan dalam localStorage. */
+(function(){
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=(s,el=document)=>el.querySelector(s),$$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMG=(id,w)=>`https://images.unsplash.com/${id}?w=${w}&q=80&auto=format&fit=crop`;
+const rm=n=>'RM '+Math.round(n).toLocaleString('ms-MY');
+const CAT={Kampung:'🛖',Pantai:'🏖️','Tanah Tinggi':'⛰️',Villa:'🏰',Bandar:'🌆',Chalet:'🌲'};
+const AM={WiFi:'📶','Penghawa dingin':'❄️',Dapur:'🍳',Parkir:'🚗','Kolam renang':'🏊',BBQ:'🔥','Mesin basuh':'🧺',TV:'📺','Surau berdekatan':'🕌',Sarapan:'🥐','Pemandangan laut':'🌊','Pemandangan gunung':'🏔️','Pendiang api':'🪵',Jakuzi:'🛁','Kanak-kanak mesra':'🧸','Haiwan dibenarkan':'🐾'};
+const BLN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const tgl=s=>{const[y,m,d]=s.split('-');return `${+d} ${BLN[m-1]} ${y}`};
+const ini=n=>n.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+const stars=r=>'<span class="stars" aria-label="'+r.toFixed(1)+' bintang">'+[1,2,3,4,5].map(i=>r>=i-.25?'★':'☆').join('')+'</span>';
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'});
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* Gambar: jika gagal (luar talian), papar latar + emoji kategori */
+window.tkImg=img=>img.closest('.ph')?.classList.add('noimg');
+const pic=(h,w,cls='')=>`<img ${cls} loading="lazy" src="${IMG(h.img[0],w)}" alt="${esc(h.n)}" onerror="tkImg(this)">`;
+/* Kira rating & ulasan */
+const H=D.H.map(h=>{const rs=D.R.filter(r=>r[0]===h.id);return {...h,rc:rs.length,rt:rs.length?Math.round(rs.reduce((a,r)=>a+r[2],0)/rs.length*10)/10:0}});
+const byId=id=>H.find(h=>h.id===id);
+const STATES=[...new Set(H.map(h=>h.st))].map(s=>{const l=H.filter(h=>h.st===s);return {s,n:l.length,min:Math.min(...l.map(h=>h.p)),h:l[0]}}).sort((a,b)=>b.n-a.n||a.s.localeCompare(b.s));
+const CATS=[...new Set(H.map(h=>h.cat))].map(c=>({c,n:H.filter(h=>h.cat===c).length})).sort((a,b)=>b.n-a.n);
+const MY_KEY='teratak-demo-tempahan';
+let MY=store.get(MY_KEY,[]);
+function toast(m,err){const t=$('#toast');t.textContent=m;t.classList.toggle('err',!!err);t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3800)}
+
+/* ---- Statistik hero ---- */
+const allR=D.R.reduce((a,r)=>a+r[2],0)/D.R.length;
+$('#stH').textContent=H.length;$('#stS').textContent=STATES.length;$('#cH').dataset.count=H.length;$('#cS').dataset.count=D.stays;$('#cR').textContent=allR.toFixed(1)+'★';$('#yr').textContent=new Date().getFullYear();
+const opt=v=>`<option>${esc(v)}</option>`;
+$('#hs').insertAdjacentHTML('beforeend',STATES.map(x=>opt(x.s)).join(''));$('#fs').insertAdjacentHTML('beforeend',STATES.map(x=>opt(x.s)).join(''));
+$('#fc').insertAdjacentHTML('beforeend',CATS.map(x=>opt(x.c)).join(''));
+$('#destList').innerHTML=STATES.map(x=>`<option value="${esc(x.s)}">`).join('');
+
+/* ---- Kategori ---- */
+function renderCats(){$('#cats').innerHTML=CATS.map(x=>`<button type="button" class="cat rv in${F.c===x.c?' active':''}" data-cat="${esc(x.c)}"><span class="cat-icon">${CAT[x.c]||'🏡'}</span><strong>${esc(x.c)}</strong><small>${x.n} pilihan</small></button>`).join('')}
+
+/* ---- Pilihan editor ---- */
+$('#featured').innerHTML=H.filter(h=>h.f).sort((a,b)=>b.rt-a.rt).slice(0,6).map((h,i)=>`<a class="feat ph rv${i===0?' feat-xl':''}" data-emo="${CAT[h.cat]||'🏡'}" href="#h-${h.id}">${pic(h,i===0?1200:700)}<div class="feat-info"><span class="tag tag-gold">★ ${h.rt.toFixed(1)} · ${esc(h.cat)}</span><h3>${esc(h.n)}</h3><p>📍 ${esc(h.loc)} · dari ${rm(h.p)}/malam</p></div></a>`).join('');
+
+/* ---- Senarai + penapis ---- */
+const F={q:'',s:'',c:'',p:0,g:0,o:'popular'};
+const card=h=>`<article class="card"><a class="card-media ph" data-emo="${CAT[h.cat]||'🏡'}" href="#h-${h.id}">${pic(h,700)}<span class="tag">${esc(h.cat)}</span>${h.f?'<span class="tag tag-gold">★ Pilihan</span>':''}</a><div class="card-body"><div class="card-top"><span class="loc">📍 ${esc(h.loc)}</span>${h.rc?`<span class="rating">★ ${h.rt.toFixed(1)} <small>(${h.rc})</small></span>`:''}</div><h3><a href="#h-${h.id}">${esc(h.n)}</a></h3><p class="meta">${h.r} bilik · ${h.g} tetamu</p><div class="card-foot"><span class="price">${rm(h.p)}<small> / malam</small></span><a class="btn btn-sm" href="#h-${h.id}">Tempah</a></div></div></article>`;
+const SORT={popular:(a,b)=>b.rc-a.rc||b.rt-a.rt,rating:(a,b)=>b.rt-a.rt||b.rc-a.rc,price_low:(a,b)=>a.p-b.p,price_high:(a,b)=>b.p-a.p,newest:(a,b)=>b.id-a.id};
+function list(){
+  const q=F.q.toLowerCase();
+  const l=H.filter(h=>(!q||(h.n+' '+h.loc+' '+h.d).toLowerCase().includes(q))&&(!F.s||h.st===F.s)&&(!F.c||h.cat===F.c)&&(!F.g||h.g>=F.g)&&(!F.p||h.p<=F.p)).sort(SORT[F.o]||SORT.popular);
+  const on=!!(F.q||F.s||F.c||F.p||F.g);
+  $('#grid').innerHTML=l.map(card).join('');$('#lsN').textContent=l.length;$('#lsEye').textContent=on?'Hasil carian':'Semua homestay';
+  $('#empty').hidden=l.length>0;$('#freset').hidden=!on;
+  $('#fq').value=F.q;$('#fs').value=F.s;$('#fc').value=F.c;$('#fp').value=F.p||'';$('#fo').value=F.o;renderCats();
+}
+const setF=(o,go)=>{Object.assign(F,o);list();if(go)$('#senarai').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('#fq').addEventListener('input',e=>setF({q:e.target.value.trim()}));
+$('#fs').addEventListener('change',e=>setF({s:e.target.value}));$('#fc').addEventListener('change',e=>setF({c:e.target.value}));
+$('#fp').addEventListener('change',e=>setF({p:+e.target.value||0}));$('#fo').addEventListener('change',e=>setF({o:e.target.value}));
+const reset=()=>setF({q:'',s:'',c:'',p:0,g:0,o:'popular'});$('#freset').onclick=reset;$('#freset2').onclick=reset;
+$('#heroForm').addEventListener('submit',e=>{e.preventDefault();setF({q:$('#hq').value.trim(),s:$('#hs').value,g:+$('#hg').value||0},1)});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(c){setF({c:F.c===c.dataset.cat&&c.classList.contains('cat')?'':c.dataset.cat},1)}});
+list();
+
+/* ---- Destinasi & testimoni ---- */
+$('#dests').innerHTML=STATES.map(x=>`<button type="button" class="dest ph rv" data-emo="${CAT[x.h.cat]||'🏡'}" data-st="${esc(x.s)}">${pic(x.h,600)}<div><strong>${esc(x.s)}</strong><small>${x.n} homestay · dari ${rm(x.min)}</small></div></button>`).join('');
+$('#dests').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)setF({s:b.dataset.st},1)});
+$('#testis').innerHTML=D.R.filter(r=>r[2]===5).sort((a,b)=>b[4].localeCompare(a[4])).slice(0,6).map(r=>`<figure class="testi rv">${stars(5)}<blockquote>“${esc(r[3])}”</blockquote><figcaption><span class="avatar">${esc(ini(r[1]))}</span><span><strong>${esc(r[1])}</strong><small>Menginap di ${esc(byId(r[0]).n)}</small></span></figcaption></figure>`).join('');
+
+/* ---- Butiran homestay (#h-ID) ---- */
+const dv=$('#dv');
+const taken=id=>[...D.B.filter(b=>b[0]===id).map(b=>({ci:b[1],co:b[2]})),...MY.filter(b=>b.id===id&&b.status!=='cancelled')].sort((a,b)=>a.ci.localeCompare(b.ci));
+function showDetail(id){
+  const h=byId(id);if(!h){dv.hidden=true;return}
+  const rs=D.R.filter(r=>r[0]===id).sort((a,b)=>b[4].localeCompare(a[4])).slice(0,12);
+  const bk=taken(id).filter(b=>b.co>=today).slice(0,8);
+  const sim=H.filter(x=>x.id!==id&&(x.st===h.st||x.cat===h.cat)).sort((a,b)=>(b.st===h.st)-(a.st===h.st)||b.rt-a.rt).slice(0,3);
+  const town=h.loc.split(',')[0];
+  dv.innerHTML=`<div class="dv-bar"><div class="container"><button class="btn btn-ghost btn-sm" type="button" data-back>← Kembali</button><b>${esc(h.n)}</b></div></div>
+  <section class="detail-head"><div class="container"><nav class="crumbs"><button type="button" data-back>Utama</button> / <button type="button" data-backst="${esc(h.st)}">${esc(h.st)}</button> / <span>${esc(h.n)}</span></nav>
+  <div class="detail-title"><div><span class="tag tag-soft">${esc(h.cat)}</span> ${h.f?'<span class="tag tag-gold">★ Pilihan Editor</span>':''}<h1 id="dvTitle">${esc(h.n)}</h1><p class="muted">📍 ${esc(h.loc)} &nbsp;·&nbsp; ${h.rc?`${stars(h.rt)} <strong>${h.rt.toFixed(1)}</strong> (${h.rc} ulasan)`:'Belum ada ulasan'}</p></div><button class="btn btn-line btn-sm" type="button" data-share>🔗 Kongsi</button></div>
+  <div class="gallery">${h.img.slice(0,5).map((g,i)=>`<button type="button" class="g-item ph${i===0?' g-main':''}" data-emo="${CAT[h.cat]||'🏡'}" data-lb="${g}" aria-label="Besarkan gambar ${i+1}"><img src="${IMG(g,i?600:1200)}" alt="" ${i?'loading="lazy"':''} onerror="tkImg(this)"></button>`).join('')}</div></div></section>
+  <section><div class="container detail"><div class="detail-main">
+   <div class="facts"><div><span>🛏️</span><strong>${h.r}</strong><small>Bilik tidur</small></div><div><span>👨‍👩‍👧‍👦</span><strong>${h.g}</strong><small>Tetamu maks</small></div><div><span>🕒</span><strong>3 PTG</strong><small>Daftar masuk</small></div><div><span>🕛</span><strong>12 TGH</strong><small>Daftar keluar</small></div></div>
+   <h2>Tentang tempat ini</h2><p class="prose">${esc(h.d)}</p><p class="prose">Tuan rumah kami menyambut setiap tetamu dengan mesra dan sedia membantu dengan cadangan makanan tempatan, aktiviti serta lokasi menarik di sekitar ${esc(town)}.</p>
+   <h2>Kemudahan</h2><div class="amenities">${h.am.map(a=>`<span>${AM[a]||'✓'} ${esc(a)}</span>`).join('')}</div>
+   ${bk.length?`<h2>Tarikh yang sudah ditempah</h2><div class="booked">${bk.map(b=>`<span>${tgl(b.ci).replace(/ \d{4}$/,'')} – ${tgl(b.co)}</span>`).join('')}</div>`:''}
+   <h2 id="ulasan">Ulasan tetamu ${h.rc?`<small class="muted">★ ${h.rt.toFixed(1)} · ${h.rc} ulasan</small>`:''}</h2>
+   <div class="reviews">${rs.map(r=>`<div class="review"><span class="avatar">${esc(ini(r[1]))}</span><div><strong>${esc(r[1])}</strong> ${stars(r[2])}<small class="muted">${tgl(r[4])}</small><p>${esc(r[3])}</p></div></div>`).join('')||'<p class="muted">Jadilah yang pertama memberi ulasan selepas menginap.</p>'}</div>
+   ${sim.length?`<h2>Anda mungkin juga suka</h2><div class="grid">${sim.map(card).join('')}</div>`:''}
+  </div>
+  <aside class="book-card" id="tempah"><div class="book-price"><strong>${rm(h.p)}</strong> / malam ${h.rc?`<span class="rating">★ ${h.rt.toFixed(1)}</span>`:''}</div>
+   <div id="bkErr"></div>
+   <form id="bookForm" novalidate><div class="date-pair"><label>Daftar masuk<input type="date" id="ci" min="${today}" required></label><label>Daftar keluar<input type="date" id="co" min="${today}" required></label></div>
+   <label>Tetamu<select id="gs">${Array.from({length:h.g},(_,i)=>`<option value="${i+1}"${i===1?' selected':''}>${i+1} orang</option>`).join('')}</select></label>
+   <label>Nama<input type="text" id="bn" autocomplete="name" placeholder="Nama penuh"></label>
+   <label>No. telefon<input type="tel" id="bt" autocomplete="tel" placeholder="012-345 6789"></label>
+   <label>Catatan (pilihan)<textarea id="bnote" rows="2" maxlength="300" placeholder="Cth: daftar masuk lewat, kerusi bayi"></textarea></label>
+   <div class="summary" id="sum" hidden><div><span id="sumL"></span><span id="sumS"></span></div><div class="total"><span>Jumlah</span><span id="sumT"></span></div></div>
+   <button class="btn btn-gold btn-block btn-lg" type="submit">Hantar Tempahan</button></form>
+   <p class="muted" style="font-size:.8rem;text-align:center;margin:10px 0 0">Anda tidak dicaj sekarang. Tuan rumah akan mengesahkan.</p>
+   <a class="wa" target="_blank" rel="noopener" href="https://wa.me/60123456789?text=${encodeURIComponent('Salam, saya berminat dengan '+h.n+' ('+h.loc+').')}">💬 Tanya tuan rumah di WhatsApp</a>
+  </aside></div></section>`;
+  dv.hidden=false;dv.scrollTop=0;document.body.classList.add('lock');document.title=h.n+' · Teratak.my';
+  const ci=$('#ci',dv),co=$('#co',dv);
+  const calc=()=>{if(ci.value){const m=new Date(ci.value);m.setDate(m.getDate()+1);co.min=m.toISOString().slice(0,10);if(co.value&&co.value<=ci.value)co.value=co.min}
+    const n=ci.value&&co.value?Math.round((new Date(co.value)-new Date(ci.value))/864e5):0;$('#sum',dv).hidden=n<1;
+    if(n>0){$('#sumL',dv).textContent=`${rm(h.p)} × ${n} malam`;$('#sumS',dv).textContent=rm(h.p*n);$('#sumT',dv).textContent=rm(h.p*n)}};
+  ci.addEventListener('change',calc);co.addEventListener('change',calc);
+  $('#bookForm',dv).addEventListener('submit',e=>{e.preventDefault();
+    const v={ci:ci.value,co:co.value,g:+$('#gs',dv).value,nm:$('#bn',dv).value.trim(),tel:$('#bt',dv).value.trim(),note:$('#bnote',dv).value.trim()};let err='';
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v.ci)||!/^\d{4}-\d{2}-\d{2}$/.test(v.co))err='Sila pilih tarikh yang sah.';
+    else if(v.ci<today)err='Tarikh daftar masuk tidak boleh sebelum hari ini.';
+    else if(v.co<=v.ci)err='Tarikh daftar keluar mesti selepas tarikh daftar masuk.';
+    else if(v.g<1||v.g>h.g)err=`Bilangan tetamu mesti antara 1 hingga ${h.g}.`;
+    else if(v.nm.length<2)err='Sila isi nama.';
+    else if(!/^[0-9+\-\s]{9,15}$/.test(v.tel))err='Nombor telefon tidak sah.';
+    else if(taken(id).some(b=>b.ci<v.co&&b.co>v.ci))err='Maaf, homestay ini sudah ditempah untuk sebahagian tarikh tersebut. Sila pilih tarikh lain.';
+    $('#bkErr',dv).innerHTML=err?`<div class="alert" role="alert">${esc(err)}</div>`:'';if(err)return;
+    const n=Math.round((new Date(v.co)-new Date(v.ci))/864e5);
+    MY.push({no:Date.now().toString(36).toUpperCase().slice(-6),id,...v,total:n*h.p,status:'pending',at:new Date().toISOString()});store.set(MY_KEY,MY);myCount();
+    toast(`Tempahan berjaya dihantar! ${n} malam, ${rm(n*h.p)}. Menunggu pengesahan tuan rumah.`);location.hash='';openMy()});
+}
+dv.addEventListener('click',e=>{
+  if(e.target.closest('[data-back]')){history.length>1&&location.hash.startsWith('#h-')?history.back():(location.hash='senarai')}
+  const st=e.target.closest('[data-backst]');if(st){location.hash='';setF({s:st.dataset.backst},1)}
+  const g=e.target.closest('[data-lb]');if(g){const lb=$('#lightbox');$('img',lb).src=IMG(g.dataset.lb,1800);lb.hidden=false}
+  const sh=e.target.closest('[data-share]');if(sh){(async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);sh.textContent='✓ Pautan disalin'}}catch(x){}})()}
+});
+const lb=$('#lightbox');lb.addEventListener('click',()=>lb.hidden=true);
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lb.hidden)lb.hidden=true;else if(!$('#drawer').hidden)closeMy();else if(!dv.hidden)history.back()});
+function route(){const m=location.hash.match(/^#h-(\d+)$/);if(m)showDetail(+m[1]);else if(!dv.hidden){dv.hidden=true;dv.innerHTML='';document.body.classList.remove('lock');document.title='Teratak.my — Tempahan Homestay (Templat)'}}
+addEventListener('hashchange',route);route();
+
+/* ---- Tempahan Saya (localStorage) ---- */
+const myCount=()=>{const n=MY.filter(b=>b.status==='pending'&&b.co>=today).length;$('#myCnt').hidden=!n;$('#myCnt').textContent=n};myCount();
+function openMy(){
+  const l=[...MY].sort((a,b)=>b.at.localeCompare(a.at));
+  $('#drList').innerHTML=l.length?l.map(b=>{const h=byId(b.id);return `<div class="trip"><h4>${esc(h.n)}</h4><p>📍 ${esc(h.loc)}</p><p>${tgl(b.ci)} → ${tgl(b.co)} · ${b.g} tetamu · No. ${esc(b.no)}</p><div class="row"><span class="st st-${b.status}">${b.status==='pending'?'Menunggu':'Dibatalkan'}</span><strong>${rm(b.total)}</strong>${b.status==='pending'?`<button class="btn btn-line btn-sm" type="button" data-cancel="${esc(b.no)}">Batal</button>`:''}</div></div>`}).join('')+'<p class="muted" style="font-size:.8rem">Templat: tempahan disimpan dalam pelayar ini sahaja. Versi PHP asal menyimpan ke MySQL dan admin mengesahkannya.</p>'
+   :'<div class="empty"><div class="empty-icon">🧳</div><h3>Tiada tempahan lagi</h3><p>Pilih homestay dan tempah tarikh anda.</p></div>';
+  $('#drawer').hidden=false;document.body.classList.add('lock')}
+function closeMy(){$('#drawer').hidden=true;if(dv.hidden)document.body.classList.remove('lock')}
+$('#myBtn').onclick=()=>{links.classList.remove('open');openMy()};$$('[data-my]').forEach(b=>b.onclick=openMy);$('#drClose').onclick=closeMy;
+$('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeMy();const c=e.target.closest('[data-cancel]');if(c){const b=MY.find(x=>x.no===c.dataset.cancel);if(b){b.status='cancelled';store.set(MY_KEY,MY);myCount();openMy();toast('Tempahan dibatalkan.')}}});
+
+/* ---- Navigasi, reveal, kaunter ---- */
+const nav=$('#nav'),onS=()=>nav.classList.toggle('scrolled',scrollY>60);addEventListener('scroll',onS,{passive:true});onS();
+const tg=$('#navToggle'),links=$('#navLinks');tg.onclick=()=>tg.setAttribute('aria-expanded',links.classList.toggle('open'));
+links.addEventListener('click',e=>{if(e.target.closest('a'))links.classList.remove('open'),tg.setAttribute('aria-expanded',false)});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const sib=$$('.rv:not(.in)',en.target.parentElement);en.target.style.transitionDelay=Math.min(sib.indexOf(en.target),6)*70+'ms';en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'}):null;
+$$('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+const cu=el=>{const t=+el.dataset.count,t0=performance.now();const st=n=>{const p=Math.min(1,(n-t0)/1600);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('ms-MY');if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const cio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cu(e.target);cio.unobserve(e.target)}})):null;
+$$('[data-count]').forEach(el=>cio?cio.observe(el):el.textContent=el.dataset.count);
+/* Jeda Ken Burns bila hero di luar skrin */
+const hb=$('.hero-bg');if(io)new IntersectionObserver(([e])=>hb.style.animationPlayState=e.isIntersecting?'running':'paused').observe($('.hero'));
+$('#installBtn').onclick=()=>toast('Templat: butang ini memanggil PWA. Versi PHP asal ada manifest + service worker.');
+
+/* ---- Chatbot Mak Teh (versi pelayar, cari terus dari data) ---- */
+const cb=$('#chatbot'),win=$('#chatWindow'),body=$('#chatBody'),chips=$('#chatChips');
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+const DEF=['Homestay di Langkawi','Tanah tinggi sejuk','Ada kolam renang','Bawah RM200','Cara tempah'];
+const say=(t,cards=[],ch=DEF)=>{const m=document.createElement('div');m.className='msg bot';m.innerHTML=fmt(t);body.appendChild(m);
+  if(cards.length){const w=document.createElement('div');w.className='chat-cards';w.innerHTML=cards.slice(0,6).map(h=>`<button type="button" class="chat-card" data-go="${h.id}"><div class="ph" data-emo="${CAT[h.cat]||'🏡'}">${pic(h,400)}</div><div class="t"><strong>${esc(h.n)}</strong><small>📍 ${esc(h.loc)}</small><span>${rm(h.p)}/malam</span>${h.rc?` · <small style="display:inline">★ ${h.rt.toFixed(1)}</small>`:''}</div></button>`).join('');body.appendChild(w)}
+  chips.innerHTML=ch.map(c=>`<button type="button">${esc(c)}</button>`).join('');body.scrollTop=body.scrollHeight};
+const KCAT={Pantai:['pantai','laut','beach','pulau','island','snorkel'],'Tanah Tinggi':['tanah tinggi','sejuk','gunung','highland','dingin','berkabus'],Kampung:['kampung','tradisional','warisan','rumah kayu','heritage'],Villa:['villa','mewah','luxury','banglo','premium'],Bandar:['bandar','city','kota','urban','apartment','studio'],Chalet:['chalet','cabin','kabin','hutan','sungai','tasik']};
+const KAM={'Kolam renang':['kolam','pool','berenang'],BBQ:['bbq','barbeku','panggang'],Jakuzi:['jakuzi','jacuzzi'],'Haiwan dibenarkan':['kucing','anjing','pet','haiwan'],Sarapan:['sarapan','breakfast'],'Kanak-kanak mesra':['budak','kanak-kanak','anak kecil','bayi'],'Pendiang api':['pendiang','fireplace'],'Pemandangan laut':['view laut','sea view','pemandangan laut'],'Pemandangan gunung':['pemandangan gunung','mountain view'],'Penghawa dingin':['aircond','aircon','penghawa dingin'],'Surau berdekatan':['surau','masjid']};
+const has=(m,ws)=>ws.some(w=>new RegExp('(^|[^\\p{L}\\d])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^\\p{L}\\d])','u').test(m));
+function reply(raw){const m=raw.toLowerCase().trim(),short=m.split(/\s+/).length<=4;
+  if(short&&has(m,['assalamualaikum','salam']))return say('Waalaikumussalam! 👋 Saya **Mak Teh**, pembantu maya Teratak.\n\nSaya boleh carikan homestay ikut lokasi, bajet, bilangan tetamu atau kemudahan. Nak bercuti ke mana?');
+  if(short&&has(m,['hai','hi','hello','helo','hey','selamat pagi','selamat petang','selamat malam']))return say('Hai! 👋 Saya **Mak Teh**, pembantu maya Teratak.\n\nSaya boleh carikan homestay ikut lokasi, bajet, bilangan tetamu atau kemudahan. Nak bercuti ke mana?');
+  if(has(m,['terima kasih','thanks','tq','thank you']))return say('Sama-sama! 🌺 Semoga percutian anda indah. Kalau ada soalan lagi, Mak Teh ada di sini.');
+  if(has(m,['cara tempah','macam mana nak tempah','how to book','cara book','proses tempahan']))return say('Mudah sahaja:\n1️⃣ Pilih homestay dan klik **Tempah**\n2️⃣ Pilih tarikh masuk, keluar dan bilangan tetamu. Jumlah harga dikira automatik\n3️⃣ Hantar. Status jadi **Menunggu** sehingga tuan rumah mengesahkan ✅\n\nSistem akan tolak tarikh yang bertindih secara automatik.',[],['Cara bayar','Boleh batal?','Paling popular']);
+  if(has(m,['bayar','payment','pembayaran','deposit','fpx','cara bayar']))return say('💳 Anda **tidak dicaj** semasa membuat tempahan. Selepas tuan rumah mengesahkan, butiran bayaran (pindahan bank / FPX / tunai semasa daftar masuk) akan dihantar melalui WhatsApp atau e-mel.',[],['Cara tempah','Hubungi kami']);
+  if(has(m,['batal','cancel','refund','batalkan']))return say('Boleh! Tempahan berstatus **Menunggu** boleh dibatalkan sendiri di **Tempahan Saya** (menu atas). Untuk tempahan yang sudah disahkan, sila hubungi tuan rumah melalui WhatsApp +60 12-345 6789.',[],['Tempahan saya','Hubungi kami']);
+  if(has(m,['check in','check-in','checkin','daftar masuk','check out','checkout','daftar keluar','pukul berapa','jam berapa']))return say('🕒 **Daftar masuk:** dari jam 3:00 petang\n🕛 **Daftar keluar:** sebelum jam 12:00 tengah hari\n\nPerlukan daftar masuk awal atau keluar lewat? Tulis dalam ruangan *Catatan* semasa menempah.',[],['Cara tempah','Paling popular']);
+  if(has(m,['hubungi','contact','telefon','whatsapp','email','e-mel','hubungi kami']))return say('📞 +60 12-345 6789\n✉️ hello@teratak.my\n💬 WhatsApp: wa.me/60123456789\n\nKami beroperasi setiap hari, 8 pagi hingga 11 malam.',[],['Cara tempah']);
+  if(has(m,['tempahan saya','my booking','status tempahan']))return MY.length?(openMy(),say(`Anda ada ${MY.filter(b=>b.status==='pending').length} tempahan menunggu. Saya dah bukakan **Tempahan Saya** 🧳`)):say('Anda tiada tempahan lagi. Jom rancang percutian! 🧳',[],['Paling popular','Bawah RM200']);
+  if(has(m,['wifi','internet','parkir','parking','dapur']))return say('✅ Kebanyakan homestay menyediakan WiFi, dapur dan tempat letak kereta. Kemudahan lain berbeza ikut rumah. Cuba tanya, contohnya *"ada kolam renang"* atau *"boleh bawa kucing"*.',[],['Ada kolam renang','Ada BBQ','Boleh bawa kucing?']);
+  /* Carian */
+  let l=[...H],why=[];
+  const place=H.map(h=>[h,[h.st,...h.loc.split(',').map(s=>s.trim())]]).flatMap(([h,ps])=>ps).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>b.length-a.length).find(p=>m.includes(p.toLowerCase()));
+  if(place){l=l.filter(h=>h.st===place||h.loc.includes(place));why.push('di **'+place+'**')}
+  const cat=Object.keys(KCAT).find(c=>has(m,KCAT[c]));if(cat){l=l.filter(h=>h.cat===cat);why.push('kategori **'+cat+'**')}
+  const am=Object.keys(KAM).filter(a=>has(m,KAM[a]));am.forEach(a=>{l=l.filter(h=>h.am.includes(a));why.push('ada **'+a.toLowerCase()+'**')});
+  const g=m.match(/(\d{1,2})\s*(orang|org|pax|tetamu)/);if(g){l=l.filter(h=>h.g>=+g[1]);why.push('muat **'+g[1]+' orang**')}
+  const p=m.match(/(?:bawah|kurang|bajet|budget|max|rm)\s*(?:dari|rm)?\s*(\d{2,4})/);if(p){l=l.filter(h=>h.p<=+p[1]);why.push('bawah **RM'+p[1]+'**')}
+  if(has(m,['murah','paling murah','cheap','jimat']))l.sort((a,b)=>a.p-b.p),why.push('paling jimat');
+  else if(has(m,['popular','terbaik','best','rating']))l.sort((a,b)=>b.rc-a.rc||b.rt-a.rt),why.push('paling popular');
+  else l.sort((a,b)=>b.rt-a.rt);
+  if(!why.length)return say('Hmm, Mak Teh belum faham soalan itu 🤔. Cuba tanya lokasi (cth *"Cameron"*), gaya (*"tepi pantai"*), bajet (*"bawah RM200"*), tetamu (*"8 orang"*) atau kemudahan (*"ada kolam"*).');
+  if(!l.length)return say('Maaf, tiada homestay '+why.join(', ')+'. Cuba longgarkan sedikit syarat?',[],['Paling popular','Bawah RM300','Cara tempah']);
+  say(`Jumpa **${l.length}** homestay ${why.join(', ')} ✨. Tekan kad untuk lihat butiran:`,l);
+}
+const send=t=>{if(!t.trim())return;const u=document.createElement('div');u.className='msg user';u.textContent=t;body.appendChild(u);chips.innerHTML='';
+  const ty=document.createElement('div');ty.className='msg bot typing';ty.innerHTML='<i></i><i></i><i></i>';body.appendChild(ty);body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{ty.remove();reply(t.replace(/\?$/,''))},450)};
+const openChat=()=>{win.hidden=false;cb.classList.add('open');if(!body.children.length)say('Hai! 👋 Saya **Mak Teh**, pembantu maya Teratak.\n\nSaya boleh carikan homestay ikut lokasi, bajet, bilangan tetamu atau kemudahan. Nak bercuti ke mana?');$('#chatText').focus()};
+$('#chatFab').onclick=openChat;$('#chatClose').onclick=()=>{win.hidden=true;cb.classList.remove('open')};
+$('#chatForm').addEventListener('submit',e=>{e.preventDefault();const i=$('#chatText');send(i.value);i.value=''});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.textContent)});
+body.addEventListener('click',e=>{const c=e.target.closest('[data-go]');if(c){if(innerWidth<=640){win.hidden=true;cb.classList.remove('open')}location.hash='h-'+c.dataset.go}});
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>homestay.html</b> · satu fail (HTML + CSS + JS) · <b>93 KB</b> · <b>8</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Ken Burns latar hero (dijeda bila luar skrin)</li><li>Reveal on scroll berperingkat</li><li>Kad naik + zoom gambar</li><li>Kategori ikon berputar</li><li>Paparan butiran naik (dvIn)</li><li>Laci tempahan dari kanan</li><li>Chatbot: mesej muncul + titik menaip</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Data contoh JSON (32 homestay, 152 ulasan, tarikh ditempah) dari database.sql asal</li><li>Carian hero + penapis negeri/kategori/harga/susunan</li><li>Butiran ikut #h-ID (boleh kongsi pautan, butang Kembali/Esc)</li><li>Kiraan harga langsung + semak tarikh bertindih</li><li>Tempahan Saya (localStorage) + batal</li><li>Chatbot Mak Teh: soalan lazim + cari ikut lokasi/kategori/kemudahan/tetamu/bajet</li><li>Gambar Unsplash dengan sandaran emoji bila luar talian</li><li>Kaunter count-up</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#d97706"></i>Sederhana</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">ada SVG/@property/banyak animasi serentak; dijeda bila luar skrin.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">scroll-snap</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">IntersectionObserver</span><span class="">requestAnimationFrame</span><span class="">setTimeout</span><span class="">localStorage</span><span class="">Clipboard API</span><span class="">matchMedia</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">scrollIntoView</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>modal</td><td><code>fixed inset-0 grid place-items-center</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>offcanvas</td><td><code>fixed bottom-0 translate-y-full transition</code></td><td><code>.offcanvas .offcanvas-bottom</code></td></tr><tr><td>toast</td><td><code>fixed bottom-6 left-1/2 -translate-x-1/2</code></td><td><code>.toast + bootstrap.Toast</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/homestay.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="homestay">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

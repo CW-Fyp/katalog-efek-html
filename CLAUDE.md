@@ -9,7 +9,7 @@ Laman statik berbilang page (GitHub Pages + PWA) sebagai katalog peribadi untuk 
 - **Panduan** (`panduan.html`) — hukum UX, 10 heuristik, asas UI, tipografi & font, warna + penyemak kontras, motion design, WCAG 2.2, borang, mudah alih, Core Web Vitals, senarai semak 38 perkara (localStorage), penjana skala tulisan.
 - **Satu Komponen, 3 Cara** (`banding.html`) — 14 komponen dalam CSS biasa / Tailwind v4 / Bootstrap 5.3, demo iframe, kod, perbandingan saiz.
 - **Kit PHP** (`php-kit/`) — `korporat/` (header/footer, borang CSV), `restoran/` (tempahan meja MySQL/PDO + had kapasiti + panel admin + notifikasi + semak.php), `waktu-solat/` (proksi JAKIM), `sql/` (fail SQL rujukan), `demo-restoran.html` (demo localStorage untuk GitHub Pages).
-- **Templat** — 44 templat satu-fail dalam 11 kategori, dengan thumbnail dan tapisan. Setiap templat ada blok **"Apa yang digunakan dalam templat ini"** di bawah sekali.
+- **Templat** — 45 templat satu-fail dalam 11 kategori, dengan thumbnail dan tapisan. Setiap templat ada blok **"Apa yang digunakan dalam templat ini"** di bawah sekali.
 Tiada library, tiada build step. Bahasa Melayu.
 
 - Repo: `CW-Fyp/katalog-efek-html` (branch `main`)
@@ -21,7 +21,7 @@ Tiada library, tiada build step. Bahasa Melayu.
 - `reka-bentuk.html` — gaya (HTML statik `.st`), palet/font/layout dijana dari data dalam `js/design.js`.
 - `teknologi.html` — data teknologi & perbandingan dalam `js/tech.js`.
 - `templat.html` — data templat (senarai `T`) dalam skrip inline; thumbnail di `templates/thumbs/*.jpg` (640×400).
-- `templates/*.html` — 32 templat berdiri sendiri. 6 asal dari folder `D:\Claude Try pages\katalog-ui-demo` (nama pengguna ditukar ke "Aina"); `portfolio-sinematik.html` dari portfolio sebenar pengguna dengan SEMUA maklumat peribadi diganti rekaan ("Nadia Hanis", Teknika Industri, dll.).
+- `templates/*.html` — 45 templat berdiri sendiri. 6 asal dari folder `D:\Claude Try pages\katalog-ui-demo` (nama pengguna ditukar ke "Aina"); `portfolio-sinematik.html` dari portfolio sebenar pengguna dengan SEMUA maklumat peribadi diganti rekaan ("Nadia Hanis", Teknika Industri, dll.).
 - `pustaka.html` + `css/pustaka.css` + `js/pustaka-data.js` (data `window.PK`) + `js/pustaka.js` (renderer; CSS disuntik ke satu `<style>`, keyframes bernama `pk-<nama>`).
 - `js/pustaka-bg.js` — `window.PKBG`: corak latar `{g,n,f(a,b,s),k,extra,d}`; `extra` guna placeholder `§` untuk pemilih (BUKAN `&`/`%`). Fungsi dengan parameter muncul dalam Penjana corak. Renderer dalam `js/pustaka.js` (bahagian 3b) juga gabung `PK.bg` lama (aurora + 8 corak asas; yang bertindih dibuang dengan regex `DUP`).
 - `banding.html` + `js/banding-data.js` (`window.BANDING`: id, nama, nota, h, css{style,html,js}, tw{html,js}, bs{html,js}). Tailwind dibina tempatan: `TW_FROM=<node_modules dengan tailwindcss v4>/ node tools/build-tw.mjs` → `css/tw-banding.css`. **Jalankan semula bila tukar kelas Tailwind dalam banding-data.js.** Bootstrap 5.3.3 asli disimpan dalam `vendor/bootstrap/` (dari git twbs/bootstrap, lesen MIT) → berfungsi offline.
@@ -47,6 +47,7 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Nav atas dijana oleh `js/site.js` — tambah page baru di senarai `pages` dalam fail itu. Nav **melekat (sticky)**; `site.js` ukur tinggi sebenar ke `--navh` (bar tapisan `.filters`/`.bar` melekat di bawahnya) dan `--stick` (untuk `scroll-padding-top` pautan #anchor).
 
 ## Status
+- v6.2 (2026-12-09): templat `homestay.html` (Teratak.my) dari projek XAMPP pengguna `homestaybookingsystem` — versi statik satu fail: data contoh dari database.sql (32 homestay, 152 ulasan, tarikh ditempah akan datang) dalam `<script type=application/json>`, butiran ikut `#h-ID`, semak tarikh bertindih, Tempahan Saya (localStorage `teratak-demo-tempahan`), chatbot Mak Teh versi JS. Nama pengulas dipendekkan (cth "Siti N."). Gambar Unsplash + sandaran emoji (`.ph.noimg`). Panel admin PHP asal tidak dimasukkan. sw `katalog-v8`.
 - v6.1 (2026-12-09): header nav sticky di semua page; bar tapisan melekat di bawahnya; sw `katalog-v7`. Diuji 8 page × desktop/mobile.
 - v6 (2026-12-09): masjid waktu solat JAKIM ikut zon (+ proksi PHP); Salin JS seksyen (`tools/secjs.js`); kit restoran: notifikasi e-mel/Telegram, WhatsApp sahkan, semak.php, menu mobile, FOR UPDATE; folder `php-kit/sql/`; `demo-restoran.html` (localStorage); 11 motif Nusantara dengan nota; sw `katalog-v6`. Diuji: 7 page + 44 templat desktop/mobile, salin 44/44, demo restoran (kapasiti/admin/WA), kit PHP (kapasiti, semak), offline.
 - v5 (2026-12-09): +12 templat (fesyen, kek, raya, harijadi, guaman, jurugambar, kafe, tuisyen, derma, masjid, app-landing, admin-kedai) → 44; kategori baru jemputan/pro/komuniti; page Panduan; Pustaka +24 corak motif (180) + 44 mikro-interaksi; Bootstrap tempatan; salin CSS seksyen sahaja; kit PHP restoran + MySQL; sw `katalog-v5`. Diuji: 7 page + 44 templat desktop/mobile, mod salin 44/44, ujian klik templat baru, kit restoran end-to-end (SQLite), offline.
