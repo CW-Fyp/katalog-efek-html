@@ -1,6 +1,6 @@
 /* Service worker: simpan fail dalam cache supaya app boleh dibuka tanpa internet.
    Tukar VERSION setiap kali fail dikemas kini supaya telefon ambil versi baru. */
-const VERSION = 'katalog-v9';
+const VERSION = 'katalog-v10';
 const FILES = [
   './', './index.html', './efek.html', './reka-bentuk.html', './teknologi.html', './templat.html', './pustaka.html', './banding.html', './panduan.html',
   './manifest.webmanifest',

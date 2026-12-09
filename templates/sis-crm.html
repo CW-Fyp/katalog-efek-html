@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "sis-crm" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-crm.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PelangganPro — Sistem CRM &amp; Saluran Jualan (Templat Sistem)</title>
+<style>
+:root{--bg:#f5f4f0;--ink:#1d1b16;--mut:#7a7566;--p:#c2571a;--p2:#9c4412;--line:#e6e2d6;--card:#fff;--g:#2c8a5a;--b:#3560c9;--a:#d79a14;--r:#c93a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}header .w{max-width:1160px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:14px;height:62px}
+.lg{font-weight:800;font-size:19px;display:flex;gap:8px;align-items:center;margin-right:auto}.lg i{width:30px;height:30px;border-radius:9px;background:var(--p);color:#fff;display:grid;place-items:center;font-style:normal}
+header .bt{white-space:nowrap}
+.w{max-width:1160px;margin:0 auto;padding:20px 18px 60px}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.st{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;transition:.15s;position:relative;overflow:hidden}.st:hover{border-color:var(--p)}.st.on{border-color:var(--p);box-shadow:0 6px 18px #c2571a22}
+.st small{font-weight:700;color:var(--mut);font-size:12px;display:block}.st b{font-size:22px}.st span{font-size:12px;color:var(--mut);display:block}.st::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--c)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:16px;align-items:start}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tb{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}.tb input,.tb select{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;outline:0;background:#fcfbf8}.tb input{flex:1;min-width:160px}.tb input:focus,.tb select:focus{border-color:var(--p)}
+.row{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}.row:hover{background:#fbf7f1}.row.on{background:#fdf1e7}.row:last-child{border:0}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px}
+.row b{display:block;font-size:15px}.row small{color:var(--mut)}.row .v{text-align:right;font-weight:800}.row .v small{display:block;font-weight:600}
+.bd{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:800;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c)}
+.dt{position:sticky;top:78px}.dt .hd{padding:20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}.dt .av{width:56px;height:56px;font-size:19px}.dt h2{font-size:20px}.dt .hd small{color:var(--mut)}
+.dt .bd2{padding:16px 20px;display:grid;gap:12px;border-bottom:1px solid var(--line)}.kv{display:grid;grid-template-columns:90px 1fr;font-size:14px;gap:8px}.kv span{color:var(--mut);font-weight:600}.kv select{border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;font-weight:700;width:max-content}
+.tl{padding:16px 20px}.tl h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}.ev{display:grid;grid-template-columns:20px 1fr;gap:10px;padding-bottom:12px;position:relative}.ev::before{content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:var(--line)}.ev:last-child::before{display:none}.ev i{width:20px;height:20px;border-radius:50%;background:#fdf1e7;display:grid;place-items:center;font-size:11px;font-style:normal;z-index:1}.ev div{font-size:14px;line-height:1.5}.ev small{color:var(--mut);display:block}
+.nt{display:flex;gap:8px;padding:0 20px 20px}.nt input{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:0}.nt input:focus{border-color:var(--p)}
+.bt{border:0;background:var(--p);color:#fff;border-radius:10px;padding:10px 18px;font-weight:700}.bt:hover{background:var(--p2)}.bt.g{background:#eee9dc;color:var(--ink)}
+.em{padding:50px 20px;text-align:center;color:var(--mut)}.em span{font-size:44px;display:block}
+dialog{border:0;border-radius:18px;padding:0;width:min(460px,94vw);box-shadow:0 30px 80px #0006}dialog::backdrop{background:#1d1b16a0}dialog form{padding:22px;display:grid;gap:12px}dialog h3{font-size:19px}dialog label{font-size:12.5px;font-weight:700;color:var(--mut);display:grid;gap:5px}dialog input,dialog select{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;outline:0;font-weight:500}dialog input:focus,dialog select:focus{border-color:var(--p)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.da{display:flex;justify-content:flex-end;gap:8px}
+.bk{display:none;border:0;background:#eee9dc;border-radius:8px;padding:6px 12px;font-weight:700;margin:12px 0 0 16px}
+@media (max-width:900px){.pipe{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.dt{position:static}.main.det .lst{display:none}.main:not(.det) .dt{display:none}.bk{display:inline-block}}
+</style>
+</head>
+<body>
+<header><div class="w" style="padding-top:0;padding-bottom:0"><div class="lg"><i>🤝</i>PelangganPro</div><button class="bt" id="nw">+ Prospek baharu</button></div></header>
+<div class="w">
+<div class="pipe" id="pp"></div>
+<div class="main" id="mn"><div class="cd lst"><div class="tb"><input id="q" placeholder="Cari nama, syarikat…" aria-label="Cari"><select id="so" aria-label="Susun"><option value="n">Terbaru</option><option value="v">Nilai tertinggi</option><option value="a">Nama A–Z</option></select></div><div id="ls"></div></div><div class="cd dt" id="dt"></div></div></div>
+<dialog id="dg"><form id="fm" method="dialog"><h3>Prospek baharu</h3><div class="g2"><label>Nama<input id="fn" required maxlength="40"></label><label>Syarikat<input id="fc" required maxlength="40"></label></div><div class="g2"><label>Telefon<input id="fp" inputmode="tel" placeholder="012-3456789"></label><label>Anggaran nilai (RM)<input id="fv" type="number" min="0" value="1000"></label></div><label>Sumber<select id="fs"><option>Laman web</option><option>Rujukan</option><option>Media sosial</option><option>Pameran</option></select></label><div class="da"><button type="button" class="bt g" id="cx">Batal</button><button class="bt" type="submit">Simpan</button></div></form></dialog>
+<script>
+var KEY='pelangganpro-demo-v1',$=function(i){return document.getElementById(i)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})},fm=function(n){return'RM '+n.toLocaleString('en-US')},H=864e5,D;
+var ST=[['Prospek','#7a7566'],['Dihubungi','#3560c9'],['Cadangan','#d79a14'],['Rundingan','#c2571a'],['Menang','#2c8a5a']],COL=['#c2571a','#3560c9','#2c8a5a','#8a4fc2','#d79a14','#c23a7a'];
+try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!D){var t=Date.now();D={n:7,P:[{id:1,n:'Hafiz Ramli',c:'Cahaya Interior',p:'012-3456789',v:8500,s:'Rundingan',src:'Rujukan',d:t-1*H,L:[['📞','Panggilan 20 min — bincang skop dan bajet',t-1*H],['📧','Hantar sebut harga v2',t-3*H],['✨','Prospek dicipta',t-9*H]]},{id:2,n:'Tan Mei Ling',c:'Kopi Sudut',p:'016-8887766',v:2400,s:'Cadangan',src:'Laman web',d:t-2*H,L:[['📧','Cadangan dihantar',t-2*H],['📞','Panggilan pengenalan',t-5*H]]},{id:3,n:'Roslan Daud',c:'Daud Fabrikasi',p:'019-2223344',v:15000,s:'Dihubungi',src:'Pameran',d:t-4*H,L:[['💬','WhatsApp — minta katalog',t-4*H]]},{id:4,n:'Sarah Abdullah',c:'Studio Sarah',p:'011-5556677',v:1200,s:'Prospek',src:'Media sosial',d:t-0.2*H,L:[['✨','Prospek dicipta',t-0.2*H]]},{id:5,n:'Kumar Raj',c:'Raj Catering',p:'013-4445566',v:5200,s:'Menang',src:'Rujukan',d:t-9*H,L:[['🎉','Perjanjian ditandatangani',t-9*H],['📞','Panggilan akhir',t-11*H]]},{id:6,n:'Zul Fadzli',c:'ZF Logistik',p:'017-9998877',v:9800,s:'Dihubungi',src:'Laman web',d:t-6*H,L:[['📞','Tiada jawapan, cuba esok',t-6*H]]}]}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+var fs='',cur=0;
+function ago(t){var d=Math.floor((Date.now()-t)/H);return d<=0?'Hari ini':d===1?'Semalam':d+' hari lalu'}
+function ini(n){return n.split(' ').map(function(x){return x[0]}).slice(0,2).join('').toUpperCase()}
+function col(id){return COL[id%COL.length]}
+function pipe(){$('pp').innerHTML=ST.map(function(s){var L=D.P.filter(function(p){return p.s===s[0]}),v=L.reduce(function(a,p){return a+p.v},0);return'<button class="st'+(fs===s[0]?' on':'')+'" data-s="'+s[0]+'" style="--c:'+s[1]+'"><small>'+s[0]+'</small><b>'+L.length+'</b><span>'+fm(v)+'</span></button>'}).join('')}
+function list(){var q=$('q').value.toLowerCase(),L=D.P.filter(function(p){return(!fs||p.s===fs)&&(!q||(p.n+p.c).toLowerCase().indexOf(q)>-1)}),so=$('so').value;L.sort(so==='v'?function(a,b){return b.v-a.v}:so==='a'?function(a,b){return a.n.localeCompare(b.n)}:function(a,b){return b.d-a.d});
+$('ls').innerHTML=L.map(function(p){var c=ST.filter(function(s){return s[0]===p.s})[0][1];return'<div class="row'+(p.id===cur?' on':'')+'" data-id="'+p.id+'"><div class="av" style="background:'+col(p.id)+'">'+ini(p.n)+'</div><div><b>'+esc(p.n)+'</b><small>'+esc(p.c)+' · '+ago(p.d)+'</small></div><div class="v">'+fm(p.v)+'<small><span class="bd" style="--c:'+c+'">'+p.s+'</span></small></div></div>'}).join('')||'<div class="em"><span>🔍</span>Tiada prospek sepadan.</div>';pipe()}
+function det(){var p=D.P.filter(function(x){return x.id===cur})[0];if(!p){$('dt').innerHTML='<div class="em"><span>🤝</span><b>Pilih prospek</b><br><small>untuk lihat butiran &amp; garis masa</small></div>';return}
+$('dt').innerHTML='<button class="bk" id="bk">← Senarai</button><div class="hd"><div class="av" style="background:'+col(p.id)+'">'+ini(p.n)+'</div><div><h2>'+esc(p.n)+'</h2><small>'+esc(p.c)+'</small></div></div><div class="bd2"><div class="kv"><span>Peringkat</span><select id="ss">'+ST.map(function(s){return'<option'+(s[0]===p.s?' selected':'')+'>'+s[0]+'</option>'}).join('')+'</select></div><div class="kv"><span>Nilai</span><b>'+fm(p.v)+'</b></div><div class="kv"><span>Telefon</span><a href="tel:'+esc(p.p)+'" style="color:var(--p2);font-weight:700">'+esc(p.p||'—')+'</a></div><div class="kv"><span>Sumber</span>'+esc(p.src)+'</div></div><div class="tl"><h4>Garis masa</h4>'+p.L.map(function(e){return'<div class="ev"><i>'+e[0]+'</i><div>'+esc(e[1])+'<small>'+ago(e[2])+'</small></div></div>'}).join('')+'</div><form class="nt" id="nf"><input id="ni" placeholder="Tambah nota atau log panggilan…" required><button class="bt">Tambah</button></form>';
+$('ss').onchange=function(){p.s=this.value;p.L.unshift(['➡️','Peringkat ditukar kepada '+p.s,Date.now()]);p.d=Date.now();sv();list();det()};$('nf').onsubmit=function(e){e.preventDefault();p.L.unshift(['📝',$('ni').value.trim(),Date.now()]);p.d=Date.now();sv();list();det()};$('bk').onclick=function(){$('mn').classList.remove('det')}}
+$('pp').onclick=function(e){var b=e.target.closest('.st');if(b){fs=fs===b.dataset.s?'':b.dataset.s;list()}};$('ls').onclick=function(e){var r=e.target.closest('.row');if(r){cur=+r.dataset.id;$('mn').classList.add('det');list();det()}};
+$('q').oninput=$('so').onchange=list;$('nw').onclick=function(){$('fm').reset();$('dg').showModal()};$('cx').onclick=function(){$('dg').close()};
+$('fm').onsubmit=function(e){e.preventDefault();var id=D.n++;D.P.push({id:id,n:$('fn').value.trim(),c:$('fc').value.trim(),p:$('fp').value.trim(),v:+$('fv').value||0,s:'Prospek',src:$('fs').value,d:Date.now(),L:[['✨','Prospek dicipta',Date.now()]]});sv();$('dg').close();cur=id;fs='';$('mn').classList.add('det');list();det()};
+list();det();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>sis-crm.html</b> · satu fail (HTML + CSS + JS) · <b>12 KB</b> · <b>0</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Hover baris</li><li>Dialog</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Tapis ikut peringkat</li><li>Butiran + garis masa</li><li>Tambah nota</li><li>Prospek baharu (&lt;dialog&gt;)</li><li>localStorage</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">CSS variables</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>list</td><td><code>space-y-3 divide-y</code></td><td><code>.list-group</code></td></tr><tr><td>timeline</td><td><code>border-l-2 pl-4 space-y-4</code></td><td><code>.list-group + garis CSS sendiri</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/sis-crm.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="sis-crm">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

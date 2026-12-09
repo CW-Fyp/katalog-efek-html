@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "korp-logistik" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/korp-logistik.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nusa Logistik — Pengangkutan &amp; Rantaian Bekalan (Templat Korporat)</title>
+<style>
+:root{--b:#0a3d91;--b2:#072a66;--o:#ff7a1a;--bg:#f3f6fb;--ink:#101a2c;--mut:#5b6880;--line:#dce3ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+.top{background:var(--b2);color:#b9c8e6;font-size:13px}.top .w{display:flex;justify-content:space-between;padding-top:8px;padding-bottom:8px;gap:12px;flex-wrap:wrap}
+header.nv{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.nv .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+.lg{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--b)}
+.lg svg{width:36px;height:36px}
+#mn{display:flex;gap:24px;align-items:center;font-size:14.5px;font-weight:600}#mn a:not(.bt):hover{color:var(--o)}
+.bt{display:inline-block;background:var(--o);color:#fff;padding:12px 22px;border-radius:10px;font-weight:700;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;font-size:14.5px}
+.bt:hover{transform:translateY(-2px);box-shadow:0 10px 24px #ff7a1a55}.bt.b{background:var(--b)}.bt.b:hover{box-shadow:0 10px 24px #0a3d9155}
+#mb{display:none;background:none;border:0;font-size:26px}
+.hero{background:linear-gradient(160deg,var(--b),var(--b2));color:#fff;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;padding:70px 22px 80px;position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,4.8vw,58px);line-height:1.08;letter-spacing:-.025em;font-weight:800}
+.hero h1 span{color:var(--o)}
+.hero p{color:#c9d6ee;font-size:17.5px;margin:18px 0 26px;max-width:480px}
+.qt{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;background:#fff;border-radius:14px;padding:10px;max-width:560px;box-shadow:0 20px 50px #0005}
+.qt select,.qt input{border:0;background:#f1f4fa;border-radius:8px;padding:11px 10px;color:var(--ink);outline:0;min-width:0;font-size:14px}
+.qt .bt{padding:11px 16px}
+.qres{margin-top:12px;font-weight:600;min-height:26px;color:#ffd9b8}
+.map{width:100%;height:auto;filter:drop-shadow(0 20px 30px #0006)}
+.map .rt{stroke:#ff7a1a;stroke-width:2;fill:none;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.map .pt{fill:#fff;stroke:#ff7a1a;stroke-width:3}.map .pu{fill:#ff7a1a;opacity:.4;animation:pu 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{from{transform:scale(.6);opacity:.7}to{transform:scale(2.2);opacity:0}}
+.map text{fill:#d8e3f7;font:600 11px system-ui}
+.tr{animation:mv 7s linear infinite;offset-path:path("M70 150 C 130 120, 200 190, 270 150 S 400 90, 470 110");offset-rotate:0deg}
+@keyframes mv{from{offset-distance:0}to{offset-distance:100%}}
+.st{background:#fff;border-block:1px solid var(--line)}.st .w{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding-top:32px;padding-bottom:32px;gap:10px}
+.st b{display:block;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em;color:var(--b)}.st span{color:var(--mut);font-size:14px}
+section{padding:80px 0}
+.k{color:var(--o);font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em;line-height:1.12;margin:8px 0 12px}
+.sub{color:var(--mut);max-width:600px;margin-bottom:34px}
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.sc::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--o);transition:width .4s}
+.sc:hover{transform:translateY(-6px);box-shadow:0 22px 44px #0a3d9120}.sc:hover::before{width:100%}
+.sc .ic{font-size:34px;margin-bottom:10px}.sc h3{font-size:20px;margin-bottom:6px}.sc p{color:var(--mut);font-size:15px}
+.tk{background:var(--b);color:#fff;border-radius:22px;padding:34px;display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center}
+.tk h2{color:#fff;margin:0 0 8px}.tk p{color:#c9d6ee}
+.tk form{display:flex;gap:8px;margin-top:16px}.tk input{flex:1;min-width:0;border:0;border-radius:10px;padding:13px;font-size:15px;outline:0}
+.tl{list-style:none;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:22px 1fr;gap:14px;padding-bottom:16px;position:relative;opacity:.4}
+.tl li::before{content:"";position:absolute;left:10px;top:20px;bottom:-2px;width:2px;background:#ffffff33}.tl li:last-child::before{display:none}
+.tl i{width:22px;height:22px;border-radius:50%;background:#ffffff33;display:block;position:relative;z-index:1}
+.tl li.d{opacity:1}.tl li.d i{background:#36d399}.tl li.c{opacity:1}.tl li.c i{background:var(--o);box-shadow:0 0 0 5px #ff7a1a44}
+.tl b{display:block}.tl small{color:#a9bde0}
+.fl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.fl div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}.fl b{display:block;font-size:30px;color:var(--b)}.fl span{font-size:14px;color:var(--mut)}
+footer{background:var(--b2);color:#9fb3d8;padding:32px 0;font-size:14px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media (max-width:900px){.hero .w,.tk{grid-template-columns:minmax(0,1fr)}.tk{padding:22px}.tk form{flex-wrap:wrap}.tk input{min-width:0;width:100%}.sv{grid-template-columns:1fr}.st .w{grid-template-columns:1fr 1fr;row-gap:20px}.fl{grid-template-columns:1fr 1fr}.qt{grid-template-columns:1fr 1fr}.qt .bt{grid-column:1/-1}
+#mb{display:block}#mn{position:absolute;left:0;right:0;top:70px;background:#fff;flex-direction:column;align-items:flex-start;padding:18px 22px;display:none;border-bottom:1px solid var(--line)}#mn.open{display:flex}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span>📞 Talian 24 jam: 1-300-88-5678</span><span>Semakan jejak · Portal pelanggan · BM / EN</span></div></div>
+<header class="nv"><div class="w"><a class="lg" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0a3d91"/><path d="M8 26h16V14H8zM24 18h6l3 4v4H24z" fill="#fff"/><circle cx="14" cy="28" r="3" fill="#ff7a1a"/><circle cx="29" cy="28" r="3" fill="#ff7a1a"/></svg>Nusa Logistik</a><button id="mb" aria-label="Menu" aria-expanded="false">☰</button>
+<nav id="mn"><a href="#servis">Servis</a><a href="#jejak">Jejak</a><a href="#armada">Armada</a><a class="bt" href="#sebut">Dapatkan sebut harga</a></nav></div></header>
+
+<section class="hero" style="padding:0"><div class="w"><div class="rv"><h1>Barang sampai, <span>tepat pada janji.</span></h1><p>Pengangkutan darat, laut dan udara, gudang serta kastam — satu pembekal untuk seluruh rantaian bekalan anda di Malaysia dan ASEAN.</p>
+<form class="qt" id="qf"><select id="qa"><option value="0">Dari: KL</option><option value="1">Dari: Johor Bahru</option><option value="2">Dari: Pulau Pinang</option></select><select id="qb"><option value="3">Ke: Kuching</option><option value="1">Ke: Johor Bahru</option><option value="4">Ke: Singapura</option><option value="2">Ke: Pulau Pinang</option></select><input id="qw" type="number" min="1" value="500" aria-label="Berat kg" placeholder="kg"><button class="bt" type="submit">Anggar</button></form><div class="qres" id="qr" aria-live="polite"></div></div>
+<svg class="map rv" viewBox="0 0 540 260" aria-label="Peta rangkaian"><g class="net"><path class="rt" d="M70 150 C 130 120, 200 190, 270 150 S 400 90, 470 110"/><path class="rt" d="M270 150 C 300 210, 360 220, 410 200"/><path class="rt" d="M270 150 C 250 90, 220 60, 190 50"/></g><g><circle class="pu" cx="70" cy="150" r="9"/><circle class="pt" cx="70" cy="150" r="7"/><text x="48" y="178">Pulau Pinang</text><circle class="pu" cx="270" cy="150" r="9"/><circle class="pt" cx="270" cy="150" r="7"/><text x="246" y="176">Kuala Lumpur</text><circle class="pt" cx="470" cy="110" r="7"/><text x="440" y="136">Kuching</text><circle class="pt" cx="410" cy="200" r="7"/><text x="372" y="228">Johor Bahru</text><circle class="pt" cx="190" cy="50" r="7"/><text x="160" y="38">Gerbang utara</text></g><g class="tr"><rect x="-12" y="-8" width="24" height="14" rx="3" fill="#ff7a1a"/></g></svg></div></section>
+<div class="st"><div class="w"><div><b data-n="1200" data-s="+">0</b><span>Armada kenderaan</span></div><div><b data-n="38">0</b><span>Gudang &amp; hab</span></div><div><b data-n="99.2" data-d="1" data-s="%">0</b><span>Penghantaran tepat masa</span></div><div><b data-n="15" data-s="j">0</b><span>Bungkusan setahun</span></div></div></div>
+
+<section id="servis"><div class="w"><span class="k">Servis</span><h2 class="rv">Satu pembekal, semua mod</h2><p class="sub rv">Pilih servis berasingan atau pakej hujung ke hujung.</p>
+<div class="sv"><div class="sc rv"><div class="ic">🚚</div><h3>Pengangkutan darat</h3><p>FTL, LTL dan trak sejuk beku merentas Semenanjung dan Sabah-Sarawak.</p></div><div class="sc rv"><div class="ic">🚢</div><h3>Kargo laut &amp; udara</h3><p>FCL/LCL, penghantaran ekspres dan perkhidmatan kastam dalaman.</p></div><div class="sc rv"><div class="ic">🏬</div><h3>Gudang &amp; e-dagang</h3><p>Simpanan, pick &amp; pack, pemulangan dan integrasi dengan platform jualan.</p></div></div></div></section>
+
+<section id="jejak" style="padding-top:0"><div class="w"><div class="tk rv"><div><h2>Jejak penghantaran</h2><p>Masukkan nombor rujukan. Cuba <b>NL2026</b> (dalam perjalanan) atau <b>NL1000</b> (selesai).</p><form id="tf"><input id="tn" placeholder="cth. NL2026" aria-label="Nombor jejak" value="NL2026"><button class="bt" type="submit">Jejak</button></form></div>
+<ul class="tl" id="tl"></ul></div></div></section>
+
+<section id="armada" style="background:#fff;border-block:1px solid var(--line)"><div class="w"><span class="k">Armada</span><h2 class="rv">Kenderaan yang kena dengan muatan anda</h2><div class="fl rv"><div><b>🚐 1 tan</b><span>Van pintu</span></div><div><b>🚚 5 tan</b><span>Lori kotak</span></div><div><b>❄️ 10 tan</b><span>Trak sejuk beku</span></div><div><b>🚛 24 tan</b><span>Treler 40 kaki</span></div></div></div></section>
+
+<section id="sebut" style="text-align:center"><div class="w rv"><h2>Perlukan sebut harga tetap?</h2><p class="sub" style="margin:0 auto 22px">Pasukan jualan kami balas dalam 4 jam bekerja dengan kadar dan masa transit.</p><a class="bt b" href="mailto:sales@nusalogistik.example">sales@nusalogistik.example</a></div></section>
+<footer><div class="w"><span>© 2026 Nusa Logistik Sdn Bhd (jenama rekaan)</span><span>Lesen pengangkutan contoh · ISO 9001</span></div></footer>
+<script>
+var rvs=document.querySelectorAll('.rv');if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rvs.forEach(function(e,i){e.style.transitionDelay=(i%4)*60+'ms';io.observe(e)})}else rvs.forEach(function(e){e.classList.add('in')});
+function cnt(el){var t=+el.dataset.n,d=+el.dataset.d||0,s=el.dataset.s||'',p=el.dataset.p||'',t0=performance.now(),D=1400;(function f(n){var k=Math.min(1,(n-t0)/D),v=t*(1-Math.pow(1-k,3));el.textContent=p+(d?v.toFixed(d):Math.round(v).toLocaleString('en-US'))+s;if(k<1)requestAnimationFrame(f)})(t0)}var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cnt(e.target);co.unobserve(e.target)}})},{threshold:.5});document.querySelectorAll('[data-n]').forEach(function(e){co.observe(e)});
+var mb=document.getElementById('mb'),mn=document.getElementById('mn');if(mb&&mn){mb.addEventListener('click',function(){var o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o)});mn.addEventListener('click',function(e){if(e.target.tagName==='A'){mn.classList.remove('open');mb.setAttribute('aria-expanded',false)}})}
+var D=[[0,1,2,3,4],[0,2.2,1,3.5,4.3],[2,3,0.8,4.1,3.2]];
+var base={'0-3':1380,'0-1':420,'0-4':560,'0-2':380,'1-0':420,'1-3':1500,'1-4':260,'1-2':640,'2-0':380,'2-3':1620,'2-4':700,'2-1':640};
+document.getElementById('qf').addEventListener('submit',function(e){e.preventDefault();var a=document.getElementById('qa').value,b=document.getElementById('qb').value,w=Math.max(1,+document.getElementById('qw').value||1),r=document.getElementById('qr');
+var k=a+'-'+b;if(a===b||!base[k]){r.textContent='Pilih destinasi yang berbeza.';return}var km=base[k],p=Math.round(60+km*0.55+w*0.32),d=Math.max(1,Math.round(km/450)+(b==='3'?2:0));r.textContent='Anggaran RM '+p.toLocaleString('en-US')+' · '+d+' hari bekerja · '+km+' km';});
+var S=[['Pesanan diterima','Kuala Lumpur · 3 Dis, 09:12'],['Barang diambil','Hab Shah Alam · 3 Dis, 14:40'],['Dalam transit','Lebuh raya utara · 4 Dis, 06:05'],['Tiba di hab destinasi','Pulau Pinang · menunggu'],['Diserahkan kepada penerima','—']];
+function jejak(n){n=n.trim().toUpperCase();var ul=document.getElementById('tl'),cur=n==='NL1000'?5:n==='NL2026'?2:-1;
+ul.innerHTML=cur<0?'<li class="c"><i></i><div><b>Nombor tidak dijumpai</b><small>Semak semula nombor rujukan anda.</small></div></li>':S.map(function(s,i){return'<li class="'+(i<cur||cur===5?'d':i===cur?'c':'')+'"><i></i><div><b>'+s[0]+'</b><small>'+s[1]+'</small></div></li>'}).join('')}
+document.getElementById('tf').addEventListener('submit',function(e){e.preventDefault();jejak(document.getElementById('tn').value)});jejak('NL2026');
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>korp-logistik.html</b> · satu fail (HTML + CSS + JS) · <b>14 KB</b> · <b>3</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Trak ikut laluan (offset-path)</li><li>Titik peta berdenyut</li><li>Garis masa jejak</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Anggaran harga ikut berat &amp; zon</li><li>Jejak bungkusan (NL2026 / NL1000)</li><li>Menu mobile</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">offset-path</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">IntersectionObserver</span><span class="">requestAnimationFrame</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>timeline</td><td><code>border-l-2 pl-4 space-y-4</code></td><td><code>.list-group + garis CSS sendiri</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/korp-logistik.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="korp-logistik">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

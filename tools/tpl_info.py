@@ -54,6 +54,9 @@ M = {
 'app-landing': ('Ringan', ['Telefon terapung + cahaya', 'Skrin aplikasi bertukar (slide)', 'Bar kemajuan ciri', 'CTA conic berputar', 'Teks gradient'], ['Ciri dipaut ke skrin telefon', 'Autoplay 4 saat', 'Testimoni scroll-snap', 'FAQ <details>'], ['navbar', 'grid', 'card', 'carousel', 'accordion', 'button']),
 'admin-kedai': ('Ringan', ['Carta garisan dilukis + kawasan pudar', 'Tooltip carta', 'KPI count-up', 'Laci butiran pesanan', 'Mod gelap'], ['Tapis status + carian', 'Susun lajur (sort)', 'Penomboran (pagination)', 'Laci pesanan + kemas kini status', 'Tema gelap (localStorage)', 'Menu sisi mudah alih'], ['sidebar', 'grid', 'card', 'table', 'badge', 'offcanvas', 'select', 'progress']),
 }
+sys_path_fix = __import__('sys').path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tpl_meta2 import M2
+M.update(M2)
 
 # Padanan komponen → Tailwind / Bootstrap 5
 EQ = {
@@ -77,6 +80,10 @@ EQ = {
 'select': ('rounded-lg border px-3 py-2', '.form-select'),
 'list': ('space-y-3 divide-y', '.list-group'),
 'sticky': ('sticky top-0', '.sticky-top'),
+'dialog': ('<dialog> + backdrop:bg-black/60', '.modal + data-bs-toggle="modal"'),
+'timeline': ('border-l-2 pl-4 space-y-4', '.list-group + garis CSS sendiri'),
+'search': ('border rounded-lg px-3 py-2', '.input-group'),
+'chart': ('SVG / canvas (tiada kelas khas)', 'SVG / canvas (tiada kelas khas)'),
 }
 
 # Teknik yang dikesan automatik dari kod sumber

@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 45,
+ "jumlah": 90,
  "templat": [
   {
    "fail": "dashboard-cerah",
@@ -994,6 +994,996 @@
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/homestay.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/homestay.jpg",
    "kit_php": "php-kit/homestay/"
+  },
+  {
+   "fail": "korp-konsultan",
+   "nama": "Arkana Konsultan — Firma perunding",
+   "kategori": "Profesional & Korporat",
+   "gaya": "Navy + teal, bersih",
+   "penerangan": "Laman firma perunding: servis, statistik, proses bergaris masa, kajian kes dan borang hubungi.",
+   "ciri": [
+    "Count-up",
+    "Garis masa proses",
+    "Kajian kes",
+    "Borang hubungi"
+   ],
+   "warna": [
+    "#f4f7fb",
+    "#0e7c86",
+    "#10223f",
+    "#e8b84a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/korp-konsultan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/korp-konsultan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/korp-konsultan.jpg"
+  },
+  {
+   "fail": "korp-pembinaan",
+   "nama": "Binaan Teguh — Kontraktor pembinaan",
+   "kategori": "Profesional & Korporat",
+   "gaya": "Hitam + kuning industri",
+   "penerangan": "Laman kontraktor dengan lakaran kren SVG, penapis projek dan borang RFQ dengan julat bajet.",
+   "ciri": [
+    "Kren SVG",
+    "Tapis projek",
+    "Borang RFQ",
+    "Julat bajet"
+   ],
+   "warna": [
+    "#141414",
+    "#f5c400",
+    "#ffffff",
+    "#2b2b2b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/korp-pembinaan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/korp-pembinaan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/korp-pembinaan.jpg"
+  },
+  {
+   "fail": "korp-kewangan",
+   "nama": "Amanah Kapital — Perkhidmatan kewangan",
+   "kategori": "Profesional & Korporat",
+   "gaya": "Hijau + emas, serif",
+   "penerangan": "Laman kewangan dengan kalkulator simpanan, carta SVG, FAQ dan nada tenang yang dipercayai.",
+   "ciri": [
+    "Kalkulator simpanan",
+    "Carta SVG",
+    "FAQ",
+    "Serif elegan"
+   ],
+   "warna": [
+    "#f6f3ea",
+    "#1f5d45",
+    "#c9a24b",
+    "#16241d"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/korp-kewangan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/korp-kewangan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/korp-kewangan.jpg"
+  },
+  {
+   "fail": "korp-logistik",
+   "nama": "Nusa Logistik — Syarikat logistik",
+   "kategori": "Profesional & Korporat",
+   "gaya": "Biru + oren, dinamik",
+   "penerangan": "Laman logistik dengan peta laluan SVG, trak ikut laluan, anggaran harga dan jejak bungkusan.",
+   "ciri": [
+    "Peta laluan SVG",
+    "Trak offset-path",
+    "Anggar harga",
+    "Jejak bungkusan"
+   ],
+   "warna": [
+    "#eef4ff",
+    "#1d4ed8",
+    "#f97316",
+    "#0f1d3a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/korp-logistik.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/korp-logistik.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/korp-logistik.jpg"
+  },
+  {
+   "fail": "korp-tahunan",
+   "nama": "Meranti Holdings — Laporan tahunan",
+   "kategori": "Profesional & Korporat",
+   "gaya": "Editorial, kertas + hijau tua",
+   "penerangan": "Laporan tahunan interaktif: carta bar, garis masa, lembaga pengarah, ESG dan cetak ke PDF.",
+   "ciri": [
+    "Carta bar",
+    "Garis masa",
+    "ESG",
+    "Cetak PDF"
+   ],
+   "warna": [
+    "#faf8f3",
+    "#1b4d3e",
+    "#b8862b",
+    "#1d1d1b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/korp-tahunan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/korp-tahunan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/korp-tahunan.jpg"
+  },
+  {
+   "fail": "gov-portal",
+   "nama": "Jabatan Perkhidmatan Rakyat — Portal",
+   "kategori": "Kerajaan & Agensi",
+   "gaya": "Kontras tinggi, biru agensi",
+   "penerangan": "Portal agensi rekaan: saiz teks A−/A/A+, BM/EN, carian dengan cadangan dan perkhidmatan pantas.",
+   "ciri": [
+    "A−/A/A+",
+    "BM / EN",
+    "Carian cadangan",
+    "Banner templat"
+   ],
+   "warna": [
+    "#f3f6fb",
+    "#0b3a78",
+    "#c8102e",
+    "#ffffff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/gov-portal.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/gov-portal.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/gov-portal.jpg"
+  },
+  {
+   "fail": "gov-pbt",
+   "nama": "Majlis Perbandaran Contoh — PBT",
+   "kategori": "Kerajaan & Agensi",
+   "gaya": "Hijau tenang, rasmi",
+   "penerangan": "Laman PBT rekaan: semak bil cukai (TK-1001/TK-2002), jadual kutipan sampah dan aduan pantas.",
+   "ciri": [
+    "Semak bil",
+    "Jadual sampah",
+    "Aduan pantas",
+    "Banner templat"
+   ],
+   "warna": [
+    "#f1f7f2",
+    "#1d6b43",
+    "#e0a526",
+    "#12261b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/gov-pbt.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/gov-pbt.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/gov-pbt.jpg"
+  },
+  {
+   "fail": "gov-aduan",
+   "nama": "SuaraRakyat — Portal aduan awam",
+   "kategori": "Kerajaan & Agensi",
+   "gaya": "Biru muda, mesra",
+   "penerangan": "Borang aduan 3 langkah dengan nombor rujukan, jejak status dan statistik donut.",
+   "ciri": [
+    "Borang 3 langkah",
+    "No. rujukan",
+    "Jejak aduan",
+    "Donut statistik"
+   ],
+   "warna": [
+    "#eef5ff",
+    "#1f5fbf",
+    "#f59e0b",
+    "#10223f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/gov-aduan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/gov-aduan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/gov-aduan.jpg"
+  },
+  {
+   "fail": "gov-kementerian",
+   "nama": "Kementerian Pembangunan Digital — Kementerian",
+   "kategori": "Kerajaan & Agensi",
+   "gaya": "Navy + emas, rasmi",
+   "penerangan": "Laman kementerian rekaan: mega-menu, slider auto, berita bertab dan direktori kakitangan.",
+   "ciri": [
+    "Mega-menu",
+    "Slider auto",
+    "Berita bertab",
+    "Direktori"
+   ],
+   "warna": [
+    "#f4f6fa",
+    "#14284b",
+    "#c9a227",
+    "#ffffff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/gov-kementerian.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/gov-kementerian.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/gov-kementerian.jpg"
+  },
+  {
+   "fail": "gov-semakan",
+   "nama": "SemakSah — Semakan sijil / permit",
+   "kategori": "Kerajaan & Agensi",
+   "gaya": "Putih bersih, hijau sahih",
+   "penerangan": "Semak keaslian sijil atau permit (PMT-2026-0001, SJL-2024-0457) dengan QR contoh dan log semakan.",
+   "ciri": [
+    "Semak keaslian",
+    "QR contoh",
+    "Log semakan",
+    "Banner templat"
+   ],
+   "warna": [
+    "#f3f8f5",
+    "#1b7f4f",
+    "#c0392b",
+    "#10261b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/gov-semakan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/gov-semakan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/gov-semakan.jpg"
+  },
+  {
+   "fail": "lancar-produk",
+   "nama": "Halo Pods 2 — Pelancaran produk",
+   "kategori": "Pelancaran",
+   "gaya": "Gelap, ungu + cyan",
+   "penerangan": "Halaman pelancaran produk dengan countdown, ciri utama dan borang pra-tempahan.",
+   "ciri": [
+    "Countdown",
+    "Pra-tempahan",
+    "Ciri produk",
+    "Gelap"
+   ],
+   "warna": [
+    "#0b0b14",
+    "#7c5cff",
+    "#22d3ee",
+    "#ffffff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/lancar-produk.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/lancar-produk.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/lancar-produk.jpg"
+  },
+  {
+   "fail": "lancar-app",
+   "nama": "Tugasku — Pelancaran app (beta)",
+   "kategori": "Pelancaran",
+   "gaya": "Terang, hijau segar",
+   "penerangan": "Senarai menunggu beta dengan sistem rujukan, kedudukan giliran dan pautan jemputan.",
+   "ciri": [
+    "Waitlist",
+    "Kod rujukan",
+    "Kedudukan giliran",
+    "Pratonton app"
+   ],
+   "warna": [
+    "#f3fbf6",
+    "#16a34a",
+    "#0f172a",
+    "#fde68a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/lancar-app.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/lancar-app.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/lancar-app.jpg"
+  },
+  {
+   "fail": "lancar-kedai",
+   "nama": "Kopi Kita — Pembukaan kedai",
+   "kategori": "Pelancaran",
+   "gaya": "Coklat hangat + krim",
+   "penerangan": "Pembukaan besar kedai kopi: kod promosi, roda bertuah, peta SVG dan countdown.",
+   "ciri": [
+    "Countdown",
+    "Roda bertuah",
+    "Kod promosi",
+    "Peta SVG"
+   ],
+   "warna": [
+    "#f7efe3",
+    "#8a4b2a",
+    "#e6a23c",
+    "#2a1a10"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/lancar-kedai.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/lancar-kedai.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/lancar-kedai.jpg"
+  },
+  {
+   "fail": "lancar-buku",
+   "nama": "Senyap yang Lantang — Pelancaran buku",
+   "kategori": "Pelancaran",
+   "gaya": "Editorial, krim + hitam",
+   "penerangan": "Pelancaran buku dengan kulit 3D CSS, bab contoh, edisi dan bar kemajuan pra-jualan.",
+   "ciri": [
+    "Buku 3D CSS",
+    "Bab contoh",
+    "Edisi",
+    "Bar kemajuan"
+   ],
+   "warna": [
+    "#f6f1e8",
+    "#1c1c1c",
+    "#b4442b",
+    "#fffaf0"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/lancar-buku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/lancar-buku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/lancar-buku.jpg"
+  },
+  {
+   "fail": "lancar-kempen",
+   "nama": "Lenggok — Kempen dana ramai",
+   "kategori": "Pelancaran",
+   "gaya": "Merah jambu + krim",
+   "penerangan": "Kempen dana ramai dengan bar dana, peringkat ganjaran dan ticker penyokong.",
+   "ciri": [
+    "Bar dana",
+    "Ganjaran",
+    "Ticker penyokong",
+    "Kongsi"
+   ],
+   "warna": [
+    "#fff4f1",
+    "#e11d48",
+    "#1f2937",
+    "#fcd34d"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/lancar-kempen.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/lancar-kempen.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/lancar-kempen.jpg"
+  },
+  {
+   "fail": "sis-pos",
+   "nama": "KedaiPOS — Sistem POS kaunter",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "POS terang, biru",
+   "penerangan": "POS kedai makan: grid produk, troli, diskaun, SST 6%, bayaran tunai/QR/kad, resit cetak dan sejarah.",
+   "ciri": [
+    "Troli + diskaun",
+    "SST 6%",
+    "Resit cetak",
+    "Sejarah jualan"
+   ],
+   "warna": [
+    "#f4f6fb",
+    "#2563eb",
+    "#16a34a",
+    "#111827"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-pos.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-pos.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-pos.jpg"
+  },
+  {
+   "fail": "sis-inventori",
+   "nama": "StokKu — Sistem inventori",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Sidebar gelap + krim, oren",
+   "penerangan": "Pengurusan stok: KPI, jadual cari/susun/halaman, +/− stok, tambah/edit, log pergerakan dan eksport CSV.",
+   "ciri": [
+    "Jadual boleh susun",
+    "Stok rendah",
+    "Log pergerakan",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f7f3ea",
+    "#e8651a",
+    "#2b2018",
+    "#16a34a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-inventori.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-inventori.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-inventori.jpg"
+  },
+  {
+   "fail": "sis-hr",
+   "nama": "PekerjaKu — Sistem HR",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Ungu lembut, kad",
+   "penerangan": "HR ringkas: daftar masuk/keluar, kalendar kehadiran, mohon cuti, kelulusan HR dan slip gaji cetak.",
+   "ciri": [
+    "Daftar masuk",
+    "Kalendar kehadiran",
+    "Mohon & lulus cuti",
+    "Slip gaji"
+   ],
+   "warna": [
+    "#f3f5fb",
+    "#5b5bd6",
+    "#1e9e63",
+    "#1a2036"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-hr.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-hr.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-hr.jpg"
+  },
+  {
+   "fail": "sis-tiket",
+   "nama": "BantuanDesk — Sistem tiket sokongan",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Teal + navy, tiga lajur",
+   "penerangan": "Helpdesk: senarai tiket, tapisan, urutan mesej, balasan pantas, ubah status dan tiket baharu.",
+   "ciri": [
+    "Tiga lajur",
+    "Balasan pantas",
+    "Status & keutamaan",
+    "Mudah alih"
+   ],
+   "warna": [
+    "#f6f7fb",
+    "#0f8b8d",
+    "#10213a",
+    "#e8a317"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-tiket.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-tiket.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-tiket.jpg"
+  },
+  {
+   "fail": "sis-crm",
+   "nama": "PelangganPro — CRM & saluran jualan",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Krim + jingga, senarai-butiran",
+   "penerangan": "CRM: peringkat saluran, senarai prospek, butiran dengan garis masa, nota dan tukar peringkat.",
+   "ciri": [
+    "Saluran 5 peringkat",
+    "Garis masa",
+    "Nota & log",
+    "Prospek baharu"
+   ],
+   "warna": [
+    "#f5f4f0",
+    "#c2571a",
+    "#2c8a5a",
+    "#1d1b16"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-crm.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-crm.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-crm.jpg"
+  },
+  {
+   "fail": "dok-sebutharga",
+   "nama": "Sebut Harga / Invois A4",
+   "kategori": "Dokumen Cetak",
+   "gaya": "Biru bersih, A4",
+   "penerangan": "Dokumen A4 boleh edit: barisan item, kira subjumlah/SST, jumlah dan cetak PDF.",
+   "ciri": [
+    "Boleh edit terus",
+    "Kira SST",
+    "A4 cetak",
+    "3 jenis dokumen"
+   ],
+   "warna": [
+    "#ffffff",
+    "#1f4fd8",
+    "#1b2133",
+    "#dde2ee"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dok-sebutharga.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dok-sebutharga.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dok-sebutharga.jpg"
+  },
+  {
+   "fail": "dok-surat",
+   "nama": "Surat Rasmi & Tawaran Kerja",
+   "kategori": "Dokumen Cetak",
+   "gaya": "Serif, hijau tua",
+   "penerangan": "Tiga surat sedia guna (tawaran kerja, surat rasmi, pengesahan) dengan kepala surat dan cetak A4.",
+   "ciri": [
+    "3 jenis surat",
+    "Kepala surat",
+    "Boleh edit",
+    "A4 cetak"
+   ],
+   "warna": [
+    "#ffffff",
+    "#14532d",
+    "#1c1f1d",
+    "#d9ded9"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dok-surat.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dok-surat.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dok-surat.jpg"
+  },
+  {
+   "fail": "dok-sijil",
+   "nama": "Sijil Penghargaan & Penyertaan",
+   "kategori": "Dokumen Cetak",
+   "gaya": "Emas klasik / gelap / moden",
+   "penerangan": "Sijil landskap A4 dengan tiga gaya, nama boleh diedit dan cetak terus.",
+   "ciri": [
+    "3 gaya",
+    "Boleh edit",
+    "A4 landskap",
+    "Meterai"
+   ],
+   "warna": [
+    "#fffdf6",
+    "#b88a2e",
+    "#14243f",
+    "#0e8f7f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dok-sijil.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dok-sijil.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dok-sijil.jpg"
+  },
+  {
+   "fail": "dok-resit",
+   "nama": "Resit Termal 80mm & Slip Penghantaran",
+   "kategori": "Dokumen Cetak",
+   "gaya": "Monospace, kertas termal",
+   "penerangan": "Resit kertas termal 80mm dengan QR contoh, serta slip penghantaran 100mm — sedia cetak.",
+   "ciri": [
+    "Resit 80mm",
+    "QR SVG contoh",
+    "Slip penghantaran",
+    "Cetak"
+   ],
+   "warna": [
+    "#ffffff",
+    "#111111",
+    "#e5532d",
+    "#e9ebef"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dok-resit.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dok-resit.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dok-resit.jpg"
+  },
+  {
+   "fail": "dok-kadnama",
+   "nama": "Kad Nama & Tag Nama",
+   "kategori": "Dokumen Cetak",
+   "gaya": "4 gaya + tag acara",
+   "penerangan": "Helaian kad nama (10 kad) dan tag nama acara, isi sekali — semua kad dikemas kini.",
+   "ciri": [
+    "4 gaya",
+    "Isi sekali",
+    "Helaian A4",
+    "Tag acara"
+   ],
+   "warna": [
+    "#ffffff",
+    "#7c3aed",
+    "#14213d",
+    "#0e8f7f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dok-kadnama.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dok-kadnama.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dok-kadnama.jpg"
+  },
+  {
+   "fail": "poster-jualan",
+   "nama": "Poster Jualan 1:1",
+   "kategori": "Poster & Media Sosial",
+   "gaya": "Merah berani, 1080×1080",
+   "penerangan": "Poster jualan segi empat sama (tanpa harga) dengan warna tema dan muat turun PNG/SVG.",
+   "ciri": [
+    "Warna tema",
+    "PNG & SVG",
+    "Tanpa harga",
+    "1080×1080"
+   ],
+   "warna": [
+    "#fff8ee",
+    "#e5322d",
+    "#1a1a1a",
+    "#ffffff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/poster-jualan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/poster-jualan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/poster-jualan.jpg"
+  },
+  {
+   "fail": "poster-acara",
+   "nama": "Poster Acara A4",
+   "kategori": "Poster & Media Sosial",
+   "gaya": "Gelap, indigo",
+   "penerangan": "Poster acara A4: jenis, tajuk, tarikh, masa, lokasi dan pautan daftar.",
+   "ciri": [
+    "Warna tema",
+    "PNG & SVG",
+    "Kad maklumat",
+    "A4"
+   ],
+   "warna": [
+    "#0f1224",
+    "#4f46e5",
+    "#ffffff",
+    "#cfd3ea"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/poster-acara.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/poster-acara.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/poster-acara.jpg"
+  },
+  {
+   "fail": "poster-ucapan",
+   "nama": "Poster Ucapan Story 9:16",
+   "kategori": "Poster & Media Sosial",
+   "gaya": "Gradien malam + bulan sabit",
+   "penerangan": "Poster ucapan sambutan untuk story (1080×1920), lima pilihan warna.",
+   "ciri": [
+    "Story 9:16",
+    "5 warna",
+    "PNG & SVG",
+    "Serif"
+   ],
+   "warna": [
+    "#0e8f7f",
+    "#0b1220",
+    "#ffffff",
+    "#be185d"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/poster-ucapan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/poster-ucapan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/poster-ucapan.jpg"
+  },
+  {
+   "fail": "poster-hiring",
+   "nama": "Poster Pengambilan Kerja 4:5",
+   "kategori": "Poster & Media Sosial",
+   "gaya": "Biru + gelombang",
+   "penerangan": "Poster iklan jawatan kosong: jawatan, syarat bertanda semak, cara memohon.",
+   "ciri": [
+    "3 syarat",
+    "Cara memohon",
+    "PNG & SVG",
+    "4:5"
+   ],
+   "warna": [
+    "#f4f6fb",
+    "#2563eb",
+    "#1a2238",
+    "#ffffff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/poster-hiring.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/poster-hiring.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/poster-hiring.jpg"
+  },
+  {
+   "fail": "poster-petikan",
+   "nama": "Poster Kata-kata 1:1",
+   "kategori": "Poster & Media Sosial",
+   "gaya": "Gelap + garis emas",
+   "penerangan": "Poster petikan / kata-kata dengan tanda petik besar, penulis dan akaun jenama.",
+   "ciri": [
+    "Petikan 3 baris",
+    "4 warna",
+    "PNG & SVG",
+    "1:1"
+   ],
+   "warna": [
+    "#14182b",
+    "#f5b942",
+    "#ffffff",
+    "#34d399"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/poster-petikan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/poster-petikan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/poster-petikan.jpg"
+  },
+  {
+   "fail": "slaid-pitch",
+   "nama": "Pitch Deck Pelabur (8 slaid)",
+   "kategori": "Pembentangan",
+   "gaya": "Gelap, hijau mint",
+   "penerangan": "Pitch deck benih: masalah, penyelesaian, pasaran, daya tarikan, model, pasukan dan permintaan.",
+   "ciri": [
+    "8 slaid",
+    "Navigasi papan kekunci",
+    "Skrin penuh",
+    "Cetak = 1 slaid sehelai"
+   ],
+   "warna": [
+    "#0b1020",
+    "#6ee7b7",
+    "#f1f5f9",
+    "#94a3b8"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/slaid-pitch.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/slaid-pitch.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/slaid-pitch.jpg"
+  },
+  {
+   "fail": "slaid-profil",
+   "nama": "Profil Syarikat (7 slaid)",
+   "kategori": "Pembentangan",
+   "gaya": "Putih + biru + emas",
+   "penerangan": "Profil syarikat: siapa kami, angka, perkhidmatan, perjalanan dan pelanggan.",
+   "ciri": [
+    "7 slaid",
+    "Garis masa",
+    "Statistik",
+    "Cetak PDF"
+   ],
+   "warna": [
+    "#ffffff",
+    "#0f4c81",
+    "#f59e0b",
+    "#17202e"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/slaid-profil.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/slaid-profil.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/slaid-profil.jpg"
+  },
+  {
+   "fail": "slaid-prestasi",
+   "nama": "Laporan Prestasi Suku Tahunan (6 slaid)",
+   "kategori": "Pembentangan",
+   "gaya": "Terang, biru KPI",
+   "penerangan": "Laporan prestasi: KPI, carta garis dilukis, sasaran vs sebenar, penilaian dan tindakan.",
+   "ciri": [
+    "KPI",
+    "Carta garis SVG",
+    "Jadual status",
+    "Cetak PDF"
+   ],
+   "warna": [
+    "#f4f6fb",
+    "#2563eb",
+    "#16a34a",
+    "#111827"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/slaid-prestasi.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/slaid-prestasi.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/slaid-prestasi.jpg"
+  },
+  {
+   "fail": "slaid-latihan",
+   "nama": "Modul Latihan & Kuiz (6 slaid)",
+   "kategori": "Pembentangan",
+   "gaya": "Krim + oren, mesra",
+   "penerangan": "Modul latihan dengan objektif, langkah, dua soalan kuiz interaktif dan ringkasan.",
+   "ciri": [
+    "Kuiz interaktif",
+    "Objektif",
+    "Ringkasan",
+    "Cetak PDF"
+   ],
+   "warna": [
+    "#fffaf0",
+    "#ea580c",
+    "#1e3a8a",
+    "#1f2937"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/slaid-latihan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/slaid-latihan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/slaid-latihan.jpg"
+  },
+  {
+   "fail": "slaid-cadangan",
+   "nama": "Cadangan Projek (8 slaid)",
+   "kategori": "Pembentangan",
+   "gaya": "Gelap, ungu + biru",
+   "penerangan": "Cadangan projek: latar, objektif, pendekatan, jadual Gantt, bajet dan risiko.",
+   "ciri": [
+    "Jadual Gantt",
+    "Bajet",
+    "Risiko",
+    "Cetak PDF"
+   ],
+   "warna": [
+    "#10151f",
+    "#a78bfa",
+    "#38bdf8",
+    "#f5f7fb"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/slaid-cadangan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/slaid-cadangan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/slaid-cadangan.jpg"
+  },
+  {
+   "fail": "emel-surat-berita",
+   "nama": "E-mel Surat Berita",
+   "kategori": "E-mel & Mesej",
+   "gaya": "Biru + oren",
+   "penerangan": "E-mel surat berita 600px berasaskan jadual: kepala, tiga item dan butang — salin HTML terus.",
+   "ciri": [
+    "600px",
+    "Salin HTML",
+    "Pratonton mobile",
+    "Boleh isi"
+   ],
+   "warna": [
+    "#f2f4f8",
+    "#0f4c81",
+    "#f59e0b",
+    "#333333"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/emel-surat-berita.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/emel-surat-berita.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/emel-surat-berita.jpg"
+  },
+  {
+   "fail": "emel-pelancaran",
+   "nama": "E-mel Pelancaran Produk",
+   "kategori": "E-mel & Mesej",
+   "gaya": "Gelap, indigo",
+   "penerangan": "E-mel pelancaran: hero gelap, tiga ciri ikon dan butang tindakan.",
+   "ciri": [
+    "600px",
+    "Salin HTML",
+    "Pratonton mobile",
+    "Hero gelap"
+   ],
+   "warna": [
+    "#1e1b4b",
+    "#4338ca",
+    "#c7d2fe",
+    "#ffffff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/emel-pelancaran.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/emel-pelancaran.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/emel-pelancaran.jpg"
+  },
+  {
+   "fail": "emel-transaksi",
+   "nama": "E-mel Pengesahan Pesanan",
+   "kategori": "E-mel & Mesej",
+   "gaya": "Putih bersih, hijau",
+   "penerangan": "E-mel transaksi: pengesahan pesanan, senarai item, jumlah dan butang jejak.",
+   "ciri": [
+    "600px",
+    "Salin HTML",
+    "Jadual item",
+    "Boleh isi"
+   ],
+   "warna": [
+    "#f2f4f8",
+    "#0e8f7f",
+    "#222222",
+    "#f6f8fb"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/emel-transaksi.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/emel-transaksi.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/emel-transaksi.jpg"
+  },
+  {
+   "fail": "emel-jemputan",
+   "nama": "E-mel Jemputan Acara",
+   "kategori": "E-mel & Mesej",
+   "gaya": "Merah jambu lembut",
+   "penerangan": "E-mel jemputan acara: tajuk, maklumat tarikh/masa/lokasi dan butang RSVP.",
+   "ciri": [
+    "600px",
+    "Salin HTML",
+    "Butang RSVP",
+    "Boleh isi"
+   ],
+   "warna": [
+    "#fdf2f8",
+    "#be185d",
+    "#831843",
+    "#ffffff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/emel-jemputan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/emel-jemputan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/emel-jemputan.jpg"
+  },
+  {
+   "fail": "emel-whatsapp",
+   "nama": "Mesej WhatsApp Sedia Guna",
+   "kategori": "E-mel & Mesej",
+   "gaya": "Hijau WhatsApp",
+   "penerangan": "Lapan templat mesej (sambutan, pesanan, bayaran, susulan) dengan pembolehubah dan pautan wa.me.",
+   "ciri": [
+    "8 mesej",
+    "Pembolehubah",
+    "Buka WhatsApp",
+    "Salin"
+   ],
+   "warna": [
+    "#efeae2",
+    "#128c7e",
+    "#d9fdd3",
+    "#075e54"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/emel-whatsapp.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/emel-whatsapp.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/emel-whatsapp.jpg"
+  },
+  {
+   "fail": "alat-claudemd",
+   "nama": "Penjana CLAUDE.md",
+   "kategori": "Alat Pembina (Claude)",
+   "gaya": "Gelap, kod",
+   "penerangan": "Isi maklumat projek dan jana fail CLAUDE.md siap untuk Claude semak semula tanpa baca seluruh chat.",
+   "ciri": [
+    "Jana CLAUDE.md",
+    "Salin / muat turun",
+    "Struktur fail",
+    "Peraturan kerja"
+   ],
+   "warna": [
+    "#0f1419",
+    "#38bdf8",
+    "#161d27",
+    "#e6edf3"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-claudemd.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-claudemd.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-claudemd.jpg"
+  },
+  {
+   "fail": "alat-brief",
+   "nama": "Brief Projek untuk Claude",
+   "kategori": "Alat Pembina (Claude)",
+   "gaya": "Gelap, kod",
+   "penerangan": "Isi jenis, matlamat, fungsi dan had — dapat brief jelas untuk ditampal ke Claude.",
+   "ciri": [
+    "Brief berstruktur",
+    "Fungsi & larangan",
+    "Salin",
+    "Cara kerja"
+   ],
+   "warna": [
+    "#0f1419",
+    "#38bdf8",
+    "#161d27",
+    "#e6edf3"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-brief.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-brief.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-brief.jpg"
+  },
+  {
+   "fail": "alat-readme",
+   "nama": "Penjana README.md",
+   "kategori": "Alat Pembina (Claude)",
+   "gaya": "Gelap, kod",
+   "penerangan": "Jana README.md untuk repo GitHub: ciri, cara guna, demo, lesen dan pencipta.",
+   "ciri": [
+    "Jana README",
+    "Salin / muat turun",
+    "Lesen",
+    "Demo"
+   ],
+   "warna": [
+    "#0f1419",
+    "#38bdf8",
+    "#161d27",
+    "#e6edf3"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-readme.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-readme.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-readme.jpg"
+  },
+  {
+   "fail": "alat-prompt",
+   "nama": "Pustaka Prompt",
+   "kategori": "Alat Pembina (Claude)",
+   "gaya": "Gelap, kad",
+   "penerangan": "Pustaka prompt siap guna untuk bina, debug, kandungan dan belajar — cari dan salin.",
+   "ciri": [
+    "9 prompt",
+    "Tapis kategori",
+    "Carian",
+    "Salin"
+   ],
+   "warna": [
+    "#0f1419",
+    "#38bdf8",
+    "#161d27",
+    "#e6edf3"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-prompt.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-prompt.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-prompt.jpg"
+  },
+  {
+   "fail": "alat-senarai",
+   "nama": "Senarai Semak Sebelum Serah",
+   "kategori": "Alat Pembina (Claude)",
+   "gaya": "Gelap, senarai",
+   "penerangan": "Senarai semak 20 perkara (fungsi, paparan, kandungan, teknikal, serahan) dengan bar kemajuan.",
+   "ciri": [
+    "20 semakan",
+    "Bar kemajuan",
+    "Simpan automatik",
+    "Salin laporan"
+   ],
+   "warna": [
+    "#0f1419",
+    "#38bdf8",
+    "#34d399",
+    "#e6edf3"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-senarai.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-senarai.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-senarai.jpg"
   }
  ]
 }

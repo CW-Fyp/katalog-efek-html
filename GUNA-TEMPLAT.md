@@ -1,5 +1,7 @@
 # Guna Templat — Peraturan Output Akhir
 
+> Templat dokumen cetak, poster, slaid, e-mel dan alat (`dok-*`, `poster-*`, `slaid-*`, `emel-*`, `alat-*`) tertakluk peraturan yang sama: hasil akhir sebiji macam asal, tukar maklumat sahaja. Templat kerajaan (`gov-*`) ialah agensi rekaan — jangan guna sebagai laman rasmi sebenar.
+
 Fail ini untuk **AI (Claude atau lain-lain)** dan pembangun yang menerima pautan templat daripada pemilik katalog ini.
 
 > **Peraturan utama:** bila pengguna beri pautan templat (contoh `https://cw-fyp.github.io/katalog-efek-html/templates/homestay.html`),
