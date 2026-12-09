@@ -6,9 +6,10 @@ Dua kit + satu alat:
 |---|---|---|
 | `korporat/` | Laman syarikat 4 page, borang sebut harga | Tiada (simpan ke CSV) |
 | `restoran/` | Laman restoran, menu, **tempahan meja dengan had kapasiti**, **panel admin**, notifikasi e-mel/Telegram, semakan pemasangan | MySQL (PDO) |
+| `homestay/` | Laman tempahan homestay penuh (Teratak.my): carian, butiran, log masuk/daftar, Tempahan Saya, ulasan, portal admin (Chart.js), chatbot Mak Teh, PWA | MySQL (`homestay/database.sql`) |
 | `waktu-solat/` | Proksi + cache waktu solat JAKIM (untuk templat masjid) | Tiada (cache fail) |
 
-Muat turun: `korporat-php-kit.zip`, `restoran-php-kit.zip`, `waktu-solat-php.zip`.
+Muat turun: `korporat-php-kit.zip`, `restoran-php-kit.zip`, `homestay-php-kit.zip`, `waktu-solat-php.zip`.
 
 **Fail SQL rujukan** ada dalam folder [`sql/`](sql/) (jadual, data contoh, semua pertanyaan yang dipakai PHP). Ia tidak berjalan di GitHub Pages — salin ke phpMyAdmin di cPanel.
 
@@ -153,3 +154,18 @@ Diuji dengan `php -S` (PHP 8.3) menggunakan **SQLite** sebagai ganti MySQL (pemb
 # Alat: waktu-solat (proksi JAKIM)
 
 `waktu-solat/waktu-solat.php` — letak di folder sama dengan `masjid.html`. Templat masjid cuba API `api.waktusolat.app` terus dari pelayar; jika disekat (CORS/rangkaian), ia memanggil `waktu-solat.php?zon=SGR01` yang mengambil data dan menyimpan cache 7 hari dalam `cache/`. Lihat `waktu-solat/README.md`.
+
+---
+
+# Kit 3: Homestay (Teratak.my) — PHP + MySQL
+
+Projek penuh yang menjadi asal templat `templates/homestay.html`. Rupa sama; versi PHP menyimpan ke MySQL.
+
+**Pasang (XAMPP / cPanel):**
+1. Import `homestay/database.sql` (phpMyAdmin → Import). Ia mencipta pangkalan data `homestay_db` dengan 32 homestay, 22 pengguna, 517 tempahan, 152 ulasan. Di cPanel, buang baris `CREATE DATABASE`/`USE` dahulu dan pilih pangkalan data cPanel anda (nama berawalan akaun).
+2. Edit `config.php`: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `APP_PHONE`, `APP_WHATSAPP`.
+3. **Laluan folder:** kit dibina untuk `/homestaybookingsystem/`. Jika dipasang di laluan lain (cth akar domain `/`), tukar teks `/homestaybookingsystem/` dalam: `config.php` (`base_url`, `safe_next`), `sw.js` (`BASE`), `manifest.webmanifest`, `offline.html`, `.htaccess`, `assets/app.js`, `assets/chatbot.js`.
+4. Log masuk demo: pengguna `user@homestay.com` / `user123`, admin `admin@homestay.com` / `admin123` di `/admin/login.php`. **Tukar kata laluan admin sebelum guna sebenar.**
+
+Butiran chatbot: `homestay/docs/PANDUAN-CHATBOT.md`. Salinan SQL rujukan: `sql/homestay-database.sql`.
+Versi tanpa pelayan (semua fungsi, data dalam localStorage): `templates/homestay.html`.

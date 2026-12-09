@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luar talian · Teratak</title>
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="stylesheet" href="/homestaybookingsystem/assets/style.css?v=2">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; background: var(--emerald-900); color: #fff; text-align: center; padding: 24px; }
+    .box { max-width: 440px; }
+    .box img { margin: 0 auto 24px; border-radius: 22px; box-shadow: 0 20px 40px -10px rgba(0,0,0,.5); animation: float 3s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    h1 { font-size: 2.2rem; }
+    p { color: rgba(255,255,255,.75); margin-bottom: 26px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img src="/homestaybookingsystem/icons/icon-192.png" alt="" width="110" height="110">
+    <h1>Anda sedang <em>luar talian</em></h1>
+    <p>Tiada sambungan internet buat masa ini. Halaman yang pernah anda buka masih boleh dilihat. Cuba lagi bila talian kembali.</p>
+    <button class="btn btn-gold btn-lg" onclick="location.reload()">↻ Cuba lagi</button>
+  </div>
+</body>
+</html>

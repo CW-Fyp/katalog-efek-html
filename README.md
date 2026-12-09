@@ -50,7 +50,8 @@ templat.html      Galeri templat (thumbnail: templates/thumbs/)
 pustaka.html      Pustaka animasi (js/pustaka-data.js, js/pustaka.js, css/pustaka.css)
 templates/        45 templat website, satu fail setiap satu
 banding.html      Satu komponen 3 cara (js/banding-data.js, css/tw-banding.css)
-php-kit/          Kit PHP: korporat, restoran (MySQL + admin + notifikasi + semak.php), waktu-solat, sql/ (rujukan), demo-restoran.html + ZIP
+GUNA-TEMPLAT.md   Peraturan guna templat untuk projek sebenar (sebiji macam asal, maklumat sahaja berubah)
+php-kit/          Kit PHP: korporat, restoran (MySQL + admin + notifikasi + semak.php), homestay (laman penuh MySQL), waktu-solat, sql/ (rujukan), demo-restoran.html + ZIP
 vendor/bootstrap/ Bootstrap 5.3.3 (MIT) untuk pratonton offline
 tools/build-tw.mjs Bina css/tw-banding.css (Tailwind v4)
 tools/tpl_info.py Jana blok "Apa yang digunakan" dalam setiap templat

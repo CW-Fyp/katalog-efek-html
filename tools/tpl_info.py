@@ -49,7 +49,7 @@ M = {
 'kafe': ('Ringan', ['Wap cawan kopi', 'Biji kopi terapung', 'Status dibuka berdenyut', 'Dialog muncul (spring)', 'Toast'], ['Status buka/tutup ikut jam', 'Menu bertab', 'Pilihan minuman (<dialog>: saiz, suhu, gula)', 'Troli pesanan + jumlah', 'Waktu operasi (hari ini diserlah)'], ['navbar', 'tabs', 'card', 'modal', 'list', 'toast']),
 'tuisyen': ('Ringan', ['Papan hitam menaip (steps)', 'Statistik count-up', 'Bar keputusan tumbuh', 'Kad subjek dipilih (:has)'], ['Kalkulator yuran (subjek × tahap)', 'Diskaun pakej & adik-beradik', 'Jadual mingguan dijana', 'Borang kelas percubaan'], ['navbar', 'button-group', 'grid', 'card', 'table', 'progress', 'form']),
 'derma': ('Ringan', ['Titisan air (ilustrasi)', 'Bar sasaran berkilau', 'Jumlah count-up', 'Suapan penderma masuk', 'Hati berdenyut (terima kasih)'], ['Pilih jumlah / jumlah sendiri', 'Teks impak ikut jumlah', 'Derma tanpa nama', 'Kemas kini bar & penderma langsung (demo)', 'Salin pautan'], ['grid', 'card', 'progress', 'form', 'list', 'modal']),
-'homestay': ('Sederhana', ['Ken Burns latar hero (dijeda bila luar skrin)', 'Reveal on scroll berperingkat', 'Kad naik + zoom gambar', 'Kategori ikon berputar', 'Paparan butiran naik (dvIn)', 'Laci tempahan dari kanan', 'Chatbot: mesej muncul + titik menaip'], ['Data contoh JSON (32 homestay, 152 ulasan, tarikh ditempah) dari database.sql asal', 'Carian hero + penapis negeri/kategori/harga/susunan', 'Butiran ikut #h-ID (boleh kongsi pautan, butang Kembali/Esc)', 'Kiraan harga langsung + semak tarikh bertindih', 'Tempahan Saya (localStorage) + batal', 'Chatbot Mak Teh: soalan lazim + cari ikut lokasi/kategori/kemudahan/tetamu/bajet', 'Gambar Unsplash dengan sandaran emoji bila luar talian', 'Kaunter count-up'], ['navbar', 'hero', 'form', 'card', 'grid', 'modal', 'offcanvas', 'toast', 'gallery']),
+'homestay': ('Sederhana', ['Ken Burns latar hero (dijeda bila luar skrin)', 'Reveal on scroll berperingkat', 'Kad naik + zoom gambar', 'Kategori ikon berputar', 'Paparan penuh naik (dvIn)', 'Carta bar + garis SVG dan donut conic-gradient (admin)', 'Chatbot: mesej muncul + titik menaip'], ['Laman penuh satu fail: awam, butiran, log masuk/daftar, Tempahan Saya, ulasan, portal admin (5 halaman)', 'Data asal database.sql (32 homestay, 22 pengguna, 517 tempahan, 152 ulasan) disalin ke localStorage', 'Penghala #hash (#h-ID, #masuk, #daftar, #tempahan, #admin/...)', 'Semak tarikh bertindih (tempah & admin sahkan)', 'Admin: tapis/cari/halaman tempahan, tambah/edit/sorok/padam homestay, pengguna VIP, padam ulasan, set semula data', 'Chatbot Mak Teh: soalan lazim, cari ikut lokasi/kategori/kemudahan/tetamu/bajet/TARIKH kosong, nama homestay', 'Gambar Unsplash dengan sandaran emoji bila luar talian'], ['navbar', 'hero', 'form', 'card', 'grid', 'table', 'pagination', 'tabs', 'modal', 'sidebar', 'toast', 'gallery', 'badge']),
 'masjid': ('Ringan', ['Kubah SVG dilukis (stroke-dashoffset)', 'Corak Islamik (SVG)', 'Waktu solat seterusnya diserlah', 'Bar tabung tumbuh'], ['Waktu solat JAKIM sebenar ikut zon (fetch api.waktusolat.app → proksi php-kit/waktu-solat jika disekat → contoh statik jika luar talian)', 'Pilih zon (59 zon, disimpan localStorage) + cache sebulan', 'Waktu solat seterusnya + kiraan detik (Asia/Kuala_Lumpur)', 'Jadual kuliah (hari ini diserlah)', 'Tabung count-up', 'QR ilustrasi dijana'], ['navbar', 'grid', 'card', 'list', 'progress']),
 'app-landing': ('Ringan', ['Telefon terapung + cahaya', 'Skrin aplikasi bertukar (slide)', 'Bar kemajuan ciri', 'CTA conic berputar', 'Teks gradient'], ['Ciri dipaut ke skrin telefon', 'Autoplay 4 saat', 'Testimoni scroll-snap', 'FAQ <details>'], ['navbar', 'grid', 'card', 'carousel', 'accordion', 'button']),
 'admin-kedai': ('Ringan', ['Carta garisan dilukis + kawasan pudar', 'Tooltip carta', 'KPI count-up', 'Laci butiran pesanan', 'Mod gelap'], ['Tapis status + carian', 'Susun lajur (sort)', 'Penomboran (pagination)', 'Laci pesanan + kemas kini status', 'Tema gelap (localStorage)', 'Menu sisi mudah alih'], ['sidebar', 'grid', 'card', 'table', 'badge', 'offcanvas', 'select', 'progress']),
@@ -238,12 +238,22 @@ def block(name, src):
 {COPY.replace('/*SECJS*/', SECJS).replace('<script id="tcp-js">', '<script id="tcp-js" data-t="'+esc(name)+'">')}
 <!--/TPL-INFO-->'''
 
+KIT = {'restoran': 'php-kit/restoran', 'korporat': 'php-kit/korporat', 'homestay': 'php-kit/homestay'}
+
 def main():
     done = []
     for name in M:
         p = os.path.join(TDIR, name + '.html')
         s = open(p, encoding='utf-8').read()
         s = re.sub(r'\n?<!--TPL-INFO-->.*?<!--/TPL-INFO-->', '', s, flags=re.S)
+        s = re.sub(r'<!--AI-GUNA.*?-->\n?', '', s, flags=re.S)
+        kit = KIT.get(name)
+        ai = (f'<!--AI-GUNA templat "{name}" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal '
+              f'(struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). '
+              f'Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/{name}.html '
+              f'Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md'
+              + (f' Versi PHP+MySQL: {kit}/' if kit else '') + ' -->')
+        s = s.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + ai + '\n', 1)
         src = s
         i = s.rindex('</body>')
         s = s[:i] + block(name, src) + '\n' + s[i:]

@@ -1,0 +1,999 @@
+{
+ "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
+ "jumlah": 45,
+ "templat": [
+  {
+   "fail": "dashboard-cerah",
+   "nama": "Nadi — Dashboard cerah",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Cerah, ungu pastel",
+   "penerangan": "Dashboard bisnes dengan sidebar gelap, KPI, carta dan senarai tugasan.",
+   "ciri": [
+    "KPI count-up",
+    "Carta SVG + tooltip",
+    "Donut @property",
+    "Aktiviti"
+   ],
+   "warna": [
+    "#f6f4ff",
+    "#6d4aff",
+    "#ff4f7b",
+    "#1c1b1f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dashboard-cerah.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dashboard-cerah.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dashboard-cerah.jpg"
+  },
+  {
+   "fail": "dashboard-gelap",
+   "nama": "Orbit — Dashboard gelap",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Gelap neon, bento",
+   "penerangan": "Pusat kawalan masa nyata dengan grid bento, gauge dan heatmap.",
+   "ciri": [
+    "Border berputar",
+    "Gauge conic",
+    "Heatmap",
+    "Log langsung"
+   ],
+   "warna": [
+    "#0b0a12",
+    "#00f0ff",
+    "#a78bfa",
+    "#34d399"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dashboard-gelap.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dashboard-gelap.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dashboard-gelap.jpg"
+  },
+  {
+   "fail": "app-mobile",
+   "nama": "Duit Mudah — App kewangan",
+   "kategori": "App Mobile",
+   "gaya": "Mobile, indigo",
+   "penerangan": "UI app telefon: baki, bajet, transaksi, bar navigasi bawah dan helaian tambah transaksi.",
+   "ciri": [
+    "Bottom nav",
+    "Bottom sheet",
+    "Tambah transaksi",
+    "Sorok baki"
+   ],
+   "warna": [
+    "#f4f5fb",
+    "#4338ca",
+    "#6366f1",
+    "#e11d48"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/app-mobile.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/app-mobile.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/app-mobile.jpg"
+  },
+  {
+   "fail": "landing",
+   "nama": "Resitku — Landing SaaS",
+   "kategori": "Landing & Marketing",
+   "gaya": "Editorial krim + oren",
+   "penerangan": "Landing page produk SaaS lengkap dari hero hingga FAQ.",
+   "ciri": [
+    "Mockup terapung",
+    "Marquee logo",
+    "Toggle harga",
+    "Testimoni snap"
+   ],
+   "warna": [
+    "#fdf6ec",
+    "#ff6a2b",
+    "#1c1b1f",
+    "#ffd9c2"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/landing.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/landing.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/landing.jpg"
+  },
+  {
+   "fail": "marketing",
+   "nama": "Jualan 12.12 — Kempen",
+   "kategori": "Landing & Marketing",
+   "gaya": "Berani: pink + kuning",
+   "penerangan": "Halaman kempen jualan dengan countdown, baucer dan tawaran neo-brutal.",
+   "ciri": [
+    "Countdown",
+    "Salin baucer",
+    "Slider sebelum/selepas",
+    "Konfeti CSS"
+   ],
+   "warna": [
+    "#fff0f6",
+    "#ff2e7e",
+    "#ffe14d",
+    "#1c1b1f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/marketing.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/marketing.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/marketing.jpg"
+  },
+  {
+   "fail": "agensi",
+   "nama": "Studio Kilat — Agensi kreatif",
+   "kategori": "Landing & Marketing",
+   "gaya": "Neo-brutal, lime + pink",
+   "penerangan": "Laman agensi dengan tipografi gergasi, jalur marquee dan senarai servis hover.",
+   "ciri": [
+    "Teks gergasi",
+    "Marquee bersilang",
+    "Hover isi penuh",
+    "Lencana berputar"
+   ],
+   "warna": [
+    "#f2f0eb",
+    "#d4ff3a",
+    "#ff5ea8",
+    "#111"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/agensi.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/agensi.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/agensi.jpg"
+  },
+  {
+   "fail": "produk",
+   "nama": "Aura Buds Pro — Produk",
+   "kategori": "E-dagang & Kedai",
+   "gaya": "Bersih, ikut varian",
+   "penerangan": "Halaman satu produk dengan galeri, tukar warna, kuantiti dan troli.",
+   "ciri": [
+    "Zoom ikut tetikus",
+    "Tukar warna",
+    "Stepper",
+    "Bar beli melekat"
+   ],
+   "warna": [
+    "#f5f3ff",
+    "#7c6cf0",
+    "#1c1b1f",
+    "#ffd166"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/produk.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/produk.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/produk.jpg"
+  },
+  {
+   "fail": "shopping",
+   "nama": "Segar — Kedai runcit",
+   "kategori": "E-dagang & Kedai",
+   "gaya": "Segar hijau pastel",
+   "penerangan": "Kedai runcit online dengan kategori, penapis, troli laci dan item terbang ke troli.",
+   "ciri": [
+    "Flash timer",
+    "Penapis + chip",
+    "Troli laci",
+    "Skeleton"
+   ],
+   "warna": [
+    "#f3fbf1",
+    "#2fb36b",
+    "#ffb020",
+    "#173b1f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/shopping.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/shopping.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/shopping.jpg"
+  },
+  {
+   "fail": "restoran",
+   "nama": "Dapur Serai — Restoran",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Hangat, krim + terakota",
+   "penerangan": "Restoran Melayu dengan menu bertab, galeri dan borang tempahan meja.",
+   "ciri": [
+    "Menu bertab",
+    "Ken Burns hero",
+    "Tempahan meja",
+    "Waktu buka"
+   ],
+   "warna": [
+    "#f7efe3",
+    "#b5502b",
+    "#5f7a3a",
+    "#2a1d14"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/restoran.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/restoran.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/restoran.jpg",
+   "kit_php": "php-kit/restoran/"
+  },
+  {
+   "fail": "korporat",
+   "nama": "Teknika Jentera — Korporat B2B",
+   "kategori": "Profesional & Korporat",
+   "gaya": "Korporat biru",
+   "penerangan": "Laman syarikat industri: produk, statistik, proses dan borang sebut harga.",
+   "ciri": [
+    "Statistik count-up",
+    "Grid produk",
+    "Proses 4 langkah",
+    "Sebut harga"
+   ],
+   "warna": [
+    "#f5f8fc",
+    "#0b4fd6",
+    "#0f1b2d",
+    "#f2b705"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/korporat.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/korporat.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/korporat.jpg",
+   "kit_php": "php-kit/korporat/"
+  },
+  {
+   "fail": "klinik",
+   "nama": "Klinik Sihat Sentosa — Klinik",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Bersih, teal",
+   "penerangan": "Klinik dengan servis, doktor bertugas, tempahan slot masa dan FAQ.",
+   "ciri": [
+    "Pilih tarikh & slot",
+    "Status dibuka",
+    "Accordion FAQ",
+    "Kad doktor"
+   ],
+   "warna": [
+    "#e8f7f5",
+    "#0fa39a",
+    "#0f2e2b",
+    "#ff7a59"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/klinik.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/klinik.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/klinik.jpg"
+  },
+  {
+   "fail": "hartanah",
+   "nama": "Rumahku — Hartanah",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Earthy, terakota",
+   "penerangan": "Senarai rumah dengan carian, tapisan, simpan kegemaran dan kalkulator pinjaman.",
+   "ciri": [
+    "Carian & tapisan",
+    "Jual / sewa",
+    "Kegemaran",
+    "Kalkulator pinjaman"
+   ],
+   "warna": [
+    "#faf7f2",
+    "#c2643d",
+    "#26302b",
+    "#e8e1d5"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/hartanah.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/hartanah.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/hartanah.jpg"
+  },
+  {
+   "fail": "portfolio",
+   "nama": "Hakim — Portfolio developer",
+   "kategori": "Portfolio",
+   "gaya": "Gelap minimal, mint",
+   "penerangan": "Portfolio pembangun dengan peranan bertukar, projek, bar kemahiran dan garis masa.",
+   "ciri": [
+    "Teks bertukar",
+    "Projek hover",
+    "Bar kemahiran",
+    "Garis masa"
+   ],
+   "warna": [
+    "#0c0c10",
+    "#7cf5c4",
+    "#8b7dff",
+    "#15151c"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/portfolio.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/portfolio.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/portfolio.jpg"
+  },
+  {
+   "fail": "portfolio-sinematik",
+   "nama": "Portfolio sinematik",
+   "kategori": "Portfolio",
+   "gaya": "Hitam + merah, sinematik",
+   "penerangan": "Portfolio penuh efek: pintu masuk, tajuk gergasi, karusel 3D, kad bertindan, spotlight dan muzik latar (pilihan).",
+   "ciri": [
+    "Pintu masuk + muzik",
+    "Karusel 3D",
+    "Lanyard berayun",
+    "Spotlight kursor"
+   ],
+   "warna": [
+    "#070707",
+    "#c1123a",
+    "#f8f8f6",
+    "#e0194a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/portfolio-sinematik.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/portfolio-sinematik.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/portfolio-sinematik.jpg"
+  },
+  {
+   "fail": "blog",
+   "nama": "Catatan — Majalah & blog",
+   "kategori": "Kandungan & Acara",
+   "gaya": "Editorial, serif",
+   "penerangan": "Majalah dalam talian dengan artikel utama, kategori, paling dibaca dan surat berita.",
+   "ciri": [
+    "Bar bacaan",
+    "Drop cap",
+    "Tapis kategori",
+    "Surat berita"
+   ],
+   "warna": [
+    "#f6f2ea",
+    "#c2410c",
+    "#141210",
+    "#d8cfbf"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/blog.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/blog.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/blog.jpg"
+  },
+  {
+   "fail": "acara",
+   "nama": "Konvensyen Digital — Acara",
+   "kategori": "Kandungan & Acara",
+   "gaya": "Gelap, gradient neon",
+   "penerangan": "Laman persidangan dengan countdown, penceramah, jadual ikut hari dan tiket.",
+   "ciri": [
+    "Countdown",
+    "Jadual bertab",
+    "Tiket 3 pelan",
+    "Peta lokasi"
+   ],
+   "warna": [
+    "#0e0b1f",
+    "#7c5cff",
+    "#ff6b9d",
+    "#2ee6c5"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/acara.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/acara.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/acara.jpg"
+  },
+  {
+   "fail": "kursus",
+   "nama": "Akademi Kod — Kursus online",
+   "kategori": "Kandungan & Acara",
+   "gaya": "Playful neo-brutal",
+   "penerangan": "Platform kursus dengan kad kemajuan, silibus accordion, tenaga pengajar dan harga.",
+   "ciri": [
+    "Progress bar",
+    "Silibus accordion",
+    "Butang tekan",
+    "Testimoni snap"
+   ],
+   "warna": [
+    "#fffbea",
+    "#5b5bd6",
+    "#ffd23f",
+    "#ff7ab6"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/kursus.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/kursus.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/kursus.jpg"
+  },
+  {
+   "fail": "laporan-sales",
+   "nama": "Prestasi Jualan — Laporan pasukan",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Cerah, biru korporat",
+   "penerangan": "Kad laporan sales: KPI, sasaran, carta bertindan, papan pendahulu, kehadiran dan aktiviti CRM.",
+   "ciri": [
+    "Cincin sasaran",
+    "Carta bertindan",
+    "Jadual sort",
+    "Cetak PDF"
+   ],
+   "warna": [
+    "#f5f7fb",
+    "#2563eb",
+    "#16a34a",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/laporan-sales.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/laporan-sales.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/laporan-sales.jpg"
+  },
+  {
+   "fail": "saas-ai",
+   "nama": "Mindara AI — Landing SaaS AI",
+   "kategori": "Landing & Marketing",
+   "gaya": "Gelap, ungu + cyan",
+   "penerangan": "Landing produk AI dengan demo prompt menaip, bento spotlight, toggle harga dan FAQ.",
+   "ciri": [
+    "Demo menaip",
+    "Spotlight kursor",
+    "Marquee bermask",
+    "Toggle harga"
+   ],
+   "warna": [
+    "#09090f",
+    "#8b5cf6",
+    "#22d3ee",
+    "#f4f4f5"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/saas-ai.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/saas-ai.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/saas-ai.jpg"
+  },
+  {
+   "fail": "gym",
+   "nama": "Besi Fitness — Gym",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Gelap, lime tebal",
+   "penerangan": "Gym dengan tajuk besar, countdown promo, jadual kelas ikut hari dan kalkulator BMI.",
+   "ciri": [
+    "Countdown promo",
+    "Jadual bertab",
+    "Kalkulator BMI",
+    "Butang potong"
+   ],
+   "warna": [
+    "#0d0d0d",
+    "#c6ff00",
+    "#ff3d3d",
+    "#f5f5f5"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/gym.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/gym.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/gym.jpg"
+  },
+  {
+   "fail": "salon",
+   "nama": "Seri Ayu — Salon & spa",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Lembut, merah jambu",
+   "penerangan": "Salon muslimah dengan menu harga, galeri masonry, pilih stylist dan karusel testimoni.",
+   "ciri": [
+    "Menu harga",
+    "Masonry hover",
+    "Pilih stylist (:has)",
+    "Karusel auto"
+   ],
+   "warna": [
+    "#fff7f5",
+    "#d9718b",
+    "#3b2a2f",
+    "#f3d9d0"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/salon.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/salon.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/salon.jpg"
+  },
+  {
+   "fail": "travel",
+   "nama": "Jelajah — Agensi pelancongan",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Langit biru, ceria",
+   "penerangan": "Agensi pelancongan dengan langit beranimasi, borang carian, tapis destinasi dan itinerari.",
+   "ciri": [
+    "Kapal terbang offset-path",
+    "Tapis destinasi",
+    "Accordion itinerari",
+    "Langgan"
+   ],
+   "warna": [
+    "#e8f4ff",
+    "#0b78d1",
+    "#ffb703",
+    "#0b2340"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/travel.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/travel.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/travel.jpg"
+  },
+  {
+   "fail": "hotel",
+   "nama": "The Seraya — Hotel mewah",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Hitam + emas, serif",
+   "penerangan": "Hotel butik mewah dengan widget tempahan (malam × kadar), suite, kemudahan dan lightbox.",
+   "ciri": [
+    "Widget tempahan",
+    "Ken Burns",
+    "Butang isi emas",
+    "Lightbox"
+   ],
+   "warna": [
+    "#0d0c0a",
+    "#c9a55a",
+    "#efe6d2",
+    "#16140f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/hotel.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/hotel.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/hotel.jpg"
+  },
+  {
+   "fail": "kahwin",
+   "nama": "Amir & Sofea — Kad kahwin digital",
+   "kategori": "Kad Jemputan",
+   "gaya": "Krim + emas, elegan",
+   "penerangan": "E-kad walimah: sampul dibuka, countdown, aturcara, lokasi, simpan ke kalendar dan RSVP + ucapan.",
+   "ciri": [
+    "Sampul dibuka",
+    "Countdown",
+    "Fail .ics",
+    "RSVP + ucapan"
+   ],
+   "warna": [
+    "#fbf7f1",
+    "#b8956a",
+    "#8a9a7b",
+    "#3d3229"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/kahwin.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/kahwin.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/kahwin.jpg"
+  },
+  {
+   "fail": "tadika",
+   "nama": "Pelangi Ceria — Tadika",
+   "kategori": "Komuniti & Pendidikan",
+   "gaya": "Ceria, warna-warni",
+   "penerangan": "Tadika/prasekolah: program, jadual harian, cikgu, yuran dan borang daftar dengan konfeti.",
+   "ciri": [
+    "Huruf beralun",
+    "Blob morph",
+    "Jadual harian",
+    "Konfeti"
+   ],
+   "warna": [
+    "#fffdf5",
+    "#ff6b6b",
+    "#ffd23f",
+    "#4ecdc4"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/tadika.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/tadika.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/tadika.jpg"
+  },
+  {
+   "fail": "bengkel",
+   "nama": "Torka Auto — Bengkel kereta",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Gelap industri, kuning",
+   "penerangan": "Bengkel servis dengan kalkulator anggaran (checkbox), tempahan hari & slot dan proses kerja.",
+   "ciri": [
+    "Gear berputar",
+    "Kalkulator servis",
+    "Pilih slot",
+    "Pita amaran"
+   ],
+   "warna": [
+    "#121417",
+    "#ffc400",
+    "#ff4d3d",
+    "#eef0f3"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/bengkel.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/bengkel.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/bengkel.jpg"
+  },
+  {
+   "fail": "kurier",
+   "nama": "LajuPos — Kurier & jejak",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Biru + oren",
+   "penerangan": "Kurier dengan jejak bungkusan (garis masa status) dan kalkulator kadar ikut berat & zon.",
+   "ciri": [
+    "Jejak bungkusan",
+    "Garis masa",
+    "Kalkulator kadar",
+    "Van bergerak"
+   ],
+   "warna": [
+    "#f4f6fb",
+    "#1e3a8a",
+    "#ff6a13",
+    "#16a34a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/kurier.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/kurier.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/kurier.jpg"
+  },
+  {
+   "fail": "login",
+   "nama": "Nexa — Log masuk / daftar",
+   "kategori": "Alat & Borang",
+   "gaya": "Split-screen, indigo",
+   "penerangan": "Halaman log masuk, daftar dan lupa kata laluan dengan label terapung dan pengesahan borang.",
+   "ciri": [
+    "Label terapung",
+    "Meter kata laluan",
+    "Tab gelongsor",
+    "Toast"
+   ],
+   "warna": [
+    "#ffffff",
+    "#6366f1",
+    "#ec4899",
+    "#1e1b4b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/login.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/login.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/login.jpg"
+  },
+  {
+   "fail": "kanban",
+   "nama": "Papan Tugas — Kanban",
+   "kategori": "Alat & Borang",
+   "gaya": "Bersih, kad berwarna",
+   "penerangan": "Papan kanban seret & lepas, tambah tugasan (dialog), carian dan simpan dalam pelayar.",
+   "ciri": [
+    "Drag & drop",
+    "&lt;dialog&gt;",
+    "localStorage",
+    "Progres sprint"
+   ],
+   "warna": [
+    "#f1f2f6",
+    "#4f46e5",
+    "#22c55e",
+    "#f59e0b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/kanban.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/kanban.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/kanban.jpg"
+  },
+  {
+   "fail": "invois",
+   "nama": "Penjana Invois",
+   "kategori": "Alat & Borang",
+   "gaya": "Kertas putih, teal",
+   "penerangan": "Invois boleh edit terus: tambah baris, diskaun, SST, cop dibayar dan cetak ke PDF.",
+   "ciri": [
+    "contenteditable",
+    "Kira SST",
+    "Cop dibayar",
+    "Cetak PDF"
+   ],
+   "warna": [
+    "#eef0f4",
+    "#0f766e",
+    "#14b8a6",
+    "#1c2230"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/invois.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/invois.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/invois.jpg"
+  },
+  {
+   "fail": "resume",
+   "nama": "Hafiz Razak — Resume online",
+   "kategori": "Portfolio",
+   "gaya": "Bersih + tema gelap",
+   "penerangan": "CV online dengan bar kemahiran, garis masa pengalaman, tema gelap/cerah dan simpan PDF.",
+   "ciri": [
+    "Tema gelap",
+    "Bar kemahiran",
+    "Garis masa",
+    "Cetak PDF"
+   ],
+   "warna": [
+    "#f6f5f1",
+    "#2563eb",
+    "#22d3ee",
+    "#0f1115"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/resume.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/resume.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/resume.jpg"
+  },
+  {
+   "fail": "coming-soon",
+   "nama": "Orbita — Akan datang / 404",
+   "kategori": "Alat & Borang",
+   "gaya": "Angkasa gelap",
+   "penerangan": "Halaman akan datang dengan countdown & senarai menunggu, serta varian 404 dengan glitch.",
+   "ciri": [
+    "Countdown",
+    "Teks gradient",
+    "Glitch 404",
+    "Senarai menunggu"
+   ],
+   "warna": [
+    "#07071a",
+    "#7c5cff",
+    "#00d4ff",
+    "#eef0ff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/coming-soon.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/coming-soon.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/coming-soon.jpg"
+  },
+  {
+   "fail": "fesyen",
+   "nama": "LUNARA — Kedai fesyen",
+   "kategori": "E-dagang & Kedai",
+   "gaya": "Editorial krim + hitam",
+   "penerangan": "Kedai fesyen penuh: tukar gambar bila hover, lihat pantas pilih saiz, senarai hajat, laci troli dan lookbook.",
+   "ciri": [
+    "Lihat pantas",
+    "Pilih saiz",
+    "Laci troli",
+    "Lookbook snap"
+   ],
+   "warna": [
+    "#f7f4ef",
+    "#151515",
+    "#b9854f",
+    "#e3ddd3"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/fesyen.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/fesyen.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/fesyen.jpg"
+  },
+  {
+   "fail": "kek",
+   "nama": "Dapur Manis — Kedai kek & tempahan",
+   "kategori": "E-dagang & Kedai",
+   "gaya": "Pastel merah jambu",
+   "penerangan": "Kedai kek dengan pembina kek (pratonton SVG berubah warna), kira harga dan hantar pesanan terus ke WhatsApp.",
+   "ciri": [
+    "Pembina kek SVG",
+    "Kira harga",
+    "Pesanan WhatsApp",
+    "Menu kad"
+   ],
+   "warna": [
+    "#fff7f4",
+    "#e85d8a",
+    "#ffb4c8",
+    "#3b2230"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/kek.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/kek.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/kek.jpg"
+  },
+  {
+   "fail": "raya",
+   "nama": "Rumah terbuka Aidilfitri",
+   "kategori": "Kad Jemputan",
+   "gaya": "Hijau zamrud + emas",
+   "penerangan": "Kad jemputan raya: tanglung berayun, pelita berkelip, countdown, juadah, RSVP dengan bilangan tetamu dan ucapan.",
+   "ciri": [
+    "Pelita berkelip",
+    "Countdown",
+    "Kalendar .ics",
+    "RSVP + ucapan"
+   ],
+   "warna": [
+    "#0b4d3b",
+    "#d8b25a",
+    "#fbf5e6",
+    "#126b52"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/raya.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/raya.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/raya.jpg"
+  },
+  {
+   "fail": "harijadi",
+   "nama": "Parti hari jadi kanak-kanak",
+   "kategori": "Kad Jemputan",
+   "gaya": "Ceria, pelangi",
+   "penerangan": "Jemputan parti hari jadi: belon terapung, nombor jeli, countdown, RSVP dengan konfeti dan senarai hadiah.",
+   "ciri": [
+    "Belon terapung",
+    "Konfeti",
+    "Countdown",
+    "Senarai hadiah"
+   ],
+   "warna": [
+    "#fdf6ff",
+    "#a855f7",
+    "#f472b6",
+    "#38bdf8"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/harijadi.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/harijadi.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/harijadi.jpg"
+  },
+  {
+   "fail": "guaman",
+   "nama": "Rahman, Lim & Co. — Firma guaman",
+   "kategori": "Profesional & Korporat",
+   "gaya": "Navy + emas, serif",
+   "penerangan": "Templat profesional firma guaman/perunding: borang konsultasi di hero, bidang amalan, statistik, pasukan, FAQ.",
+   "ciri": [
+    "Borang di hero",
+    "Kad bidang",
+    "Count-up",
+    "FAQ"
+   ],
+   "warna": [
+    "#0f1d33",
+    "#b8955a",
+    "#f7f5f1",
+    "#162a47"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/guaman.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/guaman.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/guaman.jpg"
+  },
+  {
+   "fail": "jurugambar",
+   "nama": "Irfan Studio — Jurugambar",
+   "kategori": "Portfolio",
+   "gaya": "Gelap minimal",
+   "penerangan": "Portfolio jurugambar: slaid hero Ken Burns, galeri masonry bertapis, lightbox papan kekunci, pakej dan tempahan.",
+   "ciri": [
+    "Slaid hero",
+    "Masonry",
+    "Lightbox",
+    "Pakej harga"
+   ],
+   "warna": [
+    "#0c0c0c",
+    "#e8d3a8",
+    "#f2f0eb",
+    "#262626"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/jurugambar.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/jurugambar.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/jurugambar.jpg"
+  },
+  {
+   "fail": "kafe",
+   "nama": "Kopi Senja — Kafe & pesanan",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Coklat hangat, serif",
+   "penerangan": "Kafe dengan cawan berwap, status buka ikut jam, menu bertab, pilihan minuman dalam dialog dan troli pesanan.",
+   "ciri": [
+    "Status buka",
+    "Dialog pilihan",
+    "Troli pesanan",
+    "Waktu operasi"
+   ],
+   "warna": [
+    "#f6efe6",
+    "#6f4e37",
+    "#a47551",
+    "#2b1d14"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/kafe.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/kafe.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/kafe.jpg"
+  },
+  {
+   "fail": "tuisyen",
+   "nama": "Bijak Cemerlang — Pusat tuisyen",
+   "kategori": "Komuniti & Pendidikan",
+   "gaya": "Biru akademik",
+   "penerangan": "Pusat tuisyen: papan hitam menaip, kalkulator yuran ikut tahap & subjek, diskaun adik-beradik, jadual dan keputusan.",
+   "ciri": [
+    "Kalkulator yuran",
+    "Jadual dijana",
+    "Bar keputusan",
+    "Kelas percubaan"
+   ],
+   "warna": [
+    "#f5f8ff",
+    "#2563eb",
+    "#fbbf24",
+    "#14213d"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/tuisyen.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/tuisyen.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/tuisyen.jpg"
+  },
+  {
+   "fail": "derma",
+   "nama": "Tabung Harapan — Kempen derma",
+   "kategori": "Komuniti & Pendidikan",
+   "gaya": "Teal + oren",
+   "penerangan": "Halaman kempen derma: bar sasaran langsung, pilih jumlah, teks impak, suapan penderma, pecahan penggunaan dana.",
+   "ciri": [
+    "Bar sasaran",
+    "Teks impak",
+    "Suapan penderma",
+    "Pecahan dana"
+   ],
+   "warna": [
+    "#f3faf8",
+    "#0d9488",
+    "#f97316",
+    "#0f2e2a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/derma.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/derma.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/derma.jpg"
+  },
+  {
+   "fail": "masjid",
+   "nama": "Masjid Al-Hidayah — Komuniti",
+   "kategori": "Komuniti & Pendidikan",
+   "gaya": "Hijau + emas, Islamik",
+   "penerangan": "Laman masjid/surau: waktu solat seterusnya dengan kiraan detik, jadual kuliah, makluman, tabung dan kemudahan.",
+   "ciri": [
+    "Waktu solat",
+    "Kubah SVG dilukis",
+    "Jadual kuliah",
+    "Tabung"
+   ],
+   "warna": [
+    "#0e5a46",
+    "#c8a24a",
+    "#faf6ec",
+    "#167a5f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/masjid.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/masjid.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/masjid.jpg"
+  },
+  {
+   "fail": "app-landing",
+   "nama": "Jimatly — Landing app mudah alih",
+   "kategori": "Landing & Marketing",
+   "gaya": "Gelap, ungu + cyan",
+   "penerangan": "Landing aplikasi telefon: mockup telefon dengan skrin bertukar ikut ciri, butang kedai aplikasi, testimoni dan FAQ.",
+   "ciri": [
+    "Mockup telefon",
+    "Skrin bertukar",
+    "Butang store",
+    "CTA berputar"
+   ],
+   "warna": [
+    "#0b0b1a",
+    "#7c5cff",
+    "#22d3ee",
+    "#34d399"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/app-landing.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/app-landing.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/app-landing.jpg"
+  },
+  {
+   "fail": "admin-kedai",
+   "nama": "KedaiAdmin — Panel admin e-dagang",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Admin bersih + mod gelap",
+   "penerangan": "Panel admin kedai online: KPI, carta jualan dengan tooltip, stok hampir habis, jadual pesanan bertapis/susun/halaman dan laci butiran.",
+   "ciri": [
+    "Carta SVG",
+    "Jadual + pagination",
+    "Laci pesanan",
+    "Mod gelap"
+   ],
+   "warna": [
+    "#f4f5f9",
+    "#4f46e5",
+    "#16a34a",
+    "#111427"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/admin-kedai.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/admin-kedai.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/admin-kedai.jpg"
+  },
+  {
+   "fail": "homestay",
+   "nama": "Teratak.my — Tempahan homestay (laman penuh)",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Zamrud gelap + emas, serif",
+   "penerangan": "Laman tempahan homestay PENUH dalam satu fail: carian & penapis, butiran + galeri, log masuk/daftar, Tempahan Saya, ulasan, portal admin (dashboard, tempahan, homestay, pengguna, ulasan) dan chatbot Mak Teh. Versi PHP+MySQL dalam php-kit/homestay.",
+   "ciri": [
+    "Portal admin",
+    "Semak tarikh bertindih",
+    "Chatbot faham tarikh",
+    "Log masuk & daftar"
+   ],
+   "warna": [
+    "#0b3b2e",
+    "#c9a24a",
+    "#faf6ee",
+    "#06231b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/homestay.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/homestay.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/homestay.jpg",
+   "kit_php": "php-kit/homestay/"
+  }
+ ]
+}
