@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kempen Derma: Air Bersih untuk Kampung (Templat)</title>
+<style>
+:root{--bg:#f3faf8;--ink:#0f2e2a;--mut:#56706b;--p:#0d9488;--p2:#0f766e;--o:#f97316;--line:#d5ebe6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+nav b{font-size:19px;display:flex;gap:8px;align-items:center}nav b i{font-style:normal;color:var(--p);font-size:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;border:0;background:var(--o);color:#fff;font-weight:800;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.g{background:var(--p)}
+.grid{display:grid;grid-template-columns:1.35fr .9fr;gap:28px;align-items:start;padding:20px 20px 60px}
+.cover{aspect-ratio:16/9;border-radius:22px;position:relative;overflow:hidden;background:linear-gradient(#8fd3f4,#d9f2ff 55%,#9bd28f 55%,#6fb36a)}
+.cover .sun{position:absolute;right:12%;top:14%;width:70px;height:70px;border-radius:50%;background:#fde68a;box-shadow:0 0 50px #fde68a}
+.cover .tap{position:absolute;left:42%;top:30%;font-size:60px}
+.cover .drop{position:absolute;left:calc(42% + 30px);top:calc(30% + 64px);width:12px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#38bdf8;animation:drop 1.4s ease-in infinite}
+@keyframes drop{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1;transform:scale(1)}100%{transform:translateY(90px);opacity:0}}
+.cover .kids{position:absolute;bottom:10%;left:10%;font-size:44px;letter-spacing:6px}
+.cover .tag{position:absolute;left:14px;top:14px;background:#fff;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--p2)}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:20px 0 10px;letter-spacing:-.01em}
+.org{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:14px}
+.org i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:800}
+.story p{margin:14px 0;color:#2c4a45}
+.story h2{font-size:24px;margin-top:26px}
+.use{display:grid;gap:10px;margin-top:12px}
+.use div{display:grid;grid-template-columns:1fr auto;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.use i{grid-column:1/-1;height:8px;border-radius:99px;background:#e6f4f1;overflow:hidden}
+.use i b{display:block;height:100%;width:var(--v);background:var(--c);border-radius:99px}
+.side{position:sticky;top:16px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 14px 34px #0d948814}
+.raised{font-size:34px;font-weight:900;color:var(--p2);font-variant-numeric:tabular-nums}
+.of{color:var(--mut);font-size:14px}
+.pbar{height:14px;border-radius:99px;background:#e6f4f1;margin:12px 0 8px;overflow:hidden;position:relative}
+.pbar i{position:absolute;inset:0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--p),#2dd4bf);transition:width 1.6s cubic-bezier(.2,.9,.2,1)}
+.pbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff66,transparent);transform:translateX(-100%);animation:shine 2.2s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.meta{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut)}
+.amt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 10px}
+.amt label span{display:block;text-align:center;padding:12px 4px;border:2px solid var(--line);border-radius:12px;font-weight:800;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.amt input{display:none}.amt input:checked+span{border-color:var(--p);background:#e6f7f4;transform:scale(1.03)}
+.cust{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:10px}
+.cust input{border:0;outline:0;font:700 16px system-ui;padding:12px 6px;width:100%;min-width:0}
+.impact{background:#fff7ed;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#9a3412;margin-bottom:12px;min-height:44px}
+.anon{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mut);margin:8px 0 12px}
+.share{display:flex;gap:8px;margin-top:12px}.share a{flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px;font-weight:700}
+.feed{margin-top:18px;display:grid;gap:8px;max-height:260px;overflow:hidden}
+.fd{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;font-size:13.5px;animation:fin .5s both}
+@keyframes fin{from{opacity:0;transform:translateY(-10px)}}
+.fd i{font-style:normal;width:36px;height:36px;border-radius:50%;background:#e6f4f1;display:grid;place-items:center}
+.fd small{color:var(--mut);display:block}
+.ups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.ups div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px}
+.ups b{color:var(--p2)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0;border-top:1px solid var(--line)}
+.thx{position:fixed;inset:0;background:#0f2e2acc;display:grid;place-items:center;z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}
+.thx.on{opacity:1;pointer-events:auto}
+.thx div{background:#fff;border-radius:24px;padding:30px;text-align:center;max-width:360px;transform:scale(.9);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.thx.on div{transform:none}
+.thx .hrt{font-size:64px;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@media (max-width:880px){nav .btn{padding:9px 12px;font-size:13px}nav b{font-size:16px}.grid{grid-template-columns:1fr}.side{position:static}.ups{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b><i>💧</i>Tabung Harapan</b><a class="btn" href="#derma">Derma sekarang</a></div></nav>
+<main class="grid w"><div>
+<div class="cover" aria-label="Ilustrasi pili air di kampung"><span class="tag">✔ Kempen disahkan</span><span class="sun"></span><span class="tap">🚰</span><span class="drop"></span><span class="drop" style="animation-delay:.7s"></span><span class="kids">👧🏽👦🏻🧒🏾</span></div>
+<h1>Air bersih untuk 120 keluarga di Kampung Contoh</h1>
+<div class="org"><i>TH</i><span>Dianjurkan oleh <b>Tabung Harapan</b> (NGO rekaan) · Sabah</span></div>
+<div class="story"><p>Penduduk Kampung Contoh masih bergantung pada air sungai untuk minum dan memasak. Musim kemarau menyebabkan anak-anak kerap sakit perut dan tidak ke sekolah.</p><p>Dengan sumbangan anda, kami akan memasang <b>sistem penapis air graviti</b> dan <b>6 tangki tadahan hujan</b>, serta melatih belia kampung menyelenggaranya.</p>
+<h2>Ke mana derma anda pergi</h2><div class="use"><div><span>🔧 Sistem penapis air</span><b>45%</b><i><b style="--v:45%;--c:#0d9488"></b></i></div><div><span>🛢️ Tangki tadahan hujan</span><b>30%</b><i><b style="--v:30%;--c:#2dd4bf"></b></i></div><div><span>🧑‍🔧 Latihan &amp; penyelenggaraan</span><b>15%</b><i><b style="--v:15%;--c:#f97316"></b></i></div><div><span>📋 Pengurusan &amp; laporan audit</span><b>10%</b><i><b style="--v:10%;--c:#94a3b8"></b></i></div></div>
+<h2>Kemas kini terkini</h2><div class="ups"><div><b>12 Nov</b><br>Kajian tapak selesai bersama ketua kampung.</div><div><b>28 Nov</b><br>Tempahan paip dan penapis dibuat.</div><div><b>5 Dis</b><br>Tangki pertama dipasang di dewan orang ramai.</div></div></div></div>
+
+<aside class="side" id="derma"><div class="raised" id="raised">RM 0</div><div class="of">terkumpul daripada sasaran <b>RM 60,000</b></div><div class="pbar"><i id="bar"></i></div><div class="meta"><span><b id="pct">0%</b> tercapai</span><span><b id="donors">0</b> penderma · 18 hari lagi</span></div>
+<form id="f"><div class="amt"><label><input type="radio" name="a" value="10"><span>RM 10</span></label><label><input type="radio" name="a" value="30"><span>RM 30</span></label><label><input type="radio" name="a" value="50" checked><span>RM 50</span></label><label><input type="radio" name="a" value="100"><span>RM 100</span></label><label><input type="radio" name="a" value="250"><span>RM 250</span></label><label><input type="radio" name="a" value="500"><span>RM 500</span></label></div>
+<div class="cust"><b>RM</b><input id="cust" inputmode="numeric" placeholder="Jumlah lain" aria-label="Jumlah lain"></div><div class="impact" id="impact"></div>
+<input id="nm" placeholder="Nama anda (pilihan)" aria-label="Nama" style="width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font:15px system-ui"><label class="anon"><input type="checkbox" id="anon"> Derma tanpa nama</label>
+<button class="btn" style="width:100%">💚 Derma <span id="btnAmt">RM 50</span></button></form>
+<div class="share"><a href="#">WhatsApp</a><a href="#">Facebook</a><a href="#" id="copy">Salin pautan</a></div>
+<div class="feed" id="feed"></div></aside></main>
+<footer>Templat Kempen Derma / NGO · Organisasi, angka &amp; penderma adalah rekaan · Tiada bayaran sebenar diproses</footer>
+<div class="thx" id="thx"><div><div class="hrt">💚</div><h3 style="font-size:22px;margin:10px 0 6px">Terima kasih!</h3><p id="thxT" style="color:var(--mut)"></p><button class="btn g" style="margin-top:16px" onclick="this.closest('.thx').classList.remove('on')">Tutup</button></div></div>
+<script>
+const GOAL=60000;let raised=41250,donors=812;const $=s=>document.getElementById(s),rm=n=>'RM '+Math.round(n).toLocaleString('en');
+function anim(from,to){const t0=performance.now();(function f(t){const p=Math.min((t-t0)/1500,1),v=from+(to-from)*(1-Math.pow(1-p,3));$('raised').textContent=rm(v);if(p<1)requestAnimationFrame(f)})(t0);
+ $('bar').style.width=Math.min(100,to/GOAL*100)+'%';$('pct').textContent=Math.round(to/GOAL*100)+'%';$('donors').textContent=donors.toLocaleString('en')}
+requestAnimationFrame(()=>anim(0,raised));
+const amt=()=>+$('cust').value||+document.querySelector('[name=a]:checked')?.value||0;
+function imp(){const a=amt();$('btnAmt').textContent=rm(a);$('impact').innerHTML=a>=500?'🛢️ Cukup untuk <b>satu tangki tadahan hujan</b> penuh!':a>=100?`💧 Air bersih untuk <b>${Math.floor(a/25)} keluarga</b> selama sebulan`:a>=30?'🧴 Membeli <b>kartrij penapis</b> untuk sebuah rumah':a>0?'🙏 Setiap ringgit membantu':'Masukkan jumlah derma'}
+$('f').addEventListener('input',e=>{if(e.target.id==='cust'){e.target.value=e.target.value.replace(/\D/g,'');document.querySelectorAll('[name=a]').forEach(r=>r.checked=false)}else if(e.target.name==='a')$('cust').value='';imp()});imp();
+const N=['Aina','Keluarga Tan','Hamba Allah','Ravi','Syarikat ABC','Nurul','Kumpulan Usrah','Mei'];
+const feed=$('feed');function add(n,a,ago){feed.insertAdjacentHTML('afterbegin',`<div class="fd"><i>💚</i><span><b>${n.replace(/</g,'&lt;')}</b><small>${ago}</small></span><b>${rm(a)}</b></div>`);while(feed.children.length>6)feed.lastChild.remove()}
+[[N[0],50,'2 jam lalu'],[N[1],250,'1 jam lalu'],[N[2],100,'40 minit lalu'],[N[3],30,'12 minit lalu']].forEach(x=>add(...x));
+setInterval(()=>{const a=[10,20,30,50,100][Math.random()*5|0];donors++;const o=raised;raised+=a;anim(o,raised);add(N[Math.random()*N.length|0],a,'baru sahaja')},9000);
+$('f').addEventListener('submit',e=>{e.preventDefault();const a=amt();if(a<1)return;const n=$('anon').checked||!$('nm').value.trim()?'Hamba Allah':$('nm').value.trim();donors++;const o=raised;raised+=a;anim(o,raised);add(n,a,'baru sahaja');$('thxT').textContent=`Derma ${rm(a)} daripada ${n} direkod (demo, tiada bayaran sebenar).`;$('thx').classList.add('on')});
+$('copy').onclick=e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText(location.href);e.target.textContent='✓ Disalin'};
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>derma.html</b> · satu fail (HTML + CSS + JS) · <b>12 KB</b> · <b>4</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Titisan air (ilustrasi)</li><li>Bar sasaran berkilau</li><li>Jumlah count-up</li><li>Suapan penderma masuk</li><li>Hati berdenyut (terima kasih)</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Pilih jumlah / jumlah sendiri</li><li>Teks impak ikut jumlah</li><li>Derma tanpa nama</li><li>Kemas kini bar &amp; penderma langsung (demo)</li><li>Salin pautan</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">requestAnimationFrame</span><span class="">setInterval</span><span class="">Clipboard API</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">innerHTML (template string)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>progress</td><td><code>h-2 rounded-full bg-gray-200 &gt; div</code></td><td><code>.progress &gt; .progress-bar</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>list</td><td><code>space-y-3 divide-y</code></td><td><code>.list-group</code></td></tr><tr><td>modal</td><td><code>fixed inset-0 grid place-items-center</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Jika seksyen ada fungsi, salin JS juga.</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/derma.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn:hover{background:#4338ca}.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="derma">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('button');b.className='tcp-btn';b.type='button';b.innerHTML='📋 Salin HTML+CSS <small>'+lb+'</small>';
+ b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

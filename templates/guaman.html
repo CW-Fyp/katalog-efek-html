@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahman, Lim &amp; Co. — Firma Guaman (Templat Profesional)</title>
+<style>
+:root{--navy:#0f1d33;--navy2:#162a47;--gold:#b8955a;--ink:#1a2333;--mut:#5d6878;--bg:#f7f5f1;--line:#e3ddd2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.serif{font-family:"Libre Baskerville","Playfair Display",Georgia,serif}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+.top{background:var(--navy);color:#c9cfda;font-size:13px}.top .w{display:flex;justify-content:space-between;gap:10px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{display:flex;gap:12px;align-items:center}
+.logo i{font-style:normal;width:42px;height:42px;border:2px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:700 17px Georgia,serif}
+.logo b{font-size:19px;line-height:1.1}.logo small{display:block;font-size:11px;letter-spacing:.2em;color:var(--mut)}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14.5px;font-weight:500}
+nav ul a{position:relative;padding:6px 0}nav ul a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}nav ul a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;background:var(--gold);color:#fff;border:0;font-weight:600;font-size:14.5px;letter-spacing:.02em;transition:background .25s,transform .2s}
+.btn:hover{background:#a07f46;transform:translateY(-1px)}
+.btn.o{background:transparent;border:1px solid #fff6;color:#fff}.btn.o:hover{background:#ffffff14}
+.hero{background:linear-gradient(110deg,var(--navy) 55%,var(--navy2));color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"⚖";position:absolute;right:-2%;bottom:-18%;font-size:min(48vw,520px);color:#ffffff08;line-height:1}
+.hero .w{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;padding-top:100px;padding-bottom:110px;position:relative;z-index:1;align-items:center}
+.hero small{letter-spacing:.3em;font-size:12px;color:var(--gold)}
+.hero h1{font-size:clamp(36px,5.2vw,62px);line-height:1.12;font-weight:400;margin:16px 0}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:#c9cfda;max-width:520px;font-size:17px}
+.hero .acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.qc{background:#fff;color:var(--ink);padding:26px;border-top:4px solid var(--gold);box-shadow:0 30px 60px #0006}
+.qc h3{font-size:20px;margin-bottom:4px}.qc p{color:var(--mut);font-size:14px;margin-bottom:14px}
+.qc form{display:grid;gap:10px}
+.qc input,.qc select,.qc textarea{font:14.5px system-ui;padding:11px 12px;border:1px solid var(--line);background:#fbfaf8;width:100%}
+.qc input:focus,.qc select:focus,.qc textarea:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trust .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div{padding:28px 10px;text-align:center;border-right:1px solid var(--line)}.trust div:last-child{border-right:0}
+.trust b{display:block;font-size:34px;color:var(--navy);font-weight:400}
+.trust span{font-size:13px;color:var(--mut)}
+section{padding:90px 0}
+.k{letter-spacing:.3em;font-size:12px;color:var(--gold);font-weight:600}
+h2{font-size:clamp(30px,4vw,44px);font-weight:400;line-height:1.2;margin:10px 0 14px}
+.lead{color:var(--mut);max-width:640px;margin-bottom:34px}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.ar{background:#fff;padding:30px 26px;position:relative;overflow:hidden;transition:background .35s,color .35s}
+.ar::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .35s}
+.ar:hover{background:var(--navy);color:#fff}.ar:hover::before{transform:none}.ar:hover p{color:#c9cfda}
+.ar i{font-style:normal;font-size:28px}.ar h3{font-size:19px;margin:12px 0 6px;font-weight:400}.ar p{font-size:14px;color:var(--mut);transition:color .35s}
+.ar a{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--gold)}
+.why{background:var(--navy);color:#fff}.why .w{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.why ol{list-style:none;counter-reset:c;display:grid;gap:18px}
+.why li{counter-increment:c;display:grid;grid-template-columns:50px 1fr;gap:14px}
+.why li::before{content:"0" counter(c);font:400 26px Georgia,serif;color:var(--gold)}
+.why li p{color:#c9cfda;font-size:14.5px}
+.quote{font-size:clamp(22px,3vw,30px);line-height:1.4;border-left:3px solid var(--gold);padding-left:24px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tm{background:#fff;border:1px solid var(--line)}
+.tm .ph{aspect-ratio:4/5;display:grid;place-items:center;font:400 54px Georgia,serif;color:#fff;background:linear-gradient(160deg,var(--navy2),var(--navy));position:relative;overflow:hidden}
+.tm .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#b8955a55);opacity:0;transition:opacity .4s}
+.tm:hover .ph::after{opacity:1}
+.tm div.t{padding:16px}.tm b{font-weight:500;display:block}.tm small{color:var(--mut)}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;font-size:17px}
+.faq summary::after{content:"+";color:var(--gold);font-size:22px;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mut);margin-top:10px;font-size:15px}
+.cta{background:linear-gradient(120deg,var(--gold),#8d6c36);color:#fff;text-align:center;padding:70px 20px}
+.cta h2{color:#fff}
+footer{background:var(--navy);color:#97a1b3;font-size:13.5px;padding:50px 0 30px}
+footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer b{color:#fff;display:block;margin-bottom:10px;font-weight:500}
+.disc{grid-column:1/-1;border-top:1px solid #ffffff1a;padding-top:20px;font-size:12px}
+.ok{display:none;background:#eef7f0;color:#1f6b3a;padding:10px;font-size:14px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.9,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:900px){nav ul{display:none}.hero .w,.why .w{grid-template-columns:1fr}.areas{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}.trust .w{grid-template-columns:1fr 1fr}.trust div:nth-child(2){border-right:0}footer .w{grid-template-columns:1fr}.logo b{font-size:16px}nav .btn{padding:10px 14px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span>📞 03-2222 1000 · ✉️ pertanyaan@rlco.contoh</span><span>Isnin–Jumaat 9:00 pagi – 6:00 petang</span></div></div>
+<nav><div class="w"><a class="logo" href="#"><i>RL</i><span><b class="serif">Rahman, Lim &amp; Co.</b><small>PEGUAMBELA &amp; PEGUAMCARA</small></span></a><ul><li><a href="#bidang">Bidang amalan</a></li><li><a href="#kenapa">Kenapa kami</a></li><li><a href="#pasukan">Pasukan</a></li><li><a href="#soalan">Soalan</a></li></ul><a class="btn" href="#konsultasi">Konsultasi</a></div></nav>
+
+<header class="hero"><div class="w"><div><small>DITUBUHKAN 1998 · KUALA LUMPUR</small><h1 class="serif">Nasihat undang-undang yang <em>jelas</em>, untuk keputusan yang yakin.</h1><p>Kami membantu individu, keluarga dan perniagaan dalam hartanah, korporat, keluarga dan pertikaian sivil, dengan yuran yang telus sejak awal.</p><div class="acts"><a class="btn" href="#konsultasi">Tempah konsultasi →</a><a class="btn o" href="#bidang">Bidang amalan</a></div></div>
+<div class="qc" id="konsultasi"><h3 class="serif">Konsultasi awal 30 minit</h3><p>Percuma untuk pertanyaan pertama. Kami balas dalam 1 hari bekerja.</p><form id="qf"><input required placeholder="Nama penuh" aria-label="Nama penuh"><input required type="tel" placeholder="No. telefon" aria-label="Telefon"><select aria-label="Bidang"><option>Hartanah &amp; pindah milik</option><option>Korporat &amp; perniagaan</option><option>Keluarga &amp; perwarisan</option><option>Pertikaian sivil</option><option>Pekerjaan</option></select><textarea rows="3" placeholder="Ringkasan isu (pilihan)" aria-label="Ringkasan"></textarea><button class="btn" style="justify-content:center">Hantar permohonan</button><div class="ok" id="ok">✅ Terima kasih. Peguam kami akan menghubungi anda (demo).</div><small style="color:var(--mut);font-size:12px">Maklumat anda sulit dan dilindungi.</small></form></div></div></header>
+
+<div class="trust"><div class="w"><div><b class="serif" data-n="27">0</b><span>tahun pengalaman</span></div><div><b class="serif" data-n="4200">0</b><span>kes diselesaikan</span></div><div><b class="serif" data-n="18">0</b><span>peguam</span></div><div><b class="serif" data-n="96">0</b><span>% pelanggan kembali</span></div></div></div>
+
+<section id="bidang"><div class="w"><span class="k">BIDANG AMALAN</span><h2 class="serif">Bagaimana kami boleh membantu</h2><p class="lead">Setiap fail dikendalikan oleh peguam kanan, dengan anggaran yuran bertulis sebelum kerja bermula.</p>
+<div class="areas"><div class="ar rv"><i>🏠</i><h3 class="serif">Hartanah &amp; pindah milik</h3><p>Jual beli rumah, pinjaman bank, geran strata, sewaan komersial.</p><a href="#konsultasi">Ketahui lanjut →</a></div><div class="ar rv"><i>🏢</i><h3 class="serif">Korporat &amp; perniagaan</h3><p>Penubuhan syarikat, perjanjian pemegang saham, kontrak pembekal.</p><a href="#konsultasi">Ketahui lanjut →</a></div><div class="ar rv"><i>👨‍👩‍👧</i><h3 class="serif">Keluarga &amp; perwarisan</h3><p>Wasiat, hibah, pentadbiran pusaka, hak penjagaan anak.</p><a href="#konsultasi">Ketahui lanjut →</a></div><div class="ar rv"><i>⚖️</i><h3 class="serif">Pertikaian sivil</h3><p>Tuntutan hutang, pelanggaran kontrak, timbang tara &amp; pengantaraan.</p><a href="#konsultasi">Ketahui lanjut →</a></div><div class="ar rv"><i>💼</i><h3 class="serif">Pekerjaan</h3><p>Kontrak pekerja, pembuangan kerja, polisi syarikat.</p><a href="#konsultasi">Ketahui lanjut →</a></div><div class="ar rv"><i>🛡️</i><h3 class="serif">Harta intelek</h3><p>Pendaftaran cap dagangan, hak cipta dan perjanjian lesen.</p><a href="#konsultasi">Ketahui lanjut →</a></div></div></div></section>
+
+<section class="why" id="kenapa"><div class="w"><div><span class="k">KENAPA KAMI</span><h2 class="serif">Profesional, telus, tepat masa</h2><ol><li><div><b>Yuran telus</b><p>Sebut harga bertulis ikut skala yuran yang ditetapkan, tiada caj tersembunyi.</p></div></li><li><div><b>Kemas kini berkala</b><p>Laporan status setiap minggu melalui e-mel atau WhatsApp.</p></div></li><li><div><b>Peguam kanan</b><p>Setiap fail diselia rakan kongsi berpengalaman 15+ tahun.</p></div></li></ol></div>
+<blockquote class="quote serif rv">"Proses pusaka arwah ayah selesai lebih cepat daripada jangkaan, dan semuanya diterangkan dalam bahasa yang mudah."<footer style="font:14px system-ui;color:var(--gold);margin-top:14px;background:none;padding:0">— Pelanggan keluarga (contoh)</footer></blockquote></div></section>
+
+<section id="pasukan"><div class="w"><span class="k">PASUKAN</span><h2 class="serif">Rakan kongsi kami</h2><p class="lead">Nama dan profil di bawah adalah rekaan untuk tujuan templat.</p><div class="team"><div class="tm rv"><div class="ph">AR</div><div class="t"><b>Dato' Abdul Rahman</b><small>Rakan kongsi urusan · Hartanah</small></div></div><div class="tm rv"><div class="ph">LW</div><div class="t"><b>Lim Wei Ling</b><small>Rakan kongsi · Korporat</small></div></div><div class="tm rv"><div class="ph">SK</div><div class="t"><b>Sarah Kaur</b><small>Rakan kongsi · Pertikaian</small></div></div><div class="tm rv"><div class="ph">NH</div><div class="t"><b>Nurul Huda</b><small>Peguam kanan · Keluarga</small></div></div></div></div></section>
+
+<section id="soalan" style="background:#fff"><div class="w"><span class="k">SOALAN LAZIM</span><h2 class="serif">Sebelum anda menghubungi kami</h2><div class="faq"><details open><summary>Berapakah yuran konsultasi?</summary><p>Konsultasi awal 30 minit adalah percuma. Selepas itu, kami beri anggaran yuran bertulis sebelum memulakan kerja.</p></details><details><summary>Berapa lama urusan jual beli rumah?</summary><p>Biasanya 3–6 bulan bergantung pada pinjaman bank, kelulusan pihak berkuasa dan jenis hakmilik.</p></details><details><summary>Boleh berjumpa secara dalam talian?</summary><p>Ya. Konsultasi melalui Google Meet atau Zoom disediakan untuk pelanggan di luar Lembah Klang.</p></details><details><summary>Dokumen apa yang perlu dibawa?</summary><p>Salinan kad pengenalan, dokumen berkaitan (perjanjian, surat, geran) dan ringkasan kronologi isu.</p></details></div></div></section>
+
+<div class="cta"><h2 class="serif">Ada persoalan undang-undang?</h2><p style="opacity:.9;margin-bottom:20px">Bercakap dengan peguam kami hari ini.</p><a class="btn" href="#konsultasi" style="background:var(--navy)">Tempah konsultasi percuma</a></div>
+<footer><div class="w"><div><b class="serif">Rahman, Lim &amp; Co.</b>Tingkat 12, Menara Contoh, Jalan Contoh, 50450 Kuala Lumpur (alamat rekaan)</div><div><b>Pautan</b>Bidang amalan<br>Kerjaya<br>Dasar privasi</div><div><b>Hubungi</b>03-2222 1000<br>pertanyaan@rlco.contoh</div><p class="disc">Maklumat di laman ini bukan nasihat undang-undang. Firma, nama &amp; data adalah rekaan untuk tujuan templat.</p></div></footer>
+<script>
+const cu=el=>{const to=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min((t-t0)/1800,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en');if(p<1)requestAnimationFrame(f)})(t0)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');if(e.target.dataset.n)cu(e.target);io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv,[data-n]').forEach((el,i)=>{if(el.classList.contains('rv'))el.style.transitionDelay=(i%3)*.1+'s';io.observe(el)});
+document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';e.target.querySelector('button').disabled=true});
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>guaman.html</b> · satu fail (HTML + CSS + JS) · <b>15 KB</b> · <b>0</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Garis bawah nav dari kiri</li><li>Kad bidang bertukar gelap + garis emas</li><li>Statistik count-up</li><li>Reveal berperingkat</li><li>FAQ details</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Borang konsultasi</li><li>Count-up statistik</li><li>FAQ &lt;details&gt;</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="">CSS counter</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">&lt;details&gt;</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">IntersectionObserver</span><span class="">requestAnimationFrame</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>accordion</td><td><code>&lt;details&gt; + group-open:</code></td><td><code>.accordion + .accordion-item</code></td></tr><tr><td>sticky</td><td><code>sticky top-0</code></td><td><code>.sticky-top</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Jika seksyen ada fungsi, salin JS juga.</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/guaman.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn:hover{background:#4338ca}.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="guaman">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('button');b.className='tcp-btn';b.type='button';b.innerHTML='📋 Salin HTML+CSS <small>'+lb+'</small>';
+ b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

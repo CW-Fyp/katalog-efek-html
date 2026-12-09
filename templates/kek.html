@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dapur Manis — Kedai Kek &amp; Tempahan (Templat)</title>
+<style>
+:root{--bg:#fff7f4;--ink:#3b2230;--mut:#8b6f7c;--p:#e85d8a;--p2:#ffb4c8;--cream:#fff1e2;--line:#f3dde3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.sc{font-family:"Pacifico","Brush Script MT","Segoe Script",cursive}
+.w{max-width:1140px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:74px}
+nav b{font-size:28px;color:var(--p)}
+nav ul{display:flex;gap:22px;list-style:none;font-weight:700;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;border:0;background:var(--p);color:#fff;font-weight:800;box-shadow:0 8px 20px #e85d8a40;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px #e85d8a55}
+.btn.o{background:#fff;color:var(--p);box-shadow:none;border:2px solid var(--p2)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:30px 20px 60px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.05;font-weight:900}
+.hero h1 .sc{color:var(--p);font-weight:400;display:block}
+.hero p{color:var(--mut);font-size:18px;margin:16px 0 24px;max-width:460px}
+.drip{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center;display:grid;place-items:center}
+.drip .bg{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--p2));animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.drip .ck{position:relative;font-size:min(34vw,200px);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+.sp{position:absolute;font-size:24px;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.5) rotate(90deg);opacity:.4}}
+.wave{height:40px;background:radial-gradient(circle at 20px -10px,transparent 24px,var(--cream) 25px) 0 0/40px 40px repeat-x}
+section{padding:70px 0}
+h2{font-size:clamp(30px,4.5vw,46px);text-align:center;font-weight:900;margin-bottom:6px}
+.sub{text-align:center;color:var(--mut);margin-bottom:30px}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.mc{background:#fff;border-radius:26px;padding:18px;text-align:center;box-shadow:0 6px 20px #e85d8a14;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.mc:hover{transform:translateY(-8px) rotate(-1deg)}
+.mc .e{font-size:64px;height:110px;display:grid;place-items:center;border-radius:20px;background:var(--cream);margin-bottom:10px;transition:transform .5s}
+.mc:hover .e{transform:scale(1.08) rotate(6deg)}
+.mc b{display:block;font-size:17px}.mc small{color:var(--mut)}
+.mc .pr{color:var(--p);font-weight:900;font-size:18px;margin-top:6px}
+.build{background:var(--cream)}
+.bw{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.stage{background:#fff;border-radius:30px;padding:20px;display:grid;place-items:center;position:sticky;top:20px;box-shadow:0 10px 30px #e85d8a1a}
+.stage svg{width:100%;max-width:340px;height:auto}
+.stage svg .lay{transition:fill .4s}
+.stage svg .tier2,.stage svg .tier3{transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:center bottom}
+.stage .msg{font-size:15px;font-weight:800;fill:var(--ink)}
+.opt{display:grid;gap:18px}
+.opt h3{font-size:16px;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{cursor:pointer}
+.pills input{position:absolute;opacity:0}
+.pills span{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:700;font-size:14px;transition:border-color .2s,background .2s,transform .2s}
+.pills input:checked+span{border-color:var(--p);background:#ffe6ee;transform:translateY(-2px)}
+.pills input:focus-visible+span{outline:3px solid var(--p2)}
+.pills i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid #0001}
+.opt input[type=text],.opt input[type=date]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font:15px system-ui;background:#fff}
+.sum{background:#fff;border-radius:22px;padding:18px;display:grid;gap:8px}
+.sum .row{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.sum .t{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:10px}
+.sum .t b{font-size:30px;color:var(--p)}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:n}
+.how div{background:#fff;border-radius:22px;padding:20px;position:relative;counter-increment:n}
+.how div::before{content:counter(n);position:absolute;top:-12px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;font-weight:900;display:grid;place-items:center}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev div{background:#fff;border-radius:22px;padding:20px;font-size:15px}
+.rev b{display:block;margin-top:8px;color:var(--p)}
+footer{text-align:center;color:var(--mut);padding:40px 0;font-weight:700}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){nav ul{display:none}.hero,.bw{grid-template-columns:1fr}.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.how,.rev{grid-template-columns:1fr}.stage{position:static}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b class="sc">Dapur Manis</b><ul><li><a href="#menu">Menu</a></li><li><a href="#reka">Reka kek</a></li><li><a href="#cara">Cara tempah</a></li></ul><a class="btn" href="#reka">🎂 Tempah</a></div></nav>
+<header class="hero w"><div><h1>Kek rumah yang <span class="sc">dibuat dengan kasih</span></h1><p>Kek hari jadi, kek kahwin &amp; pencuci mulut. Bahan segar, kurang manis, penghantaran sekitar Lembah Klang.</p><a class="btn" href="#reka">Reka kek anda →</a> <a class="btn o" href="#menu">Lihat menu</a></div>
+<div class="drip"><div class="bg"></div><span class="ck">🎂</span><span class="sp" style="top:8%;left:12%">✨</span><span class="sp" style="top:18%;right:10%;animation-delay:-.8s">🍓</span><span class="sp" style="bottom:14%;left:8%;animation-delay:-1.6s">🍒</span><span class="sp" style="bottom:10%;right:14%;animation-delay:-1.2s">✨</span></div></header>
+<div class="wave"></div>
+<section id="menu" style="background:var(--cream)"><div class="w"><h2>Menu kegemaran</h2><p class="sub">Siap untuk diambil hari ini</p><div class="menu">
+<div class="mc rv"><div class="e">🍰</div><b>Kek Red Velvet</b><small>Krim keju · 1 kg</small><div class="pr">RM 95</div></div>
+<div class="mc rv"><div class="e">🍫</div><b>Kek Coklat Moist</b><small>Ganache · 1 kg</small><div class="pr">RM 85</div></div>
+<div class="mc rv"><div class="e">🧁</div><b>Cupcake (12 biji)</b><small>Pelbagai perisa</small><div class="pr">RM 48</div></div>
+<div class="mc rv"><div class="e">🥧</div><b>Tart Nenas</b><small>Balang 50 biji</small><div class="pr">RM 55</div></div>
+</div></div></section>
+
+<section id="reka" class="build"><div class="w"><h2>🎨 Reka kek anda sendiri</h2><p class="sub">Pilih saiz, perisa dan hiasan. Pratonton berubah serta-merta, kemudian hantar pesanan terus ke WhatsApp.</p>
+<div class="bw"><div class="stage"><svg viewBox="0 0 300 300" aria-label="Pratonton kek"><ellipse cx="150" cy="268" rx="120" ry="14" fill="#f3dde3"/><rect x="40" y="250" width="220" height="12" rx="6" fill="#e7cfd6"/>
+<g class="tier1"><rect class="lay base" x="55" y="185" width="190" height="68" rx="10" fill="#c8835a"/><path class="lay cream" d="M55 195q12 16 24 0t24 0 24 0 24 0 24 0 24 0 24 0 22 0v-6a10 10 0 0 0-10-10H65a10 10 0 0 0-10 10z" fill="#fff"/></g>
+<g class="tier2"><rect class="lay base" x="85" y="125" width="130" height="62" rx="10" fill="#c8835a"/><path class="lay cream" d="M85 135q11 14 22 0t22 0 22 0 22 0 22 0 20 0v-6a10 10 0 0 0-10-10H95a10 10 0 0 0-10 10z" fill="#fff"/></g>
+<g class="tier3"><rect class="lay base" x="110" y="75" width="80" height="52" rx="10" fill="#c8835a"/><path class="lay cream" d="M110 85q10 12 20 0t20 0 20 0 20 0v-6a10 10 0 0 0-10-10h-60a10 10 0 0 0-10 10z" fill="#fff"/></g>
+<g id="top"></g><text class="msg" x="150" y="228" text-anchor="middle" id="msgT">Selamat Hari Jadi</text></svg></div>
+<form class="opt" id="f">
+<div><h3>1. Saiz</h3><div class="pills" data-g="saiz"><label><input type="radio" name="saiz" value="1" data-p="80" checked><span>1 tingkat · 1kg</span></label><label><input type="radio" name="saiz" value="2" data-p="160"><span>2 tingkat · 2.5kg</span></label><label><input type="radio" name="saiz" value="3" data-p="260"><span>3 tingkat · 4kg</span></label></div></div>
+<div><h3>2. Perisa</h3><div class="pills"><label><input type="radio" name="rasa" value="Vanila" data-c="#f3d9a4" data-p="0" checked><span><i style="background:#f3d9a4"></i>Vanila</span></label><label><input type="radio" name="rasa" value="Coklat" data-c="#6b3f2a" data-p="10"><span><i style="background:#6b3f2a"></i>Coklat</span></label><label><input type="radio" name="rasa" value="Red velvet" data-c="#a3263a" data-p="15"><span><i style="background:#a3263a"></i>Red velvet</span></label><label><input type="radio" name="rasa" value="Pandan" data-c="#7cb36a" data-p="5"><span><i style="background:#7cb36a"></i>Pandan</span></label></div></div>
+<div><h3>3. Krim</h3><div class="pills"><label><input type="radio" name="krim" value="Putih" data-c="#ffffff" checked><span><i style="background:#fff"></i>Putih</span></label><label><input type="radio" name="krim" value="Merah jambu" data-c="#ffb4c8"><span><i style="background:#ffb4c8"></i>Merah jambu</span></label><label><input type="radio" name="krim" value="Biru" data-c="#a9d6f5"><span><i style="background:#a9d6f5"></i>Biru</span></label><label><input type="radio" name="krim" value="Coklat" data-c="#8b5a3c"><span><i style="background:#8b5a3c"></i>Coklat</span></label></div></div>
+<div><h3>4. Hiasan atas</h3><div class="pills"><label><input type="checkbox" name="hias" value="🍓" data-p="12"><span>🍓 Strawberi</span></label><label><input type="checkbox" name="hias" value="🕯️" data-p="5"><span>🕯️ Lilin</span></label><label><input type="checkbox" name="hias" value="🌸" data-p="15"><span>🌸 Bunga</span></label><label><input type="checkbox" name="hias" value="⭐" data-p="8"><span>⭐ Bintang</span></label></div></div>
+<div><h3>5. Tulisan &amp; tarikh</h3><input type="text" id="msg" maxlength="22" value="Selamat Hari Jadi" aria-label="Tulisan atas kek"><input type="date" id="tarikh" aria-label="Tarikh ambil" style="margin-top:8px"></div>
+<div class="sum"><div class="row"><span>Saiz</span><span id="s1"></span></div><div class="row"><span>Perisa</span><span id="s2"></span></div><div class="row"><span>Hiasan</span><span id="s3"></span></div><div class="t"><span>Anggaran</span><b id="tot">RM 0</b></div><button class="btn" type="submit" style="justify-content:center">💬 Hantar pesanan ke WhatsApp</button><small style="color:var(--mut)">Tempah sekurang-kurangnya 3 hari awal. Nombor WhatsApp dalam templat ini rekaan.</small></div>
+</form></div></div></section>
+
+<section id="cara"><div class="w"><h2>Cara tempah</h2><p class="sub">Mudah, 4 langkah</p><div class="how"><div class="rv"><b>Reka</b><p style="color:var(--mut)">Pilih saiz, perisa &amp; hiasan.</p></div><div class="rv"><b>WhatsApp</b><p style="color:var(--mut)">Mesej pesanan dijana automatik.</p></div><div class="rv"><b>Deposit</b><p style="color:var(--mut)">Bayar 50% untuk sahkan.</p></div><div class="rv"><b>Ambil / hantar</b><p style="color:var(--mut)">Kek segar pada hari anda.</p></div></div></div></section>
+<section style="padding-top:0"><div class="w"><h2>Kata pelanggan</h2><p class="sub">⭐ 4.9 daripada 600+ ulasan (contoh)</p><div class="rev"><div class="rv">"Kek pandan paling lembut pernah saya rasa. Anak-anak habiskan!"<b>— Puan Zura</b></div><div class="rv">"Tempah 3 tingkat untuk majlis tunang, cantik macam gambar."<b>— Aiman</b></div><div class="rv">"Tak terlalu manis. Penghantaran tepat masa."<b>— Mei Ling</b></div></div></div></section>
+<footer>© 2026 Dapur Manis (kedai rekaan) · Templat Kedai Kek / Tempahan</footer>
+<script>
+const f=document.getElementById('f'),$=s=>document.querySelector(s),WA='60123456789';
+const t=new Date();t.setDate(t.getDate()+3);$('#tarikh').min=$('#tarikh').value=t.toISOString().slice(0,10);
+function draw(){const sz=f.querySelector('[name=saiz]:checked'),r=f.querySelector('[name=rasa]:checked'),k=f.querySelector('[name=krim]:checked'),h=[...f.querySelectorAll('[name=hias]:checked')];
+ const n=+sz.value;document.querySelectorAll('.base').forEach(e=>e.setAttribute('fill',r.dataset.c));document.querySelectorAll('.cream').forEach(e=>e.setAttribute('fill',k.dataset.c));
+ const t2=document.querySelector('.tier2'),t3=document.querySelector('.tier3');t2.style.opacity=n>=2?1:0;t2.style.transform=n>=2?'none':'scale(.6)';t3.style.opacity=n>=3?1:0;t3.style.transform=n>=3?'none':'scale(.6)';
+ const topY=n===3?72:n===2?122:182;$('#top').innerHTML=h.map((x,i)=>`<text x="${150+(i-(h.length-1)/2)*30}" y="${topY}" font-size="24" text-anchor="middle">${x.value}</text>`).join('');
+ $('#msgT').textContent=$('#msg').value||' ';
+ const p=+sz.dataset.p+(+r.dataset.p)*n+h.reduce((a,x)=>a+ +x.dataset.p,0);
+ $('#s1').textContent=sz.nextElementSibling.textContent;$('#s2').textContent=r.value+' · krim '+k.value.toLowerCase();$('#s3').textContent=h.map(x=>x.value).join(' ')||'—';$('#tot').textContent='RM '+p;return {sz,r,k,h,p}}
+f.addEventListener('input',draw);draw();
+f.addEventListener('submit',e=>{e.preventDefault();const d=draw();const txt=`Salam Dapur Manis, saya nak tempah kek:\n• Saiz: ${d.sz.nextElementSibling.textContent}\n• Perisa: ${d.r.value}\n• Krim: ${d.k.value}\n• Hiasan: ${d.h.map(x=>x.value).join(' ')||'tiada'}\n• Tulisan: ${$('#msg').value}\n• Tarikh: ${$('#tarikh').value}\nAnggaran: RM ${d.p}`;
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>kek.html</b> · satu fail (HTML + CSS + JS) · <b>14 KB</b> · <b>3</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Kek terapung + kilauan</li><li>Gelombang SVG/CSS</li><li>Kad menu condong bila hover</li><li>Pratonton kek SVG bertukar warna</li><li>Tingkat kek muncul (scale)</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Pembina kek (saiz, perisa, krim, hiasan, tulisan)</li><li>Kira harga automatik</li><li>Jana mesej &amp; buka WhatsApp (wa.me)</li><li>Tarikh minimum 3 hari</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="">CSS counter</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">IntersectionObserver</span><span class="">Date</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>button-group</td><td><code>inline-flex rounded-lg overflow-hidden</code></td><td><code>.btn-group</code></td></tr><tr><td>button</td><td><code>px-4 py-2 rounded-lg hover:-translate-y-0.5 transition</code></td><td><code>.btn .btn-primary</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Jika seksyen ada fungsi, salin JS juga.</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/kek.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn:hover{background:#4338ca}.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="kek">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('button');b.className='tcp-btn';b.type='button';b.innerHTML='📋 Salin HTML+CSS <small>'+lb+'</small>';
+ b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

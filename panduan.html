@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan UI/UX, WCAG, Motion &amp; Tipografi — Katalog Web</title>
+<meta name="description" content="Apa yang perlu tahu untuk bina website yang cantik dan mudah guna: hukum UX, WCAG 2.2, motion design, tipografi & font, warna, ruang, borang, mudah alih, prestasi dan senarai semak sebelum lancar.">
+<meta name="theme-color" content="#6d4aff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.toc a{font:600 13px system-ui;background:#fff;border:1px solid #e7e2db;border-radius:999px;padding:6px 12px;text-decoration:none;color:#1c1b1f}
+.toc a:hover{border-color:#6d4aff;color:#6d4aff}
+.gs{margin-top:38px;scroll-margin-top:80px}
+.gs>h2{font-size:24px;display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.gs>h2 i{font-style:normal;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#efeaff}
+.gs>p.lead{color:#5c5750;max-width:820px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cd{background:#fff;border:1px solid #e7e2db;border-radius:16px;padding:16px}
+.cd h3{font-size:16px;margin-bottom:4px}
+.cd p{font-size:13.8px;color:#45413c;margin:0}
+.cd{min-width:0}.cd code{white-space:normal;word-break:break-word}
+.cd .ex{display:block;margin-top:8px;font-size:12.8px;color:#6d4aff;background:#f6f3ff;border-radius:10px;padding:7px 10px}
+.cd .bad{color:#b42318;background:#fff1f0}
+.do{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.do>div{border-radius:16px;padding:14px 16px;font-size:14px}
+.do .y{background:#ecfdf3;border:1px solid #abefc6}.do .n{background:#fef3f2;border:1px solid #fecdca}
+.do b{display:block;margin-bottom:6px}.do ul{margin:0;padding-left:18px}.do li{margin:3px 0}
+table.tb{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px;margin-top:10px}
+.tb th,.tb td{padding:10px 12px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.tb th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6f6a64;background:#faf8f5}
+.tb code,.cd code,p code,li code{font:12.5px ui-monospace,Menlo,monospace;background:#f3f0ea;border-radius:6px;padding:1px 5px}
+.tsc{overflow-x:auto}
+.tool{background:#fff;border:1px solid #e7e2db;border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.tool label{display:grid;gap:4px;font:600 13px system-ui;margin-bottom:10px}
+.tool input[type=color]{width:64px;height:38px;border:1px solid #e7e2db;border-radius:10px;padding:2px;background:#fff}
+.tool input[type=text],.tool input[type=number],.tool select{padding:9px 10px;border:1px solid #e7e2db;border-radius:10px;font:14px system-ui;width:100%}
+.cr-pv{border-radius:14px;padding:18px;display:grid;gap:6px;border:1px solid #e7e2db}
+.cr-pv .big{font-size:26px;font-weight:800}
+.ratio{font:800 40px system-ui;letter-spacing:-.02em}
+.pass{display:flex;flex-wrap:wrap;gap:6px}
+.pass span{font:700 12px system-ui;padding:4px 10px;border-radius:99px}
+.pass .ok{background:#dcfce7;color:#166534}.pass .no{background:#fee2e2;color:#991b1b}
+.tool>div{min-width:0}.ts-out{overflow:hidden}
+.ts-out div{display:flex;gap:12px;align-items:baseline;border-bottom:1px dashed #eee;padding:4px 0;overflow:hidden;white-space:nowrap}
+.ts-out small{width:110px;flex:none;color:#6f6a64;font:12px ui-monospace,monospace}
+pre.code{background:#1c1b1f;color:#e9e6f5;border-radius:12px;padding:12px 14px;font:12.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin-top:8px}
+.ck{background:#fff;border:1px solid #e7e2db;border-radius:16px;padding:6px 16px 12px;margin-top:10px}
+.ck h3{font-size:15px;margin:12px 0 6px;display:flex;justify-content:space-between}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px;border-bottom:1px solid #f3f0ea;cursor:pointer}
+.ck label:last-child{border-bottom:0}
+.ck input{margin-top:3px;width:17px;height:17px;accent-color:#16a34a;flex:none}
+.ck label:has(input:checked) span{color:#8a847b;text-decoration:line-through}
+.ck em{font-style:normal;font:700 11px system-ui;padding:1px 7px;border-radius:99px;background:#efeaff;color:#5b3fd6;margin-left:6px;white-space:nowrap}
+.pbar{height:10px;border-radius:99px;background:#efeae2;overflow:hidden;margin:8px 0}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);width:0;transition:width .4s}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fonts div{background:#fff;border:1px solid #e7e2db;border-radius:14px;padding:12px 14px}
+.fonts b{font-size:22px;display:block;line-height:1.2}
+.fonts small{color:#6f6a64;font-size:12.5px}
+.motion-demo{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.motion-demo div{background:#fff;border:1px solid #e7e2db;border-radius:14px;padding:12px;font-size:13px}
+.motion-demo .tr{height:34px;background:#f3f0ea;border-radius:9px;position:relative;margin:8px 0}
+.motion-demo .tr i{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:7px;background:#6d4aff}
+.motion-demo div:hover .tr i,.motion-demo div.go .tr i{transform:translateX(calc(100% * 5))}
+.note{font-size:13.5px;background:#fff8e6;border:1px solid #f5dfa8;border-radius:12px;padding:10px 14px;color:#6b4e0e;margin-top:12px}
+.src{columns:2;font-size:14px}.src a{color:#6d4aff}
+@media (max-width:760px){.do,.tool{grid-template-columns:1fr}.src{columns:1}}
+@media (prefers-reduced-motion:reduce){.motion-demo .tr i{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="pg-head"><h1>Panduan UI/UX, WCAG, Motion &amp; Tipografi</h1><p>Apa yang perlu tahu, apa yang wajib, apa yang patut buat dan apa yang patut elak bila bina website. Ringkas, praktikal, dengan alat interaktif (semak kontras, skala tulisan) dan senarai semak yang boleh ditanda. Gabungkan dengan <a href="pustaka.html">Pustaka Animasi</a>, <a href="reka-bentuk.html">Reka Bentuk</a> dan <a href="templat.html">Templat</a>.</p></header>
+<div class="bar"><input type="search" id="q" placeholder="Cari: kontras, font, borang, Fitts, INP…" aria-label="Cari panduan"><span class="cnt" id="cnt"></span></div>
+<nav class="toc" aria-label="Isi kandungan"><a href="#ux">🧠 Hukum UX</a><a href="#heur">🔎 10 Heuristik</a><a href="#ui">🧱 Asas UI</a><a href="#tipo">🔤 Tipografi &amp; font</a><a href="#warna">🎨 Warna &amp; kontras</a><a href="#motion">🎬 Motion design</a><a href="#wcag">♿ WCAG 2.2</a><a href="#borang">📝 Borang</a><a href="#mobile">📱 Mudah alih</a><a href="#prestasi">⚡ Prestasi &amp; SEO</a><a href="#lancar">✅ Semak sebelum lancar</a><a href="#sumber">📚 Sumber</a></nav>
+
+<!-- ============ HUKUM UX ============ -->
+<section class="gs" id="ux"><h2><i>🧠</i>Hukum UX (Laws of UX)</h2><p class="lead">Prinsip psikologi yang menerangkan kenapa sesuatu reka bentuk terasa mudah atau susah. Bukan peraturan mati, tapi sebab di sebalik keputusan reka bentuk.</p>
+<div class="cards">
+<div class="cd"><h3>Hukum Fitts</h3><p>Masa untuk sampai ke sasaran bergantung pada jarak dan saiznya. Sasaran besar dan dekat lebih cepat ditekan.</p><span class="ex">Butang utama besar, butang hantar dekat dengan medan terakhir, menu di tepi skrin.</span></div>
+<div class="cd"><h3>Hukum Hick</h3><p>Lebih banyak pilihan = lebih lama membuat keputusan.</p><span class="ex">Hadkan menu utama 5–7 item, pecahkan borang panjang kepada langkah, tonjolkan satu pilihan disyorkan.</span></div>
+<div class="cd"><h3>Hukum Jakob</h3><p>Pengguna habiskan kebanyakan masa di laman lain, jadi mereka jangka laman awak berfungsi sama.</p><span class="ex">Logo kiri atas ke laman utama, troli di kanan atas, pautan bergaris/berwarna.</span></div>
+<div class="cd"><h3>Hukum Miller</h3><p>Ingatan jangka pendek terhad (kira-kira 7±2 item). Kumpulkan maklumat.</p><span class="ex">No. telefon dipecah 012-345 6789, kad harga dikumpul ikut pelan.</span></div>
+<div class="cd"><h3>Ambang Doherty</h3><p>Produktiviti naik bila sistem bertindak balas di bawah ~400ms.</p><span class="ex">Tunjuk skeleton/spinner serta-merta, kemas kini UI dahulu (optimistic UI).</span></div>
+<div class="cd"><h3>Kesan Von Restorff</h3><p>Benda yang berbeza daripada yang lain lebih diingati.</p><span class="ex">Satu butang CTA berwarna terang; pelan "Paling popular" ditonjolkan.</span></div>
+<div class="cd"><h3>Hukum Tesler</h3><p>Setiap sistem ada kerumitan yang tak boleh dibuang; persoalannya siapa yang tanggung.</p><span class="ex">Isi poskod → bandar diisi automatik. Sistem tanggung, bukan pengguna.</span></div>
+<div class="cd"><h3>Kesan Estetik-Kebolehgunaan</h3><p>Reka bentuk yang cantik dianggap lebih mudah digunakan.</p><span class="ex">Tapi cantik tak tutup masalah besar. Uji dengan pengguna sebenar.</span></div>
+<div class="cd"><h3>Kesan Matlamat-Kecerunan</h3><p>Orang lebih bermotivasi bila nampak makin hampir ke matlamat.</p><span class="ex">Bar kemajuan "Langkah 2/3", "Tinggal RM 12 untuk penghantaran percuma".</span></div>
+<div class="cd"><h3>Kesan Zeigarnik</h3><p>Tugasan yang belum siap lebih diingati.</p><span class="ex">"Profil 70% lengkap", senarai semak onboarding.</span></div>
+<div class="cd"><h3>Peraturan Puncak-Penghujung</h3><p>Pengalaman dinilai ikut saat paling kuat dan saat akhir.</p><span class="ex">Halaman "Terima kasih" yang menggembirakan, animasi berjaya selepas bayar.</span></div>
+<div class="cd"><h3>Kesan Kedudukan Siri</h3><p>Item pertama dan terakhir dalam senarai paling diingati.</p><span class="ex">Letak item penting di hujung kiri &amp; kanan nav bawah.</span></div>
+<div class="cd"><h3>Hukum Kedekatan (Gestalt)</h3><p>Benda yang dekat dianggap berkaitan.</p><span class="ex">Label rapat dengan medannya; jarak lebih besar antara kumpulan.</span></div>
+<div class="cd"><h3>Hukum Persamaan (Gestalt)</h3><p>Benda yang rupa sama dianggap fungsi sama.</p><span class="ex">Semua pautan satu warna; jangan gayakan teks biasa seperti butang.</span></div>
+<div class="cd"><h3>Prinsip Postel</h3><p>Terima input dengan longgar, keluarkan output dengan ketat.</p><span class="ex">Terima "0123456789" dan "012-345 6789", simpan dalam satu format.</span></div>
+</div></section>
+
+<!-- ============ HEURISTIK ============ -->
+<section class="gs" id="heur"><h2><i>🔎</i>10 Heuristik Kebolehgunaan (Nielsen)</h2><p class="lead">Senarai semak klasik untuk menilai mana-mana antara muka. Huraian di bawah ditulis semula dalam bahasa mudah.</p>
+<div class="tsc"><table class="tb"><thead><tr><th>#</th><th>Heuristik</th><th>Maksud</th><th>Contoh di website</th></tr></thead><tbody>
+<tr><td>1</td><td><b>Tunjuk status sistem</b></td><td>Pengguna sentiasa tahu apa sedang berlaku.</td><td>Spinner semasa hantar, "Disimpan ✓", bar muat naik.</td></tr>
+<tr><td>2</td><td><b>Padan dengan dunia sebenar</b></td><td>Guna bahasa dan susunan yang pengguna faham.</td><td>"Troli" bukan "Cart object"; tarikh format Malaysia.</td></tr>
+<tr><td>3</td><td><b>Kawalan &amp; kebebasan</b></td><td>Mudah undur atau keluar daripada kesilapan.</td><td>Butang Batal, Undo selepas padam, tutup modal dengan Esc.</td></tr>
+<tr><td>4</td><td><b>Konsisten &amp; standard</b></td><td>Benda sama nampak dan berfungsi sama di semua page.</td><td>Satu gaya butang utama; ikon troli sama di semua page.</td></tr>
+<tr><td>5</td><td><b>Cegah kesilapan</b></td><td>Lebih baik elak ralat daripada beri mesej ralat.</td><td>Pilih tarikh dari kalendar, sahkan sebelum padam.</td></tr>
+<tr><td>6</td><td><b>Kenal, bukan ingat</b></td><td>Jangan paksa pengguna mengingat maklumat.</td><td>Carian terkini, label kekal di atas medan (bukan placeholder sahaja).</td></tr>
+<tr><td>7</td><td><b>Fleksibel &amp; cekap</b></td><td>Pintasan untuk pengguna mahir tanpa mengelirukan pemula.</td><td>Kekunci pintas, "Beli lagi", isian automatik.</td></tr>
+<tr><td>8</td><td><b>Estetik &amp; minimalis</b></td><td>Buang maklumat yang tidak membantu.</td><td>Satu mesej utama di hero; FAQ untuk butiran.</td></tr>
+<tr><td>9</td><td><b>Bantu kenal &amp; pulih ralat</b></td><td>Mesej ralat jelas, beritahu cara betulkan.</td><td>"No. telefon perlu 10–11 digit" bukan "Input tidak sah".</td></tr>
+<tr><td>10</td><td><b>Bantuan &amp; dokumentasi</b></td><td>Bantuan mudah dicari bila perlu.</td><td>Tooltip, FAQ, butang WhatsApp sokongan.</td></tr>
+</tbody></table></div></section>
+
+<!-- ============ ASAS UI ============ -->
+<section class="gs" id="ui"><h2><i>🧱</i>Asas UI: hierarki, ruang &amp; keadaan komponen</h2><p class="lead">UI yang nampak "profesional" biasanya datang daripada ruang yang konsisten, hierarki yang jelas dan semua keadaan komponen difikirkan.</p>
+<div class="cards">
+<div class="cd"><h3>Grid 8pt</h3><p>Semua jarak gandaan 4 atau 8: 4, 8, 12, 16, 24, 32, 48, 64, 96.</p><span class="ex"><code>--s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px</code></span></div>
+<div class="cd"><h3>Hierarki visual</h3><p>Satu perkara paling penting setiap skrin. Gunakan saiz, ketebalan, warna dan ruang untuk susun kepentingan.</p><span class="ex">Tajuk besar → sub kecil kelabu → butang utama berwarna → butang kedua bergaris.</span></div>
+<div class="cd"><h3>Ruang dalam &lt; ruang luar</h3><p>Padding dalam kad lebih kecil daripada jarak antara kad. Ini menunjukkan apa yang berkumpul.</p><span class="ex">Padding kad 16px, jarak antara kad 24px, antara seksyen 64–96px.</span></div>
+<div class="cd"><h3>Jejari sudut sepadan</h3><p>Sudut dalam = sudut luar − padding.</p><span class="ex">Kad radius 20px, padding 8px → gambar dalam radius 12px.</span></div>
+<div class="cd"><h3>Bayang berlapis</h3><p>Bayang lembut dua lapis nampak lebih semula jadi daripada satu bayang gelap.</p><span class="ex"><code>box-shadow:0 1px 2px #0000000f,0 8px 24px #00000014</code></span></div>
+<div class="cd"><h3>Satu butang utama</h3><p>Setiap skrin hanya satu tindakan utama (warna penuh). Yang lain gaya kedua atau pautan.</p><span class="ex bad">Elak: 3 butang warna penuh bersebelahan.</span></div>
+</div>
+<div class="tsc"><table class="tb"><thead><tr><th>Keadaan</th><th>Butang</th><th>Senarai / data</th></tr></thead><tbody>
+<tr><td><b>Lalai</b></td><td>Warna jenama, teks jelas</td><td>Data dipapar</td></tr>
+<tr><td><b>Hover</b></td><td>Lebih gelap sedikit / naik 1–2px</td><td>Baris diserlahkan</td></tr>
+<tr><td><b>Fokus (papan kekunci)</b></td><td>Garis fokus jelas (<code>:focus-visible</code>) — <b>wajib</b></td><td>Garis fokus pada baris/pautan</td></tr>
+<tr><td><b>Aktif / ditekan</b></td><td>Turun sedikit (<code>scale(.97)</code>)</td><td>—</td></tr>
+<tr><td><b>Tidak aktif</b></td><td>Pudar + kursor not-allowed + sebab (tooltip)</td><td>—</td></tr>
+<tr><td><b>Memuat</b></td><td>Spinner dalam butang, elak klik dua kali</td><td>Skeleton</td></tr>
+<tr><td><b>Kosong</b></td><td>—</td><td>Ilustrasi + ayat + tindakan ("Belum ada pesanan. Mula membeli →")</td></tr>
+<tr><td><b>Ralat</b></td><td>Mesej dekat butang</td><td>Mesej + butang Cuba lagi</td></tr>
+<tr><td><b>Berjaya</b></td><td>✓ ringkas / toast</td><td>Item baru diserlahkan seketika</td></tr>
+</tbody></table></div></section>
+
+<!-- ============ TIPOGRAFI ============ -->
+<section class="gs" id="tipo"><h2><i>🔤</i>Tipografi &amp; font</h2><p class="lead">Kebanyakan website ialah teks. Tipografi yang baik = mudah dibaca, jelas hierarki, dan laju dimuat.</p>
+<div class="cards">
+<div class="cd"><h3>Saiz teks badan</h3><p>Minimum 16px untuk teks badan (lagi baik 16–18px). Di telefon, input bawah 16px menyebabkan iOS zum sendiri.</p></div>
+<div class="cd"><h3>Panjang baris</h3><p>45–75 aksara satu baris (lebih kurang 60–70ch). Terlalu panjang memenatkan mata.</p><span class="ex"><code>p{max-width:65ch}</code></span></div>
+<div class="cd"><h3>Jarak baris</h3><p>Teks badan 1.5–1.7. Tajuk besar lebih rapat: 1.05–1.2.</p></div>
+<div class="cd"><h3>Maksimum 2 keluarga font</h3><p>Satu untuk tajuk, satu untuk badan (atau satu sahaja dengan pelbagai berat). Lebih banyak = lambat &amp; serabut.</p></div>
+<div class="cd"><h3>Saiz responsif</h3><p>Guna <code>clamp()</code> supaya tajuk mengecil di telefon tanpa @media.</p><span class="ex"><code>h1{font-size:clamp(32px,6vw,64px)}</code></span></div>
+<div class="cd"><h3>Muat font dengan betul</h3><p><code>font-display:swap</code>, pramuat (preload) font tajuk, guna font berubah (variable font), atau stack sistem untuk laju maksimum.</p><span class="ex"><code>font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif</code></span></div>
+<div class="cd"><h3>Huruf besar &amp; jarak huruf</h3><p>Teks HURUF BESAR kecil (label) perlukan <code>letter-spacing:.08em–.15em</code>. Jangan HURUF BESAR untuk perenggan.</p></div>
+<div class="cd"><h3>Nombor dalam jadual</h3><p><code>font-variant-numeric:tabular-nums</code> supaya digit sejajar (harga, statistik, jam).</p></div>
+<div class="cd"><h3>Jawi / Arab</h3><p>Guna font yang menyokong Arab (Noto Naskh Arabic, Amiri, Scheherazade New) dan <code>lang="ar"</code> + <code>dir="rtl"</code> pada elemen itu.</p></div>
+</div>
+<h3 style="margin:18px 0 6px">🧮 Penjana skala tulisan (type scale)</h3>
+<div class="tool"><div><label>Saiz asas (px)<input type="number" id="tsBase" value="16" min="12" max="24"></label><label>Nisbah<select id="tsRatio"><option value="1.125">1.125 — Major Second (padat, dashboard)</option><option value="1.2">1.200 — Minor Third (seimbang)</option><option value="1.25" selected>1.250 — Major Third (laman biasa)</option><option value="1.333">1.333 — Perfect Fourth (editorial)</option><option value="1.5">1.500 — Perfect Fifth (landing berani)</option><option value="1.618">1.618 — Golden Ratio (dramatik)</option></select></label><label>Contoh teks<input type="text" id="tsText" value="Website yang cantik dan laju"></label><pre class="code" id="tsCode"></pre><button class="copy" id="tsCopy" data-copy="">Salin CSS</button></div><div class="ts-out" id="tsOut"></div></div>
+<h3 style="margin:18px 0 6px">✍️ Font percuma yang disyorkan (Google Fonts) ikut kegunaan</h3>
+<div class="fonts">
+<div><b style="font-family:Inter,system-ui">Inter</b><small>Sans moden neutral · UI, dashboard, sistem · sokongan Latin penuh</small></div>
+<div><b style="font-family:'Plus Jakarta Sans',system-ui">Plus Jakarta Sans</b><small>Mesra, moden (direka di Indonesia) · landing, startup, SaaS</small></div>
+<div><b style="font-family:Poppins,system-ui">Poppins</b><small>Geometri, popular di Malaysia · kedai, poster, pendidikan</small></div>
+<div><b style="font-family:'DM Sans',system-ui">DM Sans</b><small>Bersih, kecil cantik · aplikasi, kad produk</small></div>
+<div><b style="font-family:Manrope,system-ui">Manrope</b><small>Teknikal kemas · fintech, laporan</small></div>
+<div><b style="font-family:Outfit,system-ui">Outfit</b><small>Bulat, berani · jenama muda, kempen</small></div>
+<div><b style="font-family:Nunito,system-ui">Nunito</b><small>Bulat lembut · tadika, kanak-kanak, kesihatan</small></div>
+<div><b style="font-family:'Space Grotesk',system-ui">Space Grotesk</b><small>Unik, tekno · agensi, portfolio kreatif</small></div>
+<div><b style="font-family:'Playfair Display',Georgia,serif">Playfair Display</b><small>Serif elegan · tajuk hotel, fesyen, kad jemputan</small></div>
+<div><b style="font-family:'Cormorant Garamond',Georgia,serif">Cormorant Garamond</b><small>Serif mewah nipis · perkahwinan, butik (tajuk sahaja)</small></div>
+<div><b style="font-family:Lora,Georgia,serif">Lora</b><small>Serif mudah baca · blog, artikel panjang</small></div>
+<div><b style="font-family:Fraunces,Georgia,serif">Fraunces</b><small>Serif berkarakter · kafe, makanan, editorial</small></div>
+<div><b style="font-family:'IBM Plex Sans',system-ui">IBM Plex Sans</b><small>Korporat serius · B2B, kerajaan, guaman</small></div>
+<div><b style="font-family:'JetBrains Mono',monospace">JetBrains Mono</b><small>Monospace · kod, nombor teknikal</small></div>
+<div><b style="font-family:'Great Vibes',cursive">Great Vibes</b><small>Skrip tulisan tangan · nama pengantin sahaja, jangan untuk perenggan</small></div>
+<div><b style="font-family:'Noto Naskh Arabic',serif">نوتو نسخ عربي</b><small>Noto Naskh Arabic · Jawi, ayat al-Quran, masjid</small></div>
+</div>
+<div class="do"><div class="y"><b>✅ Pasangan selamat</b><ul><li>Playfair Display (tajuk) + Inter (badan)</li><li>Fraunces + DM Sans</li><li>Space Grotesk + Inter</li><li>Cormorant Garamond + Plus Jakarta Sans</li><li>Satu keluarga sahaja: Inter 400/600/800</li></ul></div><div class="n"><b>⛔ Elak</b><ul><li>Lebih 2 keluarga font + banyak berat (lambat)</li><li>Font skrip/hiasan untuk perenggan atau butang</li><li>Teks kelabu cair atas putih (kontras rendah)</li><li>Justify penuh di telefon (ruang berlubang)</li><li>Font nipis (100–200) untuk teks kecil</li></ul></div></div>
+<p class="note">Pratonton font di atas guna font yang ada dalam peranti awak. Untuk lihat semua font sebenar, buka page <a href="reka-bentuk.html">Reka Bentuk</a> (memuat Google Fonts).</p>
+</section>
+
+<!-- ============ WARNA ============ -->
+<section class="gs" id="warna"><h2><i>🎨</i>Warna &amp; kontras</h2><p class="lead">Warna yang baik bukan sahaja cantik, tapi boleh dibaca oleh semua orang (termasuk buta warna dan skrin terang di luar).</p>
+<div class="cards">
+<div class="cd"><h3>Peraturan 60-30-10</h3><p>60% warna neutral (latar), 30% warna kedua (kad, seksyen), 10% warna aksen (butang, pautan).</p></div>
+<div class="cd"><h3>Skala warna 50–900</h3><p>Setiap warna jenama ada 9–10 tona. Contoh: 50 untuk latar lembut, 500 untuk butang, 700 untuk teks atas latar cerah.</p></div>
+<div class="cd"><h3>Warna semantik</h3><p>Hijau = berjaya, kuning = amaran, merah = ralat, biru = maklumat. Konsisten di seluruh laman.</p></div>
+<div class="cd"><h3>Jangan bergantung pada warna sahaja</h3><p>Tambah ikon atau teks. Contoh medan ralat: sempadan merah + ikon ⚠️ + mesej.</p></div>
+<div class="cd"><h3>Mod gelap</h3><p>Jangan hitam penuh #000 dan putih penuh #fff; guna #0f1115 dan #e8eaee. Kurangkan ketepuan warna aksen.</p><span class="ex"><code>@media (prefers-color-scheme:dark){…}</code></span></div>
+<div class="cd"><h3>Teks atas gambar</h3><p>Tambah lapisan gelap (overlay) atau gradient supaya kontras cukup.</p><span class="ex"><code>background:linear-gradient(#0008,#0000),url(...)</code></span></div>
+</div>
+<h3 style="margin:18px 0 6px">🧪 Penyemak kontras (WCAG)</h3>
+<div class="tool"><div><label>Warna teks<span style="display:flex;gap:8px"><input type="color" id="crFg" value="#6b7280"><input type="text" id="crFgT" value="#6b7280" aria-label="Kod warna teks"></span></label><label>Warna latar<span style="display:flex;gap:8px"><input type="color" id="crBg" value="#ffffff"><input type="text" id="crBgT" value="#ffffff" aria-label="Kod warna latar"></span></label>
+<div class="ratio" id="crR">0:1</div><div class="pass" id="crP"></div>
+<p style="font-size:13px;color:#6f6a64;margin-top:10px">AA: teks biasa ≥ 4.5:1, teks besar (≥ 24px, atau ≥ 18.66px tebal) ≥ 3:1, ikon &amp; sempadan komponen ≥ 3:1. AAA: teks biasa ≥ 7:1.</p></div>
+<div class="cr-pv" id="crPv"><span class="big">Tajuk contoh 24px</span><span>Teks biasa 16px: Daftar sekarang untuk diskaun 20%.</span><small>Teks kecil 13px: Terma &amp; syarat dikenakan.</small><span><button style="font:600 14px system-ui;border:2px solid currentColor;background:none;color:inherit;border-radius:10px;padding:8px 14px">Butang bergaris</button></span></div></div>
+</section>
+
+<!-- ============ MOTION ============ -->
+<section class="gs" id="motion"><h2><i>🎬</i>Motion design untuk web</h2><p class="lead">Animasi yang baik menerangkan apa yang berlaku (dari mana datang, ke mana pergi), bukan sekadar hiasan. Hover kotak di bawah untuk bandingkan easing &amp; tempoh.</p>
+<div class="tsc"><table class="tb"><thead><tr><th>Jenis</th><th>Tempoh</th><th>Easing</th><th>Contoh</th></tr></thead><tbody>
+<tr><td>Maklum balas mikro</td><td>100–200ms</td><td>ease-out</td><td>Hover butang, suis, kotak semak</td></tr>
+<tr><td>Komponen kecil</td><td>200–300ms</td><td>ease-out (masuk) / ease-in (keluar)</td><td>Tooltip, dropdown, toast</td></tr>
+<tr><td>Komponen besar</td><td>300–450ms</td><td>ease-in-out / spring</td><td>Modal, laci (drawer), accordion</td></tr>
+<tr><td>Peralihan page</td><td>350–600ms</td><td>ease-in-out</td><td>View Transitions, hero bertukar</td></tr>
+<tr><td>Hiasan latar</td><td>4–20s, gelung</td><td>linear / ease-in-out</td><td>Aurora, marquee, gradient (dijeda bila luar skrin)</td></tr>
+</tbody></table></div>
+<div class="motion-demo" id="mdemo">
+<div><b>linear</b><div class="tr"><i style="transition:transform .6s linear"></i></div>Kelajuan sama. Sesuai putaran &amp; marquee, nampak mekanikal untuk UI.</div>
+<div><b>ease-out</b><div class="tr"><i style="transition:transform .6s cubic-bezier(.16,1,.3,1)"></i></div>Laju di awal, perlahan di hujung. <b>Terbaik untuk benda masuk.</b></div>
+<div><b>ease-in</b><div class="tr"><i style="transition:transform .6s cubic-bezier(.7,0,.84,0)"></i></div>Perlahan di awal. Untuk benda keluar dari skrin.</div>
+<div><b>ease-in-out</b><div class="tr"><i style="transition:transform .6s cubic-bezier(.65,0,.35,1)"></i></div>Untuk benda bergerak dari A ke B dalam skrin.</div>
+<div><b>spring / bounce</b><div class="tr"><i style="transition:transform .7s cubic-bezier(.3,1.6,.5,1)"></i></div>Terlebih sikit lalu balik. Ceria; guna sedikit sahaja.</div>
+<div><b>terlalu lambat (1.5s)</b><div class="tr"><i style="transition:transform 1.5s ease"></i></div>⛔ Pengguna menunggu. UI rasa berat.</div>
+</div>
+<div class="cards" style="margin-top:12px">
+<div class="cd"><h3>Animasi transform &amp; opacity sahaja</h3><p>Sifat ini dikendalikan oleh GPU (composite). Elak animasi <code>width</code>, <code>top</code>, <code>margin</code>, <code>box-shadow</code> besar dan <code>filter:blur</code>.</p></div>
+<div class="cd"><h3>Choreography / stagger</h3><p>Item senarai masuk berselang 30–60ms. Lebih daripada itu terasa lambat.</p></div>
+<div class="cd"><h3>Hormati prefers-reduced-motion</h3><p>Sesetengah orang pening dengan gerakan. Matikan animasi besar untuk mereka (lihat WCAG 2.3.3).</p><span class="ex"><code>@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</code></span></div>
+<div class="cd"><h3>Animasi bermakna</h3><p>Modal membesar dari butang yang ditekan; item ke troli terbang ke ikon troli. Gerakan menunjukkan hubungan.</p></div>
+<div class="cd"><h3>Jangan halang pengguna</h3><p>Pengguna boleh klik/scroll semasa animasi. Animasi pembuka (intro) mesti boleh dilangkau.</p></div>
+<div class="cd"><h3>Jeda bila tak nampak</h3><p>Guna IntersectionObserver untuk jeda gelung animasi di luar skrin, jimat bateri telefon.</p></div>
+<div class="cd"><h3>12 prinsip animasi (versi UI)</h3><p>Paling berguna untuk web: <b>timing</b>, <b>easing</b> (slow in/out), <b>anticipation</b> (sedikit undur sebelum bergerak), <b>follow-through</b> (spring), <b>staging</b> (fokus satu benda), <b>secondary action</b> (ikon berputar dalam butang).</p></div>
+<div class="cd"><h3>Tiada kelipan berbahaya</h3><p>Jangan kelip lebih 3 kali sesaat (WCAG 2.3.1) — boleh mencetuskan sawan.</p><span class="ex bad">Elak: latar berkelip pantas, strobe merah.</span></div>
+</div>
+<p class="note">Contoh siap salin: <a href="pustaka.html#s-mi">Mikro-interaksi</a>, <a href="pustaka.html#s-ease">Easing</a> dan <a href="pustaka.html#s-kf">Keyframe</a> dalam Pustaka Animasi.</p>
+</section>
+
+<!-- ============ WCAG ============ -->
+<section class="gs" id="wcag"><h2><i>♿</i>Kebolehcapaian: WCAG 2.2</h2><p class="lead"><b>WCAG</b> (Web Content Accessibility Guidelines) ialah piawaian W3C supaya website boleh digunakan oleh semua orang: orang buta (pembaca skrin), rabun, buta warna, pekak, masalah tangan (papan kekunci sahaja), dan masalah kognitif. Versi stabil terkini ialah <b>WCAG 2.2</b>; WCAG 3.0 masih draf. Sasaran biasa untuk website ialah <b>tahap AA</b>.</p>
+<div class="cards">
+<div class="cd"><h3>P — Boleh dilihat (Perceivable)</h3><p>Maklumat boleh dikesan: teks alt gambar, sari kata video, kontras cukup, tidak bergantung pada warna sahaja.</p></div>
+<div class="cd"><h3>O — Boleh dikendali (Operable)</h3><p>Semua boleh digunakan dengan papan kekunci, fokus nampak, masa cukup, sasaran tekan cukup besar, tiada kelipan berbahaya.</p></div>
+<div class="cd"><h3>U — Boleh difahami (Understandable)</h3><p>Bahasa jelas (<code>lang="ms"</code>), navigasi konsisten, label borang, mesej ralat membantu.</p></div>
+<div class="cd"><h3>R — Teguh (Robust)</h3><p>HTML semantik yang betul supaya pembaca skrin faham: <code>&lt;button&gt;</code> untuk butang, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, nama &amp; peranan komponen.</p></div>
+</div>
+<h3 style="margin:18px 0 6px">🆕 Apa yang baru dalam WCAG 2.2</h3>
+<div class="tsc"><table class="tb"><thead><tr><th>Kriteria</th><th>Tahap</th><th>Maksud ringkas</th></tr></thead><tbody>
+<tr><td>2.4.11 Fokus tidak terlindung (minimum)</td><td>AA</td><td>Elemen yang difokus tidak boleh ditutup sepenuhnya oleh header melekat, banner kuki, dll.</td></tr>
+<tr><td>2.4.12 Fokus tidak terlindung (penuh)</td><td>AAA</td><td>Tiada langsung bahagian elemen fokus yang tertutup.</td></tr>
+<tr><td>2.4.13 Rupa fokus</td><td>AAA</td><td>Garis fokus cukup tebal dan kontras.</td></tr>
+<tr><td>2.5.7 Pergerakan seret</td><td>AA</td><td>Apa-apa yang perlu diseret mesti ada cara lain (contohnya butang ← → dalam kanban).</td></tr>
+<tr><td>2.5.8 Saiz sasaran (minimum)</td><td>AA</td><td>Sasaran tekan sekurang-kurangnya 24×24 px (atau ada jarak cukup).</td></tr>
+<tr><td>3.2.6 Bantuan konsisten</td><td>A</td><td>Pautan bantuan (WhatsApp, hubungi) di tempat sama setiap page.</td></tr>
+<tr><td>3.3.7 Input berulang</td><td>A</td><td>Jangan minta maklumat sama dua kali (contoh: "alamat bil sama dengan penghantaran").</td></tr>
+<tr><td>3.3.8 Pengesahan boleh capai (minimum)</td><td>AA</td><td>Log masuk tidak memerlukan ujian ingatan/teka-teki; benarkan tampal kata laluan &amp; pengurus kata laluan.</td></tr>
+<tr><td>3.3.9 Pengesahan boleh capai (penuh)</td><td>AAA</td><td>Versi lebih ketat untuk log masuk.</td></tr>
+<tr><td>4.1.1 Parsing</td><td>—</td><td>Dibuang dalam 2.2 (dianggap usang).</td></tr>
+</tbody></table></div>
+<h3 style="margin:18px 0 6px">🧩 Kod asas kebolehcapaian (siap salin)</h3>
+<pre class="code">&lt;html lang="ms"&gt;
+&lt;a class="skip" href="#isi"&gt;Langkau ke kandungan&lt;/a&gt;   &lt;!-- pautan pertama dalam &lt;body&gt; --&gt;
+&lt;main id="isi"&gt;…&lt;/main&gt;
+
+&lt;img src="kek.jpg" alt="Kek coklat 2 tingkat dengan strawberi"&gt;   &lt;!-- hiasan: alt="" --&gt;
+&lt;button aria-label="Tutup"&gt;✕&lt;/button&gt;                            &lt;!-- butang ikon perlu nama --&gt;
+&lt;label for="emel"&gt;E-mel&lt;/label&gt;&lt;input id="emel" type="email" autocomplete="email"&gt;
+&lt;p id="err" role="alert"&gt;E-mel tidak sah&lt;/p&gt;                    &lt;!-- diumum pembaca skrin --&gt;
+&lt;div aria-live="polite"&gt;3 item dalam troli&lt;/div&gt;
+
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid #6d4aff;outline-offset:2px}       /* jangan outline:none tanpa ganti */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</pre>
+</section>
+
+<!-- ============ BORANG ============ -->
+<section class="gs" id="borang"><h2><i>📝</i>Borang yang mudah diisi</h2><p class="lead">Borang ialah tempat paling banyak pengguna berputus asa. Setiap medan yang dibuang = lebih ramai siap.</p>
+<div class="do"><div class="y"><b>✅ Buat</b><ul><li>Label di atas medan, sentiasa kelihatan</li><li>Satu lajur (lebih cepat diisi)</li><li>Jenis input betul: <code>type="email"</code>, <code>type="tel"</code>, <code>inputmode="numeric"</code></li><li><code>autocomplete</code>: name, email, tel, street-address, postal-code</li><li>Semak selepas pengguna keluar dari medan (blur), bukan setiap kekunci</li><li>Mesej ralat dekat medan + cara betulkan</li><li>Tanda medan pilihan "(pilihan)" bukan tanda * pada semua</li><li>Butang tulis tindakan: "Hantar pertanyaan", bukan "Submit"</li><li>Simpan input bila ralat (jangan kosongkan borang)</li></ul></div>
+<div class="n"><b>⛔ Elak</b><ul><li>Placeholder sebagai ganti label</li><li>Captcha teka-teki (guna honeypot/semakan pelayan)</li><li>Halang tampal (paste) kata laluan</li><li>Medan yang tak perlu (faks, jantina, tarikh lahir tanpa sebab)</li><li>Butang "Reset" di sebelah "Hantar"</li><li>Mesej ralat umum: "Ralat berlaku"</li><li>Dropdown untuk pilihan kurang 5 (guna radio)</li><li>Semakan hanya di pelayar (perlu semak di pelayan juga)</li></ul></div></div></section>
+
+<!-- ============ MOBILE ============ -->
+<section class="gs" id="mobile"><h2><i>📱</i>Mudah alih (mobile-first)</h2><p class="lead">Kebanyakan pelawat website di Malaysia datang dari telefon. Reka untuk skrin kecil dahulu, kemudian besarkan.</p>
+<div class="cards">
+<div class="cd"><h3>Saiz sasaran tekan</h3><p>WCAG AA minimum 24px; panduan Apple 44pt dan Material 48dp. Untuk butang utama, sasarkan 44–48px.</p></div>
+<div class="cd"><h3>Zon ibu jari</h3><p>Tindakan utama di bahagian bawah skrin (bar beli melekat, nav bawah).</p></div>
+<div class="cd"><h3>Viewport</h3><p><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> — jangan halang zum.</p></div>
+<div class="cd"><h3>Tinggi skrin sebenar</h3><p>Guna <code>100dvh</code> bukan <code>100vh</code> (bar alamat telefon).</p></div>
+<div class="cd"><h3>Kawasan selamat (notch)</h3><p><code>padding-bottom:env(safe-area-inset-bottom)</code> untuk bar bawah.</p></div>
+<div class="cd"><h3>Hover tiada di telefon</h3><p>Jangan sorok maklumat penting di sebalik hover. Guna <code>@media (hover:hover)</code> untuk efek hover.</p></div>
+<div class="cd"><h3>Tiada skrol ke tepi</h3><p>Uji pada lebar 360–390px. Punca biasa: gambar tanpa <code>max-width:100%</code>, grid tanpa <code>minmax(0,1fr)</code>, teks panjang tanpa patah.</p></div>
+<div class="cd"><h3>Input 16px</h3><p>Font input kurang 16px buat iOS zum masuk sendiri.</p></div>
+</div></section>
+
+<!-- ============ PRESTASI ============ -->
+<section class="gs" id="prestasi"><h2><i>⚡</i>Prestasi &amp; SEO asas</h2><p class="lead">Website cantik yang lambat = pelawat lari. Google juga guna kelajuan (Core Web Vitals) dalam ranking.</p>
+<div class="tsc"><table class="tb"><thead><tr><th>Metrik</th><th>Baik</th><th>Maksud</th><th>Cara baiki</th></tr></thead><tbody>
+<tr><td><b>LCP</b> Largest Contentful Paint</td><td>≤ 2.5s</td><td>Bila kandungan utama (hero) muncul</td><td>Mampatkan gambar hero (WebP/AVIF), <code>fetchpriority="high"</code>, kurangkan CSS/JS penghalang</td></tr>
+<tr><td><b>INP</b> Interaction to Next Paint</td><td>≤ 200ms</td><td>Berapa cepat page bertindak balas bila diklik</td><td>Kurangkan JS berat, pecahkan tugas panjang, elak library besar</td></tr>
+<tr><td><b>CLS</b> Cumulative Layout Shift</td><td>≤ 0.1</td><td>Berapa banyak susun atur melompat</td><td>Beri <code>width</code>/<code>height</code> atau <code>aspect-ratio</code> pada gambar, simpan ruang untuk iklan/banner</td></tr>
+</tbody></table></div>
+<div class="cards" style="margin-top:12px">
+<div class="cd"><h3>Gambar</h3><p>WebP/AVIF, saiz ikut paparan, <code>loading="lazy"</code> untuk gambar bawah, <code>srcset</code> untuk telefon.</p></div>
+<div class="cd"><h3>Font</h3><p>Maksimum 2 keluarga, <code>font-display:swap</code>, preload font tajuk.</p></div>
+<div class="cd"><h3>JS</h3><p>Muat dengan <code>defer</code>. Tanya: perlu ke library ini? CSS boleh buat banyak animasi tanpa JS.</p></div>
+<div class="cd"><h3>Cache di cPanel</h3><p>Hidupkan gzip/brotli dan cache fail statik dalam .htaccess.</p></div>
+<div class="cd"><h3>Meta SEO</h3><p><code>&lt;title&gt;</code> unik 50–60 aksara, <code>meta description</code> 120–160 aksara, satu <code>&lt;h1&gt;</code> setiap page.</p></div>
+<div class="cd"><h3>Kongsi media sosial</h3><p>Open Graph: <code>og:title</code>, <code>og:description</code>, <code>og:image</code> (1200×630) supaya cantik bila dikongsi di WhatsApp/Facebook.</p></div>
+<div class="cd"><h3>Data berstruktur</h3><p>JSON-LD untuk perniagaan tempatan (alamat, waktu buka) membantu paparan di Google.</p></div>
+<div class="cd"><h3>Uji</h3><p>PageSpeed Insights, Lighthouse dalam Chrome DevTools, dan cuba di telefon lama dengan 4G.</p></div>
+</div></section>
+
+<!-- ============ CHECKLIST ============ -->
+<section class="gs" id="lancar"><h2><i>✅</i>Senarai semak sebelum lancar</h2><p class="lead">Tanda setiap perkara bila dah buat. Tanda disimpan dalam pelayar awak sahaja.</p>
+<div class="pbar"><i id="ckBar"></i></div><p id="ckTxt" style="font-size:14px;font-weight:600"></p><button class="copy" id="ckReset" style="margin-top:4px">Set semula</button>
+<div id="ckList"></div></section>
+
+<!-- ============ SUMBER ============ -->
+<section class="gs" id="sumber"><h2><i>📚</i>Sumber rujukan rasmi</h2><p class="lead">Untuk belajar lebih dalam (bahasa Inggeris).</p>
+<ul class="src"><li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">W3C — WCAG 2 Overview</a></li><li><a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">W3C — How to Meet WCAG (Quick Reference)</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility" target="_blank" rel="noopener">MDN — Accessibility</a></li><li><a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev — Core Web Vitals</a></li><li><a href="https://lawsofux.com/" target="_blank" rel="noopener">Laws of UX</a></li><li><a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">NN/g — 10 Usability Heuristics</a></li><li><a href="https://m3.material.io/styles/motion/overview" target="_blank" rel="noopener">Material Design 3 — Motion</a></li><li><a href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" rel="noopener">Apple Human Interface Guidelines</a></li><li><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li><li><a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a></li></ul></section>
+<footer>Katalog Web · Panduan · Ditulis semula dalam bahasa mudah; rujuk sumber rasmi untuk teks penuh piawaian.</footer>
+</div>
+<script src="js/site.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* --- Skala tulisan --- */
+const names=['xs','sm','base','lg','xl','2xl','3xl','4xl','5xl'];
+function ts(){const b=+$('#tsBase').value||16,r=+$('#tsRatio').value,t=$('#tsText').value.replace(/</g,'&lt;');
+  const sz=names.map((n,i)=>+(b*Math.pow(r,i-2)).toFixed(2));
+  $('#tsOut').innerHTML=sz.slice().reverse().map((v,i)=>`<div><small>--fs-${names[names.length-1-i]} ${v}px</small><span style="font-size:${v}px;font-weight:${v>b*1.5?800:400};line-height:1.15">${t}</span></div>`).join('');
+  const css=':root{\n'+names.map((n,i)=>`  --fs-${n}: ${(sz[i]/16).toFixed(3)}rem; /* ${sz[i]}px */`).join('\n')+'\n}\nbody{font-size:var(--fs-base);line-height:1.6}\nh1{font-size:var(--fs-5xl)} h2{font-size:var(--fs-3xl)} h3{font-size:var(--fs-xl)}';
+  $('#tsCode').textContent=css;$('#tsCopy').dataset.copy=css}
+['#tsBase','#tsRatio','#tsText'].forEach(s=>$(s).addEventListener('input',ts));ts();
+/* --- Kontras --- */
+const hex=v=>{v=v.trim().replace('#','');if(v.length===3)v=[...v].map(c=>c+c).join('');return /^[0-9a-f]{6}$/i.test(v)?'#'+v.toLowerCase():null};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function cr(src){if(src==='t'){const f=hex($('#crFgT').value),b=hex($('#crBgT').value);if(f)$('#crFg').value=f;if(b)$('#crBg').value=b}else{$('#crFgT').value=$('#crFg').value;$('#crBgT').value=$('#crBg').value}
+  const f=$('#crFg').value,b=$('#crBg').value,L1=lum(f),L2=lum(b),r=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
+  $('#crR').textContent=r.toFixed(2)+':1';$('#crPv').style.cssText=`color:${f};background:${b}`;
+  const t=[['AA teks biasa',4.5],['AA teks besar',3],['AA ikon/UI',3],['AAA teks biasa',7],['AAA teks besar',4.5]];
+  $('#crP').innerHTML=t.map(([n,m])=>`<span class="${r>=m?'ok':'no'}">${r>=m?'✓':'✗'} ${n}</span>`).join('')}
+['#crFg','#crBg'].forEach(s=>$(s).addEventListener('input',()=>cr('c')));['#crFgT','#crBgT'].forEach(s=>$(s).addEventListener('input',()=>cr('t')));cr('c');
+/* --- Demo motion: ketik untuk main di telefon --- */
+$$('#mdemo>div').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('go')));
+/* --- Senarai semak --- */
+const CK={'Kandungan & SEO':['Setiap page ada <title> unik dan meta description','Satu <h1> setiap page; tajuk ikut susunan h2, h3','Gambar Open Graph 1200×630 untuk perkongsian','Tiada salah ejaan / teks "lorem ipsum" tertinggal','Favicon & ikon aplikasi (PWA) ada','Pautan rosak (404) disemak'],
+ 'Kebolehcapaian (WCAG AA)':['lang="ms" pada <html>|A','Semua gambar bermakna ada alt; hiasan alt=""|A','Kontras teks ≥ 4.5:1 (teks besar ≥ 3:1)|AA','Boleh guna seluruh laman dengan Tab & Enter sahaja|A','Garis fokus kelihatan pada semua elemen boleh klik|AA','Fokus tidak tertutup header melekat / banner kuki|AA','Sasaran tekan ≥ 24×24px|AA','Semua medan borang ada <label>|A','Mesej ralat jelas & diumumkan (role="alert")|A','Tiada kelipan lebih 3 kali sesaat|A','Animasi dimatikan bila prefers-reduced-motion|AAA','Video ada sari kata|A'],
+ 'Mudah alih':['Diuji pada lebar 360–390px, tiada skrol ke tepi','Butang utama mudah dicapai ibu jari','Saiz font input ≥ 16px','Hover bukan satu-satunya cara lihat maklumat','Diuji pada telefon sebenar (Android & iPhone jika boleh)'],
+ 'Prestasi':['Gambar dimampat (WebP/AVIF) & ada width/height','Gambar bawah lipatan loading="lazy"','Maksimum 2 keluarga font, font-display:swap','Skor PageSpeed mudah alih ≥ 80','Animasi berat dijeda bila luar skrin'],
+ 'Borang & keselamatan':['Borang disemak di pelayan, bukan pelayar sahaja','Perlindungan spam (honeypot / had kadar)','HTTPS aktif (SSL cPanel / AutoSSL)','Output dipapar dengan htmlspecialchars (elak XSS)','Kata laluan disimpan dengan password_hash','Tiada kata laluan / API key dalam kod di GitHub'],
+ 'Selepas lancar':['Google Search Console & sitemap.xml dihantar','Analitik (contoh: Google Analytics / Plausible) dipasang','Backup cPanel berkala','Uji borang hubungi sampai ke e-mel/WhatsApp']};
+const KEY='panduan-semak-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('#ckList').innerHTML=Object.entries(CK).map(([g,items],gi)=>`<div class="ck"><h3>${g}<small data-g="${gi}"></small></h3>${items.map((it,i)=>{const [t,l]=it.split('|'),id=gi+'-'+i;return `<label><input type="checkbox" data-id="${id}" ${st[id]?'checked':''}><span>${esc(t)}${l?`<em>WCAG ${l}</em>`:''}</span></label>`}).join('')}</div>`).join('');
+function upd(){const all=$$('#ckList input'),d=all.filter(x=>x.checked).length;$('#ckBar').style.width=(d/all.length*100)+'%';$('#ckTxt').textContent=`${d} / ${all.length} siap (${Math.round(d/all.length*100)}%)`;
+  $$('#ckList .ck').forEach((c,gi)=>{const a=[...c.querySelectorAll('input')];c.querySelector('small').textContent=a.filter(x=>x.checked).length+'/'+a.length})}
+$('#ckList').addEventListener('change',e=>{st[e.target.dataset.id]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}upd()});
+$('#ckReset').onclick=()=>{st={};try{localStorage.removeItem(KEY)}catch(x){}$$('#ckList input').forEach(x=>x.checked=false);upd()};upd();
+/* --- Carian --- */
+const items=()=>$$('.cd,.tb tbody tr,.fonts>div,.ck label,.motion-demo>div,.do li');
+function find(){const q=$('#q').value.trim().toLowerCase();let n=0;items().forEach(e=>{const ok=!q||e.textContent.toLowerCase().includes(q);e.classList.toggle('hidden',!ok);if(ok)n++});
+  $$('.gs').forEach(s=>{const has=!q||s.querySelector('.cd:not(.hidden),.tb tbody tr:not(.hidden),.fonts>div:not(.hidden),.ck label:not(.hidden),.motion-demo>div:not(.hidden),.do li:not(.hidden)')||s.querySelector('h2').textContent.toLowerCase().includes(q);s.classList.toggle('hidden',!has)});
+  $('#cnt').textContent=q?`${n} padanan`:`${items().length} item panduan`}
+$('#q').addEventListener('input',find);find();
+})();
+</script>
+</body>
+</html>
