@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papan Tugas — Kanban (Templat)</title>
+<style>
+:root{--bg:#f1f2f6;--col:#e7e9f0;--card:#fff;--ink:#1f2233;--mut:#7b7f95;--p:#4f46e5;--line:#d9dce6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:clip}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 22px;background:#fff;border-bottom:1px solid var(--line)}
+header h1{font-size:20px}header small{color:var(--mut)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools input{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:14px system-ui;min-width:0;width:180px}
+.btn{padding:9px 14px;border-radius:10px;border:0;background:var(--p);color:#fff;font:600 14px system-ui;cursor:pointer}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.prog{padding:14px 22px 0;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.prog div{flex:1;height:8px;background:var(--col);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);transform-origin:left;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(260px,1fr));gap:16px;padding:18px 22px 40px;overflow-x:auto;scroll-snap-type:x mandatory}
+.col{background:var(--col);border-radius:16px;padding:12px;display:flex;flex-direction:column;min-height:300px;scroll-snap-align:start;transition:background .2s,box-shadow .2s}
+.col.over{background:#dfe2ff;box-shadow:inset 0 0 0 2px var(--p)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px;font-weight:700;font-size:14px}
+.ch span{display:flex;gap:8px;align-items:center}.ch i{width:10px;height:10px;border-radius:50%}
+.ch em{font-style:normal;background:#fff;border-radius:999px;padding:1px 9px;font-size:12px;color:var(--mut);transition:transform .3s}
+.ch em.bump{animation:bp .4s}
+@keyframes bp{50%{transform:scale(1.4)}}
+.list{display:grid;gap:10px;flex:1;align-content:start;min-height:60px}
+.card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.06);cursor:grab;border-left:4px solid var(--c,#cbd5e1);animation:pop .3s cubic-bezier(.3,1.4,.5,1);transition:transform .15s,box-shadow .15s,opacity .2s}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(31,34,51,.1)}
+.card.drag{opacity:.4;transform:rotate(2deg)}
+.card b{display:block;font-size:14px;margin-bottom:6px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);gap:6px}
+.tag{padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px}
+.av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.mv{display:none;gap:4px;margin-top:8px}.mv button{flex:1;border:1px solid var(--line);background:#f8f9fc;border-radius:8px;padding:5px;cursor:pointer;font-size:12px}
+.card .x{float:right;border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px;opacity:0;transition:opacity .2s}
+.card:hover .x{opacity:1}
+.add{margin-top:10px;border:1.5px dashed var(--line);background:transparent;color:var(--mut);border-radius:10px;padding:9px;cursor:pointer;font:600 13px system-ui;transition:background .2s,color .2s}
+.add:hover{background:#fff;color:var(--p)}
+dialog{border:0;border-radius:18px;padding:22px;width:min(400px,92vw);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+dialog[open]{animation:dg .3s cubic-bezier(.3,1.3,.5,1)}
+@keyframes dg{from{opacity:0;transform:translateY(20px) scale(.96)}}
+dialog::backdrop{background:rgba(20,22,40,.45)}
+dialog form{display:grid;gap:10px}dialog input,dialog select{padding:11px;border:1px solid var(--line);border-radius:10px;font:15px system-ui;width:100%}
+.empty{color:var(--mut);font-size:13px;text-align:center;padding:16px 0}
+@media (hover:none),(max-width:700px){.mv{display:flex}.card .x{opacity:1}}
+@media (max-width:700px){.board{grid-template-columns:repeat(4,85vw)}.tools input{width:130px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div><h1>🗂️ Sprint 14 — Laman Web Baharu</h1><small>Seret kad antara lajur · data disimpan dalam pelayar ini</small></div><div class="tools"><input id="q" placeholder="🔍 Cari tugasan" aria-label="Cari"><button class="btn g" id="reset">Set semula</button><button class="btn" id="new">+ Tugasan</button></div></header>
+<div class="prog"><span id="pt">0% siap</span><div><i id="pb"></i></div></div>
+<main class="board" id="board"></main>
+<dialog id="dlg"><form method="dialog" id="df"><b style="font-size:18px">Tugasan baharu</b><input id="dt" required placeholder="Tajuk tugasan" aria-label="Tajuk"><select id="dtag" aria-label="Label"><option>Reka bentuk</option><option>Frontend</option><option>Backend</option><option>Ujian</option></select><select id="dwho" aria-label="Pemilik"><option>AL</option><option>SN</option><option>KM</option><option>RZ</option></select><select id="dcol" aria-label="Lajur"></select><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn g" value="cancel" formnovalidate>Batal</button><button class="btn" value="ok">Tambah</button></div></form></dialog>
+<script>
+const COLS=[['todo','Untuk dibuat','#94a3b8'],['doing','Sedang dibuat','#f59e0b'],['review','Semakan','#8b5cf6'],['done','Siap','#22c55e']];
+const TAG={'Reka bentuk':['#fce7f3','#be185d','#ec4899'],'Frontend':['#e0e7ff','#4338ca','#6366f1'],'Backend':['#dcfce7','#15803d','#22c55e'],'Ujian':['#fef3c7','#b45309','#f59e0b']};
+const WHO={AL:'#6366f1',SN:'#ec4899',KM:'#0ea5e9',RZ:'#f97316'};
+const SEED=[{id:1,t:'Wireframe halaman utama',tag:'Reka bentuk',who:'SN',c:'done'},{id:2,t:'Sistem warna & tipografi',tag:'Reka bentuk',who:'SN',c:'review'},{id:3,t:'Navbar responsif',tag:'Frontend',who:'AL',c:'doing'},{id:4,t:'API borang hubungi',tag:'Backend',who:'RZ',c:'doing'},{id:5,t:'Galeri produk + lightbox',tag:'Frontend',who:'KM',c:'todo'},{id:6,t:'Ujian mudah alih',tag:'Ujian',who:'AL',c:'todo'},{id:7,t:'Sambung pangkalan data',tag:'Backend',who:'RZ',c:'todo'},{id:8,t:'Ikon & favicon',tag:'Reka bentuk',who:'SN',c:'done'}];
+const KEY='kanban-demo-v1';let D;
+try{D=JSON.parse(localStorage.getItem(KEY))||SEED.slice()}catch(e){D=SEED.slice()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const board=document.getElementById('board'),q=document.getElementById('q');let dragId=null;
+function render(){const s=q.value.toLowerCase();board.innerHTML=COLS.map(([k,n,c])=>{const items=D.filter(x=>x.c===k&&x.t.toLowerCase().includes(s));
+return `<section class="col" data-c="${k}"><div class="ch"><span><i style="background:${c}"></i>${n}</span><em>${items.length}</em></div><div class="list">${items.map(card).join('')||'<div class="empty">Tiada tugasan</div>'}</div><button class="add" data-add="${k}">+ Tambah</button></section>`}).join('');
+const done=D.filter(x=>x.c==='done').length,p=D.length?Math.round(done/D.length*100):0;document.getElementById('pt').textContent=p+'% siap ('+done+'/'+D.length+')';document.getElementById('pb').style.transform=`scaleX(${p/100})`;bind()}
+function card(x){const t=TAG[x.tag],i=COLS.findIndex(c=>c[0]===x.c);return `<article class="card" draggable="true" data-id="${x.id}" style="--c:${t[2]}"><button class="x" data-del="${x.id}" aria-label="Padam">✕</button><b>${x.t.replace(/</g,'&lt;')}</b><div class="meta"><span class="tag" style="background:${t[0]};color:${t[1]}">${x.tag}</span><span class="av" style="background:${WHO[x.who]}">${x.who}</span></div><div class="mv"><button data-mv="-1" ${i===0?'disabled':''}>←</button><button data-mv="1" ${i===3?'disabled':''}>→</button></div></article>`}
+function move(id,c){const x=D.find(x=>x.id==id);if(!x||x.c===c)return;x.c=c;save();render();const em=board.querySelector(`[data-c="${c}"] em`);em&&em.classList.add('bump')}
+function bind(){board.querySelectorAll('.card').forEach(el=>{el.addEventListener('dragstart',e=>{dragId=el.dataset.id;el.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});el.addEventListener('dragend',()=>el.classList.remove('drag'))});
+board.querySelectorAll('.col').forEach(col=>{col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('over')});col.addEventListener('dragleave',e=>{if(!col.contains(e.relatedTarget))col.classList.remove('over')});col.addEventListener('drop',e=>{e.preventDefault();col.classList.remove('over');move(dragId,col.dataset.c)})})}
+board.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.del){D=D.filter(x=>x.id!=b.dataset.del);save();render()}
+else if(b.dataset.mv){const id=b.closest('.card').dataset.id,x=D.find(x=>x.id==id),i=COLS.findIndex(c=>c[0]===x.c)+ +b.dataset.mv;if(COLS[i])move(id,COLS[i][0])}
+else if(b.dataset.add)openDlg(b.dataset.add)});
+const dlg=document.getElementById('dlg'),dcol=document.getElementById('dcol');dcol.innerHTML=COLS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+function openDlg(c='todo'){dcol.value=c;document.getElementById('dt').value='';dlg.showModal()}
+document.getElementById('new').onclick=()=>openDlg();
+dlg.addEventListener('close',()=>{if(dlg.returnValue!=='ok')return;const t=document.getElementById('dt').value.trim();if(!t)return;D.push({id:Date.now(),t,tag:document.getElementById('dtag').value,who:document.getElementById('dwho').value,c:dcol.value});save();render()});
+document.getElementById('reset').onclick=()=>{D=SEED.map(x=>({...x}));save();render()};
+q.addEventListener('input',render);render();
+</script>
+<!--TPL-INFO-->
+<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>kanban.html</b> · satu fail (HTML + CSS + JS) · <b>10 KB</b> · <b>3</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Kad muncul (pop)</li><li>Lajur menyala bila seret</li><li>Kiraan melonjak</li><li>Dialog muncul</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Seret &amp; lepas (HTML5 Drag and Drop)</li><li>Butang ← → untuk telefon</li><li>Tambah/padam tugasan (&lt;dialog&gt;)</li><li>Carian</li><li>Simpan dalam localStorage (try/catch)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">scroll-snap</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">localStorage</span><span class="">Drag &amp; Drop API</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>modal</td><td><code>fixed inset-0 grid place-items-center</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr><tr><td>progress</td><td><code>h-2 rounded-full bg-gray-200 &gt; div</code></td><td><code>.progress &gt; .progress-bar</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/kanban.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->
+</body>
+</html>

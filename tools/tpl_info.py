@@ -1,0 +1,177 @@
+# Suntik / kemas kini blok "Apa yang digunakan dalam templat ini" di bawah setiap templat.
+# Jalankan dari akar repo:  python3 tools/tpl_info.py
+# Blok dibalut penanda <!--TPL-INFO--> ... <!--/TPL-INFO--> supaya boleh dijana semula.
+import os, re, html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TDIR = os.path.join(ROOT, 'templates')
+
+# fail: (prestasi, [efek & animasi], [fungsi JS], [komponen untuk padanan Tailwind/Bootstrap])
+M = {
+'dashboard-cerah': ('Sederhana', ['Nombor count-up (rAF)', 'Sparkline SVG dilukis (stroke-dashoffset)', 'Donut @property beranimasi', 'Bar scaleX', 'Kilauan (shine) pada kad', 'Tilt 3D ikut tetikus', 'Reveal on scroll', 'Marquee', 'Ping status'], ['Count-up nombor', 'Tooltip carta ikut tetikus', 'Tilt 3D (pointermove)', 'Reveal + jeda animasi (IntersectionObserver)', 'Semak prefers-reduced-motion'], ['grid', 'card', 'navbar', 'sidebar', 'progress', 'badge', 'tooltip']),
+'dashboard-gelap': ('Sederhana', ['Border berputar (@property sudut)', 'Gauge conic-gradient', 'Carta bar scaleY', 'Heatmap', 'Log langsung masuk satu-satu', 'Garis imbasan (scan)', 'Teks gradient', 'Ping status'], ['Log langsung (setInterval)', 'Count-up nombor', 'Jeda animasi luar skrin', 'Semak prefers-reduced-motion'], ['grid', 'card', 'navbar', 'progress', 'badge', 'table']),
+'app-mobile': ('Ringan', ['Bottom sheet naik dari bawah', 'Bar bajet tumbuh', 'Item transaksi masuk', 'Sorok/tunjuk baki (blur teks)'], ['Bottom nav tukar tab', 'Buka/tutup bottom sheet', 'Tambah transaksi ke senarai', 'Sorok baki'], ['navbar', 'card', 'offcanvas', 'form', 'progress', 'list']),
+'landing': ('Sederhana', ['Garisan tangan SVG dilukis', 'Mockup terapung', 'Marquee logo', 'Kad flip 3D', 'Toggle harga bulanan/tahunan', 'Testimoni scroll-snap', 'Kilauan butang', 'Reveal on scroll'], ['Toggle harga', 'Count-up statistik', 'Reveal (IntersectionObserver)', 'FAQ guna <details> (tanpa JS)'], ['navbar', 'grid', 'card', 'accordion', 'button', 'carousel']),
+'marketing': ('Sederhana', ['Teks outline besar', 'Lencana berputar', 'Countdown', 'Jalur marquee bersilang', 'Kad neo-brutal goyang', 'Konfeti CSS jatuh', 'Slider sebelum/selepas (clip-path)'], ['Countdown ke tarikh', 'Salin kod baucer (Clipboard API)', 'Slider sebelum/selepas (pointermove)', 'Reveal on scroll'], ['grid', 'card', 'button', 'badge', 'carousel']),
+'agensi': ('Ringan', ['Tipografi gergasi naik', 'Marquee bersilang', 'Hover isi penuh pada senarai servis', 'Lencana berputar'], ['Reveal on scroll', 'Tahun auto'], ['navbar', 'grid', 'list', 'button']),
+'produk': ('Sederhana', ['Zoom imej ikut tetikus', 'Tukar warna (CSS variable)', 'Stepper nombor gelongsor', 'Butang troli bertukar', 'Wishlist pecah', 'Degupan', 'Bar beli melekat'], ['Galeri thumbnail', 'Tukar varian warna', 'Kuantiti +/-', 'Tambah ke troli', 'Tab maklumat', 'Bunyi klik (Web Audio, pilihan)'], ['grid', 'card', 'tabs', 'button', 'badge', 'sticky']),
+'shopping': ('Sederhana', ['Kategori scroll-snap', 'Karusel banner + dot', 'Flash timer', 'Skeleton shimmer', 'Item terbang ke troli (WAAPI)', 'Laci troli', 'Bar penghantaran percuma'], ['Penapis + chip', 'Grid/senarai', 'Troli: tambah, kuantiti, jumlah', 'Karusel auto', 'Timer flash sale'], ['grid', 'card', 'carousel', 'offcanvas', 'badge', 'button', 'progress']),
+'restoran': ('Ringan', ['Ken Burns pada hero', 'Menu bertab fade', 'Reveal on scroll'], ['Tab menu', 'Borang tempahan meja', 'Status waktu buka'], ['navbar', 'tabs', 'grid', 'card', 'form']),
+'korporat': ('Ringan', ['Statistik count-up', 'Marquee pelanggan', 'Ikon terapung', 'Proses 4 langkah'], ['Count-up', 'Borang sebut harga', 'Menu mobile'], ['navbar', 'grid', 'card', 'form', 'sticky']),
+'klinik': ('Ringan', ['Blob latar bergerak', 'Ping status dibuka', 'Accordion FAQ'], ['Pilih tarikh & slot masa', 'Status dibuka/tutup ikut jam', 'FAQ <details>'], ['navbar', 'card', 'accordion', 'form', 'badge', 'sticky']),
+'hartanah': ('Ringan', ['Kad masuk', 'Hover angkat kad', 'Ikon kegemaran'], ['Carian & tapisan senarai', 'Tukar jual/sewa', 'Simpan kegemaran', 'Kalkulator pinjaman bulanan'], ['grid', 'card', 'form', 'badge', 'button']),
+'portfolio': ('Ringan', ['Teks peranan bertukar (menaip)', 'Kursor berkelip', 'Projek hover', 'Bar kemahiran', 'Garis masa'], ['Typewriter (setInterval)', 'Bar kemahiran animasi', 'Reveal on scroll'], ['navbar', 'grid', 'card', 'progress', 'list', 'sticky']),
+'portfolio-sinematik': ('Berat', ['Pintu masuk + loader', 'Tajuk gergasi', 'Karusel 3D (preserve-3d)', 'Kad bertindan', 'Lanyard berayun', 'Spotlight kursor', 'Equalizer muzik', 'Teks gradient', 'Kiub 3D'], ['Muzik latar (pilihan)', 'Karusel 3D ikut seret', 'Spotlight (pointermove)', 'Reveal + jeda animasi', 'Semak reduced-motion'], ['navbar', 'carousel', 'card', 'grid', 'modal']),
+'blog': ('Ringan', ['Bar bacaan (scroll progress)', 'Drop cap', 'Kad masuk'], ['Bar progres bacaan', 'Tapis kategori', 'Borang surat berita'], ['navbar', 'grid', 'card', 'badge', 'form']),
+'acara': ('Ringan', ['Countdown', 'Teks gradient bergerak', 'Pin peta melantun', 'Tab jadual'], ['Countdown', 'Jadual ikut hari (tab)', 'Pilih tiket'], ['navbar', 'tabs', 'grid', 'card', 'button']),
+'kursus': ('Ringan', ['Butang tekan (box-shadow)', 'Progress bar', 'Testimoni scroll-snap', 'Goyang kad'], ['Silibus accordion', 'Kemajuan kursus', 'Reveal on scroll'], ['navbar', 'grid', 'card', 'accordion', 'progress', 'carousel']),
+'laporan-sales': ('Ringan', ['KPI count-up', 'Sparkline dilukis', 'Cincin sasaran (stroke-dashoffset)', 'Bar bertindan scaleY', 'Papan pendahulu scaleX', 'Donut kehadiran conic-gradient'], ['Tukar tempoh (hari/minggu/bulan)', 'Tapis ikut salesperson', 'Tooltip bar', 'Jadual boleh susun (sort)', 'Cetak / PDF (@media print)'], ['grid', 'card', 'table', 'progress', 'badge', 'button-group', 'select']),
+'saas-ai': ('Ringan', ['Teks gradient', 'Grid latar dengan mask', 'Demo prompt menaip', 'Skeleton → jawapan', 'Marquee logo bermask', 'Spotlight ikut kursor pada bento', 'Penunjuk harga gelongsor'], ['Typewriter prompt', 'Spotlight (--x/--y)', 'Toggle harga bulanan/tahunan', 'FAQ <details>', 'Reveal (IntersectionObserver)'], ['navbar', 'grid', 'card', 'accordion', 'button-group']),
+'gym': ('Ringan', ['Tajuk muncul baris demi baris', 'Countdown promo', 'Jalur promo condong', 'Butang potong (clip-path)', 'Penanda BMI gelongsor'], ['Countdown', 'Jadual kelas ikut hari (tab)', 'Kalkulator BMI', 'Toggle pelan'], ['navbar', 'tabs', 'grid', 'card', 'form', 'progress']),
+'salon': ('Ringan', ['Hero lengkung + kilauan', 'Bintang berkelip', 'Galeri masonry + kapsyen hover', 'Karusel testimoni auto'], ['Pilih stylist (:has + radio, tanpa JS)', 'Kira jumlah servis', 'Karusel testimoni + dot'], ['navbar', 'grid', 'card', 'form', 'carousel']),
+'travel': ('Ringan', ['Matahari berdenyut', 'Awan hanyut', 'Kapal terbang ikut laluan (offset-path)', 'Gunung SVG', 'Kad zoom hover', 'Accordion grid-rows 0fr→1fr'], ['Tapis destinasi (chip + carian)', 'Accordion itinerari', 'Borang langgan'], ['navbar', 'grid', 'card', 'form', 'accordion', 'badge']),
+'hotel': ('Ringan', ['Ken Burns latar hero', 'Garis menegak menitis', 'Butang isi dari tepi (scaleX)', 'Zoom gambar bilik', 'Lightbox fade + scale'], ['Widget tempahan: malam × kadar', 'Pilih bilik dari kad', 'Lightbox galeri (Esc tutup)', 'Reveal on scroll'], ['navbar', 'grid', 'card', 'form', 'modal']),
+'kahwin': ('Ringan', ['Pintu sampul terbuka (rotateX)', 'Meterai berdenyut', 'Daun gugur', 'Butang muzik berputar', 'Pin peta melantun', 'Ucapan masuk'], ['Buka jemputan', 'Countdown ke majlis', 'Simpan ke kalendar (.ics)', 'RSVP + senarai ucapan'], ['card', 'form', 'list', 'button']),
+'tadika': ('Ringan', ['Huruf beralun', 'Blob bertukar bentuk (border-radius)', 'Ikon terapung', 'Awan hanyut', 'Butang 3D ditekan', 'Konfeti JS'], ['Jadual harian + tanda "sekarang"', 'Borang daftar', 'Konfeti bila hantar'], ['navbar', 'grid', 'card', 'table', 'form']),
+'bengkel': ('Ringan', ['Pita amaran bergerak', 'Gear berputar', 'Kad pilih servis (:has)', 'Jumlah tween (rAF)', 'Proses bernombor (CSS counter)'], ['Kalkulator anggaran (checkbox × saiz enjin)', 'Pilih hari & slot masa', 'Sahkan tempahan'], ['navbar', 'grid', 'card', 'form', 'list', 'button-group']),
+'kurier': ('Ringan', ['Van bergerak di jalan', 'Header melengkung (clip-path)', 'Garis masa jejak masuk satu-satu', 'Titik semasa berdenyut', 'Bar progres scaleX'], ['Jejak bungkusan (regex nombor)', 'Jana garis masa status', 'Kalkulator kadar (berat × zon × jenis)'], ['navbar', 'form', 'list', 'progress', 'badge', 'card']),
+'login': ('Ringan', ['Orb latar terapung', 'Penunjuk tab gelongsor', 'Label terapung (floating label)', 'Goncang bila salah', 'Spinner butang', 'Toast naik'], ['Tukar tab log masuk/daftar/lupa', 'Tunjuk/sorok kata laluan', 'Pengesahan borang (Constraint API)', 'Meter kekuatan kata laluan', 'Testimoni bertukar (WAAPI)'], ['form', 'tabs', 'button', 'toast', 'grid']),
+'kanban': ('Ringan', ['Kad muncul (pop)', 'Lajur menyala bila seret', 'Kiraan melonjak', 'Dialog muncul'], ['Seret & lepas (HTML5 Drag and Drop)', 'Butang ← → untuk telefon', 'Tambah/padam tugasan (<dialog>)', 'Carian', 'Simpan dalam localStorage (try/catch)'], ['grid', 'card', 'modal', 'badge', 'progress', 'form']),
+'invois': ('Ringan', ['Baris baru menyala', 'Baris dibuang gelongsor', 'Jumlah berkelip bila berubah', 'Cop DIBAYAR'], ['Edit teks terus (contenteditable)', 'Tambah/buang baris', 'Kira subjumlah, diskaun, SST', 'Cetak / PDF (@media print)'], ['table', 'form', 'button', 'badge']),
+'resume': ('Ringan', ['Cincin avatar berputar (conic-gradient)', 'Bar kemahiran scaleX', 'Garis masa reveal', 'Suis tema gelongsor'], ['Tema gelap/cerah (CSS variables + localStorage)', 'Reveal (IntersectionObserver)', 'Cetak / PDF'], ['grid', 'card', 'progress', 'badge', 'list']),
+'coming-soon': ('Ringan', ['Bintang berkelip', 'Roket terapung', 'Teks gradient bergerak', 'Digit countdown jatuh', 'Glitch 404 (clip-path)', 'Fokus borang bercahaya'], ['Countdown', 'Borang e-mel + pengesahan', 'Tukar paparan Akan datang / 404 (#404)'], ['form', 'button', 'tabs']),
+}
+
+# Padanan komponen → Tailwind / Bootstrap 5
+EQ = {
+'grid': ('grid grid-cols-1 md:grid-cols-3 gap-4', '.row > .col-md-4'),
+'card': ('rounded-2xl bg-white shadow p-6', '.card > .card-body'),
+'navbar': ('flex items-center justify-between h-16', '.navbar .navbar-expand-lg'),
+'sidebar': ('fixed inset-y-0 w-64', '.offcanvas-lg / .nav.flex-column'),
+'tabs': ('flex gap-2 + state JS sendiri', '.nav.nav-tabs + data-bs-toggle="tab"'),
+'accordion': ('<details> + group-open:', '.accordion + .accordion-item'),
+'modal': ('fixed inset-0 grid place-items-center', '.modal + data-bs-toggle="modal"'),
+'carousel': ('flex overflow-x-auto snap-x snap-mandatory', '.carousel .slide'),
+'offcanvas': ('fixed bottom-0 translate-y-full transition', '.offcanvas .offcanvas-bottom'),
+'form': ('border rounded-lg px-3 py-2 focus:ring', '.form-control / .form-select'),
+'table': ('w-full text-left divide-y', '.table .table-hover'),
+'badge': ('rounded-full px-2 text-xs', '.badge .rounded-pill'),
+'progress': ('h-2 rounded-full bg-gray-200 > div', '.progress > .progress-bar'),
+'toast': ('fixed bottom-6 left-1/2 -translate-x-1/2', '.toast + bootstrap.Toast'),
+'tooltip': ('group-hover:opacity-100 absolute', 'data-bs-toggle="tooltip"'),
+'button': ('px-4 py-2 rounded-lg hover:-translate-y-0.5 transition', '.btn .btn-primary'),
+'button-group': ('inline-flex rounded-lg overflow-hidden', '.btn-group'),
+'select': ('rounded-lg border px-3 py-2', '.form-select'),
+'list': ('space-y-3 divide-y', '.list-group'),
+'sticky': ('sticky top-0', '.sticky-top'),
+}
+
+# Teknik yang dikesan automatik dari kod sumber
+DETECT = [
+ (r'@keyframes', '@keyframes'), (r'transition\s*:', 'transition'), (r'transform\s*:', 'transform'),
+ (r'@property', '@property'), (r'conic-gradient', 'conic-gradient'), (r'radial-gradient', 'radial-gradient'),
+ (r'linear-gradient', 'linear-gradient'), (r'clip-path', 'clip-path'), (r'mask(-image)?\s*:', 'mask'),
+ (r'scroll-snap', 'scroll-snap'), (r':has\(', ':has()'), (r'position\s*:\s*sticky', 'position: sticky'),
+ (r'display\s*:\s*grid', 'CSS Grid'), (r'display\s*:\s*(inline-)?flex', 'Flexbox'), (r'clamp\(', 'clamp()'),
+ (r'aspect-ratio', 'aspect-ratio'), (r'backdrop-filter', 'backdrop-filter ⚠️'), (r'offset-path', 'offset-path'),
+ (r'background-clip\s*:\s*text', 'background-clip: text'), (r'preserve-3d', 'transform 3D'),
+ (r'counter\(', 'CSS counter'), (r'cubic-bezier', 'cubic-bezier'), (r'var\(--', 'CSS variables'),
+ (r'prefers-reduced-motion', 'prefers-reduced-motion'), (r'@media\s+print', '@media print'),
+ (r'@media\s*\(', '@media (responsif)'), (r'<details', '<details>'), (r'<dialog', '<dialog>'),
+ (r'contenteditable', 'contenteditable'), (r'<svg', 'SVG'),
+]
+DETECT_JS = [
+ (r'IntersectionObserver', 'IntersectionObserver'), (r'requestAnimationFrame', 'requestAnimationFrame'),
+ (r'setInterval', 'setInterval'), (r'setTimeout', 'setTimeout'), (r'localStorage', 'localStorage'),
+ (r'\.animate\(', 'Web Animations API'), (r'dragstart', 'Drag & Drop API'), (r'showModal', 'dialog.showModal()'),
+ (r'clipboard', 'Clipboard API'), (r'matchMedia', 'matchMedia'), (r'pointermove|mousemove', 'pointer/mouse events'),
+ (r'new Date|Date\.now', 'Date'), (r'toLocaleString|toLocaleDateString', 'Intl (toLocaleString)'),
+ (r'checkValidity', 'Constraint Validation API'), (r'scrollIntoView', 'scrollIntoView'),
+ (r'AudioContext|new Audio', 'Web Audio'), (r'addEventListener\(.submit', 'form submit'),
+ (r'\.innerHTML\s*=', 'innerHTML (template string)'), (r'classList\.toggle', 'classList.toggle'),
+ (r'dataset\.', 'data-* (dataset)'),
+]
+PERF = {'Ringan': ('#16a34a', 'transform/opacity sahaja, sesuai untuk telefon lama'),
+        'Sederhana': ('#d97706', 'ada SVG/@property/banyak animasi serentak; dijeda bila luar skrin'),
+        'Berat': ('#dc2626', '3D, banyak lapisan & kesan kursor; elak untuk laman korporat biasa')}
+
+CSS = '''<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>'''
+
+def esc(s): return html.escape(s, quote=True)
+
+def block(name, src):
+    perf, fx, js, comps = M[name]
+    css_found = [lbl for pat, lbl in DETECT if re.search(pat, src)]
+    js_found = [lbl for pat, lbl in DETECT_JS if re.search(pat, src)]
+    nkf = len(re.findall(r'@keyframes\s', src))
+    kb = len(src.encode()) / 1024
+    col, why = PERF[perf]
+    chips = lambda xs: ''.join(f'<span class="{"w" if "⚠️" in x else ""}">{esc(x)}</span>' for x in xs)
+    rows = ''.join(f'<tr><td>{esc(c)}</td><td><code>{esc(EQ[c][0])}</code></td><td><code>{esc(EQ[c][1])}</code></td></tr>' for c in comps if c in EQ)
+    return f'''<!--TPL-INFO-->
+{CSS}
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>{esc(name)}.html</b> · satu fail (HTML + CSS + JS) · <b>{kb:.0f} KB</b> · <b>{nkf}</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l">{''.join(f'<li>{esc(x)}</li>' for x in fx)}</ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l">{''.join(f'<li>{esc(x)}</li>' for x in js)}</ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:{col}"></i>{perf}</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">{esc(why)}.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch">{chips(css_found)}</div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch">{chips(js_found) or '<span>tiada JS</span>'}</div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/{esc(name)}.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->'''
+
+def main():
+    done = []
+    for name in M:
+        p = os.path.join(TDIR, name + '.html')
+        s = open(p, encoding='utf-8').read()
+        s = re.sub(r'\n?<!--TPL-INFO-->.*?<!--/TPL-INFO-->', '', s, flags=re.S)
+        src = s
+        i = s.rindex('</body>')
+        s = s[:i] + block(name, src) + '\n' + s[i:]
+        open(p, 'w', encoding='utf-8').write(s)
+        done.append(name)
+    missing = sorted(set(f[:-5] for f in os.listdir(TDIR) if f.endswith('.html')) - set(M))
+    print(len(done), 'templat dikemas kini; tiada metadata:', missing)
+
+if __name__ == '__main__':
+    main()

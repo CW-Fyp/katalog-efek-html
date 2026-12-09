@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jelajah — Agensi Pelancongan (Templat)</title>
+<style>
+:root{--bg:#f2f8fb;--ink:#06283d;--mut:#5a7a8c;--a:#1363df;--b:#47b5ff;--sun:#ffb84c;--line:#dcebf3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+nav{position:absolute;inset:0 0 auto;z-index:5;color:#fff}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:72px}
+nav b{font-size:22px}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px}
+.btn{display:inline-flex;gap:6px;align-items:center;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14px;border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--sun);color:var(--ink)}.btn.w2{background:#fff;color:var(--ink)}
+.hero{min-height:88vh;position:relative;display:grid;align-content:center;color:#fff;overflow:hidden;background:linear-gradient(180deg,#0b4f8a,#1d7bd1 55%,#7cc6f2)}
+.sun{position:absolute;right:12%;top:18%;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#ffe8a3,#ffb84c);box-shadow:0 0 80px #ffb84c99;animation:pl 5s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.06)}}
+.cloud{position:absolute;font-size:60px;opacity:.9;animation:dr linear infinite}
+@keyframes dr{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.mt{position:absolute;left:0;right:0;bottom:0;height:40%}
+.mt svg{width:100%;height:100%}
+.plane{position:absolute;left:0;top:30%;font-size:34px;offset-path:path("M-50,120 C300,0 600,220 1400,40");animation:fly 14s linear infinite}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+.hero .in{position:relative;z-index:2}
+.hero h1{font-size:clamp(42px,7vw,84px);line-height:1;letter-spacing:-.03em;max-width:720px}
+.hero p{max-width:520px;opacity:.9;margin:16px 0 26px;font-size:17px}
+.search{position:relative;z-index:3;margin:-50px auto 0;max-width:1000px;background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(6,40,61,.18);padding:14px;display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr auto;gap:10px;align-items:end}
+.search label{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;display:grid;gap:4px;min-width:0}
+.search input,.search select{font:14.5px system-ui;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:100%;min-width:0;color:var(--ink)}
+section{padding:80px 0}
+.k{color:var(--a);font-weight:700;font-size:13px;letter-spacing:.12em}
+h2{font-size:clamp(30px,4.5vw,46px);letter-spacing:-.02em;line-height:1.1;margin:6px 0 24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chips button{font:600 13.5px system-ui;border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.chips button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.dest{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dc{border-radius:22px;overflow:hidden;position:relative;height:330px;color:#fff;cursor:pointer;animation:in .45s both}
+@keyframes in{from{opacity:0;transform:scale(.96)}}
+.dc .im{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+.dc:hover .im{transform:scale(1.12)}
+.dc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(6,40,61,.85))}
+.dc .tx{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}
+.dc b{font-size:22px;display:block}.dc small{opacity:.85}
+.dc .pr{position:absolute;top:14px;right:14px;z-index:1;background:#fff;color:var(--ink);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.dc .more{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .4s;font-size:13px}
+.dc:hover .more{max-height:60px;opacity:1}
+.iti{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.day{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.day button{width:100%;display:flex;gap:12px;align-items:center;padding:16px 18px;border:0;background:none;font:700 15px system-ui;cursor:pointer;text-align:left;color:var(--ink)}
+.day button i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--a);display:grid;place-items:center;flex-shrink:0;font-size:13px}
+.day button::after{content:"⌄";margin-left:auto;transition:transform .3s}
+.day.open button::after{transform:rotate(180deg)}
+.day .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.day.open .bd{grid-template-rows:1fr}
+.day .bd>div{overflow:hidden}.day .bd p{padding:0 18px 16px 64px;color:var(--mut);font-size:14px}
+.why{display:grid;gap:14px}
+.why div{display:flex;gap:14px;background:#fff;border-radius:16px;padding:16px;border:1px solid var(--line)}
+.why i{font-style:normal;font-size:24px}
+.news{background:linear-gradient(120deg,var(--a),#0b4f8a);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.news form{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px}
+.news input{flex:1;min-width:0;border:0;font:15px system-ui;padding:10px 14px;border-radius:999px;outline:none}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:40px 0}
+@media (max-width:860px){nav ul{display:none}.search{grid-template-columns:1fr 1fr;margin:-40px 16px 0}.search .btn{grid-column:span 2;justify-content:center}.dest,.iti,.news{grid-template-columns:minmax(0,1fr)}.news{padding:24px}.news h2{font-size:24px}.sun{width:80px;height:80px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>✈︎ Jelajah</b><ul><li><a href="#destinasi">Destinasi</a></li><li><a href="#jadual">Jadual</a></li><li><a href="#langgan">Promosi</a></li></ul><a class="btn w2" href="#destinasi">Tempah</a></div></nav>
+<header class="hero"><div class="sun"></div><span class="cloud" style="top:14%;animation-duration:55s">☁️</span><span class="cloud" style="top:30%;animation-duration:80s;animation-delay:-30s;font-size:44px">☁️</span><span class="plane">✈️</span>
+<div class="mt"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#5aa7d6" d="M0 220 L180 120 L320 200 L520 80 L720 190 L900 110 L1100 200 L1300 120 L1440 180 V320 H0Z"/><path fill="#f2f8fb" d="M0 260 C240 220 480 300 720 260 C960 220 1200 300 1440 250 V320 H0Z"/></svg></div>
+<div class="w in"><h1>Cuti yang anda impikan, kami uruskan.</h1><p>Pakej domestik dan antarabangsa: tiket, hotel, pemandu pelancong dan insurans dalam satu harga.</p><a class="btn p" href="#destinasi">Cari destinasi →</a></div></header>
+<form class="search" id="sf"><label>Ke mana?<input id="q" placeholder="Contoh: Langkawi"></label><label>Tarikh pergi<input type="date"></label><label>Tempoh<select><option>3 hari 2 malam</option><option>4 hari 3 malam</option><option>7 hari</option></select></label><label>Orang<select><option>2 dewasa</option><option>2 + 2 kanak-kanak</option><option>Kumpulan</option></select></label><button class="btn p">🔍 Cari</button></form>
+
+<section id="destinasi" class="w"><span class="k">DESTINASI POPULAR</span><h2>Ke mana minggu depan?</h2><div class="chips" id="chips"><button class="on" data-c="all">Semua</button><button data-c="pantai">Pantai</button><button data-c="gunung">Gunung</button><button data-c="bandar">Bandar</button><button data-c="luar">Luar negara</button></div><div class="dest" id="dest"></div></section>
+
+<section id="jadual" class="w"><div class="iti"><div><span class="k">CONTOH JADUAL</span><h2>Langkawi 3H2M</h2><div id="days"></div></div><div><span class="k">KENAPA KAMI</span><h2>Tenang dari mula</h2><div class="why"><div><i>🛡️</i><div><b>Berlesen MOTAC</b><br><small style="color:var(--mut)">No. lesen KPL contoh</small></div></div><div><i>💳</i><div><b>Bayar ansuran</b><br><small style="color:var(--mut)">0% hingga 6 bulan</small></div></div><div><i>📞</i><div><b>Talian 24 jam</b><br><small style="color:var(--mut)">Semasa anda bercuti</small></div></div><div><i>🕌</i><div><b>Makanan halal</b><br><small style="color:var(--mut)">Dijamin dalam semua pakej</small></div></div></div></div></div></section>
+
+<section id="langgan" class="w"><div class="news"><div><h2 style="margin:0">Dapatkan promosi tiket murah dahulu</h2></div><form id="nf"><input type="email" required placeholder="Emel anda" aria-label="Emel"><button class="btn p">Langgan</button></form></div></section>
+<footer>© 2026 Jelajah Travel (agensi rekaan) · Templat Pelancongan</footer>
+<script>
+const D=[['Langkawi','pantai','🏝️','RM 599','3H2M · hotel tepi pantai · island hopping','#5ec2d6'],['Cameron Highlands','gunung','🌄','RM 389','Ladang teh · strawberi · hotel sejuk','#7bbf8a'],['Pulau Pinang','bandar','🏙️','RM 459','Street art · makanan · Bukit Bendera','#f2a65a'],['Bandung','luar','🌋','RM 1,290','Tangkuban Perahu · factory outlet','#8a8ad6'],['Semporna','pantai','🐠','RM 1,450','Snorkeling · pulau Mabul','#36a3c9'],['Gunung Kinabalu','gunung','⛰️','RM 1,690','Daki 2H1M · pemandu bertauliah','#6d9a77'],['Seoul','luar','🏯','RM 3,890','Musim luruh · Nami Island','#d67d8a'],['Melaka','bandar','🏛️','RM 299','Bandar warisan · cruise sungai','#c98a5a']];
+const dest=document.getElementById('dest');let cat='all';
+function show(){const q=document.getElementById('q').value.toLowerCase();dest.innerHTML=D.filter(d=>(cat==='all'||d[1]===cat)&&(!q||d[0].toLowerCase().includes(q))).map((d,i)=>`<article class="dc" style="animation-delay:${i*.05}s"><div class="im" style="background:linear-gradient(160deg,${d[5]},#06283d)">${d[2]}</div><span class="pr">dari ${d[3]}</span><div class="tx"><b>${d[0]}</b><div class="more">${d[4]}</div><small>Lihat pakej →</small></div></article>`).join('')||'<p style="color:var(--mut)">Tiada destinasi padan.</p>'}
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));show()});
+document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();show();document.getElementById('destinasi').scrollIntoView({behavior:'smooth'})});show();
+const I=[['Hari 1','Tiba & Pantai Cenang','Ambil di lapangan terbang, daftar masuk hotel, petang bebas di Pantai Cenang, makan malam tepi laut.'],['Hari 2','Island hopping & Sky Bridge','Pulau Dayang Bunting, beri makan helang, Cable Car dan Sky Bridge.'],['Hari 3','Kuah & pulang','Membeli-belah bebas cukai di Kuah, kemudian ke lapangan terbang.']];
+document.getElementById('days').innerHTML=I.map((d,i)=>`<div class="day ${i?'':'open'}"><button><i>${i+1}</i>${d[1]}</button><div class="bd"><div><p>${d[2]}</p></div></div></div>`).join('');
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.parentNode.classList.toggle('open')});
+document.getElementById('nf').addEventListener('submit',e=>{e.preventDefault();e.target.innerHTML='<b style="padding:10px 14px;color:#06283d">✅ Terima kasih! Promosi akan dihantar ke emel anda.</b>'});
+</script>
+<!--TPL-INFO-->
+<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>travel.html</b> · satu fail (HTML + CSS + JS) · <b>11 KB</b> · <b>4</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Matahari berdenyut</li><li>Awan hanyut</li><li>Kapal terbang ikut laluan (offset-path)</li><li>Gunung SVG</li><li>Kad zoom hover</li><li>Accordion grid-rows 0fr→1fr</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Tapis destinasi (chip + carian)</li><li>Accordion itinerari</li><li>Borang langgan</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">offset-path</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">scrollIntoView</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>accordion</td><td><code>&lt;details&gt; + group-open:</code></td><td><code>.accordion + .accordion-item</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/travel.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->
+</body>
+</html>

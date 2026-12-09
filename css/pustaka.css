@@ -1,0 +1,53 @@
+/* ===== Page Pustaka Animasi ===== */
+.ptot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ptot span{background:#fff;border:1px solid #e7e2db;border-radius:999px;padding:5px 12px;font-size:13px}
+.legend3{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:#5a554e;margin:10px 0 0;align-items:center}
+.psec{margin-top:36px}
+.psec>h2{font-size:23px;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.psec>h2 small{font-size:13px;color:#6f6a64;font-weight:500}
+.psec>p{color:#5a554e;font-size:14px;margin:4px 0 12px;max-width:780px}
+h3.sub{font-size:15px;margin:18px 0 8px;display:flex;gap:8px;align-items:baseline}
+h3.sub small{font-size:12px;color:#6f6a64;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.tiles.w{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.tile{background:#fff;border:1px solid #e7e2db;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tile .stg{height:104px;display:grid;place-items:center;background:#f3f0ea;position:relative;overflow:hidden;cursor:pointer}
+.tiles.w .stg{height:130px}
+.tile .meta{padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.tile .meta b{font-size:12.5px;font-family:ui-monospace,Menlo,monospace;word-break:break-word}
+.tile .meta small{font-size:11px;color:#6f6a64}
+.tile .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px}
+.tile .t{font-size:10px;padding:1px 7px}
+.tile .copy{font-size:10.5px;padding:2px 7px}
+.tile:not(.vis) *,.tile:not(.vis) *::before,.tile:not(.vis) *::after,.tile:not(.vis) .stg>*{animation-play-state:paused!important}
+.bx{display:block;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#6d4aff,#ff4f7b)}
+/* easing */
+.ebar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.elist{display:grid;gap:6px}
+.er{display:grid;grid-template-columns:56px 200px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid #e7e2db;border-radius:12px;padding:8px 12px;cursor:pointer}
+.er .cv{width:50px;height:50px;background:#f3f0ea;border-radius:8px}
+.er .cv path{fill:none;stroke:#6d4aff;stroke-width:2.5}
+.er .nb{display:grid;place-items:center;font:600 9px ui-monospace,monospace;color:#6d4aff;text-align:center;overflow:hidden}
+.er .en b{display:block;font:600 13px ui-monospace,Menlo,monospace}.er .en small{font-size:11.5px;color:#6f6a64}
+.er .track{height:30px;background:repeating-linear-gradient(90deg,#efeae2 0 1px,transparent 1px 10%);border-radius:8px;position:relative}
+.er .track i{position:absolute;left:4px;top:5px;width:20px;height:20px;border-radius:50%;background:#ff4f7b}
+.er .track i.go{animation:pkease 1.2s var(--ez) forwards}
+@keyframes pkease{to{left:calc(100% - 24px)}}
+/* asas galeri */
+.pb{font:600 13px system-ui;padding:10px 18px;border:0;border-radius:10px;cursor:pointer;background:#6d4aff;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.pc{width:150px;height:110px;border-radius:12px;background:#fff;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.pc .im{height:70px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#bff1ea,#7fd8cf)}
+.pc .tx{padding:5px 8px;font-size:11px}.pc .tx b{display:block;font-size:12px}.pc .tx small{color:#6f6a64}
+.px{display:inline-block}
+.pbg{position:absolute;inset:0}
+/* jadual */
+.ptab{overflow-x:auto;border-radius:14px}
+.ptab table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e7e2db;font-size:13px}
+.ptab th,.ptab td{text-align:left;padding:8px 12px;border-bottom:1px solid #eee;vertical-align:top}
+.ptab th{background:#f3f0ea;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6f6a64;position:sticky;top:0}
+.ptab td code{font-size:12px;color:#5b2bd6;background:#f6f3ff;padding:1px 6px;border-radius:5px;white-space:normal;word-break:break-word}
+.ptab td:first-child{width:38%}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rgrid h3{font-size:16px;margin:0 0 8px}
+@media (max-width:760px){.er{grid-template-columns:44px 1fr;row-gap:6px}.er .track{grid-column:1/-1}.er .copy{display:none}.er .cv{width:40px;height:40px}.rgrid{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+@media (prefers-reduced-motion:reduce){.tile *,.er .track i{animation-duration:.01ms!important;animation-iteration-count:1!important}}

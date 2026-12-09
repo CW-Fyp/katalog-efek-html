@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafiz Razak — Resume Online (Templat)</title>
+<style>
+:root{--bg:#f6f5f1;--paper:#fff;--ink:#1d1f24;--mut:#6c7079;--a:#2563eb;--line:#e6e4de;--chip:#eef3ff}
+html.dark{--bg:#0f1115;--paper:#171a20;--ink:#e8eaee;--mut:#9aa0ab;--a:#7aa2ff;--line:#262a33;--chip:#1d2433}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:28px 14px 60px;transition:background .4s,color .4s}
+.tb{max-width:900px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:8px}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px system-ui;cursor:pointer;transition:transform .15s,background .4s}
+.btn:hover{transform:translateY(-1px)}.btn.p{background:var(--a);color:#fff;border-color:var(--a)}
+.tg{width:54px;position:relative}.tg::after{content:"☀️";position:absolute;inset:3px auto 3px 3px;width:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+html.dark .tg::after{content:"🌙";transform:translateX(24px)}
+.cv{max-width:900px;margin:0 auto;background:var(--paper);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.06);display:grid;grid-template-columns:280px 1fr;overflow:hidden;transition:background .4s}
+aside{background:linear-gradient(180deg,var(--chip),transparent);padding:34px 26px;border-right:1px solid var(--line)}
+.av{width:110px;height:110px;border-radius:50%;background:conic-gradient(from 200deg,var(--a),#22d3ee,#a78bfa,var(--a));padding:4px;margin-bottom:16px;animation:rg 8s linear infinite}
+.av span{width:100%;height:100%;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:36px;font-weight:800;color:var(--a);animation:rg 8s linear infinite reverse}
+@keyframes rg{to{transform:rotate(360deg)}}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em}
+.role{color:var(--a);font-weight:700;margin:4px 0 16px}
+.ct{list-style:none;font-size:14px;display:grid;gap:6px;color:var(--mut);margin-bottom:24px;word-break:break-word}
+h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:22px 0 12px}
+.sk{display:grid;gap:12px}
+.sk div{font-size:14px}.sk div span{display:flex;justify-content:space-between}
+.sk i{display:block;height:6px;border-radius:9px;background:var(--line);margin-top:4px;overflow:hidden}
+.sk i b{display:block;height:100%;width:var(--v);background:linear-gradient(90deg,var(--a),#22d3ee);border-radius:9px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.9,.2,1)}
+.cv.in .sk i b{transform:scaleX(1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--chip);color:var(--a);padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;transition:transform .2s}
+.chips span:hover{transform:translateY(-2px)}
+main{padding:34px 34px 40px}
+main h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+main h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.sum{font-size:15.5px;margin-bottom:30px}
+.tl{position:relative;padding-left:22px;margin-bottom:30px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.it{position:relative;margin-bottom:22px;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.it.in{opacity:1;transform:none}
+.it::before{content:"";position:absolute;left:-22px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--a)}
+.it .h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.it b{font-size:16px}.it time{font-size:13px;color:var(--mut)}
+.it em{font-style:normal;color:var(--a);font-size:14px;font-weight:600}
+.it ul{margin:6px 0 0 18px;font-size:14px;color:var(--mut)}
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pj a{border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.pj a:hover{border-color:var(--a);transform:translateY(-3px)}
+.pj small{color:var(--mut);display:block;font-size:13px}
+@media (max-width:760px){.cv{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}main{padding:26px 20px}.pj{grid-template-columns:1fr}}
+@media print{body{background:#fff;padding:0}.tb{display:none}.cv{box-shadow:none;border-radius:0}.it{opacity:1;transform:none}.sk i b{transform:none}.av,.av span{animation:none}html.dark{--bg:#fff;--paper:#fff;--ink:#1d1f24;--mut:#6c7079;--line:#e6e4de;--chip:#eef3ff;--a:#2563eb}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.it{opacity:1;transform:none}.sk i b{transform:none}}
+</style>
+</head>
+<body>
+<div class="tb"><button class="btn tg" id="tg" aria-label="Tukar tema"></button><button class="btn p" onclick="print()">🖨️ Simpan PDF</button></div>
+<div class="cv" id="cv"><aside><div class="av"><span>HR</span></div><h1>Hafiz Razak</h1><div class="role">Pembangun Web Full-Stack</div>
+<ul class="ct"><li>📍 Kuala Lumpur</li><li>✉️ hafiz@contoh.my</li><li>🔗 hafizrazak.contoh</li><li>📱 012-345 6789 (rekaan)</li></ul>
+<h3>Kemahiran</h3><div class="sk"><div><span>HTML &amp; CSS<small>90%</small></span><i><b style="--v:90%"></b></i></div><div><span>JavaScript<small>85%</small></span><i><b style="--v:85%"></b></i></div><div><span>PHP &amp; MySQL<small>75%</small></span><i><b style="--v:75%"></b></i></div><div><span>UI/UX<small>65%</small></span><i><b style="--v:65%"></b></i></div></div>
+<h3>Alat</h3><div class="chips"><span>Git</span><span>Figma</span><span>Tailwind</span><span>Laravel</span><span>cPanel</span><span>VS Code</span></div>
+<h3>Bahasa</h3><div class="chips"><span>Melayu · Asli</span><span>English · Fasih</span></div></aside>
+<main><h2>Profil</h2><p class="sum">Pembangun web dengan 4 tahun pengalaman membina laman korporat, e-dagang dan sistem dalaman. Gemar antara muka yang pantas dan mudah diakses.</p>
+<h2>Pengalaman</h2><div class="tl"><div class="it"><div class="h"><b>Pembangun Web Kanan</b><time>2024 – kini</time></div><em>Teknika Digital Sdn Bhd (rekaan)</em><ul><li>Memimpin 3 orang pembangun untuk 12 projek pelanggan.</li><li>Kurangkan masa muat halaman 45% melalui pengoptimuman aset.</li></ul></div>
+<div class="it"><div class="h"><b>Pembangun Web</b><time>2022 – 2024</time></div><em>Studio Kreatif Awan (rekaan)</em><ul><li>Bina 20+ laman WordPress &amp; HTML untuk PKS.</li><li>Sistem tempahan dalaman dengan PHP/MySQL.</li></ul></div>
+<div class="it"><div class="h"><b>Pelatih IT</b><time>2021</time></div><em>Syarikat Contoh Bhd</em><ul><li>Sokongan IT &amp; kemas kini laman syarikat.</li></ul></div></div>
+<h2>Pendidikan</h2><div class="tl"><div class="it"><div class="h"><b>Ijazah Sarjana Muda Sains Komputer</b><time>2018 – 2022</time></div><em>Universiti Contoh Malaysia</em></div></div>
+<h2>Projek pilihan</h2><div class="pj"><a href="#">🛒 <b>KedaiKu</b><small>E-dagang PHP + troli + pembayaran</small></a><a href="#">📊 <b>DashHR</b><small>Sistem cuti &amp; kehadiran</small></a></div></main></div>
+<script>
+const root=document.documentElement;try{if(localStorage.getItem('cv-dark')==='1')root.classList.add('dark')}catch(e){}
+document.getElementById('tg').onclick=()=>{const d=root.classList.toggle('dark');try{localStorage.setItem('cv-dark',d?'1':'0')}catch(e){}};
+setTimeout(()=>document.getElementById('cv').classList.add('in'),200);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});document.querySelectorAll('.it').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.1+'s';io.observe(el)});
+addEventListener('beforeprint',()=>document.querySelectorAll('.it').forEach(e=>e.classList.add('in')));
+</script>
+<!--TPL-INFO-->
+<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>resume.html</b> · satu fail (HTML + CSS + JS) · <b>8 KB</b> · <b>1</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Cincin avatar berputar (conic-gradient)</li><li>Bar kemahiran scaleX</li><li>Garis masa reveal</li><li>Suis tema gelongsor</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Tema gelap/cerah (CSS variables + localStorage)</li><li>Reveal (IntersectionObserver)</li><li>Cetak / PDF</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">conic-gradient</span><span class="">linear-gradient</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media print</span><span class="">@media (responsif)</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">IntersectionObserver</span><span class="">setTimeout</span><span class="">localStorage</span><span class="">classList.toggle</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>progress</td><td><code>h-2 rounded-full bg-gray-200 &gt; div</code></td><td><code>.progress &gt; .progress-bar</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr><tr><td>list</td><td><code>space-y-3 divide-y</code></td><td><code>.list-group</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/resume.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->
+</body>
+</html>

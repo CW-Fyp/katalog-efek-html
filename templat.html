@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Templat Website — Katalog Web</title>
-<meta name="description" content="17 templat website siap guna: dashboard, landing, kedai, restoran, portfolio, korporat, klinik, hartanah, kursus, acara dan app mobile.">
+<meta name="description" content="32 templat website siap guna: dashboard, laporan, landing, kedai, restoran, hotel, gym, salon, pelancongan, kurier, bengkel, tadika, kad kahwin, portfolio, resume, log masuk, kanban, invois dan banyak lagi.">
 <meta name="theme-color" content="#6d4aff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -29,7 +29,7 @@
 .tp .act{display:flex;gap:8px;margin-top:auto;padding-top:6px}
 .tp .act a{flex:1;text-align:center;font:600 13px system-ui;padding:9px;border-radius:10px;border:1px solid #e7e2db;text-decoration:none;color:#1c1b1f}
 .tp .act a.p{background:#1c1b1f;color:#fff;border-color:#1c1b1f}
-.tips2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
+.tips2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:34px}
 .tips2 div{background:#fff;border:1px dashed #d9d2c7;border-radius:14px;padding:14px;font-size:13.5px;color:#45413c}
 .tips2 b{display:block;color:#1c1b1f;margin-bottom:3px}
 @media (max-width:760px){.tips2{grid-template-columns:1fr}}
@@ -41,6 +41,7 @@
 <div class="bar"><div class="grp"><span class="lbl">Kategori</span><span class="grp" id="cats"></span></div><input type="search" id="q" placeholder="Cari: gelap, troli, tempahan…" aria-label="Cari"><span class="cnt" id="cnt"></span></div>
 <div class="tg" id="grid"></div>
 <div class="tips2">
+  <div><b>🔍 Belajar dari setiap templat</b>Scroll ke bawah sekali dalam setiap templat: ada senarai efek, fungsi JS, teknik CSS yang dikesan, tahap prestasi dan padanan kelas Tailwind / Bootstrap.</div>
   <div><b>🧩 Gabung bahagian</b>Setiap templat dibahagi kepada &lt;section&gt;. Salin satu seksyen (contoh menu tab restoran) dan tampal ke templat lain.</div>
   <div><b>🎨 Tukar warna</b>Hampir semua warna ada dalam <code>:root{ --brand… }</code> di atas fail. Tukar di situ, seluruh templat ikut.</div>
   <div><b>⬇️ Simpan fail</b>Buka templat → Ctrl+S (atau "Kod" untuk lihat di GitHub). Terus boleh dimuat naik ke cPanel sebagai index.html.</div>
@@ -50,26 +51,41 @@
 <script src="js/site.js"></script>
 <script>
 (function(){
-const C={dash:'Dashboard & Sistem',land:'Landing & Marketing',shop:'Kedai Online',biz:'Perniagaan & Servis',port:'Portfolio',konten:'Kandungan & Acara',app:'App Mobile'};
+const C={dash:'Dashboard & Sistem',land:'Landing & Marketing',shop:'Kedai Online',biz:'Perniagaan & Servis',port:'Portfolio',konten:'Kandungan & Acara',app:'App Mobile',util:'Alat & Borang'};
 /* [fail, nama, kategori, gaya, penerangan, [ciri], [warna], baru?] */
 const T=[
 ['dashboard-cerah','Nadi — Dashboard cerah','dash','Cerah, ungu pastel','Dashboard bisnes dengan sidebar gelap, KPI, carta dan senarai tugasan.',['KPI count-up','Carta SVG + tooltip','Donut @property','Aktiviti'],['#f6f4ff','#6d4aff','#ff4f7b','#1c1b1f']],
 ['dashboard-gelap','Orbit — Dashboard gelap','dash','Gelap neon, bento','Pusat kawalan masa nyata dengan grid bento, gauge dan heatmap.',['Border berputar','Gauge conic','Heatmap','Log langsung'],['#0b0a12','#00f0ff','#a78bfa','#34d399']],
-['app-mobile','Duit Mudah — App kewangan','app','Mobile, indigo','UI app telefon: baki, bajet, transaksi, bar navigasi bawah dan helaian tambah transaksi.',['Bottom nav','Bottom sheet','Tambah transaksi','Sorok baki'],['#f4f5fb','#4338ca','#6366f1','#e11d48'],1],
+['app-mobile','Duit Mudah — App kewangan','app','Mobile, indigo','UI app telefon: baki, bajet, transaksi, bar navigasi bawah dan helaian tambah transaksi.',['Bottom nav','Bottom sheet','Tambah transaksi','Sorok baki'],['#f4f5fb','#4338ca','#6366f1','#e11d48']],
 ['landing','Resitku — Landing SaaS','land','Editorial krim + oren','Landing page produk SaaS lengkap dari hero hingga FAQ.',['Mockup terapung','Marquee logo','Toggle harga','Testimoni snap'],['#fdf6ec','#ff6a2b','#1c1b1f','#ffd9c2']],
 ['marketing','Jualan 12.12 — Kempen','land','Berani: pink + kuning','Halaman kempen jualan dengan countdown, baucer dan tawaran neo-brutal.',['Countdown','Salin baucer','Slider sebelum/selepas','Konfeti CSS'],['#fff0f6','#ff2e7e','#ffe14d','#1c1b1f']],
-['agensi','Studio Kilat — Agensi kreatif','land','Neo-brutal, lime + pink','Laman agensi dengan tipografi gergasi, jalur marquee dan senarai servis hover.',['Teks gergasi','Marquee bersilang','Hover isi penuh','Lencana berputar'],['#f2f0eb','#d4ff3a','#ff5ea8','#111'],1],
+['agensi','Studio Kilat — Agensi kreatif','land','Neo-brutal, lime + pink','Laman agensi dengan tipografi gergasi, jalur marquee dan senarai servis hover.',['Teks gergasi','Marquee bersilang','Hover isi penuh','Lencana berputar'],['#f2f0eb','#d4ff3a','#ff5ea8','#111']],
 ['produk','Aura Buds Pro — Produk','shop','Bersih, ikut varian','Halaman satu produk dengan galeri, tukar warna, kuantiti dan troli.',['Zoom ikut tetikus','Tukar warna','Stepper','Bar beli melekat'],['#f5f3ff','#7c6cf0','#1c1b1f','#ffd166']],
 ['shopping','Segar — Kedai runcit','shop','Segar hijau pastel','Kedai runcit online dengan kategori, penapis, troli laci dan item terbang ke troli.',['Flash timer','Penapis + chip','Troli laci','Skeleton'],['#f3fbf1','#2fb36b','#ffb020','#173b1f']],
-['restoran','Dapur Serai — Restoran','biz','Hangat, krim + terakota','Restoran Melayu dengan menu bertab, galeri dan borang tempahan meja.',['Menu bertab','Ken Burns hero','Tempahan meja','Waktu buka'],['#f7efe3','#b5502b','#5f7a3a','#2a1d14'],1],
-['korporat','Teknika Jentera — Korporat B2B','biz','Korporat biru','Laman syarikat industri: produk, statistik, proses dan borang sebut harga.',['Statistik count-up','Grid produk','Proses 4 langkah','Sebut harga'],['#f5f8fc','#0b4fd6','#0f1b2d','#f2b705'],1],
-['klinik','Klinik Sihat Sentosa — Klinik','biz','Bersih, teal','Klinik dengan servis, doktor bertugas, tempahan slot masa dan FAQ.',['Pilih tarikh & slot','Status dibuka','Accordion FAQ','Kad doktor'],['#e8f7f5','#0fa39a','#0f2e2b','#ff7a59'],1],
-['hartanah','Rumahku — Hartanah','biz','Earthy, terakota','Senarai rumah dengan carian, tapisan, simpan kegemaran dan kalkulator pinjaman.',['Carian & tapisan','Jual / sewa','Kegemaran','Kalkulator pinjaman'],['#faf7f2','#c2643d','#26302b','#e8e1d5'],1],
-['portfolio','Hakim — Portfolio developer','port','Gelap minimal, mint','Portfolio pembangun dengan peranan bertukar, projek, bar kemahiran dan garis masa.',['Teks bertukar','Projek hover','Bar kemahiran','Garis masa'],['#0c0c10','#7cf5c4','#8b7dff','#15151c'],1],
-['portfolio-sinematik','Portfolio sinematik','port','Hitam + merah, sinematik','Portfolio penuh efek: pintu masuk, tajuk gergasi, karusel 3D, kad bertindan, spotlight dan muzik latar (pilihan).',['Pintu masuk + muzik','Karusel 3D','Lanyard berayun','Spotlight kursor'],['#070707','#c1123a','#f8f8f6','#e0194a'],1],
-['blog','Catatan — Majalah & blog','konten','Editorial, serif','Majalah dalam talian dengan artikel utama, kategori, paling dibaca dan surat berita.',['Bar bacaan','Drop cap','Tapis kategori','Surat berita'],['#f6f2ea','#c2410c','#141210','#d8cfbf'],1],
-['acara','Konvensyen Digital — Acara','konten','Gelap, gradient neon','Laman persidangan dengan countdown, penceramah, jadual ikut hari dan tiket.',['Countdown','Jadual bertab','Tiket 3 pelan','Peta lokasi'],['#0e0b1f','#7c5cff','#ff6b9d','#2ee6c5'],1],
-['kursus','Akademi Kod — Kursus online','konten','Playful neo-brutal','Platform kursus dengan kad kemajuan, silibus accordion, tenaga pengajar dan harga.',['Progress bar','Silibus accordion','Butang tekan','Testimoni snap'],['#fffbea','#5b5bd6','#ffd23f','#ff7ab6'],1]
+['restoran','Dapur Serai — Restoran','biz','Hangat, krim + terakota','Restoran Melayu dengan menu bertab, galeri dan borang tempahan meja.',['Menu bertab','Ken Burns hero','Tempahan meja','Waktu buka'],['#f7efe3','#b5502b','#5f7a3a','#2a1d14']],
+['korporat','Teknika Jentera — Korporat B2B','biz','Korporat biru','Laman syarikat industri: produk, statistik, proses dan borang sebut harga.',['Statistik count-up','Grid produk','Proses 4 langkah','Sebut harga'],['#f5f8fc','#0b4fd6','#0f1b2d','#f2b705']],
+['klinik','Klinik Sihat Sentosa — Klinik','biz','Bersih, teal','Klinik dengan servis, doktor bertugas, tempahan slot masa dan FAQ.',['Pilih tarikh & slot','Status dibuka','Accordion FAQ','Kad doktor'],['#e8f7f5','#0fa39a','#0f2e2b','#ff7a59']],
+['hartanah','Rumahku — Hartanah','biz','Earthy, terakota','Senarai rumah dengan carian, tapisan, simpan kegemaran dan kalkulator pinjaman.',['Carian & tapisan','Jual / sewa','Kegemaran','Kalkulator pinjaman'],['#faf7f2','#c2643d','#26302b','#e8e1d5']],
+['portfolio','Hakim — Portfolio developer','port','Gelap minimal, mint','Portfolio pembangun dengan peranan bertukar, projek, bar kemahiran dan garis masa.',['Teks bertukar','Projek hover','Bar kemahiran','Garis masa'],['#0c0c10','#7cf5c4','#8b7dff','#15151c']],
+['portfolio-sinematik','Portfolio sinematik','port','Hitam + merah, sinematik','Portfolio penuh efek: pintu masuk, tajuk gergasi, karusel 3D, kad bertindan, spotlight dan muzik latar (pilihan).',['Pintu masuk + muzik','Karusel 3D','Lanyard berayun','Spotlight kursor'],['#070707','#c1123a','#f8f8f6','#e0194a']],
+['blog','Catatan — Majalah & blog','konten','Editorial, serif','Majalah dalam talian dengan artikel utama, kategori, paling dibaca dan surat berita.',['Bar bacaan','Drop cap','Tapis kategori','Surat berita'],['#f6f2ea','#c2410c','#141210','#d8cfbf']],
+['acara','Konvensyen Digital — Acara','konten','Gelap, gradient neon','Laman persidangan dengan countdown, penceramah, jadual ikut hari dan tiket.',['Countdown','Jadual bertab','Tiket 3 pelan','Peta lokasi'],['#0e0b1f','#7c5cff','#ff6b9d','#2ee6c5']],
+['kursus','Akademi Kod — Kursus online','konten','Playful neo-brutal','Platform kursus dengan kad kemajuan, silibus accordion, tenaga pengajar dan harga.',['Progress bar','Silibus accordion','Butang tekan','Testimoni snap'],['#fffbea','#5b5bd6','#ffd23f','#ff7ab6']],
+['laporan-sales','Prestasi Jualan — Laporan pasukan','dash','Cerah, biru korporat','Kad laporan sales: KPI, sasaran, carta bertindan, papan pendahulu, kehadiran dan aktiviti CRM.',['Cincin sasaran','Carta bertindan','Jadual sort','Cetak PDF'],['#f5f7fb','#2563eb','#16a34a','#0f172a'],1],
+['saas-ai','Mindara AI — Landing SaaS AI','land','Gelap, ungu + cyan','Landing produk AI dengan demo prompt menaip, bento spotlight, toggle harga dan FAQ.',['Demo menaip','Spotlight kursor','Marquee bermask','Toggle harga'],['#09090f','#8b5cf6','#22d3ee','#f4f4f5'],1],
+['gym','Besi Fitness — Gym','biz','Gelap, lime tebal','Gym dengan tajuk besar, countdown promo, jadual kelas ikut hari dan kalkulator BMI.',['Countdown promo','Jadual bertab','Kalkulator BMI','Butang potong'],['#0d0d0d','#c6ff00','#ff3d3d','#f5f5f5'],1],
+['salon','Seri Ayu — Salon & spa','biz','Lembut, merah jambu','Salon muslimah dengan menu harga, galeri masonry, pilih stylist dan karusel testimoni.',['Menu harga','Masonry hover','Pilih stylist (:has)','Karusel auto'],['#fff7f5','#d9718b','#3b2a2f','#f3d9d0'],1],
+['travel','Jelajah — Agensi pelancongan','biz','Langit biru, ceria','Agensi pelancongan dengan langit beranimasi, borang carian, tapis destinasi dan itinerari.',['Kapal terbang offset-path','Tapis destinasi','Accordion itinerari','Langgan'],['#e8f4ff','#0b78d1','#ffb703','#0b2340'],1],
+['hotel','The Seraya — Hotel mewah','biz','Hitam + emas, serif','Hotel butik mewah dengan widget tempahan (malam × kadar), suite, kemudahan dan lightbox.',['Widget tempahan','Ken Burns','Butang isi emas','Lightbox'],['#0d0c0a','#c9a55a','#efe6d2','#16140f'],1],
+['kahwin','Amir & Sofea — Kad kahwin digital','konten','Krim + emas, elegan','E-kad walimah: sampul dibuka, countdown, aturcara, lokasi, simpan ke kalendar dan RSVP + ucapan.',['Sampul dibuka','Countdown','Fail .ics','RSVP + ucapan'],['#fbf7f1','#b8956a','#8a9a7b','#3d3229'],1],
+['tadika','Pelangi Ceria — Tadika','biz','Ceria, warna-warni','Tadika/prasekolah: program, jadual harian, cikgu, yuran dan borang daftar dengan konfeti.',['Huruf beralun','Blob morph','Jadual harian','Konfeti'],['#fffdf5','#ff6b6b','#ffd23f','#4ecdc4'],1],
+['bengkel','Torka Auto — Bengkel kereta','biz','Gelap industri, kuning','Bengkel servis dengan kalkulator anggaran (checkbox), tempahan hari & slot dan proses kerja.',['Gear berputar','Kalkulator servis','Pilih slot','Pita amaran'],['#121417','#ffc400','#ff4d3d','#eef0f3'],1],
+['kurier','LajuPos — Kurier & jejak','biz','Biru + oren','Kurier dengan jejak bungkusan (garis masa status) dan kalkulator kadar ikut berat & zon.',['Jejak bungkusan','Garis masa','Kalkulator kadar','Van bergerak'],['#f4f6fb','#1e3a8a','#ff6a13','#16a34a'],1],
+['login','Nexa — Log masuk / daftar','util','Split-screen, indigo','Halaman log masuk, daftar dan lupa kata laluan dengan label terapung dan pengesahan borang.',['Label terapung','Meter kata laluan','Tab gelongsor','Toast'],['#ffffff','#6366f1','#ec4899','#1e1b4b'],1],
+['kanban','Papan Tugas — Kanban','util','Bersih, kad berwarna','Papan kanban seret & lepas, tambah tugasan (dialog), carian dan simpan dalam pelayar.',['Drag & drop','&lt;dialog&gt;','localStorage','Progres sprint'],['#f1f2f6','#4f46e5','#22c55e','#f59e0b'],1],
+['invois','Penjana Invois','util','Kertas putih, teal','Invois boleh edit terus: tambah baris, diskaun, SST, cop dibayar dan cetak ke PDF.',['contenteditable','Kira SST','Cop dibayar','Cetak PDF'],['#eef0f4','#0f766e','#14b8a6','#1c2230'],1],
+['resume','Hafiz Razak — Resume online','port','Bersih + tema gelap','CV online dengan bar kemahiran, garis masa pengalaman, tema gelap/cerah dan simpan PDF.',['Tema gelap','Bar kemahiran','Garis masa','Cetak PDF'],['#f6f5f1','#2563eb','#22d3ee','#0f1115'],1],
+['coming-soon','Orbita — Akan datang / 404','util','Angkasa gelap','Halaman akan datang dengan countdown & senarai menunggu, serta varian 404 dengan glitch.',['Countdown','Teks gradient','Glitch 404','Senarai menunggu'],['#07071a','#7c5cff','#00d4ff','#eef0ff'],1]
 ];
 const g=document.getElementById('grid');
 g.innerHTML=T.map(([f,n,c,s,d,ft,sw,nw])=>`<article class="tp" data-c="${c}" data-k="${(n+' '+s+' '+d+' '+ft.join(' ')+' '+C[c]).toLowerCase()}">

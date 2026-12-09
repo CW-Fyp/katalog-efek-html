@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LajuPos — Kurier &amp; Jejak Bungkusan (Templat)</title>
+<style>
+:root{--bg:#f4f6fb;--ink:#14213d;--mut:#6b7590;--p:#ff6a13;--b:#1e3a8a;--g:#16a34a;--line:#dde3ef}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:var(--b);color:#fff;padding-bottom:90px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -10% -1px;height:80px;background:var(--bg);clip-path:ellipse(60% 100% at 50% 100%)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+nav b{font-size:22px;font-weight:900;font-style:italic}nav b span{color:var(--p)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;opacity:.85}
+.road{position:absolute;left:0;right:0;bottom:84px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 20px,transparent 20px 40px)}
+.van{position:absolute;bottom:84px;font-size:38px;animation:van 9s linear infinite;transform:scaleX(-1)}
+@keyframes van{from{left:-60px}to{left:105%}}
+.hero{text-align:center;padding:40px 20px 0;position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,5.5vw,56px);line-height:1.1;font-weight:900}
+.hero p{opacity:.8;margin:10px 0 24px}
+.tr{max-width:620px;margin:0 auto;display:flex;background:#fff;border-radius:14px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.tr input{flex:1;border:0;outline:0;font:600 16px ui-monospace,monospace;padding:12px 14px;color:var(--ink);min-width:0;text-transform:uppercase}
+.btn{padding:12px 22px;border-radius:10px;border:0;background:var(--p);color:#fff;font:800 15px system-ui;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.hint{font-size:13px;opacity:.7;margin-top:10px}.hint button{background:none;border:0;color:#ffd0b0;text-decoration:underline;cursor:pointer;font:inherit}
+main{position:relative;z-index:2;margin-top:-50px}
+.res{background:#fff;border-radius:20px;box-shadow:0 10px 40px rgba(20,33,61,.08);padding:26px;display:none}
+.res.on{display:block;animation:up .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.rh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.badge{padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;background:#fff1e8;color:var(--p)}
+.badge.ok{background:#e7f7ec;color:var(--g)}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:22px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--p),#ffb347);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.9,.2,1)}
+.tl{list-style:none;position:relative}
+.tl li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;padding-bottom:18px;position:relative;opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .4s}
+.tl li.in{opacity:1;transform:none}
+.tl li::before{content:"";position:absolute;left:12px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .d{width:26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:12px;position:relative;z-index:1}
+.tl li.done .d{background:var(--g);color:#fff}
+.tl li.cur .d{background:var(--p);color:#fff;box-shadow:0 0 0 0 rgba(255,106,19,.5);animation:pl 1.6s infinite}
+@keyframes pl{to{box-shadow:0 0 0 12px rgba(255,106,19,0)}}
+.tl b{display:block}.tl small{color:var(--mut)}.tl time{font-size:13px;color:var(--mut);white-space:nowrap}
+section{padding:60px 0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin-bottom:18px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 40px rgba(20,33,61,.06)}
+.calc label{display:grid;gap:6px;font-weight:700;font-size:14px;margin-bottom:14px}
+.calc select,.calc input[type=number]{padding:12px;border:1px solid var(--line);border-radius:10px;font:15px system-ui;width:100%}
+.calc input[type=range]{accent-color:var(--p);width:100%}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.zones label{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer;font-weight:600;margin:0}
+.zones input{display:none}.zones label:has(input:checked){border-color:var(--p);background:#fff1e8;color:var(--p)}
+.out{background:var(--bg);border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start}
+.out div{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.out .big{font-size:40px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat div{background:#fff;border-radius:16px;padding:22px;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.feat div:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,33,61,.08)}
+.feat i{font-style:normal;font-size:30px}
+footer{text-align:center;color:var(--mut);padding:30px 0;font-size:13px}
+@media (max-width:760px){nav ul{display:none}.calc,.feat{grid-template-columns:1fr}.tl li{grid-template-columns:26px 1fr}.tl time{grid-column:2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav><div class="w"><b>Laju<span>Pos</span></b><ul><li><a href="#jejak">Jejak</a></li><li><a href="#kadar">Kadar</a></li><li><a href="#ciri">Kenapa kami</a></li></ul></div></nav>
+<div class="hero"><h1>Di mana bungkusan saya?</h1><p>Masukkan nombor penjejakan untuk status masa nyata.</p><form class="tr" id="f"><input id="no" placeholder="cth: LP2026MY88123" aria-label="Nombor penjejakan" maxlength="16"><button class="btn">Jejak</button></form><div class="hint">Cuba contoh: <button type="button" data-n="LP2026MY88123">LP2026MY88123</button> · <button type="button" data-n="LP2026MY44001">LP2026MY44001</button></div></div>
+<div class="road"></div><span class="van">🚚</span></header>
+<main class="w" id="jejak"><div class="res" id="res"><div class="rh"><div><small style="color:var(--mut)">No. penjejakan</small><br><b id="rno" style="font-family:ui-monospace,monospace;font-size:18px"></b></div><span class="badge" id="st"></span></div><div class="prog"><i id="bar"></i></div><ol class="tl" id="tl"></ol></div></main>
+
+<section id="kadar" class="w"><h2>Kalkulator kadar</h2><div class="calc"><div><label>Berat (kg): <span id="kgv">1.0</span><input type="range" id="kg" min=".5" max="30" step=".5" value="1"></label><label>Zon penghantaran<div class="zones"><label><input type="radio" name="z" value="0" checked>Dalam negeri</label><label><input type="radio" name="z" value="1">Semenanjung</label><label><input type="radio" name="z" value="2">Sabah/Sarawak</label></div></label><label>Jenis<select id="ty"><option value="1">Standard (3–5 hari)</option><option value="1.5">Ekspres (1–2 hari)</option><option value="2.2">Hari sama</option></select></label></div>
+<div class="out"><div><span>Kadar asas</span><span id="o1">RM 0</span></div><div><span>Caj berat</span><span id="o2">RM 0</span></div><div><span>Jenis penghantaran</span><span id="o3">×1</span></div><hr style="border:0;border-top:1px dashed var(--line)"><span style="color:var(--mut)">Jumlah</span><span class="big" id="out">RM 0.00</span><button class="btn">Hantar sekarang →</button></div></div></section>
+
+<section id="ciri" class="w"><h2>Kenapa LajuPos</h2><div class="feat"><div><i>📍</i><h3>Jejak langsung</h3><p style="color:var(--mut)">Kemas kini setiap imbasan.</p></div><div><i>🏪</i><h3>2,000+ titik hantar</h3><p style="color:var(--mut)">Kedai serbaneka berdekatan.</p></div><div><i>🛡️</i><h3>Insurans</h3><p style="color:var(--mut)">Hingga RM 500 setiap bungkusan.</p></div></div></section>
+<footer>© 2026 LajuPos (rekaan) · Templat Kurier / Logistik</footer>
+<script>
+const E=[['📦','Bungkusan diterima','Pusat LajuPos Shah Alam'],['🏭','Diproses di hab','Hab Utama Klang'],['🚛','Dalam perjalanan','Ke hab destinasi'],['🏢','Tiba di hab destinasi','Hab Pulau Pinang'],['🛵','Keluar untuk penghantaran','Penghantar: Rizal'],['✅','Dihantar','Diterima oleh: Puan A.']];
+function track(n){n=n.trim().toUpperCase();if(!/^LP\d{4}MY\d{5}$/.test(n)){alert('Format: LP + 4 digit + MY + 5 digit');return}
+const step=n.endsWith('123')?4:n.endsWith('001')?6:(parseInt(n.slice(-2))%6)+1,res=document.getElementById('res');
+document.getElementById('rno').textContent=n;const st=document.getElementById('st');st.textContent=step>=6?'Dihantar':E[step-1][1];st.className='badge'+(step>=6?' ok':'');
+const now=Date.now();document.getElementById('tl').innerHTML=E.map((e,i)=>{const t=new Date(now-(step-i)*5.3e6);return `<li class="${i<step-1||step>=6?'done':i===step-1?'cur':''}"><span class="d">${i<step?e[0]:''}</span><div><b>${e[1]}</b><small>${e[2]}</small></div><time>${i<step?t.toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—'}</time></li>`}).reverse().join('');
+res.classList.remove('on');void res.offsetWidth;res.classList.add('on');const bar=document.getElementById('bar');bar.style.transform='scaleX(0)';
+requestAnimationFrame(()=>requestAnimationFrame(()=>bar.style.transform=`scaleX(${step/6})`));
+[...document.querySelectorAll('#tl li')].reverse().forEach((li,i)=>setTimeout(()=>li.classList.add('in'),120*i))}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();track(document.getElementById('no').value)});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{document.getElementById('no').value=b.dataset.n;track(b.dataset.n)});
+const kg=document.getElementById('kg'),ty=document.getElementById('ty');
+function rate(){const k=+kg.value,z=+document.querySelector('[name=z]:checked').value,base=[6,8,14][z],per=[1.2,1.8,4.5][z],extra=Math.max(0,Math.ceil(k-1))*per,m=+ty.value;
+document.getElementById('kgv').textContent=k.toFixed(1);document.getElementById('o1').textContent='RM '+base.toFixed(2);document.getElementById('o2').textContent='RM '+extra.toFixed(2);document.getElementById('o3').textContent='×'+m;document.getElementById('out').textContent='RM '+((base+extra)*m).toFixed(2)}
+document.querySelector('.calc').addEventListener('input',rate);rate();
+</script>
+<!--TPL-INFO-->
+<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>kurier.html</b> · satu fail (HTML + CSS + JS) · <b>10 KB</b> · <b>3</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Van bergerak di jalan</li><li>Header melengkung (clip-path)</li><li>Garis masa jejak masuk satu-satu</li><li>Titik semasa berdenyut</li><li>Bar progres scaleX</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Jejak bungkusan (regex nombor)</li><li>Jana garis masa status</li><li>Kalkulator kadar (berat × zon × jenis)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">clip-path</span><span class="">:has()</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">requestAnimationFrame</span><span class="">setTimeout</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>list</td><td><code>space-y-3 divide-y</code></td><td><code>.list-group</code></td></tr><tr><td>progress</td><td><code>h-2 rounded-full bg-gray-200 &gt; div</code></td><td><code>.progress &gt; .progress-bar</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/kurier.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->
+</body>
+</html>

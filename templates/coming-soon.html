@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbita — Akan Datang / 404 (Templat)</title>
+<style>
+:root{--bg:#07071a;--ink:#eef0ff;--mut:#9aa0c8;--a:#7c5cff;--b:#00d4ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:clip;display:grid;place-items:center;text-align:center}
+.stars{position:fixed;inset:0;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 160px,#cfd4ff,transparent),radial-gradient(1px 1px at 300px 40px,#fff,transparent),radial-gradient(1px 1px at 80px 220px,#fff,transparent);background-size:340px 260px;opacity:.7;animation:tw 4s ease-in-out infinite alternate}
+.stars.b{background-size:520px 400px;opacity:.4;animation-duration:6s;animation-delay:-2s}
+@keyframes tw{to{opacity:.2}}
+.planet{position:fixed;width:min(70vw,520px);aspect-ratio:1;border-radius:50%;right:-18vw;bottom:-26vw;background:radial-gradient(circle at 30% 30%,#3b2a8a,#14103d 60%,#07071a);box-shadow:inset -30px -30px 80px rgba(0,0,0,.6),0 0 80px rgba(124,92,255,.25)}
+.planet::after{content:"";position:absolute;inset:44% -22%;border:2px solid rgba(124,92,255,.35);border-radius:50%;transform:rotate(-18deg)}
+.rocket{position:fixed;left:8%;top:18%;font-size:44px;animation:rk 6s ease-in-out infinite}
+@keyframes rk{50%{transform:translate(20px,-24px) rotate(8deg)}}
+.box{position:relative;z-index:1;padding:40px 20px;max-width:680px;width:100%;min-width:0}
+.fx{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.tabs{display:inline-flex;gap:4px;background:rgba(255,255,255,.06);padding:4px;border-radius:999px;margin-bottom:28px}
+.tabs button{border:0;background:none;color:var(--mut);padding:8px 16px;border-radius:999px;font:600 13px system-ui;cursor:pointer;transition:background .25s,color .25s}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.logo{font-weight:900;letter-spacing:.4em;font-size:14px;color:var(--mut)}
+h1{font-size:clamp(40px,8vw,84px);line-height:1;margin:16px 0;letter-spacing:-.03em;background:linear-gradient(90deg,var(--ink),var(--b),var(--a),var(--ink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gs 8s linear infinite}
+@keyframes gs{to{background-position:300% 0}}
+p.s{color:var(--mut);font-size:17px;max-width:480px;margin:0 auto 30px}
+.cd{display:flex;gap:10px;justify-content:center;margin-bottom:30px}
+.cd div{width:82px;padding:14px 0;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.cd b{display:block;font-size:34px;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd b.tick{animation:tk .4s}
+@keyframes tk{from{transform:translateY(-8px);opacity:.3}}
+.cd small{font-size:11px;color:var(--mut);letter-spacing:.1em}
+form{display:flex;max-width:440px;margin:0 auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px;transition:border-color .3s,box-shadow .3s}
+form:focus-within{border-color:var(--a);box-shadow:0 0 0 4px rgba(124,92,255,.2)}
+form input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:15px system-ui;padding:10px 16px;min-width:0}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:700 14px system-ui;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));cursor:pointer;transition:transform .15s}
+.btn:hover{transform:scale(1.04)}
+.msg{height:22px;margin-top:12px;font-size:14px;color:#7dffb3;opacity:0;transition:opacity .3s}.msg.on{opacity:1}
+.soc{display:flex;gap:12px;justify-content:center;margin-top:28px}
+.soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.15);text-decoration:none;color:var(--ink);transition:background .2s,transform .2s}
+.soc a:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.v404{display:none}
+body.e404 .vsoon{display:none}body.e404 .v404{display:block}
+.big{font-size:clamp(110px,26vw,220px);font-weight:900;line-height:.9;letter-spacing:-.05em;position:relative;display:inline-block}
+.big span{display:inline-block;animation:fl 3s ease-in-out infinite}.big span:nth-child(2){animation-delay:-1s}.big span:nth-child(3){animation-delay:-2s}
+@keyframes fl{50%{transform:translateY(-16px)}}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;opacity:.7}
+.glitch::before{color:var(--b);animation:g1 2.5s infinite steps(1)}.glitch::after{color:#ff3d8b;animation:g2 2.5s infinite steps(1)}
+@keyframes g1{0%,92%{transform:none;clip-path:inset(0 0 100% 0)}93%{transform:translate(-4px,2px);clip-path:inset(20% 0 50% 0)}96%{transform:translate(3px,-2px);clip-path:inset(60% 0 10% 0)}}
+@keyframes g2{0%,92%{transform:none;clip-path:inset(0 0 100% 0)}94%{transform:translate(4px,-1px);clip-path:inset(40% 0 30% 0)}97%{transform:translate(-3px,2px);clip-path:inset(10% 0 70% 0)}}
+@media (max-width:520px){.cd div{width:68px}.cd b{font-size:26px}.rocket{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="fx"><div class="stars"></div><div class="stars b"></div><div class="planet"></div><span class="rocket">🚀</span></div>
+<main class="box"><div class="tabs"><button class="on" data-v="soon">Akan datang</button><button data-v="404">Halaman 404</button></div>
+<div class="vsoon"><div class="logo">◉ ORBITA</div><h1>Sesuatu sedang dilancarkan.</h1><p class="s">Aplikasi perancang perjalanan angkasa (rekaan) dilancarkan tidak lama lagi. Daftar untuk akses awal.</p>
+<div class="cd" id="cd"><div><b>00</b><small>HARI</small></div><div><b>00</b><small>JAM</small></div><div><b>00</b><small>MINIT</small></div><div><b>00</b><small>SAAT</small></div></div>
+<form id="f" novalidate><input type="email" id="em" placeholder="e-mel anda" aria-label="E-mel" required><button class="btn">Beritahu saya</button></form><div class="msg" id="msg"></div>
+<div class="soc"><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="X">✕</a><a href="#" aria-label="TikTok">♪</a></div></div>
+<div class="v404"><div class="big glitch" data-t="404"><span>4</span><span>0</span><span>4</span></div><h2 style="font-size:28px;margin:10px 0">Hilang di angkasa 🛰️</h2><p class="s">Halaman yang anda cari tiada atau telah dipindahkan.</p><a class="btn" href="#" data-v="soon" style="text-decoration:none;display:inline-block">← Kembali ke utama</a></div>
+</main>
+<script>
+const T=Date.now()+((23*24+7)*3600+42*60)*1000,b=[...document.querySelectorAll('#cd b')],pad=n=>String(n).padStart(2,'0');
+function tick(){let s=Math.max(0,(T-Date.now())/1000|0);[s/86400|0,(s%86400)/3600|0,(s%3600)/60|0,s%60].forEach((v,i)=>{const t=pad(v);if(b[i].textContent!==t){b[i].textContent=t;b[i].classList.remove('tick');void b[i].offsetWidth;b[i].classList.add('tick')}})}tick();setInterval(tick,1000);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const em=document.getElementById('em'),m=document.getElementById('msg');m.style.color=em.checkValidity()?'#7dffb3':'#ff8fa8';m.textContent=em.checkValidity()?'✅ Terima kasih! Anda dalam senarai menunggu (demo).':'⚠️ Masukkan e-mel yang sah.';m.classList.add('on');if(em.checkValidity())em.value=''});
+function view(v){document.body.classList.toggle('e404',v==='404');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
+document.querySelectorAll('[data-v]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();view(x.dataset.v)}));
+if(location.hash==='#404')view('404');
+</script>
+<!--TPL-INFO-->
+<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>coming-soon.html</b> · satu fail (HTML + CSS + JS) · <b>8 KB</b> · <b>7</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Bintang berkelip</li><li>Roket terapung</li><li>Teks gradient bergerak</li><li>Digit countdown jatuh</li><li>Glitch 404 (clip-path)</li><li>Fokus borang bercahaya</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Countdown</li><li>Borang e-mel + pengesahan</li><li>Tukar paparan Akan datang / 404 (#404)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">clip-path</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="">background-clip: text</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">setInterval</span><span class="">Date</span><span class="">Constraint Validation API</span><span class="">form submit</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>button</td><td><code>px-4 py-2 rounded-lg hover:-translate-y-0.5 transition</code></td><td><code>.btn .btn-primary</code></td></tr><tr><td>tabs</td><td><code>flex gap-2 + state JS sendiri</code></td><td><code>.nav.nav-tabs + data-bs-toggle=&quot;tab&quot;</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/coming-soon.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->
+</body>
+</html>

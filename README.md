@@ -7,7 +7,8 @@ Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://cw-fyp.g
 | `efek.html` | 183 efek & animasi dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori |
 | `reka-bentuk.html` | 20 gaya reka bentuk, 16 palet warna, 11 pasangan font, 12 corak susun atur |
 | `teknologi.html` | 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…) + perbandingan + stack disyorkan |
-| `templat.html` | 17 templat website satu-fail dalam 7 kategori (folder `templates/`) |
+| `pustaka.html` | Pustaka animasi: 325 demo hidup + 210 baris rujukan (Tailwind, Bootstrap, JS API, GSAP, Motion, AOS) |
+| `templat.html` | 32 templat website satu-fail dalam 8 kategori (folder `templates/`); setiap templat ada nota "apa yang digunakan" di bawah |
 
 Tiada library luar dan tiada proses build: HTML, CSS dan JavaScript biasa.
 
@@ -44,7 +45,9 @@ efek.html         Katalog efek (setiap efek = <article class="fx">)
 reka-bentuk.html  Gaya, palet, font, corak layout (data: js/design.js)
 teknologi.html    Katalog teknologi (data: js/tech.js)
 templat.html      Galeri templat (thumbnail: templates/thumbs/)
-templates/        17 templat website, satu fail setiap satu
+pustaka.html      Pustaka animasi (js/pustaka-data.js, js/pustaka.js, css/pustaka.css)
+templates/        32 templat website, satu fail setiap satu
+tools/tpl_info.py Jana blok "Apa yang digunakan" dalam setiap templat
 css/site.css      Nav kongsi + komponen page baru
 js/site.js        Nav kongsi, butang salin, service worker
 css/main.css      Gaya katalog: header, senarai kategori, tapisan, kad

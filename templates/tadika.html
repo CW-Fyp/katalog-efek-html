@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tadika Pelangi Ceria — Prasekolah (Templat)</title>
+<style>
+:root{--bg:#fffdf5;--ink:#2d2a6e;--mut:#6a6794;--r:#ff6b6b;--y:#ffd23f;--g:#4ecdc4;--b:#5b8def;--p:#b388ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito","Comic Sans MS",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:76px}
+nav b{font-size:22px;font-weight:900}
+nav b span:nth-child(1){color:var(--r)}nav b span:nth-child(2){color:var(--y)}nav b span:nth-child(3){color:var(--g)}nav b span:nth-child(4){color:var(--b)}
+nav ul{display:flex;gap:20px;list-style:none;font-weight:800;color:var(--mut)}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:900;font-size:15px;border:0;cursor:pointer;color:#fff;background:var(--r);box-shadow:0 5px 0 #d64545;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #d64545}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d64545}
+.btn.y{background:var(--y);color:var(--ink);box-shadow:0 5px 0 #d9ad1a}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:30px 20px 70px;position:relative}
+.hero h1{font-size:clamp(40px,6.5vw,70px);line-height:1.05;font-weight:900}
+.hero h1 .wv{display:inline-flex}
+.hero h1 .wv span{display:inline-block;animation:wv 2s ease-in-out infinite;animation-delay:calc(var(--i)*.1s)}
+@keyframes wv{0%,50%,100%{transform:none}25%{transform:translateY(-10px) rotate(-4deg)}}
+.hero p{font-size:18px;color:var(--mut);margin:16px 0 24px;max-width:460px}
+.pic{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center}
+.pic .bl{position:absolute;inset:8%;background:var(--y);border-radius:42% 58% 63% 37%/41% 44% 56% 59%;animation:mo 8s ease-in-out infinite;display:grid;place-items:center;font-size:clamp(100px,16vw,160px)}
+@keyframes mo{50%{border-radius:58% 42% 37% 63%/56% 59% 41% 44%}}
+.pic .fl{position:absolute;font-size:40px;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px) rotate(8deg)}}
+.cloud{position:absolute;top:10px;font-size:50px;opacity:.5;animation:dr 40s linear infinite}
+@keyframes dr{from{transform:translateX(-120px)}to{transform:translateX(110vw)}}
+section{padding:70px 0}
+h2{font-size:clamp(32px,5vw,48px);font-weight:900;margin-bottom:24px;text-align:center}
+h2 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--y) 62%)}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pg{border-radius:28px;padding:24px;text-align:center;color:#fff;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pg:hover{transform:translateY(-8px) rotate(-2deg)}
+.pg i{font-style:normal;font-size:50px;display:block;margin-bottom:8px;transition:transform .5s}
+.pg:hover i{transform:rotate(360deg) scale(1.1)}
+.pg b{font-size:20px;display:block}.pg small{opacity:.9}
+.day{max-width:720px;margin:0 auto;display:grid;gap:10px}
+.day div{display:grid;grid-template-columns:90px 50px 1fr;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px 16px;box-shadow:4px 4px 0 var(--ink)}
+.day time{font-weight:900}.day i{font-style:normal;font-size:28px}
+.day div.now{background:var(--y);animation:wg 1.2s ease-in-out infinite}
+@keyframes wg{0%,100%{transform:rotate(0)}25%{transform:rotate(-1deg)}75%{transform:rotate(1deg)}}
+.cik{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ck{background:#fff;border-radius:28px;padding:20px;text-align:center;border:3px dashed var(--g)}
+.ck .av{width:100px;height:100px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:54px;background:#e7fbf9}
+.fee{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.fee table{width:100%;border-collapse:separate;border-spacing:0 8px}
+.fee td{background:#fff;padding:12px 16px;font-weight:700}
+.fee td:first-child{border-radius:14px 0 0 14px}.fee td:last-child{border-radius:0 14px 14px 0;text-align:right;color:var(--r)}
+form{background:#fff;border:3px solid var(--ink);border-radius:28px;padding:24px;display:grid;gap:10px;box-shadow:6px 6px 0 var(--b)}
+input,select{font:16px "Nunito",system-ui;padding:12px 14px;border:2px solid #ddd8f5;border-radius:14px;width:100%}
+input:focus,select:focus{outline:0;border-color:var(--b)}
+.ok{display:none;background:#e7fbf9;border-radius:14px;padding:12px;font-weight:700}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:30}
+.conf i{position:absolute;top:-10px;width:10px;height:14px;animation:cf 2.2s ease-in forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(720deg)}}
+footer{text-align:center;color:var(--mut);padding:40px 0;font-weight:700}
+@media (max-width:860px){nav ul{display:none}.hero,.fee{grid-template-columns:1fr}.prog{grid-template-columns:1fr 1fr}.cik{grid-template-columns:1fr}.day div{grid-template-columns:70px 40px 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b><span>Pe</span><span>la</span><span>ng</span><span>i</span> Ceria</b><ul><li><a href="#program">Program</a></li><li><a href="#jadual">Jadual</a></li><li><a href="#yuran">Yuran</a></li></ul><a class="btn y" href="#daftar">Daftar</a></div></nav>
+<header class="hero w"><span class="cloud">☁️</span><div><h1>Belajar sambil <span class="wv"><span style="--i:0">b</span><span style="--i:1">e</span><span style="--i:2">r</span><span style="--i:3">m</span><span style="--i:4">a</span><span style="--i:5">i</span><span style="--i:6">n</span></span> setiap hari! 🎨</h1><p>Prasekolah untuk umur 4–6 tahun. Kelas kecil, guru penyayang, dan pengajaran Fardhu Ain, BM, English serta matematik asas.</p><a class="btn" href="#daftar">Daftar 2027 →</a> <a class="btn y" href="#program">Lihat program</a></div>
+<div class="pic"><div class="bl">🧒🏽</div><span class="fl" style="top:2%;left:8%">🎈</span><span class="fl" style="top:10%;right:4%;animation-delay:-1s">⭐</span><span class="fl" style="bottom:6%;left:2%;animation-delay:-2s">🖍️</span><span class="fl" style="bottom:12%;right:6%;animation-delay:-.5s">📚</span></div></header>
+
+<section id="program" class="w"><h2>Program <u>kami</u></h2><div class="prog"><div class="pg" style="background:var(--r)"><i>🔤</i><b>Bahasa</b><small>BM &amp; English melalui lagu</small></div><div class="pg" style="background:var(--g)"><i>🔢</i><b>Matematik</b><small>Kira dengan bermain</small></div><div class="pg" style="background:var(--b)"><i>🕌</i><b>Fardhu Ain</b><small>Doa harian &amp; adab</small></div><div class="pg" style="background:var(--p)"><i>🎨</i><b>Seni &amp; Muzik</b><small>Kreatif setiap hari</small></div></div></section>
+
+<section id="jadual" class="w"><h2>Sehari di <u>tadika</u></h2><div class="day" id="day"></div></section>
+
+<section class="w"><h2>Kenali <u>cikgu</u></h2><div class="cik"><div class="ck"><div class="av">👩🏻‍🏫</div><b>Cikgu Hani</b><br><small style="color:var(--mut)">Guru Besar · 12 tahun</small></div><div class="ck" style="border-color:var(--r)"><div class="av" style="background:#ffecec">👩🏽‍🏫</div><b>Cikgu Priya</b><br><small style="color:var(--mut)">English &amp; Seni</small></div><div class="ck" style="border-color:var(--b)"><div class="av" style="background:#e9f0ff">🧕🏻</div><b>Ustazah Aina</b><br><small style="color:var(--mut)">Fardhu Ain</small></div></div></section>
+
+<section id="yuran" class="w"><div class="fee"><div><h2 style="text-align:left">Yuran <u>2027</u></h2><table><tr><td>Pendaftaran (sekali)</td><td>RM 250</td></tr><tr><td>Yuran bulanan (separuh hari)</td><td>RM 350</td></tr><tr><td>Yuran bulanan (sehari penuh)</td><td>RM 550</td></tr><tr><td>Pakaian &amp; buku</td><td>RM 180</td></tr></table></div>
+<form id="daftar"><b style="font-size:22px">📝 Daftar minat</b><input required placeholder="Nama anak" aria-label="Nama anak"><select aria-label="Umur"><option>4 tahun</option><option>5 tahun</option><option>6 tahun</option></select><input required type="tel" placeholder="No. telefon ibu/bapa" aria-label="Telefon"><button class="btn">Hantar 🎉</button><div class="ok" id="ok">Yay! Terima kasih. Kami akan hubungi anda untuk lawatan tadika 🏫</div></form></div></section>
+<footer>© 2026 Tadika Pelangi Ceria (rekaan) · Templat Tadika / Sekolah</footer>
+<div class="conf" id="conf"></div>
+<script>
+const S=[['7:30','🚌','Ketibaan & sarapan'],['8:30','🕌','Doa pagi & Fardhu Ain'],['9:30','🔤','Bahasa & bercerita'],['10:30','🍎','Rehat & snek'],['11:00','🔢','Matematik bermain'],['12:00','🎨','Seni & muzik'],['1:00','🏠','Balik (separuh hari)']];
+const h=new Date().getHours();document.getElementById('day').innerHTML=S.map((s,i)=>{const hh=+s[0].split(':')[0];const now=(hh<7?hh+12:hh)===h;return `<div class="${now?'now':''}"><time>${s[0]}</time><i>${s[1]}</i><b>${s[2]}</b></div>`}).join('');
+document.getElementById('daftar').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';const c=document.getElementById('conf');const col=['#ff6b6b','#ffd23f','#4ecdc4','#5b8def','#b388ff'];
+for(let i=0;i<60;i++){const x=document.createElement('i');x.style.cssText=`left:${Math.random()*100}%;background:${col[i%5]};animation-delay:${Math.random()*.6}s;border-radius:${i%2?'50%':'2px'}`;c.appendChild(x)}setTimeout(()=>c.innerHTML='',3200)});
+</script>
+<!--TPL-INFO-->
+<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>tadika.html</b> · satu fail (HTML + CSS + JS) · <b>10 KB</b> · <b>6</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Huruf beralun</li><li>Blob bertukar bentuk (border-radius)</li><li>Ikon terapung</li><li>Awan hanyut</li><li>Butang 3D ditekan</li><li>Konfeti JS</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Jadual harian + tanda &quot;sekarang&quot;</li><li>Borang daftar</li><li>Konfeti bila hantar</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">setTimeout</span><span class="">Date</span><span class="">form submit</span><span class="">innerHTML (template string)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/tadika.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->
+</body>
+</html>

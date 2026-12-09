@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindara AI — Landing Startup AI (Templat)</title>
+<style>
+:root{--bg:#07070d;--card:#10101a;--line:#22223a;--ink:#f1f0ff;--mut:#9897b8;--a:#8b5cf6;--b:#22d3ee;--c:#f472b6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,7,13,.85);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;height:64px}
+.lg{font-weight:800;display:flex;gap:8px;align-items:center}
+.lg i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 180deg,var(--a),var(--b),var(--c),var(--a));animation:sp 6s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--mut)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:700;font-size:14px;border:0;cursor:pointer;transition:transform .2s,box-shadow .3s}
+.btn.p{background:linear-gradient(135deg,var(--a),#6d28d9);color:#fff;box-shadow:0 0 0 1px #a78bfa55,0 8px 30px #8b5cf655}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #a78bfa,0 12px 40px #8b5cf688}
+.btn.o{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+nav .btn{margin-left:auto;padding:9px 16px}
+.hero{position:relative;text-align:center;padding:90px 0 60px}
+.glow{position:absolute;left:50%;top:-120px;width:min(900px,100vw);height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,#8b5cf655,transparent),radial-gradient(closest-side at 30% 60%,#22d3ee33,transparent);pointer-events:none}
+.grid-bg{position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/48px 48px;-webkit-mask:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);mask:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);pointer-events:none}
+.badge{position:relative;display:inline-flex;gap:8px;align-items:center;font-size:13px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.badge b{background:linear-gradient(90deg,var(--b),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{position:relative;font-size:clamp(40px,7.5vw,84px);line-height:1;letter-spacing:-.04em;margin:22px auto 18px;max-width:900px}
+.hero h1 span{background:linear-gradient(90deg,#c4b5fd,var(--b),var(--c),#c4b5fd);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gf 8s linear infinite}
+@keyframes gf{to{background-position:300% 0}}
+.hero p{position:relative;color:var(--mut);font-size:18px;max-width:600px;margin:0 auto 28px}
+.hero .cta{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.demo{position:relative;max-width:760px;margin:50px auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:left;box-shadow:0 30px 80px #000a}
+.demo::before{content:"";position:absolute;inset:-1px;border-radius:20px;padding:1px;background:linear-gradient(135deg,var(--a),transparent 40%,transparent 60%,var(--b));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.prompt{display:flex;gap:10px;align-items:center;background:#0a0a12;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.prompt span#ty::after{content:"▍";color:var(--b);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.ans{margin-top:14px;display:grid;gap:8px}
+.ans div{height:12px;border-radius:6px;background:linear-gradient(90deg,#1c1c2e 30%,#2a2a45 50%,#1c1c2e 70%);background-size:300% 100%;animation:sk 1.4s linear infinite}
+.ans div:nth-child(2){width:85%}.ans div:nth-child(3){width:60%}
+@keyframes sk{from{background-position:100% 0}to{background-position:0 0}}
+.ans.done div{display:none}
+.ans p{display:none;color:#d7d5f5;font-size:14.5px}
+.ans.done p{display:block;animation:fi .5s both}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.logos{padding:40px 0;border-block:1px solid var(--line);overflow:hidden;margin-top:60px;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.logos .tr{display:flex;gap:56px;width:max-content;animation:mq 30s linear infinite;color:#5c5b7a;font-weight:800;font-size:20px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:80px 0}
+.k{font-size:13px;font-weight:700;color:var(--b);letter-spacing:.12em}
+h2{font-size:clamp(30px,4.6vw,48px);letter-spacing:-.03em;line-height:1.1;margin:8px 0 14px}
+.sub{color:var(--mut);max-width:560px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:200px;gap:14px;margin-top:36px}
+.bn{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden;--x:50%;--y:50%;transition:border-color .3s}
+.bn::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--x) var(--y),#8b5cf622,transparent 60%);opacity:0;transition:opacity .3s}
+.bn:hover{border-color:#3a3a5c}.bn:hover::before{opacity:1}
+.bn b{display:block;font-size:18px;margin-bottom:6px;position:relative}.bn p{color:var(--mut);font-size:14px;position:relative}
+.bn .ic{font-size:28px;margin-bottom:12px;position:relative}
+.bn.big{grid-column:span 2;grid-row:span 2}
+.bn.big .chart{position:absolute;left:22px;right:22px;bottom:22px;height:170px;display:flex;align-items:flex-end;gap:8px}
+.bn.big .chart i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--a),#4c1d95);transform-origin:bottom;animation:gr 1.2s cubic-bezier(.2,.9,.2,1) both}
+@keyframes gr{from{transform:scaleY(0)}}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.sw{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:20px;position:relative}
+.sw button{position:relative;z-index:1;border:0;background:none;color:var(--mut);font:600 13.5px system-ui;padding:8px 16px;cursor:pointer;transition:color .3s}
+.sw button.on{color:#fff}
+.sw .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--a);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.sw.y .ind{transform:translateX(100%)}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pl.hot{border-color:var(--a);box-shadow:0 0 0 1px var(--a),0 20px 60px #8b5cf633}
+.pl .pr{font-size:42px;font-weight:800;letter-spacing:-.03em}.pl .pr small{font-size:14px;color:var(--mut);font-weight:500}
+.pl ul{list-style:none;display:grid;gap:7px;color:#c9c8e4;font-size:14px;flex:1}.pl li::before{content:"✓  ";color:var(--b)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--b);font-size:22px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--mut);margin-top:8px}
+.final{text-align:center;padding:70px 20px;border-radius:28px;background:radial-gradient(ellipse at 50% 0,#8b5cf644,transparent 60%),var(--card);border:1px solid var(--line)}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){nav ul{display:none}.bento,.price{grid-template-columns:1fr}.bn.big{grid-column:auto;grid-row:span 2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="lg" href="#"><i></i>Mindara</a><ul><li><a href="#ciri">Ciri</a></li><li><a href="#harga">Harga</a></li><li><a href="#soalan">Soalan</a></li></ul><a class="btn p" href="#harga">Cuba percuma</a></div></nav>
+<header class="hero w"><div class="glow"></div><div class="grid-bg"></div>
+  <span class="badge">✨ <b>Baharu:</b> Ejen AI untuk WhatsApp bisnes</span>
+  <h1>Pembantu AI yang <span>betul-betul faham</span> bisnes anda</h1>
+  <p>Jawab pelanggan, tulis kapsyen jualan dan rumuskan laporan dalam Bahasa Melayu, 24 jam sehari.</p>
+  <div class="cta"><a class="btn p" href="#harga">Mula percuma →</a><a class="btn o" href="#ciri">▶ Lihat demo</a></div>
+  <div class="demo"><div class="prompt">💬 <span id="ty"></span></div><div class="ans" id="ans"><div></div><div></div><div></div><p id="ansT"></p></div></div>
+</header>
+<div class="logos"><div class="tr"><span>◆ KedaiKita</span><span>● LogistikPro</span><span>▲ KlinikPlus</span><span>■ Rumahku</span><span>✦ KopiKilang</span><span>◐ Cetak Pantas</span><span>◆ KedaiKita</span><span>● LogistikPro</span><span>▲ KlinikPlus</span><span>■ Rumahku</span><span>✦ KopiKilang</span><span>◐ Cetak Pantas</span></div></div>
+
+<section id="ciri" class="w"><span class="k">CIRI</span><h2>Satu AI, banyak kerja</h2><p class="sub">Gerakkan tetikus atas kad untuk lihat cahaya mengikut.</p>
+<div class="bento">
+  <div class="bn big rv"><div class="ic">📈</div><b>Analisis jualan automatik</b><p>Tanya "minggu ni produk apa paling laku?" dan dapat jawapan dengan carta.</p><div class="chart"><i style="height:30%"></i><i style="height:45%;animation-delay:.05s"></i><i style="height:38%;animation-delay:.1s"></i><i style="height:60%;animation-delay:.15s"></i><i style="height:52%;animation-delay:.2s"></i><i style="height:78%;animation-delay:.25s"></i><i style="height:92%;animation-delay:.3s"></i></div></div>
+  <div class="bn rv"><div class="ic">💬</div><b>Balas WhatsApp</b><p>Jawab soalan harga dan stok secara automatik.</p></div>
+  <div class="bn rv"><div class="ic">✍️</div><b>Tulis kapsyen</b><p>Kapsyen FB, TikTok dan IG dalam gaya jenama anda.</p></div>
+  <div class="bn rv"><div class="ic">🧾</div><b>Baca invois</b><p>Ambil gambar, data masuk sendiri ke sistem.</p></div>
+  <div class="bn rv"><div class="ic">🔒</div><b>Data selamat</b><p>Data anda tak digunakan untuk latih model.</p></div>
+  <div class="bn rv"><div class="ic">🌐</div><b>BM, English, 中文</b><p>Faham bahasa rojak pelanggan Malaysia.</p></div>
+</div></section>
+
+<section id="harga" class="w" style="text-align:center"><span class="k">HARGA</span><h2>Mula percuma, naik taraf bila sedia</h2>
+<div class="sw" id="sw"><span class="ind"></span><button class="on" data-y="0">Bulanan</button><button data-y="1">Tahunan −20%</button></div>
+<div class="price" style="text-align:left"><div class="pl rv"><b>Asas</b><div class="pr" data-m="0" data-yv="0">RM 0</div><ul><li>100 mesej AI sebulan</li><li>1 pengguna</li><li>Kapsyen asas</li></ul><a class="btn o" href="#">Mula percuma</a></div><div class="pl hot rv"><b>Bisnes ⭐</b><div class="pr" data-m="89" data-yv="71">RM 89</div><ul><li>5,000 mesej sebulan</li><li>WhatsApp automatik</li><li>Laporan jualan</li><li>5 pengguna</li></ul><a class="btn p" href="#">Cuba 14 hari</a></div><div class="pl rv"><b>Syarikat</b><div class="pr" data-m="299" data-yv="239">RM 299</div><ul><li>Mesej tanpa had</li><li>API &amp; integrasi</li><li>Sokongan khas</li></ul><a class="btn o" href="#">Hubungi jualan</a></div></div></section>
+
+<section id="soalan" class="w faq" style="max-width:760px"><span class="k">SOALAN</span><h2>Soalan lazim</h2><details><summary>Perlukah saya tahu coding?</summary><p>Tidak. Sambung WhatsApp dan muat naik senarai produk; AI belajar sendiri.</p></details><details><summary>Boleh batal bila-bila masa?</summary><p>Ya, tiada kontrak. Batal terus dari tetapan akaun.</p></details><details><summary>Di mana data saya disimpan?</summary><p>Di pusat data serantau dengan penyulitan penuh.</p></details></section>
+<section class="w"><div class="final rv"><h2>Sedia untuk jimat 10 jam seminggu?</h2><p class="sub" style="margin:0 auto 24px">Daftar dalam 2 minit. Tiada kad kredit diperlukan.</p><a class="btn p" href="#harga">Mula percuma →</a></div></section>
+<footer>© 2026 Mindara AI (jenama rekaan) · Templat SaaS / Startup AI</footer>
+<script>
+const Q=['Rumuskan jualan minggu ni','Tulis kapsyen untuk promosi 12.12','Balas pelanggan tanya stok saiz M'],A=['Jualan minggu ini RM 48,200 (+12%). Produk paling laku: Kotak 3 lapis (412 unit). Jualan tertinggi pada Sabtu.','🔥 12.12 DAH SAMPAI! Diskaun sehingga 40% untuk semua kotak. Stok terhad, jangan tunggu esok! #JualanMega','Hai! Saiz M masih ada 24 unit 😊 Nak saya simpankan satu? Penghantaran esok sampai.'];let qi=0;
+const ty=document.getElementById('ty'),ans=document.getElementById('ans'),at=document.getElementById('ansT');
+function run(){const q=Q[qi];ans.classList.remove('done');let i=0;ty.textContent='';const iv=setInterval(()=>{ty.textContent=q.slice(0,++i);if(i>=q.length){clearInterval(iv);setTimeout(()=>{at.textContent=A[qi];ans.classList.add('done');qi=(qi+1)%Q.length;setTimeout(run,3800)},1400)}},45)}run();
+document.querySelectorAll('.bn').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--x',e.clientX-r.left+'px');b.style.setProperty('--y',e.clientY-r.top+'px')}));
+const sw=document.getElementById('sw');sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const y=b.dataset.y==='1';sw.classList.toggle('y',y);sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pr').forEach(p=>{const v=y?p.dataset.yv:p.dataset.m;p.innerHTML=`RM ${v}${v>0?' <small>/ bulan</small>':''}`})});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<!--TPL-INFO-->
+<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>saas-ai.html</b> · satu fail (HTML + CSS + JS) · <b>14 KB</b> · <b>7</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Teks gradient</li><li>Grid latar dengan mask</li><li>Demo prompt menaip</li><li>Skeleton → jawapan</li><li>Marquee logo bermask</li><li>Spotlight ikut kursor pada bento</li><li>Penunjuk harga gelongsor</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Typewriter prompt</li><li>Spotlight (--x/--y)</li><li>Toggle harga bulanan/tahunan</li><li>FAQ &lt;details&gt;</li><li>Reveal (IntersectionObserver)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">conic-gradient</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">mask</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">background-clip: text</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">&lt;details&gt;</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">IntersectionObserver</span><span class="">setInterval</span><span class="">setTimeout</span><span class="">pointer/mouse events</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>accordion</td><td><code>&lt;details&gt; + group-open:</code></td><td><code>.accordion + .accordion-item</code></td></tr><tr><td>button-group</td><td><code>inline-flex rounded-lg overflow-hidden</code></td><td><code>.btn-group</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/saas-ai.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->
+</body>
+</html>

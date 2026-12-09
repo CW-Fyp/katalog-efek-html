@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Jualan — Kad Laporan Pasukan Sales (Templat)</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mut:#6b778c;--line:#e4e8f0;--a:#2563eb;--g:#16a34a;--r:#e11d48;--y:#f59e0b;--p:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.w{max-width:1240px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{font-size:24px;letter-spacing:-.02em}.top small{color:var(--mut)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;font:600 13px system-ui;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+select,.btn{font:600 13px system-ui;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--a);color:#fff;border-color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.card h3{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.card h3 small{font-weight:500;color:var(--mut);font-size:12px}
+.kpi{grid-column:span 3;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.kpi .lb{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.kpi .lb i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .ch{font-size:12px;font-weight:700}.ch.up{color:var(--g)}.ch.dn{color:var(--r)}
+.kpi svg{position:absolute;right:12px;bottom:12px;width:90px;height:34px}
+.kpi svg path{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:dr 1.4s .3s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c6{grid-column:span 6}.c12{grid-column:span 12}
+.target{display:flex;gap:18px;align-items:center}
+.ring{width:130px;height:130px;flex-shrink:0;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bgc{stroke:#e9edf5}.ring .fg{stroke:url(#gr);stroke-linecap:round;stroke-dasharray:345;stroke-dashoffset:345;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.9,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:24px}
+.ring b small{font-size:11px;color:var(--mut);font-weight:500}
+.target ul{list-style:none;display:grid;gap:8px;font-size:13px;flex:1}
+.target li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:10px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;position:relative}
+.bars .s{width:100%;display:flex;flex-direction:column-reverse;border-radius:8px 8px 4px 4px;overflow:hidden;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+.bars .s i{display:block}
+.bars small{font-size:11px;color:var(--mut)}
+.bars .b:hover::after{content:attr(data-t);position:absolute;top:-6px;background:var(--ink);color:#fff;font-size:11px;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+.lead{display:grid;gap:10px}
+.lead .r{display:grid;grid-template-columns:26px 34px 1fr auto;gap:10px;align-items:center;font-size:13px}
+.lead .n{font-weight:800;color:var(--mut)}.lead .r:first-child .n{color:var(--y)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff}
+.lead .bar{height:6px;background:#eef1f7;border-radius:3px;overflow:hidden;margin-top:4px}
+.lead .bar i{display:block;height:100%;background:var(--a);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.9,.2,1)}
+.att{display:flex;gap:16px;align-items:center}
+.donut{width:120px;height:120px;border-radius:50%;flex-shrink:0;position:relative;background:conic-gradient(var(--g) 0 calc(var(--h)*1%),var(--y) 0 calc((var(--h) + var(--l))*1%),var(--r) 0)}
+.donut::after{content:"";position:absolute;inset:16px;border-radius:50%;background:#fff}
+.donut b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1;font-size:20px}
+.donut b small{font-size:11px;color:var(--mut);font-weight:500}
+.att ul{list-style:none;font-size:13px;display:grid;gap:6px}
+.att li i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.miss{margin-top:12px;font-size:12.5px}
+.miss span{display:inline-flex;gap:4px;align-items:center;background:#fff1f2;color:var(--r);border-radius:999px;padding:3px 9px;margin:3px 4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.st{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.st.ok{background:#dcfce7;color:var(--g)}.st.lt{background:#fef3c7;color:#b45309}.st.no{background:#ffe4e6;color:var(--r)}
+.act{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.act div{background:#f7f9fc;border-radius:12px;padding:12px}
+.act b{display:block;font-size:22px}.act small{color:var(--mut);font-size:12px}
+@media (max-width:1000px){.kpi{grid-column:span 6}.c4,.c5,.c7,.c8,.c6{grid-column:span 12}}
+@media (max-width:560px){.kpi{grid-column:span 12}.target,.att{flex-direction:column;align-items:flex-start}.act{grid-template-columns:1fr 1fr}.tbl{overflow-x:auto}}
+@media print{body{background:#fff}.ctl{display:none}.card{break-inside:avoid;animation:none;border-color:#ccc}.bars .s,.lead .bar i{transform:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><div><h1>📊 Laporan Pasukan Sales</h1><small id="sub">Ringkasan · Disember 2026</small></div>
+<div class="ctl"><div class="seg" id="per"><button data-p="h">Hari ini</button><button data-p="m" class="on">Minggu ini</button><button data-p="b">Bulan ini</button></div><select id="sp" aria-label="Salesperson"><option value="all">Semua salesperson</option></select><button class="btn" onclick="print()">🖨️ Cetak / PDF</button></div></div>
+
+<div class="grid">
+  <div class="card kpi"><span class="lb"><i style="background:#dbeafe">💰</i>Jumlah jualan</span><span class="v" data-k="sales">0</span><span class="ch up" data-c="sales"></span><svg viewBox="0 0 90 34"><path stroke="#2563eb" d="M2 28 L15 22 L28 25 L41 14 L54 18 L67 8 L88 4"/></svg></div>
+  <div class="card kpi" style="animation-delay:.05s"><span class="lb"><i style="background:#dcfce7">🧾</i>Pesanan</span><span class="v" data-k="orders">0</span><span class="ch up" data-c="orders"></span><svg viewBox="0 0 90 34"><path stroke="#16a34a" d="M2 26 L15 24 L28 18 L41 20 L54 12 L67 14 L88 6"/></svg></div>
+  <div class="card kpi" style="animation-delay:.1s"><span class="lb"><i style="background:#ede9fe">🚗</i>Lawatan pelanggan</span><span class="v" data-k="visits">0</span><span class="ch dn" data-c="visits"></span><svg viewBox="0 0 90 34"><path stroke="#7c3aed" d="M2 8 L15 12 L28 10 L41 18 L54 16 L67 22 L88 24"/></svg></div>
+  <div class="card kpi" style="animation-delay:.15s"><span class="lb"><i style="background:#fef3c7">🎯</i>Prospek baru</span><span class="v" data-k="leads">0</span><span class="ch up" data-c="leads"></span><svg viewBox="0 0 90 34"><path stroke="#f59e0b" d="M2 24 L15 20 L28 22 L41 12 L54 14 L67 6 L88 8"/></svg></div>
+
+  <div class="card c5" style="animation-delay:.2s"><h3>Sasaran jualan <small id="tgtl">Bulan ini</small></h3><div class="target"><div class="ring"><svg width="130" height="130" viewBox="0 0 130 130"><defs><linearGradient id="gr"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><circle class="bgc" cx="65" cy="65" r="55"/><circle class="fg" id="ringfg" cx="65" cy="65" r="55"/></svg><b><span id="pct">0%</span><small>dicapai</small></b></div>
+  <ul><li><span>Sasaran</span><b id="tg">RM 0</b></li><li><span>Dicapai</span><b id="dc">RM 0</b></li><li><span>Baki</span><b id="bk">RM 0</b></li><li><span>Hari bekerja berbaki</span><b>9 hari</b></li></ul></div></div>
+
+  <div class="card c7" style="animation-delay:.25s"><h3>Jualan ikut hari <small>RM ('000)</small></h3><div class="bars" id="bars"></div><div class="legend"><span><i style="background:#2563eb"></i>Produk</span><span><i style="background:#93c5fd"></i>Servis</span></div></div>
+
+  <div class="card c4" style="animation-delay:.3s"><h3>Kedudukan salesperson <small>ikut jualan</small></h3><div class="lead" id="lead"></div></div>
+
+  <div class="card c4" style="animation-delay:.35s"><h3>Kehadiran hari ini <small id="today"></small></h3><div class="att"><div class="donut" style="--h:72;--l:14"><b>18/25<small>hadir</small></b></div><ul><li><i style="background:#16a34a"></i>Hadir tepat masa · 18</li><li><i style="background:#f59e0b"></i>Lewat · 4</li><li><i style="background:#e11d48"></i>Belum check-in · 3</li></ul></div><div class="miss">Belum check-in: <span>⏰ Hafiz</span><span>⏰ Ling</span><span>⏰ Suresh</span></div></div>
+
+  <div class="card c4" style="animation-delay:.4s"><h3>Aktiviti CRM hari ini</h3><div class="act"><div><b data-n="46">0</b><small>panggilan</small></div><div><b data-n="19">0</b><small>lawatan</small></div><div><b data-n="31">0</b><small>follow-up</small></div><div><b data-n="8">0</b><small>sebut harga</small></div></div><div class="miss" style="margin-top:14px">Laporan harian dihantar: <b>21 / 25</b> · belum: <span>📝 Hafiz</span><span>📝 Ling</span><span>📝 Suresh</span><span>📝 Aida</span></div></div>
+
+  <div class="card c12 tbl" style="animation-delay:.45s"><h3>Laporan harian terkini <small>klik tajuk lajur untuk susun</small></h3><table id="tbl"><thead><tr><th data-s="0">Salesperson</th><th data-s="1">Masa hantar</th><th data-s="2">Lawatan</th><th data-s="3">Jualan (RM)</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+<script>
+const people=[['Aina','#2563eb'],['Farid','#16a34a'],['Mei','#7c3aed'],['Raj','#f59e0b'],['Hafiz','#e11d48'],['Ling','#0891b2']];
+const sp=document.getElementById('sp');people.forEach(p=>sp.insertAdjacentHTML('beforeend',`<option>${p[0]}</option>`));
+const DATA={h:{sales:18450,orders:23,visits:19,leads:7,tgt:25000,ch:[12,8,-4,16]},m:{sales:96300,orders:118,visits:84,leads:31,tgt:120000,ch:[9,5,-6,22]},b:{sales:342800,orders:431,visits:312,leads:118,tgt:450000,ch:[14,11,-3,18]}};
+const fmt=n=>'RM '+Math.round(n).toLocaleString('en');
+function count(el,to,money){const t0=performance.now(),d=1100;(function f(t){const p=Math.min((t-t0)/d,1),v=to*(1-Math.pow(1-p,3));el.textContent=money?fmt(v):Math.round(v).toLocaleString('en');if(p<1)requestAnimationFrame(f)})(t0)}
+function render(per){const s=sp.value,k=s==='all'?1:(.12+people.findIndex(p=>p[0]===s)*.03),D=DATA[per];
+['sales','orders','visits','leads'].forEach((x,i)=>{count(document.querySelector(`[data-k=${x}]`),D[x]*k,x==='sales');const c=document.querySelector(`[data-c=${x}]`);const v=D.ch[i];c.textContent=(v>=0?'▲ ':'▼ ')+Math.abs(v)+'% berbanding tempoh lepas';c.className='ch '+(v>=0?'up':'dn')});
+const tgt=D.tgt*k,got=D.sales*k,p=Math.min(got/tgt,1);document.getElementById('ringfg').style.strokeDashoffset=345*(1-p);
+(function f(t0){const go=t=>{const q=Math.min((t-t0)/1300,1);document.getElementById('pct').textContent=Math.round(p*100*(1-Math.pow(1-q,3)))+'%';if(q<1)requestAnimationFrame(go)};requestAnimationFrame(go)})(performance.now());
+document.getElementById('tg').textContent=fmt(tgt);document.getElementById('dc').textContent=fmt(got);document.getElementById('bk').textContent=fmt(Math.max(tgt-got,0));
+document.getElementById('tgtl').textContent={h:'Hari ini',m:'Minggu ini',b:'Bulan ini'}[per];
+const days=['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'],bars=document.getElementById('bars');
+bars.innerHTML=days.map((d,i)=>{const a=(8+((i*7+per.length*3)%9))*k*(per==='b'?3:1),b=(3+(i*5)%5)*k*(per==='b'?3:1);return `<div class="b" data-t="${d}: RM ${((a+b)*1000).toLocaleString('en',{maximumFractionDigits:0})}"><div class="s" style="height:${(a+b)/(per==='b'?54:18)*100}%;transition-delay:${i*.06}s"><i style="flex:${a};background:#2563eb"></i><i style="flex:${b};background:#93c5fd"></i></div><small>${d}</small></div>`}).join('');
+requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('.s').forEach(x=>x.style.transform='scaleY(1)')));
+const L=people.map((p,i)=>[p,(42-i*6+(per==='h'?i:0))*(per==='b'?3.4:per==='m'?1:.2)]).sort((a,b)=>b[1]-a[1]),mx=L[0][1];
+document.getElementById('lead').innerHTML=L.map(([p,v],i)=>`<div class="r"><span class="n">#${i+1}</span><span class="av" style="background:${p[1]}">${p[0][0]}</span><div><b>${p[0]}</b><div class="bar"><i style="transition-delay:${i*.08}s" data-w="${v/mx}"></i></div></div><b>${fmt(v*1000)}</b></div>`).join('');
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.lead .bar i').forEach(x=>x.style.transform=`scaleX(${x.dataset.w})`)));
+}
+const rows=[['Aina','08:42',4,12400,'ok'],['Farid','09:05',3,8750,'ok'],['Mei','09:31',5,15200,'lt'],['Raj','08:55',2,6300,'ok'],['Aida','—',0,0,'no'],['Ling','—',0,0,'no']];
+let sortK=-1,asc=true;const tb=document.querySelector('#tbl tbody'),SL={ok:'Dihantar',lt:'Lewat',no:'Belum'};
+function table(){tb.innerHTML=rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3].toLocaleString('en')}</td><td><span class="st ${r[4]}">${SL[r[4]]}</span></td></tr>`).join('')}
+document.querySelectorAll('#tbl th[data-s]').forEach(th=>th.style.cursor='pointer');
+document.querySelector('#tbl thead').addEventListener('click',e=>{const th=e.target.closest('th[data-s]');if(!th)return;const k=+th.dataset.s;asc=sortK===k?!asc:true;sortK=k;rows.sort((a,b)=>(a[k]>b[k]?1:-1)*(asc?1:-1));table()});table();
+document.getElementById('per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#per button').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.p)});
+sp.addEventListener('change',()=>render(document.querySelector('#per .on').dataset.p));
+document.querySelectorAll('[data-n]').forEach(el=>count(el,+el.dataset.n));
+document.getElementById('today').textContent=new Date().toLocaleDateString('ms-MY',{day:'numeric',month:'short'});
+render('m');
+</script>
+<!--TPL-INFO-->
+<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>laporan-sales.html</b> · satu fail (HTML + CSS + JS) · <b>15 KB</b> · <b>2</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>KPI count-up</li><li>Sparkline dilukis</li><li>Cincin sasaran (stroke-dashoffset)</li><li>Bar bertindan scaleY</li><li>Papan pendahulu scaleX</li><li>Donut kehadiran conic-gradient</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Tukar tempoh (hari/minggu/bulan)</li><li>Tapis ikut salesperson</li><li>Tooltip bar</li><li>Jadual boleh susun (sort)</li><li>Cetak / PDF (@media print)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">conic-gradient</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media print</span><span class="">@media (responsif)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">requestAnimationFrame</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>progress</td><td><code>h-2 rounded-full bg-gray-200 &gt; div</code></td><td><code>.progress &gt; .progress-bar</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr><tr><td>button-group</td><td><code>inline-flex rounded-lg overflow-hidden</code></td><td><code>.btn-group</code></td></tr><tr><td>select</td><td><code>rounded-lg border px-3 py-2</code></td><td><code>.form-select</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/laporan-sales.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->
+</body>
+</html>

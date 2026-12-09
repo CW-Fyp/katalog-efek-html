@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pustaka Animasi — Katalog Web</title>
+<meta name="description" content="Ratusan animasi siap salin: keyframe masuk/keluar, easing, hover butang & kad, loader, efek teks, latar corak, serta rujukan Tailwind, Bootstrap, GSAP, Motion dan AOS.">
+<meta name="theme-color" content="#6d4aff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pustaka.css">
+</head>
+<body>
+<div class="wrap">
+<header class="pg-head">
+  <h1>Pustaka Animasi</h1>
+  <p>Koleksi besar animasi dan efek yang siap disalin, ditambah jadual rujukan untuk Tailwind, Bootstrap, JavaScript, GSAP, Motion dan AOS. Ketik mana-mana kotak untuk main semula, dan tekan <b>Salin</b> untuk ambil kodnya. Semua CSS/JS biasa, tanpa library.</p>
+  <div class="ptot" id="tot"></div>
+  <div class="legend3"><span class="t g">Composite</span> paling ringan (transform/opacity) · <span class="t y">Paint</span> lukis semula piksel · <span class="t r">Layout</span> kira semula susun atur (elak animasi berulang) · <span class="t r">Berat</span> blur / GPU tinggi</div>
+</header>
+
+<div class="bar">
+  <div class="grp"><span class="lbl">Bahagian</span><a class="chip" href="#s-kf">Keyframe</a><a class="chip" href="#s-ease">Easing</a><a class="chip" href="#s-btn">Butang</a><a class="chip" href="#s-card">Kad</a><a class="chip" href="#s-load">Loader</a><a class="chip" href="#s-txt">Teks</a><a class="chip" href="#s-bg">Latar</a><a class="chip" href="#s-ref">Rujukan</a></div>
+  <div class="grp"><span class="lbl">Kos</span><button class="chip on" data-kos="all">Semua</button><button class="chip" data-kos="C">Composite</button><button class="chip" data-kos="P">Paint</button><button class="chip" data-kos="L">Layout</button><button class="chip" data-kos="H">Berat</button></div>
+  <input type="search" id="q" placeholder="Cari: bounce, fade, glow, spinner…" aria-label="Cari">
+  <span class="cnt" id="cnt"></span>
+</div>
+
+<section class="psec" id="s-kf"><h2>1. Preset Keyframe <small><span data-n="kf"></span> animasi</small></h2>
+<p>Animasi <b>masuk</b> (elemen muncul), <b>keluar</b> (elemen hilang), <b>perhatian</b> (tarik mata pada sesuatu) dan <b>berterusan</b> (gelung). Nama mengikut gaya biasa industri (macam Animate.css) supaya senang dicari. Ketik kotak untuk main semula.</p>
+<div id="kfgrid"></div></section>
+
+<section class="psec" id="s-ease"><h2>2. Easing (lengkung kelajuan) <small><span data-n="ease"></span> jenis</small></h2>
+<p>Easing tentukan "rasa" gerakan. Animasi sama dengan easing berbeza boleh nampak murah atau premium. Ketik satu baris, atau main semua serentak untuk bandingkan.</p>
+<div class="ebar"><button class="btn" id="easeall" style="font:600 13px system-ui;border:0;background:#1c1b1f;color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer">▶ Main semua</button></div>
+<div class="elist" id="easelist"></div></section>
+
+<section class="psec" id="s-btn"><h2>3. Efek Hover Butang <small><span data-n="btn"></span> gaya</small></h2>
+<p>Hover (atau ketik di telefon) setiap butang. Dua contoh "cara salah" (Layout) disertakan supaya nampak bezanya.</p>
+<div class="tiles w" id="btn"></div></section>
+
+<section class="psec" id="s-card"><h2>4. Efek Hover Kad &amp; Gambar <small><span data-n="card"></span> gaya</small></h2>
+<p>Untuk kad produk, galeri, pakej pelancongan dan portfolio.</p>
+<div class="tiles w" id="card"></div></section>
+
+<section class="psec" id="s-load"><h2>5. Loader &amp; Spinner <small><span data-n="load"></span> gaya</small></h2>
+<p>Semua CSS sahaja (beberapa guna SVG). Salin terus ke projek.</p>
+<div class="tiles w" id="load"></div></section>
+
+<section class="psec" id="s-txt"><h2>6. Efek Teks <small><span data-n="txt"></span> gaya</small></h2>
+<p>Untuk tajuk dan slogan. Jangan guna pada perenggan panjang.</p>
+<div class="tiles w" id="txt"></div></section>
+
+<section class="psec" id="s-bg"><h2>7. Latar &amp; Corak <small><span data-n="bgs"></span> corak</small></h2>
+<p>Corak dibina dengan gradient CSS, tanpa fail gambar. Corak statik sangat ringan.</p>
+<div class="tiles w" id="bgs"></div></section>
+
+<section class="psec" id="s-ref"><h2>8. Rujukan <small><span data-n="ref"></span> baris</small></h2>
+<p>Jadual untuk faham apa yang berlaku di sebalik tabir, dan padanan kelas dalam Tailwind, Bootstrap dan library popular.</p>
+<h3 class="sub">Sifat CSS &amp; kos animasinya</h3><div class="ptab" id="rprops"></div>
+<h3 class="sub">Tailwind CSS: kelas animasi, transisi, transform &amp; filter</h3><div class="ptab" id="rtw"></div>
+<div class="rgrid" style="margin-top:16px">
+  <div><h3 class="sub">Bootstrap 5</h3><div class="ptab" id="rbs"></div></div>
+  <div><h3 class="sub">API JavaScript untuk animasi</h3><div class="ptab" id="rjs"></div></div>
+  <div><h3 class="sub">GSAP</h3><div class="ptab" id="rgsap"></div></div>
+  <div><h3 class="sub">Motion (Framer Motion)</h3><div class="ptab" id="rmotion"></div><h3 class="sub" style="margin-top:16px">AOS (Animate On Scroll)</h3><div class="ptab" id="raos"></div></div>
+</div></section>
+
+<footer>Katalog Web · Pustaka Animasi · Demo dijeda bila tak kelihatan supaya page kekal ringan</footer>
+</div>
+<script src="js/site.js"></script>
+<script src="js/pustaka-data.js"></script>
+<script src="js/pustaka.js"></script>
+</body>
+</html>

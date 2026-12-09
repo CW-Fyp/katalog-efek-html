@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexa — Log Masuk / Daftar (Templat)</title>
+<style>
+:root{--bg:#fff;--ink:#111827;--mut:#6b7280;--p:#6366f1;--p2:#ec4899;--line:#e5e7eb;--err:#dc2626;--ok:#16a34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.art{position:relative;overflow:hidden;background:linear-gradient(135deg,#1e1b4b,#312e81 50%,#4c1d95);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.art .orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(236,72,153,.7),transparent 65%);animation:fl 12s ease-in-out infinite}
+.art .orb.b{background:radial-gradient(circle at 30% 30%,rgba(99,102,241,.8),transparent 65%);animation-duration:16s;animation-direction:reverse}
+@keyframes fl{50%{transform:translate(40px,-30px) scale(1.1)}}
+.art>*{position:relative}
+.art b.logo{font-size:24px;letter-spacing:-.02em}
+.art h1{font-size:clamp(30px,3.6vw,46px);line-height:1.1;max-width:440px}
+.quote{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px;max-width:420px}
+.quote p{opacity:.9}.quote small{opacity:.7}
+.dots{display:flex;gap:6px;margin-top:12px}.dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.35);transition:width .3s,background .3s}.dots i.on{width:24px;background:#fff}
+.side{display:grid;place-items:center;padding:30px 22px}
+.box{width:100%;max-width:400px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#f3f4f6;border-radius:12px;padding:4px;position:relative;margin-bottom:26px}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:10px;font:600 14px system-ui;color:var(--mut);cursor:pointer;transition:color .25s}
+.tabs button.on{color:var(--ink)}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:#fff;border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.1);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+h2{font-size:28px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:4px 0 22px}
+.pane{display:none}.pane.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(12px)}}
+.f{position:relative;margin-bottom:16px}
+.f input{width:100%;padding:20px 14px 8px;border:1.5px solid var(--line);border-radius:12px;font:16px system-ui;outline:none;transition:border-color .2s,box-shadow .2s;background:#fff}
+.f label{position:absolute;left:15px;top:15px;color:var(--mut);pointer-events:none;transition:transform .2s,font-size .2s,color .2s;transform-origin:left}
+.f input:focus{border-color:var(--p);box-shadow:0 0 0 4px rgba(99,102,241,.15)}
+.f input:focus+label,.f input:not(:placeholder-shown)+label{transform:translateY(-9px) scale(.78);color:var(--p)}
+.f.bad input{border-color:var(--err)}.f.bad label{color:var(--err)}
+.f.good input{border-color:var(--ok)}
+.f .msg{font-size:12px;color:var(--err);height:0;overflow:hidden;transition:height .2s}
+.f.bad .msg{height:18px;margin-top:4px}
+.f .eye{position:absolute;right:10px;top:12px;border:0;background:none;font-size:18px;cursor:pointer;padding:4px}
+.f.bad{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:-8px 0 6px}.meter i{height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.meter[data-s="1"] i:nth-child(-n+1){background:#ef4444}.meter[data-s="2"] i:nth-child(-n+2){background:#f59e0b}.meter[data-s="3"] i:nth-child(-n+3){background:#84cc16}.meter[data-s="4"] i{background:var(--ok)}
+.mt{font-size:12px;color:var(--mut);margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:18px}
+.row a{color:var(--p);text-decoration:none;font-weight:600}
+.row label{display:flex;gap:6px;align-items:center;color:var(--mut)}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font:700 15px system-ui;color:#fff;background:linear-gradient(90deg,var(--p),var(--p2));background-size:200% 100%;cursor:pointer;transition:background-position .4s,transform .15s;position:relative}
+.btn:hover{background-position:100% 0}.btn:active{transform:scale(.98)}
+.btn.load{color:transparent;pointer-events:none}
+.btn.load::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border:2.5px solid #fff;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;margin:20px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.soc button{padding:12px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font:600 14px system-ui;cursor:pointer;transition:background .2s}
+.soc button:hover{background:#f9fafb}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;transition:transform .4s cubic-bezier(.3,1.4,.5,1);z-index:9}
+.toast.on{transform:translate(-50%,0)}
+@media (max-width:860px){body{grid-template-columns:1fr}.art{min-height:220px;padding:28px}.art h1{font-size:28px}.quote{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="art"><span class="orb" style="width:420px;height:420px;left:-80px;top:-60px"></span><span class="orb b" style="width:380px;height:380px;right:-120px;bottom:-80px"></span>
+<b class="logo">◆ Nexa</b><h1>Urus semua projek pasukan anda di satu tempat.</h1>
+<div class="quote"><p id="qt">"Sejak guna Nexa, mesyuarat kami berkurang separuh."</p><small id="qa">— Farah, Pengurus Produk (rekaan)</small><div class="dots" id="qd"><i class="on"></i><i></i><i></i></div></div></aside>
+<main class="side"><div class="box">
+<div class="tabs" role="tablist"><span class="ind" id="ind"></span><button class="on" data-t="0">Log masuk</button><button data-t="1">Daftar</button><button data-t="2">Lupa</button></div>
+
+<form class="pane on" id="p0" novalidate><h2>Selamat kembali 👋</h2><p class="sub">Log masuk ke akaun anda</p>
+<div class="f"><input type="email" id="le" placeholder=" " required><label for="le">E-mel</label><div class="msg">Masukkan e-mel yang sah</div></div>
+<div class="f"><input type="password" id="lp" placeholder=" " required minlength="6"><label for="lp">Kata laluan</label><button type="button" class="eye" aria-label="Tunjuk kata laluan">👁️</button><div class="msg">Minimum 6 aksara</div></div>
+<div class="row"><label><input type="checkbox"> Ingat saya</label><a href="#" data-go="2">Lupa kata laluan?</a></div>
+<button class="btn">Log masuk</button><div class="or">atau</div><div class="soc"><button type="button">🟦 Google</button><button type="button">⬛ GitHub</button></div></form>
+
+<form class="pane" id="p1" novalidate><h2>Cipta akaun</h2><p class="sub">Percuma 14 hari. Tiada kad diperlukan.</p>
+<div class="f"><input id="rn" placeholder=" " required minlength="2"><label for="rn">Nama penuh</label><div class="msg">Masukkan nama</div></div>
+<div class="f"><input type="email" id="re" placeholder=" " required><label for="re">E-mel kerja</label><div class="msg">Masukkan e-mel yang sah</div></div>
+<div class="f"><input type="password" id="rp" placeholder=" " required minlength="8"><label for="rp">Kata laluan</label><button type="button" class="eye" aria-label="Tunjuk kata laluan">👁️</button><div class="msg">Minimum 8 aksara</div></div>
+<div class="meter" id="meter" data-s="0"><i></i><i></i><i></i><i></i></div><div class="mt" id="mt">Guna huruf besar, nombor &amp; simbol</div>
+<button class="btn">Daftar</button></form>
+
+<form class="pane" id="p2" novalidate><h2>Lupa kata laluan?</h2><p class="sub">Kami hantar pautan set semula ke e-mel anda.</p>
+<div class="f"><input type="email" id="fe" placeholder=" " required><label for="fe">E-mel</label><div class="msg">Masukkan e-mel yang sah</div></div>
+<button class="btn">Hantar pautan</button><p class="sub" style="margin-top:16px;text-align:center"><a href="#" data-go="0" style="color:var(--p)">← Kembali ke log masuk</a></p></form>
+</div></main>
+<div class="toast" id="toast"></div>
+<script>
+const tabs=[...document.querySelectorAll('.tabs button')],ind=document.getElementById('ind');
+function go(i){tabs.forEach((b,j)=>b.classList.toggle('on',i==j));document.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',i==j));ind.style.transform=`translateX(${i*100}%)`}
+tabs.forEach(b=>b.onclick=()=>go(+b.dataset.t));document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.go)});
+document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling.previousElementSibling;i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁️':'🙈'});
+const rp=document.getElementById('rp');rp.addEventListener('input',()=>{const v=rp.value;let s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;document.getElementById('meter').dataset.s=v?s:0;document.getElementById('mt').textContent=['Guna huruf besar, nombor & simbol','Lemah','Sederhana','Baik','Kuat 💪'][v?s:0]});
+function check(inp){const f=inp.closest('.f'),ok=inp.checkValidity();f.classList.remove('bad');void f.offsetWidth;f.classList.toggle('bad',!ok);f.classList.toggle('good',ok);return ok}
+document.querySelectorAll('.f input').forEach(i=>i.addEventListener('blur',()=>i.value&&check(i)));
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
+document.querySelectorAll('.pane').forEach((p,i)=>p.addEventListener('submit',e=>{e.preventDefault();const all=[...p.querySelectorAll('input[required]')].map(check).every(Boolean);if(!all)return;
+const b=p.querySelector('.btn');b.classList.add('load');setTimeout(()=>{b.classList.remove('load');toast(['✅ Log masuk berjaya (demo)','🎉 Akaun dicipta (demo)','📧 Pautan dihantar (demo)'][i])},1200)}));
+const Q=[['"Sejak guna Nexa, mesyuarat kami berkurang separuh."','— Farah, Pengurus Produk (rekaan)'],['"Papan kanban paling laju yang pernah saya guna."','— Daniel, Jurutera (rekaan)'],['"Onboarding pasukan 20 orang siap dalam sehari."','— Mei Ling, COO (rekaan)']];
+let q=0;setInterval(()=>{q=(q+1)%3;const qt=document.getElementById('qt');qt.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:500});qt.textContent=Q[q][0];document.getElementById('qa').textContent=Q[q][1];document.querySelectorAll('#qd i').forEach((d,j)=>d.classList.toggle('on',j===q))},4000);
+</script>
+<!--TPL-INFO-->
+<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>login.html</b> · satu fail (HTML + CSS + JS) · <b>11 KB</b> · <b>4</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Orb latar terapung</li><li>Penunjuk tab gelongsor</li><li>Label terapung (floating label)</li><li>Goncang bila salah</li><li>Spinner butang</li><li>Toast naik</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Tukar tab log masuk/daftar/lupa</li><li>Tunjuk/sorok kata laluan</li><li>Pengesahan borang (Constraint API)</li><li>Meter kekuatan kata laluan</li><li>Testimoni bertukar (WAAPI)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">setInterval</span><span class="">setTimeout</span><span class="">Web Animations API</span><span class="">Constraint Validation API</span><span class="">form submit</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>tabs</td><td><code>flex gap-2 + state JS sendiri</code></td><td><code>.nav.nav-tabs + data-bs-toggle=&quot;tab&quot;</code></td></tr><tr><td>button</td><td><code>px-4 py-2 rounded-lg hover:-translate-y-0.5 transition</code></td><td><code>.btn .btn-primary</code></td></tr><tr><td>toast</td><td><code>fixed bottom-6 left-1/2 -translate-x-1/2</code></td><td><code>.toast + bootstrap.Toast</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/login.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->
+</body>
+</html>

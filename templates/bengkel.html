@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torka Auto — Bengkel Kereta (Templat)</title>
+<style>
+:root{--bg:#121417;--card:#1b1e23;--line:#2b2f36;--ink:#eef0f3;--mut:#9aa1ab;--y:#ffc400;--r:#ff4d3d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{max-width:1140px;margin:0 auto;padding:0 20px}
+.tape{height:10px;background:repeating-linear-gradient(-45deg,var(--y) 0 16px,#111 16px 32px);background-size:45px 45px;animation:tp 1.5s linear infinite}
+@keyframes tp{to{background-position:45px 0}}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+nav b{font-size:22px;font-weight:900;letter-spacing:-.02em}nav b span{color:var(--y)}
+nav ul{display:flex;gap:24px;list-style:none;color:var(--mut);font-weight:600;font-size:14px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:13px 22px;border-radius:8px;font-weight:800;border:0;cursor:pointer;background:var(--y);color:#111;font-size:15px;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,196,0,.25)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:60px 20px 80px}
+.hero h1{font-size:clamp(40px,6.5vw,76px);line-height:.98;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.hero h1 span{color:var(--y)}
+.hero p{color:var(--mut);font-size:17px;margin:18px 0 26px;max-width:480px}
+.stat{display:flex;gap:26px;margin-top:30px}.stat b{font-size:30px;display:block;color:var(--y)}.stat small{color:var(--mut)}
+.gear{position:relative;aspect-ratio:1;max-width:380px;width:100%;justify-self:center;overflow:hidden;border-radius:50%}
+.gear svg{position:absolute;fill:none;stroke:var(--y);stroke-width:7}
+.g1{inset:0;animation:rot 12s linear infinite}.g2{width:40%;right:0;bottom:0;animation:rot 6s linear infinite reverse;stroke:var(--mut)!important}
+@keyframes rot{to{transform:rotate(360deg)}}
+.gear .car{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(70px,12vw,120px)}
+section{padding:70px 0}
+h2{font-size:clamp(30px,4.5vw,46px);font-weight:900;text-transform:uppercase;margin-bottom:24px}
+h2 small{display:block;font-size:13px;color:var(--y);letter-spacing:.2em}
+.est{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc label{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;transition:border-color .2s,transform .2s}
+.svc label:hover{transform:translateY(-2px)}
+.svc input{accent-color:var(--y);width:18px;height:18px}
+.svc label:has(input:checked){border-color:var(--y);background:#221f12}
+.svc b{font-size:14px}.svc em{font-style:normal;color:var(--y);font-weight:800;font-size:14px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:sticky;top:20px}
+.sum select{width:100%;padding:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;font:15px system-ui;margin:8px 0 14px}
+.sum ul{list-style:none;font-size:14px;color:var(--mut);min-height:40px}
+.sum li{display:flex;justify-content:space-between;padding:4px 0;animation:fi .3s}
+@keyframes fi{from{opacity:0;transform:translateX(-8px)}}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);margin-top:10px;padding-top:12px}
+.sum .tot b{font-size:32px;color:var(--y);font-variant-numeric:tabular-nums}
+.slots{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
+.slots button{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:10px 4px;border-radius:10px;cursor:pointer;font:600 13px system-ui}
+.slots button small{display:block;color:var(--mut);font-weight:400}
+.slots button.on{background:var(--y);color:#111;border-color:var(--y)}.slots button.on small{color:#111}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.times button{background:transparent;border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;font:600 14px system-ui}
+.times button.on{border-color:var(--y);color:var(--y)}
+.times button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.done{margin-top:16px;padding:14px;border-radius:12px;background:#1d2a1a;border:1px solid #3c5a33;display:none}
+.prc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.prc div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;counter-increment:s}
+.prc div::before{content:"0" counter(s);font-size:40px;font-weight:900;color:var(--line);position:absolute;right:14px;top:6px}
+.prc i{font-style:normal;font-size:28px}
+footer{border-top:1px solid var(--line);color:var(--mut);padding:30px 0;text-align:center;font-size:13px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){nav ul{display:none}.hero,.est{grid-template-columns:1fr}.prc{grid-template-columns:1fr 1fr}.slots{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:520px){.svc{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="tape"></div>
+<nav><div class="w"><b>TORKA<span>AUTO</span></b><ul><li><a href="#anggar">Anggaran</a></li><li><a href="#tempah">Tempah</a></li><li><a href="#proses">Proses</a></li></ul><a class="btn" href="#tempah">Tempah slot</a></div></nav>
+<header class="hero w"><div><h1>Servis kereta <span>tanpa</span> drama.</h1><p>Harga telus sebelum kerja bermula, alat ganti tulen, dan waranti 6 bulan. Semak anggaran anda dalam 10 saat.</p><a class="btn" href="#anggar">⚙️ Kira anggaran</a> <a class="btn o" href="#tempah">Tempah slot</a><div class="stat"><div><b>12k+</b><small>kereta diservis</small></div><div><b>4.9★</b><small>purata ulasan</small></div><div><b>45 min</b><small>servis asas</small></div></div></div>
+<div class="gear"><svg class="g1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="12"/><path d="M50 6v14M50 80v14M6 50h14M80 50h14M19 19l10 10M71 71l10 10M19 81l10-10M71 29l10-10"/></svg><svg class="g2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="28"/><path d="M50 8v14M50 78v14M8 50h14M78 50h14"/></svg><div class="car">🚗</div></div></header>
+
+<section id="anggar" class="w"><h2><small>KALKULATOR</small>Anggaran servis</h2><div class="est"><div class="svc" id="svc"></div><div class="sum"><b>Saiz enjin</b><select id="cc"><option value="1">Bawah 1.5L</option><option value="1.2">1.5L – 2.0L</option><option value="1.45">Atas 2.0L</option></select><ul id="list"><li style="color:var(--mut)">Pilih servis di sebelah</li></ul><div class="tot"><span>Anggaran</span><b id="tot">RM 0</b></div><small style="color:var(--mut)">*Termasuk upah. Harga akhir selepas pemeriksaan.</small></div></div></section>
+
+<section id="tempah" class="w"><h2><small>JADUAL</small>Tempah slot</h2><div class="slots" id="days"></div><div class="times" id="times"></div><button class="btn" id="book" style="margin-top:16px">Sahkan tempahan</button><div class="done" id="done"></div></section>
+
+<section id="proses" class="w"><h2><small>CARA KAMI</small>Proses 4 langkah</h2><div class="prc"><div class="rv"><i>📋</i><h3>Daftar</h3><p style="color:var(--mut)">Tempah online atau datang terus.</p></div><div class="rv"><i>🔍</i><h3>Periksa</h3><p style="color:var(--mut)">Laporan foto dihantar ke WhatsApp.</p></div><div class="rv"><i>🔧</i><h3>Baiki</h3><p style="color:var(--mut)">Hanya selepas anda setuju harga.</p></div><div class="rv"><i>✅</i><h3>Ambil</h3><p style="color:var(--mut)">Kereta dicuci percuma.</p></div></div></section>
+<footer>© 2026 Torka Auto (rekaan) · Templat Bengkel / Servis</footer>
+<script>
+const S=[['🛢️','Tukar minyak hitam',120],['🧰','Penapis udara',45],['🛞','Penjajaran tayar',60],['🔋','Bateri baharu',260],['🧊','Servis aircond',150],['🛑','Pad brek depan',180],['💡','Lampu & elektrik',80],['🧽','Cuci enjin',40]];
+const svc=document.getElementById('svc'),cc=document.getElementById('cc');
+svc.innerHTML=S.map((s,i)=>`<label><input type="checkbox" value="${i}"><b>${s[0]} ${s[1]}</b><em>RM${s[2]}</em></label>`).join('');
+let cur=0;function calc(){const m=+cc.value,on=[...svc.querySelectorAll('input:checked')].map(c=>S[c.value]);
+document.getElementById('list').innerHTML=on.length?on.map(s=>`<li><span>${s[1]}</span><span>RM ${Math.round(s[2]*m)}</span></li>`).join(''):'<li>Pilih servis di sebelah</li>';
+const to=on.reduce((a,s)=>a+Math.round(s[2]*m),0),from=cur,t0=performance.now(),el=document.getElementById('tot');cur=to;
+(function step(t){const p=Math.min(1,(t-t0)/400);el.textContent='RM '+Math.round(from+(to-from)*p);if(p<1)requestAnimationFrame(step)})(t0)}
+svc.addEventListener('change',calc);cc.addEventListener('change',calc);
+const D=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],days=document.getElementById('days'),times=document.getElementById('times');let selD,selT;
+for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i+1);const b=document.createElement('button');b.innerHTML=`${D[d.getDay()]}<small>${d.getDate()}/${d.getMonth()+1}</small>`;b.dataset.d=d.toDateString();b.onclick=()=>{days.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');selD=b.textContent;drawT(i)};days.appendChild(b)}
+function drawT(seed){times.innerHTML=['9:00','10:30','12:00','14:00','15:30','17:00'].map((t,j)=>`<button ${(j*7+seed*3)%5===0?'disabled':''}>${t}</button>`).join('');selT=null;
+times.querySelectorAll('button').forEach(b=>b.onclick=()=>{times.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');selT=b.textContent})}
+days.firstChild.click();
+document.getElementById('book').onclick=()=>{const d=document.getElementById('done');d.style.display='block';d.textContent=selT?`✅ Slot ${selD.replace(/(\D+)(\d)/,'$1 $2')} jam ${selT} ditempah (demo).`:'⚠️ Pilih masa dahulu.'};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=i*.08+'s';io.observe(el)});
+</script>
+<!--TPL-INFO-->
+<style>
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>bengkel.html</b> · satu fail (HTML + CSS + JS) · <b>11 KB</b> · <b>3</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Pita amaran bergerak</li><li>Gear berputar</li><li>Kad pilih servis (:has)</li><li>Jumlah tween (rAF)</li><li>Proses bernombor (CSS counter)</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Kalkulator anggaran (checkbox × saiz enjin)</li><li>Pilih hari &amp; slot masa</li><li>Sahkan tempahan</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">:has()</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="">CSS counter</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">IntersectionObserver</span><span class="">requestAnimationFrame</span><span class="">Date</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>list</td><td><code>space-y-3 divide-y</code></td><td><code>.list-group</code></td></tr><tr><td>button-group</td><td><code>inline-flex rounded-lg overflow-hidden</code></td><td><code>.btn-group</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/bengkel.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<!--/TPL-INFO-->
+</body>
+</html>
