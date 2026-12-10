@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 90,
+ "jumlah": 91,
  "templat": [
   {
    "fail": "dashboard-cerah",
@@ -1302,6 +1302,29 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/lancar-buku.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/lancar-buku.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/lancar-buku.jpg"
+  },
+  {
+   "fail": "lancar-apresiasi",
+   "nama": "Majlis Apresiasi — Laman pelancaran & kenangan",
+   "kategori": "Pelancaran",
+   "gaya": "Gelap angkasa, biru + emas",
+   "penerangan": "Laman majlis penuh efek: starfield, countdown, kad bertindan, gimmick LANCAR + konfeti, kad flip, 3D, galeri masonry, dinding ucapan. Semua gambar = placeholder.",
+   "ciri": [
+    "Starfield & warp",
+    "Kad bertindan",
+    "Kiub/cincin 3D",
+    "Galeri + suka",
+    "Dinding ucapan"
+   ],
+   "warna": [
+    "#050a1a",
+    "#2f4b9a",
+    "#f5c518",
+    "#ff4d6d"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/lancar-apresiasi.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/lancar-apresiasi.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/lancar-apresiasi.jpg"
   },
   {
    "fail": "lancar-kempen",

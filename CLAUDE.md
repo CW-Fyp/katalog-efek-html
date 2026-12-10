@@ -9,7 +9,7 @@ Laman statik berbilang page (GitHub Pages + PWA) sebagai katalog peribadi untuk 
 - **Panduan** (`panduan.html`) — hukum UX, 10 heuristik, asas UI, tipografi & font, warna + penyemak kontras, motion design, WCAG 2.2, borang, mudah alih, Core Web Vitals, senarai semak 38 perkara (localStorage), penjana skala tulisan.
 - **Satu Komponen, 3 Cara** (`banding.html`) — 14 komponen dalam CSS biasa / Tailwind v4 / Bootstrap 5.3, demo iframe, kod, perbandingan saiz.
 - **Kit PHP** (`php-kit/`) — `korporat/` (header/footer, borang CSV), `restoran/` (tempahan meja MySQL/PDO + had kapasiti + panel admin + notifikasi + semak.php), `waktu-solat/` (proksi JAKIM), `sql/` (fail SQL rujukan), `demo-restoran.html` (demo localStorage untuk GitHub Pages).
-- **Templat** — 90 templat satu-fail dalam 19 kategori, dengan thumbnail dan tapisan. Setiap templat ada blok **"Apa yang digunakan dalam templat ini"** di bawah sekali.
+- **Templat** — 91 templat satu-fail dalam 19 kategori, dengan thumbnail dan tapisan. Setiap templat ada blok **"Apa yang digunakan dalam templat ini"** di bawah sekali.
 Tiada library, tiada build step. Bahasa Melayu.
 
 - Repo: `CW-Fyp/katalog-efek-html` (branch `main`)
@@ -21,7 +21,7 @@ Tiada library, tiada build step. Bahasa Melayu.
 - `reka-bentuk.html` — gaya (HTML statik `.st`), palet/font/layout dijana dari data dalam `js/design.js`.
 - `teknologi.html` — data teknologi & perbandingan dalam `js/tech.js`.
 - `templat.html` — data templat (senarai `T`) dalam skrip inline; thumbnail di `templates/thumbs/*.jpg` (640×400).
-- `templates/*.html` — 90 templat berdiri sendiri (45 asal + 45 baharu v7: korp-*, gov-*, lancar-*, sis-*, dok-*, poster-*, slaid-*, emel-*, alat-*; metadata baharu dalam `tools/tpl_meta2.py`). 6 asal dari folder `D:\Claude Try pages\katalog-ui-demo` (nama pengguna ditukar ke "Aina"); `portfolio-sinematik.html` dari portfolio sebenar pengguna dengan SEMUA maklumat peribadi diganti rekaan ("Nadia Hanis", Teknika Industri, dll.).
+- `templates/*.html` — 91 templat berdiri sendiri (45 asal + 45 baharu v7: korp-*, gov-*, lancar-*, sis-*, dok-*, poster-*, slaid-*, emel-*, alat-*; metadata baharu dalam `tools/tpl_meta2.py`). 6 asal dari folder `D:\Claude Try pages\katalog-ui-demo` (nama pengguna ditukar ke "Aina"); `portfolio-sinematik.html` dari portfolio sebenar pengguna dengan SEMUA maklumat peribadi diganti rekaan ("Nadia Hanis", Teknika Industri, dll.).
 - `pustaka.html` + `css/pustaka.css` + `js/pustaka-data.js` (data `window.PK`) + `js/pustaka.js` (renderer; CSS disuntik ke satu `<style>`, keyframes bernama `pk-<nama>`).
 - `js/pustaka-bg.js` — `window.PKBG`: corak latar `{g,n,f(a,b,s),k,extra,d}`; `extra` guna placeholder `§` untuk pemilih (BUKAN `&`/`%`). Fungsi dengan parameter muncul dalam Penjana corak. Renderer dalam `js/pustaka.js` (bahagian 3b) juga gabung `PK.bg` lama (aurora + 8 corak asas; yang bertindih dibuang dengan regex `DUP`).
 - `banding.html` + `js/banding-data.js` (`window.BANDING`: id, nama, nota, h, css{style,html,js}, tw{html,js}, bs{html,js}). Tailwind dibina tempatan: `TW_FROM=<node_modules dengan tailwindcss v4>/ node tools/build-tw.mjs` → `css/tw-banding.css`. **Jalankan semula bila tukar kelas Tailwind dalam banding-data.js.** Bootstrap 5.3.3 asli disimpan dalam `vendor/bootstrap/` (dari git twbs/bootstrap, lesen MIT) → berfungsi offline.
@@ -76,3 +76,4 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Kanban simpan data dalam localStorage pelayar sahaja (tiada sync).
 - kahwin.html: muzik hanya ikon (tiada fail audio); countdown tetap ke 2027-03-20.
 - dashboard-cerah & portfolio-sinematik guna sedikit backdrop-filter (ditanda ⚠️ dalam blok info).
+- v7.1 (2026-12-10): +1 templat `lancar-apresiasi` → 91. Berdasarkan struktur/efek laman majlis (starfield, kad bertindan, gimmick LANCAR, flip, 3D, galeri, ucapan) tetapi SEMUA gambar/logo = placeholder `.ph` (gradien + ikon), nama/organisasi/IG direka (Kelab Contoh, Universiti Contoh). Suka & ucapan guna localStorage (bukan pangkalan data). Montage/admin/muzik tidak dimasukkan.
