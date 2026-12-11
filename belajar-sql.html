@@ -6,7 +6,7 @@
 <title>Belajar Pangkalan Data &amp; SQL — Katalog Web</title>
 <meta name="description" content="Pangkalan data dan SQL dengan demo hidup: jadual, SELECT/WHERE, JOIN langkah demi langkah, indeks, transaksi dan normalisasi.">
 <meta property="og:type" content="website"><meta property="og:title" content="Belajar Pangkalan Data &amp; SQL — Katalog Web"><meta property="og:description" content="Pangkalan data dan SQL dengan demo hidup: jadual, SELECT/WHERE, JOIN langkah demi langkah, indeks, transaksi dan normalisasi."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg">
-<meta name="theme-color" content="#6d4aff">
+<meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -16,9 +16,7 @@
 </head>
 <body>
 <div class="wrap bl"><header class="pg-head"><h1>Pangkalan Data &amp; SQL: tempat data hidup</h1>
-<p>Hampir setiap sistem (HR, inventori, kehadiran, POS) ialah antara muka kepada pangkalan data. Faham jadual, SQL, JOIN dan indeks, dan anda boleh membina atau membaiki hampir apa-apa sistem. Semua demo di bawah berjalan dalam halaman ini.</p></header></div>
-<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-apa">Apa itu</a><a class="chip" href="#s-sql">Cuba SQL</a><a class="chip" href="#s-join">JOIN</a><a class="chip" href="#s-idx">Indeks</a><a class="chip" href="#s-norm">Relasi & normalisasi</a><a class="chip" href="#s-tx">Transaksi</a><a class="chip" href="#s-jenis">Pilih jenis</a><a class="chip" href="#s-amal">Amalan baik</a></div></div>
-<div class="wrap bl">
+<p>Hampir setiap sistem (HR, inventori, kehadiran, POS) ialah antara muka kepada pangkalan data. Faham jadual, SQL, JOIN dan indeks, dan anda boleh membina atau membaiki hampir apa-apa sistem. Semua demo di bawah berjalan dalam halaman ini.</p></header><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-apa">Apa itu</a><a class="chip" href="#s-sql">Cuba SQL</a><a class="chip" href="#s-join">JOIN</a><a class="chip" href="#s-idx">Indeks</a><a class="chip" href="#s-norm">Relasi & normalisasi</a><a class="chip" href="#s-tx">Transaksi</a><a class="chip" href="#s-jenis">Pilih jenis</a><a class="chip" href="#s-amal">Amalan baik</a></div>
 <section class="sec" id="s-apa"><h2><span class="n">1</span>Apa itu pangkalan data?</h2><p class="lead">Himpunan data tersusun yang boleh dicari, ditapis dan dikemas kini dengan pantas dan selamat. Pangkalan data hubungan (relational) menyimpan data dalam <b>jadual</b>: setiap <b>baris</b> ialah satu rekod, setiap <b>lajur</b> ialah satu medan.</p>
 <div class="two" id="pv"></div>
 <div class="cards"><div><b>Kunci utama (PRIMARY KEY)</b>Lajur (biasanya <code>id</code>) yang mengenal pasti setiap baris dengan unik.</div><div><b>Kunci asing (FOREIGN KEY)</b>Lajur yang merujuk kunci utama jadual lain, contoh <code>pekerja.jabatan_id</code> → <code>jabatan.id</code>. Inilah yang menghubungkan jadual.</div><div><b>Jenis data</b>INT, DECIMAL, VARCHAR, DATE, DATETIME. Pilih yang betul: wang guna DECIMAL, bukan FLOAT.</div><div><b>NULL</b>"Tiada nilai". Bukan sifar dan bukan teks kosong; perlu <code>IS NULL</code>, bukan <code>= NULL</code>.</div></div></section>
@@ -36,7 +34,7 @@ DELETE FROM kehadiran WHERE tarikh &lt; '2025-01-01';  -- JANGAN lupa WHERE!</pr
 <ul><li><b>INNER JOIN</b>: hanya baris yang ada padanan di kedua-dua belah.</li><li><b>LEFT JOIN</b>: semua baris kiri; padanan kanan jika ada, jika tidak NULL. Berguna untuk mencari yang <i>tiada</i>, contoh pekerja tanpa kehadiran hari ini.</li></ul></section>
 
 <section class="sec" id="s-idx"><h2><span class="n">4</span>Indeks: mengapa pertanyaan boleh laju atau lambat</h2><p class="lead">Tanpa indeks, pangkalan data memeriksa <b>setiap baris</b> (imbas penuh). Dengan indeks, ia melompat terus ke lokasi, seperti indeks di belakang buku. Cuba naikkan jumlah baris:</p>
-<div class="dg"><div class="rg" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span>Jumlah baris <b id="inv"></b></span><input type="range" id="in" min="1000" max="1000000" step="1000" value="200000" style="accent-color:#6d4aff;flex:1;min-width:160px"></div>
+<div class="dg"><div class="rg" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span>Jumlah baris <b id="inv"></b></span><input type="range" id="in" min="1000" max="1000000" step="1000" value="200000" style="accent-color:#0f766e;flex:1;min-width:160px"></div>
 <div class="bar2"><i id="il" style="width:100%"></i></div><div class="bar2 g"><i id="ib" style="width:1%"></i></div><div class="cap" id="ic"></div></div>
 <ul><li>Letakkan indeks pada lajur yang kerap dicari, ditapis (<code>WHERE</code>), digabung (<code>JOIN</code>) atau disusun (<code>ORDER BY</code>): <code>CREATE INDEX idx_tarikh ON kehadiran(tarikh);</code></li><li>Kunci utama dan <code>UNIQUE</code> sudah berindeks secara automatik.</li><li><b>Kos:</b> indeks menggunakan ruang dan melambatkan INSERT/UPDATE sedikit. Jangan indekskan semua lajur.</li><li><code>EXPLAIN SELECT ...</code> menunjukkan sama ada indeks digunakan.</li></ul></section>
 

@@ -102,3 +102,14 @@ Tiada library, tiada build step. Bahasa Melayu.
 - `img/og.jpg` (1200x630) + og:image/twitter:image (summary_large_image) pada semua halaman yang ada og:title; URL mutlak ke GitHub Pages.
 - Nav: SQL dan IoT dikeluarkan, +Mula (aktif untuk semua halaman belajar-* dan makmal-kod). SQL/IoT dicapai melalui Mula dan index.
 - Belum: Bahasa Inggeris (ditangguh atas arahan pengguna).
+
+## v9.5 (11 Dis 2026)
+- Audit 8 saiz skrin (telefon 360/390, iPad tegak/landskap, laptop, FHD/TV, 2K, 4K) atas semua halaman: halaman utama bersih (tiada limpahan/ralat); baki 27 amaran hanya pada templat (hiasan di luar skrin disengajakan + gambar luar disekat sandbox).
+- Susun atur: 3 pembungkus `.wrap.bl` digabung jadi 1 (jurang kosong di bawah tajuk hilang, bar chip kini benar-benar melekat); chip nowrap; stage/funnel/label cerita dibetulkan untuk telefon; bar ⚙️ dilipat dan disusun menegak.
+- Nav: "Mula" di hadapan. Butang "Topik seterusnya" dan "Kembali ke Mula" di hujung 10 topik (LALUAN dalam js/site.js). Kad laluan di mula.html bergaris + anak panah.
+- Video diperlahankan 1.8x (setpts); animasi cerita diperlahankan (masa baca ikut panjang teks); butang ⏸ Jeda/▶ Sambung pada setiap cerita.
+- Warna: dua warna sahaja, teal #0f766e + oren #f97316 (+neutral); css/design.css, pustaka.css, makmal.css, tw-banding.css, demos.css dibiarkan kerana ia mempamerkan gaya lain.
+- Efek halus (site.js/site.css): bar skrol, muncul bila skrol (.rv), garis bawah nav, kilau tajuk; hormat prefers-reduced-motion.
+- Mesra pemula: kotak "3 langkah" (mula, belajar-anim), kartun burung hantu 🦉 (.mascot).
+- BM/EN: js/i18n.js (kamus D). Diterjemah: nav, mula.html, butang, tajuk & bab halaman belajar. Teks perenggan dalam pelajaran masih BM. Tambah terjemahan dengan menambah entri dalam D.
+- Isu tertunggak: terjemahan EN penuh; lebih banyak ilustrasi kartun; menu atas telefon masih skrol melintang.

@@ -6,7 +6,7 @@
 <title>API Praktikal — Katalog Web</title>
 <meta name="description" content="Panggil API awam sebenar dari pelayar dan fahami permintaan, respons dan kod status HTTP.">
 <meta property="og:type" content="website"><meta property="og:title" content="API Praktikal — Katalog Web"><meta property="og:description" content="Panggil API awam sebenar dari pelayar dan fahami permintaan, respons dan kod status HTTP."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg">
-<meta name="theme-color" content="#6d4aff">
+<meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -16,9 +16,7 @@
 <link rel="stylesheet" href="css/belajar-core.css">
 </head>
 <body>
-<div class="wrap bl"><header class="pg-head"><h1>API praktikal: cuba sendiri 🔌</h1><p>Panggil API awam sebenar, lihat permintaan dan respons, dan fahami kod status.</p></header></div>
-<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-cuba">Cuba API</a><a class="chip" href="#s-kod">Kod</a><a class="chip" href="#s-status">Kod status</a></div></div>
-<div class="wrap bl">
+<div class="wrap bl"><header class="pg-head"><h1>API praktikal: cuba sendiri 🔌</h1><p>Panggil API awam sebenar, lihat permintaan dan respons, dan fahami kod status.</p></header><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-cuba">Cuba API</a><a class="chip" href="#s-kod">Kod</a><a class="chip" href="#s-status">Kod status</a></div>
 <section class="sec" id="s-cuba"><h2><span class="n">1</span>Panggil API sebenar</h2><p class="lead">Tekan butang untuk memanggil API awam percuma (tanpa kunci) dari pelayar anda. Anda akan melihat permintaan dan respons sebenar.</p><div class="sc"><div class="ctl2" style="margin:0 0 10px" id="ab"><button class="bt" data-a="w">☀️ Cuaca Kuala Lumpur</button><button class="bt g" data-a="k">💱 Kadar tukaran MYR</button><button class="bt g" data-a="x">💥 Alamat salah (404)</button></div><div class="fun"><div><b>Permintaan</b><pre class="hex" id="rq" style="white-space:pre-wrap">Pilih satu.</pre></div><div><b>Respons <span id="rs" class="bd"></span></b><pre class="hex" id="rp" style="white-space:pre-wrap;max-height:260px;overflow:auto"></pre></div></div><div id="rh" class="fact" style="display:none;margin-top:10px"></div></div><p class="cap">Jika rangkaian anda menyekat panggilan ini, halaman akan menunjukkan contoh respons yang disimpan supaya anda tetap boleh belajar (ditanda "contoh").</p></section>
 <section class="sec" id="s-kod"><h2><span class="n">2</span>Kod yang membuat panggilan itu</h2><p class="lead">Hanya beberapa baris JavaScript:</p><pre class="hex" style="white-space:pre-wrap">const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=3.14&amp;longitude=101.69&amp;current=temperature_2m');
 if (!res.ok) throw new Error('Ralat ' + res.status);

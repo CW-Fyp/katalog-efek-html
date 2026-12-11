@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Belajar Motion &amp; Animasi — Katalog Web</title>
 <meta name="description" content="12 prinsip animasi dengan demo hidup, makmal easing dan spring, choreography, bila tidak perlu animasi, dan peta alat motion (Lottie, GSAP, Three.js, After Effects, Remotion).">
-<meta name="theme-color" content="#6d4aff">
+<meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -15,9 +15,7 @@
 </head>
 <body>
 <div class="wrap bl"><header class="pg-head"><h1>Belajar Motion &amp; Animasi</h1>
-<p>Bukan sekadar senarai efek: <b>mengapa</b> sesuatu gerakan nampak betul, bagaimana memilih masa dan lengkung, bila patut dan tidak patut menganimasi, dan alat apa yang digunakan profesional. Semua demo di sini hidup dan boleh diubah.</p></header></div>
-<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-prinsip">12 prinsip</a><a class="chip" href="#s-easing">Makmal easing</a><a class="chip" href="#s-spring">Spring</a><a class="chip" href="#s-choreo">Koreografi</a><a class="chip" href="#s-jangan">Bila jangan</a><a class="chip" href="#s-alat">Peta alat</a><a class="chip" href="#s-jalan">Jalan belajar</a></div></div>
-<div class="wrap bl">
+<p>Bukan sekadar senarai efek: <b>mengapa</b> sesuatu gerakan nampak betul, bagaimana memilih masa dan lengkung, bila patut dan tidak patut menganimasi, dan alat apa yang digunakan profesional. Semua demo di sini hidup dan boleh diubah.</p></header><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-prinsip">12 prinsip</a><a class="chip" href="#s-easing">Makmal easing</a><a class="chip" href="#s-spring">Spring</a><a class="chip" href="#s-choreo">Koreografi</a><a class="chip" href="#s-jangan">Bila jangan</a><a class="chip" href="#s-alat">Peta alat</a><a class="chip" href="#s-jalan">Jalan belajar</a></div>
 <section class="sec" id="s-prinsip"><h2><span class="n">1</span>12 prinsip animasi</h2><p class="lead">Dirangka oleh animator Disney pada 1930-an dan masih digunakan dalam filem, permainan dan UI. Klik mana-mana pentas untuk ulang.</p><div class="pr" id="pr"></div>
 <div class="tip"><b>Cara berfikir:</b> setiap gerakan perlu menjawab satu soalan: <i>apa yang pengguna patut faham atau rasa?</i> Jika tiada jawapan, buang gerakan itu.</div></section>
 
@@ -26,7 +24,7 @@
 <p style="font-size:14px;color:#5a554e;margin-top:10px"><b>Panduan:</b> <code>ease-out</code> (mula laju, berhenti perlahan) untuk benda yang <i>masuk</i>; <code>ease-in</code> untuk benda yang <i>keluar</i>; <code>ease-in-out</code> untuk gerak di tempat sama. Elakkan <code>linear</code> kecuali untuk pemutar (spinner) dan warna.</p></div></div></section>
 
 <section class="sec" id="s-spring"><h2><span class="n">3</span>Spring: gerakan berasaskan fizik</h2><p class="lead">Spring tidak ada "tempoh". Ia dikira daripada <b>kekakuan</b> (stiffness) dan <b>redaman</b> (damping), lalu memantul secara semula jadi dan boleh dihentikan di tengah jalan tanpa lonjakan. Itulah sebab aplikasi iOS terasa "hidup".</p>
-<div class="dg"><div class="trk" id="tk2"><i></i></div><canvas id="scv" width="300" height="100" style="width:100%;max-width:420px;background:#fff;border:1px solid #e3def7;border-radius:12px"></canvas><div class="rg"><span>Kekakuan <b id="svk"></b></span><input type="range" id="sk" min="40" max="600" value="200"><span>Redaman <b id="svd"></b></span><input type="range" id="sd" min="2" max="60" value="12"><button class="bt" id="spl">▶ Main</button></div><div class="cap">Redaman rendah = banyak melantun. Redaman tinggi = merayap tanpa lantun. Perpustakaan seperti Framer Motion, react-spring dan GSAP menyediakan ini; CSS biasa memerlukan <code>linear()</code> atau JS.</div></div></section>
+<div class="dg"><div class="trk" id="tk2"><i></i></div><canvas id="scv" width="300" height="100" style="width:100%;max-width:420px;background:#fff;border:1px solid #cfe7e4;border-radius:12px"></canvas><div class="rg"><span>Kekakuan <b id="svk"></b></span><input type="range" id="sk" min="40" max="600" value="200"><span>Redaman <b id="svd"></b></span><input type="range" id="sd" min="2" max="60" value="12"><button class="bt" id="spl">▶ Main</button></div><div class="cap">Redaman rendah = banyak melantun. Redaman tinggi = merayap tanpa lantun. Perpustakaan seperti Framer Motion, react-spring dan GSAP menyediakan ini; CSS biasa memerlukan <code>linear()</code> atau JS.</div></div></section>
 
 <section class="sec" id="s-choreo"><h2><span class="n">4</span>Koreografi: banyak benda bergerak bersama</h2><p class="lead">Jangan biarkan semuanya bergerak serentak dan jangan biarkan terlalu berurutan. <b>Stagger</b> (kelewatan kecil berurutan, 30–80 ms) menunjukkan hubungan dan memandu mata.</p>
 <div class="dg"><div class="stg" id="sg"></div><div class="rg"><span>Jeda antara item <b id="sgv"></b></span><input type="range" id="sgd" min="0" max="160" step="10" value="60"><button class="bt" id="sgp">▶ Main semula</button></div></div>

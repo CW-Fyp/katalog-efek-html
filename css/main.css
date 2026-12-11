@@ -1,5 +1,5 @@
 /* ===== Layout & UI katalog (bukan demo) ===== */
-:root{--bg:#f6f4f1;--card:#fff;--line:#e7e2db;--ink:#1c1b1f;--mut:#6f6a64;--acc:#6d4aff;--acc2:#ff4f7b;--acc3:#16b8a6;--acc4:#ffb020}
+:root{--bg:#f6f4f1;--card:#fff;--line:#e7e2db;--ink:#1c1b1f;--mut:#6f6a64;--acc:#0f766e;--acc2:#f97316;--acc3:#0f766e;--acc4:#f97316}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;counter-reset:fx}
@@ -70,15 +70,15 @@ select.fs{font:500 12.5px system-ui;border:1px solid var(--line);border-radius:9
 .info h4{font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .info h4::before{content:counter(fx);font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:1px 6px}
 .info p{font-size:14px;color:#3d3a36;margin:4px 0 6px}
-.info code{display:inline-block;font-size:12px;background:#f3f0ea;border:1px solid var(--line);border-radius:7px;padding:3px 8px;color:#5b2bd6;word-break:break-word}
+.info code{display:inline-block;font-size:12px;background:#f3f0ea;border:1px solid var(--line);border-radius:7px;padding:3px 8px;color:#0b5a54;word-break:break-word}
 .info p code{padding:0 5px;border-radius:5px}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
 .t{font-size:10.8px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f0ece6;color:#5a554e;white-space:nowrap}
 .t.g{background:#dcf5e6;color:#167043}.t.y{background:#fff1cf;color:#8a5a00}.t.r{background:#fde0e4;color:#b4213a}
-.t.gpu{background:#eef0ff;color:#3a3fb0}
+.t.gpu{background:#eef0ff;color:#0b5a54}
 .t.gpu i{display:inline-block;width:4px;height:8px;margin-left:1px;border-radius:1px;background:#c9ccf2;vertical-align:-1px}
-.t.gpu i.on{background:#3a3fb0}
-.t.new{background:#e8e3ff;color:#4b2fd0}
+.t.gpu i.on{background:#0b5a54}
+.t.new{background:#dff1ee;color:#4b2fd0}
 .t.js{background:#fff;border:1px solid var(--line)}
 .demo{height:150px;border-radius:12px;background:#f0ece6;display:grid;place-items:center;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
 .demo.tap{cursor:pointer}
