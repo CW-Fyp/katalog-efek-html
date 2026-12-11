@@ -80,4 +80,19 @@
     document.body.appendChild(mc);
     setTimeout(() => mc.classList.add('hide'), 9000);
   }
+
+  /* ===== Ilustrasi kartun di tajuk ===== */
+  const SC = {
+    'mula.html': ['🚀', '🧒', '⭐', 'Jom mula belajar!'], 'belajar-anim.html': ['🧑‍🍳', '🍛', '🧒', 'Web macam restoran'], 'belajar.html': ['🌐', '🏠', '🧒', 'Kenali web'],
+    'makmal-kod.html': ['💻', '🧒', '✨', 'Tulis kod pertama'], 'belajar-uiux.html': ['🎨', '🖌️', '🧒', 'Reka yang cantik'], 'belajar-api.html': ['📦', '🛵', '🔌', 'Kurier data'],
+    'belajar-sql.html': ['🗄️', '🔎', '🧒', 'Rumah data'], 'belajar-seo.html': ['🕷️', '🔍', '🏪', 'Dijumpai Google'], 'belajar-bisnes.html': ['🛍️', '💰', '🧒', 'Kedai kecil'],
+    'belajar-iot.html': ['📡', '🌡️', '💡', 'Dunia fizikal']
+  };
+  const ph = document.querySelector('.wrap.bl .pg-head');
+  if (ph && SC[here]) {
+    const [a, b, c, cap] = SC[here];
+    const d = document.createElement('div'); d.className = 'toon'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = `<i class="tc c1">☁️</i><i class="tc c2">☁️</i><span class="tz z1">${a}</span><span class="tz z2">${b}</span><span class="tz z3">${c}</span><em>${cap}</em><u></u>`;
+    ph.appendChild(d);
+  }
 })();

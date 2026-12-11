@@ -113,3 +113,9 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Mesra pemula: kotak "3 langkah" (mula, belajar-anim), kartun burung hantu 🦉 (.mascot).
 - BM/EN: js/i18n.js (kamus D). Diterjemah: nav, mula.html, butang, tajuk & bab halaman belajar. Teks perenggan dalam pelajaran masih BM. Tambah terjemahan dengan menambah entri dalam D.
 - Isu tertunggak: terjemahan EN penuh; lebih banyak ilustrasi kartun; menu atas telefon masih skrol melintang.
+
+## v9.6 (11 Dis 2026)
+- EN penuh untuk `mula.html` dan `belajar-anim.html` (HTML, cerita, kuiz) dalam kamus `D` di `js/i18n.js`; halaman lain: menu + tajuk sahaja. Notis kuning muncul bila EN dipilih.
+- Kartun tajuk (`.toon`, site.js peta `SC` + site.css): awan, emoji melompat, kapsyen; setiap halaman belajar.
+- sw.js katalog-v18, `js/i18n.js` didaftar dalam cache.
+- Isu tertunggak: terjemah EN halaman belajar/makmal-kod/uiux/api/sql/seo/bisnes/iot; teks panjang pecah jadi kad lipat.

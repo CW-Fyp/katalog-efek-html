@@ -72,3 +72,17 @@ button:active,.tn-next:active,.tn-back:active{transform:scale(.96)}
 @keyframes hshine{to{background-position:200% center}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.pg-head h1{animation:none}}
 @media print{.rv{opacity:1!important;transform:none!important}.scrollbar-fx{display:none}}
+
+/* kartun tajuk */
+.toon{position:relative;height:120px;margin:14px 0 4px;border-radius:20px;overflow:hidden;background:linear-gradient(#d9f3ef,#fff3e6);border:2px solid #cfe7e4}
+.toon u{position:absolute;left:-5%;right:-5%;bottom:-30px;height:60px;background:#7dd3c0;border-radius:50% 50% 0 0}
+.toon .tc{position:absolute;font-style:normal;font-size:30px;opacity:.9;animation:cld 22s linear infinite}
+.toon .c1{top:10px;left:-10%}.toon .c2{top:44px;left:-40%;animation-duration:30s;font-size:22px}
+.toon .tz{position:absolute;bottom:14px;font-size:44px;z-index:2;animation:hop 2.2s ease-in-out infinite}
+.toon .z1{left:16%}.toon .z2{left:44%;animation-delay:.4s}.toon .z3{left:72%;animation-delay:.8s}
+.toon em{position:absolute;right:12px;top:8px;font:700 13px system-ui;font-style:normal;color:#0b5a54;background:#fffc;padding:3px 10px;border-radius:99px;z-index:3}
+@keyframes cld{to{transform:translateX(130vw)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px) rotate(-5deg)}}
+@media(max-width:520px){.toon{height:96px}.toon .tz{font-size:34px}.toon em{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.toon .tc,.toon .tz{animation:none}}
+@media print{.toon{display:none}}

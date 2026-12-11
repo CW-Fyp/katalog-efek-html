@@ -1,6 +1,6 @@
 /* Service worker: simpan fail dalam cache supaya app boleh dibuka tanpa internet.
    Tukar VERSION setiap kali fail dikemas kini supaya telefon ambil versi baru. */
-const VERSION = 'katalog-v17';
+const VERSION = 'katalog-v18';
 const FILES = [
   './', './index.html', './efek.html', './reka-bentuk.html', './teknologi.html', './templat.html', './pustaka.html', './banding.html', './panduan.html', './makmal-3d.html', './belajar.html', './belajar-motion.html', './belajar-iot.html', './belajar-sql.html', './belajar-anim.html', './mula.html', './makmal-kod.html', './belajar-uiux.html', './belajar-api.html', './belajar-seo.html', './belajar-bisnes.html', './css/belajar-core.css', './js/belajar-core.js', './js/mula.js', './js/i18n.js', './js/makmal-kod.js', './js/belajar-uiux.js', './js/belajar-api.js', './js/belajar-seo.js', './js/belajar-bisnes.js',  './css/belajar-anim.css', './js/belajar-anim.js', './css/belajar-sql.css', './js/belajar-sql.js', './css/belajar-iot.css', './js/belajar-iot.js', './js/belajar-extra.js',
   './manifest.webmanifest',
