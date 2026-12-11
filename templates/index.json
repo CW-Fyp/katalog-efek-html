@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 91,
+ "jumlah": 103,
  "templat": [
   {
    "fail": "dashboard-cerah",
@@ -2007,6 +2007,270 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-senarai.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-senarai.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-senarai.jpg"
+  },
+  {
+   "fail": "acara-penutupan",
+   "nama": "Malam Penutup — Karnival Sains",
+   "kategori": "Pelancaran",
+   "gaya": "Senja ungu-oren, kembang api",
+   "penerangan": "Majlis penutup/anugerah: paralaks senja, kembang api canvas, sampul anugerah dibuka, garis masa terisi ikut skrol dan kredit akhir bergulir.",
+   "ciri": [
+    "Kembang api canvas",
+    "Sampul anugerah",
+    "Kredit akhir bergulir",
+    "Garis masa skrol"
+   ],
+   "warna": [
+    "#1b1033",
+    "#ff7a45",
+    "#ffd166",
+    "#7b5cff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/acara-penutupan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/acara-penutupan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/acara-penutupan.jpg"
+  },
+  {
+   "fail": "acara-perasmian",
+   "nama": "Majlis Perasmian — Potong Reben",
+   "kategori": "Pelancaran",
+   "gaya": "Tirai merah + emas",
+   "penerangan": "Perasmian pusat komuniti: tirai terbuka, gunting diseret memotong reben emas, percikan, kad VIP flip dan tiket RSVP dengan QR contoh.",
+   "ciri": [
+    "Seret gunting potong reben",
+    "Tirai terbuka",
+    "Tiket + QR contoh",
+    "Kad VIP flip"
+   ],
+   "warna": [
+    "#2a0a12",
+    "#c9a227",
+    "#8e1b2f",
+    "#fff4d6"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/acara-perasmian.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/acara-perasmian.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/acara-perasmian.jpg"
+  },
+  {
+   "fail": "acara-konsert",
+   "nama": "PULSE Fest — Konsert & Festival",
+   "kategori": "Pelancaran",
+   "gaya": "Neon gelap, glitch",
+   "penerangan": "Festival muzik: tajuk glitch, visualizer audio simulasi, kiraan detik, barisan artis tilt 3D, jadual tab, tiket flip + troli dan peta SVG.",
+   "ciri": [
+    "Visualizer canvas",
+    "Glitch + tilt 3D",
+    "Tiket flip + troli",
+    "Jadual tab"
+   ],
+   "warna": [
+    "#0a0714",
+    "#ff2d95",
+    "#00e5ff",
+    "#faff3d"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/acara-konsert.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/acara-konsert.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/acara-konsert.jpg"
+  },
+  {
+   "fail": "acara-pameran",
+   "nama": "Ruang Lukis — Pameran Seni",
+   "kategori": "Pelancaran",
+   "gaya": "Galeri gelap, lampu sorot",
+   "penerangan": "Pameran seni: lampu sorot ikut tetikus, teks kurator terserlah ikut skrol, galeri melekat skrol mendatar, lightbox dan RSVP.",
+   "ciri": [
+    "Lampu sorot tetikus",
+    "Skrol mendatar melekat",
+    "Lightbox papan kekunci",
+    "Kursor tersuai"
+   ],
+   "warna": [
+    "#0d0d10",
+    "#f2ede4",
+    "#c9a227",
+    "#6b6b78"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/acara-pameran.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/acara-pameran.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/acara-pameran.jpg"
+  },
+  {
+   "fail": "acara-hackathon",
+   "nama": "BUILD48 — Hackathon 48 Jam",
+   "kategori": "Pelancaran",
+   "gaya": "Terminal hijau, hujan matriks",
+   "penerangan": "Hackathon: terminal menaip sendiri, hujan matriks canvas, kiraan detik, kad trek cahaya mengikut tetikus, jadual tab, papan markah langsung (simulasi) dan daftar pasukan.",
+   "ciri": [
+    "Terminal menaip",
+    "Hujan matriks",
+    "Papan markah langsung",
+    "Daftar pasukan"
+   ],
+   "warna": [
+    "#050b08",
+    "#2dff8a",
+    "#00d4ff",
+    "#ffd23f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/acara-hackathon.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/acara-hackathon.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/acara-hackathon.jpg"
+  },
+  {
+   "fail": "sis-booking",
+   "nama": "TemuJanji — Sistem tempahan",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Teal, sidebar gelap",
+   "penerangan": "Tempahan temujanji klinik/salon: kalendar mingguan klik-untuk-tempah, semakan slot bertindih, senarai + tapis, perkhidmatan dan eksport CSV. + fail SQL.",
+   "ciri": [
+    "Kalendar slot",
+    "Cegah tempahan berganda",
+    "Donut + bar",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f2f5fb",
+    "#0d9488",
+    "#f59e0b",
+    "#062f2c"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-booking.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-booking.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-booking.jpg"
+  },
+  {
+   "fail": "sis-push",
+   "nama": "NotisHub — Sistem push notification",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Ungu, pratonton telefon",
+   "penerangan": "Karang notifikasi push dengan pratonton telefon beranimasi, sasar segmen, jadual hantar, kadar buka dan sejarah. + fail SQL.",
+   "ciri": [
+    "Pratonton telefon",
+    "Segmen sasaran",
+    "Kadar buka",
+    "Jadual hantar"
+   ],
+   "warna": [
+    "#f2f5fb",
+    "#7c3aed",
+    "#c4b5fd",
+    "#1e0b4a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-push.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-push.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-push.jpg"
+  },
+  {
+   "fail": "sis-pesanan",
+   "nama": "KedaiKu — Pengurusan pesanan",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Jingga, sidebar coklat",
+   "penerangan": "Admin kedai dalam talian: pesanan dengan garis masa status, stok produk (amaran rendah), pelanggan beraras dan jualan 7 hari. + fail SQL.",
+   "ciri": [
+    "Garis masa status",
+    "Amaran stok rendah",
+    "Taraf pelanggan",
+    "Jualan 7 hari"
+   ],
+   "warna": [
+    "#f2f5fb",
+    "#ea580c",
+    "#fdba74",
+    "#3b1405"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-pesanan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-pesanan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-pesanan.jpg"
+  },
+  {
+   "fail": "sis-kewangan",
+   "nama": "DuitKu — Sistem kewangan",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Hijau zamrud",
+   "penerangan": "Kewangan peribadi/SME: pendapatan vs belanja 6 bulan, donut kategori, bajet dengan bar amaran, akaun berbilang dan transaksi. + fail SQL.",
+   "ciri": [
+    "Carta 6 bulan",
+    "Bajet + amaran",
+    "Berbilang akaun",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f2f5fb",
+    "#059669",
+    "#6ee7b7",
+    "#032e22"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-kewangan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-kewangan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-kewangan.jpg"
+  },
+  {
+   "fail": "sis-perpustakaan",
+   "nama": "PustakaKu — Sistem perpustakaan",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Coklat emas, kulit buku",
+   "penerangan": "Perpustakaan: katalog kulit buku, ahli berkad, pinjam/pulang/lanjut, denda RM0.20/hari automatik dan senarai lewat. + fail SQL.",
+   "ciri": [
+    "Kulit buku gradien",
+    "Denda automatik",
+    "Pinjam/pulang/lanjut",
+    "Kad ahli"
+   ],
+   "warna": [
+    "#f2f5fb",
+    "#b45309",
+    "#fcd34d",
+    "#2e1a05"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-perpustakaan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-perpustakaan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-perpustakaan.jpg"
+  },
+  {
+   "fail": "sis-kanban",
+   "nama": "Kanban — Papan tugasan pasukan",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Indigo, papan 4 lajur",
+   "penerangan": "Papan kanban: seret-dan-lepas kad antara lajur (sokong sentuh), keutamaan berwarna, tarikh akhir lewat, ringkasan kemajuan dan beban pasukan. + fail SQL.",
+   "ciri": [
+    "Seret & lepas",
+    "Keutamaan warna",
+    "Ringkasan donut",
+    "Beban ahli"
+   ],
+   "warna": [
+    "#f2f5fb",
+    "#4f46e5",
+    "#a5b4fc",
+    "#14123d"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-kanban.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-kanban.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-kanban.jpg"
+  },
+  {
+   "fail": "sis-hotel",
+   "nama": "PenginapanKu — Bilik & tempahan",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Biru laut",
+   "penerangan": "Homestay/hotel bajet: grid bilik berstatus, daftar masuk/keluar, semakan kekosongan ikut tarikh, tempahan tanpa bertindih dan okupansi. + fail SQL.",
+   "ciri": [
+    "Grid bilik status",
+    "Daftar masuk/keluar",
+    "Semak kekosongan",
+    "Okupansi"
+   ],
+   "warna": [
+    "#f2f5fb",
+    "#0369a1",
+    "#7dd3fc",
+    "#06223a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-hotel.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-hotel.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-hotel.jpg"
   }
  ]
 }

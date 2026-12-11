@@ -23,7 +23,7 @@
 </header>
 
 <div class="bar">
-  <div class="grp"><span class="lbl">Bahagian</span><a class="chip" href="#s-kf">Keyframe</a><a class="chip" href="#s-ease">Easing</a><a class="chip" href="#s-btn">Butang</a><a class="chip" href="#s-card">Kad</a><a class="chip" href="#s-load">Loader</a><a class="chip" href="#s-txt">Teks</a><a class="chip" href="#s-bg">Latar</a><a class="chip" href="#s-mi">Mikro</a><a class="chip" href="#s-ref">Rujukan</a></div>
+  <div class="grp"><span class="lbl">Bahagian</span><a class="chip" href="#s-kf">Keyframe</a><a class="chip" href="#s-ease">Easing</a><a class="chip" href="#s-btn">Butang</a><a class="chip" href="#s-card">Kad</a><a class="chip" href="#s-load">Loader</a><a class="chip" href="#s-txt">Teks</a><a class="chip" href="#s-bg">Latar</a><a class="chip" href="#s-mi">Mikro</a><a class="chip" href="#s-mg">Motion Graphic</a><a class="chip" href="#s-ref">Rujukan</a></div>
   <div class="grp"><span class="lbl">Kos</span><button class="chip on" data-kos="all">Semua</button><button class="chip" data-kos="C">Composite</button><button class="chip" data-kos="P">Paint</button><button class="chip" data-kos="L">Layout</button><button class="chip" data-kos="H">Berat</button></div>
   <input type="search" id="q" placeholder="Cari: bounce, fade, glow, spinner…" aria-label="Cari">
   <span class="cnt" id="cnt"></span>
@@ -71,7 +71,11 @@
 <p>Animasi kecil yang memberi maklum balas kepada pengguna: suis, kotak semak, hamburger, input, pautan, tooltip, toast, butang memuat. Kebanyakannya <b>CSS sahaja</b> (guna <code>:checked</code>, <code>:hover</code>, <code>:focus</code>, <code>:has()</code>). Cuba klik dan hover. Prinsip: 150–300ms untuk maklum balas, ease-out bila masuk, jangan halang pengguna.</p>
 <div class="tiles w" id="mi"></div></section>
 
-<section class="psec" id="s-ref"><h2>9. Rujukan <small><span data-n="ref"></span> baris</small></h2>
+<section class="psec" id="s-mg"><h2>9. Motion Graphic &amp; Motion Design <small><span data-n="mg"></span> demo</small></h2>
+<p>Tipografi bergerak (kinetic type), loader, carta &amp; infografik SVG, bentuk geometri, peralihan dan grafik penyiaran (lower third, ticker, papan skor). <b>CSS sahaja</b>; beberapa guna <code>@property</code> dan <code>offset-path</code> (paling lancar di Chrome/Edge).</p>
+<div class="tiles w" id="mg"></div></section>
+
+<section class="psec" id="s-ref"><h2>10. Rujukan <small><span data-n="ref"></span> baris</small></h2>
 <p>Jadual untuk faham apa yang berlaku di sebalik tabir, dan padanan kelas dalam Tailwind, Bootstrap dan library popular.</p>
 <h3 class="sub">Sifat CSS &amp; kos animasinya</h3><div class="ptab" id="rprops"></div>
 <h3 class="sub">Tailwind CSS: kelas animasi, transisi, transform &amp; filter</h3><div class="ptab" id="rtw"></div>
@@ -88,6 +92,7 @@
 <script src="js/pustaka-data.js"></script>
 <script src="js/pustaka-bg.js"></script>
 <script src="js/pustaka-micro.js"></script>
+<script src="js/pustaka-motion.js"></script>
 <script src="js/pustaka.js"></script>
 </body>
 </html>

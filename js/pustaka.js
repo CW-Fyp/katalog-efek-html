@@ -42,7 +42,7 @@
         <div class="meta"><b>${n}</b><div class="row">${tag(k)}<button class="copy" data-copy="${esc(code)}">Salin CSS</button></div></div></div>`;
     }).join('');
   };
-  gal('#btn', D.btn, 'pb'); gal('#card', D.card, 'pc'); gal('#load', D.loaders, ''); gal('#txt', D.text, 'px'); D.micro = window.PKMICRO || []; gal('#mi', D.micro, 'pmi');
+  gal('#btn', D.btn, 'pb'); gal('#card', D.card, 'pc'); gal('#load', D.loaders, ''); gal('#txt', D.text, 'px'); D.micro = window.PKMICRO || []; gal('#mi', D.micro, 'pmi'); D.mgd = window.PKMOTION || []; gal('#mg', D.mgd, 'pmg');
 
   /* --- 3b. Latar & corak (berkumpulan) + penjana --- */
   const DEF = { a: '#6d4aff', b: '#f6f3ff', s: 24 };
@@ -94,10 +94,10 @@
   table('#raos', D.aos, ['AOS', 'Guna untuk']);
 
   /* --- Kiraan --- */
-  const counts = { kf: D.kf.length, ease: D.ease.length, btn: D.btn.length, card: D.card.length, load: D.loaders.length, txt: D.text.length, bgs: D.bg.length, mi: D.micro.length,
+  const counts = { kf: D.kf.length, ease: D.ease.length, btn: D.btn.length, card: D.card.length, load: D.loaders.length, txt: D.text.length, bgs: D.bg.length, mi: D.micro.length, mg: D.mgd.length,
     ref: D.props.length + D.tw.length + D.bs.length + D.jsapi.length + D.gsap.length + D.motion.length + D.aos.length };
   $$('[data-n]').forEach(e => e.textContent = counts[e.dataset.n]);
-  const demos = counts.kf + counts.ease + counts.btn + counts.card + counts.load + counts.txt + counts.bgs + counts.mi;
+  const demos = counts.kf + counts.ease + counts.btn + counts.card + counts.load + counts.txt + counts.bgs + counts.mi + counts.mg;
   $('#tot').innerHTML = `<span><b>${demos}</b> demo hidup</span><span><b>${counts.ref}</b> baris rujukan</span><span><b>${demos + counts.ref}</b> item semuanya</span>`;
 
   /* --- Main keyframe --- */
