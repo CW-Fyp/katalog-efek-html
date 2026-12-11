@@ -1,0 +1,2 @@
+(function(){var $=function(s){return document.querySelector(s)};function bd(){$('#bd').innerHTML=Object.keys(BL.badges).map(function(k){var b=BL.badges[k];return '<span class="badge '+(BL.have(k)?'':'off')+'" title="'+b[2]+'">'+b[0]+' '+b[1]+'</span>'}).join('')}bd();BL.onaward=bd;
+$('#sh').onclick=function(){var u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$('#shr').textContent='Disalin!'},function(){$('#shr').textContent=u})}})();

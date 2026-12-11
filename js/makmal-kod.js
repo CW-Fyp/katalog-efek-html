@@ -1,0 +1,19 @@
+(function(){var $=function(s){return document.querySelector(s)};
+var M=[
+{t:'Misi 1: Tajuk pertama',d:'Tukar teks dalam &lt;h1&gt; kepada nama anda (jangan biarkan "Nama Saya").',c:'<h1>Nama Saya</h1>\n<p>Ini halaman pertama saya.</p>',k:function(d){var h=d.querySelector('h1');return h&&h.textContent.trim()&&h.textContent.trim()!=='Nama Saya'?'':'Ubah teks di dalam <h1>.'}},
+{t:'Misi 2: Butang merah',d:'Beri butang warna latar merah menggunakan CSS (background).',c:'<style>\n  button { padding: 10px 20px; }\n</style>\n<button>Tekan saya</button>',k:function(d,w){var b=d.querySelector('button');if(!b)return'Butang hilang.';var c=w.getComputedStyle(b).backgroundColor.match(/\d+/g).map(Number);return c[0]>180&&c[1]<90&&c[2]<90?'':'Tambah background: red; pada button.'}},
+{t:'Misi 3: Senarai',d:'Buat senarai tidak bertertib (ul) dengan sekurang-kurangnya 3 item (li).',c:'<h2>Buah kegemaran</h2>\n',k:function(d){return d.querySelectorAll('ul li').length>=3?'':'Perlu <ul> dengan 3 <li>.'}},
+{t:'Misi 4: Pautan',d:'Buat pautan (a) dengan href="https://example.com" dan teks "Lawati".',c:'<p>Klik di sini: </p>',k:function(d){var a=d.querySelector('a[href="https://example.com"]');return a&&/lawati/i.test(a.textContent)?'':'Gunakan <a href="https://example.com">Lawati</a>.'}},
+{t:'Misi 5: Kad cantik',d:'Jadikan div.kad ada sudut bulat (border-radius ≥ 12px) dan bayang (box-shadow).',c:'<style>\n  .kad { padding: 20px; background: white; }\n  body { background: #eee; }\n</style>\n<div class="kad">Saya kad</div>',k:function(d,w){var e=d.querySelector('.kad');if(!e)return'Kelas .kad hilang.';var s=w.getComputedStyle(e);return parseFloat(s.borderTopLeftRadius)>=12&&s.boxShadow!=='none'?'':'Tambah border-radius: 16px; dan box-shadow.'}},
+{t:'Misi 6: Dua lajur (Flexbox)',d:'Letakkan dua kotak bersebelahan menggunakan display: flex pada .baris.',c:'<style>\n  .baris { }\n  .kotak { padding: 20px; background: #c7d2fe; margin: 6px; }\n</style>\n<div class="baris">\n  <div class="kotak">A</div>\n  <div class="kotak">B</div>\n</div>',k:function(d,w){var r=d.querySelector('.baris');if(!r)return'.baris hilang.';var s=w.getComputedStyle(r);if(s.display!=='flex')return'Letak display: flex; pada .baris.';var k=r.querySelectorAll('.kotak');return k.length>=2&&Math.abs(k[0].getBoundingClientRect().top-k[1].getBoundingClientRect().top)<4?'':'Kotak masih bersusun ke bawah.'}}];
+var cur=0,ed=$('#ed'),pv=$('#pv');
+function prev(){pv.srcdoc='<!doctype html><meta charset=utf-8><body style="font-family:system-ui;margin:12px">'+ed.value}
+function show(i){cur=i;$('#ms').innerHTML=M.map(function(m,j){return '<button class="bt '+(j===cur?'':'g')+'" data-i="'+j+'">'+(BL.isDone('kod'+j)?'✅ ':'')+(j+1)+'</button>'}).join('');$('#mt').innerHTML='<b>'+M[i].t+'</b><br>'+M[i].d;ed.value=M[i].c;$('#mr').textContent='';prev()}
+$('#ms').onclick=function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i)};ed.oninput=prev;
+ed.addEventListener('keydown',function(e){if(e.key==='Tab'){e.preventDefault();var s=ed.selectionStart;ed.value=ed.value.slice(0,s)+'  '+ed.value.slice(ed.selectionEnd);ed.selectionStart=ed.selectionEnd=s+2;prev()}});
+$('#rst').onclick=function(){show(cur)};
+$('#chk').onclick=function(){var d=pv.contentDocument,w=pv.contentWindow;if(!d){return}var m=M[cur].k(d,w);if(m){$('#mr').textContent='❌ '+m;BL.beep(false)}else{$('#mr').textContent='✅ Betul! Hebat!';BL.beep(true);if(BL.done('kod'+cur)){BL.award('kod');if(BL.nDone('kod')>=3)BL.award('kod3')}show2()}};
+function show2(){$('#ms').innerHTML=M.map(function(m,j){return '<button class="bt '+(j===cur?'':'g')+'" data-i="'+j+'">'+(BL.isDone('kod'+j)?'✅ ':'')+(j+1)+'</button>'}).join('')}
+function bd(){$('#bd').innerHTML=['kod','kod3'].map(function(k){var b=BL.badges[k];return '<span class="badge '+(BL.have(k)?'':'off')+'">'+b[0]+' '+b[1]+' <small>('+b[2]+')</small></span>'}).join('')}
+BL.onaward=bd;bd();show(0);
+})();

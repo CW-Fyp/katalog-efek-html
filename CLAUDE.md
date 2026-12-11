@@ -89,3 +89,9 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Templat `sis-kehadiran-qr` (HadirQR): kiosk QR/RFID-USB, QR pintu bertukar (hash cyrb53 slice masa, terima slice semasa dan sebelumnya), swafoto + geo-pagar (haversine), ID+PIN, laporan bulanan, pembetulan dengan jejak, cetak lencana. SQL: `templates/sql/sis-kehadiran-qr.sql` (prosedur `sp_imbas`, paparan, contoh PHP HMAC). Templat → 106. Demo pelayar sahaja: pengesahan token/GPS/foto sebenar mesti di pelayan.
 - `belajar-iot.html` bahagian 6: jadual cara kehadiran tanpa CCTV diperluas (kiosk telefon, QR bertukar, swafoto+GPS, NFC, PIN, ESP32-CAM, beacon, cap jari) + idea projek lain.
 - Isu tertunggak: nama folder `esp32/` (bukan `ESP32/`); `setInsecure()` dalam .ino hanya untuk ujian; HadirQR belum ada versi PHP/MySQL penuh (hanya skema + contoh token).
+
+## v9.3 (2026-12-11): pelajaran visual untuk orang ramai & kanak-kanak
+- `mula.html` (laluan belajar), `belajar-anim.html` (9 bahagian: restoran web, DNS, UI/UX permainan sasaran + kontras, robot SEO, corong SME, perjalanan satu klik, baiki reka bentuk, kurier API, kuiz), `makmal-kod.html` (6 misi HTML/CSS, iframe sandbox + semakan DOM), `belajar-uiux.html`, `belajar-seo.html`, `belajar-api.html` (fetch API awam, ada fallback contoh bila rangkaian disekat), `belajar-bisnes.html`.
+- `js/belajar-core.js` + `css/belajar-core.css`: Mod Kanak-kanak / Mod Kelas / Bunyi (localStorage `belajar-mod`), lencana & kemajuan (`belajar-progress`), `BL.quiz`, `BL.award`. Semua data hanya dalam pelayar.
+- Tag Open Graph pada halaman utama dan halaman belajar; CSS cetak dalam belajar-core.css; `CONTRIBUTING.md`; sw.js katalog-v16.
+- Belum dibuat: versi Bahasa Inggeris; panggilan API sebenar belum diuji dalam persekitaran sandbox (hanya fallback); tiada nav "Mula" (nav sudah penuh, dipautkan dari index dan belajar.html); gambar OG khas (og:image) belum ada; video ilustrasi sebenar (hanya animasi CSS/JS).

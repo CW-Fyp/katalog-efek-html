@@ -9,6 +9,10 @@ Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://cw-fyp.g
 | `teknologi.html` | 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…) + perbandingan + stack disyorkan |
 | `makmal-3d.html` | Makmal 3D & Shader: 83 demo (48 shader GLSL + 35 canvas JS), enjin satu kanvas WebGL (`js/makmal.js`, data `js/makmal-data.js`) |
 | `belajar.html` | Belajar Web mendalam: website, internet, DNS, hosting, HTTP/HTTPS, keselamatan, deploy, pilih hosting, kuiz (`js/belajar.js`) |
+| `mula.html` | Laluan belajar untuk pemula + lencana + panduan guru |
+| `makmal-kod.html` | Makmal HTML/CSS: 6 misi, pratonton hidup, semakan automatik |
+| `belajar-uiux.html` `belajar-seo.html` `belajar-api.html` `belajar-bisnes.html` | UI/UX mendalam, SEO & SME, API praktikal, perniagaan asas (alat interaktif + kuiz) |
+| `belajar-anim.html` | Belajar melalui animasi: restoran web (HTTP/API), DNS, UI/UX (permainan sasaran, kontras), SEO (robot merangkak), SME (corong jualan) (`js/belajar-anim.js`) |
 | `belajar-sql.html` | Belajar Pangkalan Data & SQL: enjin SQL mini (SELECT/JOIN/GROUP BY), JOIN langkah demi langkah, demo indeks, transaksi, normalisasi (`js/belajar-sql.js`) |
 | `esp32/` | Projek mini IoT: ESP32 + sensor suhu → `baca.php` → MySQL → dashboard (lihat `esp32/README.md`, ada ujian setempat `ujian-setempat.sh`) |
 | `belajar-iot.html` | Belajar IoT & Web: aliran IoT, HTTP vs MQTT (simulasi), sensor→dashboard, perkakasan, kehadiran (RFID/QR/CCTV AI), privasi, keselamatan (`js/belajar-iot.js`) |

@@ -1,0 +1,15 @@
+(function(){var $=function(s){return document.querySelector(s)};
+function lum(h){var r=parseInt(h.substr(1,2),16)/255,g=parseInt(h.substr(3,2),16)/255,b=parseInt(h.substr(5,2),16)/255;[r,g,b]=[r,g,b].map(function(c){return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b}
+function kon(){var a=$('#c1').value,b=$('#c2').value,l1=lum(a),l2=lum(b),r=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);$('#cp').style.color=a;$('#cp').style.background=b;$('#cr').textContent=r.toFixed(2)+' : 1';$('#cv').innerHTML=(r>=7?'🟢 AAA: cemerlang':r>=4.5?'🟢 AA: lulus untuk teks biasa':r>=3?'🟡 Lulus hanya untuk teks besar':'🔴 Gagal: sukar dibaca')}
+$('#c1').oninput=$('#c2').oninput=kon;kon();
+function tp(){var s=+$('#ts').value,l=+$('#tl').value/10,w=+$('#tw').value;var p=$('#tp');p.style.fontSize=s+'px';p.style.lineHeight=l;p.style.maxWidth=w+'%';var ch=Math.round(p.getBoundingClientRect().width/(s*.5));$('#tv').textContent='Saiz '+s+'px · jarak '+l.toFixed(1)+' · kira-kira '+ch+' aksara satu baris. '+(s<16?'Cuba 16px ke atas. ':'')+(l<1.4?'Jarak terlalu rapat. ':'')+(ch>80?'Baris terlalu panjang. ':'')+((s>=16&&l>=1.4&&ch<=80)?'✅ Selesa dibaca':'')}
+['ts','tl','tw'].forEach(function(i){$('#'+i).oninput=tp});tp();
+var cr=false;function hx(){cr=!cr;var e=$('#hx');e.style.padding=cr?'28px':'4px';e.style.gap=cr?'12px':'0';$('#hx1').style.cssText='margin:0;font:800 '+(cr?'26':'14')+'px system-ui';$('#hx2').style.cssText='font:700 '+(cr?'34':'14')+'px system-ui;color:'+(cr?'#6d4aff':'#000');$('#hx3').style.cssText='font-size:'+(cr?'15':'13')+'px;color:#555;line-height:'+(cr?1.6:1);var b=$('#hx4');b.style.cssText=cr?'padding:12px 26px;margin-top:6px;font-size:16px;justify-self:start':'font-size:12px;padding:1px 4px'}
+$('#hm').onclick=hx;cr=true;hx();
+var AK=['Kontras cukup (4.5:1)','Teks ganti (alt) pada gambar','Boleh guna dengan papan kekunci sahaja','Sasaran tekan sekurang-kurangnya 44px','Jangan guna warna sahaja untuk makna','Label jelas pada borang','Tiada kelip-kelip berbahaya','Tajuk (h1,h2) tersusun'];
+var st={};try{st=JSON.parse(localStorage.getItem('ak')||'{}')}catch(e){}
+$('#ak').innerHTML=AK.map(function(t,i){return '<label><input type="checkbox" data-i="'+i+'"'+(st[i]?' checked':'')+'>'+t+'</label>'}).join('');
+function ak(){var n=AK.filter(function(t,i){return st[i]}).length;$('#akm').style.width=(n/AK.length*100)+'%';$('#akt').textContent=n+' daripada '+AK.length+' amalan diingati. Senarai ini membantu semasa menyemak setiap halaman.'}
+$('#ak').onchange=function(e){st[e.target.dataset.i]=e.target.checked;try{localStorage.setItem('ak',JSON.stringify(st))}catch(x){}ak()};ak();
+BL.quiz($('#qz'),[['Nisbah kontras minimum WCAG AA untuk teks biasa?',['2 : 1','3 : 1','4.5 : 1','10 : 1'],2,'4.5:1 untuk teks biasa, 3:1 untuk teks besar.'],['Berapa ramai pengguna ujian biasanya cukup untuk mendedahkan masalah utama?',['1','Kira-kira 5','500','Tidak perlu'],1,'Kira-kira lima orang sudah menunjukkan kebanyakan masalah utama.'],['Saiz sasaran sentuh yang disyorkan?',['10px','20px','Sekurang-kurangnya 44px','Tidak penting'],2,'Jari lebih besar daripada kursor tetikus.']]);
+})();

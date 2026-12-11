@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI/UX dengan Mendalam — Katalog Web</title>
+<meta name="description" content="Kontras WCAG, tipografi, ruang, hierarki, kebolehcapaian dan cara menguji reka bentuk dengan alat interaktif.">
+<meta property="og:type" content="website"><meta property="og:title" content="UI/UX dengan Mendalam — Katalog Web"><meta property="og:description" content="Kontras WCAG, tipografi, ruang, hierarki, kebolehcapaian dan cara menguji reka bentuk dengan alat interaktif."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#6d4aff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>UI/UX dengan mendalam 🎨</h1><p>Warna, tipografi, ruang, kebolehcapaian dan cara menguji reka bentuk. Dengan alat interaktif.</p></header></div>
+<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-kontras">Kontras</a><a class="chip" href="#s-taip">Tipografi</a><a class="chip" href="#s-jarak">Ruang</a><a class="chip" href="#s-akses">Akses</a><a class="chip" href="#s-kaji">Menguji</a></div></div>
+<div class="wrap bl">
+<section class="sec" id="s-kontras"><h2><span class="n">1</span>Kontras warna: bolehkah dibaca?</h2><p class="lead">Teks yang sukar dibaca ialah sebab utama pengguna pergi. Standard WCAG mahu nisbah kontras sekurang-kurangnya <b>4.5 : 1</b> untuk teks biasa.</p><div class="sc"><div class="fun"><div><label>Warna teks <input type="color" id="c1" value="#6b7280"></label> <label>Latar <input type="color" id="c2" value="#ffffff"></label><div class="demo" id="cp" style="margin-top:10px;font-size:20px;font-weight:700">Contoh teks di sini</div></div><div><div class="big" id="cr"></div><div id="cv" style="font-weight:700;margin:6px 0"></div><p class="cap">Nisbah dikira dengan formula WCAG 2.1. Cuba warna kelabu cair di atas putih: ia sering gagal.</p></div></div></div></section>
+<section class="sec" id="s-taip"><h2><span class="n">2</span>Tipografi: saiz, jarak dan lebar baris</h2><p class="lead">Teks yang selesa dibaca: 16px ke atas, jarak baris 1.5 kali, dan sekitar 45 hingga 75 aksara satu baris.</p><div class="sc"><div class="ctl2" style="margin:0 0 10px"><label>Saiz <input type="range" id="ts" min="11" max="24" value="12" style="accent-color:#6d4aff"></label><label>Jarak baris <input type="range" id="tl" min="10" max="22" value="11" style="accent-color:#6d4aff"></label><label>Lebar <input type="range" id="tw" min="20" max="100" value="100" style="accent-color:#6d4aff"></label></div><div class="demo" style="text-align:left;place-items:start"><p id="tp" style="margin:0">Kedai kami menjual peralatan dapur berkualiti. Kami menghantar ke seluruh Malaysia dalam masa tiga hari bekerja. Pelanggan boleh menghubungi kami melalui WhatsApp pada bila-bila masa untuk bertanya tentang stok, harga dan cara pembayaran yang paling mudah untuk anda.</p></div><div class="cap" id="tv"></div></div></section>
+<section class="sec" id="s-jarak"><h2><span class="n">3</span>Ruang, hierarki dan grid</h2><p class="lead">Mata mengikut saiz, warna dan ruang. Yang paling penting mesti paling menonjol. Ruang kosong ialah rakan baik.</p><div class="sc"><div class="ctl2" style="margin:0 0 10px"><button class="bt" id="hm">Tukar: sesak ↔ lega</button></div><div id="hx" class="demo" style="text-align:left;place-items:stretch;gap:0"><h3 id="hx1" style="margin:0">Pakej Asas</h3><div id="hx2">RM29 sebulan</div><div id="hx3">Termasuk 10 produk, sokongan e-mel, laporan bulanan</div><button class="bt" id="hx4">Pilih</button></div></div><div class="cards"><div><b>Peraturan 8px</b>Gunakan gandaan 8 (8, 16, 24, 32) untuk jarak supaya susunan konsisten.</div><div><b>Hierarki</b>Satu tajuk besar, satu butang utama. Jangan beri semua benda keutamaan sama.</div><div><b>Grid</b>Susun dalam lajur (12 lajur biasa). Di telefon jadikan satu lajur.</div></div></section>
+<section class="sec" id="s-akses"><h2><span class="n">4</span>Kebolehcapaian: reka untuk semua</h2><p class="lead">Lebih ramai orang daripada yang disangka bergantung pada ciri ini: rabun warna, tangan menggeletar, cahaya terik, skrin pembaca.</p><div class="sc"><div class="lab" id="ak"></div><div class="meter" style="margin:12px 0"><i id="akm" style="width:0"></i></div><div id="akt" class="cap"></div></div></section>
+<section class="sec" id="s-kaji"><h2><span class="n">5</span>Cara tahu reka bentuk anda berfungsi</h2><p class="lead">Jangan teka. Tanya pengguna sebenar.</p><div class="cards"><div><b>Ujian 5 pengguna</b>Beri 5 orang satu tugas ("cari harga pakej") dan diam memerhati. Lima orang biasanya mendedahkan kebanyakan masalah utama.</div><div><b>Ujian 5 saat</b>Tunjuk halaman 5 saat. Apa yang mereka ingat?</div><div><b>Peta haba &amp; analitik</b>Lihat di mana pengguna klik dan di mana mereka berhenti.</div><div><b>Soal selidik pendek</b>Satu soalan: "Apa yang hampir menghalang anda daripada membeli?"</div></div><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-uiux.js"></script>
+</body></html>
