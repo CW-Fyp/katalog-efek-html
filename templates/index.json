@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 105,
+ "jumlah": 106,
  "templat": [
   {
    "fail": "dashboard-cerah",
@@ -2277,7 +2277,7 @@
    "nama": "JejakQR — Tiket / Inventori QR",
    "kategori": "Sistem & Aplikasi Web",
    "gaya": "Biru-hijau, kad & label",
-   "penerangan": "TIKET / INVENTORI QR: setiap barang masuk dapat stiker QR (kod AST-0001) dengan butiran; imbas untuk catat keluar, pulang, rosak atau servis. Tiket kerosakan TKT-0001, garis masa setiap barang, cetak label A4 / 50×30mm, imbas kamera atau pembaca USB. + fail SQL (jadual, trigger, prosedur, paparan).",
+   "penerangan": "TIKET / INVENTORI QR: setiap barang masuk dapat stiker QR (kod AST-0001) dengan butiran; imbas untuk catat keluar, pulang, rosak atau servis. Tiket kerosakan TKT-0001, garis masa setiap barang, cetak label A4 / 50×30mm, imbas kamera atau pembaca USB. + boleh dipasang sebagai app dan digunakan luar talian (PWA). + fail SQL (jadual, trigger, prosedur, paparan).",
    "ciri": [
     "Imbas QR kamera/USB",
     "Label cetak A4 & 50×30mm",
@@ -2293,6 +2293,28 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-qr-aset.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-qr-aset.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-qr-aset.jpg"
+  },
+  {
+   "fail": "sis-kehadiran-qr",
+   "nama": "HadirQR — Kehadiran QR, RFID & kamera fon",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Indigo, papan kehadiran",
+   "penerangan": "KEHADIRAN TANPA CCTV: kiosk imbas lencana QR (kamera telefon/tablet lama atau pembaca USB/RFID), QR pintu yang bertukar setiap 30 saat, swafoto + geo-pagar GPS, ID & PIN. Masuk/keluar automatik, lewat ikut syif, pembetulan dengan jejak audit, laporan bulanan, cetak lencana. + fail SQL (jadual, prosedur sp_imbas, paparan) dan contoh PHP token.",
+   "ciri": [
+    "Kiosk imbas lencana",
+    "QR pintu bertukar",
+    "Swafoto + GPS",
+    "Laporan bulanan"
+   ],
+   "warna": [
+    "#f5f6ff",
+    "#4338ca",
+    "#a5b4fc",
+    "#1e1b4b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-kehadiran-qr.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-kehadiran-qr.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-kehadiran-qr.jpg"
   },
   {
    "fail": "alat-qr",

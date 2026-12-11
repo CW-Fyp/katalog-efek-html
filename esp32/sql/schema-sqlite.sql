@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS bacaan (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  device TEXT NOT NULL, suhu REAL NOT NULL, rssi INTEGER, dicatat TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_device_masa ON bacaan(device, dicatat);

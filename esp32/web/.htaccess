@@ -1,0 +1,5 @@
+# Sekat akses terus ke fail konfigurasi dan SQL
+<FilesMatch "^(config\.php|config\.sample\.php)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

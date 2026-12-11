@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Pangkalan Data &amp; SQL — Katalog Web</title>
+<meta name="description" content="Pangkalan data dan SQL dengan demo hidup: jadual, SELECT/WHERE, JOIN langkah demi langkah, indeks, transaksi dan normalisasi.">
+<meta name="theme-color" content="#6d4aff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-sql.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Pangkalan Data &amp; SQL: tempat data hidup</h1>
+<p>Hampir setiap sistem (HR, inventori, kehadiran, POS) ialah antara muka kepada pangkalan data. Faham jadual, SQL, JOIN dan indeks, dan anda boleh membina atau membaiki hampir apa-apa sistem. Semua demo di bawah berjalan dalam halaman ini.</p></header></div>
+<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-apa">Apa itu</a><a class="chip" href="#s-sql">Cuba SQL</a><a class="chip" href="#s-join">JOIN</a><a class="chip" href="#s-idx">Indeks</a><a class="chip" href="#s-norm">Relasi & normalisasi</a><a class="chip" href="#s-tx">Transaksi</a><a class="chip" href="#s-jenis">Pilih jenis</a><a class="chip" href="#s-amal">Amalan baik</a></div></div>
+<div class="wrap bl">
+<section class="sec" id="s-apa"><h2><span class="n">1</span>Apa itu pangkalan data?</h2><p class="lead">Himpunan data tersusun yang boleh dicari, ditapis dan dikemas kini dengan pantas dan selamat. Pangkalan data hubungan (relational) menyimpan data dalam <b>jadual</b>: setiap <b>baris</b> ialah satu rekod, setiap <b>lajur</b> ialah satu medan.</p>
+<div class="two" id="pv"></div>
+<div class="cards"><div><b>Kunci utama (PRIMARY KEY)</b>Lajur (biasanya <code>id</code>) yang mengenal pasti setiap baris dengan unik.</div><div><b>Kunci asing (FOREIGN KEY)</b>Lajur yang merujuk kunci utama jadual lain, contoh <code>pekerja.jabatan_id</code> → <code>jabatan.id</code>. Inilah yang menghubungkan jadual.</div><div><b>Jenis data</b>INT, DECIMAL, VARCHAR, DATE, DATETIME. Pilih yang betul: wang guna DECIMAL, bukan FLOAT.</div><div><b>NULL</b>"Tiada nilai". Bukan sifar dan bukan teks kosong; perlu <code>IS NULL</code>, bukan <code>= NULL</code>.</div></div></section>
+
+<section class="sec" id="s-sql"><h2><span class="n">2</span>Cuba SQL sendiri</h2><p class="lead">SQL ialah bahasa untuk bertanya kepada pangkalan data. Pilih contoh atau tulis sendiri. Enjin mini ini menyokong <code>SELECT</code>, <code>JOIN</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>ORDER BY</code>, <code>LIMIT</code> dan fungsi COUNT/SUM/AVG/MIN/MAX. Tekan Ctrl+Enter untuk jalankan.</p>
+<div class="sch" id="sch"></div>
+<div class="dg"><div class="ctl" id="ex" style="margin:0 0 10px"></div><textarea class="sqlbox" id="q" spellcheck="false"></textarea><div class="ctl"><button class="bt" id="go">▶ Jalankan</button><span id="qm" style="font-size:13px;color:#6f6a64"></span></div><div class="err" id="qe"></div><div id="qo" style="margin-top:10px"></div></div>
+<h3>Urutan pemikiran pertanyaan SQL</h3><p>Anda menulis <code>SELECT ... FROM ... WHERE ... GROUP BY ... ORDER BY</code>, tetapi pangkalan data memprosesnya dalam urutan: <b>FROM/JOIN → WHERE → GROUP BY → SELECT → ORDER BY → LIMIT</b>. Itulah sebab alias dalam SELECT tidak boleh digunakan dalam WHERE.</p>
+<h3>Menulis, mengubah, memadam (tidak boleh dicuba di sini)</h3><pre class="hex" style="white-space:pre-wrap">INSERT INTO pekerja (nama, jabatan_id, gaji) VALUES ('Ika', 1, 2900);
+UPDATE pekerja SET gaji = gaji + 200 WHERE id = 3;   -- JANGAN lupa WHERE!
+DELETE FROM kehadiran WHERE tarikh &lt; '2025-01-01';  -- JANGAN lupa WHERE!</pre><div class="warn"><b>UPDATE atau DELETE tanpa WHERE</b> mengubah atau memadam <b>semua</b> baris. Tulis SELECT dengan WHERE yang sama dahulu untuk melihat baris yang akan terkesan, dan buat sandaran sebelum operasi besar.</div></section>
+
+<section class="sec" id="s-join"><h2><span class="n">3</span>JOIN: menggabung jadual</h2><p class="lead">Data dipisah ke beberapa jadual supaya tidak berulang. JOIN menggabungkannya semula ketika bertanya. Langkah demi langkah:</p>
+<div class="dg"><div class="two"><div><b style="font-size:13px">pekerja</b><div id="jl"></div></div><div><b style="font-size:13px">jabatan</b><div id="jrt"></div></div></div><div class="ctl"><button class="bt" id="jn">Langkah seterusnya →</button><button class="bt g" id="jt">Jenis: INNER (tukar)</button><button class="bt g" id="jr">Mula semula</button></div><div class="cap" id="jc"></div><b style="font-size:13px">Hasil</b><div id="jo"></div></div>
+<ul><li><b>INNER JOIN</b>: hanya baris yang ada padanan di kedua-dua belah.</li><li><b>LEFT JOIN</b>: semua baris kiri; padanan kanan jika ada, jika tidak NULL. Berguna untuk mencari yang <i>tiada</i>, contoh pekerja tanpa kehadiran hari ini.</li></ul></section>
+
+<section class="sec" id="s-idx"><h2><span class="n">4</span>Indeks: mengapa pertanyaan boleh laju atau lambat</h2><p class="lead">Tanpa indeks, pangkalan data memeriksa <b>setiap baris</b> (imbas penuh). Dengan indeks, ia melompat terus ke lokasi, seperti indeks di belakang buku. Cuba naikkan jumlah baris:</p>
+<div class="dg"><div class="rg" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span>Jumlah baris <b id="inv"></b></span><input type="range" id="in" min="1000" max="1000000" step="1000" value="200000" style="accent-color:#6d4aff;flex:1;min-width:160px"></div>
+<div class="bar2"><i id="il" style="width:100%"></i></div><div class="bar2 g"><i id="ib" style="width:1%"></i></div><div class="cap" id="ic"></div></div>
+<ul><li>Letakkan indeks pada lajur yang kerap dicari, ditapis (<code>WHERE</code>), digabung (<code>JOIN</code>) atau disusun (<code>ORDER BY</code>): <code>CREATE INDEX idx_tarikh ON kehadiran(tarikh);</code></li><li>Kunci utama dan <code>UNIQUE</code> sudah berindeks secara automatik.</li><li><b>Kos:</b> indeks menggunakan ruang dan melambatkan INSERT/UPDATE sedikit. Jangan indekskan semua lajur.</li><li><code>EXPLAIN SELECT ...</code> menunjukkan sama ada indeks digunakan.</li></ul></section>
+
+<section class="sec" id="s-norm"><h2><span class="n">5</span>Relasi &amp; normalisasi: jangan ulang data</h2><p class="lead">Jika alamat pelanggan disimpan dalam setiap pesanan, ia berulang dan boleh bercanggah. Pisahkan kepada jadual <i>pelanggan</i> dan <i>pesanan</i> yang dihubungkan dengan kunci asing.</p>
+<div class="dg"><b style="font-size:13px">Satu jadual besar (tidak dinormalkan)</b><div id="nd"></div><div class="two" style="margin-top:12px"><div><b style="font-size:13px">pelanggan</b><div id="n1"></div></div><div><b style="font-size:13px">pesanan</b><div id="n2"></div></div></div><div class="ctl"><button class="bt" id="nb">Aina tukar alamat</button></div><div class="cap" id="nm"></div></div>
+<p>Peraturan ringkas: setiap fakta disimpan <b>di satu tempat sahaja</b>. Kadang-kadang ahli sengaja menyalin data (denormalisasi) untuk laporan laju, tetapi itu keputusan sedar, bukan kebetulan.</p></section>
+
+<section class="sec" id="s-tx"><h2><span class="n">6</span>Transaksi: semua atau tiada</h2><p class="lead">Memindahkan RM30 daripada akaun A ke B ialah dua kemas kini. Jika sistem rosak di antaranya, wang hilang, kecuali kedua-duanya dibungkus dalam <b>transaksi</b>.</p>
+<div class="dg"><div class="acc"><div>Akaun A<b id="aa"></b></div><div>Akaun B<b id="ab"></b></div><div>Jumlah (sepatutnya 150)<b id="at"></b></div></div><div class="rg" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"><label><input type="checkbox" id="cr" checked> Sistem terhenti di tengah</label><button class="bt g" id="t1">Pindah tanpa transaksi</button><button class="bt" id="t2">Pindah dengan transaksi</button></div><div class="cap" id="tl"></div></div>
+<p>Sifat <b>ACID</b>: <i>Atomicity</i> (semua atau tiada), <i>Consistency</i> (peraturan sentiasa dipatuhi), <i>Isolation</i> (transaksi serentak tidak mengganggu), <i>Durability</i> (selepas COMMIT, data kekal). Dalam MySQL gunakan enjin <b>InnoDB</b> dan <code>START TRANSACTION; ... COMMIT;</code> atau <code>$pdo-&gt;beginTransaction()</code> dalam PHP.</p></section>
+
+<section class="sec" id="s-jenis"><h2><span class="n">7</span>Pilih jenis pangkalan data</h2><div class="tbl"><table><thead><tr><th>Jenis</th><th>Sesuai untuk</th><th>Catatan</th></tr></thead><tbody><tr><td><b>MySQL / MariaDB</b></td><td>Sistem web biasa (HR, POS, inventori, WordPress)</td><td>Ada di hampir semua cPanel. Pilihan lalai untuk projek anda.</td></tr><tr><td><b>SQLite</b></td><td>Aplikasi kecil, satu pengguna, prototaip, aplikasi telefon</td><td>Satu fail, tiada pelayan. Tidak sesuai untuk banyak penulisan serentak.</td></tr><tr><td><b>PostgreSQL</b></td><td>Sistem besar, data kompleks, geospatial</td><td>Ciri lanjutan; biasanya di VPS atau awan.</td></tr><tr><td><b>NoSQL (MongoDB, Firebase)</b></td><td>Data fleksibel, masa nyata, skala besar</td><td>Struktur longgar; JOIN lebih sukar.</td></tr><tr><td><b>Redis</b></td><td>Cache, sesi, baris gilir</td><td>Dalam memori; bukan penyimpanan utama.</td></tr></tbody></table></div></section>
+
+<section class="sec" id="s-amal"><h2><span class="n">8</span>Amalan baik</h2><ol><li><b>Sandaran berkala</b> dan uji pulihkannya. Pangkalan data tanpa sandaran hanyalah kesilapan yang belum berlaku.</li><li><b>Prepared statement</b> untuk semua input pengguna (lihat <a href="belajar.html#s-sec">Keselamatan</a>).</li><li><b>Pengguna DB dengan hak minimum</b>: aplikasi tidak perlu hak DROP.</li><li><b>Jangan simpan kata laluan teks biasa</b>; gunakan <code>password_hash()</code>.</li><li><b>Utf8mb4</b> untuk sokong semua aksara dan emoji.</li><li><b>Simpan sejarah</b> (log) dan jangan padam data penting; guna lajur <code>aktif</code> atau <code>dipadam_pada</code> (soft delete).</li><li><b>Satu fakta satu tempat</b>, indeks untuk lajur carian, transaksi untuk operasi berbilang langkah.</li></ol>
+<p>Lihat contoh sebenar: skema SQL dalam <a href="templates/sis-qr-aset.html">JejakQR</a> dan <a href="esp32/README.md">projek mini IoT</a>. Seterusnya: <a href="belajar.html">Belajar Web</a> · <a href="belajar-iot.html">Belajar IoT</a></p></section>
+</div>
+<script src="js/site.js"></script>
+<script src="js/belajar-sql.js"></script>
+</body>
+</html>
