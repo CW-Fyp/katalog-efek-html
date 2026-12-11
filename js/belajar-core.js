@@ -1,7 +1,7 @@
 (function(){
 var L={};try{L=JSON.parse(localStorage.getItem('belajar-progress')||'{}')}catch(e){}
 function sv(){try{localStorage.setItem('belajar-progress',JSON.stringify(L))}catch(e){}}
-var BADGES={'anim':['🎬','Penonton Setia','Tonton animasi pertama'],'kuiz':['🧠','Pemikir','Jawab 1 kuiz dengan betul'],'kuiz5':['🏆','Juara Kuiz','5 jawapan betul'],'kod':['💻','Pengekod Muda','Selesaikan 1 misi kod'],'kod3':['🚀','Jurutera Web','Selesaikan 3 misi kod'],'api':['🔌','Pemanggil API','Cuba panggilan API'],'bisnes':['💰','Usahawan Kecil','Guna kalkulator perniagaan']};
+var BADGES={'anim':['🎬','Penonton Setia','Tonton animasi pertama'],'kuiz':['🧠','Pemikir','Jawab 1 kuiz dengan betul'],'kuiz5':['🏆','Juara Kuiz','5 jawapan betul'],'kod':['💻','Pengekod Muda','Selesaikan 1 misi kod'],'kod3':['🚀','Jurutera Web','Selesaikan 3 misi kod'],'js':['⚡','Pengatur Cara JS','Selesaikan 1 misi JavaScript'],'api':['🔌','Pemanggil API','Cuba panggilan API'],'bisnes':['💰','Usahawan Kecil','Guna kalkulator perniagaan']};
 window.BL={badges:BADGES,get:function(k){return L[k]},have:function(k){return !!(L.b&&L.b[k])},
  award:function(k){L.b=L.b||{};if(L.b[k])return;L.b[k]=1;sv();var t=document.createElement('div');t.className='toast2';t.textContent=BADGES[k][0]+' Lencana baharu: '+BADGES[k][1];document.body.appendChild(t);setTimeout(function(){t.remove()},3200);if(window.BL.onaward)window.BL.onaward()},
  count:function(k,n,badge){L.c=L.c||{};L.c[k]=(L.c[k]||0)+n;sv();return L.c[k]},

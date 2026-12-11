@@ -95,3 +95,10 @@ Tiada library, tiada build step. Bahasa Melayu.
 - `js/belajar-core.js` + `css/belajar-core.css`: Mod Kanak-kanak / Mod Kelas / Bunyi (localStorage `belajar-mod`), lencana & kemajuan (`belajar-progress`), `BL.quiz`, `BL.award`. Semua data hanya dalam pelayar.
 - Tag Open Graph pada halaman utama dan halaman belajar; CSS cetak dalam belajar-core.css; `CONTRIBUTING.md`; sw.js katalog-v16.
 - Belum dibuat: versi Bahasa Inggeris; panggilan API sebenar belum diuji dalam persekitaran sandbox (hanya fallback); tiada nav "Mula" (nav sudah penuh, dipautkan dari index dan belajar.html); gambar OG khas (og:image) belum ada; video ilustrasi sebenar (hanya animasi CSS/JS).
+
+## v9.4 (2026-12-11)
+- Makmal Kod: +4 misi JavaScript (7-10). Keselamatan: iframe `sandbox="allow-scripts"` (tanpa allow-same-origin → asal legap, tiada akses ke induk/storan), CSP meta `default-src 'none'` (tiada rangkaian), semakan melalui postMessage dengan nonce dan semak `e.source`. Diuji: akses induk, localStorage dan fetch semuanya disekat. Had: gelung tidak berkesudahan boleh membekukan tab (amaran dalam halaman). Lencana baharu `js`.
+- Video: `video/*.mp4` (restoran-web, buku-alamat-dns, satu-klik; rakaman Playwright, H.264, ~150-300KB, tanpa bunyi) dalam `belajar-anim.html` bahagian video.
+- `img/og.jpg` (1200x630) + og:image/twitter:image (summary_large_image) pada semua halaman yang ada og:title; URL mutlak ke GitHub Pages.
+- Nav: SQL dan IoT dikeluarkan, +Mula (aktif untuk semua halaman belajar-* dan makmal-kod). SQL/IoT dicapai melalui Mula dan index.
+- Belum: Bahasa Inggeris (ditangguh atas arahan pengguna).
