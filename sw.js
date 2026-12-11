@@ -1,10 +1,10 @@
 /* Service worker: simpan fail dalam cache supaya app boleh dibuka tanpa internet.
    Tukar VERSION setiap kali fail dikemas kini supaya telefon ambil versi baru. */
-const VERSION = 'katalog-v12';
+const VERSION = 'katalog-v13';
 const FILES = [
-  './', './index.html', './efek.html', './reka-bentuk.html', './teknologi.html', './templat.html', './pustaka.html', './banding.html', './panduan.html',
+  './', './index.html', './efek.html', './reka-bentuk.html', './teknologi.html', './templat.html', './pustaka.html', './banding.html', './panduan.html', './makmal-3d.html', './belajar.html', './belajar-motion.html',
   './manifest.webmanifest',
-  './css/main.css', './css/demos.css', './css/site.css', './css/design.css', './css/pustaka.css',
+  './css/main.css', './css/demos.css', './css/site.css', './css/design.css', './css/pustaka.css', './css/makmal.css', './css/belajar.css', './css/belajar-motion.css', './js/makmal-data.js', './js/makmal.js', './js/belajar.js', './js/belajar-motion.js',
   './js/main.js', './js/demos.js', './js/site.js', './js/design.js', './js/tech.js', './js/pustaka-data.js', './js/pustaka.js', './js/pustaka-bg.js', './js/pustaka-micro.js', './js/banding-data.js', './css/tw-banding.css', './vendor/bootstrap/bootstrap.min.css', './vendor/bootstrap/bootstrap.bundle.min.js',
   './assets/demo-loop.mp4',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',

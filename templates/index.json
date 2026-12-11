@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 103,
+ "jumlah": 105,
  "templat": [
   {
    "fail": "dashboard-cerah",
@@ -2271,6 +2271,50 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-hotel.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-hotel.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-hotel.jpg"
+  },
+  {
+   "fail": "sis-qr-aset",
+   "nama": "JejakQR — Tiket / Inventori QR",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Biru-hijau, kad & label",
+   "penerangan": "TIKET / INVENTORI QR: setiap barang masuk dapat stiker QR (kod AST-0001) dengan butiran; imbas untuk catat keluar, pulang, rosak atau servis. Tiket kerosakan TKT-0001, garis masa setiap barang, cetak label A4 / 50×30mm, imbas kamera atau pembaca USB. + fail SQL (jadual, trigger, prosedur, paparan).",
+   "ciri": [
+    "Imbas QR kamera/USB",
+    "Label cetak A4 & 50×30mm",
+    "Tiket kerosakan",
+    "Garis masa barang"
+   ],
+   "warna": [
+    "#f3f8f9",
+    "#0f766e",
+    "#14b8a6",
+    "#0b2a2e"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-qr-aset.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-qr-aset.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-qr-aset.jpg"
+  },
+  {
+   "fail": "alat-qr",
+   "nama": "Penjana QR & Barcode (+ cara ia berfungsi)",
+   "kategori": "Alat & Borang",
+   "gaya": "Bersih, ungu",
+   "penerangan": "Jana QR (teks, WiFi, WhatsApp, vCard, lokasi) dan barcode Code128/EAN-13, muat turun PNG/SVG, label kelompok, serta tab penerangan lapisan demi lapisan bagaimana QR dijana (tiada library).",
+   "ciri": [
+    "Penjana QR tanpa library",
+    "Code128 & EAN-13",
+    "Label kelompok",
+    "Animasi cara kerja"
+   ],
+   "warna": [
+    "#f7f6fd",
+    "#6d4aff",
+    "#ff7a45",
+    "#1b1640"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-qr.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-qr.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-qr.jpg"
   }
  ]
 }
