@@ -119,3 +119,6 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Kartun tajuk (`.toon`, site.js peta `SC` + site.css): awan, emoji melompat, kapsyen; setiap halaman belajar.
 - sw.js katalog-v18, `js/i18n.js` didaftar dalam cache.
 - Isu tertunggak: terjemah EN halaman belajar/makmal-kod/uiux/api/sql/seo/bisnes/iot; teks panjang pecah jadi kad lipat.
+
+## v9.7 (12 Dis 2026)
+- Nav atas jadi "pulau terapung" (pil gelap, jarak dari tepi, bayang, sticky). `.sitenav` = pembungkus lutsinar; `.sitenav .in` = pil. Pautan aktif di-skrol ke tengah semasa muat, tepi kanan pudar supaya tidak terpotong. sw katalog-v19.

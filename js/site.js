@@ -11,6 +11,7 @@
     <nav>${pages.map(([h, t]) => `<a href="${h}"${(h === here || (h === 'mula.html' && /^(belajar-|makmal-kod)/.test(here))) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
     <a class="gh" href="https://github.com/CW-Fyp/katalog-efek-html" target="_blank" rel="noopener">GitHub ↗</a></div>`;
   document.body.prepend(nav);
+  { const sn = nav.querySelector('nav'), ac = sn.querySelector('[aria-current]'); if (ac) sn.scrollLeft = Math.max(0, ac.offsetLeft - sn.clientWidth / 2 + ac.offsetWidth / 2); }
 
   /* Header melekat (sticky): ukur tinggi sebenar supaya bar tapisan melekat di bawahnya
      dan pautan #anchor tidak tersorok di bawah header. */
