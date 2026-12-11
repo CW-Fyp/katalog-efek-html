@@ -25,3 +25,16 @@
 .qz{margin:12px 0;padding:14px;border:1px solid #e7e2da;border-radius:14px}.qz p{font-weight:700;margin:0 0 8px}.qz button{display:block;width:100%;text-align:left;border:1.5px solid #e1dcf3;background:#fff;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font:inherit}.qz button.ok{background:#e9f9ef;border-color:#34c26b}.qz button.no{background:#fdecec;border-color:#ef6666}.qz small{display:block;color:#5a554e;margin-top:6px}
 .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 18px}.gl div{padding:8px 0;border-bottom:1px solid #f0ece5;font-size:14px}.gl b{color:#4a2fc4}
 @media(max-width:640px){.sec{padding:20px 16px}.wf .r{grid-template-columns:90px 1fr 50px}}
+/* cerita animasi */
+.sty{position:relative;height:300px;background:linear-gradient(180deg,#eef0ff,#f7f3ff);border-radius:14px;overflow:hidden;border:1px solid #e3def7}
+.sty .ac{position:absolute;transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1),opacity .6s,transform .6s;text-align:center;font-size:44px;line-height:1;will-change:left,top}
+.sty .ac small{display:block;font:700 11.5px system-ui;color:#3b2a9a;background:#fff;border:1px solid #d8d2ee;border-radius:99px;padding:2px 9px;margin-top:6px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.sty .ac.h{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.sty .ac.sm{font-size:28px}.sty .ac.lg{font-size:64px}
+.stbar{height:5px;background:#e3def7;border-radius:9px;margin-top:10px;overflow:hidden}.stbar i{display:block;height:100%;width:0;background:#6d4aff;transition:width .4s}
+.stt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.stt .bt.on{background:#6d4aff;color:#fff}
+.api-out{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.api-out{grid-template-columns:1fr}}
+.api-f{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.api-f select,.api-f input[type=text]{border:1.5px solid #d8d2ee;border-radius:9px;padding:7px 9px;font:13px ui-monospace,monospace;background:#fff}
+.api-f textarea{width:100%;border:1.5px solid #d8d2ee;border-radius:9px;padding:8px;font:12.5px ui-monospace,monospace;min-height:56px}
+.sc2{color:#16a34a}.sc4{color:#d97706}.sc5{color:#dc2626}
+@media(max-width:640px){.sty{height:260px}.sty .ac{font-size:30px}.sty .ac small{font-size:10px;max-width:92px}}

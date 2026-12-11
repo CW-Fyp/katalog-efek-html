@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar IoT &amp; Web — Katalog Web</title>
+<meta name="description" content="IoT dan web: sensor, ESP32, MQTT, API, dashboard, kehadiran dengan RFID/QR/CCTV AI, privasi dan keselamatan. Dengan simulasi interaktif.">
+<meta name="theme-color" content="#6d4aff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-iot.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>IoT &amp; Web: bila dunia fizikal bercakap dengan laman web</h1>
+<p><b>IoT (Internet of Things)</b> ialah peranti fizikal (sensor, pengimbas, kunci pintu, kamera) yang menghantar data atau menerima arahan melalui internet. Web ialah tempat kita melihat dan mengawalnya. Halaman ini menerangkan apa yang boleh dibuat, bagaimana ia disambung, dan apa yang perlu dijaga, termasuk soalan: <i>bolehkah AI mengesan orang dari CCTV untuk kehadiran?</i></p></header></div>
+<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-apa">Apa itu IoT</a><a class="chip" href="#s-proto">HTTP vs MQTT</a><a class="chip" href="#s-sim">Sensor ke dashboard</a><a class="chip" href="#s-hw">Perkakasan</a><a class="chip" href="#s-idea">Apa boleh buat</a><a class="chip" href="#s-hadir">Kehadiran: 5 cara</a><a class="chip" href="#s-cctv">CCTV AI</a><a class="chip" href="#s-priv">Privasi & undang-undang</a><a class="chip" href="#s-sec">Keselamatan IoT</a><a class="chip" href="#s-host">Hosting untuk IoT</a><a class="chip" href="#s-jalan">Jalan belajar</a></div></div>
+<div class="wrap bl">
+<section class="sec" id="s-apa"><h2><span class="n">1</span>Apa itu IoT</h2><p class="lead">Lima peringkat yang sama dalam hampir semua projek IoT. Klik setiap peringkat.</p>
+<div class="dg"><div class="iot-flow" id="iot-fl"></div><div class="cap" id="iot-fc"></div></div>
+<div class="fact"><b>Ya, CCTV AI untuk kehadiran termasuk IoT.</b> Kamera ialah sensor, pemproses AI ialah pengawal, ia menghantar peristiwa ke pelayan, dan web memaparkan kehadiran. Cuma ia kategori yang paling berat dari segi teknikal, ketepatan dan privasi. Lihat bahagian 7 dan 8.</div></section>
+
+<section class="sec" id="s-proto"><h2><span class="n">2</span>Cara peranti bercakap: HTTP vs MQTT</h2>
+<div class="tbl"><table><thead><tr><th></th><th>HTTP API</th><th>MQTT</th><th>WebSocket</th></tr></thead><tbody><tr><td><b>Gaya</b></td><td>Peranti minta/hantar, pelayan balas</td><td>Terbit/langgan melalui broker</td><td>Sambungan kekal dua hala</td></tr><tr><td><b>Sesuai</b></td><td>Hantar bacaan setiap minit; mudah, jalan di cPanel</td><td>Banyak peranti, mesej kerap, arahan balik ke peranti</td><td>Dashboard yang berubah serta-merta di pelayar</td></tr><tr><td><b>Perlu</b></td><td>PHP/Node biasa</td><td>Broker (Mosquitto, EMQX, atau perkhidmatan awan)</td><td>Pelayan Node/pustaka khas</td></tr><tr><td><b>Hosting kongsi cPanel?</b></td><td class="y">Ya</td><td class="nn">Biasanya tidak (perlu VPS atau broker awan)</td><td class="nn">Biasanya tidak</td></tr></tbody></table></div>
+<h3>Cuba MQTT</h3><p>Sensor tidak menghantar terus kepada dashboard. Ia <b>menerbit</b> pada satu <b>topik</b>; broker menghantar kepada sesiapa yang <b>melanggan</b> topik yang padan.</p>
+<div class="dg"><div class="mq"><div class="col" id="mq-l"></div><div class="broker" id="mq-b">🔀 Broker<br><small style="font-weight:500">pengedar mesej</small></div><div class="col" id="mq-r"></div></div><div class="cap" id="mq-c"></div></div></section>
+
+<section class="sec" id="s-sim"><h2><span class="n">3</span>Sensor ke dashboard: simulasi</h2><p class="lead">Pelarasan di bawah mensimulasikan sensor suhu peti sejuk yang menghantar bacaan ke pelayan setiap saat. Naikkan suhu melebihi had untuk melihat amaran.</p>
+<div class="dg"><canvas class="cvs" id="sd-cv" width="760" height="220"></canvas><div class="rg"><span>Suhu sebenar <b id="sd-tv"></b></span><input type="range" id="sd-t" min="-4" max="18" step="0.5" value="4"><span>Had amaran <b id="sd-thv"></b></span><input type="range" id="sd-th" min="2" max="12" step="1" value="8"></div><div class="cap" id="sd-st"></div><div class="hex" id="sd-js" style="white-space:pre"></div></div>
+<h3>Sisi peranti (ESP32, Arduino C++): ringkas</h3>
+<pre class="code">#include &lt;WiFi.h&gt;
+#include &lt;HTTPClient.h&gt;
+void hantar(float suhu){
+  HTTPClient http;
+  http.begin("https://domain-anda.my/api/baca.php");
+  http.addHeader("Content-Type","application/json");
+  http.addHeader("X-API-Key","KUNCI_RAHSIA_PERANTI");
+  String body = "{\"device\":\"peti-01\",\"suhu\":" + String(suhu,1) + "}";
+  int kod = http.POST(body);   // 200 = diterima
+  http.end();
+}</pre>
+<h3>Sisi pelayan (PHP + MySQL di cPanel): ringkas</h3>
+<pre class="code">&lt;?php // api/baca.php
+require __DIR__.'/../config.php';              // di luar public_html jika boleh
+if (($_SERVER['HTTP_X_API_KEY'] ?? '') !== API_KEY) { http_response_code(401); exit; }
+$d = json_decode(file_get_contents('php://input'), true);
+if (!isset($d['device'], $d['suhu']) || !is_numeric($d['suhu'])) { http_response_code(400); exit; }
+$st = $pdo-&gt;prepare('INSERT INTO bacaan(device,suhu,dicatat) VALUES(?,?,NOW())');
+$st-&gt;execute([$d['device'], (float)$d['suhu']]);
+echo json_encode(['ok'=&gt;true]);</pre>
+<div class="tip">Kunci API, pengesahan input dan <i>prepared statement</i> ialah asas yang sama seperti bahagian Keselamatan dalam <a href="belajar.html#s-sec">Belajar Web</a>. Jangan hantar bacaan lebih kerap daripada yang perlu: setiap minit sudah memadai untuk suhu.</div></section>
+
+<section class="sec" id="s-hw"><h2><span class="n">4</span>Perkakasan yang biasa digunakan</h2>
+<div class="tbl"><table><thead><tr><th>Perkakasan</th><th>Fungsi</th><th>Catatan</th></tr></thead><tbody><tr><td><b>ESP32 / ESP8266</b></td><td>Mikropengawal dengan WiFi/Bluetooth</td><td>Sangat murah, kuasa rendah, sesuai sensor dan butang. Pengaturcaraan Arduino C++ atau MicroPython.</td></tr><tr><td><b>Raspberry Pi / mini-PC</b></td><td>Komputer penuh (Linux)</td><td>Untuk pintu masuk (gateway), pengimbas, paparan, atau AI ringan.</td></tr><tr><td><b>Sensor</b></td><td>Suhu/kelembapan (DHT22, DS18B20), gerakan (PIR), jarak, berat (load cell), arus, aras air</td><td>Pilih ikut persekitaran: kilang lembap dan berhabuk perlukan perumah tahan air.</td></tr><tr><td><b>RFID / NFC</b></td><td>Kad atau tag untuk kenal pasti orang atau barang</td><td>Sangat sesuai untuk kehadiran dan akses pintu.</td></tr><tr><td><b>Pengimbas QR / barcode</b></td><td>USB (menyamar sebagai papan kekunci), Bluetooth atau kamera</td><td>Sama seperti mod USB dalam JejakQR.</td></tr><tr><td><b>Geganti (relay)</b></td><td>Menghidup/mematikan lampu, pam, kunci</td><td>Hati-hati voltan tinggi: gunakan modul bertebat dan juruelektrik bertauliah.</td></tr><tr><td><b>Kamera IP</b></td><td>Video melalui RTSP</td><td>Lihat bahagian CCTV AI.</td></tr><tr><td><b>LoRa / 4G</b></td><td>Jarak jauh tanpa WiFi</td><td>Ladang, tangki air, lokasi luar bandar.</td></tr></tbody></table></div>
+<div class="warn"><b>Elektrik:</b> kerja dengan voltan rendah (3.3 V / 5 V) dahulu. Apa-apa yang menyambung ke voltan rumah atau kilang (240 V / 415 V) perlu dibuat oleh orang bertauliah.</div></section>
+
+<section class="sec" id="s-idea"><h2><span class="n">5</span>Apa yang boleh dibuat (dan tahap kesukaran)</h2>
+<div class="cards"><div><b>Suhu peti sejuk / stor <span class="pill g">Mudah</span></b>ESP32 + sensor, amaran bila terlalu panas. Penting untuk makanan dan ubat.</div><div><b>Kehadiran kad RFID / QR <span class="pill g">Mudah</span></b>Tap kad di pintu, catat ke sistem HR. Boleh menggantikan sistem berbayar.</div><div><b>JejakQR + pengimbas tetap <span class="pill g">Mudah</span></b>Pengimbas di pintu stor: imbas barang keluar masuk secara automatik.</div><div><b>Pemantau tangki / aras air <span class="pill o">Sederhana</span></b>Sensor ultrasonik atau pelampung; amaran bila hampir kosong.</div><div><b>Pengira pengeluaran <span class="pill o">Sederhana</span></b>Sensor di mesin mengira unit atau masa hidup; dashboard prestasi harian.</div><div><b>Pemantau tenaga <span class="pill o">Sederhana</span></b>Meter arus bersuai untuk mengesan penggunaan elektrik mesin.</div><div><b>Kunci pintu pintar <span class="pill o">Sederhana</span></b>Buka dengan kad, kod atau telefon; log siapa dan bila.</div><div><b>Kehadiran CCTV AI <span class="pill r">Sukar</span></b>Pengesanan orang dan pengecaman wajah. Lihat bahagian berikut.</div></div>
+<p><b>Cadangan titik mula untuk bos:</b> mulakan dengan RFID/QR dan sensor suhu. Kosnya rendah, hasilnya jelas, dan data yang terkumpul menjadi asas untuk perkara lebih canggih kemudian.</p></section>
+
+<section class="sec" id="s-hadir"><h2><span class="n">6</span>Kehadiran pekerja: lima cara dibandingkan</h2>
+<div class="tbl"><table><thead><tr><th>Cara</th><th>Ketepatan</th><th>Kos</th><th>Privasi</th><th>Kelemahan</th></tr></thead><tbody><tr><td><b>Imbas QR peribadi / telefon</b></td><td>Tinggi</td><td>Sangat rendah</td><td>Baik</td><td>Boleh berkongsi kod; tambah lokasi atau tarikh luput</td></tr><tr><td><b>Kad RFID / NFC</b></td><td>Tinggi</td><td>Rendah</td><td>Baik</td><td>Kad boleh dipinjamkan (buddy punching)</td></tr><tr><td><b>GPS telefon / geo-pagar</b></td><td>Sederhana</td><td>Rendah</td><td>Sederhana (jejak lokasi)</td><td>Isyarat dalam bangunan lemah; boleh dipalsukan</td></tr><tr><td><b>Pengecaman wajah (pad khas)</b></td><td>Tinggi</td><td>Sederhana</td><td>Sensitif</td><td>Data biometrik; perlukan persetujuan dan dasar yang jelas</td></tr><tr><td><b>CCTV AI (pengecaman wajah)</b></td><td>Berubah ikut cahaya, sudut, jarak</td><td>Tinggi (perkakasan + masa)</td><td>Paling sensitif</td><td>Kamera tidak dibina untuk ini; banyak kes gagal</td></tr></tbody></table></div></section>
+
+<section class="sec" id="s-cctv"><h2><span class="n">7</span>CCTV AI untuk kehadiran: bagaimana ia berfungsi</h2><p class="lead">Ia bukan satu langkah tetapi satu saluran (pipeline). Klik setiap peringkat.</p>
+<div class="dg"><div class="stk" id="pl"></div><div class="cap" id="pl-c"></div></div>
+<h3>Mengapa ia sukar: cuba sendiri</h3><p>Pengesan orang memberi <b>skor keyakinan</b> pada setiap kotak. Anda tetapkan ambang. Terlalu rendah dan pasu bunga dikira orang (<i>positif palsu</i>); terlalu tinggi dan orang yang jauh atau membelakangi kamera terlepas.</p>
+<div class="dg"><canvas class="cvs" id="cc-cv" width="640" height="320"></canvas><div class="rg"><span>Ambang keyakinan <b id="cc-thv"></b></span><input type="range" id="cc-th" min="0.2" max="0.95" step="0.01" value="0.65"></div><div class="cap" id="cc-st"></div><div class="cap" style="min-height:0">Ini <b>simulasi ilustrasi</b>, bukan model AI sebenar. Ia menunjukkan pertukaran antara terlepas dan salah yang berlaku pada sistem sebenar.</div></div>
+<h3>Realiti yang perlu dibincang dengan bos</h3><ul><li><b>Mengesan orang</b> (ada/tiada, berapa ramai) jauh lebih mudah daripada <b>mengenal siapa</b>. Untuk kehadiran, anda perlukan yang kedua.</li><li>Pengecaman wajah dari CCTV siling biasa selalunya lemah: sudut tinggi, jarak jauh, resolusi rendah, topi/topeng, cahaya belakang. Kamera khas di paras mata di pintu masuk jauh lebih baik.</li><li>Perlukan perkakasan pemproses (GPU atau peranti AI pinggir) dan penyelenggaraan model. Kos sebenar biasanya jauh lebih tinggi daripada RFID/QR.</li><li>Pengecaman boleh dikelirukan oleh foto atau video wajah. Sistem serius perlukan pengesanan "kehidupan" (liveness).</li><li>Perlu proses pembetulan oleh HR kerana ada ralat dan pekerja baharu perlu didaftarkan.</li></ul>
+<div class="tip"><b>Laluan bijak:</b> fasa 1 RFID/QR di pintu (cepat, murah, tepat). Fasa 2 kamera khas di pintu masuk sahaja bersama RFID sebagai sandaran. Fasa 3 baru pertimbangkan CCTV AI jika masih ada nilai tambah. Setiap fasa menghasilkan data dan kebolehpercayaan.</div></section>
+
+<section class="sec" id="s-priv"><h2><span class="n">8</span>Privasi, persetujuan dan undang-undang</h2>
+<p class="lead">Wajah ialah data biometrik. Ini bahagian yang paling penting sebelum membeli apa-apa.</p>
+<ul><li>Di Malaysia, <b>Akta Perlindungan Data Peribadi 2010 (PDPA)</b> terpakai kepada data peribadi dalam urusan komersial. Data biometrik dianggap data peribadi sensitif; sila semak pindaan PDPA terkini dan keperluan persetujuan nyata.</li><li>Pekerja perlu <b>dimaklumkan</b> apa yang dikutip, untuk apa, berapa lama disimpan, dan siapa boleh melihat. Dapatkan persetujuan bertulis dan sediakan pilihan lain (cth kad) bagi yang tidak bersetuju.</li><li><b>Kumpul sedikit sahaja.</b> Simpan nombor embedding dan bukan gambar; padam rakaman lebih lama daripada yang perlu.</li><li>Gunakan untuk kehadiran sahaja. Jangan guna semula untuk memantau prestasi atau pergerakan peribadi tanpa kebenaran.</li><li>Rahsiakan data: akses terhad, penyulitan, log siapa membuka.</li></ul>
+<div class="warn">Ini panduan am, <b>bukan nasihat undang-undang</b>. Rujuk Jabatan Perlindungan Data Peribadi dan penasihat undang-undang syarikat sebelum melaksanakan pengecaman wajah.</div></section>
+
+<section class="sec" id="s-sec"><h2><span class="n">9</span>Keselamatan IoT</h2>
+<p>Peranti IoT sering menjadi pintu belakang rangkaian. Peraturan asas:</p><ol><li><b>Tukar kata laluan lalai</b> pada kamera, router dan peranti. Kamera dengan kata laluan lalai paling kerap dicerobohi.</li><li><b>Satu kunci API setiap peranti</b>, supaya yang hilang boleh dibatalkan sendirian.</li><li><b>HTTPS / TLS</b> untuk semua hantaran; jangan hantar kata laluan teks biasa.</li><li><b>Asingkan rangkaian:</b> letak peranti IoT dan CCTV pada VLAN/WiFi tetamu, bukan rangkaian sama dengan komputer akaun dan HR.</li><li><b>Jangan dedahkan kamera terus ke internet.</b> Akses melalui VPN atau pelayan perantara.</li><li><b>Kemas kini firmware</b> dan rancang bagaimana mengemas kini peranti dari jauh.</li><li><b>Sahkan setiap input di pelayan</b>: bacaan yang mustahil (suhu 9999) ditolak.</li></ol></section>
+
+<section class="sec" id="s-host"><h2><span class="n">10</span>Hosting mana sesuai untuk IoT?</h2>
+<div class="cards"><div><b>cPanel kongsi (PHP + MySQL)</b>Cukup untuk peranti yang <i>menghantar</i> bacaan melalui HTTPS POST (suhu, kehadiran, imbasan QR) dan dashboard biasa. Murah dan sudah anda biasa.</div><div><b>VPS kecil</b>Perlu bila mahu broker MQTT sendiri, dashboard masa nyata (WebSocket), atau proses latar (Python/Node) yang sentiasa berjalan.</div><div><b>Broker/awan IoT berurus</b>Perkhidmatan pihak ketiga mengendalikan MQTT; anda hanya tulis aplikasi. Semak harga dan had percuma terkini.</div><div><b>Peranti pinggir (di tapak)</b>Untuk AI video: proses di tapak dan hantar hanya peristiwa kecil ke web, bukan video.</div></div>
+<div class="tip">Untuk projek bermula kecil seperti suhu, QR dan RFID: <b>cPanel + PHP + MySQL sudah cukup</b>. Tidak perlu VPS sehingga anda memerlukan masa nyata atau AI.</div></section>
+
+<section class="sec" id="s-jalan"><h2><span class="n">11</span>Jalan belajar</h2><ol style="line-height:1.9"><li><b>Minggu 1–2:</b> ESP32 + satu sensor suhu; paparkan nilai di Serial Monitor.</li><li><b>Minggu 3–4:</b> hantar bacaan ke API PHP anda sendiri dan simpan dalam MySQL; lukis carta di web.</li><li><b>Bulan 2:</b> pembaca RFID untuk kehadiran; sambung ke sistem HR/JejakQR.</li><li><b>Bulan 3:</b> amaran (e-mel/Telegram), kunci API per peranti, penyulitan.</li><li><b>Bulan 4+:</b> MQTT dan dashboard masa nyata; kemudian cuba pengesan orang dengan kamera pada Raspberry Pi sebagai eksperimen.</li></ol>
+<p>Teruskan: <a href="belajar.html">Belajar Web</a> · <a href="belajar-motion.html">Belajar Motion</a> · <a href="templates/sis-qr-aset.html">JejakQR</a> · <a href="templat.html">Templat</a></p></section>
+</div>
+<script src="js/site.js"></script>
+<script src="js/belajar-iot.js"></script>
+</body>
+</html>

@@ -84,6 +84,8 @@ dialog.sq{width:min(760px,94vw)}dialog pre{background:#0d1530;color:#c9d6ff;padd
 @media(max-width:900px){.ad{grid-template-columns:1fr}.qb{max-width:220px;margin:0 auto}.stp>i{display:none}}
 
 </style>
+<link rel="manifest" href="jejakqr.webmanifest"><meta name="theme-color" content="#0f766e"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>.offb{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#0b2a2e;color:#fff;padding:7px 16px;border-radius:99px;font:600 13px system-ui;z-index:9999;display:none;box-shadow:0 6px 20px #0004}.offb.on{display:block}</style>
 </head>
 <body>
 <div class="app">
@@ -677,5 +679,11 @@ if(location.hash==='#salin')setTimeout(start,600);
 })();
 </script>
 <!--/TPL-INFO-->
+<div class="offb" id="offb">Luar talian: data disimpan dalam peranti ini dan akan kekal</div>
+<script>
+/* PWA: luar talian + pasang. Pendaftaran senyap gagal jika dibuka sebagai fail tunggal (file://) atau tanpa jejakqr-sw.js. */
+(function(){try{var b=document.getElementById('offb');function u(){b.classList.toggle('on',!navigator.onLine)}addEventListener('online',u);addEventListener('offline',u);u();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)addEventListener('load',function(){navigator.serviceWorker.register('jejakqr-sw.js').catch(function(){})})}catch(e){}})();
+</script>
 </body>
 </html>

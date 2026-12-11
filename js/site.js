@@ -2,7 +2,7 @@
 (function () {
   const pages = [
     ['index.html', 'Utama'], ['efek.html', 'Efek'], ['reka-bentuk.html', 'Reka Bentuk'],
-    ['pustaka.html', 'Pustaka'], ['banding.html', '3 Cara'], ['panduan.html', 'Panduan'], ['teknologi.html', 'Teknologi'], ['templat.html', 'Templat'], ['makmal-3d.html', 'Makmal 3D'], ['belajar.html', 'Belajar']
+    ['pustaka.html', 'Pustaka'], ['banding.html', '3 Cara'], ['panduan.html', 'Panduan'], ['teknologi.html', 'Teknologi'], ['templat.html', 'Templat'], ['makmal-3d.html', 'Makmal'], ['belajar.html', 'Belajar'], ['belajar-iot.html', 'IoT']
   ];
   const here = (location.pathname.split('/').pop() || 'index.html');
   const nav = document.createElement('header');

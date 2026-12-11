@@ -9,6 +9,7 @@ Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://cw-fyp.g
 | `teknologi.html` | 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…) + perbandingan + stack disyorkan |
 | `makmal-3d.html` | Makmal 3D & Shader: 83 demo (48 shader GLSL + 35 canvas JS), enjin satu kanvas WebGL (`js/makmal.js`, data `js/makmal-data.js`) |
 | `belajar.html` | Belajar Web mendalam: website, internet, DNS, hosting, HTTP/HTTPS, keselamatan, deploy, pilih hosting, kuiz (`js/belajar.js`) |
+| `belajar-iot.html` | Belajar IoT & Web: aliran IoT, HTTP vs MQTT (simulasi), sensor→dashboard, perkakasan, kehadiran (RFID/QR/CCTV AI), privasi, keselamatan (`js/belajar-iot.js`) |
 | `belajar-motion.html` | Belajar Motion: 12 prinsip, makmal easing & spring, stagger, peta alat (`js/belajar-motion.js`) |
 | `pustaka.html` | Pustaka animasi: 602 demo hidup (termasuk 188 latar & corak, 44 mikro-interaksi, 65 motion graphic) + 210 baris rujukan (Tailwind, Bootstrap, JS API, GSAP, Motion, AOS) |
 | `panduan.html` | Panduan UI/UX, WCAG 2.2, motion design, tipografi & font, warna (penyemak kontras), borang, mudah alih, prestasi, senarai semak |
