@@ -5,8 +5,8 @@
     { t: 'Utama', h: 'index.html' },
     { t: 'Mula', h: 'mula.html' },
     { t: 'Belajar', g: [
-      ['Mulakan', [['belajar-anim.html', '🎬', 'Animasi', 'Cerita bergerak, paling mudah'], ['belajar.html', '🌐', 'Web dari asas', 'Domain, hosting, HTTP'], ['kamus.html', '📖', 'Kamus istilah', 'Apa itu button, padding, API...']]],
-      ['Bahasa & kod', [['belajar-html-css.html', '🧱', 'HTML & CSS', 'Padding, margin, kira piksel'], ['belajar-js.html', '⚡', 'JavaScript', 'Buat laman bergerak'], ['belajar-python.html', '🐍', 'Python', 'AI, data & automasi'], ['belajar-bahasa.html', '🔤', 'Bahasa pengaturcaraan', 'C, C++, C#, Java, PHP...'], ['makmal-kod.html', '💻', 'Makmal Kod', '10 misi tulis kod']]],
+      ['Mulakan', [['belajar-anim.html', '🎬', 'Animasi', 'Cerita bergerak, paling mudah'], ['belajar.html', '🌐', 'Web dari asas', 'Domain, hosting, HTTP'], ['kamus.html', '📖', 'Kamus istilah', 'Apa itu button, padding, API...'], ['sumber-percuma.html', '🆓', 'Sumber percuma', 'Kursus tanpa bayar']]],
+      ['Bahasa & kod', [['belajar-html-css.html', '🧱', 'HTML & CSS', 'Padding, margin, kira piksel'], ['belajar-js.html', '⚡', 'JavaScript', 'Buat laman bergerak'], ['belajar-python.html', '🐍', 'Python', 'AI, data & automasi'], ['belajar-bahasa.html', '🔤', 'Bahasa pengaturcaraan', 'C, C++, C#, Java, PHP...'], ['belajar-c.html', '🧩', 'C, C++ & C#', 'Satu program, tiga bahasa'], ['makmal-kod.html', '💻', 'Makmal Kod', '10 misi tulis kod']]],
       ['Reka bentuk & sistem', [['belajar-uiux.html', '🎨', 'UI/UX', 'Warna, huruf, ruang'], ['belajar-bar.html', '🧭', 'Jenis-jenis bar', 'Navbar, sidebar, floating, hamburger'], ['belajar-api.html', '🔌', 'API', 'Cuba panggil API sebenar'], ['belajar-sql.html', '🗄️', 'Pangkalan data', 'SQL dan jadual'], ['belajar-iot.html', '📡', 'IoT', 'Sensor ke dashboard'], ['belajar-motion.html', '🎞️', 'Gerakan', 'Motion & animasi']]],
       ['Perniagaan', [['belajar-seo.html', '🔍', 'SEO', 'Supaya dijumpai Google'], ['belajar-bisnes.html', '💰', 'Perniagaan asas', 'Harga & margin']]]
     ] },
@@ -69,7 +69,7 @@
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
 
   /* ===== Navigasi topik: seterusnya / kembali ke Mula ===== */
-  const LALUAN = [['belajar-anim.html','Belajar melalui animasi'],['belajar.html','Belajar web dari asas'],['belajar-html-css.html','HTML & CSS'],['belajar-js.html','JavaScript'],['belajar-python.html','Python'],['belajar-bahasa.html','Bahasa pengaturcaraan'],['makmal-kod.html','Makmal Kod'],['belajar-uiux.html','UI/UX dengan mendalam'],['belajar-bar.html','Jenis-jenis bar'],['belajar-api.html','API praktikal'],['belajar-sql.html','Pangkalan data & SQL'],['belajar-seo.html','SEO & pemasaran SME'],['belajar-bisnes.html','Perniagaan asas'],['belajar-iot.html','IoT & web'],['kamus.html','Kamus istilah'],['templat.html','Templat siap guna']];
+  const LALUAN = [['belajar-anim.html','Belajar melalui animasi'],['belajar.html','Belajar web dari asas'],['belajar-html-css.html','HTML & CSS'],['belajar-js.html','JavaScript'],['belajar-python.html','Python'],['belajar-bahasa.html','Bahasa pengaturcaraan'],['belajar-c.html','C, C++ & C#'],['makmal-kod.html','Makmal Kod'],['belajar-uiux.html','UI/UX dengan mendalam'],['belajar-bar.html','Jenis-jenis bar'],['belajar-api.html','API praktikal'],['belajar-sql.html','Pangkalan data & SQL'],['belajar-seo.html','SEO & pemasaran SME'],['belajar-bisnes.html','Perniagaan asas'],['belajar-iot.html','IoT & web'],['kamus.html','Kamus istilah'],['sumber-percuma.html','Sumber belajar percuma'],['templat.html','Templat siap guna']];
   const idx = LALUAN.findIndex(x => x[0] === here);
   if (idx > -1) {
     const nx = LALUAN[idx + 1], f = document.createElement('div');

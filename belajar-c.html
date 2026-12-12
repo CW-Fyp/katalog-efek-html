@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C, C++ dan C#: dibandingkan — Katalog Web</title>
+<meta name="description" content="Program yang sama dalam C, C++ dan C#, perbezaan memori, alat dan cara mula percuma.">
+<meta property="og:type" content="website"><meta property="og:title" content="C, C++ dan C#: dibandingkan — Katalog Web"><meta property="og:description" content="Program yang sama dalam C, C++ dan C#, perbezaan memori, alat dan cara mula percuma."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>C, C++ dan C# 🧩</h1><p>Satu program, tiga bahasa. Fahami persamaan dan perbezaannya.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Keluarga</a><a class="chip" href="#s-2">Bandingkan kod</a><a class="chip" href="#s-3">Perbezaan</a><a class="chip" href="#s-4">Mula percuma</a><a class="chip" href="#s-5">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Tiga bahasa, satu keluarga gaya</h2><p class="lead">C, C++ dan C# semuanya guna kurungan kerawang { } dan noktah bertitik ; . Jika awak belajar satu, dua lagi mudah dikenali. Tetapi ketiganya bekerja dengan cara berbeza.</p><div class="g2"><div class="dm"><h4>C: "Saya urus semuanya"</h4><p>Tiada kelas atau objek. Fungsi dan data sahaja. Awak sendiri mengurus memori. Laju dan hampir dengan mesin.</p></div><div class="dm"><h4>C++: "C, tetapi lebih banyak alat"</h4><p>Semua C ditambah objek, templat dan pustaka standard besar. Kuat tetapi banyak perkara untuk dipelajari.</p></div><div class="dm"><h4>C#: "Selesa dan selamat"</h4><p>Memori diurus automatik. Sangat sesuai untuk aplikasi, laman web .NET dan permainan Unity.</p></div></div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Program yang sama dalam tiga bahasa</h2><p class="lead">Setiap satu: pemboleh ubah, gelung, fungsi dan cetak. Bandingkan gayanya.</p><div class="chips" id="lt"><button class="on" data-l="c">C</button><button data-l="cpp">C++ (contoh lain)</button><button data-l="cs">C#</button></div>
+<pre class="cd" id="lcode">#include &lt;stdio.h&gt;
+
+int tambah(int a, int b) {
+    return a + b;
+}
+
+int main(void) {
+    int umur = 12;
+    double harga = 4.5;
+    for (int i = 1; i &lt;= 3; i++) {
+        printf(&quot;Pusingan %d\n&quot;, i);
+    }
+    printf(&quot;Umur: %d, harga: %.2f\n&quot;, umur, harga);
+    printf(&quot;3 + 4 = %d\n&quot;, tambah(3, 4));
+    return 0;
+}
+</pre>
+<div class="dm"><b>Output:</b><pre class="cd" id="lout"></pre></div>
+<p class="note" id="lnote"></p></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Perbezaan yang sering menyusahkan pemula</h2><p class="lead"></p><div class="tw"><table class="tb"><tr><th>Perkara</th><th>C</th><th>C++</th><th>C#</th></tr>
+<tr><td>Cetak teks</td><td><code>printf</code></td><td><code>std::cout</code></td><td><code>Console.WriteLine</code></td></tr>
+<tr><td>Teks (string)</td><td>Tatasusunan aksara</td><td><code>std::string</code></td><td><code>string</code></td></tr>
+<tr><td>Senarai</td><td>Tatasusunan saiz tetap</td><td><code>std::vector</code></td><td><code>List&lt;T&gt;</code></td></tr>
+<tr><td>Memori</td><td>malloc / free sendiri</td><td>new / delete atau penunjuk pintar</td><td>Garbage collector</td></tr>
+<tr><td>Dijalankan sebagai</td><td>Fail mesin (kompil)</td><td>Fail mesin (kompil)</td><td>Kod perantara dalam .NET</td></tr></table></div>
+<div class="note"><b>Perangkap pembahagian integer:</b> dalam contoh C++ di atas, 245 dibahagi 3 memberi <b>81</b>, bukan 81.67, kerana kedua-duanya integer. Perangkap ini sama dalam C dan C#.</div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Cara mula percuma</h2><p class="lead">Semua alat di bawah percuma.</p><div class="crd"><div class="it"><h4>C & C++</h4><p>Pasang <b>GCC</b> (Linux/Mac biasanya ada, Windows guna MSYS2) dan <b>VS Code</b> (percuma). Kompil: <code>gcc fail.c -o atur</code> atau <code>g++ fail.cpp -o atur</code>.</p></div><div class="it"><h4>C#</h4><p>Pasang <b>.NET SDK</b> (percuma, sumber terbuka), kemudian <code>dotnet new console</code> dan <code>dotnet run</code>. Atau guna tutorial dalam pelayar tanpa pasang apa-apa.</p></div><div class="it"><h4>Sumber belajar</h4><p>Lihat <a href="sumber-percuma.html">Sumber belajar percuma</a> untuk kursus yang disemak.</p></div></div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead"></p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-c.js"></script>
+</body></html>

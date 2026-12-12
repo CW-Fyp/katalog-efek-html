@@ -1,0 +1,1 @@
+(function(){document.getElementById('rf').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('#rd .it'),function(c){c.style.display=(!b.dataset.k||c.dataset.k===b.dataset.k)?'':'none'})}})();

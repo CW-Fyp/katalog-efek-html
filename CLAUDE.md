@@ -130,3 +130,10 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Tambah halaman baharu = daftar di MENU, `LALUAN`, `sw.js` (naik VERSION; kini katalog-v20), `mula.html`, `js/i18n.js`, kemudian bina semula indeks carian.
 - Keputusan: TIADA SPA/muat-semula-lembut (skrip 30 halaman akan redeclare). Tiada kod `reload`; lompat ke atas ialah navigasi halaman penuh biasa.
 - Isu tertunggak: EN hanya separa untuk halaman baharu; contoh C#, Swift, Kotlin, COBOL dll tidak dijalankan; view transition hanya Chrome/Edge.
+
+## v9.9 (12 Dis 2026) — Cadangan v9.8 dilaksanakan
+- `belajar-c.html` (+js): program sama dalam C, C++, C#; C dan C++ dijalankan sebenar (output tulen), C# ditanda belum dijalankan.
+- `sumber-percuma.html` (+js): 12 sumber percuma disemak melalui carian web (MDN, freeCodeCamp, Odin, JavaScript.info, Scrimba, W3Schools, python.org, CS50P/CS50x, Microsoft Learn C#, Google C++, GitHub Docs); setiap kad tanda percuma penuh / sijil berbayar. Harga/syarat luar boleh berubah.
+- Nav: Belajar ▸ "C, C++ & C#", Katalog-Mulakan ▸ "Sumber percuma"; LALUAN, mula, sw (katalog-v21) dikemas kini. Indeks carian dibina semula (558 entri).
+- EN: ~200 tajuk, ayat pengenalan, chip dan kepala jadual halaman baharu diterjemah. Teks isi (perenggan, kad, kuiz) masih BM; notis EN di tapak memberitahu pengguna.
+- Isu tertunggak: terjemahan isi penuh; kamus 84 istilah belum ada EN; sumber luar hanya BI.
