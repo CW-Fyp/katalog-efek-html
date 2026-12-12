@@ -193,3 +193,6 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Bahagian "Istilah dalam halaman ini" di hujung setiap halaman Belajar (>=3 istilah): chip yang membuka popover sama.
 - Laluan "Hari 1-7" TIDAK dibuat (pengguna tidak pasti; tanya semula jika mahu).
 - Tertunggak: terjemahan EN (dirancang esok pagi, 13 Dis): halaman baharu, butang "?" + glosari, idea-projek, efek.
+
+## v9.16
+- Betulkan index.html: 2 kad (Fungsi, Belajar Ralat) pecah kerana `<a>` bersarang dalam kad `<a>` (HTML tidak membenarkan). Jangan letak pautan dalam kad berpautan. Semua halaman diimbas: tiada lagi.
