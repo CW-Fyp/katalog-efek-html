@@ -137,3 +137,9 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Nav: Belajar ▸ "C, C++ & C#", Katalog-Mulakan ▸ "Sumber percuma"; LALUAN, mula, sw (katalog-v21) dikemas kini. Indeks carian dibina semula (558 entri).
 - EN: ~200 tajuk, ayat pengenalan, chip dan kepala jadual halaman baharu diterjemah. Teks isi (perenggan, kad, kuiz) masih BM; notis EN di tapak memberitahu pengguna.
 - Isu tertunggak: terjemahan isi penuh; kamus 84 istilah belum ada EN; sumber luar hanya BI.
+
+## v9.10 + v9.11 (12 Dis 2026)
+- v9.10: 8 halaman Belajar: git, terminal, keselamatan (ukur kata laluan), hosting, aksesibiliti (pemeriksa kontras WCAG), algoritma (bubble sort bergerak), framework, ai. Menu "Alat & web".
+- v9.11 Katalog > "Rujukan & idea": rujukan-css (16 fungsi + demo), rujukan-js (8 fungsi boleh dijalankan), rujukan-python-php (contoh Python/PHP dijalankan), rujukan-game (game mini Tangkap Bintang + C++ dijalankan + C# Unity tidak dijalankan), efek-ui (12 komponen UI), idea-projek (25 idea, tapis kategori). Pautan silang ke halaman Belajar; kad baharu di index.html.
+- SEO/SMO: `python3 tools/build_seo.py` (idempotent, blok `<!--seo-->`): canonical, og:url/image/site_name, twitter card, JSON-LD (WebSite/LearningResource/WebPage), `sitemap.xml`, `robots.txt`. JALANKAN selepas tambah/ubah halaman, bersama `tools/build_search.py`. Kekal tugas manual: hantar sitemap di Google Search Console; imej og tunggal (img/og.jpg) untuk semua halaman.
+- SW katalog-v23. Isu tertunggak: EN penuh untuk halaman baharu; C# tidak diuji; og:image khusus per halaman.

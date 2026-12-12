@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python dan PHP dalam laman web — Katalog Web</title>
+<meta name="description" content="Python dan PHP dalam laman web: contoh dijalankan, Flask, borang PHP selamat, htmlspecialchars, dan bila pilih yang mana.">
+<meta property="og:type" content="website"><meta property="og:title" content="Python dan PHP dalam laman web — Katalog Web"><meta property="og:description" content="Python dan PHP dalam laman web: contoh dijalankan, Flask, borang PHP selamat, htmlspecialchars, dan bila pilih yang mana."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/rujukan-python-php.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/rujukan-python-php.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Katalog Web: belajar dan bina laman web"><meta name="twitter:title" content="Python dan PHP dalam laman web — Katalog Web"><meta name="twitter:description" content="Python dan PHP dalam laman web: contoh dijalankan, Flask, borang PHP selamat, htmlspecialchars, dan bila pilih yang mana."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Python dan PHP dalam laman web — Katalog Web", "description": "Python dan PHP dalam laman web: contoh dijalankan, Flask, borang PHP selamat, htmlspecialchars, dan bila pilih yang mana.", "url": "https://cw-fyp.github.io/katalog-efek-html/rujukan-python-php.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Python & PHP dalam web 🐍🐘</h1><p>Apa yang kod pelayan lakukan, dengan contoh sebenar. Pelayar tidak menjalankan kod ini; pelayan yang jalankan.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Kod pelayar lawan kod </a><a class="chip" href="#s-2">Python</a><a class="chip" href="#s-3">Python dengan Flask</a><a class="chip" href="#s-4">PHP</a><a class="chip" href="#s-5">PHP</a><a class="chip" href="#s-6">Bila pilih yang mana</a><a class="chip" href="#s-7">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Kod pelayar lawan kod pelayan</h2><p class="lead"></p><div class="g2"><div class="dm"><h4>🖥️ Dalam pelayar</h4><p>HTML, CSS, JavaScript. Pengguna boleh lihat kodnya.</p></div><div class="dm"><h4>🗄️ Di pelayan</h4><p>PHP, Python, Node, C#. Mengurus log masuk, pangkalan data dan rahsia. Pengguna hanya nampak hasil HTML.</p></div></div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Python: contoh yang dijalankan</h2><p class="lead">Dua kod pertama dijalankan dan hasilnya ditulis.</p><pre class="cd">senarai = [&quot;Teh&quot;, &quot;Kopi&quot;]
+html = &quot;&lt;ul&gt;&quot; + &quot;&quot;.join(f&quot;&lt;li&gt;{x}&lt;/li&gt;&quot; for x in senarai) + &quot;&lt;/ul&gt;&quot;
+print(html)
+&lt;ul&gt;&lt;li&gt;Teh&lt;/li&gt;&lt;li&gt;Kopi&lt;/li&gt;&lt;/ul&gt;
+
+import html as h
+print(h.escape(&quot;&lt;b&gt;Aina&lt;/b&gt;&quot;))   # elak XSS
+&amp;lt;b&amp;gt;Aina&amp;lt;/b&amp;gt;</pre></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Python dengan Flask</h2><p class="lead">Aplikasi web kecil: satu laluan, satu borang. Contoh ini tidak dijalankan di sini.</p><pre class="cd">from flask import Flask, request, render_template_string
+app = Flask(__name__)
+
+@app.route(&quot;/&quot;)
+def utama():
+    return &quot;&lt;h1&gt;Hai dari Python&lt;/h1&gt;&quot;
+
+@app.post(&quot;/hantar&quot;)
+def hantar():
+    nama = request.form[&quot;nama&quot;]
+    return render_template_string(&quot;Terima kasih, {{ nama }}!&quot;, nama=nama)</pre></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>PHP: contoh yang dijalankan</h2><p class="lead">Hasil ditulis dalam komen.</p><pre class="cd">&lt;?php
+$nama = &quot;&lt;b&gt;Aina&lt;/b&gt;&quot;;
+echo htmlspecialchars($nama);          // &amp;lt;b&amp;gt;Aina&amp;lt;/b&amp;gt;
+
+$menu = [&quot;Teh&quot; =&gt; 3.5, &quot;Kopi&quot; =&gt; 4];
+foreach ($menu as $k =&gt; $v) {
+    echo &quot;$k: RM&quot; . number_format($v, 2) . &quot;\n&quot;;
+}
+// Teh: RM3.50
+// Kopi: RM4.00</pre></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>PHP: borang yang selamat</h2><p class="lead">Contoh berfungsi di hos cPanel biasa. Tidak dijalankan di sini.</p><pre class="cd">&lt;?php
+if ($_SERVER[&quot;REQUEST_METHOD&quot;] === &quot;POST&quot;) {
+    $nama = trim($_POST[&quot;nama&quot;] ?? &quot;&quot;);
+    echo &quot;Terima kasih, &quot; . htmlspecialchars($nama) . &quot;!&quot;;
+}
+?&gt;
+&lt;form method=&quot;post&quot;&gt;
+  &lt;input name=&quot;nama&quot; required&gt;
+  &lt;button&gt;Hantar&lt;/button&gt;
+&lt;/form&gt;</pre><div class="tip">Papar semula input pengguna sentiasa dengan <code>htmlspecialchars</code> supaya tidak boleh disuntik skrip. Lihat <a href="belajar-keselamatan.html">Keselamatan web</a>.</div></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Bila pilih yang mana</h2><p class="lead"></p><div class="tw"><table class="tb"><tr><th>Situasi</th><th>Pilihan</th></tr><tr><td>Hos cPanel murah, banyak laman kecil</td><td>PHP</td></tr><tr><td>AI, data, automasi, API kecil</td><td>Python (Flask/Django)</td></tr><tr><td>Aplikasi besar berstruktur</td><td>Laravel (PHP) atau Django (Python)</td></tr><tr><td>Laman statik tanpa pelayan</td><td>Tiada: HTML/CSS/JS sahaja</td></tr></table></div></section>
+<section class="sec" id="s-7"><h2><span class="n">7</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/rujukan-python-php.js"></script>
+</body></html>

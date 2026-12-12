@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rujukan fungsi JavaScript untuk web — Katalog Web</title>
+<meta name="description" content="Rujukan fungsi JavaScript untuk web: querySelector, addEventListener, setTimeout, localStorage, map/filter, JSON, Intl, fetch.">
+<meta property="og:type" content="website"><meta property="og:title" content="Rujukan fungsi JavaScript untuk web — Katalog Web"><meta property="og:description" content="Rujukan fungsi JavaScript untuk web: querySelector, addEventListener, setTimeout, localStorage, map/filter, JSON, Intl, fetch."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/rujukan-js.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/rujukan-js.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Katalog Web: belajar dan bina laman web"><meta name="twitter:title" content="Rujukan fungsi JavaScript untuk web — Katalog Web"><meta name="twitter:description" content="Rujukan fungsi JavaScript untuk web: querySelector, addEventListener, setTimeout, localStorage, map/filter, JSON, Intl, fetch."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Rujukan fungsi JavaScript untuk web — Katalog Web", "description": "Rujukan fungsi JavaScript untuk web: querySelector, addEventListener, setTimeout, localStorage, map/filter, JSON, Intl, fetch.", "url": "https://cw-fyp.github.io/katalog-efek-html/rujukan-js.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Rujukan fungsi JavaScript ⚡</h1><p>Fungsi yang paling banyak digunakan dalam laman web, boleh dicuba terus di halaman ini.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Cuba fungsi sebenar</a><a class="chip" href="#s-2">Fungsi lain yang patut</a><a class="chip" href="#s-3">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Cuba fungsi sebenar</h2><p class="lead">Tekan butang untuk menjalankan kod. Hasil dipaparkan di kotak.</p><div class="crd"><div class="it"><h4><code>querySelector()</code></h4><p>Pilih elemen halaman.</p><pre class="cd">const tajuk = document.querySelector(&quot;h1&quot;);
+tajuk.textContent</pre><button class="chip" data-r="qs">▶ Jalankan</button><div class="dm out" id="o-qs" style="margin-top:8px;min-height:24px">—</div></div><div class="it"><h4><code>addEventListener()</code></h4><p>Dengar peristiwa seperti klik.</p><pre class="cd">btn.addEventListener(&quot;click&quot;, () =&gt; {
+  kiraan++;
+});</pre><button class="chip" data-r="ae">▶ Jalankan</button><div class="dm out" id="o-ae" style="margin-top:8px;min-height:24px">—</div></div><div class="it"><h4><code>setTimeout()</code></h4><p>Jalankan sekali selepas masa.</p><pre class="cd">setTimeout(() =&gt; {
+  tunjuk(&quot;Selepas 1 saat&quot;);
+}, 1000);</pre><button class="chip" data-r="st">▶ Jalankan</button><div class="dm out" id="o-st" style="margin-top:8px;min-height:24px">—</div></div><div class="it"><h4><code>localStorage</code></h4><p>Simpan data kecil dalam pelayar.</p><pre class="cd">localStorage.setItem(&quot;nama&quot;,&quot;Aina&quot;);
+localStorage.getItem(&quot;nama&quot;);</pre><button class="chip" data-r="ls">▶ Jalankan</button><div class="dm out" id="o-ls" style="margin-top:8px;min-height:24px">—</div></div><div class="it"><h4><code>Array: map & filter</code></h4><p>Ubah dan tapis senarai.</p><pre class="cd">[1,2,3,4].map(x =&gt; x*2).filter(x =&gt; x&gt;4);</pre><button class="chip" data-r="ar">▶ Jalankan</button><div class="dm out" id="o-ar" style="margin-top:8px;min-height:24px">—</div></div><div class="it"><h4><code>JSON.stringify / parse</code></h4><p>Tukar objek kepada teks dan balik.</p><pre class="cd">const t = JSON.stringify({nama:&quot;Aina&quot;});
+JSON.parse(t).nama;</pre><button class="chip" data-r="js">▶ Jalankan</button><div class="dm out" id="o-js" style="margin-top:8px;min-height:24px">—</div></div><div class="it"><h4><code>Date & Intl</code></h4><p>Format tarikh dan mata wang.</p><pre class="cd">new Intl.NumberFormat(&quot;ms-MY&quot;,{style:&quot;currency&quot;,currency:&quot;MYR&quot;}).format(1234.5);</pre><button class="chip" data-r="dt">▶ Jalankan</button><div class="dm out" id="o-dt" style="margin-top:8px;min-height:24px">—</div></div><div class="it"><h4><code>fetch() (guna data tempatan)</code></h4><p>Minta data dan tunggu jawapan.</p><pre class="cd">const r = await fetch(&quot;js/search-index.json&quot;);
+const d = await r.json();
+d.length;</pre><button class="chip" data-r="fe">▶ Jalankan</button><div class="dm out" id="o-fe" style="margin-top:8px;min-height:24px">—</div></div></div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Fungsi lain yang patut tahu</h2><p class="lead"></p><div class="tw"><table class="tb"><tr><th>Fungsi</th><th>Guna</th></tr><tr><td><code>requestAnimationFrame</code></td><td>Animasi lancar setiap bingkai</td></tr><tr><td><code>IntersectionObserver</code></td><td>Tahu bila elemen masuk skrin (reveal, lazy load)</td></tr><tr><td><code>classList.toggle</code></td><td>Hidup-matikan kelas CSS</td></tr><tr><td><code>FormData</code></td><td>Baca borang dengan mudah</td></tr><tr><td><code>navigator.clipboard.writeText</code></td><td>Salin teks</td></tr><tr><td><code>URLSearchParams</code></td><td>Baca parameter URL</td></tr></table></div><div class="tip">Lihat <a href="belajar-js.html">Belajar JavaScript</a> dan <a href="makmal-kod.html">Makmal Kod</a>.</div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/rujukan-js.js"></script>
+</body></html>

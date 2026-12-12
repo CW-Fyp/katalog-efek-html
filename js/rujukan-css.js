@@ -1,0 +1,3 @@
+(function(){var $=function(s){return document.querySelector(s)};
+
+BL.quiz($('#qz'),[["Fungsi untuk teks responsif tanpa media query?", ["calc()", "clamp()", "attr()", "counter()"], 1, "clamp(min, pilihan, maks) menyesuaikan saiz."], ["Untuk tukar tema warna di satu tempat?", ["var()", "blur()", "rotate()", "min()"], 0, "Pemboleh ubah CSS var()."], ["Animasi yang selamat tanpa ganggu susun atur?", ["width", "transform", "margin", "top"], 1, "transform dan opacity ringan."], ["aspect-ratio berguna untuk?", ["Warna", "Mengekalkan nisbah elemen", "Bunyi", "Fon"], 1, "Kekalkan nisbah seperti 16/9."]],'kuiz')})();

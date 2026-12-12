@@ -1,0 +1,4 @@
+(function(){var $=function(s){return document.querySelector(s)};
+var k='';function f(){var n=0;[].forEach.call(document.querySelectorAll('#pd .it'),function(c){var ok=!k||c.dataset.k==k;c.style.display=ok?'':'none';if(ok)n++});$('#pc').textContent=n+' idea'}
+$('#pf').onclick=function(e){var b=e.target.closest('button');if(!b)return;k=b.dataset.k;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});f()};f();
+BL.quiz($('#qz'),[["Cara terbaik memilih projek pertama?", ["Yang paling sukar", "Kecil dan ada pengguna sebenar", "Yang paling mahal", "Tiada siapa guna"], 1, "Kecil dan berguna memberi motivasi."], ["Kata laluan sensor IoT patut disimpan di?", ["Dalam repo awam", "Di tempat rahsia (bukan repo awam)", "Di tajuk", "Tidak penting"], 1, "Rahsia tidak masuk repo awam."], ["Projek untuk belajar gelung game?", ["Tangkap bintang", "Kalkulator sahaja", "Blog statik", "Tiada"], 0, "Game ringkas mengajar gelung dan pertembungan."]],'kuiz')})();

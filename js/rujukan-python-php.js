@@ -1,0 +1,3 @@
+(function(){var $=function(s){return document.querySelector(s)};
+
+BL.quiz($('#qz'),[["Siapa yang menjalankan kod PHP?", ["Pelayar", "Pelayan", "Telefon", "Monitor"], 1, "PHP berjalan di pelayan."], ["Fungsi PHP untuk selamatkan output?", ["htmlspecialchars", "echo", "trim", "die"], 0, "Ia menukar tanda < > kepada entiti."], ["Flask ialah?", ["Rangka kerja web Python", "Pangkalan data", "Pelayar", "Fon"], 0, "Flask ialah framework kecil untuk Python."], ["Mengapa kata laluan tidak ditulis dalam JavaScript pelayar?", ["Pengguna boleh melihatnya", "Terlalu panjang", "JS tidak boleh", "Tiada sebab"], 0, "Kod pelayar boleh dilihat sesiapa."]],'kuiz')})();

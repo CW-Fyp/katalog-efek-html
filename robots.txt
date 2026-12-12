@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cw-fyp.github.io/katalog-efek-html/sitemap.xml

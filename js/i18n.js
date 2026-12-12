@@ -3,6 +3,19 @@
    Tambah terjemahan baharu dalam objek D di bawah (BM : EN). */
 (function () {
   const D = {
+    "Rujukan & idea": "Reference & ideas",
+    "Rujukan CSS": "CSS reference",
+    "Rujukan JavaScript": "JavaScript reference",
+    "Python & PHP dalam web": "Python & PHP on the web",
+    "Kod game & web": "Game code & web",
+    "Komponen UI": "UI components",
+    "Idea projek": "Project ideas",
+    "16 fungsi dengan demo": "16 functions with demos",
+    "Fungsi yang boleh dicuba": "Functions you can try",
+    "Kod pelayan sebenar": "Real server code",
+    "C++, C#, JS + game mini": "C++, C#, JS + mini game",
+    "12 komponen interaktif": "12 interactive components",
+    "25 idea web, IoT, sistem": "25 web, IoT and system ideas",
     "Alat & web": "Tools & web",
     "AI untuk pemula": "AI for beginners",
     "Guna AI dengan bijak": "Use AI wisely",

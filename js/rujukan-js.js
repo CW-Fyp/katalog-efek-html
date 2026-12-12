@@ -1,0 +1,8 @@
+(function(){var $=function(s){return document.querySelector(s)};
+var o=function(k,t){$('#o-'+k).textContent=t};var n=0;
+var R={qs:function(){o('qs',document.querySelector('h1').textContent)},ae:function(){n++;o('ae','Klik ke-'+n)},st:function(){o('st','Menunggu...');setTimeout(function(){o('st','Selepas 1 saat')},1000)},
+ls:function(){localStorage.setItem('rujuk-nama','Aina');o('ls',localStorage.getItem('rujuk-nama'))},ar:function(){o('ar',JSON.stringify([1,2,3,4].map(function(x){return x*2}).filter(function(x){return x>4})))},
+js:function(){var t=JSON.stringify({nama:'Aina'});o('js',t+' -> '+JSON.parse(t).nama)},dt:function(){o('dt',new Intl.NumberFormat('ms-MY',{style:'currency',currency:'MYR'}).format(1234.5))},
+fe:function(){o('fe','Memuat...');fetch('js/search-index.json').then(function(r){return r.json()}).then(function(d){o('fe',d.length+' entri dimuat')}).catch(function(){o('fe','Gagal memuat')})}};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(b)try{R[b.dataset.r]()}catch(x){o(b.dataset.r,'Ralat: '+x.message)}});
+BL.quiz($('#qz'),[["Fungsi untuk pilih elemen?", ["querySelector", "setTimeout", "fetch", "Date"], 0, "querySelector memilih elemen CSS selector."], ["Fungsi untuk jalankan sekali selepas masa?", ["setTimeout", "setInterval", "map", "filter"], 0, "setTimeout sekali; setInterval berulang."], ["Simpan data kecil dalam pelayar?", ["localStorage", "fetch", "JSON", "map"], 0, "localStorage menyimpan di pelayar."], ["fetch() digunakan untuk?", ["Minta data daripada pelayan/API", "Warna", "Bunyi", "Cetak"], 0, "fetch membuat permintaan HTTP."]],'kuiz')})();
