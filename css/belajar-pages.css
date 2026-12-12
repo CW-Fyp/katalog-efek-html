@@ -71,10 +71,3 @@ pre.cd .k{color:#fdba74}pre.cd .c{color:#7fb5ad}pre.cd .s{color:#fde68a}
 #sl li{color:#94a3b8}#sl li.dn{color:#0f766e}#sl li.cur{color:#0f172a;font-weight:700}
 .dm .btn{padding:8px 14px;border:1px solid #0f766e;border-radius:10px;background:#fff;color:#0f766e;font:600 14px inherit;cursor:pointer}
 .dm .btn:disabled{opacity:.4;cursor:default}
-
-.shr{display:inline-block;margin-left:10px;font-size:14px;color:#0f766e;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
-.shr.show{opacity:1;transform:none}.shr.man{color:#334155;word-break:break-all}
-#sh.done{background:#16a34a;border-color:#16a34a;color:#fff;transition:background .2s}
-.ctl2{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-#shr.show{color:#0f766e!important;font-weight:600}
-button#sh.done{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
