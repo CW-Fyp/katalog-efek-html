@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fungsi PHP dengan output sebenar — Katalog Web</title>
+<meta name="description" content="Rujukan fungsi PHP untuk web: string, array, tarikh, htmlspecialchars, PDO, password_hash, JSON dengan hasil sebenar.">
+<meta property="og:type" content="website"><meta property="og:title" content="Fungsi PHP dengan output sebenar — Katalog Web"><meta property="og:description" content="Rujukan fungsi PHP untuk web: string, array, tarikh, htmlspecialchars, PDO, password_hash, JSON dengan hasil sebenar."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css"><link rel="stylesheet" href="css/ref.css">
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/fungsi-php.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/fungsi-php.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rujukan fungsi, komponen UI dan idea projek"><meta name="twitter:title" content="Fungsi PHP dengan output sebenar — Katalog Web"><meta name="twitter:description" content="Rujukan fungsi PHP untuk web: string, array, tarikh, htmlspecialchars, PDO, password_hash, JSON dengan hasil sebenar."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Fungsi PHP dengan output sebenar — Katalog Web", "description": "Rujukan fungsi PHP untuk web: string, array, tarikh, htmlspecialchars, PDO, password_hash, JSON dengan hasil sebenar.", "url": "https://cw-fyp.github.io/katalog-efek-html/fungsi-php.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Fungsi PHP 🐘</h1><p>Fungsi PHP yang paling berguna untuk laman web cPanel: apa fungsinya, kod, dan kesan (output sebenar dengan PHP 8.3).</p></header></div>
+<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Cara guna halaman ini</a><a class="chip" href="#s-2">Senarai (40 entri)</a><a class="chip" href="#s-3">Kuiz</a></div></div>
+<div class="wrap bl">
+<section class="sec" id="s-1"><h2><span class="n">1</span>Cara guna halaman ini</h2><p class="lead">Kebanyakan cPanel guna PHP 8.2; semua contoh sesuai.</p><p>Kod yang tidak memerlukan pelayan web telah <b>dijalankan</b> dan hasilnya disalin. Kod web seperti <code>header()</code> dan sesi hanya berfungsi di bawah pelayan, jadi hasilnya tidak dipaparkan.</p><div class="tip">Simpan fail sebagai .php dan jalankan dengan <code>php -S localhost:8000</code> untuk uji tempatan.</div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Senarai (40 entri)</h2><p class="lead">Cari, tapis ikut kumpulan, dan baca setiap kad.</p><div class="rf-bar"><input id="rfq" type="search" placeholder="Cari fungsi cth array_map…" aria-label="Cari"><div class="chips"><button class="on" data-c="">Semua</button><button data-c="Array">Array</button><button data-c="Asas">Asas</button><button data-c="DB">DB</button><button data-c="Fungsi">Fungsi</button><button data-c="OOP">OOP</button><button data-c="Ralat">Ralat</button><button data-c="String">String</button><button data-c="Tarikh">Tarikh</button><button data-c="Web">Web</button></div><span class="rf-n" id="rfn"></span></div><div class="rf-list"><article class="rc" data-c="Asas"><h4><code>echo / print / print_r / var_dump</code><span class="rt">Asas</span></h4><p>Paparkan nilai. var_dump tunjuk jenis; print_r untuk senarai.</p><pre class="cd">$a = [&quot;x&quot; =&gt; 1, &quot;y&quot; =&gt; [2, 3]];
+echo &quot;Hai\n&quot;;
+print_r($a);
+var_dump(5, &quot;5&quot;, 5.0, true, null);</pre><div class="rk">Kesan / hasil</div><pre class="ro">Hai
+Array
+(
+    [x] =&gt; 1
+    [y] =&gt; Array
+        (
+            [0] =&gt; 2
+            [1] =&gt; 3
+        )
+
+)
+int(5)
+string(1) &quot;5&quot;
+float(5)
+bool(true)
+NULL</pre><p class="rm">💡 var_dump sangat berguna untuk debug.</p></article><article class="rc" data-c="Asas"><h4><code>Pemboleh ubah $</code><span class="rt">Asas</span></h4><p>Pemboleh ubah bermula dengan $. Jenis ditentukan automatik.</p><pre class="cd">$nama = &quot;Aina&quot;; $umur = 12;
+echo &quot;$nama berumur $umur\n&quot;;
+echo &#x27;Satu kutip: $nama\n&#x27;;</pre><div class="rk">Kesan / hasil</div><pre class="ro">Aina berumur 12
+Satu kutip: $nama\n</pre><p class="rm">💡 Petikan &quot;…&quot; selit pemboleh ubah; &#x27;…&#x27; tidak.</p></article><article class="rc" data-c="Asas"><h4><code>isset / empty / is_null</code><span class="rt">Asas</span></h4><p>Semak pemboleh ubah wujud atau kosong.</p><pre class="cd">$a = 0; $b = null;
+var_dump(isset($a), isset($b), isset($c));
+var_dump(empty($a), empty(&quot;0&quot;), empty(&quot;a&quot;));</pre><div class="rk">Kesan / hasil</div><pre class="ro">bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(true)
+bool(false)</pre><p class="rm">💡 empty(0) dan empty(&quot;0&quot;) benar. Hati-hati dengan borang.</p></article><article class="rc" data-c="Asas"><h4><code>gettype / intval / (int)</code><span class="rt">Asas</span></h4><p>Jenis dan tukar jenis.</p><pre class="cd">var_dump(gettype(1.5), intval(&quot;12abc&quot;), (int)&quot;abc&quot;, (float)&quot;3.5&quot;, (string)7, (bool)&quot;0&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">string(6) &quot;double&quot;
+int(12)
+int(0)
+float(3.5)
+string(1) &quot;7&quot;
+bool(false)</pre></article><article class="rc" data-c="Asas"><h4><code>?? dan ?:</code><span class="rt">Asas</span></h4><p>Nilai lalai.</p><pre class="cd">$u = [];
+echo $u[&quot;nama&quot;] ?? &quot;tanpa nama&quot;, &quot;\n&quot;;
+echo &quot;&quot; ?: &quot;kosong&quot;, &quot;\n&quot;;</pre><div class="rk">Kesan / hasil</div><pre class="ro">tanpa nama
+kosong</pre><p class="rm">💡 ?? hanya semak null/tiada; ?: semak palsu.</p></article><article class="rc" data-c="Asas"><h4><code>match / switch</code><span class="rt">Asas</span></h4><p>Pilih ikut nilai (match lebih ketat).</p><pre class="cd">$k = 404;
+echo match(true) { $k &gt;= 500 =&gt; &quot;ralat pelayan&quot;, $k &gt;= 400 =&gt; &quot;ralat pengguna&quot;, default =&gt; &quot;ok&quot; }, &quot;\n&quot;;</pre><div class="rk">Kesan / hasil</div><pre class="ro">ralat pengguna</pre></article><article class="rc" data-c="String"><h4><code>strlen / mb_strlen</code><span class="rt">String</span></h4><p>Panjang teks. Guna mb_ untuk UTF-8.</p><pre class="cd">echo strlen(&quot;durian&quot;), &quot; &quot;, strlen(&quot;é&quot;), &quot; &quot;, mb_strlen(&quot;é&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">6 2 1</pre><p class="rm">💡 strlen kira bait, bukan huruf.</p></article><article class="rc" data-c="String"><h4><code>strtoupper / ucfirst / ucwords</code><span class="rt">String</span></h4><p>Tukar huruf.</p><pre class="cd">echo strtoupper(&quot;nasi&quot;), ucfirst(&quot;nasi lemak&quot;), ucwords(&quot;nasi lemak&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">NASINasi lemakNasi Lemak</pre></article><article class="rc" data-c="String"><h4><code>trim / str_replace</code><span class="rt">String</span></h4><p>Bersih dan ganti.</p><pre class="cd">echo &quot;[&quot; . trim(&quot;  hai  &quot;) . &quot;]&quot;;
+echo str_replace(&quot;kopi&quot;, &quot;teh&quot;, &quot;saya suka kopi&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">[hai]saya suka teh</pre></article><article class="rc" data-c="String"><h4><code>explode / implode</code><span class="rt">String</span></h4><p>Pecah dan gabung.</p><pre class="cd">print_r(explode(&quot;,&quot;, &quot;a,b,c&quot;));
+echo implode(&quot;-&quot;, [2026, 12, 12]);</pre><div class="rk">Kesan / hasil</div><pre class="ro">Array
+(
+    [0] =&gt; a
+    [1] =&gt; b
+    [2] =&gt; c
+)
+2026-12-12</pre></article><article class="rc" data-c="String"><h4><code>strpos / str_contains</code><span class="rt">String</span></h4><p>Cari dalam teks.</p><pre class="cd">var_dump(strpos(&quot;belajar php&quot;, &quot;php&quot;), strpos(&quot;a&quot;, &quot;z&quot;), str_contains(&quot;belajar&quot;, &quot;laj&quot;));</pre><div class="rk">Kesan / hasil</div><pre class="ro">int(8)
+bool(false)
+bool(true)</pre><p class="rm">💡 strpos pulang false jika tiada; guna === false.</p></article><article class="rc" data-c="String"><h4><code>substr / sprintf</code><span class="rt">String</span></h4><p>Potong dan format.</p><pre class="cd">echo substr(&quot;Malaysia&quot;, 0, 3), &quot; &quot;, sprintf(&quot;RM%.2f untuk %d orang&quot;, 3.5, 2);</pre><div class="rk">Kesan / hasil</div><pre class="ro">Mal RM3.50 untuk 2 orang</pre></article><article class="rc" data-c="String"><h4><code>number_format</code><span class="rt">String</span></h4><p>Format nombor dan mata wang.</p><pre class="cd">echo number_format(1234567.891, 2), &quot; | &quot;, number_format(1234567.891, 2, &quot;,&quot;, &quot;.&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">1,234,567.89 | 1.234.567,89</pre></article><article class="rc" data-c="Array"><h4><code>[] / array_push / count</code><span class="rt">Array</span></h4><p>Senarai dan bilangan.</p><pre class="cd">$b = [&quot;epal&quot;]; $b[] = &quot;durian&quot;; array_push($b, &quot;oren&quot;);
+echo count($b), &quot; &quot;, $b[1];</pre><div class="rk">Kesan / hasil</div><pre class="ro">3 durian</pre></article><article class="rc" data-c="Array"><h4><code>Array bersekutu</code><span class="rt">Array</span></h4><p>Pasangan kunci =&gt; nilai.</p><pre class="cd">$p = [&quot;nama&quot; =&gt; &quot;Aina&quot;, &quot;umur&quot; =&gt; 12];
+$p[&quot;kelas&quot;] = &quot;5A&quot;;
+foreach ($p as $k =&gt; $v) echo &quot;$k=$v\n&quot;;</pre><div class="rk">Kesan / hasil</div><pre class="ro">nama=Aina
+umur=12
+kelas=5A</pre></article><article class="rc" data-c="Array"><h4><code>in_array / array_search / array_key_exists</code><span class="rt">Array</span></h4><p>Cari dalam array.</p><pre class="cd">$a = [&quot;a&quot;, &quot;b&quot;];
+var_dump(in_array(&quot;b&quot;, $a), array_search(&quot;b&quot;, $a), array_key_exists(1, $a));</pre><div class="rk">Kesan / hasil</div><pre class="ro">bool(true)
+int(1)
+bool(true)</pre></article><article class="rc" data-c="Array"><h4><code>array_map / array_filter / array_reduce</code><span class="rt">Array</span></h4><p>Ubah, tapis, kumpul.</p><pre class="cd">$n = [1,2,3,4];
+print_r(array_map(fn($x) =&gt; $x*10, $n));
+print_r(array_filter($n, fn($x) =&gt; $x &gt; 2));
+echo array_sum($n);</pre><div class="rk">Kesan / hasil</div><pre class="ro">Array
+(
+    [0] =&gt; 10
+    [1] =&gt; 20
+    [2] =&gt; 30
+    [3] =&gt; 40
+)
+Array
+(
+    [2] =&gt; 3
+    [3] =&gt; 4
+)
+10</pre><p class="rm">💡 array_filter mengekalkan kunci asal.</p></article><article class="rc" data-c="Array"><h4><code>sort / usort / ksort</code><span class="rt">Array</span></h4><p>Susun array.</p><pre class="cd">$n = [3,1,2]; sort($n); echo implode(&quot;,&quot;, $n), &quot;\n&quot;;
+$k = [&quot;b&quot;=&gt;2,&quot;a&quot;=&gt;1]; ksort($k); echo implode(&quot;,&quot;, array_keys($k)), &quot;\n&quot;;
+$o=[[&quot;n&quot;=&gt;&quot;x&quot;,&quot;h&quot;=&gt;5],[&quot;n&quot;=&gt;&quot;y&quot;,&quot;h&quot;=&gt;2]]; usort($o, fn($a,$b)=&gt;$a[&quot;h&quot;]&lt;=&gt;$b[&quot;h&quot;]); echo $o[0][&quot;n&quot;];</pre><div class="rk">Kesan / hasil</div><pre class="ro">1,2,3
+a,b
+y</pre><p class="rm">💡 &lt;=&gt; ialah operator &quot;kapal angkasa&quot; (-1, 0, 1).</p></article><article class="rc" data-c="Array"><h4><code>array_merge / array_slice / array_unique</code><span class="rt">Array</span></h4><p>Gabung, potong, buang pendua.</p><pre class="cd">print_r(array_merge([1,2],[3]));
+print_r(array_slice([1,2,3,4], 1, 2));
+print_r(array_unique([1,1,2,2,3]));</pre><div class="rk">Kesan / hasil</div><pre class="ro">Array
+(
+    [0] =&gt; 1
+    [1] =&gt; 2
+    [2] =&gt; 3
+)
+Array
+(
+    [0] =&gt; 2
+    [1] =&gt; 3
+)
+Array
+(
+    [0] =&gt; 1
+    [2] =&gt; 2
+    [4] =&gt; 3
+)</pre></article><article class="rc" data-c="Array"><h4><code>json_encode / json_decode</code><span class="rt">Array</span></h4><p>Array ↔ JSON.</p><pre class="cd">$t = json_encode([&quot;nama&quot;=&gt;&quot;Aina&quot;,&quot;s&quot;=&gt;[1,2]]);
+echo $t, &quot;\n&quot;;
+var_dump(json_decode($t, true)[&quot;s&quot;][1]);</pre><div class="rk">Kesan / hasil</div><pre class="ro">{&quot;nama&quot;:&quot;Aina&quot;,&quot;s&quot;:[1,2]}
+int(2)</pre><p class="rm">💡 Untuk API, hantar header Content-Type: application/json.</p></article><article class="rc" data-c="Fungsi"><h4><code>function / return</code><span class="rt">Fungsi</span></h4><p>Bungkus kod.</p><pre class="cd">function luas(float $p, float $l = 1): float { return $p * $l; }
+echo luas(3, 4), &quot; &quot;, luas(5);</pre><div class="rk">Kesan / hasil</div><pre class="ro">12 5</pre></article><article class="rc" data-c="Fungsi"><h4><code>Fungsi anak panah fn</code><span class="rt">Fungsi</span></h4><p>Ringkas, mewarisi pemboleh ubah luar.</p><pre class="cd">$k = 10;
+$f = fn($x) =&gt; $x * $k;
+echo $f(5);</pre><div class="rk">Kesan / hasil</div><pre class="ro">50</pre></article><article class="rc" data-c="Fungsi"><h4><code>Argumen bernama</code><span class="rt">Fungsi</span></h4><p>Beri nama pada argumen (PHP 8).</p><pre class="cd">function profil(string $nama, int $umur = 0) { return &quot;$nama/$umur&quot;; }
+echo profil(umur: 12, nama: &quot;Aina&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">Aina/12</pre></article><article class="rc" data-c="Tarikh"><h4><code>date() / time() / strtotime</code><span class="rt">Tarikh</span></h4><p>Tarikh dan masa.</p><pre class="cd">date_default_timezone_set(&quot;Asia/Kuala_Lumpur&quot;);
+echo date(&quot;d/m/Y H:i&quot;, 1797000000), &quot;\n&quot;;
+echo date(&quot;D, d M Y&quot;, strtotime(&quot;2026-12-12&quot;)), &quot;\n&quot;;
+echo (strtotime(&quot;2027-01-01&quot;) - strtotime(&quot;2026-12-12&quot;)) / 86400, &quot; hari&quot;;</pre><div class="rk">Kesan / hasil</div><pre class="ro">11/12/2026 22:40
+Sat, 12 Dec 2026
+20 hari</pre><p class="rm">💡 Sentiasa tetapkan zon waktu.</p></article><article class="rc" data-c="Tarikh"><h4><code>DateTime / DateInterval</code><span class="rt">Tarikh</span></h4><p>Cara OOP bekerja dengan tarikh.</p><pre class="cd">$a = new DateTime(&quot;2026-12-12&quot;);
+$a-&gt;modify(&quot;+30 days&quot;);
+echo $a-&gt;format(&quot;Y-m-d&quot;), &quot;\n&quot;;
+$d = (new DateTime(&quot;2026-12-12&quot;))-&gt;diff(new DateTime(&quot;2027-03-01&quot;));
+echo $d-&gt;days, &quot; hari&quot;;</pre><div class="rk">Kesan / hasil</div><pre class="ro">2027-01-11
+79 hari</pre></article><article class="rc" data-c="Web"><h4><code>$_GET / $_POST</code><span class="rt">Web</span></h4><p>Data dari URL dan borang (simulasi di sini).</p><pre class="cd">$_GET = [&quot;q&quot; =&gt; &quot;durian&quot;];
+$q = $_GET[&quot;q&quot;] ?? &quot;&quot;;
+echo htmlspecialchars($q);</pre><div class="rk">Kesan / hasil</div><pre class="ro">durian</pre><p class="rm">💡 Dalam web sebenar, $_GET datang dari ?q=durian.</p></article><article class="rc" data-c="Web"><h4><code>htmlspecialchars</code><span class="rt">Web</span></h4><p>Elak XSS: tukar &lt; &gt; &amp; menjadi teks selamat.</p><pre class="cd">echo htmlspecialchars(&quot;&lt;script&gt;alert(1)&lt;/script&gt;&quot;, ENT_QUOTES, &quot;UTF-8&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">&amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;</pre><p class="rm">💡 Sentiasa guna sebelum paparkan input pengguna.</p></article><article class="rc" data-c="Web"><h4><code>filter_var</code><span class="rt">Web</span></h4><p>Sahkan e-mel, nombor, URL.</p><pre class="cd">var_dump(filter_var(&quot;a@b.com&quot;, FILTER_VALIDATE_EMAIL), filter_var(&quot;abc&quot;, FILTER_VALIDATE_EMAIL), filter_var(&quot;12&quot;, FILTER_VALIDATE_INT), filter_var(&quot;http://x.my&quot;, FILTER_VALIDATE_URL));</pre><div class="rk">Kesan / hasil</div><pre class="ro">string(7) &quot;a@b.com&quot;
+bool(false)
+int(12)
+string(11) &quot;http://x.my&quot;</pre></article><article class="rc" data-c="Web"><h4><code>header() / http_response_code</code><span class="rt">Web</span></h4><p>Tetapkan pengepala dan kod status (sebelum sebarang output).</p><pre class="cd">// dalam web:
+header(&quot;Content-Type: application/json&quot;);
+http_response_code(404);
+echo json_encode([&quot;ralat&quot; =&gt; &quot;tiada&quot;]);</pre><p class="rm">💡 Output sebelum header() menyebabkan &quot;headers already sent&quot;.</p></article><article class="rc" data-c="Web"><h4><code>session_start / $_SESSION</code><span class="rt">Web</span></h4><p>Ingat pengguna antara halaman (web sahaja).</p><pre class="cd">session_start();
+$_SESSION[&quot;id&quot;] = 7;
+// halaman lain: session_start(); echo $_SESSION[&quot;id&quot;];</pre><p class="rm">💡 Panggil session_start() sebelum output apa pun.</p></article><article class="rc" data-c="Web"><h4><code>password_hash / password_verify</code><span class="rt">Web</span></h4><p>Simpan kata laluan dengan selamat.</p><pre class="cd">$h = password_hash(&quot;rahsia123&quot;, PASSWORD_DEFAULT);
+var_dump(password_verify(&quot;rahsia123&quot;, $h), password_verify(&quot;salah&quot;, $h));
+echo strlen($h);</pre><div class="rk">Kesan / hasil</div><pre class="ro">bool(true)
+bool(false)
+60</pre><p class="rm">💡 JANGAN simpan kata laluan biasa atau md5.</p></article><article class="rc" data-c="Web"><h4><code>file_get_contents / file_put_contents</code><span class="rt">Web</span></h4><p>Baca dan tulis fail.</p><pre class="cd">file_put_contents(&quot;n.txt&quot;, &quot;baris1\n&quot;);
+file_put_contents(&quot;n.txt&quot;, &quot;baris2\n&quot;, FILE_APPEND);
+echo file_get_contents(&quot;n.txt&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">baris1
+baris2</pre></article><article class="rc" data-c="Web"><h4><code>move_uploaded_file</code><span class="rt">Web</span></h4><p>Simpan fail muat naik (web sahaja).</p><pre class="cd">if ($_FILES[&quot;gambar&quot;][&quot;error&quot;] === UPLOAD_ERR_OK) {
+  move_uploaded_file($_FILES[&quot;gambar&quot;][&quot;tmp_name&quot;], &quot;uploads/&quot; . basename($_FILES[&quot;gambar&quot;][&quot;name&quot;]));
+}</pre><p class="rm">💡 Semak jenis dan saiz fail; jangan percaya nama fail.</p></article><article class="rc" data-c="DB"><h4><code>PDO + prepared statement</code><span class="rt">DB</span></h4><p>Pangkalan data selamat daripada SQL injection.</p><pre class="cd">$db = new PDO(&quot;sqlite::memory:&quot;);
+$db-&gt;exec(&quot;create table p(n text, h int)&quot;);
+$s = $db-&gt;prepare(&quot;insert into p values(?, ?)&quot;);
+$s-&gt;execute([&quot;teh&quot;, 3]); $s-&gt;execute([&quot;kopi&quot;, 4]);
+$q = $db-&gt;prepare(&quot;select n from p where h &gt; ?&quot;);
+$q-&gt;execute([3]);
+print_r($q-&gt;fetchAll(PDO::FETCH_COLUMN));</pre><div class="rk">Kesan / hasil</div><pre class="ro">Array
+(
+    [0] =&gt; kopi
+)</pre><p class="rm">💡 Di cPanel biasanya guna &quot;mysql:host=localhost;dbname=...&quot;.</p></article><article class="rc" data-c="OOP"><h4><code>class / construct</code><span class="rt">OOP</span></h4><p>Kelas dan objek.</p><pre class="cd">class Produk {
+  public function __construct(public string $nama, public float $harga) {}
+  public function label(): string { return &quot;$this-&gt;nama RM&quot; . number_format($this-&gt;harga, 2); }
+}
+echo (new Produk(&quot;Teh&quot;, 2.5))-&gt;label();</pre><div class="rk">Kesan / hasil</div><pre class="ro">Teh RM2.50</pre></article><article class="rc" data-c="OOP"><h4><code>Warisan &amp; interface</code><span class="rt">OOP</span></h4><p>Kongsi kelakuan.</p><pre class="cd">interface Bunyi { function bunyi(): string; }
+class Kucing implements Bunyi { function bunyi(): string { return &quot;meow&quot;; } }
+echo (new Kucing)-&gt;bunyi();</pre><div class="rk">Kesan / hasil</div><pre class="ro">meow</pre></article><article class="rc" data-c="Ralat"><h4><code>try / catch / throw</code><span class="rt">Ralat</span></h4><p>Urus pengecualian.</p><pre class="cd">try {
+  throw new InvalidArgumentException(&quot;nilai tidak sah&quot;);
+} catch (Exception $e) {
+  echo get_class($e), &quot;: &quot;, $e-&gt;getMessage();
+}</pre><div class="rk">Kesan / hasil</div><pre class="ro">InvalidArgumentException: nilai tidak sah</pre><p class="rm">💡 Lihat Kamus Ralat untuk mesej PHP.</p></article><article class="rc" data-c="Ralat"><h4><code>error_reporting / ini_set</code><span class="rt">Ralat</span></h4><p>Papar ralat semasa membina; sembunyikan di laman sebenar.</p><pre class="cd">ini_set(&quot;display_errors&quot;, &quot;1&quot;);
+error_reporting(E_ALL);
+echo $takWujud;</pre><div class="rk">Mesej sebenar</div><pre class="ro bad">Warning: Undefined variable $takWujud in program.php on line 4</pre><p class="rm">💡 Di produksi: display_errors=0, log_errors=1.</p></article><article class="rc" data-c="Ralat"><h4><code>Perangkap: == lawan ===</code><span class="rt">Ralat</span></h4><p>PHP boleh tukar jenis secara senyap.</p><pre class="cd">var_dump(&quot;abc&quot; == 0, &quot;1&quot; == &quot;01&quot;, &quot;10&quot; == &quot;1e1&quot;, 100 == &quot;1e2&quot;, null == false, &quot;0&quot; == false);
+var_dump(&quot;abc&quot; === 0);</pre><div class="rk">Kesan / hasil</div><pre class="ro">bool(false)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)</pre><p class="rm">💡 PHP 8 memperbaiki &quot;abc&quot; == 0, tetapi banyak lagi kejutan. Guna ===.</p></article><article class="rc" data-c="Ralat"><h4><code>Perangkap: float</code><span class="rt">Ralat</span></h4><p>Pecahan perpuluhan tidak tepat.</p><pre class="cd">var_dump(0.1 + 0.2 == 0.3);
+var_dump(abs((0.1+0.2) - 0.3) &lt; PHP_FLOAT_EPSILON);
+echo round(0.1 + 0.2, 2);</pre><div class="rk">Kesan / hasil</div><pre class="ro">bool(false)
+bool(true)
+0.3</pre><p class="rm">💡 Untuk wang, guna integer sen atau BCMath.</p></article></div><div class="rf-none">Tiada padanan. Cuba kata kunci lain.</div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/fungsi-php.js"></script>
+</body></html>

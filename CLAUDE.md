@@ -2,7 +2,7 @@
 
 ## Ringkasan
 Laman statik berbilang page (GitHub Pages + PWA) sebagai katalog peribadi untuk bina website:
-- **Efek & Animasi** — 184 efek dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori.
+- **Efek & Animasi** — 224 efek dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori.
 - **Reka Bentuk** — 20 gaya visual (pratonton hidup), 16 palet warna, 11 pasangan font, 12 corak susun atur, 8 prinsip.
 - **Teknologi** — 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…), tapis ikut jenis & cPanel, perbandingan "butang sama 6 cara", 8 stack disyorkan.
 - **Pustaka Animasi** — 602 demo hidup (termasuk 65 motion graphic dalam `js/pustaka-motion.js`) (keyframes, easing, butang, kad, loader, teks, 188 latar & corak dalam 10 kumpulan termasuk 10 aurora, 11 motif Nusantara (dengan nota) & motif Islamik, 44 mikro-interaksi) + Penjana corak (warna/saiz) + 210 baris rujukan (sifat CSS ikut kos, Tailwind, Bootstrap, JS API, GSAP, Motion, AOS). Tapis ikut kos C/P/L/H + carian.
@@ -151,3 +151,27 @@ Tiada library, tiada build step. Bahasa Melayu.
 - **Efek**: +1 (Teks isi menyapu, `.x14`) → 184 efek; label dikemas kini (index, menu, README).
 - **SEO-PANDUAN.md**: langkah hantar sitemap ke Google Search Console (mesti dibuat pemilik). robots.txt di sub-laluan GitHub Pages tidak dibaca crawler.
 - sw katalog-v24. Isu tertunggak: Search Console belum dihantar; nama teknologi/kod kekal BI; efek.html isi sendiri masih BM separa.
+
+## v9.13 (12 Dis 2026)
+**Pembahagian: Belajar vs Katalog** (menu `js/site.js` MENU, juga dipakai bar bawah telefon)
+- 📘 **Belajar** = faham apa sesuatu itu (penerangan, contoh, kesan, kuiz): Mulakan, Bahasa & kod, **Fungsi & rujukan** (fungsi-python/js/php/html/css + rujukan-css/js/python-php/game), **Ralat (error)** (belajar-ralat, kamus-ralat, ralat-http, belajar-ralat-logik), Alat & web, Reka bentuk & sistem (+ panduan.html), Perniagaan.
+- 🧭 **Katalog** = tempat cari idea: **Cari idea** (idea-projek, idea-ralat, efek-ui, templat), Pustaka efek (index, efek, pustaka, makmal-3d), Reka & teknologi.
+- index.html dan mula.html ada kotak penerangan "Belajar atau Katalog?". LALUAN (Topik seterusnya) kini ~41 topik.
+
+**Bar bawah (telefon/iPad ≤900px)**: `.bnav` (Mula, Belajar, Katalog, Templat, Cari) + `.bsheet` helaian gelongsor naik; bar atas tinggal logo + bahasa. Sembunyi bila skrol turun. Desktop kekal dropdown.
+
+**Halaman rujukan data-dipacu** (jana dengan `/tmp/rf/engine.py`, kod TIDAK dalam repo; HTML + `css/ref.css` + `js/ref.js` sahaja): carian `#rfq`, chip kumpulan, kiraan `#rfn`.
+- fungsi-python (57), fungsi-js (51), fungsi-php (40): hasil SEBENAR dijalankan (Python 3.13, Node 22, PHP 8.3).
+- fungsi-html (54) dan fungsi-css (62): demo hidup.
+- kamus-ralat (121): 68 mesej sebenar dijalankan (Python/JS/PHP/C/C++/SQLite/sh/Git); selebihnya "mesej tipikal" (hos, pelayar, MySQL, Cloudflare). Setiap kad: Maksud / Punca / Cara betulkan.
+- ralat-http (32 kod + senarai semak 500 untuk cPanel), belajar-ralat (jenis, baca mesej, nyahpepijat, demo try/catch), belajar-ralat-logik (12 demo hidup), idea-ralat (14 corak paparan ralat interaktif, Katalog).
+
+**Katalog diperluas**: idea-projek 25 -> 83 (kategori baharu Alat & automasi, Mobil & PWA); efek 184 -> 224 (+40, kelas `.z01`-`.z40` dalam `css/demos.css`, semua tap/hover, satu `@property` bertanda Baru); label 224 dalam index/menu/README/i18n/SEO.
+- Nota teknikal: artikel nv7 (scroll-spy) dalam kategori Navigasi mengandungi `<section>` bersarang; guna `\n</section>` (bukan `</section>` pertama) bila menyisip artikel baharu.
+- sw.js `katalog-v25`; carian 53 halaman / 737 entri; SEO 52 halaman.
+
+**Isu tertunggak v9.13**
+- Halaman baharu (fungsi-*, ralat, idea-ralat) hanya terjemahan EN untuk menu/tajuk hub; kandungan masih BM.
+- Mesej "tipikal" dalam kamus ralat tidak dijalankan; ayat boleh berbeza ikut versi.
+- efek.html masih tiada terjemahan EN penuh (cadangan #2 daripada pengguna).
+- Search Console: pengguna perlu daftar sendiri (lihat SEO-PANDUAN.md).

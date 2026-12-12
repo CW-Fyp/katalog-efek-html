@@ -7,9 +7,10 @@ IMG=BASE+'img/og.jpg'
 def og_for(p):
     n=p[:-5]
     if n.startswith('belajar'): return 'belajar','Belajar web dan pengaturcaraan, percuma'
-    if n.startswith('rujukan') or n=='efek-ui' or n=='idea-projek': return 'rujukan','Rujukan fungsi, komponen UI dan idea projek'
-    if n=='efek': return 'efek','184 efek dan animasi dengan demo hidup'
+    if n.startswith(('rujukan','fungsi')) or n in ('efek-ui','idea-projek','idea-ralat'): return 'rujukan','Rujukan fungsi, komponen UI dan idea projek'
+    if n=='efek': return 'efek','224 efek dan animasi dengan demo hidup'
     if n=='kamus': return 'kamus','Kamus istilah web'
+    if n in ('kamus-ralat','ralat-http'): return 'belajar','Belajar web dan pengaturcaraan, percuma'
     if n=='sumber-percuma': return 'sumber','Sumber belajar percuma'
     if n=='mula': return 'mula','Mula dari sini: laluan belajar'
     return None,None
@@ -38,7 +39,7 @@ for p in sorted(glob.glob('*.html')):
     add('name="twitter:title"' in s,f'<meta name="twitter:title" content="{q(title)}">')
     add('name="twitter:description"' in s,f'<meta name="twitter:description" content="{q(desc)}">')
     add('name="twitter:image"' in s,f'<meta name="twitter:image" content="{IMG_P}">')
-    typ='WebSite' if p=='index.html' else ('LearningResource' if p.startswith(('belajar','mula','kamus','rujukan','sumber','makmal','idea')) else 'WebPage')
+    typ='WebSite' if p=='index.html' else ('LearningResource' if p.startswith(('belajar','mula','kamus','rujukan','sumber','makmal','idea','fungsi','ralat')) else 'WebPage')
     ld={'@context':'https://schema.org','@type':typ,'name':title,'description':desc,'url':page,'inLanguage':'ms','isAccessibleForFree':True,'publisher':{'@type':'Organization','name':'Katalog Web'}}
     if typ=='LearningResource': ld['learningResourceType']='Tutorial';ld['educationalLevel']='Beginner'
     if p!='index.html': ld['isPartOf']={'@type':'WebSite','name':'Katalog Web','url':BASE}

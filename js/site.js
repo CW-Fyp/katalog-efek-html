@@ -7,14 +7,16 @@
     { t: 'Belajar', g: [
       ['Mulakan', [['belajar-anim.html', '🎬', 'Animasi', 'Cerita bergerak, paling mudah'], ['belajar.html', '🌐', 'Web dari asas', 'Domain, hosting, HTTP'], ['kamus.html', '📖', 'Kamus istilah', 'Apa itu button, padding, API...'], ['sumber-percuma.html', '🆓', 'Sumber percuma', 'Kursus tanpa bayar'], ['belajar-ai.html', '🤖', 'AI untuk pemula', 'Guna AI dengan bijak']]],
       ['Bahasa & kod', [['belajar-html-css.html', '🧱', 'HTML & CSS', 'Padding, margin, kira piksel'], ['belajar-js.html', '⚡', 'JavaScript', 'Buat laman bergerak'], ['belajar-python.html', '🐍', 'Python', 'AI, data & automasi'], ['belajar-bahasa.html', '🔤', 'Bahasa pengaturcaraan', 'C, C++, C#, Java, PHP...'], ['belajar-c.html', '🧩', 'C, C++ & C#', 'Satu program, tiga bahasa'], ['belajar-algoritma.html', '🧠', 'Logik & algoritma', 'Bubble sort bergerak'], ['belajar-framework.html', '🧰', 'Framework & pustaka', 'React, Laravel, Tailwind'], ['makmal-kod.html', '💻', 'Makmal Kod', '10 misi tulis kod']]],
+      ['Fungsi & rujukan', [['fungsi-python.html', '🐍', 'Fungsi Python', '57 fungsi, hasil sebenar'], ['fungsi-js.html', '⚡', 'Fungsi JavaScript', '51 fungsi, hasil sebenar'], ['fungsi-php.html', '🐘', 'Fungsi PHP', '40 fungsi, hasil sebenar'], ['fungsi-html.html', '🧱', 'Tag & atribut HTML', '54 dengan demo hidup'], ['fungsi-css.html', '🎨', 'Sifat CSS', '62 dengan demo hidup'], ['rujukan-css.html', '📐', 'Rujukan CSS', '16 fungsi dengan demo'], ['rujukan-js.html', '🧪', 'Rujukan JavaScript', 'Fungsi yang boleh dicuba'], ['rujukan-python-php.html', '🖥️', 'Python & PHP dalam web', 'Kod pelayan sebenar'], ['rujukan-game.html', '🎮', 'Kod game & web', 'C++, C#, JS + game mini']]],
+      ['Ralat (error)', [['belajar-ralat.html', '🐞', 'Belajar ralat', 'Jenis, cara baca, nyahpepijat'], ['kamus-ralat.html', '🚨', 'Kamus ralat', '121 mesej, punca, penyelesaian'], ['ralat-http.html', '🌐', 'Ralat HTTP & 500', 'Semua kod status + senarai semak'], ['belajar-ralat-logik.html', '🧠', 'Ralat logik', '12 punca dengan demo']]],
       ['Alat & web', [['belajar-git.html', '🌿', 'Git & GitHub', 'Simpan sejarah kod'], ['belajar-terminal.html', '⌨️', 'Terminal asas', 'Perintah paling berguna'], ['belajar-hosting.html', '🚀', 'Hosting & deploy', 'Laman sampai ke internet'], ['belajar-keselamatan.html', '🔒', 'Keselamatan web', 'HTTPS, kata laluan, XSS']]],
-      ['Reka bentuk & sistem', [['belajar-uiux.html', '🎨', 'UI/UX', 'Warna, huruf, ruang'], ['belajar-aksesibiliti.html', '♿', 'Aksesibiliti', 'Kontras dan papan kekunci'], ['belajar-bar.html', '🧭', 'Jenis-jenis bar', 'Navbar, sidebar, floating, hamburger'], ['belajar-api.html', '🔌', 'API', 'Cuba panggil API sebenar'], ['belajar-sql.html', '🗄️', 'Pangkalan data', 'SQL dan jadual'], ['belajar-iot.html', '📡', 'IoT', 'Sensor ke dashboard'], ['belajar-motion.html', '🎞️', 'Gerakan', 'Motion & animasi']]],
+      ['Reka bentuk & sistem', [['belajar-uiux.html', '🎨', 'UI/UX', 'Warna, huruf, ruang'], ['belajar-aksesibiliti.html', '♿', 'Aksesibiliti', 'Kontras dan papan kekunci'], ['panduan.html', '📐', 'Panduan UX & WCAG', 'Hukum UX dan kontras'], ['belajar-bar.html', '🧭', 'Jenis-jenis bar', 'Navbar, sidebar, floating, hamburger'], ['belajar-api.html', '🔌', 'API', 'Cuba panggil API sebenar'], ['belajar-sql.html', '🗄️', 'Pangkalan data', 'SQL dan jadual'], ['belajar-iot.html', '📡', 'IoT', 'Sensor ke dashboard'], ['belajar-motion.html', '🎞️', 'Gerakan', 'Motion & animasi']]],
       ['Perniagaan', [['belajar-seo.html', '🔍', 'SEO', 'Supaya dijumpai Google'], ['belajar-bisnes.html', '💰', 'Perniagaan asas', 'Harga & margin']]]
     ] },
     { t: 'Katalog', g: [
-      ['Rujukan & idea', [['rujukan-css.html', '🎨', 'Rujukan CSS', '16 fungsi dengan demo'], ['rujukan-js.html', '⚡', 'Rujukan JavaScript', 'Fungsi yang boleh dicuba'], ['rujukan-python-php.html', '🐍', 'Python & PHP dalam web', 'Kod pelayan sebenar'], ['rujukan-game.html', '🎮', 'Kod game & web', 'C++, C#, JS + game mini'], ['efek-ui.html', '🧩', 'Komponen UI', '12 komponen interaktif'], ['idea-projek.html', '💡', 'Idea projek', '25 idea web, IoT, sistem']]],
-      ['Pustaka efek', [['index.html', '🏠', 'Utama', 'Semua bahagian'], ['efek.html', '✨', 'Efek', '184 efek & animasi'], ['pustaka.html', '📚', 'Pustaka', '600+ demo hidup'], ['makmal-3d.html', '🧪', 'Makmal 3D', 'Shader & canvas']]],
-      ['Reka & teknologi', [['reka-bentuk.html', '🎨', 'Reka Bentuk', '20 gaya, palet, font'], ['banding.html', '⚖️', '3 Cara', 'CSS / Tailwind / Bootstrap'], ['panduan.html', '📐', 'Panduan', 'Hukum UX & WCAG'], ['teknologi.html', '🛠️', 'Teknologi', '62 teknologi']]]
+      ['Cari idea', [['idea-projek.html', '💡', 'Idea projek', 'Idea web, IoT, sistem'], ['idea-ralat.html', '🧯', 'Idea paparan ralat', '404, 500, offline, borang'], ['efek-ui.html', '🧩', 'Komponen UI', 'Komponen interaktif'], ['templat.html', '📄', 'Templat', 'Laman siap guna']]],
+      ['Pustaka efek', [['index.html', '🏠', 'Utama', 'Semua bahagian'], ['efek.html', '✨', 'Efek', '224 efek & animasi'], ['pustaka.html', '📚', 'Pustaka', '600+ demo hidup'], ['makmal-3d.html', '🧪', 'Makmal 3D', 'Shader & canvas']]],
+      ['Reka & teknologi', [['reka-bentuk.html', '🎨', 'Reka Bentuk', '20 gaya, palet, font'], ['banding.html', '⚖️', '3 Cara', 'CSS / Tailwind / Bootstrap'], ['teknologi.html', '🛠️', 'Teknologi', '62 teknologi']]]
     ] },
     { t: 'Templat', h: 'templat.html' }
   ];
@@ -31,6 +33,33 @@
     <div class="tools"><button class="sbtn" type="button" aria-label="Cari">🔍<span>Cari</span></button><button class="mbtn" type="button" aria-label="Menu" aria-expanded="false"><b></b><b></b><b></b></button></div>
     <div class="mpanel">${MENU.map(m => m.h ? `<a class="mtop" href="${m.h}">${m.t}</a>` : `<details${inGroup(m) ? ' open' : ''}><summary>${m.t}</summary>${m.g.map(([n, it]) => `<h6>${n}</h6>${it.map(x => lk(x, 'mi')).join('')}`).join('')}</details>`).join('')}</div></div>`;
   document.body.prepend(nav);
+  /* Bottom bar untuk telefon & tablet (<=900px): ibu jari mudah capai. Belajar/Katalog buka helaian dari bawah. */
+  (function () {
+    const bn = document.createElement('nav'); bn.className = 'bnav'; bn.setAttribute('aria-label', 'Menu utama');
+    const gm = n => MENU.find(m => m.t === n);
+    const act = n => { const m = gm(n); return m && (m.h ? m.h === here : inGroup(m)); };
+    const it = (ic, t, a, extra) => `<${a ? 'a href="' + a + '"' : 'button type="button"'} class="bi${extra || ''}"${extra && extra.indexOf('on') > -1 ? ' aria-current="page"' : ''} data-t="${t}"><i>${ic}</i><span>${t}</span></${a ? 'a' : 'button'}>`;
+    bn.innerHTML = it('🌱', 'Mula', 'mula.html', here === 'mula.html' ? ' on' : '') + it('📘', 'Belajar', '', act('Belajar') ? ' on' : '') + it('🧰', 'Katalog', '', act('Katalog') ? ' on' : '') + it('🧩', 'Templat', 'templat.html', here === 'templat.html' ? ' on' : '') + it('🔍', 'Cari', '');
+    const sh = document.createElement('div'); sh.className = 'bsheet'; sh.innerHTML = '<div class="bs-b"></div><div class="bs-p" role="dialog" aria-modal="true"><div class="bs-h"><b></b><button type="button" class="bs-x" aria-label="Tutup">✕</button></div><div class="bs-c"></div></div>';
+    document.body.append(bn, sh);
+    const close = () => { sh.classList.remove('open'); bn.querySelectorAll('.bi.sel').forEach(b => b.classList.remove('sel')); document.documentElement.classList.remove('bs-lock'); };
+    const open = (name, btn) => {
+      const m = gm(name); sh.querySelector('.bs-h b').textContent = name;
+      sh.querySelector('.bs-c').innerHTML = m.g.map(([n, items]) => `<h6>${n}</h6><div class="bs-g">${items.map(x => lk(x, 'mi')).join('')}</div>`).join('');
+      bn.querySelectorAll('.bi.sel').forEach(b => b.classList.remove('sel')); btn.classList.add('sel');
+      sh.classList.add('open'); document.documentElement.classList.add('bs-lock'); sh.querySelector('.bs-c').scrollTop = 0;
+    };
+    bn.addEventListener('click', e => {
+      const b = e.target.closest('.bi'); if (!b) return; const t = b.dataset.t;
+      if (t === 'Belajar' || t === 'Katalog') { e.preventDefault(); b.classList.contains('sel') ? close() : open(t, b); }
+      else if (t === 'Cari') { close(); window.openSearch && window.openSearch(); }
+      else close();
+    });
+    sh.addEventListener('click', e => { if (e.target.closest('.bs-b,.bs-x') || e.target.closest('a')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    /* sembunyi bila skrol ke bawah jauh, muncul bila skrol ke atas */
+    let ly = scrollY; addEventListener('scroll', () => { const y = scrollY; if (sh.classList.contains('open')) return; bn.classList.toggle('hide', y > ly + 6 && y > 300); if (y < ly - 4 || y < 300) bn.classList.remove('hide'); ly = y; }, { passive: true });
+  })();
   window.openSearch = () => { window.__openSearchPending = true; const sc = document.createElement('script'); sc.src = 'js/search.js'; document.body.appendChild(sc); };
   /* buka / tutup dropdown (klik, bukan hover, supaya berfungsi di telefon) */
   const closeAll = () => { nav.querySelectorAll('.tdd.open').forEach(d => { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); }); nav.classList.remove('mopen'); nav.querySelector('.mbtn').setAttribute('aria-expanded', 'false'); };
@@ -71,7 +100,7 @@
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
 
   /* ===== Navigasi topik: seterusnya / kembali ke Mula ===== */
-  const LALUAN = [['belajar-anim.html','Belajar melalui animasi'],['belajar.html','Belajar web dari asas'],['belajar-html-css.html','HTML & CSS'],['belajar-js.html','JavaScript'],['belajar-python.html','Python'],['belajar-bahasa.html','Bahasa pengaturcaraan'],['belajar-c.html','C, C++ & C#'],['makmal-kod.html','Makmal Kod'],['belajar-uiux.html','UI/UX dengan mendalam'],['belajar-bar.html','Jenis-jenis bar'],['belajar-api.html','API praktikal'],['belajar-sql.html','Pangkalan data & SQL'],['belajar-seo.html','SEO & pemasaran SME'],['belajar-bisnes.html','Perniagaan asas'],['belajar-iot.html','IoT & web'],['belajar-git.html','Git & GitHub'],['belajar-terminal.html','Terminal asas'],['belajar-keselamatan.html','Keselamatan web'],['belajar-hosting.html','Hosting & deploy'],['belajar-aksesibiliti.html','Aksesibiliti'],['belajar-algoritma.html','Logik & algoritma'],['belajar-framework.html','Framework & pustaka'],['belajar-ai.html','AI untuk pemula'],['rujukan-css.html','Rujukan CSS'],['rujukan-js.html','Rujukan JavaScript'],['rujukan-python-php.html','Python & PHP dalam web'],['rujukan-game.html','Kod game & web'],['efek-ui.html','Komponen UI'],['idea-projek.html','Idea projek'],['kamus.html','Kamus istilah'],['sumber-percuma.html','Sumber belajar percuma'],['templat.html','Templat siap guna']];
+  const LALUAN = [['belajar-anim.html','Belajar melalui animasi'],['belajar.html','Belajar web dari asas'],['belajar-html-css.html','HTML & CSS'],['belajar-js.html','JavaScript'],['belajar-python.html','Python'],['belajar-bahasa.html','Bahasa pengaturcaraan'],['belajar-c.html','C, C++ & C#'],['makmal-kod.html','Makmal Kod'],['belajar-uiux.html','UI/UX dengan mendalam'],['belajar-bar.html','Jenis-jenis bar'],['belajar-api.html','API praktikal'],['belajar-sql.html','Pangkalan data & SQL'],['belajar-seo.html','SEO & pemasaran SME'],['belajar-bisnes.html','Perniagaan asas'],['belajar-iot.html','IoT & web'],['belajar-git.html','Git & GitHub'],['belajar-terminal.html','Terminal asas'],['belajar-keselamatan.html','Keselamatan web'],['belajar-hosting.html','Hosting & deploy'],['belajar-aksesibiliti.html','Aksesibiliti'],['belajar-algoritma.html','Logik & algoritma'],['belajar-framework.html','Framework & pustaka'],['belajar-ai.html','AI untuk pemula'],['rujukan-css.html','Rujukan CSS'],['rujukan-js.html','Rujukan JavaScript'],['rujukan-python-php.html','Python & PHP dalam web'],['rujukan-game.html','Kod game & web'],['fungsi-html.html','Tag & atribut HTML'],['fungsi-css.html','Sifat CSS'],['fungsi-python.html','Fungsi Python'],['fungsi-js.html','Fungsi JavaScript'],['fungsi-php.html','Fungsi PHP'],['belajar-ralat.html','Belajar ralat'],['kamus-ralat.html','Kamus ralat'],['ralat-http.html','Ralat HTTP & 500'],['belajar-ralat-logik.html','Ralat logik'],['efek-ui.html','Komponen UI'],['idea-projek.html','Idea projek'],['kamus.html','Kamus istilah'],['sumber-percuma.html','Sumber belajar percuma'],['templat.html','Templat siap guna']];
   const idx = LALUAN.findIndex(x => x[0] === here);
   if (idx > -1) {
     const nx = LALUAN[idx + 1], f = document.createElement('div');

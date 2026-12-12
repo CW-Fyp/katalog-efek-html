@@ -4,7 +4,7 @@ Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://cw-fyp.g
 
 | Page | Isi |
 |---|---|
-| `efek.html` | 184 efek & animasi dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori |
+| `efek.html` | 224 efek & animasi dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori |
 | `reka-bentuk.html` | 20 gaya reka bentuk, 16 palet warna, 11 pasangan font, 12 corak susun atur |
 | `teknologi.html` | 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…) + perbandingan + stack disyorkan |
 | `makmal-3d.html` | Makmal 3D & Shader: 83 demo (48 shader GLSL + 35 canvas JS), enjin satu kanvas WebGL (`js/makmal.js`, data `js/makmal-data.js`) |
@@ -97,3 +97,7 @@ Salin satu blok `<article class="fx">` dalam kategori yang sesuai dan ubah atrib
 | `data-new` | Letak `1` jika ciri baru |
 
 Label, kiraan dan senarai kategori dijana sendiri oleh `js/main.js`.
+
+## Belajar vs Katalog (v9.13)
+- **Belajar**: fungsi Python/JS/PHP/HTML/CSS, rujukan, ralat (belajar-ralat, kamus-ralat, ralat-http, belajar-ralat-logik), bahasa, alat, reka bentuk.
+- **Katalog**: efek (224), pustaka, makmal 3D, reka bentuk, komponen UI, idea projek (83), idea paparan ralat, templat.

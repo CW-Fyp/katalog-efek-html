@@ -1,0 +1,4 @@
+(function(){var q=document.getElementById('rfq'),cs=[].slice.call(document.querySelectorAll('.rf-bar .chips button')),cards=[].slice.call(document.querySelectorAll('.rc')),n=document.getElementById('rfn'),none=document.querySelector('.rf-none'),cat='';
+function ap(){var t=(q.value||'').toLowerCase().trim(),c=0;cards.forEach(function(x){var ok=(!cat||x.dataset.c===cat)&&(!t||x.textContent.toLowerCase().indexOf(t)>-1);x.style.display=ok?'':'none';if(ok)c++});n.textContent=c+' / '+cards.length;none.style.display=c?'none':'block'}
+q.addEventListener('input',ap);cs.forEach(function(b){b.addEventListener('click',function(){cs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');cat=b.dataset.c;ap()})});ap();
+if(location.hash.length>1){var m=document.getElementById(location.hash.slice(1));if(m)m.scrollIntoView()}})();

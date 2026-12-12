@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fungsi Python dengan output sebenar — Katalog Web</title>
+<meta name="description" content="Rujukan fungsi Python: print, len, range, sorted, f-string, list, dict, fail, json, datetime, try except dan banyak lagi, dengan hasil sebenar.">
+<meta property="og:type" content="website"><meta property="og:title" content="Fungsi Python dengan output sebenar — Katalog Web"><meta property="og:description" content="Rujukan fungsi Python: print, len, range, sorted, f-string, list, dict, fail, json, datetime, try except dan banyak lagi, dengan hasil sebenar."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css"><link rel="stylesheet" href="css/ref.css">
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/fungsi-python.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/fungsi-python.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rujukan fungsi, komponen UI dan idea projek"><meta name="twitter:title" content="Fungsi Python dengan output sebenar — Katalog Web"><meta name="twitter:description" content="Rujukan fungsi Python: print, len, range, sorted, f-string, list, dict, fail, json, datetime, try except dan banyak lagi, dengan hasil sebenar."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Fungsi Python dengan output sebenar — Katalog Web", "description": "Rujukan fungsi Python: print, len, range, sorted, f-string, list, dict, fail, json, datetime, try except dan banyak lagi, dengan hasil sebenar.", "url": "https://cw-fyp.github.io/katalog-efek-html/fungsi-python.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Fungsi Python 🐍</h1><p>Apa fungsinya, contoh kod, dan kesan (output sebenar yang dijalankan dengan Python 3.13).</p></header></div>
+<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Cara guna halaman ini</a><a class="chip" href="#s-2">Senarai (57 entri)</a><a class="chip" href="#s-3">Kuiz</a></div></div>
+<div class="wrap bl">
+<section class="sec" id="s-1"><h2><span class="n">1</span>Cara guna halaman ini</h2><p class="lead">Setiap kad ada nama, penerangan, kod dan hasil sebenar.</p><p>Semua kod di sini <b>telah dijalankan</b> dan hasilnya disalin tepat. Salin kod ke komputer anda dan cuba ubah sedikit-sedikit untuk lihat kesannya.</p><div class="tip">Belajar paling cepat: ubah satu nilai, jalankan semula, bandingkan hasil.</div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Senarai (57 entri)</h2><p class="lead">Cari, tapis ikut kumpulan, dan baca setiap kad.</p><div class="rf-bar"><input id="rfq" type="search" placeholder="Cari fungsi cth sorted, json…" aria-label="Cari"><div class="chips"><button class="on" data-c="">Semua</button><button data-c="Asas">Asas</button><button data-c="Dict">Dict</button><button data-c="Fail">Fail</button><button data-c="Fungsi">Fungsi</button><button data-c="Kelas">Kelas</button><button data-c="Lanjutan">Lanjutan</button><button data-c="List">List</button><button data-c="Modul">Modul</button><button data-c="Ralat">Ralat</button><button data-c="Set">Set</button><button data-c="String">String</button></div><span class="rf-n" id="rfn"></span></div><div class="rf-list"><article class="rc" data-c="Asas"><h4><code>print()</code><span class="rt">Asas</span></h4><p>Paparkan nilai ke skrin. Fungsi pertama yang semua orang belajar.</p><pre class="cd">print(&quot;Hai&quot;, &quot;Aina&quot;, 12)
+print(&quot;a&quot;, &quot;b&quot;, sep=&quot;-&quot;)
+print(&quot;tanpa baris baru&quot;, end=&quot;!&quot;)</pre><div class="rk">Kesan / hasil</div><pre class="ro">Hai Aina 12
+a-b
+tanpa baris baru!</pre><p class="rm">💡 sep tukar pemisah, end tukar hujung baris.</p></article><article class="rc" data-c="Asas"><h4><code>input()</code><span class="rt">Asas</span></h4><p>Baca teks yang ditaip pengguna. Sentiasa pulang string.</p><pre class="cd">nama = &quot;Aina&quot;  # biasanya: input(&quot;Nama? &quot;)
+print(type(nama))</pre><div class="rk">Kesan / hasil</div><pre class="ro">&lt;class &#x27;str&#x27;&gt;</pre><p class="rm">💡 Tukar ke nombor dengan int() atau float().</p></article><article class="rc" data-c="Asas"><h4><code>type()</code><span class="rt">Asas</span></h4><p>Beritahu jenis data sesuatu nilai.</p><pre class="cd">print(type(5), type(5.0), type(&quot;a&quot;), type([1]), type({&quot;a&quot;:1}), type(True))</pre><div class="rk">Kesan / hasil</div><pre class="ro">&lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt; &lt;class &#x27;str&#x27;&gt; &lt;class &#x27;list&#x27;&gt; &lt;class &#x27;dict&#x27;&gt; &lt;class &#x27;bool&#x27;&gt;</pre></article><article class="rc" data-c="Asas"><h4><code>len()</code><span class="rt">Asas</span></h4><p>Bilangan item dalam string, list, dict, tuple.</p><pre class="cd">print(len(&quot;durian&quot;), len([1,2,3]), len({&quot;a&quot;:1,&quot;b&quot;:2}))</pre><div class="rk">Kesan / hasil</div><pre class="ro">6 3 2</pre></article><article class="rc" data-c="Asas"><h4><code>int() / float() / str()</code><span class="rt">Asas</span></h4><p>Tukar jenis data. Gagal dengan ValueError jika tidak sah.</p><pre class="cd">print(int(&quot;42&quot;) + 1)
+print(float(&quot;3.5&quot;) * 2)
+print(str(7) + &quot; buah&quot;)
+print(int(9.99))</pre><div class="rk">Kesan / hasil</div><pre class="ro">43
+7.0
+7 buah
+9</pre><p class="rm">💡 int(9.99) memotong ke 9, bukan membundar.</p></article><article class="rc" data-c="Asas"><h4><code>range()</code><span class="rt">Asas</span></h4><p>Jana urutan nombor untuk gelung.</p><pre class="cd">print(list(range(5)))
+print(list(range(2, 10, 3)))
+print(list(range(5, 0, -2)))</pre><div class="rk">Kesan / hasil</div><pre class="ro">[0, 1, 2, 3, 4]
+[2, 5, 8]
+[5, 3, 1]</pre><p class="rm">💡 range(a, b) tidak termasuk b.</p></article><article class="rc" data-c="Asas"><h4><code>round()</code><span class="rt">Asas</span></h4><p>Bundarkan nombor.</p><pre class="cd">print(round(3.14159, 2))
+print(round(2.5), round(3.5))
+print(round(1234, -2))</pre><div class="rk">Kesan / hasil</div><pre class="ro">3.14
+2 4
+1200</pre><p class="rm">💡 Python membundar ke genap terdekat: 2.5 jadi 2 (banker rounding).</p></article><article class="rc" data-c="Asas"><h4><code>abs() / min() / max() / sum()</code><span class="rt">Asas</span></h4><p>Nilai mutlak, terkecil, terbesar dan jumlah.</p><pre class="cd">h = [12, 5, 30, 8]
+print(abs(-7), min(h), max(h), sum(h))</pre><div class="rk">Kesan / hasil</div><pre class="ro">7 5 30 55</pre></article><article class="rc" data-c="Asas"><h4><code>sorted()</code><span class="rt">Asas</span></h4><p>Pulangkan senarai baharu yang telah disusun. Asal tidak berubah.</p><pre class="cd">n = [3, 1, 2]
+print(sorted(n))
+print(sorted(n, reverse=True))
+print(sorted([&quot;pisang&quot;,&quot;apel&quot;,&quot;durian&quot;], key=len))
+print(n)</pre><div class="rk">Kesan / hasil</div><pre class="ro">[1, 2, 3]
+[3, 2, 1]
+[&#x27;apel&#x27;, &#x27;pisang&#x27;, &#x27;durian&#x27;]
+[3, 1, 2]</pre></article><article class="rc" data-c="Asas"><h4><code>enumerate()</code><span class="rt">Asas</span></h4><p>Dapatkan indeks sekali dengan nilai semasa gelung.</p><pre class="cd">for i, b in enumerate([&quot;epal&quot;,&quot;durian&quot;], start=1):
+    print(i, b)</pre><div class="rk">Kesan / hasil</div><pre class="ro">1 epal
+2 durian</pre></article><article class="rc" data-c="Asas"><h4><code>zip()</code><span class="rt">Asas</span></h4><p>Gabung beberapa senarai pasangan demi pasangan.</p><pre class="cd">nama = [&quot;Aina&quot;,&quot;Budi&quot;]
+umur = [12, 13]
+print(list(zip(nama, umur)))
+print(dict(zip(nama, umur)))</pre><div class="rk">Kesan / hasil</div><pre class="ro">[(&#x27;Aina&#x27;, 12), (&#x27;Budi&#x27;, 13)]
+{&#x27;Aina&#x27;: 12, &#x27;Budi&#x27;: 13}</pre></article><article class="rc" data-c="Asas"><h4><code>any() / all()</code><span class="rt">Asas</span></h4><p>Adakah mana-mana / semua benar?</p><pre class="cd">print(any([0, 0, 1]), all([1, 1, 0]), all([]))</pre><div class="rk">Kesan / hasil</div><pre class="ro">True False True</pre></article><article class="rc" data-c="Asas"><h4><code>isinstance()</code><span class="rt">Asas</span></h4><p>Semak sama ada nilai dari jenis tertentu.</p><pre class="cd">print(isinstance(5, int), isinstance(&quot;5&quot;, int), isinstance(5, (int, float)))</pre><div class="rk">Kesan / hasil</div><pre class="ro">True False True</pre></article><article class="rc" data-c="Asas"><h4><code>help() / dir()</code><span class="rt">Asas</span></h4><p>Cari apa yang boleh dilakukan objek.</p><pre class="cd">print([m for m in dir(&quot;a&quot;) if not m.startswith(&quot;_&quot;)][:8])</pre><div class="rk">Kesan / hasil</div><pre class="ro">[&#x27;capitalize&#x27;, &#x27;casefold&#x27;, &#x27;center&#x27;, &#x27;count&#x27;, &#x27;encode&#x27;, &#x27;endswith&#x27;, &#x27;expandtabs&#x27;, &#x27;find&#x27;]</pre><p class="rm">💡 Dalam terminal, help(str) buka dokumentasi.</p></article><article class="rc" data-c="String"><h4><code>upper() / lower() / title()</code><span class="rt">String</span></h4><p>Tukar huruf besar/kecil.</p><pre class="cd">s = &quot;nasi lemak&quot;
+print(s.upper(), s.title(), &quot;ABC&quot;.lower())</pre><div class="rk">Kesan / hasil</div><pre class="ro">NASI LEMAK Nasi Lemak abc</pre></article><article class="rc" data-c="String"><h4><code>strip()</code><span class="rt">String</span></h4><p>Buang ruang kosong di hujung kiri dan kanan.</p><pre class="cd">print(repr(&quot;  hai  &quot;.strip()), repr(&quot;xxhaixx&quot;.strip(&quot;x&quot;)))</pre><div class="rk">Kesan / hasil</div><pre class="ro">&#x27;hai&#x27; &#x27;hai&#x27;</pre><p class="rm">💡 Berguna membersihkan input pengguna.</p></article><article class="rc" data-c="String"><h4><code>split() / join()</code><span class="rt">String</span></h4><p>Pecah string jadi senarai dan sebaliknya.</p><pre class="cd">print(&quot;a,b,c&quot;.split(&quot;,&quot;))
+print(&quot;-&quot;.join([&quot;2026&quot;,&quot;12&quot;,&quot;12&quot;]))</pre><div class="rk">Kesan / hasil</div><pre class="ro">[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]
+2026-12-12</pre></article><article class="rc" data-c="String"><h4><code>replace()</code><span class="rt">String</span></h4><p>Ganti sebahagian teks.</p><pre class="cd">print(&quot;saya suka kopi&quot;.replace(&quot;kopi&quot;, &quot;teh&quot;))</pre><div class="rk">Kesan / hasil</div><pre class="ro">saya suka teh</pre><p class="rm">💡 Pulangkan string baharu; string tidak boleh diubah (immutable).</p></article><article class="rc" data-c="String"><h4><code>find() / in / startswith()</code><span class="rt">String</span></h4><p>Cari dalam string.</p><pre class="cd">s = &quot;belajar python&quot;
+print(s.find(&quot;python&quot;), s.find(&quot;java&quot;))
+print(&quot;lajar&quot; in s)
+print(s.startswith(&quot;bel&quot;), s.endswith(&quot;on&quot;))</pre><div class="rk">Kesan / hasil</div><pre class="ro">8 -1
+True
+True True</pre><p class="rm">💡 find pulang -1 jika tidak jumpa.</p></article><article class="rc" data-c="String"><h4><code>f-string</code><span class="rt">String</span></h4><p>Selit pemboleh ubah dan ungkapan dalam teks.</p><pre class="cd">nama, harga = &quot;Aina&quot;, 3.5
+print(f&quot;{nama} beli nasi lemak RM{harga:.2f}&quot;)
+print(f&quot;{1234567:,}&quot;)
+print(f&quot;{0.256:.1%}&quot;)</pre><div class="rk">Kesan / hasil</div><pre class="ro">Aina beli nasi lemak RM3.50
+1,234,567
+25.6%</pre><p class="rm">💡 Cara format paling moden dan mudah dibaca.</p></article><article class="rc" data-c="String"><h4><code>format() (cara lama)</code><span class="rt">String</span></h4><p>Selit nilai dengan {} dan format().</p><pre class="cd">print(&quot;{} ada {} buah&quot;.format(&quot;Aina&quot;, 3))</pre><div class="rk">Kesan / hasil</div><pre class="ro">Aina ada 3 buah</pre></article><article class="rc" data-c="String"><h4><code>slicing [a:b]</code><span class="rt">String</span></h4><p>Ambil sebahagian string atau senarai.</p><pre class="cd">s = &quot;Malaysia&quot;
+print(s[0], s[-1], s[0:3], s[3:], s[::-1])</pre><div class="rk">Kesan / hasil</div><pre class="ro">M a Mal aysia aisyalaM</pre><p class="rm">💡 Indeks bermula dari 0. [::-1] terbalikkan.</p></article><article class="rc" data-c="List"><h4><code>append() / extend() / insert()</code><span class="rt">List</span></h4><p>Tambah item ke senarai.</p><pre class="cd">l = [1, 2]
+l.append(3)
+l.extend([4, 5])
+l.insert(0, 0)
+print(l)</pre><div class="rk">Kesan / hasil</div><pre class="ro">[0, 1, 2, 3, 4, 5]</pre></article><article class="rc" data-c="List"><h4><code>remove() / pop() / del</code><span class="rt">List</span></h4><p>Buang item.</p><pre class="cd">l = [10, 20, 30, 20]
+l.remove(20)
+print(l)
+print(l.pop(), l)
+del l[0]
+print(l)</pre><div class="rk">Kesan / hasil</div><pre class="ro">[10, 30, 20]
+20 [10, 30]
+[30]</pre><p class="rm">💡 remove buang kali pertama sahaja; pop buang ikut indeks.</p></article><article class="rc" data-c="List"><h4><code>sort() vs sorted()</code><span class="rt">List</span></h4><p>sort() ubah senarai asal dan pulang None. sorted() pulang salinan.</p><pre class="cd">a = [3, 1, 2]
+r = a.sort()
+print(a, r)</pre><div class="rk">Kesan / hasil</div><pre class="ro">[1, 2, 3] None</pre><p class="rm">💡  Ralat biasa: a = a.sort() menjadikan a = None.</p></article><article class="rc" data-c="List"><h4><code>list comprehension</code><span class="rt">List</span></h4><p>Bina senarai baharu dalam satu baris.</p><pre class="cd">print([x*x for x in range(6)])
+print([x for x in range(10) if x % 2 == 0])
+print([n.upper() for n in [&quot;a&quot;,&quot;b&quot;]])</pre><div class="rk">Kesan / hasil</div><pre class="ro">[0, 1, 4, 9, 16, 25]
+[0, 2, 4, 6, 8]
+[&#x27;A&#x27;, &#x27;B&#x27;]</pre><p class="rm">💡 Ringkas dan laju. Elak jika terlalu rumit.</p></article><article class="rc" data-c="List"><h4><code>count() / index()</code><span class="rt">List</span></h4><p>Kira dan cari kedudukan.</p><pre class="cd">l = [&quot;a&quot;,&quot;b&quot;,&quot;a&quot;]
+print(l.count(&quot;a&quot;), l.index(&quot;b&quot;))</pre><div class="rk">Kesan / hasil</div><pre class="ro">2 1</pre></article><article class="rc" data-c="List"><h4><code>map() / filter()</code><span class="rt">List</span></h4><p>Terapkan fungsi pada setiap item / tapis item.</p><pre class="cd">n = [1, 2, 3, 4]
+print(list(map(lambda x: x*10, n)))
+print(list(filter(lambda x: x &gt; 2, n)))</pre><div class="rk">Kesan / hasil</div><pre class="ro">[10, 20, 30, 40]
+[3, 4]</pre></article><article class="rc" data-c="Dict"><h4><code>get() / keys() / values() / items()</code><span class="rt">Dict</span></h4><p>Baca kamus dengan selamat.</p><pre class="cd">d = {&quot;nama&quot;: &quot;Aina&quot;, &quot;umur&quot;: 12}
+print(d[&quot;nama&quot;], d.get(&quot;kelas&quot;, &quot;tiada&quot;))
+print(list(d.keys()), list(d.values()))
+for k, v in d.items():
+    print(k, &quot;=&quot;, v)</pre><div class="rk">Kesan / hasil</div><pre class="ro">Aina tiada
+[&#x27;nama&#x27;, &#x27;umur&#x27;] [&#x27;Aina&#x27;, 12]
+nama = Aina
+umur = 12</pre><p class="rm">💡 get() tidak melempar KeyError jika kunci tiada.</p></article><article class="rc" data-c="Dict"><h4><code>update() / setdefault() / pop()</code><span class="rt">Dict</span></h4><p>Ubah kamus.</p><pre class="cd">d = {&quot;a&quot;: 1}
+d.update({&quot;b&quot;: 2})
+d.setdefault(&quot;c&quot;, 3)
+print(d, d.pop(&quot;a&quot;), d)</pre><div class="rk">Kesan / hasil</div><pre class="ro">{&#x27;b&#x27;: 2, &#x27;c&#x27;: 3} 1 {&#x27;b&#x27;: 2, &#x27;c&#x27;: 3}</pre></article><article class="rc" data-c="Dict"><h4><code>dict comprehension</code><span class="rt">Dict</span></h4><p>Bina kamus dalam satu baris.</p><pre class="cd">print({n: len(n) for n in [&quot;epal&quot;,&quot;durian&quot;]})</pre><div class="rk">Kesan / hasil</div><pre class="ro">{&#x27;epal&#x27;: 4, &#x27;durian&#x27;: 6}</pre></article><article class="rc" data-c="Set"><h4><code>set</code><span class="rt">Set</span></h4><p>Koleksi tanpa pendua; pantas untuk semak keahlian.</p><pre class="cd">a = {1, 2, 3}
+b = {3, 4}
+print(a | b, a &amp; b, a - b)
+print(set([1,1,2,2,3]))</pre><div class="rk">Kesan / hasil</div><pre class="ro">{1, 2, 3, 4} {3} {1, 2}
+{1, 2, 3}</pre></article><article class="rc" data-c="Fail"><h4><code>open() / with</code><span class="rt">Fail</span></h4><p>Baca dan tulis fail. with menutup fail secara automatik.</p><pre class="cd">with open(&quot;nota.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;baris 1\nbaris 2\n&quot;)
+with open(&quot;nota.txt&quot;, encoding=&quot;utf-8&quot;) as f:
+    print(f.read())</pre><div class="rk">Kesan / hasil</div><pre class="ro">baris 1
+baris 2</pre><p class="rm">💡 Sentiasa nyatakan encoding=&quot;utf-8&quot;.</p></article><article class="rc" data-c="Fail"><h4><code>os / pathlib</code><span class="rt">Fail</span></h4><p>Kerja dengan laluan dan folder.</p><pre class="cd">from pathlib import Path
+p = Path(&quot;data&quot;) / &quot;laporan.csv&quot;
+print(p.name, p.suffix, p.parent)
+print(Path(&quot;nota.txt&quot;).exists())</pre><div class="rk">Kesan / hasil</div><pre class="ro">laporan.csv .csv data
+False</pre></article><article class="rc" data-c="Modul"><h4><code>json</code><span class="rt">Modul</span></h4><p>Tukar kamus ↔ teks JSON.</p><pre class="cd">import json
+t = json.dumps({&quot;nama&quot;: &quot;Aina&quot;, &quot;lulus&quot;: True}, ensure_ascii=False)
+print(t)
+print(json.loads(t)[&quot;nama&quot;])</pre><div class="rk">Kesan / hasil</div><pre class="ro">{&quot;nama&quot;: &quot;Aina&quot;, &quot;lulus&quot;: true}
+Aina</pre></article><article class="rc" data-c="Modul"><h4><code>datetime</code><span class="rt">Modul</span></h4><p>Tarikh dan masa.</p><pre class="cd">from datetime import date, datetime, timedelta
+d = date(2026, 12, 12)
+print(d.strftime(&quot;%d/%m/%Y&quot;), d.weekday())
+print(d + timedelta(days=30))
+print((date(2027,1,1) - d).days)</pre><div class="rk">Kesan / hasil</div><pre class="ro">12/12/2026 5
+2027-01-11
+20</pre><p class="rm">💡 weekday(): Isnin = 0.</p></article><article class="rc" data-c="Modul"><h4><code>random</code><span class="rt">Modul</span></h4><p>Nombor dan pilihan rawak.</p><pre class="cd">import random
+random.seed(1)
+print(random.randint(1, 6), random.choice([&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]))
+l=[1,2,3];random.shuffle(l);print(l)</pre><div class="rk">Kesan / hasil</div><pre class="ro">2 c
+[3, 2, 1]</pre><p class="rm">💡 seed membuat hasil boleh diulang (untuk ujian).</p></article><article class="rc" data-c="Modul"><h4><code>math</code><span class="rt">Modul</span></h4><p>Fungsi matematik.</p><pre class="cd">import math
+print(math.sqrt(16), math.ceil(2.1), math.floor(2.9), math.pi)
+print(math.isclose(0.1+0.2, 0.3))</pre><div class="rk">Kesan / hasil</div><pre class="ro">4.0 3 2 3.141592653589793
+True</pre></article><article class="rc" data-c="Modul"><h4><code>collections.Counter</code><span class="rt">Modul</span></h4><p>Kira kekerapan.</p><pre class="cd">from collections import Counter
+print(Counter(&quot;durian&quot;).most_common(2))</pre><div class="rk">Kesan / hasil</div><pre class="ro">[(&#x27;d&#x27;, 1), (&#x27;u&#x27;, 1)]</pre></article><article class="rc" data-c="Modul"><h4><code>re (regex)</code><span class="rt">Modul</span></h4><p>Cari corak dalam teks.</p><pre class="cd">import re
+print(re.findall(r&quot;\d+&quot;, &quot;ada 12 epal dan 7 oren&quot;))
+print(bool(re.match(r&quot;^\w+@\w+\.com$&quot;, &quot;a@b.com&quot;)))</pre><div class="rk">Kesan / hasil</div><pre class="ro">[&#x27;12&#x27;, &#x27;7&#x27;]
+True</pre></article><article class="rc" data-c="Modul"><h4><code>csv</code><span class="rt">Modul</span></h4><p>Baca/tulis fail CSV.</p><pre class="cd">import csv, io
+d = io.StringIO(&quot;nama,umur\nAina,12\nBudi,13&quot;)
+for r in csv.DictReader(d):
+    print(r[&quot;nama&quot;], r[&quot;umur&quot;])</pre><div class="rk">Kesan / hasil</div><pre class="ro">Aina 12
+Budi 13</pre></article><article class="rc" data-c="Modul"><h4><code>sqlite3</code><span class="rt">Modul</span></h4><p>Pangkalan data kecil tanpa pelayan.</p><pre class="cd">import sqlite3
+c = sqlite3.connect(&quot;:memory:&quot;)
+c.execute(&quot;create table a(n text, u int)&quot;)
+c.executemany(&quot;insert into a values(?,?)&quot;, [(&quot;Aina&quot;,12),(&quot;Budi&quot;,13)])
+print(c.execute(&quot;select n from a where u&gt;12&quot;).fetchall())</pre><div class="rk">Kesan / hasil</div><pre class="ro">[(&#x27;Budi&#x27;,)]</pre><p class="rm">💡 Guna ? (parameter) supaya selamat daripada SQL injection.</p></article><article class="rc" data-c="Modul"><h4><code>sys / argv</code><span class="rt">Modul</span></h4><p>Argumen program dan versi.</p><pre class="cd">import sys
+print(sys.version_info[:2] &gt;= (3, 8))
+print(len(sys.argv))</pre><div class="rk">Kesan / hasil</div><pre class="ro">True
+1</pre></article><article class="rc" data-c="Fungsi"><h4><code>def / return</code><span class="rt">Fungsi</span></h4><p>Bungkus kod supaya boleh dipanggil berulang.</p><pre class="cd">def luas(p, l=1):
+    return p * l
+print(luas(3, 4), luas(5))</pre><div class="rk">Kesan / hasil</div><pre class="ro">12 5</pre><p class="rm">💡 Nilai lalai l=1 dipakai jika tidak diberi.</p></article><article class="rc" data-c="Fungsi"><h4><code>*args / **kwargs</code><span class="rt">Fungsi</span></h4><p>Terima bilangan argumen yang tidak tetap.</p><pre class="cd">def jumlah(*n, **opt):
+    return sum(n), opt
+print(jumlah(1, 2, 3, mata=&quot;RM&quot;))</pre><div class="rk">Kesan / hasil</div><pre class="ro">(6, {&#x27;mata&#x27;: &#x27;RM&#x27;})</pre></article><article class="rc" data-c="Fungsi"><h4><code>lambda</code><span class="rt">Fungsi</span></h4><p>Fungsi kecil tanpa nama.</p><pre class="cd">kuasa = lambda x: x ** 2
+print(kuasa(7))
+print(sorted([&quot;bb&quot;,&quot;a&quot;,&quot;ccc&quot;], key=lambda s: -len(s)))</pre><div class="rk">Kesan / hasil</div><pre class="ro">49
+[&#x27;ccc&#x27;, &#x27;bb&#x27;, &#x27;a&#x27;]</pre></article><article class="rc" data-c="Fungsi"><h4><code>Perangkap: argumen lalai boleh ubah</code><span class="rt">Fungsi</span></h4><p>Senarai lalai dikongsi antara panggilan.</p><pre class="cd">def tambah(x, l=[]):
+    l.append(x)
+    return l
+print(tambah(1))
+print(tambah(2))</pre><div class="rk">Kesan / hasil</div><pre class="ro">[1]
+[1, 2]</pre><p class="rm">💡 Betulkan: l=None kemudian if l is None: l = [].</p></article><article class="rc" data-c="Kelas"><h4><code>class</code><span class="rt">Kelas</span></h4><p>Bungkus data + fungsi menjadi objek.</p><pre class="cd">class Haiwan:
+    def __init__(self, nama):
+        self.nama = nama
+    def bunyi(self):
+        return self.nama + &quot; berbunyi&quot;
+print(Haiwan(&quot;Kucing&quot;).bunyi())</pre><div class="rk">Kesan / hasil</div><pre class="ro">Kucing berbunyi</pre></article><article class="rc" data-c="Kelas"><h4><code>Warisan</code><span class="rt">Kelas</span></h4><p>Kelas anak mewarisi kelas induk.</p><pre class="cd">class A:
+    def hai(self): return &quot;A&quot;
+class B(A):
+    def hai(self): return super().hai() + &quot;+B&quot;
+print(B().hai())</pre><div class="rk">Kesan / hasil</div><pre class="ro">A+B</pre></article><article class="rc" data-c="Ralat"><h4><code>try / except</code><span class="rt">Ralat</span></h4><p>Tangkap ralat supaya program tidak terhenti.</p><pre class="cd">try:
+    x = int(&quot;abc&quot;)
+except ValueError as e:
+    print(&quot;Tangkap:&quot;, e)
+else:
+    print(&quot;tiada ralat&quot;)
+finally:
+    print(&quot;selesai&quot;)</pre><div class="rk">Kesan / hasil</div><pre class="ro">Tangkap: invalid literal for int() with base 10: &#x27;abc&#x27;
+selesai</pre><p class="rm">💡 Lihat halaman Kamus Ralat untuk semua jenis ralat.</p></article><article class="rc" data-c="Ralat"><h4><code>raise</code><span class="rt">Ralat</span></h4><p>Lemparkan ralat sendiri.</p><pre class="cd">def umur(x):
+    if x &lt; 0:
+        raise ValueError(&quot;umur tak boleh negatif&quot;)
+    return x
+try:
+    umur(-1)
+except ValueError as e:
+    print(e)</pre><div class="rk">Kesan / hasil</div><pre class="ro">umur tak boleh negatif</pre></article><article class="rc" data-c="Lanjutan"><h4><code>generator / yield</code><span class="rt">Lanjutan</span></h4><p>Hasilkan nilai satu demi satu tanpa simpan semua dalam memori.</p><pre class="cd">def kira(n):
+    for i in range(n):
+        yield i * i
+print(list(kira(5)))
+print(sum(x for x in range(1000000)))</pre><div class="rk">Kesan / hasil</div><pre class="ro">[0, 1, 4, 9, 16]
+499999500000</pre></article><article class="rc" data-c="Lanjutan"><h4><code>Decorator</code><span class="rt">Lanjutan</span></h4><p>Tambah kelakuan pada fungsi.</p><pre class="cd">def log(f):
+    def w(*a):
+        print(&quot;panggil&quot;, f.__name__, a)
+        return f(*a)
+    return w
+@log
+def tambah(a, b): return a + b
+print(tambah(2, 3))</pre><div class="rk">Kesan / hasil</div><pre class="ro">panggil tambah (2, 3)
+5</pre></article><article class="rc" data-c="Lanjutan"><h4><code>Dataclass</code><span class="rt">Lanjutan</span></h4><p>Kelas data ringkas.</p><pre class="cd">from dataclasses import dataclass
+@dataclass
+class Produk:
+    nama: str
+    harga: float
+print(Produk(&quot;Teh&quot;, 2.5))</pre><div class="rk">Kesan / hasil</div><pre class="ro">Produk(nama=&#x27;Teh&#x27;, harga=2.5)</pre></article><article class="rc" data-c="Lanjutan"><h4><code>Tuple unpacking</code><span class="rt">Lanjutan</span></h4><p>Pecah nilai ke beberapa pemboleh ubah.</p><pre class="cd">a, b = 1, 2
+a, b = b, a
+print(a, b)
+d, *baki = [1, 2, 3, 4]
+print(d, baki)</pre><div class="rk">Kesan / hasil</div><pre class="ro">2 1
+1 [2, 3, 4]</pre></article><article class="rc" data-c="Lanjutan"><h4><code>Walrus := dan ternary</code><span class="rt">Lanjutan</span></h4><p>Ungkapan ringkas.</p><pre class="cd">n = 7
+print(&quot;ganjil&quot; if n % 2 else &quot;genap&quot;)
+if (k := len(&quot;durian&quot;)) &gt; 3:
+    print(k)</pre><div class="rk">Kesan / hasil</div><pre class="ro">ganjil
+6</pre></article><article class="rc" data-c="Lanjutan"><h4><code>Nilai kosong &amp; bandingan</code><span class="rt">Lanjutan</span></h4><p>None, 0, &quot;&quot; dan [] semuanya palsu (falsy).</p><pre class="cd">print(bool(0), bool(&quot;&quot;), bool([]), bool(None), bool(&quot;0&quot;))
+print(None is None, 0 == False)</pre><div class="rk">Kesan / hasil</div><pre class="ro">False False False False True
+True True</pre></article></div><div class="rf-none">Tiada padanan. Cuba kata kunci lain.</div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/fungsi-python.js"></script>
+</body></html>

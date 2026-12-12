@@ -559,3 +559,125 @@ dialog.dlg h3{margin-bottom:6px}dialog.dlg .btn{margin-top:12px}
 .x14 .sweep{font-size:30px;font-weight:800;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(var(--acc),var(--acc)) 0 0/0% 100% no-repeat,linear-gradient(var(--mut),var(--mut));-webkit-background-clip:text;background-clip:text;transition:background-size .6s cubic-bezier(.7,0,.3,1)}
 .x14:hover .sweep,.x14.on .sweep{background-size:100% 100%,100% 100%}
 @media (prefers-reduced-motion:reduce){.x14 .sweep{transition:none}}
+
+/* z01: Garis bawah tumbuh dari tengah (v9.13) */
+.z01 .u{font-size:22px;font-weight:700;background:linear-gradient(var(--acc),var(--acc)) center bottom/0 3px no-repeat;padding-bottom:4px;transition:background-size .35s}.z01:hover .u,.z01.on .u{background-size:100% 3px}
+
+/* z02: Teks goyang (glitch ringkas) (v9.13) */
+.z02 .gl{font-size:34px;font-weight:900;letter-spacing:2px}.z02:hover .gl,.z02.on .gl{animation:z02g .25s steps(2) infinite}@keyframes z02g{0%{text-shadow:3px 0 #f43f5e,-3px 0 #06b6d4}50%{text-shadow:-3px 1px #f43f5e,3px -1px #06b6d4;transform:translateX(1px)}100%{text-shadow:2px -1px #f43f5e,-2px 1px #06b6d4}}
+
+/* z03: Huruf melompat berturutan (v9.13) */
+.z03 .hp{font-size:30px;font-weight:800;display:flex;gap:2px}.z03 .hp i{font-style:normal;display:inline-block}.z03:hover .hp i,.z03.on .hp i{animation:z03h .6s ease-in-out infinite;animation-delay:calc(var(--i)*80ms)}@keyframes z03h{50%{transform:translateY(-14px);color:var(--acc)}}
+
+/* z04: Teks gradient bergerak (v9.13) */
+.z04 .gf{font-size:30px;font-weight:900;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,var(--acc),var(--acc3),var(--acc2),var(--acc)) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;animation:z04f 3s linear infinite}@keyframes z04f{to{background-position:-200% 0}}
+
+/* z05: Teks neon berkelip (v9.13) */
+.z05 .nn{font-size:36px;font-weight:900;color:#fff;background:#111827;padding:6px 18px;border-radius:10px;text-shadow:0 0 6px #fff,0 0 14px var(--acc),0 0 28px var(--acc);animation:z05n 2.4s infinite}@keyframes z05n{0%,18%,22%,60%,100%{opacity:1}20%,62%{opacity:.35}}
+
+/* z06: Jarak huruf mengembang (v9.13) */
+.z06 .ls{font-size:26px;font-weight:800;letter-spacing:0;transition:letter-spacing .4s}.z06:hover .ls,.z06.on .ls{letter-spacing:.3em}
+
+/* z07: Teks garis luar jadi penuh (v9.13) */
+.z07 .so{font-size:38px;font-weight:900;-webkit-text-stroke:2px var(--acc);color:transparent;transition:color .3s}.z07:hover .so,.z07.on .so{color:var(--acc)}
+
+/* z08: Penyerlah (highlight) tumbuh (v9.13) */
+.z08 .hl{font-size:26px;font-weight:800;background:linear-gradient(#fde047,#fde047) 0 85%/0% 45% no-repeat;transition:background-size .5s}.z08:hover .hl,.z08.on .hl{background-size:100% 45%}
+
+/* z09: Teks berguling (roll swap) (v9.13) */
+.z09 .ro{display:block;height:1.6em;overflow:hidden;font-size:20px}.z09 .ro b{display:block;line-height:1.6em;transition:transform .35s}.z09 .ro b+b{color:var(--acc)}.z09:hover .ro b,.z09.on .ro b{transform:translateY(-100%)}
+
+/* z10: Teks denyut jantung (v9.13) */
+.z10 .hb{font-size:44px;display:inline-block;animation:z10b 1.2s infinite}@keyframes z10b{0%,40%,100%{transform:scale(1)}15%,55%{transform:scale(1.22)}}
+
+/* z11: Butang diisi dari bawah (v9.13) */
+.z11 .fb{position:relative;overflow:hidden;border:2px solid var(--acc);background:transparent;color:var(--acc);padding:10px 20px;border-radius:10px;font-weight:700;cursor:pointer;transition:color .3s;z-index:0}.z11 .fb::before{content:"";position:absolute;inset:0;background:var(--acc);transform:translateY(101%);transition:transform .35s;z-index:-1}.z11:hover .fb,.z11.on .fb{color:#fff}.z11:hover .fb::before,.z11.on .fb::before{transform:none}
+
+/* z12: Butang kilau lalu (shine) (v9.13) */
+.z12 .sh{position:relative;overflow:hidden;border:0;background:var(--acc);color:#fff;padding:11px 26px;border-radius:10px;font-weight:700;cursor:pointer}.z12 .sh::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,#fff0,#fff8,#fff0);transform:translateX(-130%) skewX(-20deg)}.z12:hover .sh::after,.z12.on .sh::after{transform:translateX(330%) skewX(-20deg);transition:transform .7s}
+
+/* z13: Kad terangkat dengan bayang (v9.13) */
+.z13 .lf{padding:22px 30px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line);box-shadow:0 2px 6px #0001;transition:transform .3s,box-shadow .3s;font-weight:700}.z13:hover .lf,.z13.on .lf{transform:translateY(-8px);box-shadow:0 18px 30px #0003}
+
+/* z14: Anak panah menolak ke kanan (v9.13) */
+.z14 .ar{font-weight:700;font-size:20px}.z14 .ar i{display:inline-block;font-style:normal;transition:transform .25s;color:var(--acc)}.z14:hover .ar i,.z14.on .ar i{transform:translateX(8px)}
+
+/* z15: Suis togol bergerak (v9.13) */
+.z15 .tg{display:block;width:56px;height:30px;border-radius:30px;background:#cbd5e1;position:relative;transition:background .3s}.z15 .tg i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.z15.on .tg{background:var(--acc)}.z15.on .tg i{transform:translateX(26px)}
+
+/* z16: Hamburger bertukar X (v9.13) */
+.z16 .hm{display:block;width:34px;height:26px;position:relative}.z16 .hm i{position:absolute;left:0;width:100%;height:4px;border-radius:3px;background:var(--ink,#111);transition:transform .3s,opacity .2s}.z16 .hm i:nth-child(1){top:0}.z16 .hm i:nth-child(2){top:11px}.z16 .hm i:nth-child(3){top:22px}.z16:hover .hm i:nth-child(1),.z16.on .hm i:nth-child(1){transform:translateY(11px) rotate(45deg)}.z16:hover .hm i:nth-child(2),.z16.on .hm i:nth-child(2){opacity:0}.z16:hover .hm i:nth-child(3),.z16.on .hm i:nth-child(3){transform:translateY(-11px) rotate(-45deg)}
+
+/* z17: Penunjuk menu gelongsor (v9.13) */
+.z17 .mn3{position:relative;display:flex;font-weight:700}.z17 .mn3 a{padding:8px 14px;width:72px;text-align:center;cursor:pointer}.z17 .mn3 i{position:absolute;bottom:0;left:0;width:72px;height:3px;background:var(--acc);border-radius:3px;transition:transform .3s}.z17 .mn3 a:nth-child(2):hover~i{transform:translateX(100%)}.z17 .mn3 a:nth-child(3):hover~i{transform:translateX(200%)}
+
+/* z18: Tip alat (tooltip) muncul (v9.13) */
+.z18 .tp{position:relative;border:0;background:var(--acc);color:#fff;padding:9px 18px;border-radius:9px;font-weight:700;cursor:pointer}.z18 .tp::after{content:attr(data-tip);position:absolute;bottom:130%;left:50%;translate:-50% 0;background:#111827;color:#fff;font-size:12px;padding:5px 9px;border-radius:7px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}.z18:hover .tp::after,.z18.on .tp::after{opacity:1;transform:none}
+
+/* z19: Cincin kemajuan (progress ring) (v9.13) */
+.z19 .rg{stroke:var(--acc);stroke-dasharray:188.5;stroke-dashoffset:188.5;transition:stroke-dashoffset .9s cubic-bezier(.3,.7,.3,1)}.z19:hover .rg,.z19.on .rg{stroke-dashoffset:47}
+
+/* z20: Tiga titik memuat melantun (v9.13) */
+.z20 .d3{display:flex;gap:8px;align-items:flex-end;height:36px}.z20 .d3 i{width:12px;height:12px;border-radius:50%;background:var(--acc);animation:z20b 1s ease-in-out infinite}.z20 .d3 i:nth-child(2){animation-delay:.15s}.z20 .d3 i:nth-child(3){animation-delay:.3s}@keyframes z20b{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-18px)}}
+
+/* z21: Pemutar cincin (spinner) (v9.13) */
+.z21 .sp{display:block;width:40px;height:40px;border:5px solid #e2e8f0;border-top-color:var(--acc);border-radius:50%;animation:z21s .8s linear infinite}@keyframes z21s{to{transform:rotate(360deg)}}
+
+/* z22: Lencana denyut (ping) (v9.13) */
+.z22 .pg{display:block;width:16px;height:16px;position:relative}.z22 .pg i{position:absolute;inset:0;border-radius:50%;background:#ef4444}.z22 .pg::after{content:"";position:absolute;inset:0;border-radius:50%;background:#ef4444;animation:z22p 1.4s infinite}@keyframes z22p{to{transform:scale(3);opacity:0}}
+
+/* z23: Bola jatuh dan melantun (v9.13) */
+.z23 .bl{position:relative;width:60px;height:96px}.z23 .bl i{position:absolute;left:18px;top:0;width:24px;height:24px;border-radius:50%;background:var(--acc2);animation:z23b 1s infinite cubic-bezier(.45,0,.55,1) alternate}.z23 .bl b{position:absolute;left:14px;bottom:0;width:32px;height:7px;border-radius:50%;background:#0003;animation:z23s 1s infinite cubic-bezier(.45,0,.55,1) alternate}@keyframes z23b{to{transform:translateY(64px)}}@keyframes z23s{from{transform:scale(.4);opacity:.3}to{transform:scale(1);opacity:.7}}
+
+/* z24: Tangan melambai (v9.13) */
+.z24 .wv{display:inline-block;font-size:46px;transform-origin:70% 70%;animation:z24w 1.4s infinite}@keyframes z24w{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+
+/* z25: Cop (stamp) mendarat (v9.13) */
+.z25 .st{display:inline-block;font-weight:900;font-size:28px;color:#16a34a;border:4px solid #16a34a;padding:2px 14px;border-radius:8px;rotate:-8deg;opacity:.0}.z25:hover .st,.z25.on .st{animation:z25s .45s cubic-bezier(.2,1.3,.4,1) forwards}@keyframes z25s{from{transform:scale(2.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* z26: Bar carta bertumbuh (v9.13) */
+.z26 .cb{display:flex;gap:6px;align-items:flex-end;height:80px}.z26 .cb i{width:16px;height:var(--h);background:var(--acc);border-radius:4px 4px 0 0;transform:scaleY(.05);transform-origin:bottom;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transition-delay:calc(var(--i)*80ms)}.z26:hover .cb i,.z26.on .cb i{transform:scaleY(1)}
+
+/* z27: Imej zum dalam bingkai (v9.13) */
+.z27 .zf{width:130px;height:90px;overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#fde68a,#f9a8d4)}.z27 .zf i{display:grid;place-items:center;width:100%;height:100%;font-style:normal;font-size:46px;transition:transform .5s}.z27:hover .zf i,.z27.on .zf i{transform:scale(1.35)}
+
+/* z28: Kad kipas (fan) terbuka (v9.13) */
+.z28 .fn{position:relative;width:100px;height:90px}.z28 .fn i{position:absolute;left:30px;top:6px;width:44px;height:68px;border-radius:8px;background:#fff;border:2px solid var(--acc);display:grid;place-items:center;font-style:normal;font-size:22px;transform-origin:50% 100%;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}.z28 .fn i:nth-child(2){color:#ef4444}.z28 .fn i:nth-child(3){color:#ef4444}.z28:hover .fn i:nth-child(1),.z28.on .fn i:nth-child(1){transform:rotate(-28deg)}.z28:hover .fn i:nth-child(3),.z28.on .fn i:nth-child(3){transform:rotate(28deg)}
+
+/* z29: Bulatan membuka gambar (clip-path circle) (v9.13) */
+.z29 .cc{width:130px;height:90px;background:#e2e8f0;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden}.z29 .cc span{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:800;clip-path:circle(0% at 50% 50%);transition:clip-path .6s}.z29:hover .cc span,.z29.on .cc span{clip-path:circle(75% at 50% 50%)}
+
+/* z30: Sempadan dilukis (border draw) (v9.13) */
+.z30 .bd{padding:18px 26px;font-weight:700;background:linear-gradient(var(--acc),var(--acc)) 0 0/0 3px no-repeat,linear-gradient(var(--acc),var(--acc)) 100% 0/3px 0 no-repeat,linear-gradient(var(--acc),var(--acc)) 100% 100%/0 3px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 100%/3px 0 no-repeat;transition:background-size .5s}.z30:hover .bd,.z30.on .bd{background-size:100% 3px,3px 100%,100% 3px,3px 100%}
+
+/* z31: Kad condong 3D (perspective) (v9.13) */
+.z31 .t3{perspective:500px}.z31 .t3 div{padding:22px 30px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:800;transition:transform .45s;box-shadow:0 8px 18px #0003}.z31:hover .t3 div,.z31.on .t3 div{transform:rotateY(-20deg) rotateX(10deg)}
+
+/* z32: Titik mengorbit (v9.13) */
+.z32 .ob{position:relative;width:84px;height:84px;display:grid;place-items:center}.z32 .ob b{width:22px;height:22px;border-radius:50%;background:var(--acc)}.z32 .ob i{position:absolute;inset:0;animation:z32o 3s linear infinite}.z32 .ob i::after{content:"";position:absolute;top:4px;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;background:var(--acc2)}@keyframes z32o{to{transform:rotate(360deg)}}
+
+/* z33: Corak titik bergerak (v9.13) */
+.z33 .pt{width:140px;height:80px;border-radius:12px;background:radial-gradient(var(--acc) 2px,#0000 2.5px) 0 0/18px 18px,var(--card,#fff);border:1px solid var(--line);animation:z33d 1.2s linear infinite}@keyframes z33d{to{background-position:18px 0,0 0}}
+
+/* z34: Jalur kemajuan berjalur bergerak (v9.13) */
+.z34 .sb{width:160px;height:16px;border-radius:10px;background:repeating-linear-gradient(45deg,var(--acc) 0 10px,var(--acc2) 10px 20px) 0 0/28px 28px;animation:z34s .8s linear infinite}@keyframes z34s{to{background-position:28px 0}}
+
+/* z35: Akordion lancar (grid 0fr → 1fr) (v9.13) */
+.z35 .ac{width:200px;font-size:14px;background:var(--card,#fff);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.z35 .bdy{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.z35 .bdy>div{overflow:hidden}.z35:hover .bdy,.z35.on .bdy{grid-template-rows:1fr}
+
+/* z36: Pengira nombor dengan @property (v9.13) */
+@property --z36{syntax:"<integer>";initial-value:0;inherits:false}.z36 .cn{--z36:0;counter-reset:z36 var(--z36);font-size:40px;font-weight:900;color:var(--acc);font-variant-numeric:tabular-nums}.z36 .cn::after{content:counter(z36) "%"}.z36:hover .cn,.z36.on .cn{animation:z36n 1.4s ease-out forwards}@keyframes z36n{to{--z36:100}}
+
+/* z37: Pendedahan gambar dengan mask gradient (v9.13) */
+.z37 .mk{width:150px;height:90px;border-radius:12px;display:grid;place-items:start center;padding-top:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc3));-webkit-mask-image:linear-gradient(#000 40%,#0000);mask-image:linear-gradient(#000 40%,#0000);transition:-webkit-mask-size .4s}
+
+/* z38: Label terapung (v9.13) */
+.z38 .fl{position:relative;width:200px}.z38 .fl input{width:100%;padding:16px 12px 6px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit;background:var(--card,#fff);color:var(--ink,#111)}.z38 .fl label{position:absolute;left:12px;top:12px;color:#64748b;transition:transform .2s,color .2s;transform-origin:left top;pointer-events:none}.z38 .fl input:focus+label,.z38 .fl input:not(:placeholder-shown)+label{transform:translateY(-9px) scale(.78);color:var(--acc)}.z38 .fl input:focus{outline:0;border-color:var(--acc)}
+
+/* z39: Kotak semak (checkbox) dilukis (v9.13) */
+.z39 .cr{transition:fill .3s,stroke .3s}.z39 .cp{stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .35s .1s}.z39.on .cr{fill:var(--acc);stroke:var(--acc)}.z39.on .cp{stroke-dashoffset:0}
+
+/* z40: Penilaian bintang (hover mengisi) (v9.13) */
+.z40 .rt{display:flex;flex-direction:row-reverse;font-size:34px;line-height:1}.z40 .rt i{font-style:normal;color:#cbd5e1;cursor:pointer;transition:color .15s,transform .15s}.z40 .rt i:hover,.z40 .rt i:hover~i{color:#f59e0b}.z40 .rt i:hover{transform:scale(1.2)}
+
+@media (prefers-reduced-motion:reduce){[class*=" z"] *,.demo[class*=z] *{animation-duration:.01ms!important;animation-iteration-count:1!important}}

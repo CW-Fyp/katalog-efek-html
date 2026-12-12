@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fungsi JavaScript dengan output sebenar — Katalog Web</title>
+<meta name="description" content="Rujukan fungsi JavaScript: console, typeof, array map filter reduce, string, objek, Promise async await, Date, JSON dan lain-lain dengan hasil sebenar.">
+<meta property="og:type" content="website"><meta property="og:title" content="Fungsi JavaScript dengan output sebenar — Katalog Web"><meta property="og:description" content="Rujukan fungsi JavaScript: console, typeof, array map filter reduce, string, objek, Promise async await, Date, JSON dan lain-lain dengan hasil sebenar."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css"><link rel="stylesheet" href="css/ref.css">
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/fungsi-js.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/fungsi-js.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rujukan fungsi, komponen UI dan idea projek"><meta name="twitter:title" content="Fungsi JavaScript dengan output sebenar — Katalog Web"><meta name="twitter:description" content="Rujukan fungsi JavaScript: console, typeof, array map filter reduce, string, objek, Promise async await, Date, JSON dan lain-lain dengan hasil sebenar."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Fungsi JavaScript dengan output sebenar — Katalog Web", "description": "Rujukan fungsi JavaScript: console, typeof, array map filter reduce, string, objek, Promise async await, Date, JSON dan lain-lain dengan hasil sebenar.", "url": "https://cw-fyp.github.io/katalog-efek-html/fungsi-js.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Fungsi JavaScript ⚡</h1><p>Setiap fungsi: apa ia buat, contoh kod, dan kesan (output sebenar dijalankan dengan Node.js 22).</p></header></div>
+<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Cara guna halaman ini</a><a class="chip" href="#s-2">Senarai (51 entri)</a><a class="chip" href="#s-3">Kuiz</a></div></div>
+<div class="wrap bl">
+<section class="sec" id="s-1"><h2><span class="n">1</span>Cara guna halaman ini</h2><p class="lead">Cari, tapis, dan baca.</p><p>Kod yang tiada kaitan dengan pelayar telah <b>dijalankan</b> dan hasilnya disalin. Kod DOM / fetch / localStorage hanya jalan dalam pelayar, jadi tiada hasil dipaparkan; cubanya dalam <a href="rujukan-js.html">Rujukan JavaScript</a> atau Console pelayar (F12).</p></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Senarai (51 entri)</h2><p class="lead">Cari, tapis ikut kumpulan, dan baca setiap kad.</p><div class="rf-bar"><input id="rfq" type="search" placeholder="Cari fungsi cth map, fetch…" aria-label="Cari"><div class="chips"><button class="on" data-c="">Semua</button><button data-c="Array">Array</button><button data-c="Asas">Asas</button><button data-c="Fungsi">Fungsi</button><button data-c="Masa">Masa</button><button data-c="Objek">Objek</button><button data-c="String">String</button><button data-c="Web">Web</button></div><span class="rf-n" id="rfn"></span></div><div class="rf-list"><article class="rc" data-c="Asas"><h4><code>console.log()</code><span class="rt">Asas</span></h4><p>Cetak nilai untuk semak. Alat debug paling asas.</p><pre class="cd">console.log(&quot;hai&quot;, 5, [1,2], {a:1});
+console.table([{n:&quot;Aina&quot;,u:12}]);
+console.error(&quot;ralat contoh&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">hai 5 [ 1, 2 ] { a: 1 }
+┌─────────┬────────┬────┐
+│ (index) │ n      │ u  │
+├─────────┼────────┼────┤
+│ 0       │ &#x27;Aina&#x27; │ 12 │
+└─────────┴────────┴────┘
+
+ralat contoh</pre><p class="rm">💡 console.table cantik untuk senarai objek.</p></article><article class="rc" data-c="Asas"><h4><code>typeof</code><span class="rt">Asas</span></h4><p>Jenis nilai.</p><pre class="cd">console.log(typeof 5, typeof &quot;a&quot;, typeof true, typeof undefined, typeof null, typeof [], typeof {}, typeof (()=&gt;1));</pre><div class="rk">Kesan / hasil</div><pre class="ro">number string boolean undefined object object object function</pre><p class="rm">💡 Perangkap: typeof null ialah &quot;object&quot;; semak senarai dengan Array.isArray().</p></article><article class="rc" data-c="Asas"><h4><code>let / const / var</code><span class="rt">Asas</span></h4><p>Isytihar pemboleh ubah. Guna const dahulu, let bila perlu ubah.</p><pre class="cd">const a = 1;
+let b = 2; b = 3;
+console.log(a, b);
+try { a = 5 } catch (e) { console.log(e.message) }</pre><div class="rk">Kesan / hasil</div><pre class="ro">1 3
+Assignment to constant variable.</pre></article><article class="rc" data-c="Asas"><h4><code>== lawan ===</code><span class="rt">Asas</span></h4><p>=== bandingkan nilai dan jenis. Sentiasa guna ===.</p><pre class="cd">console.log(5 == &quot;5&quot;, 5 === &quot;5&quot;, null == undefined, null === undefined, 0 == false, &quot;&quot; == 0);</pre><div class="rk">Kesan / hasil</div><pre class="ro">true false true false true true</pre></article><article class="rc" data-c="Asas"><h4><code>Number / parseInt / parseFloat</code><span class="rt">Asas</span></h4><p>Tukar teks ke nombor.</p><pre class="cd">console.log(Number(&quot;42&quot;), Number(&quot;abc&quot;), parseInt(&quot;12px&quot;), parseFloat(&quot;3.5kg&quot;), Number(&quot;&quot;), +&quot;7&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">42 NaN 12 3.5 0 7</pre><p class="rm">💡 NaN bermaksud &quot;bukan nombor&quot;.</p></article><article class="rc" data-c="Asas"><h4><code>Number.isNaN / isFinite</code><span class="rt">Asas</span></h4><p>Semak nombor sah.</p><pre class="cd">console.log(Number.isNaN(NaN), NaN === NaN, Number.isFinite(1/0), 1/0);</pre><div class="rk">Kesan / hasil</div><pre class="ro">true false false Infinity</pre><p class="rm">💡 NaN tidak sama dengan dirinya sendiri!</p></article><article class="rc" data-c="Asas"><h4><code>Math</code><span class="rt">Asas</span></h4><p>Fungsi matematik.</p><pre class="cd">console.log(Math.round(2.5), Math.floor(2.9), Math.ceil(2.1), Math.max(3,9,1), Math.abs(-4), Math.sqrt(81), Math.PI.toFixed(3));</pre><div class="rk">Kesan / hasil</div><pre class="ro">3 2 3 9 4 9 3.142</pre><p class="rm">💡 Math.round(2.5) = 3 (berbeza dengan Python).</p></article><article class="rc" data-c="Asas"><h4><code>Math.random()</code><span class="rt">Asas</span></h4><p>Nombor rawak 0 hingga kurang daripada 1.</p><pre class="cd">const dadu = () =&gt; Math.floor(Math.random()*6)+1;
+const x = dadu();
+console.log(x &gt;= 1 &amp;&amp; x &lt;= 6);</pre><div class="rk">Kesan / hasil</div><pre class="ro">true</pre><p class="rm">💡 Bukan selamat untuk kata laluan; guna crypto.getRandomValues().</p></article><article class="rc" data-c="Asas"><h4><code>toFixed() / Intl</code><span class="rt">Asas</span></h4><p>Format nombor dan mata wang.</p><pre class="cd">console.log((3.14159).toFixed(2));
+console.log(new Intl.NumberFormat(&quot;ms-MY&quot;,{style:&quot;currency&quot;,currency:&quot;MYR&quot;}).format(1234.5));
+console.log((1234567.891).toLocaleString(&quot;en-US&quot;));</pre><div class="rk">Kesan / hasil</div><pre class="ro">3.14
+RM 1,234.50
+1,234,567.891</pre><p class="rm">💡 toFixed pulang string.</p></article><article class="rc" data-c="String"><h4><code>length / charAt / []</code><span class="rt">String</span></h4><p>Panjang dan huruf.</p><pre class="cd">const s = &quot;durian&quot;;
+console.log(s.length, s[0], s.at(-1), s.charAt(2));</pre><div class="rk">Kesan / hasil</div><pre class="ro">6 d n r</pre></article><article class="rc" data-c="String"><h4><code>toUpperCase / toLowerCase</code><span class="rt">String</span></h4><p>Tukar huruf.</p><pre class="cd">console.log(&quot;Nasi&quot;.toUpperCase(), &quot;NASI&quot;.toLowerCase());</pre><div class="rk">Kesan / hasil</div><pre class="ro">NASI nasi</pre></article><article class="rc" data-c="String"><h4><code>trim()</code><span class="rt">String</span></h4><p>Buang ruang kosong.</p><pre class="cd">console.log(JSON.stringify(&quot;  hai  &quot;.trim()));</pre><div class="rk">Kesan / hasil</div><pre class="ro">&quot;hai&quot;</pre></article><article class="rc" data-c="String"><h4><code>split() / join()</code><span class="rt">String</span></h4><p>Pecah dan gabung.</p><pre class="cd">console.log(&quot;a,b,c&quot;.split(&quot;,&quot;));
+console.log([&quot;2026&quot;,&quot;12&quot;,&quot;12&quot;].join(&quot;-&quot;));</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ &#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27; ]
+2026-12-12</pre></article><article class="rc" data-c="String"><h4><code>includes / startsWith / indexOf</code><span class="rt">String</span></h4><p>Cari dalam string.</p><pre class="cd">const s = &quot;belajar js&quot;;
+console.log(s.includes(&quot;js&quot;), s.startsWith(&quot;bel&quot;), s.indexOf(&quot;a&quot;), s.indexOf(&quot;z&quot;));</pre><div class="rk">Kesan / hasil</div><pre class="ro">true true 3 -1</pre><p class="rm">💡 indexOf pulang -1 jika tiada.</p></article><article class="rc" data-c="String"><h4><code>replace / replaceAll</code><span class="rt">String</span></h4><p>Ganti teks.</p><pre class="cd">console.log(&quot;a-b-c&quot;.replace(&quot;-&quot;, &quot;+&quot;));
+console.log(&quot;a-b-c&quot;.replaceAll(&quot;-&quot;, &quot;+&quot;));</pre><div class="rk">Kesan / hasil</div><pre class="ro">a+b-c
+a+b+c</pre><p class="rm">💡 replace() hanya ganti yang pertama (kecuali regex dengan /g).</p></article><article class="rc" data-c="String"><h4><code>slice / substring</code><span class="rt">String</span></h4><p>Ambil sebahagian.</p><pre class="cd">const s = &quot;Malaysia&quot;;
+console.log(s.slice(0,3), s.slice(-3), s.substring(3));</pre><div class="rk">Kesan / hasil</div><pre class="ro">Mal sia aysia</pre></article><article class="rc" data-c="String"><h4><code>Template literal</code><span class="rt">String</span></h4><p>Selit pemboleh ubah dengan `${}`.</p><pre class="cd">const n = &quot;Aina&quot;, h = 3.5;
+console.log(`${n} beli RM${h.toFixed(2)} (${h*2} jika dua)`);</pre><div class="rk">Kesan / hasil</div><pre class="ro">Aina beli RM3.50 (7 jika dua)</pre></article><article class="rc" data-c="String"><h4><code>padStart / repeat</code><span class="rt">String</span></h4><p>Hiasan teks.</p><pre class="cd">console.log(&quot;7&quot;.padStart(3,&quot;0&quot;), &quot;ab&quot;.repeat(3));</pre><div class="rk">Kesan / hasil</div><pre class="ro">007 ababab</pre></article><article class="rc" data-c="Array"><h4><code>push / pop / shift / unshift</code><span class="rt">Array</span></h4><p>Tambah/buang di hujung atau awal.</p><pre class="cd">const a=[1,2];a.push(3);a.unshift(0);console.log(a);console.log(a.pop(), a.shift(), a);</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ 0, 1, 2, 3 ]
+3 0 [ 1, 2 ]</pre></article><article class="rc" data-c="Array"><h4><code>map()</code><span class="rt">Array</span></h4><p>Ubah setiap item, pulang senarai baharu.</p><pre class="cd">console.log([1,2,3].map(x =&gt; x*10));</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ 10, 20, 30 ]</pre></article><article class="rc" data-c="Array"><h4><code>filter()</code><span class="rt">Array</span></h4><p>Tapis item.</p><pre class="cd">console.log([1,2,3,4,5].filter(x =&gt; x % 2 === 0));</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ 2, 4 ]</pre></article><article class="rc" data-c="Array"><h4><code>reduce()</code><span class="rt">Array</span></h4><p>Kumpul kepada satu nilai.</p><pre class="cd">console.log([10,20,30].reduce((j, x) =&gt; j + x, 0));
+console.log([&quot;a&quot;,&quot;b&quot;].reduce((o, k, i) =&gt; ({...o, [k]: i}), {}));</pre><div class="rk">Kesan / hasil</div><pre class="ro">60
+{ a: 0, b: 1 }</pre></article><article class="rc" data-c="Array"><h4><code>find / findIndex / some / every</code><span class="rt">Array</span></h4><p>Cari dan semak.</p><pre class="cd">const n=[5,12,8];
+console.log(n.find(x=&gt;x&gt;6), n.findIndex(x=&gt;x&gt;6), n.some(x=&gt;x&gt;10), n.every(x=&gt;x&gt;10));</pre><div class="rk">Kesan / hasil</div><pre class="ro">12 1 true false</pre></article><article class="rc" data-c="Array"><h4><code>includes / indexOf</code><span class="rt">Array</span></h4><p>Semak kewujudan.</p><pre class="cd">console.log([&quot;a&quot;,&quot;b&quot;].includes(&quot;b&quot;), [&quot;a&quot;,&quot;b&quot;].indexOf(&quot;z&quot;));</pre><div class="rk">Kesan / hasil</div><pre class="ro">true -1</pre></article><article class="rc" data-c="Array"><h4><code>sort()</code><span class="rt">Array</span></h4><p>Susun. Tanpa fungsi ia susun sebagai TEKS!</p><pre class="cd">console.log([10,9,1].sort());
+console.log([10,9,1].sort((a,b)=&gt;a-b));</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ 1, 10, 9 ]
+[ 1, 9, 10 ]</pre><p class="rm">💡 Perangkap besar: [10,9,1].sort() memberi [1,10,9].</p></article><article class="rc" data-c="Array"><h4><code>slice / splice</code><span class="rt">Array</span></h4><p>slice salin sebahagian; splice ubah asal.</p><pre class="cd">const a=[1,2,3,4,5];
+console.log(a.slice(1,3), a);
+console.log(a.splice(1,2), a);</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ 2, 3 ] [ 1, 2, 3, 4, 5 ]
+[ 2, 3 ] [ 1, 4, 5 ]</pre></article><article class="rc" data-c="Array"><h4><code>spread ... / concat</code><span class="rt">Array</span></h4><p>Gabung senarai.</p><pre class="cd">const a=[1,2], b=[3];
+console.log([...a, ...b, 4]);
+console.log(a.concat(b));</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ 1, 2, 3, 4 ]
+[ 1, 2, 3 ]</pre></article><article class="rc" data-c="Array"><h4><code>Array.from / Array.isArray</code><span class="rt">Array</span></h4><p>Tukar dan semak.</p><pre class="cd">console.log(Array.from({length:3}, (_, i) =&gt; i*2));
+console.log(Array.isArray([]), Array.isArray({}));</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ 0, 2, 4 ]
+true false</pre></article><article class="rc" data-c="Array"><h4><code>flat / flatMap</code><span class="rt">Array</span></h4><p>Ratakan senarai bersarang.</p><pre class="cd">console.log([1,[2,[3]]].flat(2));
+console.log([&quot;a b&quot;,&quot;c&quot;].flatMap(s =&gt; s.split(&quot; &quot;)));</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ 1, 2, 3 ]
+[ &#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27; ]</pre></article><article class="rc" data-c="Array"><h4><code>forEach / for...of</code><span class="rt">Array</span></h4><p>Lalui item.</p><pre class="cd">[1,2].forEach((x,i)=&gt;console.log(i,x));
+for (const x of [&quot;a&quot;,&quot;b&quot;]) console.log(x);</pre><div class="rk">Kesan / hasil</div><pre class="ro">0 1
+1 2
+a
+b</pre><p class="rm">💡 forEach tidak boleh break; for...of boleh.</p></article><article class="rc" data-c="Objek"><h4><code>Object.keys / values / entries</code><span class="rt">Objek</span></h4><p>Baca objek sebagai senarai.</p><pre class="cd">const o={a:1,b:2};
+console.log(Object.keys(o), Object.values(o), Object.entries(o));</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ &#x27;a&#x27;, &#x27;b&#x27; ] [ 1, 2 ] [ [ &#x27;a&#x27;, 1 ], [ &#x27;b&#x27;, 2 ] ]</pre></article><article class="rc" data-c="Objek"><h4><code>Spread &amp; destructuring</code><span class="rt">Objek</span></h4><p>Salin, gabung dan pecah objek.</p><pre class="cd">const o={a:1,b:2};
+const c={...o, b:9, d:4};
+const {a, d} = c;
+console.log(c, a, d);</pre><div class="rk">Kesan / hasil</div><pre class="ro">{ a: 1, b: 9, d: 4 } 1 4</pre></article><article class="rc" data-c="Objek"><h4><code>Optional chaining ?. dan ??</code><span class="rt">Objek</span></h4><p>Baca selamat jika mungkin tiada.</p><pre class="cd">const u={};
+console.log(u.alamat?.bandar, u.nama ?? &quot;tanpa nama&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">undefined tanpa nama</pre><p class="rm">💡 ?. elak ralat &quot;Cannot read properties of undefined&quot;.</p></article><article class="rc" data-c="Objek"><h4><code>JSON.stringify / parse</code><span class="rt">Objek</span></h4><p>Objek ↔ teks.</p><pre class="cd">const t=JSON.stringify({n:&quot;Aina&quot;,s:[1,2]});
+console.log(t);
+console.log(JSON.parse(t).s[1]);
+console.log(JSON.stringify({a:1},null,2));</pre><div class="rk">Kesan / hasil</div><pre class="ro">{&quot;n&quot;:&quot;Aina&quot;,&quot;s&quot;:[1,2]}
+2
+{
+  &quot;a&quot;: 1
+}</pre></article><article class="rc" data-c="Objek"><h4><code>structuredClone</code><span class="rt">Objek</span></h4><p>Salin dalam (deep copy).</p><pre class="cd">const a={x:{y:1}};
+const b=structuredClone(a);b.x.y=2;
+console.log(a.x.y, b.x.y);</pre><div class="rk">Kesan / hasil</div><pre class="ro">1 2</pre><p class="rm">💡 Spread {...a} hanya salin tahap pertama.</p></article><article class="rc" data-c="Objek"><h4><code>Map / Set</code><span class="rt">Objek</span></h4><p>Koleksi moden.</p><pre class="cd">const m=new Map([[&quot;a&quot;,1]]);m.set(&quot;b&quot;,2);
+console.log(m.get(&quot;b&quot;), m.size);
+console.log([...new Set([1,1,2,3,3])]);</pre><div class="rk">Kesan / hasil</div><pre class="ro">2 2
+[ 1, 2, 3 ]</pre></article><article class="rc" data-c="Fungsi"><h4><code>Fungsi anak panah =&gt;</code><span class="rt">Fungsi</span></h4><p>Sintaks ringkas fungsi.</p><pre class="cd">const kali = (a, b=2) =&gt; a * b;
+console.log(kali(5), kali(5,3));</pre><div class="rk">Kesan / hasil</div><pre class="ro">10 15</pre></article><article class="rc" data-c="Fungsi"><h4><code>Closure</code><span class="rt">Fungsi</span></h4><p>Fungsi mengingat pemboleh ubah dari luar.</p><pre class="cd">const kira=()=&gt;{let n=0;return ()=&gt;++n};
+const k=kira();
+console.log(k(),k(),k());</pre><div class="rk">Kesan / hasil</div><pre class="ro">1 2 3</pre></article><article class="rc" data-c="Fungsi"><h4><code>this (perangkap)</code><span class="rt">Fungsi</span></h4><p>Dalam fungsi biasa this bergantung cara dipanggil.</p><pre class="cd">const o={n:&quot;A&quot;, a(){return this.n}, b:()=&gt;typeof this};
+console.log(o.a(), o.b());</pre><div class="rk">Kesan / hasil</div><pre class="ro">A object</pre></article><article class="rc" data-c="Masa"><h4><code>setTimeout / setInterval</code><span class="rt">Masa</span></h4><p>Jalankan kemudian / berulang.</p><pre class="cd">setTimeout(()=&gt;console.log(&quot;selepas 50ms&quot;),50);
+let i=0;const t=setInterval(()=&gt;{console.log(&quot;tik&quot;,++i);if(i===3)clearInterval(t)},10);
+console.log(&quot;dahulu&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">dahulu
+tik 1
+tik 2
+tik 3
+selepas 50ms</pre><p class="rm">💡 Kod di luar dijalankan dahulu; yang bertunda selepas.</p></article><article class="rc" data-c="Masa"><h4><code>Promise / async / await</code><span class="rt">Masa</span></h4><p>Urus kerja yang mengambil masa.</p><pre class="cd">const tunggu = ms =&gt; new Promise(r =&gt; setTimeout(r, ms));
+(async () =&gt; {
+  console.log(&quot;mula&quot;);
+  await tunggu(30);
+  console.log(&quot;selepas 30ms&quot;);
+})();</pre><div class="rk">Kesan / hasil</div><pre class="ro">mula
+selepas 30ms</pre></article><article class="rc" data-c="Masa"><h4><code>Promise.all</code><span class="rt">Masa</span></h4><p>Tunggu banyak kerja serentak.</p><pre class="cd">const p=x=&gt;new Promise(r=&gt;setTimeout(()=&gt;r(x),10));
+Promise.all([p(1),p(2),p(3)]).then(v=&gt;console.log(v));</pre><div class="rk">Kesan / hasil</div><pre class="ro">[ 1, 2, 3 ]</pre></article><article class="rc" data-c="Masa"><h4><code>try / catch / finally</code><span class="rt">Masa</span></h4><p>Tangkap ralat.</p><pre class="cd">try { JSON.parse(&quot;{rosak&quot;); }
+catch (e) { console.log(e.name + &quot;: &quot; + e.message); }
+finally { console.log(&quot;selesai&quot;); }</pre><div class="rk">Kesan / hasil</div><pre class="ro">SyntaxError: Expected property name or &#x27;}&#x27; in JSON at position 1 (line 1 column 2)
+selesai</pre><p class="rm">💡 Lihat Kamus Ralat.</p></article><article class="rc" data-c="Masa"><h4><code>Date</code><span class="rt">Masa</span></h4><p>Tarikh dan masa.</p><pre class="cd">const d=new Date(2026,11,12);
+console.log(d.getFullYear(), d.getMonth(), d.getDate(), d.getDay());
+console.log(d.toISOString());
+console.log(new Date(&quot;2027-01-01&quot;)-d,&quot;ms&quot;);</pre><div class="rk">Kesan / hasil</div><pre class="ro">2026 11 12 6
+2026-12-11T16:00:00.000Z
+1756800000 ms</pre><p class="rm">💡 getMonth() bermula 0: Disember = 11!</p></article><article class="rc" data-c="Web"><h4><code>fetch()</code><span class="rt">Web</span></h4><p>Minta data dari pelayan (di pelayar). Nota: contoh di bawah tiada rangkaian.</p><pre class="cd">// dalam pelayar:
+fetch(&quot;/api/produk&quot;)
+  .then(r =&gt; r.json())
+  .then(d =&gt; console.log(d));</pre></article><article class="rc" data-c="Web"><h4><code>document.querySelector</code><span class="rt">Web</span></h4><p>Pilih elemen halaman (pelayar sahaja).</p><pre class="cd">const h = document.querySelector(&quot;h1&quot;);
+h.textContent = &quot;Tajuk baharu&quot;;
+h.classList.toggle(&quot;aktif&quot;);</pre><p class="rm">💡 Boleh dicuba dalam halaman Rujukan JavaScript.</p></article><article class="rc" data-c="Web"><h4><code>addEventListener</code><span class="rt">Web</span></h4><p>Dengar peristiwa.</p><pre class="cd">btn.addEventListener(&quot;click&quot;, e =&gt; {
+  console.log(e.target);
+});</pre></article><article class="rc" data-c="Web"><h4><code>localStorage</code><span class="rt">Web</span></h4><p>Simpan kecil dalam pelayar (pelayar sahaja).</p><pre class="cd">localStorage.setItem(&quot;tema&quot;, &quot;gelap&quot;);
+localStorage.getItem(&quot;tema&quot;);
+localStorage.removeItem(&quot;tema&quot;);</pre><p class="rm">💡 Hanya simpan teks; guna JSON.stringify untuk objek.</p></article><article class="rc" data-c="Web"><h4><code>URL / URLSearchParams</code><span class="rt">Web</span></h4><p>Baca bahagian pautan.</p><pre class="cd">const u=new URL(&quot;https://contoh.com/cari?q=durian&amp;hal=2#atas&quot;);
+console.log(u.hostname, u.pathname, u.searchParams.get(&quot;q&quot;), u.hash);</pre><div class="rk">Kesan / hasil</div><pre class="ro">contoh.com /cari durian #atas</pre></article><article class="rc" data-c="Web"><h4><code>crypto.randomUUID</code><span class="rt">Web</span></h4><p>ID rawak selamat.</p><pre class="cd">console.log(crypto.randomUUID().length);</pre><div class="rk">Kesan / hasil</div><pre class="ro">36</pre><p class="rm">💡 Guna untuk ID, bukan Math.random().</p></article><article class="rc" data-c="Web"><h4><code>Intl.DateTimeFormat</code><span class="rt">Web</span></h4><p>Format tarikh ikut bahasa.</p><pre class="cd">console.log(new Date(Date.UTC(2026,11,12)).toLocaleDateString(&quot;ms-MY&quot;,{timeZone:&quot;UTC&quot;,dateStyle:&quot;full&quot;}));</pre><div class="rk">Kesan / hasil</div><pre class="ro">Sabtu, 12 Disember 2026</pre></article></div><div class="rf-none">Tiada padanan. Cuba kata kunci lain.</div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/fungsi-js.js"></script>
+</body></html>
