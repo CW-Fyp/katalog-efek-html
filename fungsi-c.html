@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fungsi C, C++ dan C# dengan hasil sebenar — Katalog Web</title>
+<meta name="description" content="Fungsi C, C++ dan C# dengan hasil sebenar GCC: printf, pointer, malloc, vector, map, lambda, LINQ dan Unity.">
+<meta property="og:type" content="website"><meta property="og:title" content="Fungsi C, C++ dan C# dengan hasil sebenar — Katalog Web"><meta property="og:description" content="Fungsi C, C++ dan C# dengan hasil sebenar GCC: printf, pointer, malloc, vector, map, lambda, LINQ dan Unity."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css"><link rel="stylesheet" href="css/ref.css">
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/fungsi-c.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/fungsi-c.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rujukan fungsi, komponen UI dan idea projek"><meta name="twitter:title" content="Fungsi C, C++ dan C# dengan hasil sebenar — Katalog Web"><meta name="twitter:description" content="Fungsi C, C++ dan C# dengan hasil sebenar GCC: printf, pointer, malloc, vector, map, lambda, LINQ dan Unity."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Fungsi C, C++ dan C# dengan hasil sebenar — Katalog Web", "description": "Fungsi C, C++ dan C# dengan hasil sebenar GCC: printf, pointer, malloc, vector, map, lambda, LINQ dan Unity.", "url": "https://cw-fyp.github.io/katalog-efek-html/fungsi-c.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Fungsi C, C++ & C# 🧩</h1><p>Fungsi dan konsep penting C, C++ dan C#. Contoh C dan C++ dikompil dan dijalankan sebenar dengan GCC; C# ditanda "dijangka".</p></header></div>
+<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Nota</a><a class="chip" href="#s-2">Senarai (36 entri)</a><a class="chip" href="#s-3">Kuiz</a></div></div>
+<div class="wrap bl">
+<section class="sec" id="s-1"><h2><span class="n">1</span>Nota</h2><p class="lead">Cara baca halaman ini.</p><p>Kod C/C++ dikompil dengan GCC 13 dan hasilnya ialah output sebenar. C# tidak boleh dijalankan di sini jadi hasilnya ditanda <b>dijangka</b>. Untuk asas bahasa lihat <a href="belajar-c.html">C, C++ &amp; C#</a>; untuk ralat lihat <a href="kamus-ralat.html">Kamus Ralat</a>.</p></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Senarai (36 entri)</h2><p class="lead">Cari, tapis ikut kumpulan, dan baca setiap kad.</p><div class="rf-bar"><input id="rfq" type="search" placeholder="Cari: pointer, vector, LINQ…" aria-label="Cari"><div class="chips"><button class="on" data-c="">Semua</button><button data-c="&lt;ctype.h&gt;">&lt;ctype.h&gt;</button><button data-c="&lt;math.h&gt;">&lt;math.h&gt;</button><button data-c="&lt;stdlib.h&gt;">&lt;stdlib.h&gt;</button><button data-c="&lt;string.h&gt;">&lt;string.h&gt;</button><button data-c="C asas">C asas</button><button data-c="C# Unity">C# Unity</button><button data-c="C# asas">C# asas</button><button data-c="C++ asas">C++ asas</button></div><span class="rf-n" id="rfn"></span></div><div class="rf-list"><article class="rc" data-c="C asas"><h4><code>printf()</code><span class="rt">C asas</span></h4><p>Cetak teks berformat. %d integer, %f perpuluhan, %s teks, %c aksara.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+printf(&quot;Nama: %s, umur %d, tinggi %.2f m\n&quot;,&quot;Aina&quot;,12,1.5);
+  printf(&quot;%5d|%-5d|%05d\n&quot;,42,42,42);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">Nama: Aina, umur 12, tinggi 1.50 m
+   42|42   |00042</pre><p class="rm">💡 Specifier salah (cth %d untuk float) memberi hasil rambang.</p></article><article class="rc" data-c="C asas"><h4><code>scanf() / fgets()</code><span class="rt">C asas</span></h4><p>Baca input. Gunakan fgets untuk teks supaya tidak melimpah.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+char s[32]=&quot;Aina Bt Ali&quot;;
+  int n; sscanf(&quot;123 abc&quot;,&quot;%d&quot;,&amp;n);
+  printf(&quot;%d %s\n&quot;,n,s);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">123 Aina Bt Ali</pre><p class="rm">💡 Contoh guna sscanf (baca dari string) supaya boleh dijalankan tanpa papan kekunci.</p></article><article class="rc" data-c="C asas"><h4><code>sizeof</code><span class="rt">C asas</span></h4><p>Saiz jenis atau pemboleh ubah dalam bait.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+printf(&quot;%zu %zu %zu %zu\n&quot;,sizeof(char),sizeof(int),sizeof(double),sizeof(long long));
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">1 4 8 8</pre><p class="rm">💡 Boleh berbeza mengikut platform.</p></article><article class="rc" data-c="C asas"><h4><code>Penunjuk (pointer)</code><span class="rt">C asas</span></h4><p>Pemboleh ubah yang menyimpan alamat. & ambil alamat, * ikut alamat.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+int x=10; int *p=&amp;x;
+  *p=99;
+  printf(&quot;x=%d, *p=%d\n&quot;,x,*p);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">x=99, *p=99</pre><p class="rm">💡 Penunjuk NULL yang diikut menyebabkan Segmentation fault (lihat Kamus Ralat).</p></article><article class="rc" data-c="C asas"><h4><code>Array dan sempadan</code><span class="rt">C asas</span></h4><p>Array tetap saiznya; C tidak menyemak sempadan.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+int a[5]={1,2,3,4,5}; int j=0;
+  for(int i=0;i&lt;5;i++) j+=a[i];
+  printf(&quot;jumlah=%d, bilangan=%zu\n&quot;,j,sizeof a/sizeof a[0]);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">jumlah=15, bilangan=5</pre></article><article class="rc" data-c="C asas"><h4><code>struct</code><span class="rt">C asas</span></h4><p>Kumpulkan beberapa nilai dalam satu jenis.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+struct P{char nama[16];int umur;} p={&quot;Aina&quot;,12};
+  printf(&quot;%s %d\n&quot;,p.nama,p.umur);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">Aina 12</pre></article><article class="rc" data-c="C asas"><h4><code>malloc() / free()</code><span class="rt">C asas</span></h4><p>Peruntukkan memori dinamik, dan bebaskan.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+int *a=malloc(3*sizeof(int));
+  for(int i=0;i&lt;3;i++) a[i]=i*i;
+  printf(&quot;%d %d %d\n&quot;,a[0],a[1],a[2]);
+  free(a);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">0 1 4</pre><p class="rm">💡 Setiap malloc perlukan satu free; kalau tidak, memory leak.</p></article><article class="rc" data-c="&lt;string.h&gt;"><h4><code>strlen() / strcpy() / strcat()</code><span class="rt">&lt;string.h&gt;</span></h4><p>Panjang, salin dan sambung string C.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+char s[32]; strcpy(s,&quot;Hai&quot;); strcat(s,&quot; dunia&quot;);
+  printf(&quot;%s (%zu)\n&quot;,s,strlen(s));
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">Hai dunia (9)</pre><p class="rm">💡 Guna strncpy/snprintf untuk elak buffer overflow.</p></article><article class="rc" data-c="&lt;string.h&gt;"><h4><code>strcmp() / strstr()</code><span class="rt">&lt;string.h&gt;</span></h4><p>Banding dan cari dalam string.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+printf(&quot;%d %d\n&quot;,strcmp(&quot;a&quot;,&quot;b&quot;)&lt;0,strcmp(&quot;a&quot;,&quot;a&quot;));
+  printf(&quot;%s\n&quot;,strstr(&quot;belajar c&quot;,&quot;c&quot;));
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">1 0
+c</pre><p class="rm">💡 Jangan banding string dengan ==.</p></article><article class="rc" data-c="&lt;string.h&gt;"><h4><code>memcpy() / memset()</code><span class="rt">&lt;string.h&gt;</span></h4><p>Salin / isi blok memori.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+int a[3]={1,2,3},b[3]; memcpy(b,a,sizeof a); memset(a,0,sizeof a);
+  printf(&quot;%d %d | %d\n&quot;,b[0],b[2],a[1]);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">1 3 | 0</pre></article><article class="rc" data-c="&lt;stdlib.h&gt;"><h4><code>atoi() / strtol() / rand()</code><span class="rt">&lt;stdlib.h&gt;</span></h4><p>Tukar teks ke nombor dan nombor rawak.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+printf(&quot;%d %ld\n&quot;,atoi(&quot;42&quot;),strtol(&quot;ff&quot;,NULL,16));
+  srand(7); printf(&quot;%d\n&quot;,rand()%100&gt;=0);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">42 255
+1</pre><p class="rm">💡 strtol lebih selamat daripada atoi kerana boleh menyemak ralat.</p></article><article class="rc" data-c="&lt;math.h&gt;"><h4><code>sqrt() / pow() / fabs() / ceil() / floor()</code><span class="rt">&lt;math.h&gt;</span></h4><p>Fungsi matematik. Pautkan dengan -lm.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+printf(&quot;%.1f %.0f %.1f %.0f %.0f\n&quot;,sqrt(16),pow(2,10),fabs(-3.5),ceil(2.1),floor(2.9));
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">4.0 1024 3.5 3 2</pre></article><article class="rc" data-c="&lt;ctype.h&gt;"><h4><code>toupper() / isdigit() / isalpha()</code><span class="rt">&lt;ctype.h&gt;</span></h4><p>Semak dan tukar aksara.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+printf(&quot;%c %d %d\n&quot;,toupper(&#x27;a&#x27;),isdigit(&#x27;7&#x27;)!=0,isalpha(&#x27;7&#x27;)!=0);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">A 1 0</pre></article><article class="rc" data-c="C asas"><h4><code>Fail: fopen / fprintf / fgets</code><span class="rt">C asas</span></h4><p>Tulis dan baca fail teks.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+FILE *f=fopen(&quot;/tmp/_t.txt&quot;,&quot;w&quot;); fprintf(f,&quot;baris1\nbaris2\n&quot;); fclose(f);
+  char b[32]; f=fopen(&quot;/tmp/_t.txt&quot;,&quot;r&quot;);
+  while(fgets(b,32,f)) printf(&quot;&gt; %s&quot;,b);
+  fclose(f);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">&gt; baris1
+&gt; baris2</pre><p class="rm">💡 Sentiasa semak fopen pulang NULL atau tidak.</p></article><article class="rc" data-c="C asas"><h4><code>Rekursi: faktorial</code><span class="rt">C asas</span></h4><p>Fungsi memanggil dirinya.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+long f(int n){return n&lt;=1?1:n*f(n-1);}
+int main(void){printf(&quot;%ld %ld\n&quot;,f(5),f(10));return 0;}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">120 3628800</pre></article><article class="rc" data-c="C asas"><h4><code>Penunjuk fungsi</code><span class="rt">C asas</span></h4><p>Hantar fungsi sebagai argumen.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int dua(int x){return x*2;}
+int guna(int(*fn)(int),int v){return fn(v);}
+int main(void){printf(&quot;%d\n&quot;,guna(dua,21));return 0;}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">42</pre></article><article class="rc" data-c="C asas"><h4><code>Operator bit</code><span class="rt">C asas</span></h4><p>Manipulasi bit: & | ^ << >>.</p><pre class="cd">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;math.h&gt;
+#include &lt;ctype.h&gt;
+int main(void){
+printf(&quot;%d %d %d %d %d\n&quot;,6&amp;3,6|3,6^3,1&lt;&lt;4,32&gt;&gt;2);
+  return 0;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">2 7 5 16 8</pre><p class="rm">💡 Digunakan dalam IoT dan protokol rangkaian.</p></article><article class="rc" data-c="C++ asas"><h4><code>cout / cin</code><span class="rt">C++ asas</span></h4><p>Output dan input C++.</p><pre class="cd">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+int main(){
+cout&lt;&lt;&quot;Hai &quot;&lt;&lt;&quot;Aina&quot;&lt;&lt;&quot; &quot;&lt;&lt;12&lt;&lt;endl;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">Hai Aina 12</pre></article><article class="rc" data-c="C++ asas"><h4><code>string</code><span class="rt">C++ asas</span></h4><p>Kelas string C++: panjang, sambung, potong, cari.</p><pre class="cd">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+int main(){
+string s=&quot;belajar&quot;; s+=&quot; c++&quot;;
+  cout&lt;&lt;s&lt;&lt;&quot; &quot;&lt;&lt;s.size()&lt;&lt;&quot; &quot;&lt;&lt;s.substr(0,3)&lt;&lt;&quot; &quot;&lt;&lt;s.find(&quot;c++&quot;)&lt;&lt;endl;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">belajar c++ 11 bel 8</pre><p class="rm">💡 Lebih selamat daripada array char.</p></article><article class="rc" data-c="C++ asas"><h4><code>vector</code><span class="rt">C++ asas</span></h4><p>Array dinamik yang membesar sendiri.</p><pre class="cd">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+int main(){
+vector&lt;int&gt; v={3,1,2}; v.push_back(5);
+  for(int x:v) cout&lt;&lt;x&lt;&lt;&quot; &quot;; cout&lt;&lt;&quot;| saiz &quot;&lt;&lt;v.size()&lt;&lt;endl;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">3 1 2 5 | saiz 4</pre></article><article class="rc" data-c="C++ asas"><h4><code>sort() / reverse()</code><span class="rt">C++ asas</span></h4><p>Susun dan terbalikkan.</p><pre class="cd">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+int main(){
+vector&lt;int&gt; v={3,1,2}; sort(v.begin(),v.end());
+  for(int x:v) cout&lt;&lt;x&lt;&lt;&quot; &quot;; reverse(v.begin(),v.end()); cout&lt;&lt;&quot;| &quot;; for(int x:v) cout&lt;&lt;x&lt;&lt;&quot; &quot;; cout&lt;&lt;endl;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">1 2 3 | 3 2 1</pre></article><article class="rc" data-c="C++ asas"><h4><code>map</code><span class="rt">C++ asas</span></h4><p>Pasangan kunci-nilai (seperti dict / objek).</p><pre class="cd">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+int main(){
+map&lt;string,int&gt; m={{&quot;epal&quot;,3},{&quot;durian&quot;,5}};
+  m[&quot;pisang&quot;]=2;
+  for(auto&amp;[k,v]:m) cout&lt;&lt;k&lt;&lt;&quot;=&quot;&lt;&lt;v&lt;&lt;&quot; &quot;; cout&lt;&lt;endl;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">durian=5 epal=3 pisang=2</pre><p class="rm">💡 Disusun ikut kunci. unordered_map lebih pantas.</p></article><article class="rc" data-c="C++ asas"><h4><code>lambda dan algoritma</code><span class="rt">C++ asas</span></h4><p>Fungsi tanpa nama untuk count_if, transform dan sebagainya.</p><pre class="cd">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+int main(){
+vector&lt;int&gt; v={1,2,3,4,5,6};
+  int genap=count_if(v.begin(),v.end(),[](int x){return x%2==0;});
+  int jumlah=accumulate(v.begin(),v.end(),0);
+  cout&lt;&lt;genap&lt;&lt;&quot; &quot;&lt;&lt;jumlah&lt;&lt;endl;
+}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">3 21</pre></article><article class="rc" data-c="C++ asas"><h4><code>kelas (class)</code><span class="rt">C++ asas</span></h4><p>Gabung data dan fungsi dalam satu jenis.</p><pre class="cd">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;algorithm&gt;
+#include &lt;numeric&gt;
+using namespace std;
+class Haiwan{public: string nama; Haiwan(string n):nama(n){} string bunyi(){return nama+&quot; berbunyi&quot;;}};
+int main(){Haiwan h(&quot;Kucing&quot;); cout&lt;&lt;h.bunyi()&lt;&lt;endl;}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">Kucing berbunyi</pre></article><article class="rc" data-c="C++ asas"><h4><code>unique_ptr</code><span class="rt">C++ asas</span></h4><p>Penunjuk pintar: memori dibebaskan automatik.</p><pre class="cd">#include &lt;iostream&gt;
+#include &lt;memory&gt;
+using namespace std;
+int main(){auto p=make_unique&lt;int&gt;(42); cout&lt;&lt;*p&lt;&lt;endl;}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">42</pre><p class="rm">💡 Pilih ini berbanding new/delete mentah.</p></article><article class="rc" data-c="C++ asas"><h4><code>try / catch</code><span class="rt">C++ asas</span></h4><p>Tangani pengecualian.</p><pre class="cd">#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+using namespace std;
+int main(){try{throw runtime_error(&quot;stok habis&quot;);}catch(const exception&amp;e){cout&lt;&lt;&quot;ditangkap: &quot;&lt;&lt;e.what()&lt;&lt;endl;}}</pre><div class="rk">Hasil sebenar (GCC dijalankan)</div><pre class="ro">ditangkap: stok habis</pre></article><article class="rc" data-c="C# asas"><h4><code>Console.WriteLine / interpolasi</code><span class="rt">C# asas</span></h4><p>Contoh C#. Tidak dijalankan di sini (tiada .NET), hasil ialah jangkaan yang biasa.</p><pre class="cd">using System;
+var nama = &quot;Aina&quot;; int umur = 12;
+Console.WriteLine($&quot;{nama}, {umur} tahun&quot;);</pre><div class="rk">Hasil dijangka (tidak dijalankan di sini)</div><pre class="ro">Aina, 12 tahun</pre></article><article class="rc" data-c="C# asas"><h4><code>List&lt;T&gt; dan LINQ</code><span class="rt">C# asas</span></h4><p>Contoh C#. Tidak dijalankan di sini (tiada .NET), hasil ialah jangkaan yang biasa.</p><pre class="cd">using System; using System.Linq; using System.Collections.Generic;
+var n = new List&lt;int&gt;{3,1,2};
+Console.WriteLine(string.Join(&quot;,&quot;, n.OrderBy(x =&gt; x)));
+Console.WriteLine(n.Where(x =&gt; x &gt; 1).Sum());</pre><div class="rk">Hasil dijangka (tidak dijalankan di sini)</div><pre class="ro">1,2,3
+5</pre></article><article class="rc" data-c="C# asas"><h4><code>Dictionary</code><span class="rt">C# asas</span></h4><p>Contoh C#. Tidak dijalankan di sini (tiada .NET), hasil ialah jangkaan yang biasa.</p><pre class="cd">var d = new Dictionary&lt;string,int&gt;{{&quot;epal&quot;,3}};
+d[&quot;pisang&quot;] = 2;
+foreach (var kv in d) Console.WriteLine($&quot;{kv.Key}={kv.Value}&quot;);</pre><div class="rk">Hasil dijangka (tidak dijalankan di sini)</div><pre class="ro">epal=3
+pisang=2</pre></article><article class="rc" data-c="C# asas"><h4><code>string kaedah</code><span class="rt">C# asas</span></h4><p>Contoh C#. Tidak dijalankan di sini (tiada .NET), hasil ialah jangkaan yang biasa.</p><pre class="cd">var s = &quot;belajar c#&quot;;
+Console.WriteLine(s.ToUpper() + &quot; &quot; + s.Length + &quot; &quot; + s.Contains(&quot;c#&quot;));</pre><div class="rk">Hasil dijangka (tidak dijalankan di sini)</div><pre class="ro">BELAJAR C# 10 True</pre></article><article class="rc" data-c="C# asas"><h4><code>kelas dan sifat (property)</code><span class="rt">C# asas</span></h4><p>Contoh C#. Tidak dijalankan di sini (tiada .NET), hasil ialah jangkaan yang biasa.</p><pre class="cd">class Pelajar { public string Nama { get; set; } public int Umur { get; set; } }
+var p = new Pelajar { Nama = &quot;Aina&quot;, Umur = 12 };
+Console.WriteLine(p.Nama);</pre><div class="rk">Hasil dijangka (tidak dijalankan di sini)</div><pre class="ro">Aina</pre></article><article class="rc" data-c="C# asas"><h4><code>try / catch / finally</code><span class="rt">C# asas</span></h4><p>Contoh C#. Tidak dijalankan di sini (tiada .NET), hasil ialah jangkaan yang biasa.</p><pre class="cd">try { int.Parse(&quot;abc&quot;); }
+catch (FormatException e) { Console.WriteLine(&quot;Format salah&quot;); }
+finally { Console.WriteLine(&quot;selesai&quot;); }</pre><div class="rk">Hasil dijangka (tidak dijalankan di sini)</div><pre class="ro">Format salah
+selesai</pre></article><article class="rc" data-c="C# asas"><h4><code>int.TryParse</code><span class="rt">C# asas</span></h4><p>Contoh C#. Tidak dijalankan di sini (tiada .NET), hasil ialah jangkaan yang biasa.</p><pre class="cd">if (int.TryParse(&quot;42&quot;, out var n)) Console.WriteLine(n + 1);</pre><div class="rk">Hasil dijangka (tidak dijalankan di sini)</div><pre class="ro">43</pre></article><article class="rc" data-c="C# asas"><h4><code>async / await</code><span class="rt">C# asas</span></h4><p>Contoh C#. Tidak dijalankan di sini (tiada .NET), hasil ialah jangkaan yang biasa.</p><pre class="cd">using System.Threading.Tasks;
+await Task.Delay(100);
+Console.WriteLine(&quot;siap&quot;);</pre><div class="rk">Hasil dijangka (tidak dijalankan di sini)</div><pre class="ro">siap</pre></article><article class="rc" data-c="C# Unity"><h4><code>Update() dan Time.deltaTime</code><span class="rt">C# Unity</span></h4><p>Contoh C#. Tidak dijalankan di sini (tiada .NET), hasil ialah jangkaan yang biasa.</p><pre class="cd">void Update() {
+  transform.Translate(Vector3.right * speed * Time.deltaTime);
+}</pre><div class="rk">Hasil dijangka (tidak dijalankan di sini)</div><pre class="ro">(objek bergerak ke kanan sama laju pada semua kadar bingkai)</pre></article><article class="rc" data-c="C# Unity"><h4><code>Input dan Rigidbody</code><span class="rt">C# Unity</span></h4><p>Contoh C#. Tidak dijalankan di sini (tiada .NET), hasil ialah jangkaan yang biasa.</p><pre class="cd">if (Input.GetKeyDown(KeyCode.Space))
+  rb.AddForce(Vector3.up * 5f, ForceMode.Impulse);</pre><div class="rk">Hasil dijangka (tidak dijalankan di sini)</div><pre class="ro">(watak melompat bila Space ditekan)</pre></article></div><div class="rf-none">Tiada padanan. Cuba kata kunci lain.</div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/fungsi-c.js"></script>
+</body></html>

@@ -3,6 +3,10 @@
    Tambah terjemahan baharu dalam objek D di bawah (BM : EN). */
 (function () {
   const D = {
+    "Fungsi SQL": "SQL functions",
+    "36 klausa, hasil sebenar": "36 clauses, real output",
+    "Fungsi C, C++ & C#": "C, C++ & C# functions",
+    "36 contoh, GCC sebenar": "36 examples, real GCC output",
     "83 idea. Mulakan yang Mudah, kemudian naik tahap.": "83 ideas. Start with Easy, then level up.",
     "Untuk memahami: apa benda itu, penerangan, contoh, kesan dan kuiz. Termasuk": "To understand: what it is, explanation, examples, effects and quizzes. Includes",
     "Untuk mencari idea:": "To find ideas:",
@@ -34,7 +38,7 @@
     "Belajar ralat": "Learn about errors",
     "Jenis, cara baca, nyahpepijat": "Types, reading, debugging",
     "Kamus ralat": "Error dictionary",
-    "121 mesej, punca, penyelesaian": "121 messages, causes, fixes",
+    "145 mesej, punca, penyelesaian": "145 messages, causes, fixes",
     "Ralat HTTP & 500": "HTTP errors & 500",
     "Semua kod status + senarai semak": "All status codes + checklist",
     "Ralat logik": "Logic errors",

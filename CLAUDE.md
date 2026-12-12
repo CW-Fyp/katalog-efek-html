@@ -175,3 +175,8 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Mesej "tipikal" dalam kamus ralat tidak dijalankan; ayat boleh berbeza ikut versi.
 - efek.html masih tiada terjemahan EN penuh (cadangan #2 daripada pengguna).
 - Search Console: pengguna perlu daftar sendiri (lihat SEO-PANDUAN.md).
+
+## v9.13.1 (12 Dis 2026)
+- Betulkan bar bawah: dua butang menyala (Templat dikira dalam Katalog; butang halaman semasa kekal putih bila helaian dibuka). Kini satu sahaja; `act()` dalam js/site.js + CSS `:has(.bi.sel)`.
+- Tambah fungsi-sql (36, hasil SQLite sebenar) dan fungsi-c (36: 26 C/C++ hasil GCC sebenar + 10 C#/Unity bertanda "dijangka"). Kamus ralat 121 -> 145 (WordPress, cPanel, PHP, MySQL, DNS). sw `katalog-v27`.
+- Belum: terjemahan EN kandungan halaman baharu dan efek.html; Search Console (pengguna sendiri).

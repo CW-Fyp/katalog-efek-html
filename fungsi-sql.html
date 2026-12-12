@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fungsi dan klausa SQL dengan hasil sebenar — Katalog Web</title>
+<meta name="description" content="Fungsi dan klausa SQL: SELECT, JOIN, GROUP BY, subquery, CTE, fungsi tetingkap, dengan hasil sebenar SQLite.">
+<meta property="og:type" content="website"><meta property="og:title" content="Fungsi dan klausa SQL dengan hasil sebenar — Katalog Web"><meta property="og:description" content="Fungsi dan klausa SQL: SELECT, JOIN, GROUP BY, subquery, CTE, fungsi tetingkap, dengan hasil sebenar SQLite."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css"><link rel="stylesheet" href="css/ref.css">
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/fungsi-sql.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/fungsi-sql.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rujukan fungsi, komponen UI dan idea projek"><meta name="twitter:title" content="Fungsi dan klausa SQL dengan hasil sebenar — Katalog Web"><meta name="twitter:description" content="Fungsi dan klausa SQL: SELECT, JOIN, GROUP BY, subquery, CTE, fungsi tetingkap, dengan hasil sebenar SQLite."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Fungsi dan klausa SQL dengan hasil sebenar — Katalog Web", "description": "Fungsi dan klausa SQL: SELECT, JOIN, GROUP BY, subquery, CTE, fungsi tetingkap, dengan hasil sebenar SQLite.", "url": "https://cw-fyp.github.io/katalog-efek-html/fungsi-sql.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Fungsi SQL 🗄️</h1><p>Klausa dan fungsi SQL yang paling berguna, dijalankan sebenar pada jadual contoh (pelanggan dan jualan, data rekaan).</p></header></div>
+<div class="wrap bl"><div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Jadual contoh</a><a class="chip" href="#s-2">Senarai (36 entri)</a><a class="chip" href="#s-3">Kuiz</a></div></div>
+<div class="wrap bl">
+<section class="sec" id="s-1"><h2><span class="n">1</span>Jadual contoh</h2><p class="lead">Semua contoh guna dua jadual ini.</p><p>Hasil dijalankan dengan <b>SQLite</b>. MySQL/MariaDB (cPanel) hampir sama; perbezaan utama dinyatakan dalam nota (contoh <code>CONCAT()</code> lawan <code>||</code>, <code>NOW()</code> lawan <code>date()</code>).</p><pre class="cd">create table pelanggan(id integer primary key,nama text,bandar text,umur int);
+insert into pelanggan values(1,&#x27;Aina&#x27;,&#x27;Kuala Lumpur&#x27;,24),(2,&#x27;Budi&#x27;,&#x27;Johor Bahru&#x27;,31),(3,&#x27;Citra&#x27;,&#x27;Kuala Lumpur&#x27;,28),(4,&#x27;Dewi&#x27;,&#x27;Ipoh&#x27;,NULL),(5,&#x27;Eman&#x27;,&#x27;Johor Bahru&#x27;,45);
+create table jualan(id integer primary key,pelanggan_id int,item text,harga real,tarikh text);
+insert into jualan values(1,1,&#x27;Nasi lemak&#x27;,5.5,&#x27;2026-12-01&#x27;),(2,1,&#x27;Teh tarik&#x27;,3.0,&#x27;2026-12-02&#x27;),(3,2,&#x27;Roti canai&#x27;,2.5,&#x27;2026-12-02&#x27;),(4,3,&#x27;Nasi lemak&#x27;,5.5,&#x27;2026-12-03&#x27;),(5,3,&#x27;Kopi&#x27;,4.0,&#x27;2026-12-03&#x27;),(6,3,&#x27;Teh tarik&#x27;,3.0,&#x27;2026-12-04&#x27;),(7,9,&#x27;Kuih&#x27;,1.5,&#x27;2026-12-04&#x27;);</pre><div class="tip">Baca juga <a href="belajar-sql.html">Pangkalan data &amp; SQL</a> untuk asas dan <a href="kamus-ralat.html">Kamus Ralat</a> untuk mesej ralat SQL.</div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Senarai (36 entri)</h2><p class="lead">Cari, tapis ikut kumpulan, dan baca setiap kad.</p><div class="rf-bar"><input id="rfq" type="search" placeholder="Cari: JOIN, GROUP BY, COALESCE…" aria-label="Cari"><div class="chips"><button class="on" data-c="">Semua</button><button data-c="Agregat">Agregat</button><button data-c="Asas">Asas</button><button data-c="Fungsi">Fungsi</button><button data-c="JOIN">JOIN</button><button data-c="Keselamatan">Keselamatan</button><button data-c="Lanjutan">Lanjutan</button><button data-c="Struktur">Struktur</button><button data-c="Ubah data">Ubah data</button></div><span class="rf-n" id="rfn"></span></div><div class="rf-list"><article class="rc" data-c="Asas"><h4><code>SELECT</code><span class="rt">Asas</span></h4><p>Pilih lajur dari jadual.</p><pre class="cd">SELECT nama, bandar FROM pelanggan;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama | bandar
+-------------
+Aina | Kuala Lumpur
+Budi | Johor Bahru
+Citra | Kuala Lumpur
+Dewi | Ipoh
+Eman | Johor Bahru</pre></article><article class="rc" data-c="Asas"><h4><code>SELECT *  dan AS</code><span class="rt">Asas</span></h4><p>Semua lajur, dan beri nama samaran.</p><pre class="cd">SELECT nama AS pelanggan, umur AS &quot;umur (tahun)&quot; FROM pelanggan;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">pelanggan | umur (tahun)
+------------------------
+Aina | 24
+Budi | 31
+Citra | 28
+Dewi | NULL
+Eman | 45</pre><p class="rm">💡 Elak SELECT * dalam kod sebenar; nyatakan lajur.</p></article><article class="rc" data-c="Asas"><h4><code>WHERE</code><span class="rt">Asas</span></h4><p>Tapis baris mengikut syarat.</p><pre class="cd">SELECT nama FROM pelanggan WHERE bandar = &#x27;Kuala Lumpur&#x27; AND umur &gt; 25;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama
+----
+Citra</pre></article><article class="rc" data-c="Asas"><h4><code>ORDER BY / LIMIT</code><span class="rt">Asas</span></h4><p>Susun dan hadkan bilangan hasil.</p><pre class="cd">SELECT nama, umur FROM pelanggan ORDER BY umur DESC LIMIT 3;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama | umur
+-----------
+Eman | 45
+Budi | 31
+Citra | 28</pre><p class="rm">💡 NULL biasanya diletak di hujung (bergantung pangkalan data).</p></article><article class="rc" data-c="Asas"><h4><code>DISTINCT</code><span class="rt">Asas</span></h4><p>Buang nilai bertindih.</p><pre class="cd">SELECT DISTINCT bandar FROM pelanggan;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">bandar
+------
+Kuala Lumpur
+Johor Bahru
+Ipoh</pre></article><article class="rc" data-c="Asas"><h4><code>LIKE</code><span class="rt">Asas</span></h4><p>Padanan corak: % sebarang, _ satu aksara.</p><pre class="cd">SELECT nama FROM pelanggan WHERE nama LIKE &#x27;%a&#x27;;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama
+----
+Aina
+Citra</pre></article><article class="rc" data-c="Asas"><h4><code>IN / BETWEEN</code><span class="rt">Asas</span></h4><p>Salah satu daripada senarai / dalam julat.</p><pre class="cd">SELECT nama, umur FROM pelanggan WHERE bandar IN (&#x27;Ipoh&#x27;,&#x27;Johor Bahru&#x27;) OR umur BETWEEN 20 AND 25;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama | umur
+-----------
+Aina | 24
+Budi | 31
+Dewi | NULL
+Eman | 45</pre></article><article class="rc" data-c="Asas"><h4><code>IS NULL</code><span class="rt">Asas</span></h4><p>Semak nilai kosong. = NULL TIDAK berfungsi.</p><pre class="cd">SELECT nama FROM pelanggan WHERE umur IS NULL;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama
+----
+Dewi</pre><p class="rm">💡 umur = NULL sentiasa palsu; guna IS NULL.</p></article><article class="rc" data-c="Agregat"><h4><code>COUNT()</code><span class="rt">Agregat</span></h4><p>Bilangan baris.</p><pre class="cd">SELECT COUNT(*) AS jumlah, COUNT(umur) AS ada_umur FROM pelanggan;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">jumlah | ada_umur
+-----------------
+5 | 4</pre><p class="rm">💡 COUNT(lajur) tidak kira NULL.</p></article><article class="rc" data-c="Agregat"><h4><code>SUM() / AVG()</code><span class="rt">Agregat</span></h4><p>Jumlah dan purata.</p><pre class="cd">SELECT SUM(harga) AS jumlah, AVG(harga) AS purata FROM jualan;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">jumlah | purata
+---------------
+25.0 | 3.5714285714285716</pre></article><article class="rc" data-c="Agregat"><h4><code>MIN() / MAX()</code><span class="rt">Agregat</span></h4><p>Terkecil dan terbesar.</p><pre class="cd">SELECT MIN(harga), MAX(harga) FROM jualan;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">MIN(harga) | MAX(harga)
+-----------------------
+1.5 | 5.5</pre></article><article class="rc" data-c="Agregat"><h4><code>GROUP BY</code><span class="rt">Agregat</span></h4><p>Kumpulkan baris dan kira setiap kumpulan.</p><pre class="cd">SELECT bandar, COUNT(*) AS bil FROM pelanggan GROUP BY bandar;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">bandar | bil
+------------
+Ipoh | 1
+Johor Bahru | 2
+Kuala Lumpur | 2</pre></article><article class="rc" data-c="Agregat"><h4><code>HAVING</code><span class="rt">Agregat</span></h4><p>Tapis KUMPULAN (WHERE tapis baris).</p><pre class="cd">SELECT pelanggan_id, SUM(harga) AS jumlah FROM jualan GROUP BY pelanggan_id HAVING SUM(harga) &gt; 5;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">pelanggan_id | jumlah
+---------------------
+1 | 8.5
+3 | 12.5</pre></article><article class="rc" data-c="JOIN"><h4><code>INNER JOIN</code><span class="rt">JOIN</span></h4><p>Padankan baris dari dua jadual; hanya yang ada padanan.</p><pre class="cd">SELECT p.nama, j.item, j.harga FROM pelanggan p INNER JOIN jualan j ON j.pelanggan_id = p.id;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama | item | harga
+-------------------
+Aina | Nasi lemak | 5.5
+Aina | Teh tarik | 3.0
+Budi | Roti canai | 2.5
+Citra | Nasi lemak | 5.5
+Citra | Kopi | 4.0
+Citra | Teh tarik | 3.0</pre><p class="rm">💡 Jualan pelanggan_id 9 tiada pelanggan, jadi tidak muncul.</p></article><article class="rc" data-c="JOIN"><h4><code>LEFT JOIN</code><span class="rt">JOIN</span></h4><p>Semua dari jadual kiri, padanan kanan atau NULL.</p><pre class="cd">SELECT p.nama, j.item FROM pelanggan p LEFT JOIN jualan j ON j.pelanggan_id = p.id;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama | item
+-----------
+Aina | Nasi lemak
+Aina | Teh tarik
+Budi | Roti canai
+Citra | Kopi
+Citra | Nasi lemak
+Citra | Teh tarik
+Dewi | NULL
+Eman | NULL</pre><p class="rm">💡 Dewi dan Eman tiada jualan, tetapi masih muncul.</p></article><article class="rc" data-c="JOIN"><h4><code>JOIN + GROUP BY</code><span class="rt">JOIN</span></h4><p>Gabungan paling biasa dalam laporan.</p><pre class="cd">SELECT p.nama, COUNT(j.id) AS bil, COALESCE(SUM(j.harga),0) AS jumlah FROM pelanggan p LEFT JOIN jualan j ON j.pelanggan_id = p.id GROUP BY p.id ORDER BY jumlah DESC;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama | bil | jumlah
+-------------------
+Citra | 3 | 12.5
+Aina | 2 | 8.5
+Budi | 1 | 2.5
+Dewi | 0 | 0
+Eman | 0 | 0</pre></article><article class="rc" data-c="JOIN"><h4><code>Subquery</code><span class="rt">JOIN</span></h4><p>Pertanyaan dalam pertanyaan.</p><pre class="cd">SELECT nama FROM pelanggan WHERE id IN (SELECT pelanggan_id FROM jualan WHERE harga &gt; 4);</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama
+----
+Aina
+Citra</pre></article><article class="rc" data-c="Fungsi"><h4><code>COALESCE()</code><span class="rt">Fungsi</span></h4><p>Ganti NULL dengan nilai lalai.</p><pre class="cd">SELECT nama, COALESCE(umur, 0) AS umur FROM pelanggan;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama | umur
+-----------
+Aina | 24
+Budi | 31
+Citra | 28
+Dewi | 0
+Eman | 45</pre></article><article class="rc" data-c="Fungsi"><h4><code>CASE WHEN</code><span class="rt">Fungsi</span></h4><p>Syarat if/else dalam SQL.</p><pre class="cd">SELECT nama, CASE WHEN umur IS NULL THEN &#x27;tidak diketahui&#x27; WHEN umur &lt; 30 THEN &#x27;muda&#x27; ELSE &#x27;dewasa&#x27; END AS kumpulan FROM pelanggan;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama | kumpulan
+---------------
+Aina | muda
+Budi | dewasa
+Citra | muda
+Dewi | tidak diketahui
+Eman | dewasa</pre></article><article class="rc" data-c="Fungsi"><h4><code>UPPER / LOWER / LENGTH</code><span class="rt">Fungsi</span></h4><p>Fungsi teks.</p><pre class="cd">SELECT UPPER(nama), LENGTH(nama) FROM pelanggan LIMIT 2;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">UPPER(nama) | LENGTH(nama)
+--------------------------
+AINA | 4
+BUDI | 4</pre></article><article class="rc" data-c="Fungsi"><h4><code>SUBSTR / REPLACE / ||</code><span class="rt">Fungsi</span></h4><p>Potong, ganti dan sambung teks.</p><pre class="cd">SELECT SUBSTR(nama,1,2) || &#x27;...&#x27; AS singkat, REPLACE(bandar,&#x27;Kuala &#x27;,&#x27;K&#x27;) FROM pelanggan LIMIT 3;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">singkat | REPLACE(bandar,&#x27;Kuala &#x27;,&#x27;K&#x27;)
+--------------------------------------
+Ai... | KLumpur
+Bu... | Johor Bahru
+Ci... | KLumpur</pre><p class="rm">💡 MySQL guna CONCAT() untuk sambung.</p></article><article class="rc" data-c="Fungsi"><h4><code>ROUND()</code><span class="rt">Fungsi</span></h4><p>Bundarkan nombor.</p><pre class="cd">SELECT ROUND(AVG(harga), 2) FROM jualan;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">ROUND(AVG(harga), 2)
+--------------------
+3.57</pre></article><article class="rc" data-c="Fungsi"><h4><code>date() / strftime()</code><span class="rt">Fungsi</span></h4><p>Fungsi tarikh (SQLite). MySQL: DATE_FORMAT, NOW().</p><pre class="cd">SELECT tarikh, strftime(&#x27;%d/%m/%Y&#x27;, tarikh) AS papar, date(tarikh, &#x27;+7 day&#x27;) AS seminggu FROM jualan LIMIT 2;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">tarikh | papar | seminggu
+-------------------------
+2026-12-01 | 01/12/2026 | 2026-12-08
+2026-12-02 | 02/12/2026 | 2026-12-09</pre><p class="rm">💡 Setiap pangkalan data ada nama fungsi tarikh sendiri.</p></article><article class="rc" data-c="Ubah data"><h4><code>INSERT</code><span class="rt">Ubah data</span></h4><p>Tambah baris.</p><pre class="cd">INSERT INTO pelanggan(nama,bandar,umur) VALUES (&#x27;Farah&#x27;,&#x27;Ipoh&#x27;,22);</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">(ok)</pre><p class="rm">💡 Selepas ini jadual ada 6 baris. Sentiasa gunakan pernyataan bersedia (prepared statement) dalam kod sebenar.</p></article><article class="rc" data-c="Ubah data"><h4><code>UPDATE</code><span class="rt">Ubah data</span></h4><p>Ubah baris. SENTIASA ada WHERE.</p><pre class="cd">UPDATE pelanggan SET umur = 25 WHERE id = 1;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">(ok)</pre><p class="rm">💡 Tanpa WHERE, SEMUA baris diubah.</p></article><article class="rc" data-c="Ubah data"><h4><code>DELETE</code><span class="rt">Ubah data</span></h4><p>Padam baris. SENTIASA ada WHERE.</p><pre class="cd">DELETE FROM jualan WHERE pelanggan_id = 9;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">(ok)</pre><p class="rm">💡 Cuba SELECT dengan WHERE yang sama dahulu untuk lihat apa yang akan dipadam.</p></article><article class="rc" data-c="Struktur"><h4><code>CREATE TABLE</code><span class="rt">Struktur</span></h4><p>Cipta jadual dengan jenis dan kekangan.</p><pre class="cd">CREATE TABLE produk(id INTEGER PRIMARY KEY, nama TEXT NOT NULL, harga REAL CHECK(harga &gt;= 0));</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">(ok)</pre></article><article class="rc" data-c="Struktur"><h4><code>PRIMARY KEY / UNIQUE / FOREIGN KEY</code><span class="rt">Struktur</span></h4><p>Kekangan menjaga data betul. Lihat Kamus Ralat untuk ralat yang dihasilkan.</p><pre class="cd">SELECT sql FROM sqlite_master WHERE name = &#x27;pelanggan&#x27;;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">sql
+---
+CREATE TABLE pelanggan(id integer primary key,nama text,bandar text,umur int)</pre></article><article class="rc" data-c="Struktur"><h4><code>CREATE INDEX</code><span class="rt">Struktur</span></h4><p>Indeks mempercepat carian pada lajur yang kerap ditapis.</p><pre class="cd">CREATE INDEX idx_bandar ON pelanggan(bandar);</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">(ok)</pre><p class="rm">💡 Indeks melambatkan INSERT sedikit; jangan cipta tanpa sebab.</p></article><article class="rc" data-c="Struktur"><h4><code>ALTER TABLE</code><span class="rt">Struktur</span></h4><p>Tambah lajur pada jadual sedia ada.</p><pre class="cd">ALTER TABLE pelanggan ADD COLUMN emel TEXT;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">(ok)</pre></article><article class="rc" data-c="Lanjutan"><h4><code>UNION</code><span class="rt">Lanjutan</span></h4><p>Gabung hasil dua pertanyaan (lajur sama).</p><pre class="cd">SELECT nama FROM pelanggan WHERE bandar=&#x27;Ipoh&#x27; UNION SELECT item FROM jualan WHERE harga&gt;5;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama
+----
+Dewi
+Nasi lemak</pre></article><article class="rc" data-c="Lanjutan"><h4><code>EXISTS</code><span class="rt">Lanjutan</span></h4><p>Semak sama ada subquery ada hasil.</p><pre class="cd">SELECT nama FROM pelanggan p WHERE EXISTS (SELECT 1 FROM jualan j WHERE j.pelanggan_id = p.id);</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama
+----
+Aina
+Budi
+Citra</pre></article><article class="rc" data-c="Lanjutan"><h4><code>WITH (CTE)</code><span class="rt">Lanjutan</span></h4><p>Beri nama kepada pertanyaan sementara supaya mudah dibaca.</p><pre class="cd">WITH jumlah AS (SELECT pelanggan_id, SUM(harga) t FROM jualan GROUP BY pelanggan_id) SELECT p.nama, jumlah.t FROM jumlah JOIN pelanggan p ON p.id = jumlah.pelanggan_id;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">nama | t
+--------
+Aina | 8.5
+Budi | 2.5
+Citra | 12.5</pre></article><article class="rc" data-c="Lanjutan"><h4><code>Fungsi tetingkap ROW_NUMBER / SUM OVER</code><span class="rt">Lanjutan</span></h4><p>Kira merentasi baris tanpa meruntuhkan kumpulan.</p><pre class="cd">SELECT item, harga, ROW_NUMBER() OVER (ORDER BY harga DESC) AS ranking, SUM(harga) OVER () AS jumlah_semua FROM jualan LIMIT 3;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">item | harga | ranking | jumlah_semua
+-------------------------------------
+Nasi lemak | 5.5 | 1 | 25.0
+Nasi lemak | 5.5 | 2 | 25.0
+Kopi | 4.0 | 3 | 25.0</pre><p class="rm">💡 Disokong SQLite 3.25+, MySQL 8+, PostgreSQL.</p></article><article class="rc" data-c="Lanjutan"><h4><code>EXPLAIN QUERY PLAN</code><span class="rt">Lanjutan</span></h4><p>Lihat bagaimana pangkalan data jalankan pertanyaan.</p><pre class="cd">EXPLAIN QUERY PLAN SELECT * FROM pelanggan WHERE id = 3;</pre><div class="rk">Hasil sebenar (SQLite)</div><pre class="ro">id | parent | notused | detail
+------------------------------
+2 | 0 | 33 | SEARCH pelanggan USING INTEGER PRIMARY KEY (rowid=?)</pre><p class="rm">💡 Pertanyaan yang lambat: semak sama ada ia imbas seluruh jadual (SCAN) atau guna indeks (SEARCH).</p></article><article class="rc" data-c="Keselamatan"><h4><code>SQL injection (apa yang salah)</code><span class="rt">Keselamatan</span></h4><p>Jangan sambung input pengguna terus ke SQL.</p><pre class="cd">nama = &quot;x&#x27; OR &#x27;1&#x27;=&#x27;1&quot;
+SELECT * FROM pelanggan WHERE nama = &#x27;x&#x27; OR &#x27;1&#x27;=&#x27;1&#x27;</pre><div class="rk">Hasil sebenar (semua baris bocor!)</div><pre class="ro">nama
+----
+Aina
+Budi
+Citra
+Dewi
+Eman</pre><p class="rm">💡 Penyerang mengubah makna pertanyaan. Gunakan parameter: WHERE nama = ? (PDO / mysqli prepared).</p></article></div><div class="rf-none">Tiada padanan. Cuba kata kunci lain.</div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/fungsi-sql.js"></script>
+</body></html>
