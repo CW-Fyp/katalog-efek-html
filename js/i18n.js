@@ -3,6 +3,8 @@
    Tambah terjemahan baharu dalam objek D di bawah (BM : EN). */
 (function () {
   const D = {
+    "✓ Pautan disalin": "✓ Link copied",
+    "Sedia untuk ditampal (Ctrl+V). Kongsikan kepada rakan!": "Ready to paste (Ctrl+V). Share it with friends!",
     "Peta jalan belajar": "Learning roadmap",
     "Mula dari mana, ikut urutan": "Where to start, in order",
     "Asas komputer & internet": "Computer & internet basics",

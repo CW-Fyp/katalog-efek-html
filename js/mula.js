@@ -1,2 +1,6 @@
 (function(){var $=function(s){return document.querySelector(s)};function bd(){$('#bd').innerHTML=Object.keys(BL.badges).map(function(k){var b=BL.badges[k];return '<span class="badge '+(BL.have(k)?'':'off')+'" title="'+b[2]+'">'+b[0]+' '+b[1]+'</span>'}).join('')}bd();BL.onaward=bd;
-$('#sh').onclick=function(){var u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$('#shr').textContent='Disalin!'},function(){$('#shr').textContent=u})}})();
+$('#sh').onclick=function(){var u=location.href,b=this,r=$('#shr'),o=b.dataset.o||(b.dataset.o=b.textContent);
+function ok(){b.textContent='✓ Pautan disalin';b.classList.add('done');r.className='shr show';r.textContent='Sedia untuk ditampal (Ctrl+V). Kongsikan kepada rakan!';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=o;b.classList.remove('done');r.className='shr';r.textContent=''},2600)}
+function fb(){var t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();var g=false;try{g=document.execCommand('copy')}catch(e){}t.remove();if(g)ok();else{r.className='shr show man';r.textContent='Salin manual: '+u}}
+(navigator.clipboard?navigator.clipboard.writeText(u).then(ok,fb):(fb(),0))}
+})();
