@@ -122,3 +122,11 @@ Tiada library, tiada build step. Bahasa Melayu.
 
 ## v9.7 (12 Dis 2026)
 - Nav atas jadi "pulau terapung" (pil gelap, jarak dari tepi, bayang, sticky). `.sitenav` = pembungkus lutsinar; `.sitenav .in` = pil. Pautan aktif di-skrol ke tengah semasa muat, tepi kanan pudar supaya tidak terpotong. sw katalog-v19.
+
+## v9.8 (12 Dis 2026) — Nav dropdown, carian, 6 halaman baharu
+- **Nav** (`js/site.js` MENU + `css/site.css`): tajuk besar Utama, Mula, Belajar ▾, Katalog ▾, Templat. Dropdown klik (tutup bila klik luar/Esc). Telefon ≤900px: butang ☰ (jadi X) buka panel akordion. Tiada lagi tatal mendatar. `@view-transition` supaya bar kekal semasa navigasi (Chrome).
+- **Carian** (`js/search.js` + `js/search-index.json`): 🔍 / `/` / Ctrl+K. Indeks dijana `python3 tools/build_search.py` (JALANKAN semula bila tambah/ubah halaman, 535 entri).
+- **Halaman baharu** (dijana skrip, boleh disunting terus): belajar-html-css (padding, kotak model, px/rem, butang, flexbox), belajar-js, belajar-python (output sebenar), belajar-bahasa (C/C++/C#/Java dll + bahasa lama + hello world), belajar-bar (jenis bar, hamburger, demo hidup), kamus (~95 istilah). CSS kongsi: `css/belajar-pages.css`.
+- Tambah halaman baharu = daftar di MENU, `LALUAN`, `sw.js` (naik VERSION; kini katalog-v20), `mula.html`, `js/i18n.js`, kemudian bina semula indeks carian.
+- Keputusan: TIADA SPA/muat-semula-lembut (skrip 30 halaman akan redeclare). Tiada kod `reload`; lompat ke atas ialah navigasi halaman penuh biasa.
+- Isu tertunggak: EN hanya separa untuk halaman baharu; contoh C#, Swift, Kotlin, COBOL dll tidak dijalankan; view transition hanya Chrome/Edge.

@@ -3,6 +3,10 @@
    Tambah terjemahan baharu dalam objek D di bawah (BM : EN). */
 (function () {
   const D = {
+    /* v9.8 nav & halaman baharu */
+    'Cari': 'Search', 'Katalog': 'Catalog', 'Mulakan': 'Get started', 'Bahasa & kod': 'Languages & code', 'Reka bentuk & sistem': 'Design & systems', 'Perniagaan': 'Business',
+    'HTML & CSS': 'HTML & CSS', 'JavaScript': 'JavaScript', 'Python': 'Python', 'Bahasa pengaturcaraan': 'Programming languages', 'Jenis-jenis bar': 'Types of bars', 'Kamus istilah': 'Glossary', 'Kamus': 'Glossary',
+    'Semua': 'All', 'Semua istilah': 'All terms', 'Kuiz': 'Quiz', 'Demo hidup': 'Live demos', 'Hamburger': 'Hamburger', 'Efek': 'Effects', 'Bahasa lama': 'Old languages',
     /* belajar-anim (diterjemah v9.6) */
     "Tekan butang": "Press the button",
     "pada setiap animasi": "on each animation",

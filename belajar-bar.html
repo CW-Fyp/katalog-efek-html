@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenis-jenis bar dan navigasi — Katalog Web</title>
+<meta name="description" content="Navbar, sidebar, floating bar, bottom tab, hamburger menu, breadcrumb dan efek, dengan demo hidup.">
+<meta property="og:type" content="website"><meta property="og:title" content="Jenis-jenis bar dan navigasi — Katalog Web"><meta property="og:description" content="Navbar, sidebar, floating bar, bottom tab, hamburger menu, breadcrumb dan efek, dengan demo hidup."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Jenis-jenis bar & navigasi 🧭</h1><p>Navbar, sidebar, floating bar, hamburger dan lain-lain. Kenal nama, kegunaan dan efeknya.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Senarai jenis</a><a class="chip" href="#s-2">Hamburger</a><a class="chip" href="#s-3">Demo hidup</a><a class="chip" href="#s-4">Efek</a><a class="chip" href="#s-5">Bila guna</a><a class="chip" href="#s-6">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Apa itu "bar" dalam laman web dan aplikasi?</h2><p class="lead">Bar ialah jalur yang mengumpul pautan atau alat. Ia cara utama pengguna bergerak di dalam laman. Ada banyak jenis, dan nama yang tepat memudahkan anda berbincang dengan pereka atau pengaturcara.</p><div class="tw"><table class="tb"><tr><th>Nama</th><th>Di mana</th><th>Untuk apa</th></tr>
+<tr><td><b>Top bar / Navbar</b></td><td>Atas halaman</td><td>Menu utama dan logo</td></tr>
+<tr><td><b>Sticky header</b></td><td>Atas, melekat bila skrol</td><td>Menu sentiasa kelihatan</td></tr>
+<tr><td><b>Floating bar / Island nav</b></td><td>Terapung, berjarak dari tepi</td><td>Rupa moden, seperti "pulau"</td></tr>
+<tr><td><b>Sidebar</b></td><td>Tepi kiri atau kanan</td><td>Dashboard dan sistem dengan banyak menu</td></tr>
+<tr><td><b>Bottom tab bar</b></td><td>Bawah skrin telefon</td><td>Menu utama aplikasi mudah alih (mudah dicapai ibu jari)</td></tr>
+<tr><td><b>Hamburger menu ☰</b></td><td>Ikon, buka menu tersembunyi</td><td>Jimat ruang di skrin kecil</td></tr>
+<tr><td><b>Dropdown / Mega menu</b></td><td>Turun dari menu</td><td>Kumpul banyak pautan dalam kumpulan</td></tr>
+<tr><td><b>Breadcrumb</b></td><td>Bawah navbar</td><td>Tunjuk lokasi: Utama › Belajar › Python</td></tr>
+<tr><td><b>Tab bar</b></td><td>Dalam kandungan</td><td>Tukar paparan dalam halaman yang sama</td></tr>
+<tr><td><b>Progress bar skrol</b></td><td>Garis nipis di atas</td><td>Tunjuk berapa jauh sudah dibaca</td></tr>
+<tr><td><b>Search / Command bar</b></td><td>Atas atau modal</td><td>Cari dan lompat (cth Ctrl+K)</td></tr>
+<tr><td><b>Announcement bar</b></td><td>Paling atas</td><td>Promosi atau pengumuman</td></tr></table></div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Hamburger menu ☰</h2><p class="lead">Ikon tiga garisan mendatar yang kelihatan seperti burger (roti, inti, roti). Ditekan untuk membuka menu tersembunyi. Dipopularkan di telefon kerana skrin kecil tiada ruang untuk semua pautan.</p><div class="g2"><div class="dm"><h4>🍔 Cuba tekan</h4><div style="display:flex;gap:14px;align-items:center"><button class="hmb" id="hm" aria-label="Menu"><b></b><b></b><b></b></button><div id="hmo" style="font-weight:700">Tertutup</div></div></div>
+<div class="note"><b>Kebaikan:</b> jimat ruang, rupa bersih.<br><b>Keburukan:</b> pengguna tidak nampak pilihan, jadi kurang diklik. Di komputer yang ada ruang, lebih baik tunjuk menu terus. Beri label teks "Menu" jika ruang ada.</div></div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Contoh hidup setiap jenis bar</h2><p class="lead">Cuba satu persatu.</p>
+<div class="dbar"><div class="lbl">1. Top bar / Navbar (klik pautan)</div><div class="stg"><div class="nvx" id="n1"><b>Logo</b><a class="on">Utama</a><a>Produk</a><a>Tentang</a><span class="sp"></span><a>Log masuk</a></div></div></div>
+<div class="dbar" style="margin-top:12px"><div class="lbl">2. Floating bar / Island nav (tekan untuk kembang)</div><div class="stg" style="background:linear-gradient(135deg,#99f6e4,#fed7aa)"><div class="isl" id="n2"><span>🎵</span><span>Sedang main</span></div></div></div>
+<div class="dbar" style="margin-top:12px"><div class="lbl">3. Sidebar (tekan butang untuk kecilkan)</div><div class="stg"><button class="chips" id="sdb" style="border:2px solid #0f766e;background:#fff;color:#0b5a54;border-radius:99px;padding:6px 14px;font-weight:700;cursor:pointer;margin-bottom:8px">↔ Kecil / Besar</button><div class="sdb" id="n3"><div class="sd"><div>🏠 Utama</div><div>📦 Pesanan</div><div>👥 Pelanggan</div><div>⚙️ Tetapan</div></div><div class="mn2">Kandungan utama ada di sini. Bila sidebar dikecilkan, ruang kandungan bertambah.</div></div></div></div>
+<div class="dbar" style="margin-top:12px"><div class="lbl">4. Bottom tab bar (menu aplikasi telefon)</div><div class="stg"><div class="btab" id="n4"><button class="on"><span>🏠</span>Utama</button><button><span>🔍</span>Cari</button><button><span>🛒</span>Troli</button><button><span>👤</span>Saya</button></div></div></div>
+<div class="dbar" style="margin-top:12px"><div class="lbl">5. Tab bar dengan penunjuk bergelongsor</div><div class="stg"><div class="tabx" id="n5"><button class="on">Ringkasan</button><button>Ciri</button><button>Harga</button><i></i></div></div></div>
+<div class="dbar" style="margin-top:12px"><div class="lbl">6. Skrol: bar sembunyi bila skrol ke bawah, muncul bila ke atas + progress + butang ke atas</div><div class="scb" id="n6"><div class="pg" id="n6p"></div><div class="hd" id="n6h">Header yang bijak</div><p>Skrol ke bawah dalam kotak ini. Header akan menyorok supaya ada ruang membaca. Skrol sedikit ke atas dan ia muncul semula.</p><p>Garis oren di atas menunjukkan berapa jauh anda sudah baca.</p><p>Butang bulat di bawah membawa anda ke atas.</p><p>Teknik ini biasa di aplikasi berita dan blog.</p><p>Baris tambahan untuk memanjangkan kandungan.</p><p>Baris tambahan untuk memanjangkan kandungan.</p><p>Baris tambahan untuk memanjangkan kandungan.</p><p>Baris tambahan untuk memanjangkan kandungan.</p><p>Hujung kandungan.</p></div></div>
+<div class="dbar" style="margin-top:12px"><div class="lbl">7. Breadcrumb</div><div class="stg"><nav style="font-size:14px"><a href="index.html">Utama</a> › <a href="mula.html">Belajar</a> › <b>Jenis-jenis bar</b></nav></div></div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Efek menarik untuk bar</h2><p class="lead">Sedikit gerakan menjadikan bar hidup. Berhati-hati supaya tidak berat.</p><div class="tw"><table class="tb"><tr><th>Efek</th><th>Cara kerja</th><th>Beban</th></tr>
+<tr><td>Garis bawah gelongsor</td><td>Garis kecil bergerak ke pautan aktif (transform)</td><td><span class="pill">Ringan</span></td></tr>
+<tr><td>Sembunyi bila skrol ke bawah</td><td>translateY(-100%) bila arah skrol ke bawah</td><td><span class="pill">Ringan</span></td></tr>
+<tr><td>Mengecil bila skrol</td><td>Kurangkan padding dan saiz logo selepas beberapa piksel</td><td><span class="pill">Ringan</span></td></tr>
+<tr><td>Kaca / blur (glassmorphism)</td><td>backdrop-filter: blur(). Cantik tetapi boleh berat di telefon lama</td><td><span class="pill o">Sederhana</span></td></tr>
+<tr><td>Pulau terapung kembang</td><td>Lebar dan jejari sudut berubah dengan transisi</td><td><span class="pill">Ringan</span></td></tr>
+<tr><td>Progress skrol</td><td>scaleX berdasarkan kedudukan skrol</td><td><span class="pill">Ringan</span></td></tr>
+<tr><td>Mega menu dengan masuk lembut</td><td>Opacity + translate semasa buka</td><td><span class="pill">Ringan</span></td></tr></table></div>
+<div class="tip">Lihat kod sebenar di <a href="pustaka.html">Pustaka Animasi</a> dan <a href="efek.html">Efek</a> (kategori Navigasi). Lihat juga <a href="banding.html">3 Cara</a> untuk navbar dalam CSS, Tailwind dan Bootstrap.</div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Bila guna yang mana?</h2><p class="lead"></p><div class="crd"><div class="it"><h4>Laman perniagaan kecil</h4><p>Top bar + hamburger di telefon. Mudah dan biasa.</p></div><div class="it"><h4>Dashboard / sistem</h4><p>Sidebar di kiri + top bar kecil. Banyak menu, ruang kandungan besar.</p></div><div class="it"><h4>Aplikasi telefon (PWA)</h4><p>Bottom tab bar, maksimum 5 item. Mudah dicapai ibu jari.</p></div><div class="it"><h4>Portfolio / laman moden</h4><p>Floating island nav dengan sedikit kaca. Tampak premium.</p></div><div class="it"><h4>Dokumentasi / belajar</h4><p>Sidebar kandungan + carian (Ctrl+K) + breadcrumb.</p></div><div class="it"><h4>Laman banyak kategori</h4><p>Dropdown atau mega menu dikumpul mengikut tajuk besar. Itulah yang digunakan di laman ini.</p></div></div></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Uji kefahaman</h2><p class="lead"></p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-bar.js"></script>
+</body></html>

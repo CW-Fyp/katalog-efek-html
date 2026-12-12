@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python untuk pemula — Katalog Web</title>
+<meta name="description" content="Apa itu Python, gunanya, perbandingan dengan JavaScript, contoh kod dengan hasil sebenar, dan cara bermula percuma.">
+<meta property="og:type" content="website"><meta property="og:title" content="Python untuk pemula — Katalog Web"><meta property="og:description" content="Apa itu Python, gunanya, perbandingan dengan JavaScript, contoh kod dengan hasil sebenar, dan cara bermula percuma."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Python untuk pemula 🐍</h1><p>Bahasa yang mudah dibaca, digunakan untuk AI, data, automasi dan web. Percuma untuk semua.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Apa itu</a><a class="chip" href="#s-2">vs JavaScript</a><a class="chip" href="#s-3">Asas</a><a class="chip" href="#s-4">Ramal hasil</a><a class="chip" href="#s-5">Flask</a><a class="chip" href="#s-6">Mula percuma</a><a class="chip" href="#s-7">Bahasa lain</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Python: bahasa yang mudah dibaca</h2><p class="lead">Python dicipta oleh Guido van Rossum dan dikeluarkan pada 1991. Namanya datang daripada kumpulan komedi Monty Python, bukan ular. Kodnya dibaca hampir seperti bahasa Inggeris, sebab itu ramai pemula bermula dengan Python.</p><div class="crd"><div class="it"><h4>🤖 AI &amp; pembelajaran mesin</h4><p>Bahasa utama untuk AI: pustaka seperti PyTorch, TensorFlow dan scikit-learn.</p></div>
+<div class="it"><h4>📊 Data &amp; sains</h4><p>Analisis data dengan pandas, graf dengan matplotlib, pengiraan dengan numpy.</p></div>
+<div class="it"><h4>⚙️ Automasi</h4><p>Ubah nama 1,000 fail, isi Excel, hantar e-mel, semua dengan beberapa baris.</p></div>
+<div class="it"><h4>🌐 Web (bahagian pelayan)</h4><p>Bina bahagian belakang dengan Django, Flask atau FastAPI.</p></div>
+<div class="it"><h4>🔧 Skrip &amp; alat</h4><p>Bot Telegram, pengikis web, ujian automatik, kawalan ESP32 (MicroPython).</p></div>
+<div class="it"><h4>🎮 Permainan kecil</h4><p>Pygame untuk permainan 2D dan belajar logik.</p></div></div>
+<div class="tip">Python <b>percuma dan sumber terbuka</b>. Tiada yuran lesen.</div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Python lawan JavaScript</h2><p class="lead">Kedua-duanya bahasa peringkat tinggi. JS berjalan dalam pelayar; Python biasanya berjalan di komputer atau pelayan.</p><div class="g2"><div><b>Python</b><pre class="cd">buah = ["epal", "pisang"]
+for b in buah:
+    print(b)
+
+def tambah(a, b):
+    return a + b</pre></div><div><b>JavaScript</b><pre class="cd">const buah = ["epal", "pisang"];
+for (const b of buah) {
+  console.log(b);
+}
+
+function tambah(a, b) {
+  return a + b;
+}</pre></div></div><div class="note"><b>Beza paling penting:</b> Python guna <b>inden (ruang di awal baris)</b> untuk menunjukkan blok kod. JS guna kurungan <code>{ }</code>. Dalam Python, inden yang salah = ralat.</div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Asas Python dengan hasil sebenar</h2><p class="lead">Setiap contoh di bawah telah dijalankan dan hasilnya dipaparkan.</p><pre class="cd">nama = &quot;Aina&quot;
+umur = 12
+print(&quot;Nama saya&quot;, nama, &quot;dan umur&quot;, umur)</pre><div class="ot">Nama saya Aina dan umur 12</div><pre class="cd">nama = &quot;Aina&quot;
+print(f&quot;Hai, {nama}! Tahun depan umur kamu {12 + 1}.&quot;)</pre><div class="ot">Hai, Aina! Tahun depan umur kamu 13.</div><pre class="cd">buah = [&quot;epal&quot;, &quot;pisang&quot;, &quot;mangga&quot;]
+buah.append(&quot;durian&quot;)
+print(len(buah), &quot;jenis buah&quot;)
+print(buah[0], buah[-1])</pre><div class="ot">4 jenis buah
+epal durian</div><pre class="cd">harga = {&quot;nasi lemak&quot;: 3.5, &quot;teh tarik&quot;: 2.0}
+print(harga[&quot;teh tarik&quot;])
+for menu, rm in harga.items():
+    print(menu, &quot;= RM&quot;, rm)</pre><div class="ot">2.0
+nasi lemak = RM 3.5
+teh tarik = RM 2.0</div><pre class="cd">def diskaun(jumlah):
+    if jumlah &gt;= 100:
+        return jumlah * 0.9
+    return jumlah
+
+print(diskaun(120))
+print(diskaun(50))</pre><div class="ot">108.0
+50</div><pre class="cd">for i in range(1, 6):
+    print(i, &quot;x 3 =&quot;, i * 3)</pre><div class="ot">1 x 3 = 3
+2 x 3 = 6
+3 x 3 = 9
+4 x 3 = 12
+5 x 3 = 15</div><pre class="cd">kuasa_dua = [n * n for n in range(1, 6)]
+print(kuasa_dua)</pre><div class="ot">[1, 4, 9, 16, 25]</div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Ramal hasilnya</h2><p class="lead">Membaca kod dan meramal hasil ialah cara terbaik belajar. Pilih jawapan, kemudian lihat penjelasan.</p><div id="qz"></div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Python di web: contoh Flask</h2><p class="lead">Flask ialah rangka kerja kecil untuk membina laman dengan Python. Ini aplikasi lengkap dengan satu halaman:</p><pre class="cd">from flask import Flask
+app = Flask(__name__)
+
+@app.route("/")
+def utama():
+    return "&lt;h1&gt;Salam dari Python!&lt;/h1&gt;"
+
+if __name__ == "__main__":
+    app.run()</pre>
+<div class="tip">Pasang dahulu dengan <code>pip install flask</code>, jalankan <code>python app.py</code>, buka <code>http://127.0.0.1:5000</code>.</div>
+<div class="note"><b>Nota hosting:</b> hos kongsi PHP biasa tidak semestinya menyokong Python. Sesetengah cPanel ada "Setup Python App", ada yang tiada. Semak dengan penyedia hosting anda.</div></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Cara bermula secara percuma</h2><p class="lead">Semua yang di bawah boleh digunakan tanpa bayaran.</p><div class="crd"><div class="it"><h4>1. Pasang Python</h4><p>Muat turun dari python.org. Atau tidak pasang apa-apa: guna Google Colab di pelayar.</p></div>
+<div class="it"><h4>2. Editor</h4><p>VS Code (percuma) atau IDLE yang datang bersama Python.</p></div>
+<div class="it"><h4>3. Program pertama</h4><p>Simpan <code>print("Hai")</code> dalam <code>hai.py</code>, kemudian jalankan <code>python hai.py</code>.</p></div>
+<div class="it"><h4>4. Belajar</h4><p>Tutorial rasmi di docs.python.org dan kursus percuma freeCodeCamp.</p></div></div></section>
+<section class="sec" id="s-7"><h2><span class="n">7</span>Bahasa lain? Lihat perbandingan</h2><p class="lead">Python bukan satu-satunya pilihan. Lihat <a href="belajar-bahasa.html">Bahasa pengaturcaraan</a> untuk C, C++, C#, Java dan lain-lain.</p></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-python.js"></script>
+</body></html>

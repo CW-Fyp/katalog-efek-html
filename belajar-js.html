@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript dari asas — Katalog Web</title>
+<meta name="description" content="Pemboleh ubah, syarat, fungsi, DOM, peristiwa dan gelung dengan demo hidup.">
+<meta property="og:type" content="website"><meta property="og:title" content="JavaScript dari asas — Katalog Web"><meta property="og:description" content="Pemboleh ubah, syarat, fungsi, DOM, peristiwa dan gelung dengan demo hidup."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>JavaScript dari asas ⚡</h1><p>Buat laman web bergerak. Cuba setiap contoh terus di halaman ini.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Apa itu</a><a class="chip" href="#s-2">Jenis data</a><a class="chip" href="#s-3">Syarat & fungsi</a><a class="chip" href="#s-4">DOM</a><a class="chip" href="#s-5">Gelung</a><a class="chip" href="#s-6">Ralat</a><a class="chip" href="#s-7">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>JavaScript ialah otot laman web</h2><p class="lead">HTML ialah tulang, CSS ialah pakaian, JavaScript (JS) membuatnya bergerak dan bertindak balas.</p><div class="dm"><h4>🖱️ Cuba: JS menjadikan butang hidup</h4><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="demob" id="jb">Tekan saya</button><span id="jo" style="font-weight:700">Anda belum tekan.</span></div>
+<pre class="cd">let kiraan = 0;
+butang.addEventListener("click", () =&gt; {
+  kiraan = kiraan + 1;
+  teks.textContent = "Anda tekan " + kiraan + " kali";
+});</pre></div>
+<div class="tip">JS berjalan terus dalam pelayar anda. Tidak perlu pasang apa-apa. Tekan <b>F12</b> untuk membuka alat pemaju dan lihat tab Console.</div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Pemboleh ubah dan jenis data</h2><p class="lead">Pemboleh ubah ialah kotak berlabel untuk menyimpan nilai.</p><pre class="cd"><span class="k">let</span> nama = <span class="s">"Aina"</span>;      <span class="c">// teks (string)</span>
+<span class="k">let</span> umur = 12;            <span class="c">// nombor (number)</span>
+<span class="k">let</span> pelajar = true;       <span class="c">// ya/tidak (boolean)</span>
+<span class="k">let</span> buah = ["epal", "pisang"];   <span class="c">// senarai (array)</span>
+<span class="k">const</span> pi = 3.14;          <span class="c">// const = tidak boleh ditukar</span></pre>
+<div class="dm"><h4>🔍 Apakah jenisnya? (typeof)</h4><div class="chips" id="tv"><button data-v='"Aina"'>"Aina"</button><button data-v="12">12</button><button data-v="true">true</button><button data-v='["a","b"]'>["a","b"]</button><button data-v="null">null</button><button data-v="undefined">undefined</button></div><div class="out" id="to">Pilih satu nilai.</div></div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Syarat dan fungsi</h2><p class="lead">Syarat (if) membuat keputusan. Fungsi ialah resipi yang boleh dipanggil berkali-kali.</p><div class="dm"><h4>🎟️ Harga tiket ikut umur</h4><label><b>Umur</b><input type="range" id="ua" min="1" max="80" value="10"><span id="uav">10</span></label>
+<pre class="cd"><span class="k">function</span> harga(umur) {
+  <span class="k">if</span> (umur &lt; 5) <span class="k">return</span> "Percuma";
+  <span class="k">else if</span> (umur &lt; 13) <span class="k">return</span> "RM5";
+  <span class="k">else</span> <span class="k">return</span> "RM10";
+}</pre><div class="out" id="uo2"></div></div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>DOM dan peristiwa</h2><p class="lead">DOM ialah "peta" laman yang JS boleh ubah. Peristiwa (event) ialah sesuatu yang berlaku, seperti klik.</p><div class="dm"><h4>📝 Senarai tugasan mini</h4><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ti" placeholder="Tulis tugasan" style="flex:1;min-width:150px;padding:9px;border:2px solid #cfe7e4;border-radius:10px"><button class="demob" id="ta">Tambah</button></div><ul id="tl" style="padding-left:20px"></ul>
+<pre class="cd"><span class="k">const</span> li = document.createElement("li");   <span class="c">// cipta elemen</span>
+li.textContent = input.value;                 <span class="c">// letak teks</span>
+senarai.appendChild(li);                      <span class="c">// masukkan ke halaman</span></pre></div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Array dan gelung</h2><p class="lead">Array menyimpan banyak nilai. Gelung mengulang kerja tanpa menulis banyak kali.</p><div class="dm"><h4>🔁 Bina senarai dengan gelung</h4><label><b>Bilangan</b><input type="range" id="ga" min="1" max="10" value="4"><span id="gav">4</span></label><div id="gl" class="fxd" style="flex-wrap:wrap"></div>
+<pre class="cd"><span class="k">for</span> (<span class="k">let</span> i = 1; i &lt;= n; i++) {
+  kotak.innerHTML += "&lt;div&gt;" + i + "&lt;/div&gt;";
+}</pre></div></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Bila ada ralat, jangan panik</h2><p class="lead">Semua pengaturcara membuat ralat. Membaca mesej ralat ialah separuh daripada kemahiran.</p><div class="tw"><table class="tb"><tr><th>Mesej</th><th>Maksud biasa</th></tr>
+<tr><td><code>ReferenceError: x is not defined</code></td><td>Anda guna nama yang belum dicipta atau tersalah eja.</td></tr>
+<tr><td><code>TypeError: Cannot read properties of null</code></td><td>Elemen tidak dijumpai (id salah, atau skrip jalan sebelum elemen wujud).</td></tr>
+<tr><td><code>SyntaxError: Unexpected token</code></td><td>Tertinggal kurungan, koma atau petikan.</td></tr></table></div>
+<div class="tip"><b>Cara debug:</b> buka F12, lihat Console untuk baris ralat, dan guna <code>console.log(nilai)</code> untuk melihat nilai pada setiap langkah.</div></section>
+<section class="sec" id="s-7"><h2><span class="n">7</span>Seterusnya</h2><p class="lead">Sudah faham asas? Cuba tulis kod sendiri dalam <a href="makmal-kod.html">Makmal Kod</a> (4 misi JavaScript) atau lihat <a href="belajar-python.html">Python</a>.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-js.js"></script>
+</body></html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bahasa pengaturcaraan — Katalog Web</title>
+<meta name="description" content="C, C++, C#, Java, Python, JavaScript, PHP, Go, Rust dan bahasa lama: kegunaan, kesukaran dan contoh Hai dunia.">
+<meta property="og:type" content="website"><meta property="og:title" content="Bahasa pengaturcaraan — Katalog Web"><meta property="og:description" content="C, C++, C#, Java, Python, JavaScript, PHP, Go, Rust dan bahasa lama: kegunaan, kesukaran dan contoh Hai dunia."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Bahasa pengaturcaraan 🔤</h1><p>Kenal C, C++, C#, Java, Python, JavaScript dan lain-lain, termasuk yang sudah ditinggalkan.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Apa itu</a><a class="chip" href="#s-2">Kad bahasa</a><a class="chip" href="#s-3">C / C++ / C#</a><a class="chip" href="#s-4">Bahasa lama</a><a class="chip" href="#s-5">Pilih bahasa</a><a class="chip" href="#s-6">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Bahasa pengaturcaraan ialah apa?</h2><p class="lead">Komputer hanya faham nombor. Bahasa pengaturcaraan ialah cara manusia menulis arahan dengan perkataan, lalu ditukar menjadi sesuatu yang komputer faham. Ada ratusan bahasa. Setiap satu dibuat untuk tujuan tertentu.</p><div class="g2"><div class="dm"><h4>🔧 Dikompil (compiled)</h4><p>Kod ditukar dahulu kepada fail aplikasi, kemudian dijalankan. Biasanya laju. Contoh: C, C++, Go, Rust, Java, C#.</p></div><div class="dm"><h4>📜 Ditafsir (interpreted)</h4><p>Kod dibaca dan dijalankan baris demi baris oleh penterjemah. Lebih mudah dicuba. Contoh: Python, JavaScript, PHP, Ruby.</p></div></div>
+<div class="tip"><b>Peringkat rendah lawan tinggi:</b> peringkat rendah (C) dekat dengan perkakasan, laju tetapi anda urus banyak perkara sendiri. Peringkat tinggi (Python) lebih dekat dengan bahasa manusia, lebih mudah, kurang kawalan.</div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Kad bahasa dengan program "Hai, dunia!"</h2><p class="lead">Setiap bahasa dengan tahun, pencipta, kegunaan, kesukaran dan contoh program pertama. Tekan kategori untuk menapis.</p><div class="chips" id="fk"><button class="on" data-k="">Semua</button><button data-k="sistem">Sistem & prestasi</button><button data-k="aplikasi">Aplikasi</button><button data-k="web">Web</button><button data-k="data">Data & AI</button><button data-k="lama">Lama / warisan</button></div><div class="crd" id="cd"><div class="it" data-k="sistem"><h4>C <span class="pill">Aktif</span></h4><p><b>1972</b> · Dennis Ritchie (Bell Labs)</p><p>Sistem pengendalian, pemacu, mikropengawal, perisian terbenam.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●●○</span></p><p>Sangat hampir dengan perkakasan. Linux dan banyak alat dibina dengan C. Tiada objek, anda urus memori sendiri.</p><pre class="cd">#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&quot;Hai, dunia!\n&quot;);
+    return 0;
+}</pre></div><div class="it" data-k="sistem"><h4>C++ <span class="pill">Aktif</span></h4><p><b>1985</b> · Bjarne Stroustrup</p><p>Enjin permainan, pelayar, aplikasi berprestasi tinggi, perisian kewangan.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●●●</span></p><p>Lanjutan C dengan objek dan banyak ciri. Sangat laju tetapi rumit dipelajari.</p><pre class="cd">#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; &quot;Hai, dunia!&quot; &lt;&lt; std::endl;
+    return 0;
+}</pre></div><div class="it" data-k="aplikasi"><h4>C# <span class="pill">Aktif</span></h4><p><b>2000</b> · Microsoft (Anders Hejlsberg)</p><p>Aplikasi Windows, laman web .NET, permainan Unity.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●○○</span></p><p>Disebut "C sharp". Bukan C dan bukan C++. Sangat popular untuk permainan Unity dan sistem perniagaan.</p><pre class="cd">using System;
+
+class Program {
+    static void Main() {
+        Console.WriteLine(&quot;Hai, dunia!&quot;);
+    }
+}</pre></div><div class="it" data-k="aplikasi"><h4>Java <span class="pill">Aktif</span></h4><p><b>1995</b> · Sun Microsystems (James Gosling)</p><p>Aplikasi Android (lama), sistem bank dan perusahaan, pelayan besar.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●○○</span></p><p>Bukan JavaScript! Nama sahaja serupa. "Tulis sekali, jalan di mana-mana" melalui JVM.</p><pre class="cd">public class Hai {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hai, dunia!&quot;);
+    }
+}</pre></div><div class="it" data-k="web"><h4>JavaScript <span class="pill">Aktif</span></h4><p><b>1995</b> · Brendan Eich (Netscape)</p><p>Laman web interaktif, bahagian pelayan dengan Node.js, aplikasi mudah alih.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●○○○</span></p><p>Satu-satunya bahasa yang berjalan terus dalam pelayar. Wajib untuk web.</p><pre class="cd">console.log(&quot;Hai, dunia!&quot;);</pre></div><div class="it" data-k="data"><h4>Python <span class="pill">Aktif</span></h4><p><b>1991</b> · Guido van Rossum</p><p>AI, data, automasi, bahagian pelayan web, skrip.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●○○○○</span></p><p>Paling mesra pemula. Lihat <a href="belajar-python.html">halaman Python</a>.</p><pre class="cd">print(&quot;Hai, dunia!&quot;)</pre></div><div class="it" data-k="web"><h4>PHP <span class="pill">Aktif</span></h4><p><b>1995</b> · Rasmus Lerdorf</p><p>Bahagian pelayan web, WordPress, Laravel. Disokong hampir semua cPanel.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●○○○</span></p><p>Menjalankan sebahagian besar web (termasuk WordPress). Hos murah hampir semuanya menyokong PHP.</p><pre class="cd">&lt;?php
+echo &quot;Hai, dunia!&quot;;</pre></div><div class="it" data-k="sistem"><h4>Go <span class="pill">Aktif</span></h4><p><b>2009</b> · Google (Robert Griesemer, Rob Pike, Ken Thompson)</p><p>Perkhidmatan pelayan, alat awan, Docker dan Kubernetes.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●○○</span></p><p>Ringkas dan laju. Dibuat untuk pelayan yang melayan ramai pengguna serentak.</p><pre class="cd">package main
+
+import &quot;fmt&quot;
+
+func main() {
+    fmt.Println(&quot;Hai, dunia!&quot;)
+}</pre></div><div class="it" data-k="sistem"><h4>Rust <span class="pill">Aktif</span></h4><p><b>2010</b> · Graydon Hoare (Mozilla), versi 1.0 pada 2015</p><p>Perisian sistem selamat, alat baris perintah, WebAssembly.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●●●</span></p><p>Laju seperti C++ tetapi cuba mencegah ralat memori. Lengkung pembelajaran curam.</p><pre class="cd">fn main() {
+    println!(&quot;Hai, dunia!&quot;);
+}</pre></div><div class="it" data-k="aplikasi"><h4>Swift <span class="pill">Aktif</span></h4><p><b>2014</b> · Apple</p><p>Aplikasi iPhone, iPad dan Mac.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●○○</span></p><p>Pengganti moden Objective-C untuk ekosistem Apple.</p><pre class="cd">print(&quot;Hai, dunia!&quot;)</pre></div><div class="it" data-k="aplikasi"><h4>Kotlin <span class="pill">Aktif</span></h4><p><b>2011</b> · JetBrains</p><p>Aplikasi Android, bahagian pelayan.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●○○</span></p><p>Bahasa pilihan Google untuk Android. Boleh berjalan di JVM bersama Java.</p><pre class="cd">fun main() {
+    println(&quot;Hai, dunia!&quot;)
+}</pre></div><div class="it" data-k="web"><h4>Ruby <span class="pill">Aktif</span></h4><p><b>1995</b> · Yukihiro &quot;Matz&quot; Matsumoto</p><p>Laman web dengan Ruby on Rails, skrip.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●○○○</span></p><p>Direka supaya menyeronokkan ditulis. Kurang popular berbanding dahulu tetapi masih digunakan.</p><pre class="cd">puts &quot;Hai, dunia!&quot;</pre></div><div class="it" data-k="data"><h4>SQL <span class="pill">Aktif</span></h4><p><b>1970-an</b> · IBM (Donald Chamberlin, Raymond Boyce)</p><p>Bertanya dan mengurus pangkalan data.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●○○○</span></p><p>Bukan bahasa untuk membina aplikasi penuh, tetapi bahasa untuk bercakap dengan pangkalan data. Lihat <a href="belajar-sql.html">halaman SQL</a>.</p><pre class="cd">SELECT &quot;Hai, dunia!&quot;;</pre></div><div class="it" data-k="lama"><h4>COBOL <span class="pill o">Warisan (masih berjalan)</span></h4><p><b>1959</b> · Jawatankuasa CODASYL (Grace Hopper berpengaruh)</p><p>Sistem bank, insurans dan kerajaan yang sangat lama.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●○○</span></p><p>Masih memproses banyak transaksi kewangan dunia. Ramai pengaturcara COBOL sudah bersara, jadi ia dicari.</p><pre class="cd">DISPLAY &quot;Hai, dunia!&quot;.</pre></div><div class="it" data-k="lama"><h4>Fortran <span class="pill o">Warisan (masih digunakan)</span></h4><p><b>1957</b> · John Backus (IBM)</p><p>Pengiraan sains dan cuaca.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●●○</span></p><p>Salah satu bahasa tertua. Masih dipakai untuk pengiraan saintifik berat.</p><pre class="cd">PRINT *, &quot;Hai, dunia!&quot;</pre></div><div class="it" data-k="lama"><h4>Pascal / Delphi <span class="pill o">Jarang digunakan</span></h4><p><b>1970</b> · Niklaus Wirth</p><p>Pengajaran lama, aplikasi Windows (Delphi).</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●○○○</span></p><p>Dahulu bahasa pengajaran biasa di sekolah dan universiti.</p><pre class="cd">program Hai;
+begin
+  writeln(&#x27;Hai, dunia!&#x27;);
+end.</pre></div><div class="it" data-k="lama"><h4>Visual Basic 6 <span class="pill o">Ditinggalkan (sokongan tamat)</span></h4><p><b>1998</b> · Microsoft</p><p>Aplikasi Windows lama.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●○○○○</span></p><p>Digantikan oleh VB.NET dan C#. Masih ada sistem lama yang menggunakannya.</p><pre class="cd">MsgBox &quot;Hai, dunia!&quot;</pre></div><div class="it" data-k="lama"><h4>Perl <span class="pill o">Jarang untuk projek baharu</span></h4><p><b>1987</b> · Larry Wall</p><p>Skrip teks, sistem lama dan alat pentadbir.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●○○</span></p><p>Dahulu "pisau lipat Swiss" untuk web dan teks. Kebanyakan projek baharu memilih Python.</p><pre class="cd">print &quot;Hai, dunia!\n&quot;;</pre></div><div class="it" data-k="lama"><h4>Flash / ActionScript <span class="pill o">Ditamatkan pada 31 Disember 2020</span></h4><p><b>1996</b> · Macromedia, kemudian Adobe</p><p>Animasi dan permainan web, iklan.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●○○○</span></p><p>Dahulu menghidupkan web. Digantikan oleh HTML5, CSS dan JavaScript. Pelayar tidak lagi menjalankannya.</p><pre class="cd">trace(&quot;Hai, dunia!&quot;);</pre></div><div class="it" data-k="lama"><h4>Objective-C <span class="pill o">Dalam proses digantikan oleh Swift</span></h4><p><b>1984</b> · Brad Cox dan Tom Love</p><p>Aplikasi Apple yang lama.</p><p>Kesukaran: <span title="1 mudah, 5 sukar" style="letter-spacing:2px;color:#0f766e">●●●●○</span></p><p>Bahasa lama Apple. Projek baharu biasanya guna Swift.</p><pre class="cd">NSLog(@&quot;Hai, dunia!&quot;);</pre></div></div><p class="note">Contoh C, C++, Java, Go, Rust, PHP, Ruby, JavaScript dan Python telah dijalankan sebelum ditulis di sini. C#, Swift, Kotlin, COBOL, Fortran, Pascal, VB6, Perl, ActionScript dan Objective-C ditulis mengikut sintaks biasa dan belum dijalankan di sini.</p></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>C, C++ dan C#: apa bezanya?</h2><p class="lead">Tiga nama hampir sama, tetapi tiga bahasa berbeza.</p><div class="tw"><table class="tb"><tr><th></th><th>C</th><th>C++</th><th>C#</th></tr>
+<tr><td><b>Tahun</b></td><td>1972</td><td>1985</td><td>2000</td></tr>
+<tr><td><b>Hubungan</b></td><td>Asal</td><td>C + objek dan banyak ciri</td><td>Bahasa lain, gaya C, dibuat Microsoft</td></tr>
+<tr><td><b>Memori</b></td><td>Urus sendiri</td><td>Urus sendiri (ada alat bantu)</td><td>Diurus automatik (garbage collector)</td></tr>
+<tr><td><b>Biasa untuk</b></td><td>OS, perisian terbenam</td><td>Enjin permainan, aplikasi laju</td><td>Aplikasi Windows, Unity, sistem perniagaan</td></tr>
+<tr><td><b>Kesukaran</b></td><td>Sederhana tinggi</td><td>Tinggi</td><td>Sederhana</td></tr></table></div>
+<div class="note"><b>Salah faham biasa:</b> Java bukan JavaScript, dan C# bukan "C yang lebih baik". Ia nama serupa tetapi fungsi berbeza.</div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Bahasa lama dan yang telah ditinggalkan</h2><p class="lead">Dunia teknologi sentiasa berubah. Ada yang telah mati, ada yang diam-diam masih berjalan di belakang tabir.</p><div class="tw"><table class="tb"><tr><th>Teknologi</th><th>Apa jadi</th></tr>
+<tr><td>Flash / ActionScript</td><td>Sokongan ditamatkan 31 Disember 2020. Diganti HTML5.</td></tr>
+<tr><td>COBOL</td><td>Berusia 60+ tahun, masih menjalankan sistem bank dan kerajaan.</td></tr>
+<tr><td>Visual Basic 6</td><td>Sokongan Microsoft tamat. Diganti VB.NET dan C#.</td></tr>
+<tr><td>Objective-C</td><td>Diganti Swift untuk aplikasi Apple baharu.</td></tr>
+<tr><td>Perl</td><td>Masih ada, tetapi projek baharu kebanyakannya memilih Python.</td></tr></table></div>
+<div class="tip">Mempelajari bahasa lama tidak sia-sia. Banyak sistem besar masih guna bahasa ini, jadi pengaturcara yang tahu amat dihargai.</div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Nak buat apa? Pilih bahasa</h2><p class="lead">Pilih matlamat anda, dapat cadangan.</p><div class="chips" id="pk"><button data-v="web">Laman web</button><button data-v="phone">Aplikasi telefon</button><button data-v="game">Permainan</button><button data-v="ai">AI & data</button><button data-v="auto">Automasi tugasan</button><button data-v="iot">Perkakasan / ESP32</button><button data-v="bank">Kerja di syarikat besar</button></div><div class="dm" id="pr">Pilih satu matlamat di atas.</div></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-bahasa.js"></script>
+</body></html>

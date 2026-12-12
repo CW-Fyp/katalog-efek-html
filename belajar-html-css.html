@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML & CSS dari asas — Katalog Web</title>
+<meta name="description" content="Tag, padding, margin, border, kira piksel, unit dan flexbox dengan demo interaktif.">
+<meta property="og:type" content="website"><meta property="og:title" content="HTML & CSS dari asas — Katalog Web"><meta property="og:description" content="Tag, padding, margin, border, kira piksel, unit dan flexbox dengan demo interaktif."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>HTML & CSS dari asas 🧱</h1><p>Kenal tag, kotak (padding, margin, border), cara kira piksel dan butang. Semuanya boleh dicuba.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Apa itu</a><a class="chip" href="#s-2">Tag</a><a class="chip" href="#s-3">Model kotak</a><a class="chip" href="#s-4">Kira piksel</a><a class="chip" href="#s-5">Butang</a><a class="chip" href="#s-6">Flexbox</a><a class="chip" href="#s-7">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>HTML dan CSS: tulang dan pakaian</h2><p class="lead">Setiap laman web dibina daripada dua bahasa asas. Bayangkan sebuah rumah.</p><div class="g2"><div class="dm"><h4>🧱 HTML = struktur</h4><p>Memberitahu <b>apa</b> yang ada: tajuk, perenggan, gambar, butang. Macam tulang dan dinding rumah.</p></div><div class="dm"><h4>🎨 CSS = rupa</h4><p>Memberitahu <b>bagaimana</b> ia kelihatan: warna, saiz, jarak, susunan. Macam cat dan perabot.</p></div></div>
+<pre class="cd">&lt;button class="btn"&gt;Beli sekarang&lt;/button&gt;   <span class="c">&lt;!-- HTML: ada butang --&gt;</span>
+
+.btn { background: teal; color: white; padding: 10px 18px; }   <span class="c">/* CSS: rupa butang */</span></pre>
+<div class="tip">Tidak perlu pasang apa-apa. Simpan fail dengan hujung <code>.html</code> lalu buka dalam pelayar. Cuba di <a href="makmal-kod.html">Makmal Kod</a>.</div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Tag HTML yang paling kerap</h2><p class="lead">Tag ialah arahan dalam kurungan sudut. Kebanyakan ada pembuka dan penutup.</p><div class="tw"><table class="tb"><tr><th>Tag</th><th>Untuk apa</th><th>Contoh</th></tr>
+<tr><td><code>&lt;h1&gt;</code> ke <code>&lt;h6&gt;</code></td><td>Tajuk (h1 paling besar, satu sahaja setiap halaman)</td><td><code>&lt;h1&gt;Kedai Kek&lt;/h1&gt;</code></td></tr>
+<tr><td><code>&lt;p&gt;</code></td><td>Perenggan teks</td><td><code>&lt;p&gt;Kami buka setiap hari.&lt;/p&gt;</code></td></tr>
+<tr><td><code>&lt;a&gt;</code></td><td>Pautan ke halaman lain</td><td><code>&lt;a href="menu.html"&gt;Menu&lt;/a&gt;</code></td></tr>
+<tr><td><code>&lt;img&gt;</code></td><td>Gambar (tiada penutup, wajib ada <code>alt</code>)</td><td><code>&lt;img src="kek.jpg" alt="Kek coklat"&gt;</code></td></tr>
+<tr><td><code>&lt;button&gt;</code></td><td>Butang yang boleh ditekan</td><td><code>&lt;button&gt;Hantar&lt;/button&gt;</code></td></tr>
+<tr><td><code>&lt;div&gt;</code></td><td>Kotak kosong untuk mengumpul elemen lain</td><td><code>&lt;div class="kad"&gt;...&lt;/div&gt;</code></td></tr>
+<tr><td><code>&lt;span&gt;</code></td><td>Penanda kecil dalam teks</td><td><code>&lt;span class="harga"&gt;RM5&lt;/span&gt;</code></td></tr>
+<tr><td><code>&lt;ul&gt; &lt;li&gt;</code></td><td>Senarai berbulet</td><td><code>&lt;ul&gt;&lt;li&gt;Satu&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+<tr><td><code>&lt;input&gt;</code></td><td>Kotak isi maklumat</td><td><code>&lt;input type="email"&gt;</code></td></tr></table></div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Model kotak: padding, border, margin, content</h2><p class="lead">Setiap elemen dalam web ialah sebuah kotak dengan empat lapisan. Gerakkan slider dan lihat sendiri.</p><div class="g2"><div class="dm"><h4>📦 Gerakkan lapisan</h4>
+<label><b>Content (lebar)</b><input type="range" id="bw" min="60" max="220" value="140"><span id="bwv">140px</span></label>
+<label><b>Padding</b><input type="range" id="bp" min="0" max="40" value="20"><span id="bpv">20px</span></label>
+<label><b>Border</b><input type="range" id="bb" min="0" max="16" value="4"><span id="bbv">4px</span></label>
+<label><b>Margin</b><input type="range" id="bm" min="0" max="40" value="16"><span id="bmv">16px</span></label>
+<div class="chips"><button id="bs1" class="on" type="button">content-box (asal)</button><button id="bs2" type="button">border-box (disyorkan)</button></div></div>
+<div class="dm"><div class="bx0"><div class="bxm" id="bxm"><i>margin</i><div class="bxb"><i>border</i><div class="bxp"><i>padding</i><div class="bxc" id="bxc">content</div></div></div></div></div><div class="out" id="bo"></div></div></div>
+<div class="tip"><b>Padding</b> = ruang di dalam, antara kandungan dan sempadan. <b>Border</b> = garisan sempadan. <b>Margin</b> = ruang di luar, menolak elemen lain. <b>Content</b> = isi sebenar (teks/gambar).</div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Cara kira piksel</h2><p class="lead">Mengapa kotak 300px boleh jadi 344px? Kerana padding dan border ditambah, kecuali anda guna border-box.</p><pre class="cd">.kotak { width: 300px; padding: 20px; border: 2px solid; }
+
+<span class="c">/* content-box (asal):  300 + 20+20 (padding) + 2+2 (border) = 344px lebar penuh */</span>
+<span class="c">/* border-box:          kekal 300px; isi mengecil jadi 300 − 44 = 256px */</span>
+* { box-sizing: border-box; }   <span class="c">/* letak di awal CSS: kira lebih mudah */</span></pre>
+<div class="dm"><h4>🧮 Penukar unit</h4>
+<label><b>Piksel (px)</b><input type="number" id="up" value="24" min="1" style="width:90px"></label>
+<label><b>Saiz asas</b><input type="number" id="ub" value="16" min="8" style="width:90px"><span>px (biasanya 16)</span></label>
+<div class="out" id="uo"></div>
+<div class="note"><b>Mudah ingat:</b> <code>px</code> = tetap. <code>rem</code> = ikut saiz asas halaman (baik untuk teks, hormat tetapan pengguna). <code>em</code> = ikut saiz teks elemen itu. <code>%</code> = peratus daripada induk. <code>vw/vh</code> = peratus lebar/tinggi skrin.</div></div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Anatomi sebuah butang</h2><p class="lead">Butang kelihatan mudah, tetapi ia gabungan padding, saiz huruf, jejari sudut dan kesan hover.</p><div class="g2"><div class="dm"><h4>🔘 Ubah butang ini</h4>
+<label><b>Padding atas/bawah</b><input type="range" id="by" min="2" max="26" value="10"></label>
+<label><b>Padding kiri/kanan</b><input type="range" id="bx" min="6" max="50" value="18"></label>
+<label><b>Saiz huruf</b><input type="range" id="bf" min="11" max="28" value="16"></label>
+<label><b>Sudut bulat</b><input type="range" id="br" min="0" max="30" value="10"></label></div>
+<div class="dm"><div style="display:grid;place-items:center;min-height:90px"><button class="demob" id="db">Tekan saya</button></div><div class="out" id="bco"></div><div id="bw2" class="note" style="display:none"></div></div></div></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Flexbox: susun dengan mudah</h2><p class="lead">Flexbox menyusun elemen dalam satu baris atau lajur. Tukar nilai dan lihat kotak bergerak.</p><div class="dm"><h4>↔️ justify-content</h4><div class="chips" id="fj"><button class="on" data-v="flex-start">flex-start</button><button data-v="center">center</button><button data-v="space-between">space-between</button><button data-v="flex-end">flex-end</button></div>
+<div class="chips" id="fa"><button class="on" data-v="stretch">align stretch</button><button data-v="center">align center</button></div>
+<div class="fxd" id="fx" style="min-height:110px"><div>1</div><div>2</div><div>3</div></div><pre class="cd" id="fc"></pre></div></section>
+<section class="sec" id="s-7"><h2><span class="n">7</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-html-css.js"></script>
+</body></html>

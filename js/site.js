@@ -1,17 +1,45 @@
 /* ===== Skrip kongsi: nav, butang salin, service worker ===== */
 (function () {
-  const pages = [
-    ['mula.html', 'Mula'], ['index.html', 'Utama'], ['efek.html', 'Efek'], ['reka-bentuk.html', 'Reka Bentuk'],
-    ['pustaka.html', 'Pustaka'], ['banding.html', '3 Cara'], ['panduan.html', 'Panduan'], ['teknologi.html', 'Teknologi'], ['templat.html', 'Templat'], ['makmal-3d.html', 'Makmal'], ['belajar.html', 'Belajar']
+  /* Menu: tajuk besar + dropdown. Tambah halaman baharu di sini sahaja. */
+  const MENU = [
+    { t: 'Utama', h: 'index.html' },
+    { t: 'Mula', h: 'mula.html' },
+    { t: 'Belajar', g: [
+      ['Mulakan', [['belajar-anim.html', '🎬', 'Animasi', 'Cerita bergerak, paling mudah'], ['belajar.html', '🌐', 'Web dari asas', 'Domain, hosting, HTTP'], ['kamus.html', '📖', 'Kamus istilah', 'Apa itu button, padding, API...']]],
+      ['Bahasa & kod', [['belajar-html-css.html', '🧱', 'HTML & CSS', 'Padding, margin, kira piksel'], ['belajar-js.html', '⚡', 'JavaScript', 'Buat laman bergerak'], ['belajar-python.html', '🐍', 'Python', 'AI, data & automasi'], ['belajar-bahasa.html', '🔤', 'Bahasa pengaturcaraan', 'C, C++, C#, Java, PHP...'], ['makmal-kod.html', '💻', 'Makmal Kod', '10 misi tulis kod']]],
+      ['Reka bentuk & sistem', [['belajar-uiux.html', '🎨', 'UI/UX', 'Warna, huruf, ruang'], ['belajar-bar.html', '🧭', 'Jenis-jenis bar', 'Navbar, sidebar, floating, hamburger'], ['belajar-api.html', '🔌', 'API', 'Cuba panggil API sebenar'], ['belajar-sql.html', '🗄️', 'Pangkalan data', 'SQL dan jadual'], ['belajar-iot.html', '📡', 'IoT', 'Sensor ke dashboard'], ['belajar-motion.html', '🎞️', 'Gerakan', 'Motion & animasi']]],
+      ['Perniagaan', [['belajar-seo.html', '🔍', 'SEO', 'Supaya dijumpai Google'], ['belajar-bisnes.html', '💰', 'Perniagaan asas', 'Harga & margin']]]
+    ] },
+    { t: 'Katalog', g: [
+      ['Pustaka efek', [['index.html', '🏠', 'Utama', 'Semua bahagian'], ['efek.html', '✨', 'Efek', '183 efek & animasi'], ['pustaka.html', '📚', 'Pustaka', '600+ demo hidup'], ['makmal-3d.html', '🧪', 'Makmal 3D', 'Shader & canvas']]],
+      ['Reka & teknologi', [['reka-bentuk.html', '🎨', 'Reka Bentuk', '20 gaya, palet, font'], ['banding.html', '⚖️', '3 Cara', 'CSS / Tailwind / Bootstrap'], ['panduan.html', '📐', 'Panduan', 'Hukum UX & WCAG'], ['teknologi.html', '🛠️', 'Teknologi', '62 teknologi']]]
+    ] },
+    { t: 'Templat', h: 'templat.html' }
   ];
   const here = (location.pathname.split('/').pop() || 'index.html');
+  const inGroup = m => m.g && m.g.some(([, it]) => it.some(x => x[0] === here));
   const nav = document.createElement('header');
   nav.className = 'sitenav';
+  const lk = (x, cls) => `<a class="${cls || 'mi'}" href="${x[0]}"${x[0] === here ? ' aria-current="page"' : ''}><i>${x[1]}</i><span><b>${x[2]}</b><small>${x[3]}</small></span></a>`;
+  const panel = m => `<div class="dd" role="menu">${m.g.map(([n, it]) => `<div class="dg"><h6>${n}</h6>${it.map(x => lk(x)).join('')}</div>`).join('')}</div>`;
   nav.innerHTML = `<div class="in"><a class="logo" href="index.html"><img src="icons/icon-192.png" alt=""><span>Katalog Web</span></a>
-    <nav>${pages.map(([h, t]) => `<a href="${h}"${(h === here || (h === 'mula.html' && /^(belajar-|makmal-kod)/.test(here))) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-    <a class="gh" href="https://github.com/CW-Fyp/katalog-efek-html" target="_blank" rel="noopener">GitHub ↗</a></div>`;
+    <nav class="mn">${MENU.map(m => m.h
+      ? `<a class="top${m.h === here ? ' on' : ''}" href="${m.h}"${m.h === here ? ' aria-current="page"' : ''}>${m.t}</a>`
+      : `<div class="tdd${inGroup(m) ? ' on' : ''}"><button class="top" type="button" aria-expanded="false" aria-haspopup="true">${m.t} <em>▾</em></button>${panel(m)}</div>`).join('')}</nav>
+    <div class="tools"><button class="sbtn" type="button" aria-label="Cari">🔍<span>Cari</span></button><button class="mbtn" type="button" aria-label="Menu" aria-expanded="false"><b></b><b></b><b></b></button></div>
+    <div class="mpanel">${MENU.map(m => m.h ? `<a class="mtop" href="${m.h}">${m.t}</a>` : `<details${inGroup(m) ? ' open' : ''}><summary>${m.t}</summary>${m.g.map(([n, it]) => `<h6>${n}</h6>${it.map(x => lk(x, 'mi')).join('')}`).join('')}</details>`).join('')}</div></div>`;
   document.body.prepend(nav);
-  { const sn = nav.querySelector('nav'), ac = sn.querySelector('[aria-current]'); if (ac) sn.scrollLeft = Math.max(0, ac.offsetLeft - sn.clientWidth / 2 + ac.offsetWidth / 2); }
+  window.openSearch = () => { window.__openSearchPending = true; const sc = document.createElement('script'); sc.src = 'js/search.js'; document.body.appendChild(sc); };
+  /* buka / tutup dropdown (klik, bukan hover, supaya berfungsi di telefon) */
+  const closeAll = () => { nav.querySelectorAll('.tdd.open').forEach(d => { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); }); nav.classList.remove('mopen'); nav.querySelector('.mbtn').setAttribute('aria-expanded', 'false'); };
+  nav.addEventListener('click', e => {
+    const b = e.target.closest('.tdd > button');
+    if (b) { const d = b.parentNode, was = d.classList.contains('open'); closeAll(); if (!was) { d.classList.add('open'); b.setAttribute('aria-expanded', 'true'); } return; }
+    if (e.target.closest('.mbtn')) { const o = !nav.classList.contains('mopen'); closeAll(); if (o) { nav.classList.add('mopen'); nav.querySelector('.mbtn').setAttribute('aria-expanded', 'true'); } return; }
+    if (e.target.closest('.sbtn')) { closeAll(); window.openSearch && window.openSearch(); }
+  });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); if ((e.key === '/' || (e.key === 'k' && (e.ctrlKey || e.metaKey))) && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); window.openSearch && window.openSearch(); } });
 
   /* Header melekat (sticky): ukur tinggi sebenar supaya bar tapisan melekat di bawahnya
      dan pautan #anchor tidak tersorok di bawah header. */
@@ -41,7 +69,7 @@
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
 
   /* ===== Navigasi topik: seterusnya / kembali ke Mula ===== */
-  const LALUAN = [['belajar-anim.html','Belajar melalui animasi'],['belajar.html','Belajar web dari asas'],['makmal-kod.html','Makmal Kod'],['belajar-uiux.html','UI/UX dengan mendalam'],['belajar-api.html','API praktikal'],['belajar-sql.html','Pangkalan data & SQL'],['belajar-seo.html','SEO & pemasaran SME'],['belajar-bisnes.html','Perniagaan asas'],['belajar-iot.html','IoT & web'],['templat.html','Templat siap guna']];
+  const LALUAN = [['belajar-anim.html','Belajar melalui animasi'],['belajar.html','Belajar web dari asas'],['belajar-html-css.html','HTML & CSS'],['belajar-js.html','JavaScript'],['belajar-python.html','Python'],['belajar-bahasa.html','Bahasa pengaturcaraan'],['makmal-kod.html','Makmal Kod'],['belajar-uiux.html','UI/UX dengan mendalam'],['belajar-bar.html','Jenis-jenis bar'],['belajar-api.html','API praktikal'],['belajar-sql.html','Pangkalan data & SQL'],['belajar-seo.html','SEO & pemasaran SME'],['belajar-bisnes.html','Perniagaan asas'],['belajar-iot.html','IoT & web'],['kamus.html','Kamus istilah'],['templat.html','Templat siap guna']];
   const idx = LALUAN.findIndex(x => x[0] === here);
   if (idx > -1) {
     const nx = LALUAN[idx + 1], f = document.createElement('div');
@@ -57,7 +85,7 @@
   lb.textContent = lang() === 'en' ? 'BM' : 'EN';
   lb.setAttribute('aria-label', 'Tukar bahasa / Switch language');
   lb.onclick = () => { try { localStorage.setItem('lang', lang() === 'en' ? 'ms' : 'en'); } catch (e) {} lb.textContent = lang() === 'en' ? 'BM' : 'EN'; window.I18N && I18N.apply(); };
-  const gh = nav.querySelector('.gh'); if (gh) gh.before(lb); else nav.querySelector('.in').appendChild(lb);
+  const tl = nav.querySelector('.tools'); tl.insertBefore(lb, tl.querySelector('.mbtn'));
   const sc = document.createElement('script'); sc.src = 'js/i18n.js'; sc.defer = true; document.body.appendChild(sc);
 
   /* ===== Efek halus: bar skrol + muncul bila skrol ===== */
