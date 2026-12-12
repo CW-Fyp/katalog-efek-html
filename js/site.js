@@ -132,7 +132,7 @@
 
   /* ===== Kartun penunjuk jalan ===== */
   if (document.querySelector('.wrap.bl') && !document.querySelector('.mascot')) {
-    const tips = { 'mula.html': ['Hai! Tekan kad nombor 1 untuk mula 👇'], 'belajar-anim.html': ['Tekan ▶ Main, lalu baca gelembung cerita.'], 'makmal-kod.html': ['Pilih satu misi, tulis kod, tekan Semak!'] };
+    const tips = { 'mula.html': ['Hai! Mulakan dengan kad Animasi 👇'], 'belajar-anim.html': ['Tekan ▶ Main, lalu baca gelembung cerita.'], 'makmal-kod.html': ['Pilih satu misi, tulis kod, tekan Semak!'] };
     const tp = (tips[here] || ['Selesai baca? Tekan "Topik seterusnya" di bawah.'])[0];
     const mc = document.createElement('div'); mc.className = 'mascot';
     mc.innerHTML = `<button class="mc" aria-label="Kawan pembantu">🦉</button><div class="mt">${tp}</div>`;

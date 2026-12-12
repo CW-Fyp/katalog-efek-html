@@ -2604,9 +2604,9 @@
     /* navigasi & umum */
     '⏸ Jeda': '⏸ Pause', '▶ Sambung': '▶ Resume', '▶ Main': '▶ Play',
     '🧭 Baru? Mula dari sini. 3 langkah sahaja:': '🧭 New here? Start here. Just 3 steps:',
-    '🧭 Tak tahu nak mula dari mana? Tekan kad nombor 1 di bawah.': '🧭 Not sure where to start? Press card number 1 below.',
+    '🧭 Tak tahu nak mula dari mana? Mulakan dengan kad Animasi di bawah.': '🧭 Not sure where to start? Start with the Animation card below.',
     'Tonton animasi (paling mudah, tiada kod)': 'Watch the animation (easiest, no code)', 'Belajar asas web': 'Learn web basics', 'Cuba tulis kod sendiri': 'Try writing code yourself',
-    'Hai! Tekan kad nombor 1 untuk mula 👇': 'Hi! Press card number 1 to start 👇', 'Tekan ▶ Main, lalu baca gelembung cerita.': 'Press ▶ Play, then read the story bubbles.',
+    'Hai! Mulakan dengan kad Animasi 👇': 'Hi! Start with the Animation card 👇', 'Tekan ▶ Main, lalu baca gelembung cerita.': 'Press ▶ Play, then read the story bubbles.',
     'Selesai baca? Tekan "Topik seterusnya" di bawah.': 'Done reading? Press "Next topic" below.',
     'Mula': 'Start', 'Utama': 'Home', 'Efek': 'Effects', 'Reka Bentuk': 'Design', 'Pustaka': 'Library', '3 Cara': '3 Ways', 'Panduan': 'Guide',
     'Teknologi': 'Technology', 'Templat': 'Templates', 'Makmal': 'Lab', 'Belajar': 'Learn',
