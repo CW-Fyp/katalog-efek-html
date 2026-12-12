@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logik dan algoritma — Katalog Web</title>
+<meta name="description" content="Logik dan algoritma untuk pemula: bubble sort bergerak, carian linear dan binari, dengan contoh Python.">
+<meta property="og:type" content="website"><meta property="og:title" content="Logik dan algoritma — Katalog Web"><meta property="og:description" content="Logik dan algoritma untuk pemula: bubble sort bergerak, carian linear dan binari, dengan contoh Python."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Logik & algoritma 🧠</h1><p>Cara berfikir seperti pengaturcara: pecahkan masalah kepada langkah kecil.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Apa itu algoritma?</a><a class="chip" href="#s-2">Cuba</a><a class="chip" href="#s-3">Carian</a><a class="chip" href="#s-4">Contoh algoritma dalam</a><a class="chip" href="#s-5">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Apa itu algoritma?</h2><p class="lead">Senarai langkah yang jelas untuk menyelesaikan masalah, seperti resipi. Komputer hanya melakukan apa yang disuruh, langkah demi langkah.</p><div class="g2"><div class="dm"><h4>🍳 Resipi</h4><p>Bahan, langkah berturutan, hasil.</p></div><div class="dm"><h4>🧩 Pecahkan masalah</h4><p>Besar menjadi kecil, kecil menjadi mudah.</p></div><div class="dm"><h4>🔁 Ulang</h4><p>Elak menulis perkara sama banyak kali: gunakan gelung.</p></div><div class="dm"><h4>🔀 Keputusan</h4><p>Jika ini, buat itu; jika tidak, buat yang lain.</p></div></div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Cuba: bubble sort bergerak</h2><p class="lead">Tekan Langkah untuk melihat bagaimana bar disusun daripada kecil ke besar dengan membandingkan jiran.</p><div class="dm"><div id="bs" style="display:flex;align-items:flex-end;gap:6px;height:160px"></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="chip" id="bst">▶ Langkah</button><button class="chip" id="bsa">⏩ Auto</button><button class="chip" id="bsr">🔀 Kocok</button></div><div id="bso" style="margin-top:8px;font-weight:700"></div></div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Carian: linear lawan binari</h2><p class="lead"></p><div class="tw"><table class="tb"><tr><th></th><th>Linear</th><th>Binari</th></tr><tr><td>Cara</td><td>Semak satu demi satu</td><td>Belah dua setiap kali</td></tr><tr><td>Syarat</td><td>Tiada</td><td>Data mesti sudah tersusun</td></tr><tr><td>Untuk 1,000,000 item</td><td>Sehingga 1,000,000 semakan</td><td>Kira-kira 20 semakan</td></tr><tr><td>Contoh biasa</td><td>Cari nama dalam senarai kecil</td><td>Kamus, pangkalan data berindeks</td></tr></table></div><div class="tip">Itulah sebabnya indeks pangkalan data menjadikan carian sangat pantas.</div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Contoh algoritma dalam Python</h2><p class="lead"></p><pre class="cd"># Cari nombor terbesar
+senarai = [4, 9, 2, 7]
+terbesar = senarai[0]
+for n in senarai:
+    if n &gt; terbesar:
+        terbesar = n
+print(terbesar)
+9</pre></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-algoritma.js"></script>
+</body></html>

@@ -1,0 +1,3 @@
+(function(){var $=function(s){return document.querySelector(s)};
+
+BL.quiz($('#qz'),[["Perbezaan utama pustaka dan framework?", ["Tiada", "Pustaka awak panggil; framework memanggil kod awak", "Pustaka lebih mahal", "Framework hanya untuk CSS"], 1, "Dalam framework, rangka mengawal aliran."], ["Framework PHP yang popular?", ["Django", "Laravel", "Flask", "Express"], 1, "Laravel ialah framework PHP."], ["Laman portfolio kecil perlu framework?", ["Wajib", "Tidak semestinya", "Hanya React", "Hanya Laravel"], 1, "HTML dan CSS biasa selalunya cukup."], ["Tailwind ialah?", ["Pangkalan data", "Pustaka CSS utiliti", "Bahasa baharu", "Pelayan"], 1, "Tailwind menyediakan kelas utiliti CSS."]],'kuiz')})();

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git dan GitHub untuk pemula — Katalog Web</title>
+<meta name="description" content="Belajar Git dan GitHub: init, add, commit, push, cabang, merge dan .gitignore dengan contoh sebenar.">
+<meta property="og:type" content="website"><meta property="og:title" content="Git dan GitHub untuk pemula — Katalog Web"><meta property="og:description" content="Belajar Git dan GitHub: init, add, commit, push, cabang, merge dan .gitignore dengan contoh sebenar."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Git & GitHub 🌿</h1><p>Simpan sejarah kod, patah balik bila silap, dan kongsi kerja. Percuma.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Apa itu Git?</a><a class="chip" href="#s-2">Perintah asas dengan h</a><a class="chip" href="#s-3">Kitaran kerja harian</a><a class="chip" href="#s-4">Cabang, merge dan konf</a><a class="chip" href="#s-5">Jangan simpan rahsia d</a><a class="chip" href="#s-6">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Apa itu Git?</h2><p class="lead">Git ialah alat yang menyimpan setiap perubahan pada projek awak, macam butang "undo" yang tidak pernah hilang.</p><div class="g2"><div class="dm"><h4>📸 Git</h4><p>Program di komputer awak. Mengambil "gambar" (commit) projek pada masa tertentu.</p></div><div class="dm"><h4>☁️ GitHub</h4><p>Laman web untuk menyimpan projek Git di internet dan berkongsi. Ada pesaing seperti GitLab.</p></div></div><div class="tip">Git dan GitHub bukan benda yang sama. Git ialah alat, GitHub ialah tempat menyimpannya dalam talian.</div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Perintah asas dengan hasil sebenar</h2><p class="lead">Contoh di bawah dijalankan dalam projek kosong.</p><pre class="cd">git init                       # mulakan projek Git
+git status --short             # lihat fail berubah
+?? index.html
+
+git add index.html             # pilih fail untuk disimpan
+git commit -m &quot;Tambah halaman utama&quot;
+
+git diff --stat                # apa yang berubah
+ index.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+git log --oneline              # sejarah
+abc1234 Tambah halaman utama
+
+git switch -c ciri-baharu      # buat cabang baharu
+git branch
+* ciri-baharu
+  main</pre><div class="note">ID commit sebenar ialah kod rawak tujuh aksara; <code>abc1234</code> ialah contoh.</div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Kitaran kerja harian</h2><p class="lead"></p><div class="tw"><table class="tb"><tr><th>Langkah</th><th>Perintah</th><th>Maksud</th></tr><tr><td>1</td><td>git pull</td><td>Ambil kerja terbaharu daripada GitHub</td></tr><tr><td>2</td><td>Edit fail</td><td>Buat perubahan</td></tr><tr><td>3</td><td>git add .</td><td>Pilih semua perubahan</td></tr><tr><td>4</td><td>git commit -m "mesej"</td><td>Simpan gambar dengan mesej jelas</td></tr><tr><td>5</td><td>git push</td><td>Hantar ke GitHub</td></tr></table></div><div class="tip">Tulis mesej commit yang menerangkan <b>apa</b> dan <b>kenapa</b>, contohnya "Betulkan butang hantar di telefon".</div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Cabang, merge dan konflik</h2><p class="lead"></p><div class="g2"><div class="dm"><h4>🌿 Cabang (branch)</h4><p>Salinan selari untuk mencuba ciri baharu tanpa merosakkan versi utama.</p></div><div class="dm"><h4>🔀 Merge</h4><p>Menggabungkan cabang kembali ke cabang utama.</p></div><div class="dm"><h4>⚠️ Konflik</h4><p>Dua orang ubah baris yang sama. Git minta awak pilih yang betul. Tidak menakutkan.</p></div><div class="dm"><h4>🍴 Fork & Pull Request</h4><p>Salin projek orang lain, ubah, kemudian cadangkan perubahan kepada pemilik.</p></div></div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Jangan simpan rahsia dalam Git</h2><p class="lead"></p><div class="note"><b>Penting:</b> jangan commit kata laluan, kunci API atau fail <code>config</code> sulit. Sekali masuk repo awam, anggap ia sudah bocor. Guna fail <code>.gitignore</code> untuk mengecualikan fail tertentu.</div><pre class="cd"># .gitignore
+config.php
+.env
+node_modules/</pre><p>GitHub Pages boleh menghos laman statik secara percuma terus daripada repo.</p></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-git.js"></script>
+</body></html>

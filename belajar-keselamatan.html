@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keselamatan web asas — Katalog Web</title>
+<meta name="description" content="Keselamatan web asas: HTTPS, kata laluan, 2FA, XSS, SQL injection, CSRF dengan contoh PHP selamat dan senarai semak.">
+<meta property="og:type" content="website"><meta property="og:title" content="Keselamatan web asas — Katalog Web"><meta property="og:description" content="Keselamatan web asas: HTTPS, kata laluan, 2FA, XSS, SQL injection, CSRF dengan contoh PHP selamat dan senarai semak."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Keselamatan web 🔒</h1><p>Lindungi laman dan pengguna. Perkara asas yang semua orang patut tahu.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Mengapa penting?</a><a class="chip" href="#s-2">Cuba</a><a class="chip" href="#s-3">Serangan biasa</a><a class="chip" href="#s-4">Contoh selamat dalam P</a><a class="chip" href="#s-5">Senarai semak laman ke</a><a class="chip" href="#s-6">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Mengapa penting?</h2><p class="lead">Laman kecil pun menjadi sasaran robot automatik. Kebanyakan serangan menggunakan kesilapan yang biasa.</p><div class="g2"><div class="dm"><h4>🔐 HTTPS</h4><p>Menyulitkan hubungan supaya tidak boleh diintip. Wajib untuk laman yang ada log masuk atau borang.</p></div><div class="dm"><h4>🔑 Kata laluan kuat</h4><p>Panjang lebih penting daripada simbol pelik. Gunakan pengurus kata laluan dan jangan guna semula.</p></div><div class="dm"><h4>📲 2FA</h4><p>Pengesahan dua faktor menghalang kebanyakan pecah masuk akaun.</p></div><div class="dm"><h4>🔄 Kemas kini</h4><p>Pasang kemas kini WordPress, pemalam dan PHP secara berkala.</p></div></div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Cuba: ukur kekuatan kata laluan</h2><p class="lead">Anggaran ringkas sahaja, dikira di pelayar anda. Tiada apa dihantar ke mana-mana. Jangan taip kata laluan sebenar.</p><div class="dm"><input id="pw" type="text" placeholder="Cuba: contoh-ayat-panjang-2026" style="width:100%;padding:12px;border:2px solid #cfe7e4;border-radius:10px;font-size:16px"><div style="height:10px;background:#e7ecea;border-radius:99px;margin:10px 0"><div id="pwb" style="height:10px;width:0;border-radius:99px;background:#0f766e;transition:width .25s"></div></div><div id="pwo">Taip sesuatu</div></div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Serangan biasa</h2><p class="lead"></p><div class="tw"><table class="tb"><tr><th>Serangan</th><th>Apa jadi</th><th>Cara mencegah</th></tr><tr><td><b>XSS</b></td><td>Penyerang menyuntik skrip ke dalam halaman</td><td>Escape output (<code>htmlspecialchars</code> dalam PHP)</td></tr><tr><td><b>SQL Injection</b></td><td>Input pengguna mengubah pertanyaan pangkalan data</td><td>Prepared statements (PDO)</td></tr><tr><td><b>CSRF</b></td><td>Laman jahat menyuruh pelayar anda menghantar permintaan</td><td>Token CSRF dalam borang</td></tr><tr><td><b>Brute force</b></td><td>Cuba banyak kata laluan</td><td>Had cubaan dan kunci akaun</td></tr><tr><td><b>Phishing</b></td><td>Laman palsu menipu anda memasukkan kata laluan</td><td>Semak alamat dan jangan klik pautan pelik</td></tr></table></div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Contoh selamat dalam PHP</h2><p class="lead"></p><pre class="cd">&lt;?php
+// Pertanyaan selamat dengan PDO
+$st = $pdo-&gt;prepare(&quot;SELECT * FROM pengguna WHERE emel = ?&quot;);
+$st-&gt;execute([$emel]);
+
+// Papar teks pengguna dengan selamat
+echo htmlspecialchars($nama, ENT_QUOTES, &quot;UTF-8&quot;);</pre><div class="tip">Jangan gabung input pengguna terus ke dalam pertanyaan SQL. Ini punca SQL injection.</div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Senarai semak laman kecil</h2><p class="lead"></p><div class="tw"><table class="tb"><tr><th>Semak</th><th>✓</th></tr><tr><td>HTTPS aktif</td><td>☐</td></tr><tr><td>Kata laluan admin panjang dan unik</td><td>☐</td></tr><tr><td>2FA untuk hos dan e-mel</td><td>☐</td></tr><tr><td>Sandaran (backup) berkala</td><td>☐</td></tr><tr><td>Kemas kini perisian dan pemalam</td><td>☐</td></tr><tr><td>Fail rahsia (config) di luar akses awam</td><td>☐</td></tr></table></div></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-keselamatan.js"></script>
+</body></html>

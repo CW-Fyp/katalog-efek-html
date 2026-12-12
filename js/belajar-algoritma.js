@@ -1,0 +1,8 @@
+(function(){var $=function(s){return document.querySelector(s)};
+var a=[],i=0,j=0,sw=false,tm=null;function mk(){a=[];for(var k=0;k<10;k++)a.push(Math.floor(Math.random()*90)+10);i=0;j=0;r()}
+function r(h){var e=$('#bs');e.innerHTML=a.map(function(v,k){return '<div style="flex:1;height:'+v*1.5+'px;border-radius:6px 6px 0 0;background:'+(h&&(k==h[0]||k==h[1])?'#f97316':'#0f766e')+';color:#fff;font-size:11px;text-align:center">'+v+'</div>'}).join('')}
+function step(){if(i>=a.length-1){$('#bso').textContent='Siap! Tersusun.';clearInterval(tm);tm=null;r();return false}
+var h=[j,j+1];if(a[j]>a[j+1]){var t=a[j];a[j]=a[j+1];a[j+1]=t;$('#bso').textContent='Tukar '+a[j+1]+' dan '+a[j]}else $('#bso').textContent='Kekal: '+a[j]+' ≤ '+a[j+1];r(h);j++;if(j>=a.length-1-i){j=0;i++}return true}
+$('#bst').onclick=step;$('#bsr').onclick=function(){clearInterval(tm);tm=null;$('#bso').textContent='';mk()};
+$('#bsa').onclick=function(){if(tm){clearInterval(tm);tm=null;return}tm=setInterval(step,500)};mk();
+BL.quiz($('#qz'),[["Apa itu algoritma?", ["Jenis komputer", "Langkah jelas menyelesaikan masalah", "Bahasa", "Pangkalan data"], 1, "Algoritma ialah resipi langkah demi langkah."], ["Binari search memerlukan data yang?", ["Rawak", "Tersusun", "Kosong", "Berwarna"], 1, "Anda belah dua hanya jika data tersusun."], ["Berapa semakan kira-kira untuk carian binari 1,000,000 item?", ["1,000,000", "500,000", "20", "2"], 2, "log2(1,000,000) ialah kira-kira 20."], ["Gelung berguna untuk?", ["Mengulang kerja", "Menukar warna", "Mematikan komputer", "Menyimpan gambar"], 0, "Gelung mengelakkan penulisan berulang."]],'kuiz')})();

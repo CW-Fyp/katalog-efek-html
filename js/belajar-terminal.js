@@ -1,0 +1,3 @@
+(function(){var $=function(s){return document.querySelector(s)};
+
+BL.quiz($('#qz'),[["Perintah untuk tahu anda berada di folder mana?", ["ls", "pwd", "cd", "mv"], 1, "pwd ialah \"print working directory\"."], ["Apa maksud cd ..?", ["Padam folder", "Naik satu tahap", "Salin", "Buat folder"], 1, ".. bermaksud folder induk."], ["Mengapa berhati-hati dengan rm?", ["Ia lambat", "Ia padam terus tanpa tong sampah", "Ia mahal", "Ia hanya untuk folder"], 1, "Fail yang dipadam dengan rm tidak masuk tong kitar semula."], ["Cara hentikan program yang sedang berjalan?", ["Ctrl + C", "Ctrl + V", "Tab", "Esc"], 0, "Ctrl + C menghantar isyarat henti."]],'kuiz')})();

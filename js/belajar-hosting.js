@@ -1,0 +1,3 @@
+(function(){var $=function(s){return document.querySelector(s)};
+
+BL.quiz($('#qz'),[["Apa fungsi DNS?", ["Menyimpan fail", "Menukar nama domain kepada alamat IP", "Menyulitkan data", "Mereka bentuk laman"], 1, "DNS ialah buku alamat internet."], ["Hosting yang percuma untuk laman statik?", ["GitHub Pages", "VPS", "Pelayan khas", "Tiada"], 0, "GitHub Pages menghos laman statik percuma."], ["SSL berguna untuk?", ["Warna", "HTTPS / sulitan", "Animasi", "Carian"], 1, "SSL/TLS menyulitkan hubungan."], ["Hosting kongsi biasanya sesuai untuk?", ["Laman kecil", "Sistem gergasi", "Bank", "Permainan 3D besar"], 0, "Murah dan mudah untuk laman kecil."]],'kuiz')})();

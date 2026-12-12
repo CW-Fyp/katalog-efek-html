@@ -3,6 +3,24 @@
    Tambah terjemahan baharu dalam objek D di bawah (BM : EN). */
 (function () {
   const D = {
+    "Alat & web": "Tools & web",
+    "AI untuk pemula": "AI for beginners",
+    "Guna AI dengan bijak": "Use AI wisely",
+    "Bubble sort bergerak": "Animated bubble sort",
+    "React, Laravel, Tailwind": "React, Laravel, Tailwind",
+    "Logik & algoritma": "Logic & algorithms",
+    "Framework & pustaka": "Frameworks & libraries",
+    "Git & GitHub": "Git & GitHub",
+    "Simpan sejarah kod": "Save your code history",
+    "Terminal asas": "Terminal basics",
+    "Perintah paling berguna": "Most useful commands",
+    "Hosting & deploy": "Hosting & deploy",
+    "Laman sampai ke internet": "Getting your site online",
+    "Keselamatan web": "Web security",
+    "HTTPS, kata laluan, XSS": "HTTPS, passwords, XSS",
+    "Aksesibiliti": "Accessibility",
+    "Kontras dan papan kekunci": "Contrast and keyboard",
+    "Uji kefahaman": "Test your understanding",
     /* v9.9 tajuk halaman baharu */
     "Senarai": "List", "Utama": "Home",
     "HTML & CSS dari asas 🧱": "HTML & CSS from the basics 🧱",

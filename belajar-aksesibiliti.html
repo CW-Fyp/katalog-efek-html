@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aksesibiliti dan kontras warna — Katalog Web</title>
+<meta name="description" content="Aksesibiliti web: kontras warna WCAG dengan pemeriksa interaktif, teks alt, papan kekunci dan senarai semak HTML.">
+<meta property="og:type" content="website"><meta property="og:title" content="Aksesibiliti dan kontras warna — Katalog Web"><meta property="og:description" content="Aksesibiliti web: kontras warna WCAG dengan pemeriksa interaktif, teks alt, papan kekunci dan senarai semak HTML."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Aksesibiliti ♿</h1><p>Laman yang boleh digunakan oleh semua orang, termasuk yang sukar melihat atau menggunakan tetikus.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Mengapa penting?</a><a class="chip" href="#s-2">Cuba</a><a class="chip" href="#s-3">Senarai semak HTML</a><a class="chip" href="#s-4">Cara uji cepat</a><a class="chip" href="#s-5">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Mengapa penting?</h2><p class="lead">Ramai pengguna ada penglihatan rendah, buta warna, atau bergantung pada papan kekunci dan pembaca skrin. Laman yang boleh diakses juga lebih mudah untuk semua orang.</p><div class="g2"><div class="dm"><h4>👁️ Kontras</h4><p>Teks mesti jelas berbanding latar.</p></div><div class="dm"><h4>🖼️ Teks alt</h4><p>Gambar penting perlu penerangan untuk pembaca skrin.</p></div><div class="dm"><h4>⌨️ Papan kekunci</h4><p>Semua butang boleh dicapai dengan Tab.</p></div><div class="dm"><h4>🏷️ Label borang</h4><p>Setiap input ada label yang jelas.</p></div></div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Cuba: pemeriksa kontras</h2><p class="lead">Pilih dua warna. Piawaian WCAG mahukan sekurang-kurangnya 4.5 : 1 untuk teks biasa.</p><div class="dm"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><label>Teks <input id="c1" type="color" value="#0f766e"></label><label>Latar <input id="c2" type="color" value="#ffffff"></label></div><div id="cp" style="margin:12px 0;padding:16px;border-radius:12px;font-size:20px;font-weight:700">Contoh teks dibaca di sini</div><div id="cr" style="font-weight:700"></div></div><div class="note">Contoh yang dikira: hitam atas putih 21:1, hijau teal #0f766e atas putih 5.47:1 (lulus), oren #f97316 atas putih 2.8:1 (gagal untuk teks kecil), kelabu #777 atas putih 4.48:1 (tipis gagal).</div></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Senarai semak HTML</h2><p class="lead"></p><pre class="cd">&lt;img src=&quot;kucing.jpg&quot; alt=&quot;Kucing tidur atas sofa&quot;&gt;
+
+&lt;label for=&quot;emel&quot;&gt;E-mel&lt;/label&gt;
+&lt;input id=&quot;emel&quot; type=&quot;email&quot;&gt;
+
+&lt;button&gt;Hantar&lt;/button&gt;   &lt;!-- guna button, bukan div --&gt;
+
+&lt;html lang=&quot;ms&quot;&gt;          &lt;!-- nyatakan bahasa --&gt;</pre></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Cara uji cepat</h2><p class="lead"></p><div class="tw"><table class="tb"><tr><th>Ujian</th><th>Cara</th></tr><tr><td>Papan kekunci</td><td>Cabut tetikus, guna Tab dan Enter sahaja</td></tr><tr><td>Zum</td><td>Tekan Ctrl dan + sehingga 200%</td></tr><tr><td>Kontras</td><td>Gunakan pemeriksa di atas</td></tr><tr><td>Pembaca skrin</td><td>Cuba NVDA (percuma) di Windows atau VoiceOver di Mac</td></tr></table></div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-aksesibiliti.js"></script>
+</body></html>

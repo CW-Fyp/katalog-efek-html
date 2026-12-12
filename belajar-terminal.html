@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal dan baris perintah asas — Katalog Web</title>
+<meta name="description" content="Belajar terminal: pwd, ls, cd, mkdir, cp, mv, grep dan tip penjimat masa, dengan contoh yang dijalankan.">
+<meta property="og:type" content="website"><meta property="og:title" content="Terminal dan baris perintah asas — Katalog Web"><meta property="og:description" content="Belajar terminal: pwd, ls, cd, mkdir, cp, mv, grep dan tip penjimat masa, dengan contoh yang dijalankan."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Terminal asas ⌨️</h1><p>Skrin hitam itu tidak menakutkan. Belajar perintah yang paling berguna.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Apa itu terminal?</a><a class="chip" href="#s-2">Navigasi fail</a><a class="chip" href="#s-3">Perintah fail</a><a class="chip" href="#s-4">Tip penjimat masa</a><a class="chip" href="#s-5">Kuiz</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Apa itu terminal?</h2><p class="lead">Cara bercakap dengan komputer menggunakan teks. Lebih pantas untuk banyak kerja pemaju.</p><div class="g2"><div class="dm"><h4>Windows</h4><p>PowerShell, Command Prompt atau WSL. Banyak perintah di bawah serupa dalam PowerShell.</p></div><div class="dm"><h4>Mac & Linux</h4><p>Terminal. Perintah di bawah ditulis untuk gaya ini (bash).</p></div></div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Navigasi fail</h2><p class="lead">Contoh dijalankan dalam folder <code>laman</code>.</p><pre class="cd">pwd                    # di mana saya?
+/home/aina/laman
+
+ls                     # senarai fail
+img  index.html  style.css
+
+ls -a                  # termasuk fail tersembunyi
+cd img                 # masuk folder
+cd ..                  # naik satu tahap</pre></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Perintah fail</h2><p class="lead"></p><div class="tw"><table class="tb"><tr><th>Perintah</th><th>Fungsi</th></tr><tr><td><code>mkdir nama</code></td><td>Buat folder</td></tr><tr><td><code>touch fail.txt</code></td><td>Buat fail kosong</td></tr><tr><td><code>cp a b</code></td><td>Salin</td></tr><tr><td><code>mv a b</code></td><td>Alih atau namakan semula</td></tr><tr><td><code>cat fail.txt</code></td><td>Papar kandungan</td></tr><tr><td><code>wc -l fail.txt</code></td><td>Kira baris</td></tr><tr><td><code>grep "Hai" fail.txt</code></td><td>Cari teks</td></tr><tr><td><code>rm fail.txt</code></td><td>Padam (tiada tong kitar semula!)</td></tr></table></div><div class="note"><b>Berhati-hati:</b> <code>rm</code> memadam terus tanpa tong sampah. Semak nama fail dahulu.</div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Tip penjimat masa</h2><p class="lead"></p><div class="g2"><div class="dm"><h4>⇥ Tab</h4><p>Lengkapkan nama fail secara automatik.</p></div><div class="dm"><h4>↑ Anak panah atas</h4><p>Ulang perintah sebelumnya.</p></div><div class="dm"><h4>Ctrl + C</h4><p>Hentikan program yang sedang berjalan.</p></div><div class="dm"><h4>man / --help</h4><p>Lihat bantuan, contohnya <code>ls --help</code>.</p></div></div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-terminal.js"></script>
+</body></html>

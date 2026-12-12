@@ -1,0 +1,3 @@
+(function(){var $=function(s){return document.querySelector(s)};
+
+BL.quiz($('#qz'),[["AI bahasa boleh tersilap?", ["Tidak pernah", "Ya, kadang-kadang dengan yakin", "Hanya bila internet perlahan", "Hanya dengan Python"], 1, "Sentiasa semak maklumat penting."], ["Apa patut dielakkan ditampal ke AI?", ["Soalan umum", "Kata laluan dan kunci API", "Nama bahasa", "Resipi"], 1, "Jangan kongsi data rahsia."], ["Cara terbaik belajar kod dengan AI?", ["Salin sahaja", "Cuba sendiri dahulu, kemudian minta penerangan", "Elak ujian", "Guna tanpa baca"], 1, "Belajar dengan mencuba dan menyemak."], ["Prompt yang baik mengandungi?", ["Konteks dan hasil yang diinginkan", "Satu perkataan", "Tiada apa", "Huruf besar semua"], 0, "Konteks dan jelas jangkaan membantu."]],'kuiz')})();
