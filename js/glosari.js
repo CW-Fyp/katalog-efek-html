@@ -64,7 +64,7 @@
     pop.querySelector('.gqc').innerHTML = '<span>Bayangkan:</span> ';
     pop.querySelector('.gqc').appendChild(document.createTextNode(t.c));
     pop.querySelector('.gqf a').href = 'kamus.html#g-' + t.s;
-    pop.hidden = false; document.querySelectorAll('.gq.on').forEach(function (x) { x.classList.remove('on'); }); btn.classList.add('on');
+    pop.hidden = false; document.querySelectorAll('.gq.on,.gqc2.on').forEach(function (x) { x.classList.remove('on'); }); btn.classList.add('on');
     place();
   }
   function place() {
@@ -79,7 +79,7 @@
   }
   function hide() { pop.hidden = true; if (cur) { cur.classList.remove('on'); } cur = null; }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('.gq');
+    var b = e.target.closest('.gq,.gqc2');
     if (b) { e.preventDefault(); if (cur === b && !pop.hidden) hide(); else show(b); return; }
     if (e.target.closest('.gqx')) { var c = cur; hide(); if (c) c.focus(); return; }
     if (!pop.hidden && !e.target.closest('.gqp')) hide();
@@ -94,6 +94,16 @@
     var lbl = function () { tg.innerHTML = '<span class="gq">?</span> Butang istilah: <b>' + (document.documentElement.classList.contains('gq-hide') ? 'Mati' : 'Hidup') + '</b>'; };
     lbl();
     tg.onclick = function () { var h = document.documentElement.classList.toggle('gq-hide'); tg.setAttribute('aria-pressed', h ? 'false' : 'true'); hide(); lbl(); try { localStorage.setItem('gq-off', h ? '1' : '0'); } catch (e) { } };
+    var keys = Object.keys(done);
+    if (keys.length >= 3) {
+      var sec = document.createElement('section'); sec.className = 'gqs'; sec.innerHTML = '<h3>Istilah dalam halaman ini</h3><p>Tekan mana-mana istilah untuk lihat maksudnya.</p>';
+      var wrap = document.createElement('div'); wrap.className = 'gqs-l';
+      keys.map(Number).sort(function (a, b) { return G[a].n.localeCompare(G[b].n); }).forEach(function (i) {
+        var c = document.createElement('button'); c.type = 'button'; c.className = 'gqc2'; c.textContent = G[i].n; c.dataset.i = i; wrap.appendChild(c);
+      });
+      sec.appendChild(wrap);
+      var ws = document.querySelectorAll('.wrap'); (ws.length ? ws[ws.length - 1] : document.body).appendChild(sec);
+    }
     var host = document.querySelector('.pg-head') || root.firstElementChild;
     if (host && total) host.appendChild(tg);
   }

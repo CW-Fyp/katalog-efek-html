@@ -187,3 +187,9 @@ Tiada library, tiada build step. Bahasa Melayu.
 - **Halaman baharu**: `belajar-asas-komputer.html` (bit/byte interaktif, ASCII, CPU/RAM, fail, stepper URL), `belajar-roadmap.html` (pilih matlamat, senarai semak disimpan, projek, cara cari jawapan), `belajar-regex.html` (penguji regex hidup, contoh e-mel/telefon/tarikh, rakus vs malas). Masing-masing ada kuiz.
 - Didaftar: MENU (Mulakan, Alat & web), LALUAN, mula.html, sw.js (katalog-v28), carian (58 halaman, 773 entri), SEO (57 halaman), i18n menu.
 - Isu: EN penuh untuk kandungan halaman baharu & butang "?" tiada (istilah dalam BM sahaja). Sebut "Git" dll di dalam `<code>`/tajuk tidak diberi butang (sengaja).
+
+## v9.15 (12 Dis 2026)
+- Glosari 206 → 255 istilah (tambah DevTools, GET/POST, .env, JWT, OAuth, ORM, MVC, debounce, Lighthouse, schema markup, conversion, A/B dsb.); Kamus 269 istilah.
+- Bahagian "Istilah dalam halaman ini" di hujung setiap halaman Belajar (>=3 istilah): chip yang membuka popover sama.
+- Laluan "Hari 1-7" TIDAK dibuat (pengguna tidak pasti; tanya semula jika mahu).
+- Tertunggak: terjemahan EN (dirancang esok pagi, 13 Dis): halaman baharu, butang "?" + glosari, idea-projek, efek.
