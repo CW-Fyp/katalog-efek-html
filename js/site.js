@@ -37,7 +37,7 @@
   (function () {
     const bn = document.createElement('nav'); bn.className = 'bnav'; bn.setAttribute('aria-label', 'Menu utama');
     const gm = n => MENU.find(m => m.t === n);
-    const act = n => { const m = gm(n); return m && (m.h ? m.h === here : inGroup(m)); };
+    const act = n => { const m = gm(n); return m && here !== 'templat.html' && here !== 'mula.html' && (m.h ? m.h === here : inGroup(m)); };
     const it = (ic, t, a, extra) => `<${a ? 'a href="' + a + '"' : 'button type="button"'} class="bi${extra || ''}"${extra && extra.indexOf('on') > -1 ? ' aria-current="page"' : ''} data-t="${t}"><i>${ic}</i><span>${t}</span></${a ? 'a' : 'button'}>`;
     bn.innerHTML = it('🌱', 'Mula', 'mula.html', here === 'mula.html' ? ' on' : '') + it('📘', 'Belajar', '', act('Belajar') ? ' on' : '') + it('🧰', 'Katalog', '', act('Katalog') ? ' on' : '') + it('🧩', 'Templat', 'templat.html', here === 'templat.html' ? ' on' : '') + it('🔍', 'Cari', '');
     const sh = document.createElement('div'); sh.className = 'bsheet'; sh.innerHTML = '<div class="bs-b"></div><div class="bs-p" role="dialog" aria-modal="true"><div class="bs-h"><b></b><button type="button" class="bs-x" aria-label="Tutup">✕</button></div><div class="bs-c"></div></div>';

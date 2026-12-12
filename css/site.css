@@ -161,3 +161,5 @@ button:active,.tn-next:active,.tn-back:active{transform:scale(.96)}
 .bsheet .mi[aria-current]{background:#0f766e;color:#fff}.bsheet .mi[aria-current] small{color:#d9f3ef}
 .bsheet .mi i{font-style:normal;font-size:22px;width:36px;height:36px;display:grid;place-items:center;background:#fff;border-radius:11px;flex-shrink:0}
 .bsheet .mi b{display:block;font:700 14px system-ui}.bsheet .mi small{font:400 12px system-ui;color:#666}
+
+@media(max-width:900px){.bnav:has(.bi.sel) .bi.on:not(.sel){background:none;color:inherit}.bnav:has(.bi.sel) .bi.on:not(.sel) i{transform:none}}
