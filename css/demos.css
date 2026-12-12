@@ -554,3 +554,8 @@ dialog.dlg h3{margin-bottom:6px}dialog.dlg .btn{margin-top:12px}
 .nv7 .spy a.on{background:var(--acc);color:#fff}
 .nv7 .sbox{position:relative;flex:1;inset:auto}
 .nv7 section{min-height:110px;background:#fff;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12px}
+
+/* x14: teks isi menyapu (v9.12) */
+.x14 .sweep{font-size:30px;font-weight:800;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(var(--acc),var(--acc)) 0 0/0% 100% no-repeat,linear-gradient(var(--mut),var(--mut));-webkit-background-clip:text;background-clip:text;transition:background-size .6s cubic-bezier(.7,0,.3,1)}
+.x14:hover .sweep,.x14.on .sweep{background-size:100% 100%,100% 100%}
+@media (prefers-reduced-motion:reduce){.x14 .sweep{transition:none}}

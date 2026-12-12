@@ -13,7 +13,7 @@
     ] },
     { t: 'Katalog', g: [
       ['Rujukan & idea', [['rujukan-css.html', '🎨', 'Rujukan CSS', '16 fungsi dengan demo'], ['rujukan-js.html', '⚡', 'Rujukan JavaScript', 'Fungsi yang boleh dicuba'], ['rujukan-python-php.html', '🐍', 'Python & PHP dalam web', 'Kod pelayan sebenar'], ['rujukan-game.html', '🎮', 'Kod game & web', 'C++, C#, JS + game mini'], ['efek-ui.html', '🧩', 'Komponen UI', '12 komponen interaktif'], ['idea-projek.html', '💡', 'Idea projek', '25 idea web, IoT, sistem']]],
-      ['Pustaka efek', [['index.html', '🏠', 'Utama', 'Semua bahagian'], ['efek.html', '✨', 'Efek', '183 efek & animasi'], ['pustaka.html', '📚', 'Pustaka', '600+ demo hidup'], ['makmal-3d.html', '🧪', 'Makmal 3D', 'Shader & canvas']]],
+      ['Pustaka efek', [['index.html', '🏠', 'Utama', 'Semua bahagian'], ['efek.html', '✨', 'Efek', '184 efek & animasi'], ['pustaka.html', '📚', 'Pustaka', '600+ demo hidup'], ['makmal-3d.html', '🧪', 'Makmal 3D', 'Shader & canvas']]],
       ['Reka & teknologi', [['reka-bentuk.html', '🎨', 'Reka Bentuk', '20 gaya, palet, font'], ['banding.html', '⚖️', '3 Cara', 'CSS / Tailwind / Bootstrap'], ['panduan.html', '📐', 'Panduan', 'Hukum UX & WCAG'], ['teknologi.html', '🛠️', 'Teknologi', '62 teknologi']]]
     ] },
     { t: 'Templat', h: 'templat.html' }

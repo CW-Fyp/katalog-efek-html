@@ -4,7 +4,7 @@ Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://cw-fyp.g
 
 | Page | Isi |
 |---|---|
-| `efek.html` | 183 efek & animasi dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori |
+| `efek.html` | 184 efek & animasi dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori |
 | `reka-bentuk.html` | 20 gaya reka bentuk, 16 palet warna, 11 pasangan font, 12 corak susun atur |
 | `teknologi.html` | 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…) + perbandingan + stack disyorkan |
 | `makmal-3d.html` | Makmal 3D & Shader: 83 demo (48 shader GLSL + 35 canvas JS), enjin satu kanvas WebGL (`js/makmal.js`, data `js/makmal-data.js`) |

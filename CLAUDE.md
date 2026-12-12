@@ -2,7 +2,7 @@
 
 ## Ringkasan
 Laman statik berbilang page (GitHub Pages + PWA) sebagai katalog peribadi untuk bina website:
-- **Efek & Animasi** — 183 efek dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori.
+- **Efek & Animasi** — 184 efek dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori.
 - **Reka Bentuk** — 20 gaya visual (pratonton hidup), 16 palet warna, 11 pasangan font, 12 corak susun atur, 8 prinsip.
 - **Teknologi** — 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…), tapis ikut jenis & cPanel, perbandingan "butang sama 6 cara", 8 stack disyorkan.
 - **Pustaka Animasi** — 602 demo hidup (termasuk 65 motion graphic dalam `js/pustaka-motion.js`) (keyframes, easing, butang, kad, loader, teks, 188 latar & corak dalam 10 kumpulan termasuk 10 aurora, 11 motif Nusantara (dengan nota) & motif Islamik, 44 mikro-interaksi) + Penjana corak (warna/saiz) + 210 baris rujukan (sifat CSS ikut kos, Tailwind, Bootstrap, JS API, GSAP, Motion, AOS). Tapis ikut kos C/P/L/H + carian.
@@ -68,7 +68,7 @@ Tiada library, tiada build step. Bahasa Melayu.
 - portfolio-sinematik: gambar hero ialah siluet SVG; muzik perlukan fail `audio/music.mp3` sendiri.
 - Templat: borang & butang hanya demo (tiada backend), kecuali homestay.html yang simulasi penuh dengan localStorage.
 - homestay.html: gambar Unsplash perlukan internet (sandaran emoji); data demo per pelayar; kata laluan demo disimpan teks biasa dalam localStorage (demo sahaja).
-- Jumlah item belajar ≈ 1,100+ (183 efek + 747 pustaka + 14 komponen banding + ~188 item panduan); penjana corak boleh hasilkan variasi tanpa had.
+- Jumlah item belajar ≈ 1,100+ (184 efek + 747 pustaka + 14 komponen banding + ~188 item panduan); penjana corak boleh hasilkan variasi tanpa had.
 - masjid.html: waktu solat dari api.waktusolat.app (data JAKIM); CORS tak dapat diuji di sini → ada proksi PHP & sandaran contoh.
 - Salin JS seksyen guna heuristik; jika seksyen bergantung pada elemen luar, ia beri amaran ⚠️ (contoh kafe).
 - Kit restoran diuji dengan SQLite; untuk MySQL sebenar buka admin/semak.php di cPanel.
@@ -143,3 +143,11 @@ Tiada library, tiada build step. Bahasa Melayu.
 - v9.11 Katalog > "Rujukan & idea": rujukan-css (16 fungsi + demo), rujukan-js (8 fungsi boleh dijalankan), rujukan-python-php (contoh Python/PHP dijalankan), rujukan-game (game mini Tangkap Bintang + C++ dijalankan + C# Unity tidak dijalankan), efek-ui (12 komponen UI), idea-projek (25 idea, tapis kategori). Pautan silang ke halaman Belajar; kad baharu di index.html.
 - SEO/SMO: `python3 tools/build_seo.py` (idempotent, blok `<!--seo-->`): canonical, og:url/image/site_name, twitter card, JSON-LD (WebSite/LearningResource/WebPage), `sitemap.xml`, `robots.txt`. JALANKAN selepas tambah/ubah halaman, bersama `tools/build_search.py`. Kekal tugas manual: hantar sitemap di Google Search Console; imej og tunggal (img/og.jpg) untuk semua halaman.
 - SW katalog-v23. Isu tertunggak: EN penuh untuk halaman baharu; C# tidak diuji; og:image khusus per halaman.
+
+## v9.12 (12 Dis 2026) — Kelemahan v9.11 diperbaiki
+- **EN**: ~1,800 entri baharu dalam `js/i18n.js` (isi perenggan, kad, kuiz, kamus, chip) — semua halaman Belajar/Rujukan/Idea/Sumber diuji dalam mod EN (`/tmp/t2/en.py`): 0 ralat JS, 0 limpahan, baki teks BM hanya nama/kod. Notis EN dikemas kini. Rujukan teknikal: teks dipadan penuh nod teks; pecahan inline (teks + `<code>`) dipadan sebagai serpihan.
+- **Label chip** (`.bar .chip`) dalam 14 halaman dijana tidak lagi dipotong 22 aksara (dibetulkan dalam HTML; pembantu penjana /tmp/p8.py juga).
+- **Imej kongsi per bahagian**: `tools/build_og.py` → `img/og/{belajar,rujukan,efek,kamus,sumber,mula}.jpg` (1200x630). `tools/build_seo.py` memetakan ikut awalan halaman (og:image + twitter:image + og:image:alt). Index/templat/halaman lain kekal `img/og.jpg`.
+- **Efek**: +1 (Teks isi menyapu, `.x14`) → 184 efek; label dikemas kini (index, menu, README).
+- **SEO-PANDUAN.md**: langkah hantar sitemap ke Google Search Console (mesti dibuat pemilik). robots.txt di sub-laluan GitHub Pages tidak dibaca crawler.
+- sw katalog-v24. Isu tertunggak: Search Console belum dihantar; nama teknologi/kod kekal BI; efek.html isi sendiri masih BM separa.

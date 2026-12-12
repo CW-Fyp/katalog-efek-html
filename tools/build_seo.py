@@ -4,6 +4,15 @@ Selamat dijalankan berulang kali (blok ditanda <!--seo-->...<!--/seo-->). Jalank
 import re,glob,html,json,datetime,os
 BASE='https://cw-fyp.github.io/katalog-efek-html/'
 IMG=BASE+'img/og.jpg'
+def og_for(p):
+    n=p[:-5]
+    if n.startswith('belajar'): return 'belajar','Belajar web dan pengaturcaraan, percuma'
+    if n.startswith('rujukan') or n=='efek-ui' or n=='idea-projek': return 'rujukan','Rujukan fungsi, komponen UI dan idea projek'
+    if n=='efek': return 'efek','184 efek dan animasi dengan demo hidup'
+    if n=='kamus': return 'kamus','Kamus istilah web'
+    if n=='sumber-percuma': return 'sumber','Sumber belajar percuma'
+    if n=='mula': return 'mula','Mula dari sini: laluan belajar'
+    return None,None
 today=datetime.date.today().isoformat()
 def g(rx,s,d=''):
     m=re.search(rx,s,re.S);return html.unescape(m.group(1)).strip() if m else d
@@ -12,7 +21,9 @@ for p in sorted(glob.glob('*.html')):
     s=open(p,encoding='utf-8').read()
     title=g(r'<title>(.*?)</title>',s);desc=g(r'<meta name="description" content="(.*?)"',s)
     page=BASE if p=='index.html' else BASE+p
+    k,alt=og_for(p);IMG_P=BASE+f'img/og/{k}.jpg' if k else IMG;ALT=alt or 'Katalog Web: belajar dan bina laman web'
     s=re.sub(r'<!--seo-->.*?<!--/seo-->\n?','',s,flags=re.S)
+    if k: s=s.replace(IMG,IMG_P)
     tags=[]
     def add(cond,t):
         if not cond: tags.append(t)
@@ -20,13 +31,13 @@ for p in sorted(glob.glob('*.html')):
     add('rel="canonical"' in s,f'<link rel="canonical" href="{page}">')
     add('property="og:url"' in s,f'<meta property="og:url" content="{page}">')
     add('property="og:site_name"' in s,'<meta property="og:site_name" content="Katalog Web">')
-    add('property="og:image"' in s,f'<meta property="og:image" content="{IMG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Katalog Web: belajar dan bina laman web">')
+    add('property="og:image"' in s,f'<meta property="og:image" content="{IMG_P}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{q(ALT)}">')
     add('property="og:title"' in s,f'<meta property="og:title" content="{q(title)}">')
     add('property="og:description"' in s,f'<meta property="og:description" content="{q(desc)}">')
     add('name="twitter:card"' in s,'<meta name="twitter:card" content="summary_large_image">')
     add('name="twitter:title"' in s,f'<meta name="twitter:title" content="{q(title)}">')
     add('name="twitter:description"' in s,f'<meta name="twitter:description" content="{q(desc)}">')
-    add('name="twitter:image"' in s,f'<meta name="twitter:image" content="{IMG}">')
+    add('name="twitter:image"' in s,f'<meta name="twitter:image" content="{IMG_P}">')
     typ='WebSite' if p=='index.html' else ('LearningResource' if p.startswith(('belajar','mula','kamus','rujukan','sumber','makmal','idea')) else 'WebPage')
     ld={'@context':'https://schema.org','@type':typ,'name':title,'description':desc,'url':page,'inLanguage':'ms','isAccessibleForFree':True,'publisher':{'@type':'Organization','name':'Katalog Web'}}
     if typ=='LearningResource': ld['learningResourceType']='Tutorial';ld['educationalLevel']='Beginner'
