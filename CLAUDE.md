@@ -180,3 +180,10 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Betulkan bar bawah: dua butang menyala (Templat dikira dalam Katalog; butang halaman semasa kekal putih bila helaian dibuka). Kini satu sahaja; `act()` dalam js/site.js + CSS `:has(.bi.sel)`.
 - Tambah fungsi-sql (36, hasil SQLite sebenar) dan fungsi-c (36: 26 C/C++ hasil GCC sebenar + 10 C#/Unity bertanda "dijangka"). Kamus ralat 121 -> 145 (WordPress, cPanel, PHP, MySQL, DNS). sw `katalog-v27`.
 - Belum: terjemahan EN kandungan halaman baharu dan efek.html; Search Console (pengguna sendiri).
+
+## v9.14 — Butang "?" istilah + 3 halaman asas
+- **Butang "?"** (hanya halaman kumpulan Belajar, bukan Katalog/Kamus): `js/glosari.js` mengimbas teks dan meletak butang "?" selepas kemunculan pertama setiap istilah (maks 3 per blok, 40 per halaman; langkau code/pre/a/button/tajuk/demo). Klik → popover (desktop) atau helaian bawah (<=900px): maksud + "Bayangkan..." + pautan Kamus. Esc/klik luar tutup. Suis "Butang istilah: Hidup/Mati" (localStorage `gq-off`). Dimuat oleh akhir `js/site.js` (lazy, hanya jika menu Belajar aktif).
+- **Sumber tunggal istilah**: `js/glosari-data.js` (`window.GLOSARI`, 206 istilah: n, a[alias], m, c[analogi], k, s[slug]). `js/kamus.js` menggabungkan istilah yang belum ada ke Kamus (84 → 221; id `g-slug`). Tambah istilah = edit data ini (dijana skrip luar repo; boleh edit JSON terus).
+- **Halaman baharu**: `belajar-asas-komputer.html` (bit/byte interaktif, ASCII, CPU/RAM, fail, stepper URL), `belajar-roadmap.html` (pilih matlamat, senarai semak disimpan, projek, cara cari jawapan), `belajar-regex.html` (penguji regex hidup, contoh e-mel/telefon/tarikh, rakus vs malas). Masing-masing ada kuiz.
+- Didaftar: MENU (Mulakan, Alat & web), LALUAN, mula.html, sw.js (katalog-v28), carian (58 halaman, 773 entri), SEO (57 halaman), i18n menu.
+- Isu: EN penuh untuk kandungan halaman baharu & butang "?" tiada (istilah dalam BM sahaja). Sebut "Git" dll di dalam `<code>`/tajuk tidak diberi butang (sengaja).

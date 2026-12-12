@@ -3,6 +3,13 @@
    Tambah terjemahan baharu dalam objek D di bawah (BM : EN). */
 (function () {
   const D = {
+    "Peta jalan belajar": "Learning roadmap",
+    "Mula dari mana, ikut urutan": "Where to start, in order",
+    "Asas komputer & internet": "Computer & internet basics",
+    "Bit, byte, CPU, DNS": "Bits, bytes, CPU, DNS",
+    "Regex": "Regex",
+    "Penguji hidup, corak teks": "Live tester, text patterns",
+    "221 istilah, apa maksudnya": "221 terms and what they mean",
     "Fungsi SQL": "SQL functions",
     "36 klausa, hasil sebenar": "36 clauses, real output",
     "Fungsi C, C++ & C#": "C, C++ & C# functions",

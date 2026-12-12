@@ -163,3 +163,24 @@ button:active,.tn-next:active,.tn-back:active{transform:scale(.96)}
 .bsheet .mi b{display:block;font:700 14px system-ui}.bsheet .mi small{font:400 12px system-ui;color:#666}
 
 @media(max-width:900px){.bnav:has(.bi.sel) .bi.on:not(.sel){background:none;color:inherit}.bnav:has(.bi.sel) .bi.on:not(.sel) i{transform:none}}
+
+/* ---- butang "?" istilah (Belajar) ---- */
+.gqw{border-bottom:1.5px dotted #0f766e;cursor:help}
+button.gq{display:inline-grid;place-items:center;vertical-align:baseline;width:1.35em;height:1.35em;min-width:20px;min-height:20px;margin:0 .15em 0 .2em;padding:0;border:0;border-radius:50%;background:#0f766e;color:#fff;font:700 12px/1 inherit;cursor:pointer;transform:translateY(-1px);transition:transform .15s,background .15s}
+button.gq:hover,button.gq.on{background:#115e59;transform:translateY(-1px) scale(1.15)}
+button.gq:focus-visible{outline:3px solid #99f6e4;outline-offset:2px}
+html.gq-hide button.gq:not(.gqt .gq),html.gq-hide .gqw{display:none}
+html.gq-hide .gqw{display:inline;border:0;cursor:auto}
+.gqt{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 12px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#334155;font:600 13px/1.2 inherit;cursor:pointer}
+.gqt .gq{pointer-events:none;margin:0;transform:none;width:20px;height:20px}
+.gqp{position:absolute;z-index:80;background:#fff;color:#1e293b;border:1px solid #99f6e4;border-radius:14px;box-shadow:0 14px 40px #0004;padding:14px 16px 12px;font-size:15px;line-height:1.5}
+.gqp[hidden]{display:none}
+.gqp .gqh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.gqp .gqh b{font-size:17px;color:#0f766e}
+.gqp .gqx{border:0;background:#f1f5f9;border-radius:50%;width:30px;height:30px;font-size:14px;cursor:pointer}
+.gqp p{margin:6px 0}.gqp .gqc{background:#f0fdfa;border-radius:10px;padding:8px 10px;font-size:14px}.gqp .gqc span{font-weight:700;color:#0f766e}
+.gqp .gqf{text-align:right;font-size:13px}.gqp .gqf a{color:#0f766e;font-weight:700}
+.gqp.sheet{position:fixed;left:8px!important;right:8px;top:auto!important;bottom:calc(86px + env(safe-area-inset-bottom));width:auto!important;z-index:130;max-height:55vh;overflow:auto}
+@media print{.gq,.gqt,.gqp{display:none!important}.gqw{border:0}}
+@media(prefers-color-scheme:dark){.gqp{background:#0f1f1d;color:#e2e8f0;border-color:#115e59}.gqp .gqc{background:#13302c}.gqp .gqx{background:#1e3a36;color:#e2e8f0}.gqt{background:#13302c;color:#e2e8f0;border-color:#115e59}}
+.gqt span.gq{display:inline-grid;place-items:center;border-radius:50%;background:#0f766e;color:#fff;font:700 12px/1 inherit}

@@ -61,3 +61,13 @@ pre.cd .k{color:#fdba74}pre.cd .c{color:#7fb5ad}pre.cd .s{color:#fde68a}
 .demob:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0f766e55}
 .fxd{display:flex;gap:8px;background:#fff;border:2px solid #cfe7e4;border-radius:14px;padding:10px;min-height:70px}
 .fxd div{background:#0f766e;color:#fff;border-radius:10px;padding:10px;font-size:13px;font-weight:700}
+
+/* ---- halaman asas: bit, stepper, senarai langkah ---- */
+.bits{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.bitb{display:grid;place-items:center;gap:2px;min-width:44px;min-height:60px;padding:6px 4px;border:2px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;cursor:pointer;font:inherit}
+.bitb small{font-size:11px;color:#64748b}.bitb b{font-size:22px}
+.bitb[aria-pressed="true"]{background:#0f766e;border-color:#0f766e;color:#fff}.bitb[aria-pressed="true"] small{color:#ccfbf1}
+.stl{margin:10px 0 0;padding-left:22px}.stl li{margin:6px 0}
+#sl li{color:#94a3b8}#sl li.dn{color:#0f766e}#sl li.cur{color:#0f172a;font-weight:700}
+.dm .btn{padding:8px 14px;border:1px solid #0f766e;border-radius:10px;background:#fff;color:#0f766e;font:600 14px inherit;cursor:pointer}
+.dm .btn:disabled{opacity:.4;cursor:default}
