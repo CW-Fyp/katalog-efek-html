@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Struktur folder website &amp; seni bina sistem — Katalog Web</title>
+<meta name="description" content="Peta struktur folder website dan seni bina sistem: laman statik HTML, PHP modular cPanel, REST API, fungsi setiap fail, risiko keselamatan dan kuiz.">
+<meta property="og:type" content="website"><meta property="og:title" content="Struktur folder website &amp; seni bina sistem — Katalog Web"><meta property="og:description" content="Peta struktur folder website dan seni bina sistem: laman statik HTML, PHP modular cPanel, REST API, fungsi setiap fail, risiko keselamatan dan kuiz."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.sp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sp-tab{padding:8px 14px;border-radius:999px;border:1px solid #d7e5e2;background:#fff;cursor:pointer;font-weight:700;font-size:13.5px}
+.sp-tab.on{background:#0f766e;border-color:#0f766e;color:#fff}
+.sp-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px}.sp-tree,.sp-det{min-width:0}.sp-det pre,.sp-det code{overflow-x:auto;max-width:100%}.sp-btn{overflow-wrap:anywhere}
+.sp-tree,.sp-det{background:#fff;border:1px solid #e7e2db;border-radius:14px;padding:14px}
+.sp-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 9px;border-radius:8px;border:0;background:transparent;cursor:pointer;font-family:ui-monospace,monospace;font-size:13px}
+.sp-btn:hover,.sp-btn.on{background:#e6f6f4;color:#0f766e;font-weight:700}
+.sp-ind{padding-left:20px}
+.sp-risk{background:#fef2f2;border-left:4px solid #dc2626;padding:10px 12px;border-radius:0 8px 8px 0;font-size:13.5px;color:#7f1d1d;margin:10px 0}
+@media (max-width:760px){.sp-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-struktur-projek.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-struktur-projek.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Struktur folder website &amp; seni bina sistem — Katalog Web"><meta name="twitter:description" content="Peta struktur folder website dan seni bina sistem: laman statik HTML, PHP modular cPanel, REST API, fungsi setiap fail, risiko keselamatan dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Struktur folder website & seni bina sistem — Katalog Web", "description": "Peta struktur folder website dan seni bina sistem: laman statik HTML, PHP modular cPanel, REST API, fungsi setiap fail, risiko keselamatan dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-struktur-projek.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Struktur folder &amp; seni bina website 🗂️</h1><p>Fahami susunan fail sebenar untuk laman statik HTML, sistem PHP modular cPanel dan REST API — klik setiap fail untuk lihat fungsi dan risikonya.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Penjelajah folder</a><a class="chip" href="#s-2">Banding 3 seni bina</a><a class="chip" href="#s-3">Peraturan emas folder</a><a class="chip" href="#s-4">Kuiz</a></div>
+
+  <section class="sec" id="s-1">
+    <h2><span class="n">1</span>Penjelajah folder interaktif</h2>
+    <p class="lead">Pilih jenis projek dan klik mana-mana fail dalam senarai untuk melihat tujuan, contoh kod dan risiko keselamatan.</p>
+    <div class="sp-tabs" id="spTabs">
+      <button type="button" class="sp-tab on" data-a="html">1. Laman Statik HTML</button>
+      <button type="button" class="sp-tab" data-a="php">2. Sistem PHP Modular (cPanel)</button>
+      <button type="button" class="sp-tab" data-a="api">3. Web + REST API + SQL</button>
+    </div>
+    <div class="sp-grid">
+      <div class="sp-tree"><strong id="spTitle" style="display:block;font-size:13.5px;margin-bottom:8px"></strong><div id="spTree"></div></div>
+      <div class="sp-det">
+        <span class="chip" id="spRole" style="pointer-events:none"></span>
+        <h3 id="spName" style="margin:8px 0 4px"></h3>
+        <p id="spDesc" style="font-size:14.5px"></p>
+        <div class="sp-risk" id="spRisk"></div>
+        <pre class="cd" id="spCode"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-2">
+    <h2><span class="n">2</span>Bila pilih seni bina mana?</h2>
+    <p class="lead">Mulakan dengan yang paling ringkas yang memenuhi keperluan anda.</p>
+    <div class="tw"><table class="tb">
+      <tr><th>Seni bina</th><th>Sesuai untuk</th><th>Kos hosting</th><th>Kerumitan</th></tr>
+      <tr><td><b>Statik HTML/CSS/JS</b></td><td>Portfolio, brosur kedai, landing page, kad jemputan</td><td>Percuma (GitHub Pages / Netlify)</td><td>Rendah</td></tr>
+      <tr><td><b>PHP Modular + MySQL</b></td><td>Sistem tempahan, portal admin, projek FYP &amp; SME di cPanel</td><td>Rendah (cPanel kongsi)</td><td>Sederhana</td></tr>
+      <tr><td><b>REST API + SPA / Mobile</b></td><td>Aplikasi web + telefon serentak, papan pemuka IoT</td><td>Sederhana (VPS / Cloud)</td><td>Tinggi</td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec" id="s-3">
+    <h2><span class="n">3</span>Peraturan emas menyusun projek</h2>
+    <p class="lead">Amalan ini menjimatkan berjam-jam masa apabila projek mula membesar.</p>
+    <div class="g2">
+      <div class="dm"><h4>📁 Asingkan komponen kongsi</h4><p>Letak <code>header.php</code> dan <code>footer.php</code> dalam <code>includes/</code> supaya menukar menu hanya perlu sunting 1 fail.</p></div>
+      <div class="dm"><h4>🔒 Lindungi konfigurasi &amp; SQL</h4><p>Sekat folder <code>config/</code> dengan <code>.htaccess</code> dan padam <code>install.sql</code> selepas diimport ke pangkalan data.</p></div>
+      <div class="dm"><h4>🔤 Huruf kecil &amp; tanda sempang</h4><p>Pelayan Linux membezakan huruf besar/kecil: <code>Produk.html</code> dan <code>produk.html</code> dianggap fail berbeza.</p></div>
+      <div class="dm"><h4>🖼️ Mampatkan gambar dalam img/</h4><p>Gunakan format WebP (&lt;150KB) dan atribut <code>loading="lazy"</code> supaya laman pantas di data mudah alih.</p></div>
+    </div>
+    <div class="tip">Mahu lihat kod sebenar? Cuba muat turun <b>Starter Kit PHP 8.2</b> dalam <a href="templat.html">Templat</a> atau terus ke <a href="belajar-php-sistem.html">Panduan Sistem PHP + MySQL</a>.</div>
+  </section>
+
+  <section class="sec" id="s-4"><h2><span class="n">4</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-struktur-projek.js"></script>
+</body></html>

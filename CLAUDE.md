@@ -196,3 +196,16 @@ Tiada library, tiada build step. Bahasa Melayu.
 
 ## v9.16
 - Betulkan index.html: 2 kad (Fungsi, Belajar Ralat) pecah kerana `<a>` bersarang dalam kad `<a>` (HTML tidak membenarkan). Jangan letak pautan dalam kad berpautan. Semua halaman diimbas: tiada lagi.
+
+## v9.19 / v9.20 (15 Dis 2026)
+- **Kemajuan belajar**: `js/belajar-core.js` `BL.finish` tandakan halaman selesai bila kuiz habis dijawab (`belajar-progress`: `d['pg:<fail>']`), tanda ✓ dalam menu (`site.js` `QZ`, kini 41 halaman), widget `#prog` di roadmap & mula, lencana `siap5`.
+- **Tersekat?** `kamus-ralat.html#s-cari` + `js/ralat-cari.js`: tampal mesej ralat → padanan IDF 3 teratas.
+- **Latihan kod** `latihan.html` + `js/latihan.js`: 33 latihan disemak automatik (Worker JS 1.5s, iframe sandbox HTML/CSS, regex); lencana `latih`, `latih10`.
+- **Mod Baca** (butang 📖 dalam kbar, `body.baca`, simpan `belajar-mod`).
+- **Semakan automatik** `tools/semak.py` (a dalam a, id berganda, tag tak tutup, pautan/anchor rosak, sw.js, node --check), GitHub Action `.github/workflows/semak.yml`, hook `tools/pasang-hook.sh`. Jalankan sebelum setiap push.
+- **12 templat baharu (106 → 118)**: sis-lms-kursus, sis-rekod-pesakit, sis-sewa-hartanah, sis-acara-tiket (4 + SQL, kini 18 SQL), dok-api-docs, biz-linkbio, biz-katering, shop-farmasi, port-fyp-showcase, util-status-changelog, util-borang-wizard, konten-pusat-bantuan. Didaftar dalam `templat.html` (T, PF/SQ), `tools/tpl_meta2.py`, `templates/index.json`; thumbnail 640x400; TPL-INFO disuntik.
+- **2 modul belajar**: `belajar-struktur-projek.html`, `belajar-php-sistem.html` (+ js) dalam menu Alat & web, LALUAN, QZ, index, sw.js.
+- **Kit PHP 8.2 + MySQL** `php-kit/starter/` + `php-kit/starter-php-kit.zip` (log masuk, daftar, CSRF, PDO, REST generik); belum diuji dengan MySQL hidup.
+- Bug dibetulkan: id `b4` berganda (belajar-ralat-logik); menu: Katalog + Templat menyala serentak (`topHere` dalam site.js); limpahan mudah alih LMS & struktur-projek; papan keratan tanpa catch.
+- sw.js `katalog-v35`. Ujian: `python3 tools/semak.py`; suite Playwright di /tmp (tidak dalam repo).
+- Tertunggak: terjemahan EN (esok): halaman baharu, butang "?", glosari, idea-projek, efek, 12 templat. Ujian PHP kit pada MySQL sebenar. Wizard cadangan templat + pratonton responsif (cadangan).

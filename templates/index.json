@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 106,
+ "jumlah": 118,
  "templat": [
   {
    "fail": "dashboard-cerah",
@@ -16,8 +16,8 @@
    ],
    "warna": [
     "#f6f4ff",
-    "#6d4aff",
-    "#ff4f7b",
+    "#0f766e",
+    "#f97316",
     "#1c1b1f"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dashboard-cerah.html",
@@ -39,7 +39,7 @@
    "warna": [
     "#0b0a12",
     "#00f0ff",
-    "#a78bfa",
+    "#2dd4bf",
     "#34d399"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dashboard-gelap.html",
@@ -171,7 +171,7 @@
    "warna": [
     "#f3fbf1",
     "#2fb36b",
-    "#ffb020",
+    "#f97316",
     "#173b1f"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/shopping.html",
@@ -613,8 +613,8 @@
    "warna": [
     "#ffffff",
     "#6366f1",
-    "#ec4899",
-    "#1e1b4b"
+    "#f97316",
+    "#0b2e2b"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/login.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/login.html",
@@ -636,7 +636,7 @@
     "#f1f2f6",
     "#4f46e5",
     "#22c55e",
-    "#f59e0b"
+    "#f97316"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/kanban.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/kanban.html",
@@ -1164,7 +1164,7 @@
    "warna": [
     "#eef5ff",
     "#1f5fbf",
-    "#f59e0b",
+    "#f97316",
     "#10223f"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/gov-aduan.html",
@@ -1715,7 +1715,7 @@
    "warna": [
     "#ffffff",
     "#0f4c81",
-    "#f59e0b",
+    "#f97316",
     "#17202e"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/slaid-profil.html",
@@ -1780,7 +1780,7 @@
    ],
    "warna": [
     "#10151f",
-    "#a78bfa",
+    "#2dd4bf",
     "#38bdf8",
     "#f5f7fb"
    ],
@@ -1803,7 +1803,7 @@
    "warna": [
     "#f2f4f8",
     "#0f4c81",
-    "#f59e0b",
+    "#f97316",
     "#333333"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/emel-surat-berita.html",
@@ -1823,7 +1823,7 @@
     "Hero gelap"
    ],
    "warna": [
-    "#1e1b4b",
+    "#0b2e2b",
     "#4338ca",
     "#c7d2fe",
     "#ffffff"
@@ -2133,7 +2133,7 @@
    "warna": [
     "#f2f5fb",
     "#0d9488",
-    "#f59e0b",
+    "#f97316",
     "#062f2c"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-booking.html",
@@ -2310,7 +2310,7 @@
     "#f5f6ff",
     "#4338ca",
     "#a5b4fc",
-    "#1e1b4b"
+    "#0b2e2b"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-kehadiran-qr.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-kehadiran-qr.html",
@@ -2330,13 +2330,277 @@
    ],
    "warna": [
     "#f7f6fd",
-    "#6d4aff",
+    "#0f766e",
     "#ff7a45",
     "#1b1640"
    ],
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-qr.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-qr.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-qr.jpg"
+  },
+  {
+   "fail": "sis-lms-kursus",
+   "nama": "IlmuHub — Sistem E-Pembelajaran & Kuiz",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Teal, sidebar gelap",
+   "penerangan": "Platform LMS mini satu fail: modul bab, contoh kod siap salin, kuiz berpemarkahan automatik, nota peribadi localStorage dan sijil cetak. + fail SQL.",
+   "ciri": [
+    "Kuiz automatik",
+    "Nota localStorage",
+    "Sijil cetak PDF",
+    "Kemajuan bab"
+   ],
+   "warna": [
+    "#f4f7fb",
+    "#0f766e",
+    "#f59e0b",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-lms-kursus.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-lms-kursus.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-lms-kursus.jpg"
+  },
+  {
+   "fail": "sis-rekod-pesakit",
+   "nama": "KlinikCare — Giliran & Rekod Pesakit",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Bersih, teal klinik",
+   "penerangan": "Sistem dalaman klinik: papan panggil nombor giliran, daftar pesakit masuk, rekod diagnosis & preskripsi, jumlah bil dan eksport CSV. + fail SQL.",
+   "ciri": [
+    "Papan giliran",
+    "Rekod preskripsi",
+    "Jadual responsif",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f2f7f7",
+    "#0d9488",
+    "#16a34a",
+    "#0b2b28"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-rekod-pesakit.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-rekod-pesakit.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-rekod-pesakit.jpg"
+  },
+  {
+   "fail": "sis-sewa-hartanah",
+   "nama": "SewaPro — Pengurusan Sewa & Bil Utiliti",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Krim hangat, ambar",
+   "penerangan": "Urus unit sewaan & bilik: status dibayar/tertunggak/kosong, bil air & elektrik, peringatan WhatsApp satu klik, resit cetak PDF dan CSV. + fail SQL.",
+   "ciri": [
+    "Peringatan WhatsApp",
+    "Resit PDF",
+    "Kira tunggakan",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f8f6f2",
+    "#b45309",
+    "#dc2626",
+    "#1c1917"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-sewa-hartanah.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-sewa-hartanah.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-sewa-hartanah.jpg"
+  },
+  {
+   "fail": "sis-acara-tiket",
+   "nama": "TiketKita — Pendaftaran & Check-In Acara",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Ungu, pas digital",
+   "penerangan": "Sistem pendaftaran & kaunter check-in acara: semakan kuota langsung, imbas/taip kod tiket, pas masuk QR SVG cetak dan eksport kehadiran CSV. + fail SQL.",
+   "ciri": [
+    "Kaunter check-in",
+    "Pas QR SVG",
+    "Kuota langsung",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f5f3ff",
+    "#6d28d9",
+    "#16a34a",
+    "#1e1b4b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-acara-tiket.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-acara-tiket.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-acara-tiket.jpg"
+  },
+  {
+   "fail": "dok-api-docs",
+   "nama": "BayarAPI — Dokumentasi REST API",
+   "kategori": "Dokumen Cetak",
+   "gaya": "Bersih + tema Sistem/Gelap",
+   "penerangan": "Portal dokumentasi API pembangun: navigasi endpoint GET/POST/DELETE, jadual parameter, tab kod cURL/JS/PHP dan penguji respons JSON simulasi.",
+   "ciri": [
+    "Tab cURL/JS/PHP",
+    "Penguji JSON",
+    "Tema 3-keadaan",
+    "Carian endpoint"
+   ],
+   "warna": [
+    "#f8fafc",
+    "#0f766e",
+    "#2563eb",
+    "#0b1120"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dok-api-docs.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dok-api-docs.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dok-api-docs.jpg"
+  },
+  {
+   "fail": "biz-linkbio",
+   "nama": "Kopi & Kraf — Pautan Bio & Kad Digital",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Pastel lembut, 4 tema",
+   "penerangan": "Halaman pautan bio (Linktree) untuk peniaga tempatan: profil, status buka ikut jam, katalog produk mini ke WhatsApp dan kod QR kongsi.",
+   "ciri": [
+    "Tukar 4 tema",
+    "Katalog WhatsApp",
+    "Status buka",
+    "QR kongsi"
+   ],
+   "warna": [
+    "#ecfdf5",
+    "#0f766e",
+    "#f97316",
+    "#132a23"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/biz-linkbio.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/biz-linkbio.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/biz-linkbio.jpg"
+  },
+  {
+   "fail": "biz-katering",
+   "nama": "Sajian Seri — Katering & Kalkulator Pax",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Hangat, terakota + emas",
+   "penerangan": "Laman katering kenduri & korporat: 3 pakej utama, kalkulator harga ikut pax + tambahan + diskaun automatik ≥500 pax dan hantar sebut harga WhatsApp.",
+   "ciri": [
+    "Kalkulator pax",
+    "Diskaun 5%",
+    "Tambahan majlis",
+    "Sebut harga WA"
+   ],
+   "warna": [
+    "#fbf8f3",
+    "#9a3412",
+    "#ca8a04",
+    "#231810"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/biz-katering.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/biz-katering.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/biz-katering.jpg"
+  },
+  {
+   "fail": "shop-farmasi",
+   "nama": "Farmasi Sejahtera — Kedai Kesihatan OTC",
+   "kategori": "E-dagang & Kedai",
+   "gaya": "Segar, teal farmasi",
+   "penerangan": "Kedai produk kesihatan OTC dengan penapis simptom, nota dos & tarikh luput, laci troli <dialog> dan pautan konsultasi ahli farmasi.",
+   "ciri": [
+    "Tapis simptom",
+    "Nota dos & luput",
+    "Laci troli",
+    "Tanya farmasi"
+   ],
+   "warna": [
+    "#f4faf8",
+    "#0d9488",
+    "#b45309",
+    "#0f2b26"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/shop-farmasi.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/shop-farmasi.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/shop-farmasi.jpg"
+  },
+  {
+   "fail": "port-fyp-showcase",
+   "nama": "SmartTani — Showcase Projek FYP",
+   "kategori": "Portfolio",
+   "gaya": "Gelap moden, biru + mint",
+   "penerangan": "Halaman pembentangan Projek Tahun Akhir pelajar IPT: abstrak, seni bina 4 lapisan, metrik ujian SUS, galeri antaramuka, penyelia dan salin sitasi.",
+   "ciri": [
+    "Seni bina sistem",
+    "Metrik ujian",
+    "Profil penyelia",
+    "Salin sitasi"
+   ],
+   "warna": [
+    "#0b1220",
+    "#38bdf8",
+    "#34d399",
+    "#fbbf24"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/port-fyp-showcase.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/port-fyp-showcase.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/port-fyp-showcase.jpg"
+  },
+  {
+   "fail": "util-status-changelog",
+   "nama": "AwanKita — Status Uptime & Changelog",
+   "kategori": "Alat & Borang",
+   "gaya": "Bersih + tema Sistem/Gelap",
+   "penerangan": "Halaman status perkhidmatan dengan bar uptime 30 hari bagi setiap komponen serta log perubahan versi (changelog) boleh ditapis.",
+   "ciri": [
+    "Uptime 30 hari",
+    "Tapis changelog",
+    "Tema 3-keadaan",
+    "Mesra telefon"
+   ],
+   "warna": [
+    "#f8fafc",
+    "#16a34a",
+    "#2563eb",
+    "#090d16"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/util-status-changelog.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/util-status-changelog.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/util-status-changelog.jpg"
+  },
+  {
+   "fail": "util-borang-wizard",
+   "nama": "MohonCepat — Borang Wizard 4 Langkah",
+   "kategori": "Alat & Borang",
+   "gaya": "Biru bersih, aksesibel",
+   "penerangan": "Borang permohonan 4 langkah dengan pengesahan selepas interaksi (:user-invalid + ARIA), auto-simpan draf localStorage, semakan akhir dan no. rujukan.",
+   "ciri": [
+    "4 langkah",
+    "Auto-simpan draf",
+    "Validasi pintar",
+    "No. rujukan"
+   ],
+   "warna": [
+    "#f4f6fb",
+    "#2563eb",
+    "#15803d",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/util-borang-wizard.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/util-borang-wizard.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/util-borang-wizard.jpg"
+  },
+  {
+   "fail": "konten-pusat-bantuan",
+   "nama": "BantuHub — Pusat Bantuan & FAQ",
+   "kategori": "Kandungan & Acara",
+   "gaya": "Teal + putih bersih",
+   "penerangan": "Pangkalan pengetahuan & pusat bantuan dengan carian segera, kad kategori, akordion <details> beranimasi halus dan undian artikel membantu.",
+   "ciri": [
+    "Carian pantas",
+    "Akordion moden",
+    "Undi membantu",
+    "Tapis kategori"
+   ],
+   "warna": [
+    "#f6f8fb",
+    "#0f766e",
+    "#0f172a",
+    "#e6f6f4"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/konten-pusat-bantuan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/konten-pusat-bantuan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/konten-pusat-bantuan.jpg"
   }
  ]
 }

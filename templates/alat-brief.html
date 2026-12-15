@@ -29,7 +29,8 @@ Tiada akaun pelanggan</textarea></label>
 var $=function(i){return document.getElementById(i)},L=function(i){return $(i).value.split('\n').map(function(x){return x.trim()}).filter(Boolean).map(function(x){return'- '+x}).join('\n')};
 function gen(){$('out').value='Saya mahu bina: '+$('ty').value+'\n\n## Matlamat\n'+$('ap').value+'\n\n## Pengguna\n'+$('si').value+'\n\n## Fungsi mesti ada\n'+L('fm')+'\n\n## Jangan buat\n'+(L('jb')||'- (tiada)')+'\n\n## Teknologi & had\n'+$('tk').value+'\n\n## Rujukan\n'+$('rj').value+'\n\n## Tarikh akhir\n'+$('tr').value+'\n\n## Cara kerja\n- Tanya dahulu jika ada yang tidak pasti\n- Jangan tambah apa yang saya tidak minta\n- Uji sebelum serah, dan beritahu error yang dijumpai serta cara dibetulkan\n- Beri semua fail dalam satu ZIP, kemas kini CLAUDE.md, dan laporan ringkas di akhir\n'}
 document.querySelectorAll('.pn input,.pn textarea,.pn select').forEach(function(e){if(e.id!=='out')e.addEventListener('input',gen)});gen();$('cp').onclick=function(){copyTxt($('out').value,'Brief disalin')};
-</script><!--TPL-INFO-->
+</script>
+<!--TPL-INFO-->
 <style id="tpl-info-css">
 #tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
 #tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}

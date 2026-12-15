@@ -23,3 +23,23 @@ body.kelas .bl .bar{position:static}
 .kbar{flex-direction:column-reverse;align-items:flex-end;gap:8px;flex-wrap:nowrap}
 .kbar button:not(.kt){white-space:nowrap}
 .kbar.open{background:#fffe;padding:10px;border-radius:18px;box-shadow:0 8px 24px #0003}
+
+/* Mod Baca: fon besar, jarak selesa, tanpa hiasan */
+body.baca{background:#fbf7ee!important}
+body.baca .bl{font-family:Verdana,Tahoma,"Segoe UI",system-ui,sans-serif;font-size:20px;line-height:1.95;letter-spacing:.012em;word-spacing:.06em;max-width:760px;margin-inline:auto;color:#1a1a1a}
+body.baca .bl h1,body.baca .bl h2,body.baca .bl h3{line-height:1.35}
+body.baca .bl p,body.baca .bl li{max-width:68ch}
+body.baca .bl .sec{box-shadow:none;border:1px solid #e7dfcc;background:#fffdf7}
+body.baca .mascot,body.baca .toon,body.baca [class*="confetti"],body.baca .ob{display:none!important}
+body.baca *,body.baca *::before,body.baca *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+body.baca .bl a{text-decoration:underline;text-underline-offset:3px}
+
+.progw{border:2px solid #99f6e4;background:linear-gradient(135deg,#f0fdfa,#fff);border-radius:16px;padding:14px 16px;margin:12px 0}
+.pgt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px}.pgt span{color:#0f766e;font-weight:700}
+.pgb{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:8px 0}.pgb i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#16a34a);border-radius:99px;transition:width .5s}
+.pgn{margin:4px 0}.pgl{columns:2;list-style:none;padding:0;margin:8px 0;font-size:14px}.pgl li{margin:3px 0}.pgl li.ok a{color:#16a34a;font-weight:600}
+.pgr{padding:6px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;cursor:pointer;font-size:13px}
+@media(max-width:600px){.pgl{columns:1}}
+body.baca .bl p,body.baca .bl li,body.baca .bl td,body.baca .bl th,body.baca .bl .lead,body.baca .bl label,body.baca .bl summary{font-size:20px!important;line-height:1.95;font-family:Verdana,Tahoma,"Segoe UI",system-ui,sans-serif}
+body.baca .bl h2{font-size:30px}body.baca .bl h4{font-size:22px}
+body.baca .bl pre,body.baca .bl code{font-size:17px;line-height:1.6}

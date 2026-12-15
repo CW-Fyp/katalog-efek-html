@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bina sistem PHP 8.2 &amp; MySQL — Katalog Web</title>
+<meta name="description" content="Panduan lengkap membina sistem web PHP 8.2 dan MySQL untuk cPanel: aliran Request-Response, PDO selamat, password_hash, CSRF, corak PRG dan penyelesaian ralat biasa.">
+<meta property="og:type" content="website"><meta property="og:title" content="Bina sistem PHP 8.2 &amp; MySQL — Katalog Web"><meta property="og:description" content="Panduan lengkap membina sistem web PHP 8.2 dan MySQL untuk cPanel: aliran Request-Response, PDO selamat, password_hash, CSRF, corak PRG dan penyelesaian ralat biasa."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.pf-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.pf-step{background:#fff;border:1.5px solid #e7e2db;border-radius:12px;padding:10px;text-align:center;cursor:pointer;font-size:13px}
+.pf-step.on{border-color:#0f766e;background:#e6f6f4;font-weight:700}
+.pf-step b{display:block;margin-top:3px}
+@media (max-width:760px){.pf-row{grid-template-columns:1fr}}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-php-sistem.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-php-sistem.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Bina sistem PHP 8.2 &amp; MySQL — Katalog Web"><meta name="twitter:description" content="Panduan lengkap membina sistem web PHP 8.2 dan MySQL untuk cPanel: aliran Request-Response, PDO selamat, password_hash, CSRF, corak PRG dan penyelesaian ralat biasa."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Bina sistem PHP 8.2 & MySQL — Katalog Web", "description": "Panduan lengkap membina sistem web PHP 8.2 dan MySQL untuk cPanel: aliran Request-Response, PDO selamat, password_hash, CSRF, corak PRG dan penyelesaian ralat biasa.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-php-sistem.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Bina sistem PHP 8.2 &amp; MySQL 🐘</h1><p>Dari borang HTML hingga data tersimpan selamat dalam pangkalan data cPanel — lengkap dengan Starter Kit siap muat turun.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Aliran Request–Response</a><a class="chip" href="#s-2">5 rukun keselamatan</a><a class="chip" href="#s-3">Ralat cPanel biasa</a><a class="chip" href="#s-4">Starter Kit PHP</a><a class="chip" href="#s-5">Kuiz</a></div>
+
+  <section class="sec" id="s-1">
+    <h2><span class="n">1</span>Simulasi aliran Request → Response</h2>
+    <p class="lead">Klik setiap langkah di bawah untuk melihat kod sebenar yang berlaku di pelayan apabila pengguna menghantar borang.</p>
+    <div class="pf-row" id="pfFlow">
+      <button type="button" class="pf-step on" data-i="0">🌐<b>1. Borang POST</b></button>
+      <button type="button" class="pf-step" data-i="1">🛡️<b>2. Sesi &amp; CSRF</b></button>
+      <button type="button" class="pf-step" data-i="2">🐘<b>3. PDO Prepare</b></button>
+      <button type="button" class="pf-step" data-i="3">🗄️<b>4. MySQL</b></button>
+      <button type="button" class="pf-step" data-i="4">↩️<b>5. Redirect PRG</b></button>
+    </div>
+    <div class="dm" id="pfDesc" style="margin-bottom:10px"></div>
+    <pre class="cd" id="pfCode"></pre>
+  </section>
+
+  <section class="sec" id="s-2">
+    <h2><span class="n">2</span>Lima rukun keselamatan PHP moden</h2>
+    <p class="lead">Elakkan 90% kerentanan sistem web pelajar dan SME dengan lima amalan ini.</p>
+    <div class="g2">
+      <div class="dm"><h4>1. PDO Prepared Statement</h4><p>Asingkan arahan SQL daripada data pengguna menggunakan <code>?</code> dan tetapkan <code>ATTR_EMULATE_PREPARES =&gt; false</code>.</p></div>
+      <div class="dm"><h4>2. Hash Kata Laluan</h4><p>Gunakan <code>password_hash($pw, PASSWORD_DEFAULT)</code> semasa daftar dan <code>password_verify()</code> semasa log masuk. Jangan guna MD5.</p></div>
+      <div class="dm"><h4>3. Escape Output (XSS)</h4><p>Balut semua teks daripada pengguna/DB dengan <code>htmlspecialchars($t, ENT_QUOTES, 'UTF-8')</code> sebelum dipaparkan dalam HTML.</p></div>
+      <div class="dm"><h4>4. Token CSRF + Sesi Kukuh</h4><p>Panggil <code>session_regenerate_id(true)</code> selepas log masuk dan sahkan token CSRF dengan <code>hash_equals()</code> pada setiap POST.</p></div>
+    </div>
+    <div class="tip"><b>5. Corak PRG (Post-Redirect-Get):</b> Selepas berjaya <code>INSERT</code> atau <code>UPDATE</code>, lakukan <code>header('Location: rekod.php'); exit;</code> supaya menekan Refresh tidak mencipta rekod berganda.</div>
+  </section>
+
+  <section class="sec" id="s-3">
+    <h2><span class="n">3</span>Ralat PHP &amp; MySQL paling kerap di cPanel</h2>
+    <p class="lead"></p>
+    <div class="tw"><table class="tb">
+      <tr><th>Mesej ralat</th><th>Punca biasa</th><th>Cara selesai</th></tr>
+      <tr><td><code>Access denied for user</code></td><td>Nama DB/pengguna tiada awalan cPanel (<code>user_db</code>) atau tiada keistimewaan.</td><td>Semak di cPanel → MySQL Databases dan beri <i>All Privileges</i>.</td></tr>
+      <tr><td><code>Headers already sent</code></td><td>Ada HTML atau ruang kosong sebelum <code>session_start()</code> / <code>header()</code>.</td><td>Letakkan <code>session_start()</code> pada baris terawal fail PHP.</td></tr>
+      <tr><td><code>Undefined array key</code></td><td>Akses <code>$_POST['medan']</code> terus tanpa semakan dalam PHP 8+.</td><td>Gunakan <code>trim($_POST['medan'] ?? '')</code>.</td></tr>
+      <tr><td><code>500 Internal Server Error</code></td><td>Ralat sintaks PHP atau arahan tidak sah dalam <code>.htaccess</code>.</td><td>Buka fail <code>error_log</code> di folder yang sama melalui File Manager.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec" id="s-4">
+    <h2><span class="n">4</span>Muat turun Starter Kit PHP 8.2 siap guna</h2>
+    <p class="lead">Kit ini mengandungi sistem log masuk, daftar, CSRF, CRUD PDO, REST API JSON, <code>.htaccess</code> dan <code>install.sql</code> untuk dipasang terus di Laragon, XAMPP atau cPanel.</p>
+    <div class="note"><a href="php-kit/starter-php-kit.zip" download><b>⬇️ Muat turun starter-php-kit.zip</b></a> · Lihat juga <a href="belajar-struktur-projek.html">Struktur folder projek</a> dan <a href="templat.html">Templat siap guna</a>.</div>
+  </section>
+
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-php-sistem.js"></script>
+</body></html>

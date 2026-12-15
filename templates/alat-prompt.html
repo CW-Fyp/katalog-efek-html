@@ -26,7 +26,8 @@ var P=[['Bina','Website satu halaman','Bina website satu halaman untuk [jenis pe
 var $=function(i){return document.getElementById(i)},cats=['Semua'].concat(P.map(function(x){return x[0]}).filter(function(v,i,a){return a.indexOf(v)===i})),cur='Semua';
 function draw(){var q=$('q').value.toLowerCase();$('ct').innerHTML=cats.map(function(c){return'<button data-c="'+c+'" class="'+(c===cur?'on':'')+'">'+c+'</button>'}).join('');$('ls').innerHTML=P.filter(function(p){return(cur==='Semua'||p[0]===cur)&&(p[1]+p[2]).toLowerCase().indexOf(q)>-1}).map(function(p){return'<div class="pc"><h3>'+p[1]+'<small>'+p[0]+'</small></h3><pre>'+p[2].replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</pre><div class="bt"><button data-t="'+encodeURIComponent(p[2])+'">Salin prompt</button></div></div>'}).join('')||'<p style="color:#7d8da1">Tiada prompt sepadan.</p>'}
 $('ct').onclick=function(e){var b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}};$('q').oninput=draw;$('ls').onclick=function(e){var b=e.target.closest('[data-t]');if(b)copyTxt(decodeURIComponent(b.dataset.t),'Prompt disalin')};draw();
-</script><!--TPL-INFO-->
+</script>
+<!--TPL-INFO-->
 <style id="tpl-info-css">
 #tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
 #tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}

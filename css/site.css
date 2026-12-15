@@ -200,3 +200,9 @@ html.gq-hide .gqs{display:none}
 .ctl2{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 #shr.show{color:#0f766e!important;font-weight:600}
 button#sh.done{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+
+u.ck{text-decoration:none;display:inline-block;margin-left:6px;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;background:#16a34a;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+
+.ltlink{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin:24px 0 8px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#fff7ed,#f0fdfa);border:1px solid #fed7aa}
+.ltlink span{flex:1;min-width:180px;color:#475569;font-size:14px}.ltlink a{padding:8px 14px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none}
+@media print{.ltlink{display:none}}

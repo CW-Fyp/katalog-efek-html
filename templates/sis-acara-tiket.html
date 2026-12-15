@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "sis-acara-tiket" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-acara-tiket.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiketKita — Pendaftaran &amp; Check-In E-Tiket Acara (Templat)</title>
+<style>
+:root{
+  --bg:#f5f3ff;--card:#ffffff;--ink:#1e1b4b;--mut:#64748b;--line:#e2e8f0;
+  --brand:#6d28d9;--brand2:#5b21b6;--soft:#ede9fe;--ok:#16a34a;--warn:#ea580c
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+button,input,select{font:inherit}
+header{background:linear-gradient(120deg,#1e1b4b,#4c1d95);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.wrap{max-width:1200px;margin:0 auto;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi small{color:var(--mut);font-size:12px;display:block}
+.kpi b{font-size:24px;display:block;margin-top:2px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font-size:17px;margin-bottom:12px}
+.scan-box{background:var(--soft);border:1.5px dashed var(--brand);border-radius:14px;padding:14px;margin-bottom:14px}
+.scan-box input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.fgrid{display:grid;gap:10px}
+.fgrid label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.fgrid input,.fgrid select{padding:9px 11px;border:1px solid var(--line);border-radius:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.p:hover{background:var(--brand2)}
+.btn.sm{padding:5px 9px;font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar input,.bar select{padding:8px 11px;border:1px solid var(--line);border-radius:9px}
+.bar input{flex:1;min-width:180px}
+.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:460px;container-type:inline-size;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+thead{position:sticky;inset-block-start:0;z-index:1}
+th{background:#f5f3ff;color:var(--mut);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px}
+td,tbody th{padding:10px 12px;border-bottom:1px solid var(--line);background:#fff;font-weight:400}
+tbody th{position:sticky;inset-inline-start:0;font-weight:700}
+.tag{padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.t-in{background:#dcfce7;color:#166534}
+.t-no{background:#f1f5f9;color:#475569}
+@container (width < 600px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:10px;margin:8px;overflow:hidden}
+  tbody th{position:sticky;inset-block-start:0;background:#ede9fe;z-index:2}
+  table{--l2:"Peserta";--l3:"Kategori";--l4:"Status";--l5:"Tindakan"}
+  td:nth-child(2)::before{content:var(--l2) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(3)::before{content:var(--l3) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(4)::before{content:var(--l4) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(5)::before{content:var(--l5) ": ";font-weight:700;color:var(--mut)}
+}
+dialog{margin:auto;border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 24px);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(15,23,42,.6);overflow:hidden;overscroll-behavior:contain}
+.pass{background:linear-gradient(155deg,#1e1b4b,#5b21b6);color:#fff;padding:24px;text-align:center}
+.pass .code{font-family:ui-monospace,monospace;font-size:24px;letter-spacing:.12em;background:rgba(255,255,255,.14);padding:10px 14px;border-radius:10px;margin:12px 0;display:inline-block}
+.qr-sim{width:124px;height:124px;margin:10px auto;background:#fff;padding:8px;border-radius:10px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div style="font-weight:800;font-size:19px">🎟️ TiketKita · Bengkel Web &amp; AI 2026</div>
+    <small style="opacity:.85">Dewan Inovasi · Kuota 150 tempat · Kaunter Pendaftaran &amp; Check-In</small>
+  </div>
+  <button type="button" class="btn" id="csvBtn">⬇️ Eksport Kehadiran CSV</button>
+</header>
+
+<main class="wrap">
+  <section class="kpis" aria-label="Statistik tiket acara">
+    <div class="kpi"><small>Jumlah Berdaftar</small><b id="kTot">0 / 150</b></div>
+    <div class="kpi"><small>Sudah Check-In</small><b id="kIn" style="color:var(--ok)">0</b></div>
+    <div class="kpi"><small>Baki Kuota</small><b id="kLeft">150</b></div>
+    <div class="kpi"><small>Kadar Kehadiran</small><b id="kPct">0%</b></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Kaunter Check-In Pantas</h2>
+      <div class="scan-box">
+        <label for="scanInput" style="font-weight:700;font-size:13.5px">Taip / Imbas Kod Tiket (cth: TKT-1001)</label>
+        <input id="scanInput" placeholder="Masukkan kod tiket dan tekan Enter">
+        <button type="button" class="btn p" id="scanBtn" style="width:100%">✓ Sahkan Check-In</button>
+        <div id="scanMsg" role="status" aria-live="polite" style="font-size:13px;margin-top:8px;font-weight:700"></div>
+      </div>
+
+      <h2 style="margin-top:16px">Daftar Peserta Baharu</h2>
+      <form class="fgrid" id="regForm">
+        <label>Nama Peserta<input name="nama" required placeholder="cth: Danial Hakim"></label>
+        <label>E-mel / Institusi<input name="org" required placeholder="cth: danial@contoh.edu.my"></label>
+        <label>Kategori Tiket
+          <select name="tier">
+            <option value="Pelajar (Percuma)">Pelajar (Percuma)</option>
+            <option value="Awam (RM35)">Awam (RM35)</option>
+            <option value="VIP (RM90)">VIP (RM90)</option>
+          </select>
+        </label>
+        <button type="submit" class="btn p">+ Jana E-Tiket</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Senarai Peserta &amp; Status</h2>
+      <div class="bar">
+        <input type="search" id="q" placeholder="Cari kod tiket, nama atau institusi..." aria-label="Cari peserta">
+        <select id="fIn" aria-label="Tapis kehadiran">
+          <option value="">Semua status</option>
+          <option value="1">Sudah Check-In</option>
+          <option value="0">Belum Hadir</option>
+        </select>
+      </div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="capTiket">
+        <table>
+          <caption id="capTiket" style="text-align:left;padding:8px 12px;font-size:12px;color:var(--mut)">Senarai e-tiket peserta (data contoh)</caption>
+          <thead><tr><th>Kod Tiket</th><th>Peserta</th><th>Kategori</th><th>Status</th><th>Tindakan</th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="passDlg" closedby="any" aria-labelledby="passTitle">
+  <div class="pass">
+    <small style="opacity:.8">PAS MASUK DIGITAL · BENGKEL WEB 2026</small>
+    <h1 id="passTitle" style="font-size:21px;margin-top:6px"></h1>
+    <p id="passOrg" style="font-size:13.5px;opacity:.9"></p>
+    <div class="code" id="passCode"></div>
+    <div class="qr-sim" id="passQr" aria-label="Corak kod QR visual"></div>
+    <p id="passTier" style="font-size:13px;margin-top:6px"></p>
+  </div>
+  <div style="display:flex;justify-content:center;gap:8px;padding:14px;background:#fff">
+    <button type="button" class="btn p" onclick="window.print()">🖨️ Cetak Pas</button>
+    <form method="dialog"><button type="submit" class="btn">Tutup</button></form>
+  </div>
+</dialog>
+
+<script>
+const KEY = 'tiketkita_v1', QUOTA = 150;
+const SEED = [
+  {code:'TKT-1001', nama:'Aiman Fikri', org:'Universiti Contoh · Sains Komputer', tier:'Pelajar (Percuma)', hadir:true, masa:'08:42'},
+  {code:'TKT-1002', nama:'Farah Nadia', org:'Syarikat Inovasi Sdn Bhd', tier:'VIP (RM90)', hadir:true, masa:'08:55'},
+  {code:'TKT-1003', nama:'Chong Kah Seng', org:'Pembangun Bebas', tier:'Awam (RM35)', hadir:false, masa:''},
+  {code:'TKT-1004', nama:'Siti Zulaikha', org:'Politeknik Contoh', tier:'Pelajar (Percuma)', hadir:false, masa:''}
+];
+let list = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || SEED; } catch { return SEED; } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function makeQrSvg(seed){
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  const cells = [];
+  for (let y = 0; y < 11; y++) for (let x = 0; x < 11; x++) {
+    const corner = (x < 3 && y < 3) || (x > 7 && y < 3) || (x < 3 && y > 7);
+    h = Math.imul(h ^ (x * 31 + y * 17), 2246822519);
+    if (corner || (h & 1)) cells.push(`<rect x="${x*10}" y="${y*10}" width="10" height="10" fill="#1e1b4b"/>`);
+  }
+  return `<svg viewBox="0 0 110 110" width="108" height="108">${cells.join('')}</svg>`;
+}
+
+function render(){
+  const q = $('#q').value.trim().toLowerCase(), fi = $('#fIn').value;
+  const nIn = list.filter(x => x.hadir).length;
+  $('#kTot').textContent = `${list.length} / ${QUOTA}`;
+  $('#kIn').textContent = nIn;
+  $('#kLeft').textContent = Math.max(0, QUOTA - list.length);
+  $('#kPct').textContent = list.length ? Math.round(nIn / list.length * 100) + '%' : '0%';
+
+  const rows = list.filter(x => (fi === '' || String(x.hadir ? 1 : 0) === fi) && (!q || `${x.code} ${x.nama} ${x.org} ${x.tier}`.toLowerCase().includes(q)));
+  $('#tb').innerHTML = rows.map(x => `
+    <tr>
+      <th>${esc(x.code)}</th>
+      <td><strong>${esc(x.nama)}</strong><div style="font-size:12px;color:var(--mut)">${esc(x.org)}</div></td>
+      <td>${esc(x.tier)}</td>
+      <td><span class="tag ${x.hadir?'t-in':'t-no'}">${x.hadir ? 'Hadir · ' + esc(x.masa) : 'Belum Hadir'}</span></td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn sm" data-in="${esc(x.code)}">${x.hadir?'Batal':'Check-In'}</button>
+        <button type="button" class="btn sm" data-pass="${esc(x.code)}">E-Tiket</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--mut)">Tiada peserta ditemui.</td></tr>';
+}
+
+function checkIn(code){
+  const item = list.find(x => x.code.toLowerCase() === code.trim().toLowerCase());
+  const msg = $('#scanMsg');
+  if (!item) { msg.style.color = '#dc2626'; msg.textContent = '❌ Kod tiket tidak ditemui.'; return; }
+  if (item.hadir) { msg.style.color = '#ea580c'; msg.textContent = `⚠️ ${item.nama} sudah check-in pada ${item.masa}.`; return; }
+  item.hadir = true;
+  item.masa = new Date().toLocaleTimeString('ms-MY', {hour:'2-digit',minute:'2-digit'});
+  save(); render();
+  msg.style.color = '#16a34a';
+  msg.textContent = `✓ Check-in berjaya: ${item.nama} (${item.tier})`;
+}
+
+$('#scanBtn').addEventListener('click', () => { checkIn($('#scanInput').value); $('#scanInput').value = ''; });
+$('#scanInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#scanBtn').click(); } });
+
+const dlg = $('#passDlg');
+dlg.addEventListener('close', () => { dlg.returnValue = ''; });
+const showPass = item => {
+  $('#passTitle').textContent = item.nama;
+  $('#passOrg').textContent = item.org;
+  $('#passCode').textContent = item.code;
+  $('#passTier').textContent = item.tier;
+  $('#passQr').innerHTML = makeQrSvg(item.code);
+  dlg.showModal();
+};
+
+$('#regForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (list.length >= QUOTA) { alert('Kuota acara telah penuh.'); return; }
+  const fd = new FormData(e.target);
+  const item = {
+    code: 'TKT-' + (1001 + list.length),
+    nama: fd.get('nama').trim(), org: fd.get('org').trim(),
+    tier: fd.get('tier'), hadir: false, masa: ''
+  };
+  list.unshift(item); save(); render(); e.target.reset(); showPass(item);
+});
+
+$('#tb').addEventListener('click', e => {
+  const bi = e.target.closest('[data-in]');
+  if (bi) {
+    const it = list.find(x => x.code === bi.dataset.in);
+    if (it) { it.hadir = !it.hadir; it.masa = it.hadir ? new Date().toLocaleTimeString('ms-MY', {hour:'2-digit',minute:'2-digit'}) : ''; save(); render(); }
+    return;
+  }
+  const bp = e.target.closest('[data-pass]');
+  if (bp) { const it = list.find(x => x.code === bp.dataset.pass); if (it) showPass(it); }
+});
+
+$('#q').addEventListener('input', render);
+$('#fIn').addEventListener('change', render);
+$('#csvBtn').addEventListener('click', () => {
+  const csv = ['Kod,Nama,Institusi,Kategori,Hadir,Masa', ...list.map(x => [x.code,x.nama,x.org,x.tier,x.hadir?'Ya':'Tidak',x.masa].map(v => `"${String(v).replace(/"/g,'""')}"`).join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = 'kehadiran-acara.csv'; a.click();
+});
+
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  let downOut = false;
+  dlg.addEventListener('pointerdown', e => { downOut = outside(e, dlg); });
+  dlg.addEventListener('pointerup', e => { if (downOut && outside(e, dlg)) dlg.close(); });
+}
+
+render();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>sis-acara-tiket.html</b> · satu fail (HTML + CSS + JS) · <b>14 KB</b> · <b>0</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Pas digital gradien</li><li>Dialog e-tiket</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Kaunter check-in kod tiket</li><li>Semakan kuota masa nyata</li><li>Jana e-tiket + corak QR SVG cetak (&lt;dialog&gt;)</li><li>Eksport kehadiran CSV (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">CSS variables</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/sis-acara-tiket.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="sis-acara-tiket">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

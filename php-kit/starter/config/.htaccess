@@ -1,0 +1,7 @@
+# Sekat akses pelayar terus kepada fail konfigurasi pangkalan data
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>
