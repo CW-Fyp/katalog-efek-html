@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestasi Web, Indeks SQL &amp; Caching — Katalog Web</title>
+<meta name="description" content="Prestasi web, indeks SQL dan caching: simulator 4MB JPEG vs 80KB WebP, Core Web Vitals, EXPLAIN MySQL, Cache-Control dan kuiz.">
+<meta property="og:type" content="website"><meta property="og:title" content="Prestasi Web, Indeks SQL &amp; Caching — Katalog Web"><meta property="og:description" content="Prestasi web, indeks SQL dan caching: simulator 4MB JPEG vs 80KB WebP, Core Web Vitals, EXPLAIN MySQL, Cache-Control dan kuiz."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.pr-track{background:#e2e8f0;border-radius:10px;height:28px;overflow:hidden;position:relative;margin:6px 0 12px}
+.pr-fill{height:100%;display:flex;align-items:center;padding:0 10px;font:700 12.5px system-ui;color:#fff;white-space:nowrap;transition:width .35s}
+.pr-bad{background:#dc2626}
+.pr-good{background:#0f766e}
+.pr-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.pr-card{background:#f4faf9;border:1.5px solid #cfe7e4;border-radius:12px;padding:10px 12px}
+.pr-card b{display:block;font-size:19px;color:#0b5a54}
+.pr-card small{font-size:12.5px;color:#475569}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-prestasi-cache.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-prestasi-cache.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Prestasi Web, Indeks SQL &amp; Caching — Katalog Web"><meta name="twitter:description" content="Prestasi web, indeks SQL dan caching: simulator 4MB JPEG vs 80KB WebP, Core Web Vitals, EXPLAIN MySQL, Cache-Control dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Prestasi Web, Indeks SQL & Caching — Katalog Web", "description": "Prestasi web, indeks SQL dan caching: simulator 4MB JPEG vs 80KB WebP, Core Web Vitals, EXPLAIN MySQL, Cache-Control dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-prestasi-cache.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Prestasi Web, Indeks SQL &amp; Caching ⚡</h1><p>Laman web yang lambat 5 saat kehilangan separuh pelawat telefon sebelum halaman sempat muncul. Lihat kesan imej, indeks pangkalan data dan cache pelayar.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Simulator 4MB vs 80KB</a><a class="chip" href="#s-2">Core Web Vitals</a><a class="chip" href="#s-3">Baca EXPLAIN MySQL</a><a class="chip" href="#s-4">Header Cache-Control</a><a class="chip" href="#s-5">Kuiz</a></div>
+
+  <section class="sec" id="s-1">
+    <h2><span class="n">1</span>Simulator Masa Muat: 4 MB JPEG Mentah vs 80 KB WebP</h2>
+    <p class="lead">Pilih kelajuan rangkaian dan bilangan gambar pada satu halaman (cth: galeri produk) untuk melihat perbezaan masa muat sebenar.</p>
+    <div class="dm">
+      <h4>Pilih Rangkaian Pelawat</h4>
+      <div class="chips" id="prNet">
+        <button type="button" data-mbps="0.75">📶 3G Perlahan (0.75 Mbps)</button>
+        <button type="button" class="on" data-mbps="1.6">📱 3G Biasa (1.6 Mbps)</button>
+        <button type="button" data-mbps="10">🚀 4G Biasa (10 Mbps)</button>
+        <button type="button" data-mbps="50">🏠 WiFi / Unifi (50 Mbps)</button>
+      </div>
+      <label><b>Bilangan imej:</b><input type="range" id="prCount" min="1" max="12" value="4"><span id="prCountVal" style="font-weight:700;min-width:65px">4 gambar</span></label>
+
+      <div style="margin-top:12px">
+        <div style="font-size:13.5px;font-weight:700;color:#991b1b" id="prBadLbl"></div>
+        <div class="pr-track"><div class="pr-fill pr-bad" id="prBadBar"></div></div>
+        <div style="font-size:13.5px;font-weight:700;color:#0b5a54" id="prGoodLbl"></div>
+        <div class="pr-track"><div class="pr-fill pr-good" id="prGoodBar"></div></div>
+      </div>
+
+      <div class="pr-kpi" id="prKpi"></div>
+    </div>
+    <div class="tip"><b>Tip pantas imej:</b> Tukar gambar kamera 4000px kepada lebar sebenar (cth. 1200px), eksport sebagai <b>WebP</b> kualiti 80%, tambah <code>loading="lazy"</code> untuk gambar di bawah skrin, dan tetapkan atribut <code>width</code> serta <code>height</code>.</div>
+  </section>
+
+  <section class="sec" id="s-2">
+    <h2><span class="n">2</span>Core Web Vitals (Metrik Kelajuan Google)</h2>
+    <p class="lead">Tiga ukuran pengalaman pengguna sebenar yang turut mempengaruhi kedudukan SEO Google:</p>
+    <div class="tw"><table class="tb">
+      <tr><th>Metrik</th><th>Apa yang diukur</th><th>Sasaran Hijau</th><th>Cara paling cepat baiki</th></tr>
+      <tr><td><b>LCP</b><br><small>Largest Contentful Paint</small></td><td>Masa elemen terbesar di skrin (biasanya gambar hero / tajuk) selesai muncul.</td><td><span class="pill">≤ 2.5 saat</span></td><td>Mampatkan gambar hero ke WebP, tambah <code>fetchpriority="high"</code>, elak CSS/JS besar sekat pemaparan.</td></tr>
+      <tr><td><b>CLS</b><br><small>Cumulative Layout Shift</small></td><td>Berapa banyak susun atur melompat-lompat semasa halaman dimuatkan.</td><td><span class="pill">≤ 0.1</span></td><td>Sentiasa tulis <code>width</code> &amp; <code>height</code> pada <code>&lt;img&gt;</code> dan reserve ruang untuk sepanduk/iklan.</td></tr>
+      <tr><td><b>INP</b><br><small>Interaction to Next Paint</small></td><td>Masa tindak balas apabila pengguna klik butang atau menaip.</td><td><span class="pill">≤ 200 ms</span></td><td>Elakkan skrip JS berat menyekat benang utama; pecahkan kerja besar dan buang skrip pihak ketiga yang tidak perlu.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec" id="s-3">
+    <h2><span class="n">3</span>Membaca <code>EXPLAIN</code> MySQL: Imbas Penuh vs Indeks</h2>
+    <p class="lead">Sistem yang laju dengan 50 baris data boleh jadi sangat perlahan apabila jadual <code>pesanan</code> mencecah 100,000 baris. Jalankan <code>EXPLAIN</code> sebelum query untuk menyemak sama ada indeks digunakan.</p>
+    <div class="g2">
+      <div class="dm">
+        <h4>❌ Tanpa Indeks (<code>type: ALL</code>)</h4>
+        <pre class="cd">EXPLAIN SELECT * FROM pesanan
+WHERE emel = 'ali@contoh.my';
+-- type: ALL | key: NULL | rows: 100000
+-- MySQL membaca SEMUA 100,000 baris satu per satu!</pre>
+      </div>
+      <div class="dm">
+        <h4>✅ Dengan Indeks (<code>type: ref</code>)</h4>
+        <pre class="cd">CREATE INDEX idx_pesanan_emel ON pesanan(emel);
+EXPLAIN SELECT * FROM pesanan
+WHERE emel = 'ali@contoh.my';
+-- type: ref | key: idx_pesanan_emel | rows: 3</pre>
+      </div>
+    </div>
+    <div class="note"><b>Elak perangkap indeks:</b> Menulis <code>WHERE YEAR(tarikh) = 2026</code> mematikan indeks pada lajur <code>tarikh</code>! Tulis julat <code>WHERE tarikh &gt;= '2026-01-01' AND tarikh &lt; '2027-01-01'</code> supaya MySQL dapat menggunakan indeks B-Tree.</div>
+  </section>
+
+  <section class="sec" id="s-4">
+    <h2><span class="n">4</span>Header <code>Cache-Control</code> &amp; Caching di cPanel</h2>
+    <p class="lead">Dengan header cache yang tepat, lawatan kedua pelawat memuatkan CSS, JS dan logo terus dari cakera telefon tanpa memuat turun semula dari pelayan.</p>
+    <pre class="cd"># .htaccess — Cache aset statik + Mampatan Gzip di Apache/cPanel
+&lt;IfModule mod_expires.c&gt;
+  ExpiresActive On
+  ExpiresByType text/html       "access plus 0 seconds"
+  ExpiresByType text/css        "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/webp      "access plus 6 months"
+  ExpiresByType image/jpeg      "access plus 6 months"
+&lt;/IfModule&gt;
+
+&lt;IfModule mod_headers.c&gt;
+  # Untuk aset berversi seperti app.v3.css
+  &lt;FilesMatch "\.(css|js|webp|woff2)$"&gt;
+    Header set Cache-Control "public, max-age=2592000"
+  &lt;/FilesMatch&gt;
+  # Jangan cache halaman HTML/PHP yang mengandungi data pengguna log masuk!
+  &lt;FilesMatch "\.php$"&gt;
+    Header set Cache-Control "no-store, no-cache, must-revalidate"
+  &lt;/FilesMatch&gt;
+&lt;/IfModule&gt;</pre>
+  </section>
+
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-prestasi-cache.js"></script>
+</body></html>

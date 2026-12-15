@@ -16,11 +16,15 @@ Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://cw-fyp.g
 | `belajar-sql.html` | Belajar Pangkalan Data & SQL: enjin SQL mini (SELECT/JOIN/GROUP BY), JOIN langkah demi langkah, demo indeks, transaksi, normalisasi (`js/belajar-sql.js`) |
 | `esp32/` | Projek mini IoT: ESP32 + sensor suhu → `baca.php` → MySQL → dashboard (lihat `esp32/README.md`, ada ujian setempat `ujian-setempat.sh`) |
 | `belajar-iot.html` | Belajar IoT & Web: aliran IoT, HTTP vs MQTT (simulasi), sensor→dashboard, perkakasan, kehadiran (RFID/QR/CCTV AI), privasi, keselamatan (`js/belajar-iot.js`) |
+| `belajar-struktur-projek.html` | Struktur folder & seni bina website: penjelajah folder interaktif (statik HTML, PHP modular cPanel, REST API), risiko keselamatan dan kuiz (`js/belajar-struktur-projek.js`) |
+| `belajar-php-sistem.html` | Bina sistem PHP 8.2 & MySQL: simulasi aliran Request–Response, 5 rukun keselamatan (PDO, password_hash, CSRF, XSS, PRG), ralat cPanel dan Starter Kit (`js/belajar-php-sistem.js`) |
+| `belajar-erd.html` `belajar-bayaran-my.html` `belajar-auth-rbac.html` `belajar-upload-selamat.html` `belajar-ujian-uat.html` `belajar-prestasi-cache.html` `belajar-cron-backup.html` `belajar-php-laravel.html` | 8 modul lanjutan sistem & backend: ERD, FPX/Webhook HMAC, Auth/RBAC, upload selamat `finfo_file`, ujian UAT, prestasi/caching, Cron Job & jambatan PHP→Laravel |
+| `pakej-industri.html` `makmal-debug.html` `alat-crud-php.html` | Pakej Siap Lancar ikut 7 industri, Makmal Debug interaktif (6 kes bug sebenar) & Penjana CRUD PHP 8.2 daripada skema SQL |
 | `belajar-motion.html` | Belajar Motion: 12 prinsip, makmal easing & spring, stagger, peta alat (`js/belajar-motion.js`) |
 | `pustaka.html` | Pustaka animasi: 602 demo hidup (termasuk 188 latar & corak, 44 mikro-interaksi, 65 motion graphic) + 210 baris rujukan (Tailwind, Bootstrap, JS API, GSAP, Motion, AOS) |
 | `panduan.html` | Panduan UI/UX, WCAG 2.2, motion design, tipografi & font, warna (penyemak kontras), borang, mudah alih, prestasi, senarai semak |
 | `banding.html` | Satu komponen, 3 cara: 14 komponen dalam CSS biasa, Tailwind dan Bootstrap, dengan demo hidup |
-| `templat.html` | 118 templat satu-fail dalam 19 kategori (label beban Ringan/Sederhana/Berat; 13 sistem ada fail SQL dalam `templates/sql/`) (website, sistem, dokumen cetak, poster, slaid, e-mel, alat) (folder `templates/`); setiap templat ada nota "apa yang digunakan" di bawah |
+| `templat.html` | 144 templat satu-fail dalam 19 kategori (Wizard Cadangan, Pratonton Responsif 390px/1280px, Penukar Warna `:root`, Kegemaran ★; 26 sistem ada fail SQL dalam `templates/sql/`) |
 
 Tiada library luar dan tiada proses build: HTML, CSS dan JavaScript biasa.
 
@@ -58,10 +62,11 @@ reka-bentuk.html  Gaya, palet, font, corak layout (data: js/design.js)
 teknologi.html    Katalog teknologi (data: js/tech.js)
 templat.html      Galeri templat (thumbnail: templates/thumbs/)
 pustaka.html      Pustaka animasi (js/pustaka-data.js, js/pustaka.js, css/pustaka.css)
-templates/        118 templat, satu fail setiap satu (+ templates/sql/*.sql)
+templates/        144 templat, satu fail setiap satu (+ 26 fail templates/sql/*.sql)
 banding.html      Satu komponen 3 cara (js/banding-data.js, css/tw-banding.css)
 GUNA-TEMPLAT.md   Peraturan guna templat untuk projek sebenar (sebiji macam asal, maklumat sahaja berubah)
-php-kit/          Kit PHP: korporat, restoran (MySQL + admin + notifikasi + semak.php), homestay (laman penuh MySQL), waktu-solat, sql/ (rujukan), demo-restoran.html + ZIP
+php-kit/          6 Kit PHP: starter, telegram-borang, galeri-upload, korporat, restoran, homestay + waktu-solat + ZIP
+tools/sync_catalog.py  Skrip penyegerakan automatik (tpl_info, tpl_perf, index.json, kiraan, carian & SEO)
 vendor/bootstrap/ Bootstrap 5.3.3 (MIT) untuk pratonton offline
 tools/build-tw.mjs Bina css/tw-banding.css (Tailwind v4)
 tools/tpl_info.py Jana blok "Apa yang digunakan" dalam setiap templat

@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "alat-dev-harian" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-dev-harian.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevKit Luar Talian — JSON, Base64, JWT, SHA-256 &amp; Diff Teks</title>
+<style>
+:root{
+  --bg:#0d1117;
+  --panel:#161b22;
+  --field:#090d13;
+  --ink:#e6edf3;
+  --muted:#8b949e;
+  --line:#30363d;
+  --blue:#58a6ff;
+  --green:#3fb950;
+  --red:#f85149;
+  --amber:#d29922;
+  --violet:#bc8cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:clip;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.top{
+  background:var(--panel);border-bottom:1px solid var(--line);
+  padding:14px 0;
+}
+.top-in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:19px;display:flex;align-items:center;gap:8px}
+.pill{
+  font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;
+  background:rgba(63,185,80,.15);border:1px solid rgba(63,185,80,.4);color:var(--green);
+}
+
+/* Tab bar */
+.tab-bar{
+  background:var(--panel);border-bottom:1px solid var(--line);
+  padding:10px 0;position:sticky;top:0;z-index:15;
+}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.tab{
+  padding:8px 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);color:var(--muted);font-weight:700;font-size:13.5px;
+  cursor:pointer;white-space:nowrap;flex:none;
+}
+.tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#041526}
+
+/* Workspace */
+main{padding:18px 0 42px}
+.pane{display:none;gap:14px}
+.pane.on{display:grid}
+
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:16px;display:grid;gap:12px;min-width:0;
+}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card-h h2{font-size:15px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+
+.mono{
+  width:100%;min-width:0;min-height:260px;padding:12px;border-radius:10px;
+  border:1px solid var(--line);background:var(--field);color:var(--ink);
+  font:13px/1.6 "Cascadia Code",ui-monospace,SFMono-Regular,Consolas,monospace;
+  resize:vertical;tab-size:2;
+}
+.mono:focus{outline:none;border-color:var(--blue)}
+.in-sm{
+  width:100%;min-width:0;padding:9px 11px;border-radius:9px;
+  border:1px solid var(--line);background:var(--field);
+  font:13px ui-monospace,Consolas,monospace;
+}
+.in-sm:focus{outline:none;border-color:var(--blue)}
+
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{
+  padding:7px 13px;border-radius:9px;border:1px solid var(--line);
+  background:#21262d;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;
+}
+.btn:hover{border-color:var(--blue)}
+.btn-p{background:var(--blue);border-color:var(--blue);color:#041526}
+.btn-ok{background:var(--green);border-color:var(--green);color:#04200c}
+
+.status{
+  padding:9px 12px;border-radius:9px;font-size:13px;font-weight:600;
+  background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.3);color:#93c5fd;
+}
+.status.ok{background:rgba(63,185,80,.12);border-color:rgba(63,185,80,.4);color:#7ee787}
+.status.err{background:rgba(248,81,73,.12);border-color:rgba(248,81,73,.4);color:#ffa198}
+.status.warn{background:rgba(210,153,34,.14);border-color:rgba(210,153,34,.45);color:#f2cc60}
+
+/* JWT colored view */
+.jwt-parts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jwt-box{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}
+.jwt-box pre{font:12.5px/1.55 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.jwt-claims{display:grid;gap:6px;font-size:13px}
+.claim-r{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+
+/* Hash output */
+.hash-out{
+  padding:13px;border-radius:10px;background:var(--field);border:1px solid var(--line);
+  font:14px/1.5 ui-monospace,Consolas,monospace;word-break:break-all;color:#7ee787;
+}
+
+/* Diff output */
+.diff-box{
+  background:var(--field);border:1px solid var(--line);border-radius:10px;
+  overflow:auto;max-height:420px;font:12.5px/1.6 ui-monospace,Consolas,monospace;
+}
+.d-row{display:grid;grid-template-columns:44px 44px 22px 1fr;padding:2px 8px;border-bottom:1px solid rgba(48,54,61,.35)}
+.d-row .ln{color:var(--muted);user-select:none;text-align:right;padding-right:8px}
+.d-row.add{background:rgba(63,185,80,.15);color:#aff5b4}
+.d-row.del{background:rgba(248,81,73,.16);color:#ffdcd7}
+.d-row .txt{white-space:pre-wrap;word-break:break-word}
+
+#toast{
+  position:fixed;left:50%;bottom:20px;transform:translate(-50%,110px);
+  background:#21262d;border:1px solid var(--blue);color:#fff;
+  padding:10px 18px;border-radius:12px;font-size:13.5px;font-weight:700;
+  z-index:60;transition:transform .25s ease;
+}
+#toast.on{transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .g2,.jwt-parts{grid-template-columns:1fr}
+  .mono{min-height:190px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <h1>🧰 DevKit Luar Talian <span class="pill">100% Di Pelayar</span></h1>
+    <small style="color:var(--muted)">Semua data diproses secara tempatan — tiada penghantaran ke pelayan luar.</small>
+  </div>
+</header>
+
+<nav class="tab-bar" aria-label="Utiliti pembangun">
+  <div class="wrap">
+    <div class="tabs" role="tablist" id="mainTabs">
+      <button type="button" class="tab" role="tab" data-pane="p-json" aria-selected="true">1. JSON Format &amp; Sah</button>
+      <button type="button" class="tab" role="tab" data-pane="p-b64" aria-selected="false">2. Base64 (UTF-8)</button>
+      <button type="button" class="tab" role="tab" data-pane="p-jwt" aria-selected="false">3. Penyahkod JWT</button>
+      <button type="button" class="tab" role="tab" data-pane="p-sha" aria-selected="false">4. Hash SHA-256</button>
+      <button type="button" class="tab" role="tab" data-pane="p-diff" aria-selected="false">5. Diff Teks</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- TAB 1: JSON -->
+  <section class="pane on" id="p-json">
+    <div class="card">
+      <div class="card-h">
+        <h2>Pemformat &amp; Pengesah JSON</h2>
+        <div class="acts">
+          <button type="button" class="btn btn-p" id="jFmt2">Format (2 ruang)</button>
+          <button type="button" class="btn" id="jFmt4">Format (4 ruang)</button>
+          <button type="button" class="btn" id="jMin">Minify</button>
+          <button type="button" class="btn" id="jSample">Contoh</button>
+          <button type="button" class="btn btn-ok" id="jCopy">Salin</button>
+        </div>
+      </div>
+      <div class="status ok" id="jStatus">Sedia untuk menyemak JSON.</div>
+      <div class="g2">
+        <div style="display:grid;gap:6px">
+          <label for="jIn" style="font-size:12.5px;color:var(--muted);font-weight:700">Input JSON</label>
+          <textarea class="mono" id="jIn" spellcheck="false"></textarea>
+        </div>
+        <div style="display:grid;gap:6px">
+          <label for="jOut" style="font-size:12.5px;color:var(--muted);font-weight:700">Hasil Diformat</label>
+          <textarea class="mono" id="jOut" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Base64 UTF-8 -->
+  <section class="pane" id="p-b64">
+    <div class="card">
+      <div class="card-h">
+        <h2>Pengekod &amp; Penyahkod Base64 (Sokongan Penuh UTF-8)</h2>
+        <div class="acts">
+          <label style="font-size:13px;display:inline-flex;gap:6px;align-items:center;cursor:pointer">
+            <input type="checkbox" id="b64UrlSafe"> Mod URL-Safe (- / _)
+          </label>
+          <button type="button" class="btn btn-p" id="b64Enc">Kod → Base64</button>
+          <button type="button" class="btn" id="b64Dec">Nyahkod → Teks</button>
+          <button type="button" class="btn" id="b64Swap">Tukar ⇄</button>
+          <button type="button" class="btn btn-ok" id="b64Copy">Salin Hasil</button>
+        </div>
+      </div>
+      <div class="status" id="b64Status">Menyokong aksara Unicode, Bahasa Melayu dan emoji dengan TextEncoder.</div>
+      <div class="g2">
+        <div style="display:grid;gap:6px">
+          <label for="b64In" style="font-size:12.5px;color:var(--muted);font-weight:700">Teks Biasa / Input</label>
+          <textarea class="mono" id="b64In" spellcheck="false">Selamat datang ke DevKit Luar Talian! 🚀 Harga: RM120.50</textarea>
+        </div>
+        <div style="display:grid;gap:6px">
+          <label for="b64Out" style="font-size:12.5px;color:var(--muted);font-weight:700">Hasil Base64 / Output</label>
+          <textarea class="mono" id="b64Out" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: JWT -->
+  <section class="pane" id="p-jwt">
+    <div class="card">
+      <div class="card-h">
+        <h2>Penyahkod Payload JWT (JSON Web Token)</h2>
+        <div class="acts">
+          <button type="button" class="btn" id="jwtSample">Muat JWT Contoh</button>
+          <button type="button" class="btn btn-ok" id="jwtCopyPayload">Salin Payload JSON</button>
+        </div>
+      </div>
+      <div class="status warn" id="jwtStatus">Nota keselamatan: Alat ini hanya menyahkod Base64URL secara tempatan dan tidak mengesahkan tandatangan rahsia (secret/public key).</div>
+      <textarea class="mono" id="jwtIn" style="min-height:110px" placeholder="Tampal token JWT (header.payload.signature)..." spellcheck="false"></textarea>
+
+      <div class="jwt-parts">
+        <div class="jwt-box">
+          <strong style="color:var(--red);font-size:13px">HEADER (Algoritma &amp; Jenis)</strong>
+          <pre id="jwtHead" style="color:#ffa198">{}</pre>
+        </div>
+        <div class="jwt-box">
+          <strong style="color:var(--violet);font-size:13px">PAYLOAD (Tuntutan / Data)</strong>
+          <pre id="jwtPay" style="color:#d2a8ff">{}</pre>
+        </div>
+      </div>
+      <div class="jwt-claims" id="jwtClaims"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SHA-256 -->
+  <section class="pane" id="p-sha">
+    <div class="card">
+      <div class="card-h">
+        <h2>Penjana Hash Web Crypto API (SHA-256 / SHA-512)</h2>
+        <div class="acts">
+          <select id="shaAlgo" class="btn" aria-label="Pilih algoritma hash">
+            <option value="SHA-256" selected>SHA-256</option>
+            <option value="SHA-384">SHA-384</option>
+            <option value="SHA-512">SHA-512</option>
+            <option value="SHA-1">SHA-1 (Legasi)</option>
+          </select>
+          <label style="font-size:13px;display:inline-flex;gap:6px;align-items:center;cursor:pointer">
+            <input type="checkbox" id="shaUpper"> Huruf Besar
+          </label>
+          <button type="button" class="btn btn-ok" id="shaCopy">Salin Hash</button>
+        </div>
+      </div>
+
+      <textarea class="mono" id="shaIn" style="min-height:130px" placeholder="Taip teks untuk dijana hash secara masa nyata...">katalog-web-malaysia-2026</textarea>
+
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label class="btn" style="cursor:pointer">
+          📁 Atau Kira Hash Fail Tempatan
+          <input type="file" id="shaFile" style="display:none">
+        </label>
+        <small id="shaFileInfo" style="color:var(--muted)">Sumber semasa: Input teks</small>
+      </div>
+
+      <div>
+        <div style="font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:6px">Hasil Hash Heksadesimal</div>
+        <div class="hash-out" id="shaOut">Menjana...</div>
+      </div>
+
+      <div style="display:grid;gap:6px">
+        <label for="shaVerify" style="font-size:12.5px;color:var(--muted);font-weight:700">Bandingkan dengan Hash Sasaran (pilihan)</label>
+        <input type="text" class="in-sm" id="shaVerify" placeholder="Tampal checksum jangkaan untuk semak padanan...">
+        <div id="shaMatch" style="font-size:13px;font-weight:700"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: Diff -->
+  <section class="pane" id="p-diff">
+    <div class="card">
+      <div class="card-h">
+        <h2>Perbandingan Teks (Diff Baris Demi Baris)</h2>
+        <div class="acts">
+          <label style="font-size:13px;display:inline-flex;gap:6px;align-items:center;cursor:pointer">
+            <input type="checkbox" id="diffTrim"> Abaikan ruang hujung
+          </label>
+          <button type="button" class="btn btn-p" id="diffRun">Bandingkan</button>
+          <button type="button" class="btn" id="diffSample">Contoh</button>
+        </div>
+      </div>
+      <div class="g2">
+        <div style="display:grid;gap:6px">
+          <label for="dLeft" style="font-size:12.5px;color:var(--muted);font-weight:700">Teks Asal (A)</label>
+          <textarea class="mono" id="dLeft" style="min-height:180px" spellcheck="false"></textarea>
+        </div>
+        <div style="display:grid;gap:6px">
+          <label for="dRight" style="font-size:12.5px;color:var(--muted);font-weight:700">Teks Baharu (B)</label>
+          <textarea class="mono" id="dRight" style="min-height:180px" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="status" id="diffStats">Ringkasan perubahan akan dipaparkan di sini.</div>
+      <div class="diff-box" id="diffOut"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+
+  function toast(m){
+    const t = $('toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2100);
+  }
+  function copyStr(s, msg){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(s).then(() => toast(msg || 'Disalin!'));
+    }else{
+      const a = document.createElement('textarea'); a.value = s; a.style.cssText='position:fixed;opacity:0';
+      document.body.appendChild(a); a.select(); try{document.execCommand('copy'); toast(msg || 'Disalin!');}catch(_){} a.remove();
+    }
+  }
+  function escHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // Main Tabs
+  $('mainTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pane]');
+    if(!btn) return;
+    document.querySelectorAll('#mainTabs .tab').forEach(t => t.setAttribute('aria-selected', String(t === btn)));
+    document.querySelectorAll('main .pane').forEach(p => p.classList.toggle('on', p.id === btn.dataset.pane));
+  });
+
+  // ===== 1. JSON =====
+  const JSON_SAMPLE = '{"projek":"DevKit Luar Talian","versi":2.1,"aktif":true,"modul":["JSON","Base64","JWT","SHA-256","Diff"],"tetapan":{"bahasa":"ms-MY","tema":"gelap"}}';
+  function runJson(indent){
+    const raw = $('jIn').value.trim();
+    if(!raw){
+      $('jOut').value = '';
+      $('jStatus').className = 'status';
+      $('jStatus').textContent = 'Masukkan teks JSON untuk disahkan.';
+      return;
+    }
+    try{
+      const parsed = JSON.parse(raw);
+      const formatted = indent === 0 ? JSON.stringify(parsed) : JSON.stringify(parsed, null, indent);
+      $('jOut').value = formatted;
+      const keys = typeof parsed === 'object' && parsed !== null ? Object.keys(parsed).length : 0;
+      $('jStatus').className = 'status ok';
+      $('jStatus').textContent = `✓ JSON Sah · Jenis: ${Array.isArray(parsed) ? 'Array (' + parsed.length + ' item)' : typeof parsed + (keys ? ' (' + keys + ' kunci utama)' : '')} · ${formatted.length} aksara`;
+    }catch(err){
+      $('jOut').value = '';
+      $('jStatus').className = 'status err';
+      $('jStatus').textContent = '✕ Ralat Sintaks JSON: ' + err.message;
+    }
+  }
+  $('jIn').value = JSON_SAMPLE;
+  $('jIn').addEventListener('input', () => runJson(2));
+  $('jFmt2').addEventListener('click', () => runJson(2));
+  $('jFmt4').addEventListener('click', () => runJson(4));
+  $('jMin').addEventListener('click', () => runJson(0));
+  $('jSample').addEventListener('click', () => { $('jIn').value = JSON_SAMPLE; runJson(2); });
+  $('jCopy').addEventListener('click', () => copyStr($('jOut').value, 'JSON disalin!'));
+  runJson(2);
+
+  // ===== 2. BASE64 UTF-8 =====
+  function utf8ToB64(str, urlSafe){
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    let out = btoa(bin);
+    if(urlSafe) out = out.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    return out;
+  }
+  function b64ToUtf8(b64){
+    let s = b64.trim().replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length % 4) s += '=';
+    const bin = atob(s);
+    const bytes = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function doEncode(){
+    try{
+      const out = utf8ToB64($('b64In').value, $('b64UrlSafe').checked);
+      $('b64Out').value = out;
+      $('b64Status').className = 'status ok';
+      $('b64Status').textContent = `✓ Berjaya dikodkan (${out.length} aksara Base64).`;
+    }catch(err){
+      $('b64Status').className = 'status err';
+      $('b64Status').textContent = '✕ Ralat pengekodan: ' + err.message;
+    }
+  }
+  function doDecode(){
+    try{
+      const out = b64ToUtf8($('b64In').value);
+      $('b64Out').value = out;
+      $('b64Status').className = 'status ok';
+      $('b64Status').textContent = `✓ Berjaya dinyahkod (${out.length} aksara UTF-8).`;
+    }catch(err){
+      $('b64Status').className = 'status err';
+      $('b64Status').textContent = '✕ Rentetan Base64 tidak sah.';
+    }
+  }
+  $('b64Enc').addEventListener('click', doEncode);
+  $('b64Dec').addEventListener('click', doDecode);
+  $('b64UrlSafe').addEventListener('change', doEncode);
+  $('b64Swap').addEventListener('click', () => {
+    const tmp = $('b64In').value;
+    $('b64In').value = $('b64Out').value;
+    $('b64Out').value = tmp;
+  });
+  $('b64Copy').addEventListener('click', () => copyStr($('b64Out').value, 'Hasil Base64 disalin!'));
+  doEncode();
+
+  // ===== 3. JWT DECODER =====
+  function makeDemoJwt(){
+    const h = utf8ToB64(JSON.stringify({alg:'HS256', typ:'JWT'}), true);
+    const nowSec = Math.floor(Date.now() / 1000);
+    const p = utf8ToB64(JSON.stringify({
+      sub:'USR-2026-0088',
+      name:'Amirul Hakim',
+      role:'pentadbir',
+      iat: nowSec - 600,
+      exp: nowSec + 3600
+    }), true);
+    return `${h}.${p}.contoh_tandatangan_tidak_disahkan`;
+  }
+  function decodeJwt(){
+    const tok = $('jwtIn').value.trim();
+    const parts = tok.split('.');
+    if(parts.length < 2){
+      $('jwtHead').textContent = '{}';
+      $('jwtPay').textContent = '{}';
+      $('jwtClaims').innerHTML = '';
+      $('jwtStatus').className = 'status err';
+      $('jwtStatus').textContent = '✕ Format JWT tidak sah (mesti mempunyai bahagian header.payload.signature).';
+      return;
+    }
+    try{
+      const headObj = JSON.parse(b64ToUtf8(parts[0]));
+      const payObj = JSON.parse(b64ToUtf8(parts[1]));
+      $('jwtHead').textContent = JSON.stringify(headObj, null, 2);
+      $('jwtPay').textContent = JSON.stringify(payObj, null, 2);
+
+      const claims = [];
+      if(payObj.sub) claims.push(['Subjek (sub)', String(payObj.sub)]);
+      if(payObj.iat) claims.push(['Dikeluarkan (iat)', new Date(payObj.iat * 1000).toLocaleString('ms-MY')]);
+      if(payObj.exp){
+        const expMs = payObj.exp * 1000;
+        const expired = Date.now() > expMs;
+        claims.push(['Tamat Tempoh (exp)', `${new Date(expMs).toLocaleString('ms-MY')} · ${expired ? '⚠ SUDAH TAMAT' : '✓ MASIH SAH'}`]);
+      }
+      $('jwtClaims').innerHTML = claims.map(c =>
+        `<div class="claim-r"><span style="color:var(--muted)">${escHtml(c[0])}</span><strong>${escHtml(c[1])}</strong></div>`
+      ).join('');
+      $('jwtStatus').className = 'status ok';
+      $('jwtStatus').textContent = '✓ Header & Payload berjaya dinyahkod secara tempatan (tandatangan tidak disahkan).';
+    }catch(err){
+      $('jwtStatus').className = 'status err';
+      $('jwtStatus').textContent = '✕ Gagal menyahkod JWT: ' + err.message;
+    }
+  }
+  $('jwtIn').value = makeDemoJwt();
+  $('jwtIn').addEventListener('input', decodeJwt);
+  $('jwtSample').addEventListener('click', () => { $('jwtIn').value = makeDemoJwt(); decodeJwt(); });
+  $('jwtCopyPayload').addEventListener('click', () => copyStr($('jwtPay').textContent, 'Payload JWT disalin!'));
+  decodeJwt();
+
+  // ===== 4. SHA-256 WEB CRYPTO =====
+  let lastFileBuffer = null;
+  let lastHash = '';
+
+  async function computeHash(buf){
+    if(!(window.crypto && crypto.subtle)){
+      $('shaOut').textContent = 'Web Crypto API memerlukan konteks selamat (HTTPS atau localhost).';
+      return;
+    }
+    const algo = $('shaAlgo').value;
+    const digest = await crypto.subtle.digest(algo, buf);
+    const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2,'0')).join('');
+    lastHash = $('shaUpper').checked ? hex.toUpperCase() : hex;
+    $('shaOut').textContent = lastHash;
+    checkHashMatch();
+  }
+
+  function hashCurrent(){
+    if(lastFileBuffer){
+      computeHash(lastFileBuffer);
+    }else{
+      const bytes = new TextEncoder().encode($('shaIn').value);
+      computeHash(bytes);
+    }
+  }
+
+  function checkHashMatch(){
+    const target = $('shaVerify').value.trim();
+    if(!target){ $('shaMatch').textContent = ''; return; }
+    const same = target.toLowerCase() === lastHash.toLowerCase();
+    $('shaMatch').style.color = same ? 'var(--green)' : 'var(--red)';
+    $('shaMatch').textContent = same ? '✓ PADAN! Hash adalah 100% sama.' : '✕ TIDAK PADAN dengan hash yang dijana.';
+  }
+
+  $('shaIn').addEventListener('input', () => {
+    lastFileBuffer = null;
+    $('shaFileInfo').textContent = 'Sumber semasa: Input teks';
+    hashCurrent();
+  });
+  $('shaAlgo').addEventListener('change', hashCurrent);
+  $('shaUpper').addEventListener('change', hashCurrent);
+  $('shaVerify').addEventListener('input', checkHashMatch);
+  $('shaFile').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      lastFileBuffer = reader.result;
+      $('shaFileInfo').textContent = `Sumber fail: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
+      hashCurrent();
+    };
+    reader.readAsArrayBuffer(f);
+  });
+  $('shaCopy').addEventListener('click', () => copyStr(lastHash, 'Hash disalin!'));
+  hashCurrent();
+
+  // ===== 5. LINE-BY-LINE DIFF (LCS) =====
+  const DIFF_A = [
+    'const PORT = 3000;',
+    'const ENV = "development";',
+    'const CACHE_TTL = 60;',
+    'function salam(nama) {',
+    '  return "Hai " + nama;',
+    '}'
+  ].join('\n');
+  const DIFF_B = [
+    'const PORT = 8080;',
+    'const ENV = "production";',
+    'const CACHE_TTL = 60;',
+    'const LOG_LEVEL = "warn";',
+    'function salam(nama) {',
+    '  return `Selamat datang, ${nama}!`;',
+    '}'
+  ].join('\n');
+
+  function runDiff(){
+    const trim = $('diffTrim').checked;
+    const a = $('dLeft').value.split('\n');
+    const b = $('dRight').value.split('\n');
+    const norm = (s) => trim ? s.trimEnd() : s;
+    const m = a.length, n = b.length;
+
+    // Build LCS table
+    const dp = Array.from({length:m + 1}, () => new Int32Array(n + 1));
+    for(let i = m - 1; i >= 0; i--){
+      for(let j = n - 1; j >= 0; j--){
+        dp[i][j] = norm(a[i]) === norm(b[j])
+          ? dp[i + 1][j + 1] + 1
+          : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+
+    const out = [];
+    let i = 0, j = 0, adds = 0, dels = 0, same = 0;
+    while(i < m && j < n){
+      if(norm(a[i]) === norm(b[j])){
+        out.push({t:'eq', la:i + 1, lb:j + 1, s:a[i]});
+        i++; j++; same++;
+      }else if(dp[i + 1][j] >= dp[i][j + 1]){
+        out.push({t:'del', la:i + 1, lb:'', s:a[i]});
+        i++; dels++;
+      }else{
+        out.push({t:'add', la:'', lb:j + 1, s:b[j]});
+        j++; adds++;
+      }
+    }
+    while(i < m){ out.push({t:'del', la:i + 1, lb:'', s:a[i]}); i++; dels++; }
+    while(j < n){ out.push({t:'add', la:'', lb:j + 1, s:b[j]}); j++; adds++; }
+
+    $('diffStats').className = 'status ok';
+    $('diffStats').textContent = `+${adds} baris ditambah · -${dels} baris dibuang · ${same} baris kekal`;
+    $('diffOut').innerHTML = out.map(r => {
+      const sym = r.t === 'add' ? '+' : r.t === 'del' ? '−' : ' ';
+      return `<div class="d-row ${r.t}"><span class="ln">${r.la}</span><span class="ln">${r.lb}</span><span>${sym}</span><span class="txt">${escHtml(r.s)}</span></div>`;
+    }).join('');
+  }
+
+  $('dLeft').value = DIFF_A;
+  $('dRight').value = DIFF_B;
+  $('diffRun').addEventListener('click', runDiff);
+  $('diffTrim').addEventListener('change', runDiff);
+  $('dLeft').addEventListener('input', runDiff);
+  $('dRight').addEventListener('input', runDiff);
+  $('diffSample').addEventListener('click', () => { $('dLeft').value = DIFF_A; $('dRight').value = DIFF_B; runDiff(); });
+  runDiff();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>alat-dev-harian.html</b> · satu fail (HTML + CSS + JS) · <b>25 KB</b> · <b>0</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>5 tab utiliti pantas</li><li>Sifar rangkaian</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Pemformat JSON, Base64 UTF-8, Penyahkod JWT</li><li>Penjana Hash SHA-256 (Web Crypto API) &amp; Text Diff baris</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">setTimeout</span><span class="">Clipboard API</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>tabs</td><td><code>flex gap-2 + state JS sendiri</code></td><td><code>.nav.nav-tabs + data-bs-toggle=&quot;tab&quot;</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>button</td><td><code>px-4 py-2 rounded-lg hover:-translate-y-0.5 transition</code></td><td><code>.btn .btn-primary</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/alat-dev-harian.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="alat-dev-harian">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

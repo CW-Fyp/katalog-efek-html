@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makmal Debug Interaktif — Cari &amp; Baiki Bug — Katalog Web</title>
+<meta name="description" content="Latihan nyahpepijat interaktif: kesan baris kod yang mengandungi XSS, SQL Injection, ralat PHP 8, Flexbox limpah, CSRF hilang dan kebocoran kata laluan.">
+<meta property="og:type" content="website"><meta property="og:title" content="Makmal Debug Interaktif — Katalog Web"><meta property="og:description" content="Cari baris rosak dalam kod HTML, CSS, JS dan PHP sebenar lalu pilih pembetulan yang selamat."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<style>
+.dbg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.dbg-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.dbg-tab{padding:7px 12px;border-radius:999px;border:1px solid #e7e2db;background:#fff;cursor:pointer;font-weight:700;font-size:13px}
+.dbg-tab.on{background:#0f766e;border-color:#0f766e;color:#fff}
+.dbg-tab.ok{border-color:#16a34a;color:#15803d}
+.dbg-card{background:#fff;border:1px solid #e7e2db;border-radius:18px;padding:22px}
+.code-lines{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:10px 0;overflow:auto;font-family:ui-monospace,monospace;font-size:13.5px;margin:14px 0}
+.cline{display:flex;gap:12px;width:100%;text-align:left;background:transparent;border:0;color:inherit;padding:6px 14px;cursor:pointer;font:inherit}
+.cline:hover{background:rgba(56,189,248,.14)}
+.cline.sel{background:rgba(245,158,11,.25);outline:1px solid #f59e0b}
+.cline.hit{background:rgba(34,197,94,.24);outline:1px solid #22c55e}
+.cline.miss{background:rgba(239,68,68,.24)}
+.lno{color:#64748b;min-width:24px;user-select:none}
+.fix-opts{display:grid;gap:8px;margin-top:12px}
+.fopt{text-align:left;padding:11px 14px;border:1px solid #e7e2db;border-radius:11px;background:#fff;cursor:pointer;font-size:13.5px}
+.fopt:hover{border-color:#0f766e;background:#f0fdfa}
+.fopt.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;font-weight:700}
+.fopt.bad{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+.dbg-msg{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:600;display:none}
+.dbg-msg.show{display:block}
+.dbg-msg.ok{background:#dcfce7;color:#14532d}
+.dbg-msg.bad{background:#fee2e2;color:#991b1b}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/makmal-debug.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/makmal-debug.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Katalog Web: belajar dan bina laman web"><meta name="twitter:title" content="Makmal Debug Interaktif — Cari &amp; Baiki Bug — Katalog Web"><meta name="twitter:description" content="Latihan nyahpepijat interaktif: kesan baris kod yang mengandungi XSS, SQL Injection, ralat PHP 8, Flexbox limpah, CSRF hilang dan kebocoran kata laluan."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Makmal Debug Interaktif — Cari & Baiki Bug — Katalog Web", "description": "Latihan nyahpepijat interaktif: kesan baris kod yang mengandungi XSS, SQL Injection, ralat PHP 8, Flexbox limpah, CSRF hilang dan kebocoran kata laluan.", "url": "https://cw-fyp.github.io/katalog-efek-html/makmal-debug.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head">
+    <h1>Makmal Debug — Cari &amp; Baiki Bug 🐞</h1>
+    <p>Latih naluri nyahpepijat dengan 6 kes ralat dan keselamatan sebenar (PHP, SQL, JS, HTML, CSS). <b>Langkah 1:</b> klik baris yang bermasalah. <b>Langkah 2:</b> pilih pembetulan paling selamat.</p>
+  </header>
+
+  <div class="dbg-top">
+    <div class="dbg-tabs" id="dbgTabs"></div>
+    <strong id="dbgScore" style="color:#0f766e">Diselesaikan: 0 / 6</strong>
+  </div>
+
+  <section class="dbg-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h2 id="dbgTitle" style="font-size:20px"></h2>
+      <span class="chip" id="dbgTag" style="pointer-events:none"></span>
+    </div>
+    <p id="dbgDesc" style="color:#5a554e;margin-top:6px;font-size:14.5px"></p>
+    <div class="code-lines" id="dbgLines" role="group" aria-label="Klik baris kod yang bermasalah"></div>
+    <div id="dbgStep2" hidden>
+      <strong style="font-size:14.5px">Baris bermasalah ditemui! Pilih pembetulan yang tepat:</strong>
+      <div class="fix-opts" id="dbgOpts"></div>
+    </div>
+    <div class="dbg-msg" id="dbgMsg" role="status" aria-live="polite"></div>
+  </section>
+</div>
+<script src="js/site.js"></script>
+<script src="js/belajar-core.js"></script>
+<script src="js/makmal-debug.js"></script>
+</body>
+</html>

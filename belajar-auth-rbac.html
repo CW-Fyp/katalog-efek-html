@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autentikasi Moden &amp; Kawalan Peranan (RBAC) — Katalog Web</title>
+<meta name="description" content="Perbandingan Sesi PHP vs JWT vs OAuth, aliran lupa kata laluan bertoken tamat tempoh, penguji matriks kebenaran RBAC interaktif dan pencegahan IDOR.">
+<meta property="og:type" content="website"><meta property="og:title" content="Autentikasi Moden &amp; Kawalan Peranan (RBAC) — Katalog Web"><meta property="og:description" content="Perbandingan Sesi PHP vs JWT vs OAuth, aliran lupa kata laluan bertoken tamat tempoh, penguji matriks kebenaran RBAC interaktif dan pencegahan IDOR."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.rb-box{padding:12px 14px;border-radius:12px;margin:10px 0;font-size:14px}
+.rb-allow{background:#dcfce7;border:1.5px solid #22c55e;color:#14532d}
+.rb-deny{background:#fee2e2;border:1.5px solid #ef4444;color:#991b1b}
+.rb-warn{background:#ffedd5;border:1.5px solid #f97316;color:#9a3412}
+.rb-cell{cursor:pointer;text-align:center;font-weight:700;user-select:none}
+.rb-cell:hover{background:#e6f6f4!important}
+.rb-cell.act-now{outline:2.5px solid #f97316;outline-offset:-2px}
+.rst-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.rst-st{background:#fff;border:1.5px solid #e7e2db;border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;font-size:13px}
+.rst-st.on{border-color:#0f766e;background:#e6f6f4;font-weight:700}
+.rst-st b{display:block;margin-top:3px}
+@media (max-width:760px){.rst-row{grid-template-columns:1fr}}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-auth-rbac.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-auth-rbac.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Autentikasi Moden &amp; Kawalan Peranan (RBAC) — Katalog Web"><meta name="twitter:description" content="Perbandingan Sesi PHP vs JWT vs OAuth, aliran lupa kata laluan bertoken tamat tempoh, penguji matriks kebenaran RBAC interaktif dan pencegahan IDOR."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Autentikasi Moden & Kawalan Peranan (RBAC) — Katalog Web", "description": "Perbandingan Sesi PHP vs JWT vs OAuth, aliran lupa kata laluan bertoken tamat tempoh, penguji matriks kebenaran RBAC interaktif dan pencegahan IDOR.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-auth-rbac.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Autentikasi Moden &amp; Kawalan Peranan (RBAC) 🔐</h1><p>Bezakan <b>Autentikasi</b> (siapa anda?) dengan <b>Autorisasi</b> (apa yang anda dibenarkan buat?), pilih mekanisme log masuk yang betul dan cegah kebocoran data IDOR.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Sesi vs JWT vs OAuth</a><a class="chip" href="#s-2">Penguji Matriks RBAC</a><a class="chip" href="#s-3">Lupa Kata Laluan</a><a class="chip" href="#s-4">Elak IDOR &amp; Checklist</a><a class="chip" href="#s-5">Kuiz</a></div>
+
+  <section class="sec" id="s-1">
+    <h2><span class="n">1</span>Perbandingan Sesi PHP vs JWT vs OAuth 2.0</h2>
+    <p class="lead">Ramai pemula memilih JWT semata-mata kerana ia kedengaran moden, padahal untuk sistem web PHP di cPanel, <b>Sesi PHP dengan cookie <code>HttpOnly</code></b> jauh lebih mudah dan selamat.</p>
+    <div class="tw"><table class="tb">
+      <tr><th>Kaedah</th><th>Tempat simpan status</th><th>Kelebihan utama</th><th>Risiko / Had</th><th>Paling sesuai untuk</th></tr>
+      <tr><td><b>Sesi PHP</b><br><span class="pill">Disyorkan cPanel</span></td><td>Di pelayan (fail/DB) + ID sesi dalam cookie <code>HttpOnly</code></td><td>Boleh batal sesi serta-merta (log keluar / gantung akaun), tiada rahsia terdedah di JS.</td><td>Perlu pelayan berkongsi storan jika guna berbilang pelayan.</td><td>Sistem PHP/Laravel/cPanel, portal admin, e-dagang &amp; FYP.</td></tr>
+      <tr><td><b>JWT</b><br><span class="pill o">API / Mobile</span></td><td>Token bertandatangan di klien (stateless)</td><td>Tiada semakan DB setiap permintaan; mudah merentas mikro-servis &amp; aplikasi mudah alih.</td><td>Susah dibatalkan sebelum tamat tempoh; bahaya jika disimpan di <code>localStorage</code> (terdedah XSS).</td><td>Aplikasi Flutter/React Native atau API berasingan domain.</td></tr>
+      <tr><td><b>OAuth 2.0 / OIDC</b><br><span class="pill">Log Masuk Sosial</span></td><td>Identiti disahkan oleh penyedia (Google, GitHub, Microsoft)</td><td>Pengguna tidak perlu cipta kata laluan baharu; keselamatan 2FA diurus penyedia besar.</td><td>Perlu urus callback URL &amp; peta akaun kepada pengguna tempatan anda.</td><td>Log masuk pantas ("Teruskan dengan Google") untuk portal awam.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec" id="s-2">
+    <h2><span class="n">2</span>Penguji Matriks Kebenaran RBAC Interaktif</h2>
+    <p class="lead">Pilih peranan pengguna dan tindakan yang cuba dilakukan (atau klik terus mana-mana sel dalam jadual matriks) untuk melihat keputusan pelayan, kod status HTTP dan kod kawalan PHP.</p>
+    <div class="dm">
+      <h4>1. Pilih Peranan Pengguna</h4>
+      <div class="chips" id="rbRoles">
+        <button type="button" class="on" data-r="admin">👑 Admin</button>
+        <button type="button" data-r="staf">🧑‍💼 Staf</button>
+        <button type="button" data-r="pelanggan">👤 Pelanggan</button>
+        <button type="button" data-r="tetamu">🌐 Tetamu (Belum Login)</button>
+      </div>
+      <h4>2. Pilih Tindakan / Laluan</h4>
+      <div class="chips" id="rbActs"></div>
+      <div class="rb-box rb-allow" id="rbResult"></div>
+      <pre class="cd" id="rbCode"></pre>
+      <h4 style="margin-top:14px">3. Ringkasan Matriks RBAC (Klik sel untuk uji)</h4>
+      <div class="tw"><table class="tb" id="rbTable"></table></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-3">
+    <h2><span class="n">3</span>Aliran Lupa Kata Laluan Bertoken Tamat Tempoh</h2>
+    <p class="lead">Jangan sekali-kali menghantar kata laluan baharu terus melalui e-mel atau memaparkan mesej "E-mel ini tidak berdaftar" (elak pengesanan akaun). Klik setiap langkah:</p>
+    <div class="rst-row" id="rstFlow">
+      <button type="button" class="rst-st on" data-i="0">📧<b>1. Minta Reset</b></button>
+      <button type="button" class="rst-st" data-i="1">🔑<b>2. Jana Token</b></button>
+      <button type="button" class="rst-st" data-i="2">✉️<b>3. Pautan E-mel</b></button>
+      <button type="button" class="rst-st" data-i="3">⏱️<b>4. Sahkan &amp; Tukar</b></button>
+      <button type="button" class="rst-st" data-i="4">🧹<b>5. Batal Sesi</b></button>
+    </div>
+    <div class="dm" id="rstDesc"></div>
+    <pre class="cd" id="rstCode"></pre>
+  </section>
+
+  <section class="sec" id="s-4">
+    <h2><span class="n">4</span>Pencegahan IDOR &amp; Senarai Semak Autentikasi</h2>
+    <p class="lead"><b>IDOR (Insecure Direct Object Reference)</b> berlaku apabila pengguna A menukar URL <code>invois.php?id=101</code> kepada <code>invois.php?id=102</code> lalu berjaya melihat invois pengguna B!</p>
+    <div class="g2">
+      <div class="dm"><h4>❌ Rentan IDOR</h4><pre class="cd">$st = $pdo-&gt;prepare("SELECT * FROM tempahan WHERE id = ?");
+$st-&gt;execute([$_GET['id']]);</pre></div>
+      <div class="dm"><h4>✅ Selamat (Semak Pemilik)</h4><pre class="cd">$st = $pdo-&gt;prepare("SELECT * FROM tempahan WHERE id = ? AND pengguna_id = ?");
+$st-&gt;execute([(int)$_GET['id'], $user['id']]);</pre></div>
+    </div>
+    <div class="tip"><b>4 Amalan Wajib:</b> (1) Panggil <code>session_regenerate_id(true)</code> selepas log masuk; (2) Hadkan cubaan log masuk gagal (cth. 5 kali / 15 minit); (3) Jangan simpan kata laluan dengan MD5/SHA1 — guna <code>password_hash()</code>; (4) Semak peranan di pelayan pada <b>setiap</b> fail admin, bukan sekadar sorok butang dalam HTML.</div>
+  </section>
+
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-auth-rbac.js"></script>
+</body></html>

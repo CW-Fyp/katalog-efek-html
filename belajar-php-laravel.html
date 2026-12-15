@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jambatan PHP Biasa ke Laravel — Katalog Web</title>
+<meta name="description" content="Jambatan PHP 8.2 biasa ke Laravel: perbandingan sebelah-menyebelah .env, PDO vs Eloquent ORM, routing, Blade, CSRF dan kuiz.">
+<meta property="og:type" content="website"><meta property="og:title" content="Jambatan PHP Biasa ke Laravel — Katalog Web"><meta property="og:description" content="Jambatan PHP 8.2 biasa ke Laravel: perbandingan sebelah-menyebelah .env, PDO vs Eloquent ORM, routing, Blade, CSRF dan kuiz."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.lv-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:10px 0}.lv-col{min-width:0}.lv-col pre.cd{overflow-x:auto}
+.lv-col{background:#f8fbfa;border:1.5px solid #cfe7e4;border-radius:14px;padding:12px}
+.lv-col h5{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.lv-col pre.cd{margin:0}
+@media (max-width:780px){.lv-cmp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-php-laravel.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-php-laravel.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Jambatan PHP Biasa ke Laravel — Katalog Web"><meta name="twitter:description" content="Jambatan PHP 8.2 biasa ke Laravel: perbandingan sebelah-menyebelah .env, PDO vs Eloquent ORM, routing, Blade, CSRF dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Jambatan PHP Biasa ke Laravel — Katalog Web", "description": "Jambatan PHP 8.2 biasa ke Laravel: perbandingan sebelah-menyebelah .env, PDO vs Eloquent ORM, routing, Blade, CSRF dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-php-laravel.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Jambatan PHP Biasa ke Laravel 🌉</h1><p>Sudah biasa membina sistem dengan PHP 8.2 + PDO? Lihat bagaimana setiap konsep yang anda sudah kuasai dipetakan terus kepada Laravel — tanpa magik yang mengelirukan.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Banding Sebelah-Menyebelah</a><a class="chip" href="#s-2">Peta MVC</a><a class="chip" href="#s-3">PHP Biasa vs Laravel</a><a class="chip" href="#s-4">Laluan 4 Minggu</a><a class="chip" href="#s-5">Kuiz</a></div>
+
+  <section class="sec" id="s-1">
+    <h2><span class="n">1</span>Penukar Perbandingan Sebelah-Menyebelah</h2>
+    <p class="lead">Pilih satu topik di bawah untuk melihat kod PHP 8.2 biasa di sebelah kiri dan padanannya dalam Laravel di sebelah kanan.</p>
+    <div class="chips" id="lvTabs">
+      <button type="button" class="on" data-k="db">1. Sambungan DB vs .env</button>
+      <button type="button" data-k="orm">2. Query PDO vs Eloquent</button>
+      <button type="button" data-k="route">3. Routing Fail vs web.php</button>
+      <button type="button" data-k="blade">4. header.php vs Blade</button>
+      <button type="button" data-k="csrf">5. Validasi &amp; CSRF</button>
+    </div>
+    <div class="dm">
+      <h4 id="lvTitle"></h4>
+      <div class="lv-cmp">
+        <div class="lv-col">
+          <h5><span>🐘 PHP 8.2 Biasa (cPanel)</span><span class="pill" id="lvFilePhp"></span></h5>
+          <pre class="cd" id="lvCodePhp"></pre>
+        </div>
+        <div class="lv-col">
+          <h5><span>🔺 Laravel 11</span><span class="pill o" id="lvFileLv"></span></h5>
+          <pre class="cd" id="lvCodeLv"></pre>
+        </div>
+      </div>
+      <div class="tip" id="lvSame"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-2">
+    <h2><span class="n">2</span>Peta Seni Bina MVC Dari Sudut Pandang PHP Biasa</h2>
+    <p class="lead">MVC (Model–View–Controller) hanyalah cara tersusun membahagikan fail PHP anda supaya SQL, logik bisnes dan HTML tidak bercampur dalam satu fail sepanjang 800 baris.</p>
+    <div class="tw"><table class="tb">
+      <tr><th>Bahagian MVC</th><th>Padanan dalam PHP Biasa</th><th>Folder Laravel</th><th>Tanggungjawab</th></tr>
+      <tr><td><b>Model</b></td><td>Kod query PDO ke jadual MySQL</td><td><code>app/Models/</code></td><td>Wakil jadual, hubungan <code>hasMany</code>/<code>belongsTo</code>, dan capaian data.</td></tr>
+      <tr><td><b>View</b></td><td>HTML + <code>header.php</code> + <code>htmlspecialchars()</code></td><td><code>resources/views/</code></td><td>Paparan antaramuka sahaja menggunakan templat Blade (<code>.blade.php</code>).</td></tr>
+      <tr><td><b>Controller</b></td><td>Logik <code>if ($_SERVER['REQUEST_METHOD'] === 'POST')</code></td><td><code>app/Http/Controllers/</code></td><td>Terima permintaan, sahkan input, panggil Model, pulangkan View/Redirect.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec" id="s-3">
+    <h2><span class="n">3</span>Bila Kekal PHP Biasa vs Bila Beralih ke Laravel?</h2>
+    <p class="lead">Tiada pemenang mutlak — pilih alat yang paling sesuai dengan saiz projek dan persekitaran hosting anda.</p>
+    <div class="g2">
+      <div class="dm">
+        <h4>🐘 Kekal PHP 8.2 Biasa apabila:</h4>
+        <p>• Projek kecil/sederhana (3–12 halaman), borang syarikat, galeri, atau sistem tempahan ringkas.<br>
+        • Hosting ialah cPanel bajet tanpa akses SSH/Composer.<br>
+        • Anda mahu muat naik terus via File Manager dan tiada langkah binaan.</p>
+      </div>
+      <div class="dm">
+        <h4>🔺 Pilih Laravel apabila:</h4>
+        <p>• Sistem sederhana–besar (20+ jadual, pelbagai peranan, API, notifikasi baris gilir/Queue).<br>
+        • Bekerja dalam pasukan 2+ pembangun yang perlukan piawaian struktur sama.<br>
+        • Mahu migration automatik, ujian automatik, dan ekosistem pakej (Breeze, Filament).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-4">
+    <h2><span class="n">4</span>Laluan Pantas 4 Minggu Beralih ke Laravel</h2>
+    <p class="lead">Jika anda sudah selesa dengan asas PDO, sesi dan CSRF, anda boleh produktif dalam Laravel dalam sebulan:</p>
+    <div class="tip">
+      <b>Minggu 1:</b> Pasang Composer + Laragon/Herd, fahami <code>routes/web.php</code>, Controller dan Blade <code>@extends</code>.<br>
+      <b>Minggu 2:</b> Bina jadual dengan <code>php artisan make:migration</code> dan CRUD menggunakan Eloquent Model.<br>
+      <b>Minggu 3:</b> Pasang Laravel Breeze untuk sistem log masuk sedia ada, tambah Form Request Validation &amp; Policy (RBAC).<br>
+      <b>Minggu 4:</b> Pelajari simpan fail dengan <code>Storage::disk('public')</code>, uji aplikasi dan terbitkan ke VPS/cPanel.
+    </div>
+  </section>
+
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-php-laravel.js"></script>
+</body></html>

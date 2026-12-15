@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerbang Bayaran Malaysia (FPX, DuitNow &amp; Webhook) — Katalog Web</title>
+<meta name="description" content="Panduan gerbang bayaran Malaysia (FPX, DuitNow, Webhook) dengan simulator pengesahan HMAC-SHA256, contoh PHP dan kuiz.">
+<meta property="og:type" content="website"><meta property="og:title" content="Gerbang Bayaran Malaysia (FPX, DuitNow &amp; Webhook) — Katalog Web"><meta property="og:description" content="Panduan gerbang bayaran Malaysia (FPX, DuitNow, Webhook) dengan simulator pengesahan HMAC-SHA256, contoh PHP dan kuiz."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.pay-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.pay-step{background:#fff;border:1.5px solid #e7e2db;border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;font-size:13px}
+.pay-step.on{border-color:#0f766e;background:#e6f6f4;font-weight:700}
+.pay-step b{display:block;margin-top:3px}
+.hm-inp{padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:13.5px ui-monospace,Menlo,Consolas,monospace;flex:1;min-width:160px}
+.hm-res{padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;margin-top:10px}
+.hm-ok{background:#dcfce7;color:#14532d;border:1.5px solid #22c55e}
+.hm-bad{background:#fee2e2;color:#991b1b;border:1.5px solid #ef4444}
+@media (max-width:760px){.pay-row{grid-template-columns:1fr}}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-bayaran-my.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-bayaran-my.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Gerbang Bayaran Malaysia (FPX, DuitNow &amp; Webhook) — Katalog Web"><meta name="twitter:description" content="Panduan gerbang bayaran Malaysia (FPX, DuitNow, Webhook) dengan simulator pengesahan HMAC-SHA256, contoh PHP dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Gerbang Bayaran Malaysia (FPX, DuitNow & Webhook) — Katalog Web", "description": "Panduan gerbang bayaran Malaysia (FPX, DuitNow, Webhook) dengan simulator pengesahan HMAC-SHA256, contoh PHP dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-bayaran-my.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Gerbang Bayaran Malaysia (FPX, DuitNow &amp; Webhook) 💳</h1><p>Cara sebenar sistem e-dagang dan tempahan menerima bayaran online dengan selamat — tanpa tertipu oleh URL "Terima Kasih" yang dipalsukan.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Aliran Pembayaran</a><a class="chip" href="#s-2">Simulator HMAC-SHA256</a><a class="chip" href="#s-3">Gerbang di Malaysia</a><a class="chip" href="#s-4">Kod PHP Webhook</a><a class="chip" href="#s-5">Kuiz</a></div>
+
+  <section class="sec" id="s-1">
+    <h2><span class="n">1</span>Simulasi Aliran Create Bill → Redirect → Webhook</h2>
+    <p class="lead">Klik setiap langkah untuk memahami apa yang berlaku antara pelayar pelanggan, pelayan PHP anda dan gerbang bayaran.</p>
+    <div class="pay-row" id="payFlow">
+      <button type="button" class="pay-step on" data-i="0">🛒<b>1. Checkout</b></button>
+      <button type="button" class="pay-step" data-i="1">📨<b>2. Create Bill</b></button>
+      <button type="button" class="pay-step" data-i="2">🏦<b>3. Redirect FPX</b></button>
+      <button type="button" class="pay-step" data-i="3">🔔<b>4. Webhook</b></button>
+      <button type="button" class="pay-step" data-i="4">🧾<b>5. Resit</b></button>
+    </div>
+    <div class="dm" id="payDesc" style="margin-bottom:10px"></div>
+    <pre class="cd" id="payCode"></pre>
+  </section>
+
+  <section class="sec" id="s-2">
+    <h2><span class="n">2</span>Simulator Pengesahan Tandatangan HMAC-SHA256</h2>
+    <p class="lead">Mengapa anda <b>TIDAK BOLEH</b> menandakan pesanan sebagai "Dibayar" hanya kerana pelanggan membuka <code>terima-kasih.php?status=1&amp;order=88</code>? Kerana sesiapa sahaja boleh menaip URL itu sendiri! Sebaliknya, tunggu <b>Callback Webhook</b> dari pelayan gerbang bayaran dan sahkan tandatangan HMAC-SHA256.</p>
+    <div class="dm">
+      <h4>Uji Pengesahan Webhook Sebenar (HMAC-SHA256)</h4>
+      <label><b>Kunci Rahsia:</b><input class="hm-inp" id="hmSecret" value="x_sig_rahsia_cpanel_2026"></label>
+      <label><b>ID Bil / Pesanan:</b><input class="hm-inp" id="hmBill" value="INV-2026-0088"></label>
+      <label><b>Status:</b>
+        <select class="hm-inp" id="hmStatus">
+          <option value="paid">paid (Berjaya)</option>
+          <option value="failed">failed (Gagal)</option>
+          <option value="pending">pending (Menunggu)</option>
+        </select>
+      </label>
+      <label><b>Jumlah (sen):</b><input class="hm-inp" id="hmAmt" value="15000"></label>
+      <div class="chips" style="margin-top:10px">
+        <button type="button" id="hmReset" class="on">✅ Hantar Webhook Sah</button>
+        <button type="button" id="hmTamper">⚠️ Simulasi Penyerang Ubah Jumlah/Status</button>
+      </div>
+      <div class="out" id="hmLog"></div>
+      <div class="hm-res hm-ok" id="hmRes"></div>
+    </div>
+    <div class="note"><b>Peringatan penting:</b> Selain semak HMAC, sentiasa semak <b>idempotensi</b> — gerbang bayaran kadangkala menghantar webhook yang sama 2–3 kali jika pelayan lambat balas <code>200 OK</code>. Semak dahulu <code>if ($pesanan['status'] === 'dibayar') exit('OK');</code> supaya stok tidak ditolak dua kali!</div>
+  </section>
+
+  <section class="sec" id="s-3">
+    <h2><span class="n">3</span>Pilihan Gerbang Bayaran Popular di Malaysia</h2>
+    <p class="lead">Ringkasan umum penyedia yang kerap digunakan untuk projek SME, kelab dan FYP (semak kadar terkini di laman rasmi penyedia).</p>
+    <div class="tw"><table class="tb">
+      <tr><th>Penyedia</th><th>Saluran utama</th><th>Mod Sandbox / Ujian</th><th>Catatan pembangun</th></tr>
+      <tr><td><b>ToyyibPay</b></td><td>FPX, Kad, DuitNow</td><td>Ada (<code>dev.toyyibpay.com</code>)</td><td>API REST ringkas, sangat popular untuk sistem PHP cPanel &amp; masjid/NGO.</td></tr>
+      <tr><td><b>Billplz</b></td><td>FPX, DuitNow, Kad</td><td>Ada (<code>billplz-sandbox.com</code>)</td><td>Dokumentasi kemas, guna <code>X-Signature</code> HMAC-SHA256 untuk webhook.</td></tr>
+      <tr><td><b>senangPay</b></td><td>FPX, Kad, e-Wallet</td><td>Ada (Sandbox)</td><td>Sokong borang terus dan integrasi hash SHA256.</td></tr>
+      <tr><td><b>Stripe Malaysia</b></td><td>Kad, FPX, GrabPay</td><td>Ada (Test Mode lengkap)</td><td>SDK rasmi PHP &amp; Stripe CLI untuk uji webhook secara tempatan.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec" id="s-4">
+    <h2><span class="n">4</span>Contoh Kod PHP 8.2: Create Bill &amp; Penerima Webhook</h2>
+    <p class="lead">Gunakan cURL pelayan-ke-pelayan untuk mencipta bil, dan <code>hash_equals()</code> pada fail <code>webhook.php</code>.</p>
+    <pre class="cd">&lt;?php
+declare(strict_types=1);
+// webhook.php — terima POST server-ke-server dari gerbang bayaran
+$payload   = file_get_contents('php://input') ?: '';
+$sigHeader = $_SERVER['HTTP_X_SIGNATURE'] ?? '';
+$expected  = hash_hmac('sha256', $payload, WEBHOOK_SECRET);
+
+if ($sigHeader === '' || !hash_equals($expected, $sigHeader)) {
+    http_response_code(401);
+    exit('Tandatangan tidak sah');
+}
+
+$data = json_decode($payload, true, 512, JSON_THROW_ON_ERROR);
+if (($data['status'] ?? '') === 'paid') {
+    // Kemas kini hanya jika belum dibayar (idempotensi!)
+    $st = $pdo-&gt;prepare(
+        "UPDATE pesanan SET status = 'dibayar', dibayar_pada = NOW()
+         WHERE no_bil = ? AND status = 'belum_bayar' AND jumlah_sen = ?"
+    );
+    $st-&gt;execute([$data['bill_id'], (int)$data['amount_sen']]);
+}
+http_response_code(200);
+echo 'OK';</pre>
+  </section>
+
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-bayaran-my.js"></script>
+</body></html>

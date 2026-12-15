@@ -1,0 +1,18 @@
+# Keselamatan asas Apache / cPanel untuk Kit Borang Telegram
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Sekat akses pelayar terus kepada konfigurasi, CSV, log dan dokumentasi
+<FilesMatch "^(config\.php|config\.sample\.php)$|\.(csv|md|env|ini|log)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>

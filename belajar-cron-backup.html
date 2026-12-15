@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automasi Pelayan cPanel (Cron Job, Backup &amp; Log) — Katalog Web</title>
+<meta name="description" content="Penjana ekspresi Cron Job interaktif dengan terjemahan Bahasa Melayu dan arahan cPanel, panduan backup MySQL automatik serta cara membaca error_log PHP.">
+<meta property="og:type" content="website"><meta property="og:title" content="Automasi Pelayan cPanel (Cron Job, Backup &amp; Log) — Katalog Web"><meta property="og:description" content="Penjana ekspresi Cron Job interaktif dengan terjemahan Bahasa Melayu dan arahan cPanel, panduan backup MySQL automatik serta cara membaca error_log PHP."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.cr-fields{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.cr-f{background:#f4faf9;border:1.5px solid #cfe7e4;border-radius:12px;padding:8px;text-align:center}
+.cr-f label{display:block;font-size:12px;font-weight:700;color:#0b5a54;margin:0 0 4px}
+.cr-f input{width:100%;box-sizing:border-box;text-align:center;font:700 16px ui-monospace,Menlo,Consolas,monospace;padding:6px;border:1.5px solid #94a3b8;border-radius:8px}
+.cr-f small{display:block;font-size:11px;color:#64748b;margin-top:4px}
+.cr-expr{font:800 22px ui-monospace,Menlo,Consolas,monospace;color:#0f766e;background:#e6f6f4;border-radius:12px;padding:10px 14px;text-align:center;letter-spacing:2px;margin:8px 0}
+.cr-bm{background:#fff7ed;border-left:4px solid #f97316;border-radius:0 12px 12px 0;padding:10px 14px;font-size:14px;font-weight:600;margin:8px 0}
+@media (max-width:640px){.cr-fields{grid-template-columns:repeat(2,1fr)}}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-cron-backup.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-cron-backup.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Automasi Pelayan cPanel (Cron Job, Backup &amp; Log) — Katalog Web"><meta name="twitter:description" content="Penjana ekspresi Cron Job interaktif dengan terjemahan Bahasa Melayu dan arahan cPanel, panduan backup MySQL automatik serta cara membaca error_log PHP."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Automasi Pelayan cPanel (Cron Job, Backup & Log) — Katalog Web", "description": "Penjana ekspresi Cron Job interaktif dengan terjemahan Bahasa Melayu dan arahan cPanel, panduan backup MySQL automatik serta cara membaca error_log PHP.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-cron-backup.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Automasi Pelayan cPanel (Cron Job, Backup &amp; Log) ⏰</h1><p>Biarkan pelayan membuat kerja berulang secara automatik — hantar peringatan tempahan, simpan sandaran MySQL jam 2 pagi dan jejak punca ralat melalui <code>error_log</code>.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Penjana Cron Job</a><a class="chip" href="#s-2">Format 5 Medan</a><a class="chip" href="#s-3">Backup MySQL Automatik</a><a class="chip" href="#s-4">Baca error_log PHP</a><a class="chip" href="#s-5">Kuiz</a></div>
+
+  <section class="sec" id="s-1">
+    <h2><span class="n">1</span>Penjana Ekspresi Cron Job Interaktif</h2>
+    <p class="lead">Pilih kekerapan sedia ada atau ubah mana-mana 5 medan di bawah untuk menghasilkan ekspresi Cron, terjemahan Bahasa Melayu dan arahan cPanel siap salin.</p>
+    <div class="dm">
+      <h4>Pratetap Pantas</h4>
+      <div class="chips" id="crPresets">
+        <button type="button" data-e="*/5 * * * *">Setiap 5 minit</button>
+        <button type="button" data-e="0 * * * *">Setiap jam</button>
+        <button type="button" class="on" data-e="0 2 * * *">Harian 2:00 pagi</button>
+        <button type="button" data-e="0 8 * * 1">Setiap Isnin 8:00 pagi</button>
+        <button type="button" data-e="0 9 * * 1-5">Isnin–Jumaat 9:00 pagi</button>
+        <button type="button" data-e="30 3 1 * *">1 haribulan 3:30 pagi</button>
+      </div>
+      <div class="cr-fields">
+        <div class="cr-f"><label for="crM">Minit</label><input id="crM" value="0"><small>0–59</small></div>
+        <div class="cr-f"><label for="crH">Jam</label><input id="crH" value="2"><small>0–23</small></div>
+        <div class="cr-f"><label for="crD">Hari Bulan</label><input id="crD" value="*"><small>1–31</small></div>
+        <div class="cr-f"><label for="crMo">Bulan</label><input id="crMo" value="*"><small>1–12</small></div>
+        <div class="cr-f"><label for="crW">Hari Minggu</label><input id="crW" value="*"><small>0–6 (0=Ahad)</small></div>
+      </div>
+      <div class="cr-expr" id="crExpr">0 2 * * *</div>
+      <div class="cr-bm" id="crBm"></div>
+      <label><b>Nama pengguna cPanel:</b><input id="crUser" value="syarikat" style="padding:6px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:13.5px ui-monospace,Menlo,Consolas,monospace"></label>
+      <label><b>Laluan skrip PHP:</b><input id="crScript" value="cron/peringatan.php" style="padding:6px 10px;border:1.5px solid #cbd5e1;border-radius:8px;flex:1;min-width:160px;font:13.5px ui-monospace,Menlo,Consolas,monospace"></label>
+      <pre class="cd" id="crCmd"></pre>
+      <button type="button" class="btn" id="crCopy">📋 Salin Arahan cPanel</button>
+    </div>
+    <div class="note"><b>Keselamatan skrip Cron:</b> Letakkan fail cron <b>di luar</b> <code>public_html/</code> (cth. <code>/home/syarikat/cron/</code>) atau semak <code>if (PHP_SAPI !== 'cli') exit(403);</code> supaya pelawat luar tidak boleh mencetuskan cron dengan membuka URL!</div>
+  </section>
+
+  <section class="sec" id="s-2">
+    <h2><span class="n">2</span>Rujukan Simbol 5 Medan Cron</h2>
+    <p class="lead">Lima medan Cron sentiasa mengikut susunan: <b>Minit · Jam · Hari Bulan · Bulan · Hari Minggu</b>.</p>
+    <div class="tw"><table class="tb">
+      <tr><th>Simbol</th><th>Maksud</th><th>Contoh</th></tr>
+      <tr><td><code>*</code></td><td>Setiap nilai yang sah</td><td><code>* * * * *</code> = setiap minit</td></tr>
+      <tr><td><code>*/n</code></td><td>Setiap selang <i>n</i></td><td><code>*/15 * * * *</code> = setiap 15 minit (0, 15, 30, 45)</td></tr>
+      <tr><td><code>a-b</code></td><td>Julat dari <i>a</i> hingga <i>b</i></td><td><code>0 9 * * 1-5</code> = jam 9 pagi Isnin hingga Jumaat</td></tr>
+      <tr><td><code>a,b</code></td><td>Senarai nilai tertentu</td><td><code>0 8,20 * * *</code> = jam 8 pagi dan 8 malam</td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec" id="s-3">
+    <h2><span class="n">3</span>Backup MySQL Automatik di cPanel (Peraturan 3-2-1)</h2>
+    <p class="lead">Jangan tunggu pelayan rosak atau data tersalah padam baru teringat backup. Tetapkan tugas harian jam 2:30 pagi dengan simpanan mampat <code>.sql.gz</code> dan pembersihan automatik fail lebih 14 hari.</p>
+    <pre class="cd"># Letak kelayakan dalam ~/.my.cnf (chmod 600) supaya kata laluan tidak terdedah dalam arahan cron!
+# ~/.my.cnf:
+# [mysqldump]
+# user=syarikat_dbuser
+# password=KataLaluanKukuh
+
+# Arahan Cron Job cPanel (30 2 * * *):
+/usr/bin/mysqldump --single-transaction syarikat_db | /bin/gzip &gt; /home/syarikat/backups/db_$(date +\%Y\%m\%d).sql.gz
+/usr/bin/find /home/syarikat/backups/ -name "db_*.sql.gz" -mtime +14 -delete</pre>
+    <div class="tip"><b>Peraturan Backup 3-2-1:</b> Simpan <b>3</b> salinan data, pada <b>2</b> media berbeza (pelayan + komputer/stor awan), dengan sekurang-kurangnya <b>1</b> salinan di luar pelayan hosting (cth. muat turun mingguan ke Google Drive/NAS).</div>
+  </section>
+
+  <section class="sec" id="s-4">
+    <h2><span class="n">4</span>Cara Membaca <code>error_log</code> PHP di cPanel</h2>
+    <p class="lead">Di pelayan produksi, matikan <code>display_errors</code> supaya pengguna tidak melihat laluan fail pelayan, tetapi hidupkan <code>log_errors = On</code> dan semak fail <code>error_log</code> di File Manager.</p>
+    <div class="tw"><table class="tb">
+      <tr><th>Tahap Log</th><th>Kesan pada sistem</th><th>Contoh punca &amp; tindakan</th></tr>
+      <tr><td><span class="pill r">Fatal error</span></td><td>Skrip berhenti serta-merta (skrin putih / HTTP 500)</td><td><code>Call to undefined function</code> atau <code>Uncaught PDOException</code> — semak nombor baris pada hujung log.</td></tr>
+      <tr><td><span class="pill o">Warning</span></td><td>Skrip masih berjalan tetapi operasi gagal</td><td><code>Undefined array key "nama"</code> atau <code>fopen(): Failed to open stream</code> — tambah semakan <code>?? ''</code> / izin folder.</td></tr>
+      <tr><td><span class="pill">Deprecated</span></td><td>Masih jalan sekarang, akan rosak dalam PHP masa depan</td><td>Fungsi lama PHP 7 dalam PHP 8.2 — kemas kini kod sebelum naik taraf PHP cPanel.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-cron-backup.js"></script>
+</body></html>

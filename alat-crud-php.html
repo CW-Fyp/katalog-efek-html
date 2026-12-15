@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penjana CRUD PHP 8.2 daripada Skema SQL — Katalog Web</title>
+<meta name="description" content="Tampal skema CREATE TABLE MySQL dan jana rangka kod PHP 8.2 selamat (senarai.php dan borang.php dengan PDO prepared statements, CSRF dan htmlspecialchars).">
+<meta property="og:type" content="website"><meta property="og:title" content="Penjana CRUD PHP 8.2 daripada Skema SQL — Katalog Web"><meta property="og:description" content="Tukar jadual SQL terus kepada rangka CRUD PHP 8.2 selamat untuk cPanel."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.cg-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin-top:18px;align-items:start}
+.cg-card{background:#fff;border:1px solid #e7e2db;border-radius:18px;padding:18px}
+.cg-card textarea{width:100%;min-height:260px;padding:12px;border:1px solid #d7e2e0;border-radius:10px;font-family:ui-monospace,monospace;font-size:13px;line-height:1.5}
+.cg-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.cg-btn{padding:8px 14px;border-radius:10px;border:1px solid #e7e2db;background:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.cg-btn.p{background:#0f766e;border-color:#0f766e;color:#fff}
+.cg-pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:12px;overflow:auto;font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.55;max-height:480px}
+@media (max-width:860px){.cg-grid{grid-template-columns:1fr}}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/alat-crud-php.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/alat-crud-php.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Katalog Web: belajar dan bina laman web"><meta name="twitter:title" content="Penjana CRUD PHP 8.2 daripada Skema SQL — Katalog Web"><meta name="twitter:description" content="Tampal skema CREATE TABLE MySQL dan jana rangka kod PHP 8.2 selamat (senarai.php dan borang.php dengan PDO prepared statements, CSRF dan htmlspecialchars)."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Penjana CRUD PHP 8.2 daripada Skema SQL — Katalog Web", "description": "Tampal skema CREATE TABLE MySQL dan jana rangka kod PHP 8.2 selamat (senarai.php dan borang.php dengan PDO prepared statements, CSRF dan htmlspecialchars).", "url": "https://cw-fyp.github.io/katalog-efek-html/alat-crud-php.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap">
+  <header class="pg-head">
+    <h1>Penjana Rangka CRUD PHP 8.2 daripada SQL ⚙️</h1>
+    <p>Tampal mana-mana arahan <code>CREATE TABLE</code> (termasuk fail dalam <code>templates/sql/</code>) untuk menjana kod <b>senarai.php</b> dan <b>borang.php</b> menggunakan PDO prepared statements, CSRF dan <code>htmlspecialchars</code>.</p>
+  </header>
+
+  <div class="cg-grid">
+    <section class="cg-card">
+      <h2 style="font-size:17px;margin-bottom:8px">1. Skema Jadual SQL</h2>
+      <div class="cg-bar" id="cgPresets">
+        <button type="button" class="cg-btn" data-p="produk">Contoh: Produk</button>
+        <button type="button" class="cg-btn" data-p="tempahan">Contoh: Tempahan</button>
+        <button type="button" class="cg-btn" data-p="pesakit">Contoh: Pesakit</button>
+      </div>
+      <textarea id="sqlIn" aria-label="Masukkan arahan CREATE TABLE SQL"></textarea>
+      <div class="cg-bar">
+        <button type="button" class="cg-btn p" id="genBtn">⚡ Jana Kod PHP 8.2</button>
+        <span id="parseInfo" style="font-size:13px;color:#0f766e;font-weight:700;align-self:center"></span>
+      </div>
+    </section>
+
+    <section class="cg-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <div class="cg-bar" style="margin:0" id="outTabs">
+          <button type="button" class="cg-btn p" data-o="list">senarai.php</button>
+          <button type="button" class="cg-btn" data-o="form">borang.php</button>
+        </div>
+        <button type="button" class="cg-btn" id="copyOut">📋 Salin Kod PHP</button>
+      </div>
+      <pre class="cg-pre"><code id="phpOut"></code></pre>
+    </section>
+  </div>
+  <footer>Katalog Web · Penjana CRUD PHP · Gunakan bersama <a href="php-kit/starter-php-kit.zip" download>Starter Kit PHP 8.2</a></footer>
+</div>
+<script src="js/site.js"></script>
+<script src="js/alat-crud-php.js"></script>
+</body>
+</html>

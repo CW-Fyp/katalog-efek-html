@@ -2634,7 +2634,7 @@
     '7. SEO & pemasaran': '7. SEO & marketing', 'Supaya pelanggan menjumpai anda.': 'So customers can find you.',
     '8. Perniagaan asas': '8. Business basics', 'Harga, margin dan titik pulang modal.': 'Pricing, margin and break-even.',
     '9. IoT & web': '9. IoT & web', 'Sensor, ESP32 dan kehadiran.': 'Sensors, ESP32 and attendance.',
-    '10. Guna templat': '10. Use templates', '118 templat siap pakai untuk bermula.': '106 ready-to-use templates to get started.',
+    '10. Guna templat': '10. Use templates', '144 templat siap pakai untuk bermula.': '144 ready-to-use templates to get started.',
     'Untuk guru, ibu bapa dan kanak-kanak': 'For teachers, parents and kids',
     'Butang di penjuru kanan bawah: tulisan lebih besar dan bunyi kecil bila jawapan betul.': 'Button at the bottom right: larger text and a small sound when an answer is right.',
     'Tulisan sangat besar untuk projektor. Tekan "Keluar mod kelas" di penjuru atas untuk kembali.': 'Very large text for projectors. Press "Exit class mode" at the top corner to go back.',

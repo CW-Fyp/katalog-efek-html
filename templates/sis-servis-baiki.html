@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "sis-servis-baiki" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-servis-baiki.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaikiPro — Sistem Kedai Baiki Gajet, Komputer &amp; Aircond</title>
+<style>
+:root{
+  --bg:#f1f5f9;--card:#ffffff;--ink:#0f172a;--mut:#475569;--line:#cbd5e1;
+  --top:#0f172a;--brand:#2563eb;--brand2:#1d4ed8;--soft:#dbeafe;
+  --ok:#15803d;--ok-bg:#dcfce7;--warn:#b45309;--warn-bg:#fef3c7;
+  --info:#0369a1;--info-bg:#e0f2fe;--bad:#b91c1c;--bad-bg:#fee2e2;
+  --r:14px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+.top{background:var(--top);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo i{font-style:normal;background:var(--brand);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px}
+.top-act{display:flex;gap:8px;flex-wrap:wrap}
+.wrap{max-width:1260px;margin:0 auto;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kpi small{color:var(--mut);font-size:12px;display:block}
+.kpi b{font-size:23px;display:block;margin-top:2px}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card h2{font-size:16.5px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.track-box{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px}
+.track-box h3{font-size:15px;margin-bottom:6px}
+.track-box p{font-size:12.5px;opacity:.88;margin-bottom:10px}
+.track-form{display:flex;gap:6px}
+.track-form input{flex:1;min-width:0;padding:8px 10px;border:0;border-radius:9px;color:var(--ink);background:#fff}
+.track-res{border:1px solid var(--line);border-radius:12px;padding:12px;background:#f8fafc;font-size:13.5px}
+.track-res .row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.track-res .row:last-child{border-bottom:0}
+.warranty-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:700;margin-top:8px}
+.w-ok{background:var(--ok-bg);color:var(--ok)}
+.w-wait{background:var(--info-bg);color:var(--info)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f8fafc}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.p:hover{background:var(--brand2)}
+.btn.sm{padding:5px 9px;font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar input,.bar select{padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;max-width:100%}
+.bar input{flex:1;min-width:160px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-terima{background:#e2e8f0;color:#334155}
+.b-diag{background:var(--warn-bg);color:var(--warn)}
+.b-baiki{background:var(--info-bg);color:var(--info)}
+.b-siap{background:var(--ok-bg);color:var(--ok)}
+.b-ambil{background:#ede9fe;color:#5b21b6}
+.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:480px;container-type:inline-size;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+thead{position:sticky;inset-block-start:0;z-index:2}
+th{background:#f8fafc;color:var(--mut);text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em}
+td,tbody th{padding:10px 11px;border-bottom:1px solid var(--line);background:#fff;font-weight:400;vertical-align:top}
+tbody th{position:sticky;inset-inline-start:0;font-weight:700;color:var(--ink);z-index:1}
+.acts{display:flex;gap:5px;flex-wrap:wrap}
+@container (width < 600px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:10px;margin:8px;overflow:hidden}
+  tbody th{position:sticky;inset-block-start:0;background:var(--soft);z-index:2}
+  table{--l2:"Pelanggan";--l3:"Peranti & Kerosakan";--l4:"Alat Ganti + Upah";--l5:"Jaminan 30 Hari";--l6:"Status";--l7:"Tindakan"}
+  td:nth-child(2)::before{content:var(--l2) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(3)::before{content:var(--l3) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(4)::before{content:var(--l4) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(5)::before{content:var(--l5) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(6)::before{content:var(--l6) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(7)::before{content:var(--l7) ": ";font-weight:700;color:var(--mut)}
+}
+dialog{margin:auto;border:0;border-radius:16px;padding:20px;max-width:560px;width:calc(100% - 24px);box-shadow:0 24px 60px rgba(15,23,42,.32);color:var(--ink)}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(15,23,42,.56);overflow:hidden;overscroll-behavior:contain}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fgrid label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.fgrid label.full{grid-column:1/-1}
+.fgrid input,.fgrid select,.fgrid textarea{padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);width:100%}
+.sum-line{background:var(--soft);color:#1e3a8a;padding:10px 12px;border-radius:10px;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.d-act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.sheet{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;margin-top:10px;font-size:13.5px}
+.sheet-h{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px;gap:10px}
+.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.sheet-tot{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;display:grid;gap:4px}
+.sheet-tot div{display:flex;justify-content:space-between}
+.sheet-tot .grand{font-size:16px;font-weight:800;border-top:1px dashed var(--line);padding-top:6px;margin-top:4px}
+@media (max-width:960px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.fgrid,.sheet-grid{grid-template-columns:1fr}}
+@media print{
+  body *{visibility:hidden}
+  #sheetDlg,#sheetDlg *{visibility:visible}
+  #sheetDlg{position:fixed;inset:0;width:100%;max-width:none;box-shadow:none;padding:0;margin:0}
+  #sheetDlg .no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><i>🔧</i><span>BaikiPro · Pengurusan Kedai Baiki &amp; Job Sheet</span></div>
+  <div class="top-act">
+    <button type="button" class="btn p" id="addBtn">+ Job Sheet Baharu</button>
+    <button type="button" class="btn" id="csvBtn">⬇️ Eksport CSV</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" aria-label="Ringkasan operasi bengkel">
+    <div class="kpi"><small>Kerja Aktif</small><b id="kAktif">0</b></div>
+    <div class="kpi"><small>Siap Untuk Diambil</small><b id="kSiap">0</b></div>
+    <div class="kpi"><small>Dalam Jaminan 30 Hari</small><b id="kJam">0</b></div>
+    <div class="kpi"><small>Jumlah Hasil (RM)</small><b id="kHasil">RM 0.00</b></div>
+  </section>
+
+  <div class="grid">
+    <aside class="card">
+      <h2>Semakan Status Pelanggan</h2>
+      <div class="track-box">
+        <h3>Semak Kod Job Sheet</h3>
+        <p>Masukkan kod seperti <strong>JB-1001</strong> atau nombor telefon pelanggan untuk semak kemajuan baiki &amp; jaminan 30 hari.</p>
+        <form class="track-form" id="trackForm">
+          <input id="trackInput" placeholder="cth: JB-1001" aria-label="Kod Job Sheet atau telefon">
+          <button type="submit" class="btn">Semak</button>
+        </form>
+      </div>
+      <div class="track-res" id="trackRes">
+        <p style="color:var(--mut)">Taip kod <strong>JB-1001</strong> hingga <strong>JB-1005</strong> untuk melihat status kerja baiki pelanggan secara langsung.</p>
+      </div>
+      <div style="margin-top:14px;font-size:12.5px;color:var(--mut)">
+        <strong>Polisi Jaminan BaikiPro:</strong> Semua kerja siap dilindungi jaminan 30 hari bagi kerosakan dan alat ganti yang sama.
+      </div>
+    </aside>
+
+    <section class="card">
+      <h2>Senarai Job Sheet Bengkel</h2>
+      <div class="bar">
+        <input type="search" id="qSearch" placeholder="Cari kod JB, nama pelanggan, peranti, kerosakan..." aria-label="Cari job sheet">
+        <select id="qKat" aria-label="Tapis kategori">
+          <option value="">Semua kategori</option>
+          <option value="Telefon">Telefon</option>
+          <option value="Komputer">Komputer</option>
+          <option value="Aircond">Aircond</option>
+          <option value="Gajet Lain">Gajet Lain</option>
+        </select>
+        <select id="qStat" aria-label="Tapis status">
+          <option value="">Semua status</option>
+          <option value="Diterima">Diterima</option>
+          <option value="Didiagnosis">Didiagnosis</option>
+          <option value="Dibaiki">Dibaiki</option>
+          <option value="Siap">Siap</option>
+          <option value="Diambil">Diambil</option>
+        </select>
+      </div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="jobCap">
+        <table>
+          <caption id="jobCap" style="text-align:left;padding:8px 11px;font-size:12px;color:var(--mut)">Rekod servis gajet, komputer &amp; penyaman udara (data contoh rekaan)</caption>
+          <thead>
+            <tr>
+              <th>Kod Job</th><th>Pelanggan</th><th>Peranti &amp; Kerosakan</th><th>Alat Ganti + Upah</th><th>Jaminan 30 Hari</th><th>Status</th><th>Tindakan</th>
+            </tr>
+          </thead>
+          <tbody id="jobBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="jobDlg" closedby="any" aria-labelledby="dlgTitle">
+  <h1 id="dlgTitle" style="font-size:19px">Tambah Job Sheet Baharu</h1>
+  <form id="jobForm">
+    <input type="hidden" name="id">
+    <div class="fgrid">
+      <label>Nama Pelanggan<input name="pelanggan" required placeholder="cth: Hafizuddin Rahman"></label>
+      <label>No. Telefon<input name="tel" required placeholder="cth: 012-9001122"></label>
+      <label>Kategori
+        <select name="kat">
+          <option value="Telefon">Telefon</option>
+          <option value="Komputer">Komputer</option>
+          <option value="Aircond">Aircond</option>
+          <option value="Gajet Lain">Gajet Lain</option>
+        </select>
+      </label>
+      <label>Model / Peranti<input name="peranti" required placeholder="cth: iPhone 13 / Daikin 1.5HP"></label>
+      <label class="full">Butiran Kerosakan &amp; Alat Ganti<textarea name="rosak" rows="2" required placeholder="cth: Skrin retak — tukar LCD OLED asal"></textarea></label>
+      <label>Kos Alat Ganti (RM)<input name="alat" type="number" step="0.50" min="0" value="0" required></label>
+      <label>Upah Baiki (RM)<input name="upah" type="number" step="0.50" min="0" value="50" required></label>
+      <label>Juruteknik<input name="tek" value="En. Syafiq"></label>
+      <label>Status Kerja
+        <select name="status">
+          <option value="Diterima">Diterima</option>
+          <option value="Didiagnosis">Didiagnosis</option>
+          <option value="Dibaiki">Dibaiki</option>
+          <option value="Siap">Siap</option>
+          <option value="Diambil">Diambil</option>
+        </select>
+      </label>
+    </div>
+    <div class="sum-line"><span>Anggaran Jumlah Keseluruhan</span><span id="formTotal">RM 50.00</span></div>
+    <div class="d-act">
+      <button type="button" class="btn" id="cancelJob">Batal</button>
+      <button type="submit" class="btn p">Simpan Job Sheet</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="sheetDlg" closedby="any" aria-labelledby="sheetTitle">
+  <h1 id="sheetTitle" class="no-print" style="font-size:18px">Pratonton Job Sheet &amp; Sijil Jaminan</h1>
+  <div id="sheetContent"></div>
+  <div class="d-act no-print">
+    <button type="button" class="btn" id="closeSheet">Tutup</button>
+    <button type="button" class="btn p" id="printSheet">🖨️ Cetak Job Sheet</button>
+  </div>
+</dialog>
+
+<script>
+const KEY = 'baikipro_v1';
+const FLOW = ['Diterima','Didiagnosis','Dibaiki','Siap','Diambil'];
+const todayISO = () => new Date().toISOString().slice(0,10);
+const addDays = (iso, d) => { const dt = new Date(iso + 'T00:00:00'); dt.setDate(dt.getDate() + d); return dt.toISOString().slice(0,10); };
+
+const SEED = [
+  {id:1, kod:'JB-1001', pelanggan:'Hafizuddin bin Rahman', tel:'012-9001122', kat:'Telefon', peranti:'Samsung Galaxy A54', rosak:'Skrin gelap selepas jatuh — ganti skrin AMOLED', alat:260, upah:60, tek:'En. Syafiq', status:'Siap', tarikh:addDays(todayISO(),-2), siap:todayISO()},
+  {id:2, kod:'JB-1002', pelanggan:'Nurul Aina Binti Kamal', tel:'019-8812340', kat:'Komputer', peranti:'Lenovo IdeaPad 5', rosak:'Bateri kembung & tambah SSD NVMe 512GB', alat:290, upah:80, tek:'En. Farid', status:'Dibaiki', tarikh:addDays(todayISO(),-1), siap:''},
+  {id:3, kod:'JB-1003', pelanggan:'Tan Boon Kiat', tel:'016-7745511', kat:'Aircond', peranti:'Daikin Inverter 1.5HP', rosak:'Tidak sejuk — servis kimia + tambah gas R32', alat:95, upah:150, tek:'En. Azri', status:'Diambil', tarikh:addDays(todayISO(),-10), siap:addDays(todayISO(),-9)},
+  {id:4, kod:'JB-1004', pelanggan:'Priya a/p Narayanan', tel:'011-23004419', kat:'Telefon', peranti:'iPhone 12 Pro', rosak:'Port pengecas longgar & tukar bateri baharu', alat:165, upah:55, tek:'En. Syafiq', status:'Didiagnosis', tarikh:todayISO(), siap:''},
+  {id:5, kod:'JB-1005', pelanggan:'Koperasi Pelajar Merbau', tel:'013-6620198', kat:'Komputer', peranti:'PC Pejabat Dell OptiPlex', rosak:'Tidak hidup — semakan bekalan kuasa (PSU)', alat:110, upah:50, tek:'En. Farid', status:'Diterima', tarikh:todayISO(), siap:''}
+];
+
+let rows = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || SEED; } catch { return SEED; } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm = n => 'RM ' + Number(n || 0).toFixed(2);
+const bCls = s => ({Diterima:'b-terima',Didiagnosis:'b-diag',Dibaiki:'b-baiki',Siap:'b-siap',Diambil:'b-ambil'}[s] || 'b-terima');
+
+function warrantyInfo(r){
+  if (!r.siap) return {active:false, text:'Bermula selepas siap'};
+  const exp = addDays(r.siap, 30);
+  const diff = Math.ceil((new Date(exp + 'T00:00:00') - new Date(todayISO() + 'T00:00:00')) / 86400000);
+  if (diff >= 0) return {active:true, text:`Sah hingga ${exp} (${diff} hari lagi)`};
+  return {active:false, text:`Tamat pada ${exp}`};
+}
+
+function render(){
+  const q = $('#qSearch').value.trim().toLowerCase();
+  const kat = $('#qKat').value;
+  const st = $('#qStat').value;
+
+  $('#kAktif').textContent = rows.filter(r => ['Diterima','Didiagnosis','Dibaiki'].includes(r.status)).length;
+  $('#kSiap').textContent = rows.filter(r => r.status === 'Siap').length;
+  $('#kJam').textContent = rows.filter(r => warrantyInfo(r).active).length;
+  const rev = rows.filter(r => ['Siap','Diambil'].includes(r.status)).reduce((a,r) => a + Number(r.alat) + Number(r.upah), 0);
+  $('#kHasil').textContent = rm(rev);
+
+  const list = rows.filter(r =>
+    (!kat || r.kat === kat) &&
+    (!st || r.status === st) &&
+    (!q || `${r.kod} ${r.pelanggan} ${r.tel} ${r.peranti} ${r.rosak} ${r.tek}`.toLowerCase().includes(q))
+  );
+
+  $('#jobBody').innerHTML = list.map(r => {
+    const tot = Number(r.alat) + Number(r.upah);
+    const w = warrantyInfo(r);
+    const idx = FLOW.indexOf(r.status);
+    const nextBtn = idx < FLOW.length - 1 ? `<button type="button" class="btn sm p" data-next="${r.id}">→ ${esc(FLOW[idx+1])}</button>` : '';
+    return `<tr>
+      <th>${esc(r.kod)}<div style="font-size:11px;color:var(--mut);font-weight:400">${esc(r.tarikh)}</div></th>
+      <td><strong>${esc(r.pelanggan)}</strong><div style="font-size:12px;color:var(--mut)">${esc(r.tel)}</div></td>
+      <td><strong>[${esc(r.kat)}] ${esc(r.peranti)}</strong><div style="font-size:12px;color:var(--mut)">${esc(r.rosak)}</div></td>
+      <td><div>Alat: ${rm(r.alat)}</div><div>Upah: ${rm(r.upah)}</div><strong>Jumlah: ${rm(tot)}</strong></td>
+      <td><span style="font-size:12px;color:${w.active ? 'var(--ok)' : 'var(--mut)'}">${esc(w.text)}</span></td>
+      <td><span class="badge ${bCls(r.status)}">${esc(r.status)}</span></td>
+      <td><div class="acts">${nextBtn}<button type="button" class="btn sm" data-edit="${r.id}">Edit</button><button type="button" class="btn sm" data-sheet="${r.id}">Cetak</button></div></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--mut)">Tiada rekod Job Sheet ditemui.</td></tr>';
+}
+
+function showTrack(q){
+  const term = q.trim().toLowerCase();
+  if (!term) return;
+  const r = rows.find(x => x.kod.toLowerCase() === term || x.tel.replace(/\D/g,'').includes(term.replace(/\D/g,'')) && term.replace(/\D/g,'').length >= 4);
+  if (!r) {
+    $('#trackRes').innerHTML = `<p style="color:var(--bad)"><strong>Tiada rekod ditemui</strong> untuk "${esc(q)}". Sila semak semula kod Job Sheet anda.</p>`;
+    return;
+  }
+  const w = warrantyInfo(r);
+  const tot = Number(r.alat) + Number(r.upah);
+  $('#trackRes').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong>${esc(r.kod)} · ${esc(r.peranti)}</strong>
+      <span class="badge ${bCls(r.status)}">${esc(r.status)}</span>
+    </div>
+    <div class="row"><span>Pelanggan</span><strong>${esc(r.pelanggan)}</strong></div>
+    <div class="row"><span>Kerosakan</span><span>${esc(r.rosak)}</span></div>
+    <div class="row"><span>Juruteknik</span><span>${esc(r.tek)}</span></div>
+    <div class="row"><span>Kos Alat + Upah</span><strong>${rm(tot)}</strong></div>
+    <div class="warranty-pill ${w.active ? 'w-ok' : 'w-wait'}">🛡️ Jaminan 30 Hari: ${esc(w.text)}</div>
+  `;
+}
+
+$('#trackForm').addEventListener('submit', e => {
+  e.preventDefault();
+  showTrack($('#trackInput').value);
+});
+
+const jobDlg = $('#jobDlg'), sheetDlg = $('#sheetDlg');
+const jobForm = $('#jobForm');
+
+function updateFormTotal(){
+  const tot = Number(jobForm.alat.value || 0) + Number(jobForm.upah.value || 0);
+  $('#formTotal').textContent = rm(tot);
+}
+jobForm.alat.addEventListener('input', updateFormTotal);
+jobForm.upah.addEventListener('input', updateFormTotal);
+
+$('#addBtn').addEventListener('click', () => {
+  jobForm.reset();
+  jobForm.id.value = '';
+  $('#dlgTitle').textContent = 'Tambah Job Sheet Baharu';
+  updateFormTotal();
+  jobDlg.showModal();
+});
+$('#cancelJob').addEventListener('click', () => jobDlg.close());
+$('#closeSheet').addEventListener('click', () => sheetDlg.close());
+$('#printSheet').addEventListener('click', () => window.print());
+
+[jobDlg, sheetDlg].forEach(d => d.addEventListener('close', () => { d.returnValue = ''; }));
+
+jobForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const fd = new FormData(jobForm);
+  const id = fd.get('id');
+  const st = fd.get('status');
+  const data = {
+    pelanggan: fd.get('pelanggan').trim(),
+    tel: fd.get('tel').trim(),
+    kat: fd.get('kat'),
+    peranti: fd.get('peranti').trim(),
+    rosak: fd.get('rosak').trim(),
+    alat: Number(fd.get('alat') || 0),
+    upah: Number(fd.get('upah') || 0),
+    tek: fd.get('tek').trim() || 'En. Syafiq',
+    status: st
+  };
+  if (id) {
+    const r = rows.find(x => x.id === +id);
+    if (r) {
+      Object.assign(r, data);
+      if ((st === 'Siap' || st === 'Diambil') && !r.siap) r.siap = todayISO();
+    }
+  } else {
+    const maxNum = rows.reduce((m, r) => Math.max(m, parseInt(r.kod.replace(/\D/g,''), 10) || 1000), 1000);
+    rows.unshift({
+      id: Date.now(),
+      kod: 'JB-' + (maxNum + 1),
+      ...data,
+      tarikh: todayISO(),
+      siap: (st === 'Siap' || st === 'Diambil') ? todayISO() : ''
+    });
+  }
+  save(); render(); jobDlg.close();
+});
+
+$('#jobBody').addEventListener('click', e => {
+  const nxt = e.target.closest('[data-next]');
+  if (nxt) {
+    const r = rows.find(x => x.id === +nxt.dataset.next);
+    if (r) {
+      const i = FLOW.indexOf(r.status);
+      if (i < FLOW.length - 1) {
+        r.status = FLOW[i + 1];
+        if ((r.status === 'Siap' || r.status === 'Diambil') && !r.siap) r.siap = todayISO();
+        save(); render();
+        if ($('#trackInput').value.trim().toLowerCase() === r.kod.toLowerCase()) showTrack(r.kod);
+      }
+    }
+    return;
+  }
+  const ed = e.target.closest('[data-edit]');
+  if (ed) {
+    const r = rows.find(x => x.id === +ed.dataset.edit);
+    if (!r) return;
+    $('#dlgTitle').textContent = 'Edit Job Sheet · ' + r.kod;
+    jobForm.id.value = r.id;
+    jobForm.pelanggan.value = r.pelanggan;
+    jobForm.tel.value = r.tel;
+    jobForm.kat.value = r.kat;
+    jobForm.peranti.value = r.peranti;
+    jobForm.rosak.value = r.rosak;
+    jobForm.alat.value = r.alat;
+    jobForm.upah.value = r.upah;
+    jobForm.tek.value = r.tek;
+    jobForm.status.value = r.status;
+    updateFormTotal();
+    jobDlg.showModal();
+    return;
+  }
+  const sh = e.target.closest('[data-sheet]');
+  if (sh) {
+    const r = rows.find(x => x.id === +sh.dataset.sheet);
+    if (!r) return;
+    const tot = Number(r.alat) + Number(r.upah);
+    const w = warrantyInfo(r);
+    $('#sheetContent').innerHTML = `
+      <div class="sheet">
+        <div class="sheet-h">
+          <div><strong style="font-size:17px">BaikiPro Servis Teknikal</strong><div style="font-size:12px;color:var(--mut)">No. 18 Jalan Teknologi, Seksyen 7, Shah Alam (Contoh)</div></div>
+          <div style="text-align:right"><strong>${esc(r.kod)}</strong><div style="font-size:12px;color:var(--mut)">Tarikh: ${esc(r.tarikh)}</div></div>
+        </div>
+        <div class="sheet-grid">
+          <div><small style="color:var(--mut)">Pelanggan</small><br><strong>${esc(r.pelanggan)}</strong><br>${esc(r.tel)}</div>
+          <div><small style="color:var(--mut)">Peranti (${esc(r.kat)})</small><br><strong>${esc(r.peranti)}</strong><br>Juruteknik: ${esc(r.tek)}</div>
+        </div>
+        <div style="margin-bottom:10px"><small style="color:var(--mut)">Butiran Kerosakan &amp; Kerja Baiki</small><p>${esc(r.rosak)}</p></div>
+        <div class="sheet-tot">
+          <div><span>Kos Alat Ganti</span><span>${rm(r.alat)}</span></div>
+          <div><span>Upah Baiki</span><span>${rm(r.upah)}</span></div>
+          <div class="grand"><span>JUMLAH BAYARAN</span><span>${rm(tot)}</span></div>
+        </div>
+        <div style="margin-top:12px;padding:10px;background:#f8fafc;border-radius:8px;font-size:12px">
+          <strong>Status:</strong> ${esc(r.status)} · <strong>Jaminan 30 Hari:</strong> ${esc(w.text)}
+        </div>
+      </div>`;
+    sheetDlg.showModal();
+  }
+});
+
+['#qSearch','#qKat','#qStat'].forEach(s => $(s).addEventListener(s === '#qSearch' ? 'input' : 'change', render));
+
+$('#csvBtn').addEventListener('click', () => {
+  const head = ['Kod','Tarikh','Pelanggan','Telefon','Kategori','Peranti','Kerosakan','Kos Alat Ganti','Upah','Jumlah','Status','Tarikh Siap'];
+  const lines = [head.join(','), ...rows.map(r => [r.kod,r.tarikh,r.pelanggan,r.tel,r.kat,r.peranti,r.rosak,r.alat,r.upah,Number(r.alat)+Number(r.upah),r.status,r.siap||''].map(v => `"${String(v).replace(/"/g,'""')}"`).join(','))];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], {type:'text/csv;charset=utf-8'}));
+  a.download = 'baikipro-jobsheet.csv';
+  a.click();
+});
+
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  [jobDlg, sheetDlg].forEach(d => {
+    let downOut = false;
+    d.addEventListener('pointerdown', e => { downOut = outside(e, d); });
+    d.addEventListener('pointerup', e => { if (downOut && outside(e, d)) d.close(); });
+  });
+}
+
+render();
+showTrack('JB-1001');
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>sis-servis-baiki.html</b> · satu fail (HTML + CSS + JS) · <b>25 KB</b> · <b>0</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Kad status jelas</li><li>Dialog job sheet</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Semakan status baiki guna kod JB-1001</li><li>Kira kos alat ganti + upah + jaminan 30 hari</li><li>Tambah/edit kerja (&lt;dialog&gt;) + CSV (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">transform</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">CSS variables</span><span class="">@media print</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/sis-servis-baiki.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="sis-servis-baiki">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

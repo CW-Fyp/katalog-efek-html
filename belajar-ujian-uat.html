@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengujian Sistem, UAT &amp; Serahan FYP/Klien — Katalog Web</title>
+<meta name="description" content="Pembina senarai kes ujian (Test Case) interaktif dengan kiraan peratus lulus, templat borang UAT dan senarai semak serahan sistem untuk FYP serta klien SME.">
+<meta property="og:type" content="website"><meta property="og:title" content="Pengujian Sistem, UAT &amp; Serahan FYP/Klien — Katalog Web"><meta property="og:description" content="Pembina senarai kes ujian (Test Case) interaktif dengan kiraan peratus lulus, templat borang UAT dan senarai semak serahan sistem untuk FYP serta klien SME."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.uat-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}
+.uat-st{background:#f4faf9;border:1.5px solid #cfe7e4;border-radius:12px;padding:10px;text-align:center}
+.uat-st b{display:block;font-size:20px;color:#0b5a54}
+.uat-st small{font-size:12px;color:#475569}
+.uat-bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.uat-bar span{display:block;height:100%;background:#0f766e;transition:width .25s}
+.uat-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.uat-inp{padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:13.5px inherit}
+.uat-btn{border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 8px;font:700 12px inherit;cursor:pointer;margin:2px}
+.uat-btn.st-lulus{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.uat-btn.st-gagal{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.uat-btn.st-belum{background:#f1f5f9;border-color:#94a3b8;color:#334155}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-ujian-uat.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-ujian-uat.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Pengujian Sistem, UAT &amp; Serahan FYP/Klien — Katalog Web"><meta name="twitter:description" content="Pembina senarai kes ujian (Test Case) interaktif dengan kiraan peratus lulus, templat borang UAT dan senarai semak serahan sistem untuk FYP serta klien SME."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Pengujian Sistem, UAT & Serahan FYP/Klien — Katalog Web", "description": "Pembina senarai kes ujian (Test Case) interaktif dengan kiraan peratus lulus, templat borang UAT dan senarai semak serahan sistem untuk FYP serta klien SME.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-ujian-uat.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Pengujian Sistem, UAT &amp; Serahan FYP/Klien ✅</h1><p>Elakkan sistem "rosak semasa viva" atau pertikaian skop dengan klien — bina kes ujian sistematik, jalankan UAT dan serahkan projek secara profesional.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Pembina Kes Ujian</a><a class="chip" href="#s-2">Jenis Pengujian</a><a class="chip" href="#s-3">Templat Borang UAT</a><a class="chip" href="#s-4">Senarai Semak Serahan</a><a class="chip" href="#s-5">Kuiz</a></div>
+
+  <section class="sec" id="s-1">
+    <h2><span class="n">1</span>Pembina Senarai Kes Ujian (Test Case) Interaktif</h2>
+    <p class="lead">Tandakan status <b>Lulus</b> atau <b>Gagal</b> bagi setiap kes ujian, tambah kes anda sendiri, dan salin jadual Markdown untuk dimasukkan terus ke Bab 5 laporan FYP atau dokumen klien. Data disimpan automatik dalam pelayar (<code>localStorage</code>).</p>
+    <div class="dm">
+      <div class="uat-stats" id="uatStats"></div>
+      <div class="uat-bar"><span id="uatProg" style="width:0%"></span></div>
+      <div class="tw"><table class="tb" id="uatTable"></table></div>
+      <h4 style="margin-top:14px">Tambah Kes Ujian Baharu</h4>
+      <form id="uatForm" class="uat-form">
+        <input class="uat-inp" id="uMod" placeholder="Modul (cth: Bayaran)" required>
+        <input class="uat-inp" id="uStep" placeholder="Langkah ujian" required>
+        <input class="uat-inp" id="uExp" placeholder="Jangkaan hasil" required>
+        <button type="submit" class="btn">+ Tambah Kes</button>
+      </form>
+      <div class="chips">
+        <button type="button" id="uatCopyMd" class="on">📋 Salin Jadual Markdown (Laporan FYP)</button>
+        <button type="button" id="uatReset">↺ Tetapkan Semula Contoh</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-2">
+    <h2><span class="n">2</span>4 Peringkat Pengujian &amp; Kes Negatif</h2>
+    <p class="lead">Ramai pelajar hanya menguji "laluan gembira" (<i>happy path</i>). Penguji sebenar akan cuba memecahkan borang dengan input kosong, teks panjang, dan akses tanpa izin.</p>
+    <div class="g2">
+      <div class="dm"><h4>1. Unit Testing</h4><p>Menguji satu fungsi terpencil (cth: fungsi kira diskaun atau sahkan format no. telefon Malaysia).</p></div>
+      <div class="dm"><h4>2. Integration Testing</h4><p>Menguji gabungan komponen: borang PHP → PDO → jadual MySQL → penghantaran e-mel/Telegram.</p></div>
+      <div class="dm"><h4>3. Functional / Kes Negatif</h4><p>Uji kedua-dua keadaan: <b>Positif</b> (kata laluan betul → masuk) &amp; <b>Negatif</b> (kata laluan salah → ditolak, medan kosong → mesej ralat jelas).</p></div>
+      <div class="dm"><h4>4. UAT (User Acceptance Test)</h4><p>Pengguna akhir sebenar (klien/staf/penyelia) mencuba sendiri semua modul mengikut keperluan awal sebelum menandatangani pengesahan terima.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-3">
+    <h2><span class="n">3</span>Templat Borang Pengesahan UAT (Sign-Off)</h2>
+    <p class="lead">Gunakan struktur ini untuk laporan FYP atau serahan klien SME supaya skop "siap" adalah jelas dan bertulis:</p>
+    <pre class="cd">BORANG PENGESAHAN UJIAN PENERIMAAN PENGGUNA (UAT)
+=================================================
+Nama Projek   : Sistem Tempahan Bilik &amp; Laporan
+Versi / URL   : v1.0 (https://demo.syarikat.my)
+Tarikh Ujian  : 15 Disember 2026
+Penguji       : [Nama Klien / Penyelia]
+
+RINGKASAN KECACATAN (DEFECT SEVERITY):
+- Kritikal (Blocker) : 0  [Wajib 0 sebelum Go-Live]
+- Sederhana (Major)  : 0  [Fungsi masih jalan, ada alternatif]
+- Kecil (Minor/UI)   : 2  [Ejaan / jarak butang di skrin kecil]
+
+KEPUTUSAN:  [x] DITERIMA   [ ] DITERIMA BERSYARAT   [ ] DITOLAK
+Tandatangan Penguji: ________________   Tarikh: ___________</pre>
+  </section>
+
+  <section class="sec" id="s-4">
+    <h2><span class="n">4</span>Senarai Semak Serahan Projek (Handover)</h2>
+    <p class="lead">Jangan serahkan projek tanpa memastikan 7 perkara ini selesai:</p>
+    <div class="tip">
+      1. <b>Matikan mod debug:</b> Tetapkan <code>display_errors = Off</code> dan padam fail ujian seperti <code>phpinfo.php</code> atau <code>test.php</code>.<br>
+      2. <b>Tukar kata laluan demo:</b> Pastikan akaun <code>admin / 123456</code> ditukar kepada kata laluan kukuh.<br>
+      3. <b>Sertakan skema SQL bersih:</b> Fail <code>install.sql</code> yang sudah diuji import ke pangkalan data kosong.<br>
+      4. <b>Dokumen <code>README.md</code>:</b> Versi PHP (8.2+), langkah pasang cPanel, dan fail konfigurasi (<code>config.sample.php</code>).<br>
+      5. <b>Uji pada telefon sebenar (390px):</b> Pastikan jadual boleh skrol melintang dan butang mudah ditekan.<br>
+      6. <b>HTTPS aktif:</b> Sijil SSL AutoSSL/Let's Encrypt hidup tanpa amaran <i>Mixed Content</i>.<br>
+      7. <b>Backup pertama:</b> Simpan salinan penuh fail + SQL sebelum serahan rasmi.
+    </div>
+  </section>
+
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-ujian-uat.js"></script>
+</body></html>

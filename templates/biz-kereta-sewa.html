@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "biz-kereta-sewa" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/biz-kereta-sewa.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanduMY — Kereta Sewa &amp; Pemandu Lembah Klang &amp; KLIA</title>
+<style>
+:root{
+  --bg:#f8fafc;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:#e2e8f0;
+  --navy:#0f172a;
+  --navy-2:#1e293b;
+  --accent:#ea580c;
+  --accent-dark:#c2410c;
+  --accent-soft:#fff7ed;
+  --ok:#059669;
+  --ok-soft:#ecfdf5;
+  --radius:16px;
+  --shadow:0 12px 32px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  overflow-x:clip;
+}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+
+/* Nav */
+.nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;min-height:66px;padding:8px 0;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;font-weight:900;font-size:19px;letter-spacing:-.02em;
+}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--navy),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:18px;font-weight:900;
+}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;list-style:none;font-size:14px;font-weight:600;color:var(--muted)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--accent)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;
+  cursor:pointer;text-decoration:none;transition:transform .16s ease,background .16s ease,border-color .16s ease;
+}
+.btn:hover{border-color:#cbd5e1;transform:translateY(-1px)}
+.btn-p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-p:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn-wa{background:#16a34a;border-color:#16a34a;color:#fff}
+.btn-wa:hover{background:#15803d;border-color:#15803d}
+.btn-sm{padding:8px 14px;font-size:13px}
+
+/* Hero */
+.hero{
+  background:radial-gradient(circle at 85% 15%,rgba(234,88,12,.16),transparent 42%),linear-gradient(160deg,#0f172a 0%,#1e293b 65%,#0f172a 100%);
+  color:#f8fafc;
+  padding:52px 0 48px;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 13px;border-radius:999px;
+  background:rgba(234,88,12,.18);border:1px solid rgba(251,146,60,.45);
+  color:#fdba74;font-size:12.5px;font-weight:700;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.03em;
+  margin:14px 0 14px;
+}
+.hero p{color:#cbd5e1;font-size:16px;max-width:56ch;margin-bottom:22px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.hero-actions .btn:not(.btn-p){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:480px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:20px;color:#fff}
+.stat small{font-size:12px;color:#94a3b8}
+
+.hero-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:22px;padding:22px;
+  display:grid;gap:14px;
+}
+.hero-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero-card h2{font-size:18px;color:#fff}
+.badge-live{
+  font-size:12px;font-weight:700;color:#86efac;
+  background:rgba(22,163,74,.2);border:1px solid rgba(74,222,128,.35);
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+}
+.perk-list{list-style:none;display:grid;gap:10px;font-size:14px;color:#e2e8f0}
+.perk-list li{display:flex;gap:10px;align-items:flex-start}
+.perk-list i{
+  width:22px;height:22px;border-radius:50%;flex:none;
+  background:rgba(234,88,12,.25);color:#fb923c;
+  display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;
+}
+.promo-strip{
+  background:linear-gradient(90deg,rgba(234,88,12,.22),rgba(234,88,12,.08));
+  border:1px dashed rgba(251,146,60,.5);
+  border-radius:12px;padding:12px 14px;font-size:13.5px;color:#ffedd5;
+}
+
+/* Sections */
+section{padding:52px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(24px,3.6vw,34px);letter-spacing:-.025em}
+.sec-head p{color:var(--muted);max-width:56ch;font-size:15px}
+
+/* Filter bar */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{
+  padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--muted);font-weight:700;font-size:13.5px;cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Fleet grid */
+.fleet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.car{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:20px;
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.car:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cbd5e1}
+.car.selected{border-color:var(--accent);box-shadow:0 14px 32px rgba(234,88,12,.14)}
+.car-art{
+  background:linear-gradient(135deg,#f1f5f9,#e2e8f0);
+  padding:18px 18px 12px;position:relative;min-height:132px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.car-badges{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.car-type{
+  font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+  background:#fff;color:var(--navy);padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+}
+.car-pop{
+  font-size:11.5px;font-weight:800;background:var(--accent);color:#fff;
+  padding:4px 10px;border-radius:999px;
+}
+.car-svg{width:100%;height:74px;display:block;margin-top:6px}
+.car-body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.car-title{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.car-title h3{font-size:18px;line-height:1.2}
+.car-title small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;margin-top:2px}
+.price{text-align:right;white-space:nowrap}
+.price b{font-size:21px;color:var(--accent);font-weight:900}
+.price span{display:block;font-size:11.5px;color:var(--muted)}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.spec{
+  background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+  padding:7px 8px;text-align:center;font-size:12px;color:var(--muted);font-weight:600;
+}
+.car-foot{display:flex;gap:8px;margin-top:auto}
+.car-foot .btn{flex:1}
+
+/* Calculator */
+.calc-box{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:24px;
+  padding:24px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start;
+}
+.form-grid{display:grid;gap:16px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px}
+.field label,.field legend{font-size:13px;font-weight:800;color:var(--navy)}
+.field input,.field select{
+  width:100%;min-width:0;padding:11px 12px;border-radius:12px;
+  border:1.5px solid var(--line);background:#fff;font-size:14.5px;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+.field input[type="range"]{padding:0;border:0;accent-color:var(--accent)}
+.range-top{display:flex;justify-content:space-between;align-items:center}
+.range-val{font-weight:900;color:var(--accent);font-size:15px}
+.radio-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-card{
+  display:flex;align-items:flex-start;gap:10px;padding:12px;
+  border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:13.5px;
+}
+.opt-card input{margin-top:3px;accent-color:var(--accent)}
+.opt-card:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt-card small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+
+.summary{
+  background:var(--navy);color:#f8fafc;border-radius:20px;padding:22px;
+  display:grid;gap:14px;position:sticky;top:84px;
+}
+.summary h3{font-size:19px}
+.sum-car{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.sum-car b{display:block;font-size:15px}
+.sum-car small{color:#94a3b8;font-size:12.5px}
+.sum-lines{display:grid;gap:9px;font-size:14px}
+.sum-line{display:flex;justify-content:space-between;gap:12px;color:#cbd5e1}
+.sum-line.disc{color:#4ade80;font-weight:700}
+.sum-total{
+  border-top:1px solid rgba(255,255,255,.16);padding-top:14px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+}
+.sum-total span{font-size:14px;color:#cbd5e1;font-weight:700}
+.sum-total strong{font-size:28px;color:#fdba74;letter-spacing:-.02em}
+.sum-note{font-size:12.5px;color:#94a3b8;line-height:1.5}
+
+/* Steps & Locations */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step-num{
+  width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);
+  font-weight:900;display:grid;place-items:center;margin-bottom:12px;
+}
+.step-card h3{font-size:16.5px;margin-bottom:6px}
+.step-card p{font-size:14px;color:var(--muted)}
+
+footer{
+  background:var(--navy);color:#94a3b8;padding:30px 0;font-size:13.5px;margin-top:20px;
+}
+.foot-in{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+
+/* Native Dialog */
+dialog{
+  margin:auto;padding:0;border:0;border-radius:20px;
+  width:min(540px,calc(100vw - 28px));max-height:calc(100dvh - 32px);
+  background:var(--surface);color:var(--ink);box-shadow:0 24px 64px rgba(15,23,42,.35);
+  overflow:auto;
+}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(15,23,42,.58);backdrop-filter:blur(3px);overflow:hidden}
+.dlg-head{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);
+}
+.dlg-body{padding:20px;display:grid;gap:14px}
+.dlg-close{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;cursor:pointer;font-size:18px;line-height:1;
+}
+.dlg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg-kv{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dlg-kv small{display:block;font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.dlg-kv b{font-size:14.5px}
+
+#toast{
+  position:fixed;left:50%;bottom:20px;transform:translate(-50%,110px);
+  background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;
+  font-size:14px;font-weight:700;z-index:50;transition:transform .28s ease;
+  max-width:calc(100vw - 28px);text-align:center;
+}
+#toast.on{transform:translate(-50%,0)}
+
+@media (max-width:940px){
+  .hero-grid,.calc-box{grid-template-columns:1fr}
+  .fleet{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .summary{position:static}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .fleet,.steps,.row-2,.radio-row,.dlg-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .calc-box{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Navigasi utama">
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      Pandu<span>MY</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#katalog">Katalog Kereta</a></li>
+      <li><a href="#kalkulator">Kalkulator Sewa</a></li>
+      <li><a href="#cara">Cara Tempah</a></li>
+    </ul>
+    <a class="btn btn-p btn-sm" href="#kalkulator">Kira &amp; Tempah</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">KLIA · KLIA2 · Subang · Lembah Klang</span>
+      <h1>Kereta sewa bersih, pantas &amp; telus tanpa caj tersembunyi.</h1>
+      <p>Pilih daripada Perodua Axia jimat minyak hingga Toyota Vellfire eksekutif. Diskaun automatik 10% untuk sewaan 7 hari ke atas, sedia pandu sendiri atau bersama pemandu berlesen.</p>
+      <div class="hero-actions">
+        <a class="btn btn-p" href="#kalkulator">Kira Kadar Sekarang</a>
+        <a class="btn" href="#katalog">Lihat 6 Model</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4.9★</b><small>620+ ulasan</small></div>
+        <div class="stat"><b>24/7</b><small>Serahan KLIA</small></div>
+        <div class="stat"><b>10%</b><small>Diskaun ≥7 hari</small></div>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Kelebihan servis">
+      <div class="hero-card-top">
+        <h2>Jaminan PanduMY</h2>
+        <span class="badge-live">Sedia hari ini</span>
+      </div>
+      <ul class="perk-list">
+        <li><i aria-hidden="true">✓</i><span>Semua kereta diservis berkala, kabin disanitasi &amp; penghawa dingin sejuk.</span></li>
+        <li><i aria-hidden="true">✓</i><span>Pilihan serahan terus di Balai Ketibaan KLIA / KLIA2 atau Lapangan Terbang Subang.</span></li>
+        <li><i aria-hidden="true">✓</i><span>Perlindungan insurans asas &amp; bantuan kerosakan jalan raya 24 jam di Semenanjung.</span></li>
+        <li><i aria-hidden="true">✓</i><span>Tiada bayaran kad kredit diperlukan — sahkan tempahan terus melalui WhatsApp.</span></li>
+      </ul>
+      <div class="promo-strip">
+        <strong>Tip Jimat:</strong> Tempah <strong>7 hari atau lebih</strong> dalam kalkulator di bawah untuk potongan automatik <strong>10% Diskaun Mingguan</strong>.
+      </div>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section id="katalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Katalog Kenderaan</h2>
+          <p>Klik mana-mana kereta untuk muatkan terus ke dalam kalkulator sewa atau semak spesifikasi lengkap.</p>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Tapis jenis kenderaan" id="filterBar">
+        <button type="button" class="chip" data-cat="Semua" aria-pressed="true">Semua (6)</button>
+        <button type="button" class="chip" data-cat="Kompak" aria-pressed="false">Kompak</button>
+        <button type="button" class="chip" data-cat="Sedan" aria-pressed="false">Sedan</button>
+        <button type="button" class="chip" data-cat="MPV" aria-pressed="false">MPV</button>
+        <button type="button" class="chip" data-cat="SUV" aria-pressed="false">SUV</button>
+        <button type="button" class="chip" data-cat="Mewah" aria-pressed="false">Mewah</button>
+      </div>
+
+      <div class="fleet" id="fleetGrid"></div>
+    </div>
+  </section>
+
+  <section id="kalkulator" style="background:#f1f5f9;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Kalkulator Kadar Sewa &amp; Tempahan WhatsApp</h2>
+          <p>Kira jumlah sebenar termasuk diskaun mingguan 10%, pilihan pemandu dan penghantaran lapangan terbang.</p>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <form class="form-grid" id="calcForm" onsubmit="return false">
+          <div class="row-2">
+            <div class="field">
+              <label for="carSelect">Pilih Kenderaan</label>
+              <select id="carSelect"></select>
+            </div>
+            <div class="field">
+              <label for="pickupDate">Tarikh Ambil</label>
+              <input type="date" id="pickupDate">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="range-top">
+              <label for="daysRange">Tempoh Sewaan</label>
+              <span class="range-val" id="daysLabel">3 hari</span>
+            </div>
+            <input type="range" id="daysRange" min="1" max="30" value="3">
+            <small style="color:var(--muted);font-size:12.5px">Sewa 7 hari ke atas layak menerima <strong>diskaun mingguan 10%</strong> secara automatik.</small>
+          </div>
+
+          <div class="field">
+            <span style="font-size:13px;font-weight:800;color:var(--navy)">Mod Perkhidmatan</span>
+            <div class="radio-row">
+              <label class="opt-card">
+                <input type="radio" name="driveMode" value="self" checked>
+                <span><strong>Pandu Sendiri</strong><small>RM0 tambahan · Had jarak bebas</small></span>
+              </label>
+              <label class="opt-card">
+                <input type="radio" name="driveMode" value="chauffeur">
+                <span><strong>Dengan Pemandu</strong><small>+RM180 / hari (10 jam, minyak tidak termasuk)</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="airportSelect">Lokasi Ambil / Lapangan Terbang</label>
+              <select id="airportSelect">
+                <option value="0" data-label="Ambil di Pejabat Shah Alam">Pejabat Shah Alam (Percuma)</option>
+                <option value="60" data-label="KLIA / KLIA2 (Balai Ketibaan)">KLIA / KLIA2 (+RM60)</option>
+                <option value="40" data-label="Lapangan Terbang Subang (SZB)">Lapangan Terbang Subang (+RM40)</option>
+                <option value="35" data-label="Penghantaran Lembah Klang / Hotel KL">Penghantaran Lembah Klang (+RM35)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="customerName">Nama Anda (pilihan)</label>
+              <input type="text" id="customerName" placeholder="Contoh: Amirul Hakim">
+            </div>
+          </div>
+
+          <div class="field">
+            <span style="font-size:13px;font-weight:800;color:var(--navy)">Pilihan Tambahan</span>
+            <div class="radio-row">
+              <label class="opt-card">
+                <input type="checkbox" id="optChildSeat" value="25">
+                <span><strong>Kerusi Keselamatan Kanak-kanak</strong><small>+RM25 sekali sewa</small></span>
+              </label>
+              <label class="opt-card">
+                <input type="checkbox" id="optCDW" value="20">
+                <span><strong>Perlindungan Penuh (CDW)</strong><small>+RM20 / hari · Kurang risiko ekses</small></span>
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <aside class="summary" aria-live="polite">
+          <h3>Ringkasan Anggaran</h3>
+          <div class="sum-car">
+            <div>
+              <b id="sumCarName">Perodua Bezza 1.3 AV</b>
+              <small id="sumCarMeta">Sedan · 5 Tempat Duduk · Automatik</small>
+            </div>
+            <span class="badge-live" id="sumDaysTag">3 hari</span>
+          </div>
+
+          <div class="sum-lines" id="sumLines"></div>
+
+          <div class="sum-total">
+            <span>Anggaran Jumlah</span>
+            <strong id="sumGrand">RM 420</strong>
+          </div>
+
+          <p class="sum-note" id="sumDeposit">Deposit keselamatan boleh pulang: RM200 (dibayar semasa serahan kunci).</p>
+
+          <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">
+            Tempah Terus ke WhatsApp
+          </a>
+          <button type="button" class="btn" id="copyQuoteBtn" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff">
+            Salin Ringkasan Tempahan
+          </button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>3 Langkah Mudah Sewa Kereta</h2>
+          <p>Dokumen ringkas: MyKad / Pasport dan Lesen Memandu sah sahaja diperlukan semasa serahan kunci.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Pilih Kereta &amp; Kira Harga</h3>
+          <p>Tapis ikut kategori penumpang dan semak anggaran lengkap termasuk penghantaran KLIA atau pemandu.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Hantar ke WhatsApp</h3>
+          <p>Tekan butang WhatsApp untuk semak ketersediaan tarikh serta kunci slot tempahan dalam 10 minit.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Ambil Kunci &amp; Pandu</h3>
+          <p>Semakan keadaan kenderaan dilakukan bersama sebelum serahan. Deposit dipulangkan dalam 24 jam selepas pulangan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><strong>PanduMY Mobility Sdn Bhd</strong> · No. 18 Jalan Kristal, Seksyen 7, 40000 Shah Alam, Selangor</div>
+    <div>Contoh data rekaan · WhatsApp demo: +60 12-000 0101</div>
+  </div>
+</footer>
+
+<dialog id="specDialog" closedby="any" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <div>
+      <h3 id="dlgTitle" style="font-size:18px">Butiran Kenderaan</h3>
+      <small id="dlgSub" style="color:var(--muted)"></small>
+    </div>
+    <button type="button" class="dlg-close" id="dlgClose" aria-label="Tutup">&times;</button>
+  </div>
+  <div class="dlg-body">
+    <div class="dlg-grid" id="dlgSpecs"></div>
+    <p id="dlgDesc" style="font-size:14.5px;color:var(--muted)"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn btn-p" id="dlgPickBtn" style="flex:1">Pilih Kereta Ini di Kalkulator</button>
+      <button type="button" class="btn" id="dlgCancelBtn">Tutup</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const WA_NUMBER = '60120000101';
+  const CARS = [
+    {
+      id:'axia', name:'Perodua Axia 1.0 SE', cat:'Kompak', rate:110, deposit:150,
+      seats:'5 orang', trans:'Auto (D-CVT)', fuel:'Petrol ~25 km/L', luggage:'2 beg kabin',
+      color:'#ef4444', pop:'Jimat Minyak',
+      desc:'Sesuai untuk perjalanan bandar, urusan kerja harian dan pelajar. Mudah parkir dan sangat menjimatkan bahan api.'
+    },
+    {
+      id:'bezza', name:'Perodua Bezza 1.3 AV', cat:'Sedan', rate:140, deposit:200,
+      seats:'5 orang', trans:'Auto', fuel:'Petrol ~22 km/L', luggage:'3 beg besar',
+      color:'#2563eb', pop:'Paling Laris',
+      desc:'Sedan pilihan ramai dengan ruang but 508L yang luas untuk perjalanan KLIA, balik kampung dan tugasan luar bandar.'
+    },
+    {
+      id:'city', name:'Honda City 1.5 V', cat:'Sedan', rate:210, deposit:300,
+      seats:'5 orang', trans:'CVT + Honda Sensing', fuel:'Petrol ~18 km/L', luggage:'3 beg besar',
+      color:'#475569', pop:'',
+      desc:'Pemanduan lancar dan senyap untuk lawatan korporat atau perjalanan lebuh raya jarak jauh bersama keluarga.'
+    },
+    {
+      id:'alza', name:'Perodua Alza 1.5 AV', cat:'MPV', rate:240, deposit:300,
+      seats:'7 orang', trans:'D-CVT', fuel:'Petrol ~20 km/L', luggage:'3 beg sederhana',
+      color:'#0d9488', pop:'Keluarga',
+      desc:'MPV 7 tempat duduk generasi baharu lengkap dengan corong aircond belakang, Apple CarPlay dan kamera 360 darjah.'
+    },
+    {
+      id:'x70', name:'Proton X70 1.5 TGDi', cat:'SUV', rate:290, deposit:350,
+      seats:'5 orang', trans:'7-Speed DCT', fuel:'Petrol Turbo', luggage:'4 beg besar',
+      color:'#1e293b', pop:'',
+      desc:'SUV bergaya dengan kabin kulit selesa dan kuasa turbo untuk perjalanan Genting, Cameron Highlands atau mesyuarat VIP.'
+    },
+    {
+      id:'vellfire', name:'Toyota Vellfire 2.5 ZG', cat:'Mewah', rate:650, deposit:500,
+      seats:'7 orang (Pilot)', trans:'Auto CVT', fuel:'Petrol', luggage:'4 beg besar',
+      color:'#0f172a', pop:'VIP / Korporat',
+      desc:'MPV mewah dengan tempat duduk kapten kulit, pintu gelangsar kuasa penuh — ideal untuk tetamu VIP, majlis kahwin dan jemputan KLIA.'
+    }
+  ];
+
+  let activeCat = 'Semua';
+  let selectedCarId = 'bezza';
+  let modalCarId = null;
+
+  const $ = (id) => document.getElementById(id);
+  const fleetGrid = $('fleetGrid');
+  const carSelect = $('carSelect');
+  const daysRange = $('daysRange');
+  const pickupDate = $('pickupDate');
+  const airportSelect = $('airportSelect');
+  const customerName = $('customerName');
+  const optChildSeat = $('optChildSeat');
+  const optCDW = $('optCDW');
+  const dialog = $('specDialog');
+
+  function carSvg(color, isTall){
+    if(isTall){
+      return `<svg class="car-svg" viewBox="0 0 240 80" fill="none" aria-hidden="true">
+        <ellipse cx="120" cy="70" rx="92" ry="6" fill="rgba(15,23,42,.12)"/>
+        <path d="M26 56 L30 24 C32 16 40 12 52 12 L176 12 C190 12 200 22 208 36 L216 42 C220 45 222 50 220 56 Z" fill="${color}"/>
+        <path d="M44 20 L102 20 L102 36 L40 36 Z" fill="#e2e8f0" opacity=".9"/>
+        <path d="M110 20 L166 20 C176 20 184 26 190 36 L110 36 Z" fill="#e2e8f0" opacity=".9"/>
+        <circle cx="64" cy="58" r="13" fill="#0f172a"/><circle cx="64" cy="58" r="6" fill="#cbd5e1"/>
+        <circle cx="178" cy="58" r="13" fill="#0f172a"/><circle cx="178" cy="58" r="6" fill="#cbd5e1"/>
+        <rect x="206" y="42" width="11" height="5" rx="2" fill="#fde047"/>
+      </svg>`;
+    }
+    return `<svg class="car-svg" viewBox="0 0 240 80" fill="none" aria-hidden="true">
+      <ellipse cx="120" cy="70" rx="92" ry="6" fill="rgba(15,23,42,.12)"/>
+      <path d="M24 56 L28 40 L54 22 C62 16 74 14 92 14 L144 14 C160 14 172 22 184 36 L212 42 C218 44 222 49 220 56 Z" fill="${color}"/>
+      <path d="M62 24 C68 20 78 19 92 19 L112 19 L112 36 L48 36 Z" fill="#e2e8f0" opacity=".9"/>
+      <path d="M120 19 L144 19 C155 19 164 25 174 36 L120 36 Z" fill="#e2e8f0" opacity=".9"/>
+      <circle cx="64" cy="58" r="13" fill="#0f172a"/><circle cx="64" cy="58" r="6" fill="#cbd5e1"/>
+      <circle cx="178" cy="58" r="13" fill="#0f172a"/><circle cx="178" cy="58" r="6" fill="#cbd5e1"/>
+      <rect x="206" y="43" width="11" height="5" rx="2" fill="#fde047"/>
+    </svg>`;
+  }
+
+  function formatRM(n){
+    return 'RM ' + Math.round(n).toLocaleString('en-MY');
+  }
+
+  function toast(msg){
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('on'), 2200);
+  }
+
+  function populateSelect(){
+    carSelect.innerHTML = CARS.map(c =>
+      `<option value="${c.id}">${c.name} — RM${c.rate}/hari</option>`
+    ).join('');
+    carSelect.value = selectedCarId;
+  }
+
+  function renderFleet(){
+    const list = activeCat === 'Semua' ? CARS : CARS.filter(c => c.cat === activeCat);
+    fleetGrid.innerHTML = list.map(c => {
+      const isTall = c.cat === 'MPV' || c.cat === 'Mewah' || c.cat === 'SUV';
+      const isSel = c.id === selectedCarId;
+      return `
+        <article class="car ${isSel ? 'selected' : ''}">
+          <div class="car-art">
+            <div class="car-badges">
+              <span class="car-type">${c.cat}</span>
+              ${c.pop ? `<span class="car-pop">${c.pop}</span>` : ''}
+            </div>
+            ${carSvg(c.color, isTall)}
+          </div>
+          <div class="car-body">
+            <div class="car-title">
+              <div>
+                <h3>${c.name}</h3>
+                <small>${c.trans}</small>
+              </div>
+              <div class="price">
+                <b>RM${c.rate}</b>
+                <span>/ hari</span>
+              </div>
+            </div>
+            <div class="specs">
+              <div class="spec">${c.seats}</div>
+              <div class="spec">${c.luggage}</div>
+              <div class="spec">Dep. RM${c.deposit}</div>
+            </div>
+            <div class="car-foot">
+              <button type="button" class="btn btn-sm" data-detail="${c.id}">Butiran</button>
+              <button type="button" class="btn btn-p btn-sm" data-pick="${c.id}">${isSel ? 'Dipilih ✓' : 'Pilih &amp; Kira'}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function buildSummary(){
+    const car = CARS.find(c => c.id === selectedCarId) || CARS[0];
+    const days = Number(daysRange.value);
+    const mode = document.querySelector('input[name="driveMode"]:checked').value;
+    const airportCost = Number(airportSelect.value);
+    const airportLabel = airportSelect.options[airportSelect.selectedIndex].dataset.label;
+    const childSeatCost = optChildSeat.checked ? Number(optChildSeat.value) : 0;
+    const cdwCost = optCDW.checked ? Number(optCDW.value) * days : 0;
+    const chauffeurCost = mode === 'chauffeur' ? 180 * days : 0;
+
+    const baseCost = car.rate * days;
+    const weeklyDiscount = days >= 7 ? Math.round(baseCost * 0.10) : 0;
+    const grandTotal = baseCost - weeklyDiscount + chauffeurCost + airportCost + childSeatCost + cdwCost;
+
+    $('daysLabel').textContent = days + ' hari' + (days >= 7 ? ' (Diskaun 10%)' : '');
+    $('sumCarName').textContent = car.name;
+    $('sumCarMeta').textContent = `${car.cat} · ${car.seats} · ${mode === 'chauffeur' ? 'Dengan Pemandu' : 'Pandu Sendiri'}`;
+    $('sumDaysTag').textContent = days + ' hari';
+
+    const lines = [
+      { label:`Sewa asas (${days} hari × RM${car.rate})`, val:formatRM(baseCost) }
+    ];
+    if(weeklyDiscount > 0){
+      lines.push({ label:'Diskaun mingguan (10% ≥7 hari)', val:'-' + formatRM(weeklyDiscount), disc:true });
+    }
+    if(chauffeurCost > 0){
+      lines.push({ label:`Pemandu berlesen (${days} hari × RM180)`, val:formatRM(chauffeurCost) });
+    }
+    if(airportCost > 0){
+      lines.push({ label:airportLabel, val:formatRM(airportCost) });
+    }
+    if(childSeatCost > 0){
+      lines.push({ label:'Kerusi kanak-kanak', val:formatRM(childSeatCost) });
+    }
+    if(cdwCost > 0){
+      lines.push({ label:`Perlindungan penuh CDW (${days} hari)`, val:formatRM(cdwCost) });
+    }
+
+    $('sumLines').innerHTML = lines.map(l =>
+      `<div class="sum-line ${l.disc ? 'disc' : ''}"><span>${l.label}</span><span>${l.val}</span></div>`
+    ).join('');
+    $('sumGrand').textContent = formatRM(grandTotal);
+    $('sumDeposit').textContent = `Deposit keselamatan boleh pulang: RM${car.deposit} (dibayar semasa serahan kunci).`;
+
+    const nama = customerName.value.trim() || 'Pelanggan';
+    const tarikh = pickupDate.value || 'Belum ditetapkan';
+    const msgLines = [
+      `Salam PanduMY, saya *${nama}* ingin semak tempahan kereta sewa:`,
+      `• Model: ${car.name} (${car.cat})`,
+      `• Tarikh ambil: ${tarikh}`,
+      `• Tempoh: ${days} hari`,
+      `• Mod: ${mode === 'chauffeur' ? 'Dengan Pemandu' : 'Pandu Sendiri'}`,
+      `• Lokasi: ${airportLabel}`,
+      optChildSeat.checked ? '• Tambahan: Kerusi kanak-kanak' : null,
+      optCDW.checked ? '• Tambahan: Perlindungan penuh CDW' : null,
+      weeklyDiscount > 0 ? `• Diskaun mingguan 10%: -${formatRM(weeklyDiscount)}` : null,
+      `• Anggaran jumlah: *${formatRM(grandTotal)}* (Deposit: RM${car.deposit})`
+    ].filter(Boolean).join('\n');
+
+    $('waBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msgLines)}`;
+    $('waBtn').dataset.text = msgLines;
+  }
+
+  function openSpecModal(id){
+    const car = CARS.find(c => c.id === id);
+    if(!car) return;
+    modalCarId = id;
+    $('dlgTitle').textContent = car.name;
+    $('dlgSub').textContent = `${car.cat} · RM${car.rate} / hari`;
+    $('dlgDesc').textContent = car.desc;
+    $('dlgSpecs').innerHTML = `
+      <div class="dlg-kv"><small>Tempat Duduk</small><b>${car.seats}</b></div>
+      <div class="dlg-kv"><small>Transmisi</small><b>${car.trans}</b></div>
+      <div class="dlg-kv"><small>Penggunaan Bahan Api</small><b>${car.fuel}</b></div>
+      <div class="dlg-kv"><small>Ruang Bagasi</small><b>${car.luggage}</b></div>
+      <div class="dlg-kv"><small>Kadar Mingguan (-10%)</small><b>RM${Math.round(car.rate * 7 * 0.9)} / 7 hari</b></div>
+      <div class="dlg-kv"><small>Deposit Keselamatan</small><b>RM${car.deposit}</b></div>
+    `;
+    dialog.returnValue = '';
+    dialog.showModal();
+  }
+
+  $('filterBar').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cat]');
+    if(!btn) return;
+    activeCat = btn.dataset.cat;
+    document.querySelectorAll('#filterBar .chip').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderFleet();
+  });
+
+  fleetGrid.addEventListener('click', (e) => {
+    const det = e.target.closest('[data-detail]');
+    if(det){ openSpecModal(det.dataset.detail); return; }
+    const pick = e.target.closest('[data-pick]');
+    if(pick){
+      selectedCarId = pick.dataset.pick;
+      carSelect.value = selectedCarId;
+      renderFleet();
+      buildSummary();
+      $('kalkulator').scrollIntoView({behavior:'smooth'});
+      toast('Model dimuatkan ke kalkulator');
+    }
+  });
+
+  carSelect.addEventListener('change', () => {
+    selectedCarId = carSelect.value;
+    renderFleet();
+    buildSummary();
+  });
+
+  $('calcForm').addEventListener('input', buildSummary);
+  $('calcForm').addEventListener('change', buildSummary);
+
+  $('copyQuoteBtn').addEventListener('click', () => {
+    const txt = $('waBtn').dataset.text || '';
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(() => toast('Ringkasan tempahan disalin!'), () => fallbackCopy(txt));
+    }else{
+      fallbackCopy(txt);
+    }
+  });
+
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); toast('Ringkasan tempahan disalin!'); }catch(_){ toast('Gagal salin teks'); }
+    ta.remove();
+  }
+
+  $('dlgClose').addEventListener('click', () => dialog.close('cancel'));
+  $('dlgCancelBtn').addEventListener('click', () => dialog.close('cancel'));
+  $('dlgPickBtn').addEventListener('click', () => {
+    if(modalCarId){
+      selectedCarId = modalCarId;
+      carSelect.value = selectedCarId;
+      renderFleet();
+      buildSummary();
+    }
+    dialog.close('picked');
+    $('kalkulator').scrollIntoView({behavior:'smooth'});
+  });
+  dialog.addEventListener('click', (e) => {
+    const r = dialog.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom){
+      dialog.close('backdrop');
+    }
+  });
+
+  // Set default date = tomorrow
+  const tmr = new Date(Date.now() + 86400000);
+  pickupDate.value = tmr.toISOString().slice(0,10);
+
+  populateSelect();
+  renderFleet();
+  buildSummary();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>biz-kereta-sewa.html</b> · satu fail (HTML + CSS + JS) · <b>35 KB</b> · <b>0</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Hover kad kereta</li><li>Kalkulator hari</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Tapis jenis kereta (Kompak/Sedan/MPV)</li><li>Kira hari × kadar + diskaun mingguan 10% + lapangan terbang</li><li>Hantar tempahan terus ke WhatsApp (wa.me)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">:has()</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="w">backdrop-filter ⚠️</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">setTimeout</span><span class="">dialog.showModal()</span><span class="">Clipboard API</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">scrollIntoView</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>button</td><td><code>px-4 py-2 rounded-lg hover:-translate-y-0.5 transition</code></td><td><code>.btn .btn-primary</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/biz-kereta-sewa.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="biz-kereta-sewa">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

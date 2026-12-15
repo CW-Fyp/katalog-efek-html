@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "sis-veterinar-haiwan" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-veterinar-haiwan.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VetSayang — Sistem Klinik Haiwan &amp; Hotel Kucing</title>
+<style>
+:root{
+  --bg:#f0fdfa;--card:#ffffff;--ink:#134e4a;--mut:#4a706c;--line:#99f6e4;
+  --top:#134e4a;--brand:#0d9488;--brand2:#0f766e;--soft:#ccfbf1;
+  --accent:#ea580c;--accent-bg:#ffedd5;--ok:#15803d;--ok-bg:#dcfce7;
+  --warn:#b45309;--warn-bg:#fef3c7;--bad:#b91c1c;--bad-bg:#fee2e2
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+.top{background:var(--top);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo i{font-style:normal;background:var(--brand);width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.top-act{display:flex;gap:8px;flex-wrap:wrap}
+.wrap{max-width:1260px;margin:0 auto;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi small{color:var(--mut);font-size:12px;display:block}
+.kpi b{font-size:23px;display:block;margin-top:2px}
+.grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card h2{font-size:16.5px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rooms{display:grid;gap:10px}
+.room{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.room.occ{border-color:var(--brand);background:#f7fffd}
+.room-h{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.care-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px}
+.care-row label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.p:hover{background:var(--brand2)}
+.btn.sm{padding:5px 9px;font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar input,.bar select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;max-width:100%}
+.bar input{flex:1;min-width:150px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-bad{background:var(--bad-bg);color:var(--bad)}
+.b-acc{background:var(--accent-bg);color:var(--accent)}
+.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:480px;container-type:inline-size;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+thead{position:sticky;inset-block-start:0;z-index:2}
+th{background:#f0fdfa;color:var(--mut);text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);font-size:11.5px;text-transform:uppercase}
+td,tbody th{padding:10px 11px;border-bottom:1px solid var(--line);background:#fff;font-weight:400;vertical-align:top}
+tbody th{position:sticky;inset-inline-start:0;font-weight:700;z-index:1}
+.acts{display:flex;gap:5px;flex-wrap:wrap}
+@container (width < 600px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:10px;margin:8px;overflow:hidden}
+  tbody th{position:sticky;inset-block-start:0;background:var(--soft);z-index:2}
+  table{--l2:"Pemilik";--l3:"Alahan / Nota";--l4:"Jadual Vaksinasi";--l5:"Tindakan"}
+  td:nth-child(2)::before{content:var(--l2) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(3)::before{content:var(--l3) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(4)::before{content:var(--l4) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(5)::before{content:var(--l5) ": ";font-weight:700;color:var(--mut)}
+}
+dialog{margin:auto;border:0;border-radius:16px;padding:20px;max-width:520px;width:calc(100% - 24px);box-shadow:0 24px 60px rgba(19,78,74,.3);color:var(--ink)}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(19,78,74,.55);overflow:hidden;overscroll-behavior:contain}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fgrid label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.fgrid label.full{grid-column:1/-1}
+.fgrid input,.fgrid select,.fgrid textarea{padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);width:100%}
+.d-act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+@media (max-width:980px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:500px){.fgrid{grid-template-columns:1fr}}
+@media print{.top-act,.bar,.acts{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><i>🐾</i><span>VetSayang · Klinik Haiwan &amp; Hotel Kucing</span></div>
+  <div class="top-act">
+    <button type="button" class="btn p" id="addPetBtn">+ Daftar Haiwan</button>
+    <button type="button" class="btn" id="printBtn">🖨️ Cetak Jadual</button>
+    <button type="button" class="btn" id="csvBtn">⬇️ Eksport CSV</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" aria-label="Ringkasan klinik dan hotel kucing">
+    <div class="kpi"><small>Haiwan Berdaftar</small><b id="kPets">0</b></div>
+    <div class="kpi"><small>Vaksin Perlu Tindakan (≤ 30h)</small><b id="kVax">0</b></div>
+    <div class="kpi"><small>Bilik Hotel Kucing Dihuni</small><b id="kHotel">0 / 0</b></div>
+    <div class="kpi"><small>Haiwan Ada Alahan</small><b id="kAllergy">0</b></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Status Bilik Hotel Kucing &amp; Nota Harian</h2>
+      <div class="rooms" id="roomList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Rekod Haiwan, Alahan &amp; Jadual Vaksinasi</h2>
+      <div class="bar">
+        <input type="search" id="qSearch" placeholder="Cari nama haiwan, pemilik, baka, alahan atau vaksin..." aria-label="Cari rekod haiwan">
+        <select id="qSpec" aria-label="Tapis spesis">
+          <option value="">Semua spesis</option>
+          <option value="Kucing">Kucing</option>
+          <option value="Anjing">Anjing</option>
+          <option value="Arnab">Arnab</option>
+        </select>
+      </div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="petCap">
+        <table>
+          <caption id="petCap" style="text-align:left;padding:8px 11px;font-size:12px;color:var(--mut)">Profil pesakit haiwan, maklumat pemilik, alahan penting dan tarikh vaksinasi seterusnya (data contoh rekaan)</caption>
+          <thead>
+            <tr>
+              <th>Haiwan &amp; Baka</th><th>Pemilik</th><th>Alahan / Nota</th><th>Jadual Vaksinasi</th><th>Tindakan</th>
+            </tr>
+          </thead>
+          <tbody id="petBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="petDlg" closedby="any" aria-labelledby="petTitle">
+  <h1 id="petTitle" style="font-size:19px">Daftar / Kemas Kini Rekod Haiwan</h1>
+  <form id="petForm">
+    <input type="hidden" name="id">
+    <div class="fgrid">
+      <label>Nama Haiwan<input name="nama" required placeholder="cth: Oyen"></label>
+      <label>Spesis
+        <select name="spesis">
+          <option value="Kucing">Kucing</option>
+          <option value="Anjing">Anjing</option>
+          <option value="Arnab">Arnab</option>
+        </select>
+      </label>
+      <label>Baka &amp; Berat (kg)<input name="baka" required placeholder="cth: British Shorthair · 4.2kg"></label>
+      <label>Nama Pemilik<input name="pemilik" required placeholder="cth: Cik Hannah"></label>
+      <label>No. Telefon Pemilik<input name="tel" required placeholder="cth: 012-4411220"></label>
+      <label>Alahan (Kosongkan jika tiada)<input name="alahan" placeholder="cth: Alah ikan bilis / Penicillin"></label>
+      <label>Jenis Vaksin Terakhir<input name="vaksin" required placeholder="cth: FVRCP 4-in-1"></label>
+      <label>Tarikh Vaksin Seterusnya<input type="date" name="nextVax" required></label>
+    </div>
+    <div class="d-act">
+      <button type="button" class="btn" id="cancelPet">Batal</button>
+      <button type="submit" class="btn p">Simpan Rekod</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="roomDlg" closedby="any" aria-labelledby="roomTitle">
+  <h1 id="roomTitle" style="font-size:19px">Kemas Kini Bilik Hotel Kucing</h1>
+  <form id="roomForm">
+    <input type="hidden" name="roomId">
+    <div class="fgrid">
+      <label class="full">Tetamu Haiwan (Kosongkan untuk Check-Out)
+        <select name="petId" id="rPet"></select>
+      </label>
+      <label>Tarikh Check-In<input type="date" name="masuk"></label>
+      <label>Tarikh Check-Out<input type="date" name="keluar"></label>
+      <label class="full">Nota Makan &amp; Ubat Harian<textarea name="nota" rows="3" placeholder="cth: Wetfood Royal Canin 2x sehari, ubat titik mata 0.5ml pagi"></textarea></label>
+    </div>
+    <div class="d-act">
+      <button type="button" class="btn" id="cancelRoom">Batal</button>
+      <button type="submit" class="btn p">Simpan Status Bilik</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const KEY = 'vetsayang_v1';
+const todayISO = () => new Date().toISOString().slice(0,10);
+const addDays = (d) => { const dt = new Date(); dt.setDate(dt.getDate() + d); return dt.toISOString().slice(0,10); };
+const daysLeft = (iso) => Math.ceil((new Date(iso + 'T00:00:00') - new Date(todayISO() + 'T00:00:00')) / 86400000);
+
+const SEED = {
+  pets: [
+    {id:1, kod:'VS-101', nama:'Mochi', spesis:'Kucing', baka:'British Shorthair · 4.3kg', pemilik:'Cik Hannah Sofea', tel:'012-4411220', alahan:'Alah ayam mentah', vaksin:'FVRCP 4-in-1', nextVax:addDays(9)},
+    {id:2, kod:'VS-102', nama:'Oyen Gebu', spesis:'Kucing', baka:'Domestic Shorthair · 5.1kg', pemilik:'En. Haikal Hakimi', tel:'019-7780123', alahan:'', vaksin:'FVRCP + Rabies', nextVax:addDays(110)},
+    {id:3, kod:'VS-103', nama:'Luna', spesis:'Kucing', baka:'Ragdoll · 3.8kg', pemilik:'Puan Mei Yan', tel:'016-3309811', alahan:'Sensitif ubat kutu kuat', vaksin:'FVRCP Booster', nextVax:addDays(-4)},
+    {id:4, kod:'VS-104', nama:'Bobi', spesis:'Anjing', baka:'Poodle · 6.0kg', pemilik:'En. Suresh Rao', tel:'017-8823410', alahan:'', vaksin:'DHPPiL + Rabies', nextVax:addDays(22)},
+    {id:5, kod:'VS-105', nama:'Snowy', spesis:'Arnab', baka:'Holland Lop · 1.6kg', pemilik:'Puan Nadia Omar', tel:'013-5521009', alahan:'Elak kubis segar', vaksin:'Pemeriksaan Gigi', nextVax:addDays(65)}
+  ],
+  rooms: [
+    {id:'R1', nama:'Suite VVIP 01 (RM 55/mlm)', petId:1, masuk:addDays(-1), keluar:addDays(2), nota:'Wetfood ikan salmon pagi/petang + vitamin bulu', pagi:true, petang:false, ubat:true},
+    {id:'R2', nama:'Bilik Deluxe 02 (RM 38/mlm)', petId:3, masuk:todayISO(), keluar:addDays(3), nota:'Kibbles hypoallergenic 40g + ubat telinga 2 titik', pagi:true, petang:true, ubat:false},
+    {id:'R3', nama:'Bilik Standard 03 (RM 28/mlm)', petId:null, masuk:'', keluar:'', nota:'', pagi:false, petang:false, ubat:false},
+    {id:'R4', nama:'Bilik Standard 04 (RM 28/mlm)', petId:2, masuk:addDays(-2), keluar:addDays(1), nota:'Kibbles kawalan berat badan, air tapisan', pagi:true, petang:false, ubat:false}
+  ]
+};
+
+let state = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || SEED; } catch { return SEED; } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getPet = id => state.pets.find(p => p.id === id);
+
+function render(){
+  const dueVax = state.pets.filter(p => daysLeft(p.nextVax) <= 30).length;
+  const occ = state.rooms.filter(r => r.petId).length;
+  $('#kPets').textContent = state.pets.length;
+  $('#kVax').textContent = dueVax;
+  $('#kHotel').textContent = `${occ} / ${state.rooms.length}`;
+  $('#kAllergy').textContent = state.pets.filter(p => p.alahan && p.alahan.trim()).length;
+
+  $('#roomList').innerHTML = state.rooms.map(r => {
+    const pet = r.petId ? getPet(r.petId) : null;
+    if (!pet) {
+      return `<div class="room">
+        <div class="room-h"><strong>${esc(r.nama)}</strong><span class="badge b-ok">Kosong</span></div>
+        <p style="font-size:12.5px;color:var(--mut);margin-bottom:8px">Bilik bersih &amp; sedia menerima tetamu kucing.</p>
+        <button type="button" class="btn sm p" data-room="${esc(r.id)}">+ Check-In Kucing</button>
+      </div>`;
+    }
+    return `<div class="room occ">
+      <div class="room-h">
+        <strong>${esc(r.nama)}</strong>
+        <span class="badge b-acc">Dihuni · ${esc(pet.nama)}</span>
+      </div>
+      <div style="font-size:12px;color:var(--mut)">Pemilik: ${esc(pet.pemilik)} · ${esc(r.masuk)} → ${esc(r.keluar)}</div>
+      <div style="font-size:12.5px;margin-top:5px"><strong>Nota Makan/Ubat:</strong> ${esc(r.nota || 'Tiada nota khas')}</div>
+      ${pet.alahan ? `<div style="margin-top:4px"><span class="badge b-bad">⚠️ Alahan: ${esc(pet.alahan)}</span></div>` : ''}
+      <div class="care-row">
+        <label><input type="checkbox" data-care="pagi" data-rid="${esc(r.id)}" ${r.pagi ? 'checked' : ''}> Makan Pagi</label>
+        <label><input type="checkbox" data-care="petang" data-rid="${esc(r.id)}" ${r.petang ? 'checked' : ''}> Makan Petang</label>
+        <label><input type="checkbox" data-care="ubat" data-rid="${esc(r.id)}" ${r.ubat ? 'checked' : ''}> Ubat Harian</label>
+      </div>
+      <div style="margin-top:8px"><button type="button" class="btn sm" data-room="${esc(r.id)}">Urus / Check-Out</button></div>
+    </div>`;
+  }).join('');
+
+  const q = $('#qSearch').value.trim().toLowerCase();
+  const fs = $('#qSpec').value;
+  const list = state.pets.filter(p => (!fs || p.spesis === fs) && (!q || `${p.kod} ${p.nama} ${p.baka} ${p.pemilik} ${p.tel} ${p.alahan} ${p.vaksin}`.toLowerCase().includes(q)));
+
+  $('#petBody').innerHTML = list.map(p => {
+    const dl = daysLeft(p.nextVax);
+    const vBadge = dl < 0 ? `<span class="badge b-bad">Tertunggak ${Math.abs(dl)}h</span>` : dl <= 30 ? `<span class="badge b-warn">${dl} hari lagi</span>` : `<span class="badge b-ok">Terkini</span>`;
+    return `<tr>
+      <th>${esc(p.kod)} · ${esc(p.nama)}<div style="font-size:12px;color:var(--mut);font-weight:400">${esc(p.spesis)} · ${esc(p.baka)}</div></th>
+      <td><strong>${esc(p.pemilik)}</strong><div style="font-size:12px;color:var(--mut)">${esc(p.tel)}</div></td>
+      <td>${p.alahan ? `<span class="badge b-bad">⚠️ ${esc(p.alahan)}</span>` : '<span style="color:var(--mut);font-size:12px">Tiada alahan</span>'}</td>
+      <td><strong>${esc(p.vaksin)}</strong><div style="font-size:12px;color:var(--mut)">Seterusnya: ${esc(p.nextVax)}</div>${vBadge}</td>
+      <td><div class="acts">
+        <button type="button" class="btn sm p" data-vax="${p.id}">💉 Vaksin Hari Ini</button>
+        <button type="button" class="btn sm" data-edit="${p.id}">Edit</button>
+      </div></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--mut)">Tiada rekod haiwan ditemui.</td></tr>';
+}
+
+const petDlg = $('#petDlg'), roomDlg = $('#roomDlg');
+const petForm = $('#petForm'), roomForm = $('#roomForm');
+
+$('#addPetBtn').addEventListener('click', () => {
+  petForm.reset();
+  petForm.id.value = '';
+  petForm.nextVax.value = addDays(365);
+  $('#petTitle').textContent = 'Daftar Haiwan Baharu';
+  petDlg.showModal();
+});
+$('#cancelPet').addEventListener('click', () => petDlg.close());
+$('#cancelRoom').addEventListener('click', () => roomDlg.close());
+[petDlg, roomDlg].forEach(d => d.addEventListener('close', () => { d.returnValue = ''; }));
+
+petForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const fd = new FormData(petForm);
+  const id = fd.get('id');
+  const data = {
+    nama: fd.get('nama').trim(),
+    spesis: fd.get('spesis'),
+    baka: fd.get('baka').trim(),
+    pemilik: fd.get('pemilik').trim(),
+    tel: fd.get('tel').trim(),
+    alahan: fd.get('alahan').trim(),
+    vaksin: fd.get('vaksin').trim(),
+    nextVax: fd.get('nextVax')
+  };
+  if (id) {
+    const p = getPet(+id);
+    if (p) Object.assign(p, data);
+  } else {
+    const maxNo = state.pets.reduce((m, p) => Math.max(m, parseInt(p.kod.replace(/\D/g,''), 10) || 100), 100);
+    state.pets.unshift({id: Date.now(), kod: 'VS-' + (maxNo + 1), ...data});
+  }
+  save(); render(); petDlg.close();
+});
+
+$('#roomList').addEventListener('change', e => {
+  const cb = e.target.closest('[data-care]');
+  if (!cb) return;
+  const r = state.rooms.find(x => x.id === cb.dataset.rid);
+  if (r) { r[cb.dataset.care] = cb.checked; save(); }
+});
+
+$('#roomList').addEventListener('click', e => {
+  const b = e.target.closest('[data-room]');
+  if (!b) return;
+  const r = state.rooms.find(x => x.id === b.dataset.room);
+  if (!r) return;
+  $('#roomTitle').textContent = 'Urus ' + r.nama;
+  $('#rPet').innerHTML = '<option value="">— Kosongkan Bilik (Check-Out) —</option>' +
+    state.pets.map(p => `<option value="${p.id}">${esc(p.kod)} · ${esc(p.nama)} (${esc(p.pemilik)})</option>`).join('');
+  roomForm.roomId.value = r.id;
+  roomForm.petId.value = r.petId || '';
+  roomForm.masuk.value = r.masuk || todayISO();
+  roomForm.keluar.value = r.keluar || addDays(2);
+  roomForm.nota.value = r.nota || '';
+  roomDlg.showModal();
+});
+
+roomForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const fd = new FormData(roomForm);
+  const r = state.rooms.find(x => x.id === fd.get('roomId'));
+  if (r) {
+    const pid = fd.get('petId') ? +fd.get('petId') : null;
+    r.petId = pid;
+    r.masuk = pid ? fd.get('masuk') : '';
+    r.keluar = pid ? fd.get('keluar') : '';
+    r.nota = pid ? fd.get('nota').trim() : '';
+    if (!pid) { r.pagi = false; r.petang = false; r.ubat = false; }
+    save(); render();
+  }
+  roomDlg.close();
+});
+
+$('#petBody').addEventListener('click', e => {
+  const vx = e.target.closest('[data-vax]');
+  if (vx) {
+    const p = getPet(+vx.dataset.vax);
+    if (p) { p.nextVax = addDays(365); save(); render(); }
+    return;
+  }
+  const ed = e.target.closest('[data-edit]');
+  if (ed) {
+    const p = getPet(+ed.dataset.edit);
+    if (!p) return;
+    $('#petTitle').textContent = 'Edit Rekod · ' + p.nama;
+    petForm.id.value = p.id;
+    petForm.nama.value = p.nama;
+    petForm.spesis.value = p.spesis;
+    petForm.baka.value = p.baka;
+    petForm.pemilik.value = p.pemilik;
+    petForm.tel.value = p.tel;
+    petForm.alahan.value = p.alahan;
+    petForm.vaksin.value = p.vaksin;
+    petForm.nextVax.value = p.nextVax;
+    petDlg.showModal();
+  }
+});
+
+$('#qSearch').addEventListener('input', render);
+$('#qSpec').addEventListener('change', render);
+$('#printBtn').addEventListener('click', () => window.print());
+$('#csvBtn').addEventListener('click', () => {
+  const head = ['Kod','Nama Haiwan','Spesis','Baka/Berat','Pemilik','Telefon','Alahan','Vaksin','Tarikh Vaksin Seterusnya'];
+  const lines = [head.join(','), ...state.pets.map(p => [p.kod,p.nama,p.spesis,p.baka,p.pemilik,p.tel,p.alahan||'Tiada',p.vaksin,p.nextVax].map(v => `"${String(v).replace(/"/g,'""')}"`).join(','))];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], {type:'text/csv;charset=utf-8'}));
+  a.download = 'vetsayang-rekod-haiwan.csv';
+  a.click();
+});
+
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  [petDlg, roomDlg].forEach(d => {
+    let downOut = false;
+    d.addEventListener('pointerdown', e => { downOut = outside(e, d); });
+    d.addEventListener('pointerup', e => { if (downOut && outside(e, d)) d.close(); });
+  });
+}
+
+render();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>sis-veterinar-haiwan.html</b> · satu fail (HTML + CSS + JS) · <b>21 KB</b> · <b>0</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Status bilik kucing</li><li>Kad vaksinasi</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Rekod haiwan, pemilik, alahan &amp; vaksinasi</li><li>Penginapan hotel kucing + jadual makan/ubat</li><li>Dialog rekod baharu + CSV (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#16a34a"></i>Ringan</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity sahaja, sesuai untuk telefon lama.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">transform</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">CSS variables</span><span class="">@media print</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/sis-veterinar-haiwan.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="sis-veterinar-haiwan">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

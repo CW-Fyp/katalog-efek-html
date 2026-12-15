@@ -209,3 +209,11 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Bug dibetulkan: id `b4` berganda (belajar-ralat-logik); menu: Katalog + Templat menyala serentak (`topHere` dalam site.js); limpahan mudah alih LMS & struktur-projek; papan keratan tanpa catch.
 - sw.js `katalog-v35`. Ujian: `python3 tools/semak.py`; suite Playwright di /tmp (tidak dalam repo).
 - Tertunggak: terjemahan EN (esok): halaman baharu, butang "?", glosari, idea-projek, efek, 12 templat. Ujian PHP kit pada MySQL sebenar. Wizard cadangan templat + pratonton responsif (cadangan).
+
+## v9.21 (15 Dis 2026) — gabung pakej v35 + 6 templat baharu
+- Gabung pakej luar (3-way merge supaya v9.20 kekal): +26 templat, 8 modul belajar (erd, bayaran-my, auth-rbac, upload-selamat, cron-backup, php-laravel, ujian-uat, prestasi-cache), halaman `pakej-industri`, `makmal-debug` (6 kes bug), `alat-crud-php`, kit PHP `telegram-borang` & `galeri-upload`, mega-menu 4 lajur + tapis pantas, templat.html: Wizard 3 soalan, pratonton 390/768/1280 + penukar warna :root, kegemaran ★.
+- Skrip satu pintu: `python3 tools/sync_catalog.py` (tpl_info, tpl_perf, index.json, kiraan templat/SQL dalam index/templat/README, build_search, build_seo, semak sw.js). JALANKAN selepas tambah templat/halaman. Kiraan "templat" dalam mula.html + i18n masih manual.
+- 6 templat baharu (dijana, 144 semuanya): komuniti-sekolah-kelas, shop-kedai-bunga, shop-petshop, biz-futsal-sewa, biz-gerai-menu-qr, korp-kontraktor. Penjana ada di /tmp (bukan repo); fail akhir ialah HTML biasa.
+- Nama contoh "Izzat" diganti (bertembung dengan imbasan privasi). Imbasan privasi mesti bersih sebelum push.
+- Dibetulkan: kuiz upload-selamat (tag <script> dalam teks soalan memecahkan innerHTML; guna &lt;), limpahan mudah alih (php-laravel, dok-kontrak-freelance, struktur-projek, lms), `site.js` menu: halaman dengan butang atas sendiri tidak menyalakan kumpulan (`topHere`).
+- sw.js `katalog-v36`. Tertunggak: terjemahan EN (esok), ujian MySQL/Telegram sebenar untuk kit PHP.

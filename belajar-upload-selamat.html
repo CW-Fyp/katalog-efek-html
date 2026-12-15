@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muat Naik Fail &amp; Keselamatan Storan PHP — Katalog Web</title>
+<meta name="description" content="Lindungi pelayan PHP daripada serangan web shell melalui muat naik fail: simulator penyemak fail, finfo_file() MIME sebenar, nama rawak, dan uploads/.htaccess.">
+<meta property="og:type" content="website"><meta property="og:title" content="Muat Naik Fail &amp; Keselamatan Storan PHP — Katalog Web"><meta property="og:description" content="Lindungi pelayan PHP daripada serangan web shell melalui muat naik fail: simulator penyemak fail, finfo_file() MIME sebenar, nama rawak, dan uploads/.htaccess."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.up-inp{padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:13.5px ui-monospace,Menlo,Consolas,monospace;flex:1;min-width:160px}
+.up-chk{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.up-chk li{padding:8px 12px;border-radius:10px;font-size:13.5px;border:1.5px solid #e7e2db;background:#f8fafc}
+.up-chk li.ok{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.up-chk li.no{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.up-verdict{padding:12px 14px;border-radius:12px;font-weight:700;font-size:14px;margin-top:8px}
+.up-verdict.ok{background:#0f766e;color:#fff}
+.up-verdict.no{background:#b91c1c;color:#fff}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-upload-selamat.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-upload-selamat.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Muat Naik Fail &amp; Keselamatan Storan PHP — Katalog Web"><meta name="twitter:description" content="Lindungi pelayan PHP daripada serangan web shell melalui muat naik fail: simulator penyemak fail, finfo_file() MIME sebenar, nama rawak, dan uploads/.htaccess."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Muat Naik Fail & Keselamatan Storan PHP — Katalog Web", "description": "Lindungi pelayan PHP daripada serangan web shell melalui muat naik fail: simulator penyemak fail, finfo_file() MIME sebenar, nama rawak, dan uploads/.htaccess.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-upload-selamat.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Muat Naik Fail &amp; Keselamatan Storan PHP 📤</h1><p>Satu borang muat naik gambar yang cuai cukup untuk membolehkan penyerang mengambil alih seluruh akaun cPanel. Pelajari 5 lapisan pertahanan wajib.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Simulator Penyemak Fail</a><a class="chip" href="#s-2">Kenapa Sambungan Saja Gagal</a><a class="chip" href="#s-3">Kod PHP finfo_file()</a><a class="chip" href="#s-4">Lindungi uploads/</a><a class="chip" href="#s-5">Kuiz</a></div>
+
+  <section class="sec" id="s-1">
+    <h2><span class="n">1</span>Simulator Penyemak Keselamatan Fail</h2>
+    <p class="lead">Pilih satu fail contoh berbahaya atau sah di bawah (atau ubah sendiri nilai medan) untuk melihat bagaimana pelayan PHP selamat menapis setiap muat naik.</p>
+    <div class="dm">
+      <h4>Fail Ujian Pantas</h4>
+      <div class="chips" id="upPresets">
+        <button type="button" class="on" data-p="jpg">🖼️ produk-baju.jpg (420 KB)</button>
+        <button type="button" data-p="php">💀 shell.php (4 KB)</button>
+        <button type="button" data-p="dbl">🎭 gambar.php.jpg (18 KB)</button>
+        <button type="button" data-p="big">🐘 banner-4k.png (5200 KB)</button>
+        <button type="button" data-p="trav">📂 ../../.htaccess (1 KB)</button>
+        <button type="button" data-p="svg">⚡ logo-xss.svg (12 KB)</button>
+      </div>
+      <label><b>Nama fail asal:</b><input class="up-inp" id="upName" value="produk-baju.jpg"></label>
+      <label><b>Saiz fail (KB):</b><input class="up-inp" id="upSize" type="number" min="1" max="20000" value="420"></label>
+      <label><b>MIME sebenar (<code>finfo_file</code>):</b>
+        <select class="up-inp" id="upMime">
+          <option value="image/jpeg">image/jpeg (JPEG tulen — FF D8 FF)</option>
+          <option value="image/png">image/png (PNG tulen — 89 50 4E 47)</option>
+          <option value="image/webp">image/webp (WebP tulen — RIFF..WEBP)</option>
+          <option value="text/x-php">text/x-php (Skrip PHP — &lt;?php ...)</option>
+          <option value="image/svg+xml">image/svg+xml (SVG XML — boleh ada &lt;script&gt;)</option>
+          <option value="text/plain">text/plain (Teks biasa / konfigurasi)</option>
+        </select>
+      </label>
+      <ul class="up-chk" id="upChecks"></ul>
+      <div class="up-verdict ok" id="upVerdict"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-2">
+    <h2><span class="n">2</span>Mengapa Semakan Sambungan &amp; <code>$_FILES['type']</code> Tidak Selamat</h2>
+    <p class="lead">Tiga kesilapan klasik dalam tutorial lama yang masih kerap ditemui dalam projek pelajar:</p>
+    <div class="g2">
+      <div class="dm"><h4>1. Percaya <code>$_FILES['f']['type']</code></h4><p>Nilai ini dihantar oleh pelayar. Penyerang boleh menukar header <code>Content-Type: image/jpeg</code> walaupun isi fail ialah kod <code>&lt;?php system($_GET['c']); ?&gt;</code>.</p></div>
+      <div class="dm"><h4>2. Guna Nama Fail Asal</h4><p>Menyimpan <code>$_FILES['f']['name']</code> membolehkan tindihan fail sedia ada, serangan <i>path traversal</i> (<code>../</code>), dan aksara pelik pada URL.</p></div>
+      <div class="dm"><h4>3. Senarai Hitam (Blacklist)</h4><p>Menyekat <code>.php</code> sahaja masih boleh ditembusi oleh <code>.phtml</code>, <code>.php5</code>, <code>.phar</code> atau <code>.htaccess</code>. Sentiasa guna <b>senarai putih (whitelist)</b>.</p></div>
+      <div class="dm"><h4>4. Benarkan <code>.svg</code> Awam</h4><p>SVG ialah fail XML yang boleh mengandungi tag <code>&lt;script&gt;</code>. Jika dibuka terus di domain anda, ia mencetuskan serangan <b>Stored XSS</b>.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-3">
+    <h2><span class="n">3</span>Kod PHP 8.2 Selamat: <code>finfo_file()</code> + Nama Rawak</h2>
+    <p class="lead">Sahkan ralat upload, saiz, MIME sebenar melalui <i>magic bytes</i>, dan tukar nama kepada rentetan rawak sebelum memindahkan fail.</p>
+    <pre class="cd">&lt;?php
+declare(strict_types=1);
+
+const MAX_BYTES = 2 * 1024 * 1024; // 2 MB
+const ALLOWED_MIME = [
+    'image/jpeg' =&gt; 'jpg',
+    'image/png'  =&gt; 'png',
+    'image/webp' =&gt; 'webp',
+];
+
+$file = $_FILES['imej'] ?? null;
+if (!$file || $file['error'] !== UPLOAD_ERR_OK) {
+    exit('Muat naik gagal.');
+}
+if ($file['size'] &gt; MAX_BYTES) {
+    exit('Saiz fail melebihi had 2 MB.');
+}
+
+$finfo = new finfo(FILEINFO_MIME_TYPE);
+$mime  = $finfo-&gt;file($file['tmp_name']);
+if (!isset(ALLOWED_MIME[$mime]) || @getimagesize($file['tmp_name']) === false) {
+    exit('Jenis fail tidak dibenarkan.');
+}
+
+// Jangan guna nama asal — jana nama rawak 128-bit + sambungan daripada peta MIME
+$namaBaru = bin2hex(random_bytes(16)) . '.' . ALLOWED_MIME[$mime];
+$dest     = __DIR__ . '/uploads/' . $namaBaru;
+move_uploaded_file($file['tmp_name'], $dest);
+chmod($dest, 0644);</pre>
+  </section>
+
+  <section class="sec" id="s-4">
+    <h2><span class="n">4</span>Lindungi Folder <code>uploads/</code> dengan <code>.htaccess</code></h2>
+    <p class="lead">Sebagai pertahanan mendalam (<i>Defense in Depth</i>), matikan pelaksanaan PHP terus di dalam folder <code>uploads/</code> supaya walau apa pun yang tersimpan di situ, Apache tidak akan melaksanakannya sebagai kod.</p>
+    <pre class="cd"># uploads/.htaccess — letakkan di dalam folder uploads/
+Options -Indexes -ExecCGI
+
+&lt;IfModule mod_php.c&gt;
+  php_flag engine off
+&lt;/IfModule&gt;
+
+&lt;FilesMatch "\.(php|phtml|phar|php[0-9]|cgi|pl|py|sh|svg)$"&gt;
+  &lt;IfModule mod_authz_core.c&gt;
+    Require all denied
+  &lt;/IfModule&gt;
+&lt;/FilesMatch&gt;
+
+&lt;IfModule mod_headers.c&gt;
+  Header always set X-Content-Type-Options "nosniff"
+&lt;/IfModule&gt;</pre>
+    <div class="note"><a href="php-kit/galeri-upload-php-kit.zip" download><b>⬇️ Muat turun galeri-upload-php-kit.zip</b></a> — Kit galeri PHP 8.2 siap pasang dengan <code>finfo_file()</code>, nama rawak, CSRF dan <code>uploads/.htaccess</code>.</div>
+  </section>
+
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-upload-selamat.js"></script>
+</body></html>

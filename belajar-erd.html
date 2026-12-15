@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reka Bentuk Pangkalan Data &amp; ERD — Katalog Web</title>
+<meta name="description" content="Reka bentuk pangkalan data dan ERD praktikal: pola 1-ke-Banyak, Banyak-ke-Banyak, Invois, Soft Delete, Audit Log dan kuiz.">
+<meta property="og:type" content="website"><meta property="og:title" content="Reka Bentuk Pangkalan Data &amp; ERD — Katalog Web"><meta property="og:description" content="Reka bentuk pangkalan data dan ERD praktikal: pola 1-ke-Banyak, Banyak-ke-Banyak, Invois, Soft Delete, Audit Log dan kuiz."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.erd-grid{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin:12px 0}
+.erd-tbl{flex:1 1 210px;background:#fff;border:2px solid #0f766e;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px #0f766e14}
+.erd-tbl h5{margin:0;padding:8px 12px;background:#0f766e;color:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.erd-tbl ul{list-style:none;margin:0;padding:8px 12px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.erd-tbl li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #e7e2db}
+.erd-tbl li:last-child{border-bottom:0}
+.erd-k{font:700 11px system-ui;padding:1px 6px;border-radius:6px;margin-right:4px}
+.erd-pk{background:#fef3c7;color:#92400e}
+.erd-fk{background:#ffedd5;color:#9a3412}
+.erd-rel{display:flex;align-items:center;justify-content:center;font:800 13px system-ui;color:#f97316;padding:4px 8px;background:#fff7ed;border:1.5px dashed #f97316;border-radius:10px;align-self:center}
+.erd-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-erd.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-erd.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Reka Bentuk Pangkalan Data &amp; ERD — Katalog Web"><meta name="twitter:description" content="Reka bentuk pangkalan data dan ERD praktikal: pola 1-ke-Banyak, Banyak-ke-Banyak, Invois, Soft Delete, Audit Log dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Reka Bentuk Pangkalan Data & ERD — Katalog Web", "description": "Reka bentuk pangkalan data dan ERD praktikal: pola 1-ke-Banyak, Banyak-ke-Banyak, Invois, Soft Delete, Audit Log dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-erd.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Reka Bentuk Pangkalan Data &amp; ERD 🗂️</h1><p>Susun jadual, kunci primer dan kunci asing dengan kemas sebelum menulis baris pertama kod PHP atau SQL — asas sistem web yang tahan lama.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Pola ERD Interaktif</a><a class="chip" href="#s-2">Normalisasi 1NF–3NF</a><a class="chip" href="#s-3">Kunci Asing &amp; ON DELETE</a><a class="chip" href="#s-4">Senarai Semak ERD</a><a class="chip" href="#s-5">Kuiz</a></div>
+
+  <section class="sec" id="s-1">
+    <h2><span class="n">1</span>Peneroka Pola ERD &amp; Skema SQL</h2>
+    <p class="lead">Pilih satu pola pangkalan data di bawah untuk melihat struktur jadual, hubungan kardinaliti, dan arahan <code>CREATE TABLE</code> MySQL 8 (InnoDB, <code>utf8mb4</code>) siap guna.</p>
+    <div class="chips" id="erdTabs" role="tablist">
+      <button type="button" class="on" data-k="1n">1-ke-Banyak (1:N)</button>
+      <button type="button" data-k="mn">Banyak-ke-Banyak (M:N)</button>
+      <button type="button" data-k="inv">Invois + Item Baris</button>
+      <button type="button" data-k="audit">Soft Delete &amp; Audit Log</button>
+    </div>
+    <div class="dm">
+      <h4 id="erdTitle"></h4>
+      <p id="erdDesc" style="margin:0 0 8px;font-size:14px"></p>
+      <div class="erd-grid" id="erdDiagram"></div>
+      <div class="tip" id="erdNote"></div>
+      <div class="erd-bar">
+        <strong style="font-size:13.5px;color:#0b5a54">SQL <code>CREATE TABLE</code> (MySQL 8 / MariaDB):</strong>
+        <button type="button" class="btn" id="erdCopy">📋 Salin SQL</button>
+      </div>
+      <pre class="cd" id="erdSql"></pre>
+    </div>
+  </section>
+
+  <section class="sec" id="s-2">
+    <h2><span class="n">2</span>Normalisasi Ringkas (1NF → 2NF → 3NF)</h2>
+    <p class="lead">Normalisasi menghalang data bertindih dan kerosakan rekod apabila maklumat dikemas kini. Kebanyakan sistem web SME &amp; FYP sudah memadai pada <b>3NF</b>.</p>
+    <div class="tw"><table class="tb">
+      <tr><th>Tahap</th><th>Peraturan mudah</th><th>Contoh salah ❌</th><th>Cara betul ✅</th></tr>
+      <tr><td><b>1NF</b></td><td>Satu sel = satu nilai atomik; tiada senarai koma dalam satu lajur.</td><td><code>produk = "Nasi Lemak, Teh Tarik"</code></td><td>Asingkan setiap item ke baris sendiri dalam jadual <code>item_pesanan</code>.</td></tr>
+      <tr><td><b>2NF</b></td><td>Lajur bukan kunci mesti bergantung penuh pada keseluruhan kunci primer.</td><td>Simpan <code>nama_produk</code> dalam jadual gabungan <code>(pesanan_id, produk_id)</code>.</td><td>Simpan <code>nama_produk</code> dalam jadual <code>produk</code> (kecuali salinan sejarah harga invois).</td></tr>
+      <tr><td><b>3NF</b></td><td>Tiada lajur bukan kunci bergantung pada lajur bukan kunci lain.</td><td>Simpan <code>poskod</code> dan <code>negeri</code> berulang pada setiap pesanan jika sudah ada jadual lokasi.</td><td>Pecahkan ke jadual rujukan atau simpan pada entiti <code>pelanggan</code>/<code>alamat</code>.</td></tr>
+    </table></div>
+    <div class="note"><b>Bila sengaja nyah-normalisasi?</b> Dalam sistem <b>Invois/Resit</b>, simpan salinan <code>nama_item</code> dan <code>harga_unit</code> pada masa pembelian supaya perubahan harga produk pada masa depan tidak mengubah jumlah invois lama!</div>
+  </section>
+
+  <section class="sec" id="s-3">
+    <h2><span class="n">3</span>Kunci Asing (FOREIGN KEY) &amp; Tindakan <code>ON DELETE</code></h2>
+    <p class="lead">Kunci asing ialah pengawal integriti pada peringkat pangkalan data — ia menghalang rekod "yatim" (contoh: pesanan merujuk pelanggan yang sudah tiada).</p>
+    <div class="g2">
+      <div class="dm"><h4><code>ON DELETE RESTRICT</code> (Disyorkan)</h4><p>Menghalang pemadaman induk selagi masih ada rekod anak. Sesuai untuk <b>pelanggan → invois</b> supaya rekod kewangan tidak hilang secara tidak sengaja.</p></div>
+      <div class="dm"><h4><code>ON DELETE CASCADE</code></h4><p>Memadam semua rekod anak secara automatik apabila induk dipadam. Sesuai untuk <b>invois → item_invois</b> atau <b>pengguna → sesi_token</b>.</p></div>
+      <div class="dm"><h4><code>ON DELETE SET NULL</code></h4><p>Menetapkan lajur FK menjadi <code>NULL</code> bila induk dipadam. Sesuai untuk <b>artikel → kategori_id</b> jika kategori dibuang tetapi artikel mahu dikekalkan.</p></div>
+      <div class="dm"><h4>Jenis Data Tepat</h4><p>Guna <code>DECIMAL(10,2)</code> untuk wang (JANGAN <code>FLOAT</code>), <code>BIGINT UNSIGNED</code> untuk ID besar, <code>DATETIME</code>/<code>TIMESTAMP</code> untuk tarikh, dan <code>utf8mb4_unicode_ci</code>.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s-4">
+    <h2><span class="n">4</span>Senarai Semak Sebelum Bina Jadual di phpMyAdmin</h2>
+    <p class="lead">Semak 6 perkara ini sebelum mula menulis kod CRUD:</p>
+    <div class="tip">
+      1. Setiap jadual ada <code>id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY</code>.<br>
+      2. Enjin jadual ialah <b>InnoDB</b> (bukan MyISAM) supaya <code>FOREIGN KEY</code> dan transaksi disokong.<br>
+      3. Set aksara ialah <code>utf8mb4</code> supaya nama pengguna, simbol RM dan emoji tidak rosak.<br>
+      4. Semua lajur kewangan guna <code>DECIMAL(10,2)</code>.<br>
+      5. Semua jadual penting ada <code>created_at</code> dan <code>updated_at</code>.<br>
+      6. Semua lajur <code>FOREIGN KEY</code> dan lajur tapisan kerap (<code>status</code>, <code>emel</code>) mempunyai indeks.
+    </div>
+  </section>
+
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-erd.js"></script>
+</body></html>

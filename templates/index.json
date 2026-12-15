@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 118,
+ "jumlah": 144,
  "templat": [
   {
    "fail": "dashboard-cerah",
@@ -2601,6 +2601,578 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/konten-pusat-bantuan.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/konten-pusat-bantuan.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/konten-pusat-bantuan.jpg"
+  },
+  {
+   "fail": "sis-servis-baiki",
+   "nama": "BaikiPro — Sistem Baiki Gajet & Job Sheet",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Indigo bersih, job sheet",
+   "penerangan": "Kedai baiki gajet/komputer/aircond: semak status guna kod JB-1001, kos alat ganti + upah, jaminan 30 hari & eksport CSV. + fail SQL.",
+   "ciri": [
+    "Semak kod baiki",
+    "Kos alat + upah",
+    "Jaminan 30 hari",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f4f6fb",
+    "#4f46e5",
+    "#16a34a",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-servis-baiki.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-servis-baiki.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-servis-baiki.jpg"
+  },
+  {
+   "fail": "sis-tempah-bilik",
+   "nama": "RuangKita — Tempahan Bilik & Gelanggang",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Hijau zamrud, jadual slot",
+   "penerangan": "Tempahan bilik mesyuarat, dewan & gelanggang futsal/badminton: cegah pertindihan slot, kadar waktu puncak vs biasa & kelulusan. + fail SQL.",
+   "ciri": [
+    "Cegah bertindih",
+    "Kadar puncak",
+    "Kelulusan admin",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f3faf8",
+    "#0d9488",
+    "#f59e0b",
+    "#0f2e2b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-tempah-bilik.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-tempah-bilik.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-tempah-bilik.jpg"
+  },
+  {
+   "fail": "sis-kantin-preoder",
+   "nama": "KantinKu — Pra-Tempahan Kantin & Dapur",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Oren hangat, menu harian",
+   "penerangan": "Pra-tempahan makanan kantin sekolah/pejabat: rumusan dapur automatik kira jumlah setiap menu, baki kredit e-dompet & CSV. + fail SQL.",
+   "ciri": [
+    "Rumusan dapur",
+    "Baki kredit",
+    "Menu harian",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#fffaf5",
+    "#ea580c",
+    "#16a34a",
+    "#29170b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-kantin-preoder.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-kantin-preoder.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-kantin-preoder.jpg"
+  },
+  {
+   "fail": "sis-undi-polling",
+   "nama": "UndiSah — Sistem E-Undian Persatuan",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Biru diraja, carta bar",
+   "penerangan": "E-undian persatuan/kelab: daftar calon, semak 1 ID = 1 undi, carta keputusan langsung & log audit masa undian. + fail SQL.",
+   "ciri": [
+    "1 ID = 1 undi",
+    "Carta langsung",
+    "Log audit",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f4f7fc",
+    "#1d4ed8",
+    "#16a34a",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-undi-polling.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-undi-polling.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-undi-polling.jpg"
+  },
+  {
+   "fail": "sis-dobi-tracker",
+   "nama": "DobiCepat — Pengurusan Kedai Dobi",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Biru langit, 4 status",
+   "penerangan": "Pengurusan dobi & cucian kering: kira ikut berat kg, aliran Terima→Basuh→Kering→Siap, cetak label beg & WhatsApp siap diambil. + fail SQL.",
+   "ciri": [
+    "Kira ikut kg",
+    "Label beg cetak",
+    "WhatsApp siap",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f0f9ff",
+    "#0284c7",
+    "#16a34a",
+    "#0c2438"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-dobi-tracker.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-dobi-tracker.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-dobi-tracker.jpg"
+  },
+  {
+   "fail": "sis-armada-kenderaan",
+   "nama": "ArmadaKu — Kereta Sewa & Kenderaan",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Gelap korporat, ambar",
+   "penerangan": "Pengurusan armada kereta sewa/syarikat: status Tersedia/Disewa/Servis, odometer, amaran tamat cukai jalan & insurans 30 hari. + fail SQL.",
+   "ciri": [
+    "Amaran 30 hari",
+    "Rekod odometer",
+    "Log servis",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f8fafc",
+    "#d97706",
+    "#dc2626",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-armada-kenderaan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-armada-kenderaan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-armada-kenderaan.jpg"
+  },
+  {
+   "fail": "sis-projek-freelance",
+   "nama": "KerjaPro — Projek & Milestone Freelancer",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Ungu moden, invois",
+   "penerangan": "Urus projek klien: pecah fasa milestone, jejak jam kerja, bar kemajuan & tukar fasa siap terus kepada invois cetak PDF. + fail SQL.",
+   "ciri": [
+    "Milestone fasa",
+    "Jejak jam",
+    "Invois cetak",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f5f3ff",
+    "#6d28d9",
+    "#16a34a",
+    "#1e1b4b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-projek-freelance.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-projek-freelance.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-projek-freelance.jpg"
+  },
+  {
+   "fail": "sis-veterinar-haiwan",
+   "nama": "VetSayang — Klinik Haiwan & Hotel Kucing",
+   "kategori": "Sistem & Aplikasi Web",
+   "gaya": "Teal lembut, mesra haiwan",
+   "penerangan": "Sistem klinik haiwan & hotel kucing: rekod vaksinasi & alahan, status bilik penginapan, jadual makan/ubat harian & CSV. + fail SQL.",
+   "ciri": [
+    "Rekod vaksin",
+    "Hotel kucing",
+    "Jadual makan",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#f2fbf9",
+    "#0f766e",
+    "#f97316",
+    "#132a25"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/sis-veterinar-haiwan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/sis-veterinar-haiwan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/sis-veterinar-haiwan.jpg"
+  },
+  {
+   "fail": "biz-kereta-sewa",
+   "nama": "PanduMY — Kereta Sewa & Pemandu",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Biru moden, katalog kereta",
+   "penerangan": "Laman kereta sewa tempatan: katalog Axia/Bezza/Alza/Vellfire, kira hari × diskaun mingguan 10%, ambil lapangan terbang & WhatsApp.",
+   "ciri": [
+    "Tapis jenis",
+    "Diskaun 10%",
+    "Ambil KLIA",
+    "Tempah WhatsApp"
+   ],
+   "warna": [
+    "#f4f7fc",
+    "#1d4ed8",
+    "#f97316",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/biz-kereta-sewa.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/biz-kereta-sewa.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/biz-kereta-sewa.jpg"
+  },
+  {
+   "fail": "biz-pindah-rumah",
+   "nama": "AngkutCepat — Lori Sewa & Pindah Rumah",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Oren + navy industri",
+   "penerangan": "Kalkulator servis pindah rumah: pilih lori 1/3/5 tan, jarak km, tingkat lif vs tangga, pekerja & pembalutan + sebut harga WhatsApp.",
+   "ciri": [
+    "Lori 1/3/5 tan",
+    "Kira jarak km",
+    "Lif vs tangga",
+    "Sebut harga WA"
+   ],
+   "warna": [
+    "#fff8f3",
+    "#ea580c",
+    "#1e3a8a",
+    "#1c1917"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/biz-pindah-rumah.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/biz-pindah-rumah.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/biz-pindah-rumah.jpg"
+  },
+  {
+   "fail": "biz-pelamin-dekor",
+   "nama": "SeriPelamin — Khemah, Pelamin & Fotobooth",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Krim + mawar emas",
+   "penerangan": "Sewa pelamin, khemah & fotobooth: semak ketersediaan tarikh majlis, tukar tema warna & pembina pakej mix-and-match ke WhatsApp.",
+   "ciri": [
+    "Semak tarikh",
+    "Mix & match",
+    "Tema warna",
+    "Tempah WhatsApp"
+   ],
+   "warna": [
+    "#fdf8f6",
+    "#be185d",
+    "#c9a24b",
+    "#2b1720"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/biz-pelamin-dekor.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/biz-pelamin-dekor.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/biz-pelamin-dekor.jpg"
+  },
+  {
+   "fail": "shop-produk-digital",
+   "nama": "KaryaDigital — Kedai E-Book & Templat",
+   "kategori": "E-dagang & Kedai",
+   "gaya": "Gelap kreatif, ungu + mint",
+   "penerangan": "Kedai produk digital (e-book, nota, templat, preset): pratonton muka surat dalam dialog, banding lesen Peribadi/Komersial & laci troli.",
+   "ciri": [
+    "Pratonton bab",
+    "2 jenis lesen",
+    "Laci troli",
+    "Tapis kategori"
+   ],
+   "warna": [
+    "#0f172a",
+    "#7c3aed",
+    "#10b981",
+    "#f8fafc"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/shop-produk-digital.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/shop-produk-digital.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/shop-produk-digital.jpg"
+  },
+  {
+   "fail": "komuniti-persatuan",
+   "nama": "Persatuan Harmoni — Portal PIBG & Koperasi",
+   "kategori": "Komuniti & Pendidikan",
+   "gaya": "Hijau rasmi, komuniti",
+   "penerangan": "Portal persatuan/PIBG/koperasi: semakan status yuran ahli, arkib minit mesyuarat cetak, takwim aktiviti & borang usul AGM.",
+   "ciri": [
+    "Semak yuran",
+    "Minit mesyuarat",
+    "Takwim aktiviti",
+    "Usul AGM"
+   ],
+   "warna": [
+    "#f3f8f5",
+    "#15803d",
+    "#ca8a04",
+    "#14261c"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/komuniti-persatuan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/komuniti-persatuan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/komuniti-persatuan.jpg"
+  },
+  {
+   "fail": "komuniti-alumni",
+   "nama": "Alumni Wawasan — Direktori & Tabung Biasiswa",
+   "kategori": "Komuniti & Pendidikan",
+   "gaya": "Biru akademik + emas",
+   "penerangan": "Portal alumni sekolah/universiti: direktori graduan bertapis tahun & bidang, papan kerja kosong alumni & bar tabung biasiswa.",
+   "ciri": [
+    "Direktori graduan",
+    "Kerja alumni",
+    "Tabung biasiswa",
+    "Tapis bidang"
+   ],
+   "warna": [
+    "#f4f7fb",
+    "#1e40af",
+    "#d97706",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/komuniti-alumni.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/komuniti-alumni.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/komuniti-alumni.jpg"
+  },
+  {
+   "fail": "dok-pdpa-terma",
+   "nama": "Penjana Dasar Privasi (PDPA) & Terma",
+   "kategori": "Dokumen Cetak",
+   "gaya": "Putih bersih, biru undang",
+   "penerangan": "Jana Dasar Privasi PDPA Malaysia, Terma Penggunaan & Polisi Pulangan siap salin HTML/teks untuk laman bisnes (dengan penafian bukan nasihat guaman).",
+   "ciri": [
+    "Dasar PDPA",
+    "Terma & pulangan",
+    "Salin HTML/teks",
+    "Penafian jelas"
+   ],
+   "warna": [
+    "#f8fafc",
+    "#1e3a8a",
+    "#0f766e",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dok-pdpa-terma.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dok-pdpa-terma.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dok-pdpa-terma.jpg"
+  },
+  {
+   "fail": "dok-kontrak-freelance",
+   "nama": "Perjanjian Projek Web A4 (Kontrak)",
+   "kategori": "Dokumen Cetak",
+   "gaya": "Kertas A4 rasmi, serif",
+   "penerangan": "Dokumen kontrak projek web boleh edit terus: skop kerja, bayaran 50/30/20%, had pindaan, tandatangan 2 pihak & cetak PDF.",
+   "ciri": [
+    "Boleh edit terus",
+    "Bayaran 50/30/20",
+    "Ruang tandatangan",
+    "Cetak A4 PDF"
+   ],
+   "warna": [
+    "#ffffff",
+    "#0f172a",
+    "#0f766e",
+    "#e2e8f0"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dok-kontrak-freelance.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dok-kontrak-freelance.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dok-kontrak-freelance.jpg"
+  },
+  {
+   "fail": "alat-erd-builder",
+   "nama": "Pembina ERD & Skema SQL Visual",
+   "kategori": "Alat Pembina (Claude)",
+   "gaya": "Gelap pembangun, cyan",
+   "penerangan": "Tambah jadual, lajur & kunci asing (FK) → lukis rajah ERD SVG secara langsung dan jana skrip CREATE TABLE MySQL siap muat turun .sql.",
+   "ciri": [
+    "Rajah ERD SVG",
+    "Kunci asing FK",
+    "Jana MySQL SQL",
+    "Muat turun .sql"
+   ],
+   "warna": [
+    "#0b1120",
+    "#06b6d4",
+    "#10b981",
+    "#e2e8f0"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-erd-builder.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-erd-builder.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-erd-builder.jpg"
+  },
+  {
+   "fail": "alat-seo-preview",
+   "nama": "Penjana Tag SEO & Pratonton Kongsi",
+   "kategori": "Alat Pembina (Claude)",
+   "gaya": "Cerah moden, teal",
+   "penerangan": "Isi tajuk, penerangan & URL → pratonton serentak hasil Google, kad WhatsApp & Facebook serta jana blok <head> + robots.txt.",
+   "ciri": [
+    "Pratonton Google",
+    "Kad WA & FB",
+    "Kira aksara",
+    "Jana robots.txt"
+   ],
+   "warna": [
+    "#f6f8fb",
+    "#0f766e",
+    "#2563eb",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-seo-preview.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-seo-preview.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-seo-preview.jpg"
+  },
+  {
+   "fail": "alat-kalkulator-web",
+   "nama": "Kalkulator Harga Bina Website",
+   "kategori": "Alat Pembina (Claude)",
+   "gaya": "Indigo bersih, agensi",
+   "penerangan": "Alat freelancer/agensi: pilih jenis laman, halaman & ciri (login, FPX, admin, hosting) → kira julat harga RM, minggu siap & salin sebut harga.",
+   "ciri": [
+    "Julat harga RM",
+    "Anggar minggu",
+    "Pecahan ciri",
+    "Salin sebut harga"
+   ],
+   "warna": [
+    "#f5f6ff",
+    "#4f46e5",
+    "#16a34a",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-kalkulator-web.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-kalkulator-web.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-kalkulator-web.jpg"
+  },
+  {
+   "fail": "alat-dev-harian",
+   "nama": "DevKit — Utiliti Pembangun Luar Talian",
+   "kategori": "Alat Pembina (Claude)",
+   "gaya": "Gelap terminal, hijau mint",
+   "penerangan": "5 alat harian dalam 1 fail tanpa internet: Pemformat JSON, Base64 UTF-8, Penyahkod JWT, Hash SHA-256 (Web Crypto) & Perbandingan Teks Diff.",
+   "ciri": [
+    "JSON Formatter",
+    "Base64 & JWT",
+    "SHA-256 Hash",
+    "Text Diff"
+   ],
+   "warna": [
+    "#0b1120",
+    "#10b981",
+    "#38bdf8",
+    "#e2e8f0"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/alat-dev-harian.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/alat-dev-harian.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/alat-dev-harian.jpg"
+  },
+  {
+   "fail": "komuniti-sekolah-kelas",
+   "nama": "SK Bukit Harapan — Laman sekolah & kelas",
+   "kategori": "Komuniti & Pendidikan",
+   "gaya": "Biru + kuning, ceria",
+   "penerangan": "Laman sekolah rendah: jadual kelas ikut hari (hari ini diserlahkan), kalendar akademik dengan kiraan hari, galeri dan borang pendaftaran murid.",
+   "ciri": [
+    "Jadual dijana",
+    "Kiraan hari",
+    "Galeri",
+    "Borang daftar"
+   ],
+   "warna": [
+    "#f8faff",
+    "#1d4ed8",
+    "#f59e0b",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/komuniti-sekolah-kelas.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/komuniti-sekolah-kelas.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/komuniti-sekolah-kelas.jpg"
+  },
+  {
+   "fail": "shop-kedai-bunga",
+   "nama": "Kelopak & Kasih — Kedai bunga",
+   "kategori": "E-dagang & Kedai",
+   "gaya": "Merah jambu lembut",
+   "penerangan": "Kedai bunga: koleksi jambangan ikut majlis, troli ke WhatsApp dan penjana kad ucapan di canvas yang boleh dimuat turun sebagai PNG.",
+   "ciri": [
+    "Tapis majlis",
+    "Troli WhatsApp",
+    "Kad canvas PNG",
+    "Soalan lazim"
+   ],
+   "warna": [
+    "#fff8fa",
+    "#be185d",
+    "#16a34a",
+    "#3b0a24"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/shop-kedai-bunga.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/shop-kedai-bunga.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/shop-kedai-bunga.jpg"
+  },
+  {
+   "fail": "shop-petshop",
+   "nama": "Cakar Ceria — Kedai haiwan peliharaan",
+   "kategori": "E-dagang & Kedai",
+   "gaya": "Oren hangat + biru",
+   "penerangan": "Pet shop: tapis ikut haiwan, troli WhatsApp, kalkulator makanan harian ikut berat & aktiviti serta grid tempahan grooming.",
+   "ciri": [
+    "Tapis haiwan",
+    "Kalkulator makanan",
+    "Grid slot",
+    "Troli WhatsApp"
+   ],
+   "warna": [
+    "#fffaf5",
+    "#c2410c",
+    "#0ea5e9",
+    "#2a1708"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/shop-petshop.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/shop-petshop.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/shop-petshop.jpg"
+  },
+  {
+   "fail": "biz-futsal-sewa",
+   "nama": "Arena Futsal 7 — Tempahan gelanggang",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Gelap hijau + kuning",
+   "penerangan": "Sewa gelanggang futsal: grid slot 7 hari dengan harga puncak, slot penuh, kalkulator bahagi kos setiap pemain dan WhatsApp.",
+   "ciri": [
+    "Grid slot",
+    "Harga puncak",
+    "Bahagi kos",
+    "Tema gelap"
+   ],
+   "warna": [
+    "#0b1a10",
+    "#15803d",
+    "#facc15",
+    "#ecfdf5"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/biz-futsal-sewa.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/biz-futsal-sewa.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/biz-futsal-sewa.jpg"
+  },
+  {
+   "fail": "biz-gerai-menu-qr",
+   "nama": "Gerai Mak Jah — Menu QR & pesanan meja",
+   "kategori": "Perniagaan & Servis",
+   "gaya": "Merah + kuning gerai",
+   "penerangan": "Menu digital gerai makan: tapis kategori, pesanan dengan nombor meja ke WhatsApp dapur, penjana QR meja boleh cetak dan status buka.",
+   "ciri": [
+    "Menu digital",
+    "Nombor meja",
+    "QR meja SVG",
+    "Status buka"
+   ],
+   "warna": [
+    "#fffbeb",
+    "#b91c1c",
+    "#f59e0b",
+    "#33140a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/biz-gerai-menu-qr.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/biz-gerai-menu-qr.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/biz-gerai-menu-qr.jpg"
+  },
+  {
+   "fail": "korp-kontraktor",
+   "nama": "Binaan Teguh — Kontraktor ubah suai",
+   "kategori": "Profesional & Korporat",
+   "gaya": "Kelabu slate + oren",
+   "penerangan": "Kontraktor ubah suai: kalkulator anggaran julat kos & tempoh, galeri projek, proses 4 langkah dan WhatsApp sebut harga.",
+   "ciri": [
+    "Anggaran julat",
+    "Galeri projek",
+    "Langkah kerja",
+    "WhatsApp"
+   ],
+   "warna": [
+    "#f8fafc",
+    "#334155",
+    "#f97316",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/korp-kontraktor.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/korp-kontraktor.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/korp-kontraktor.jpg"
   }
  ]
 }
