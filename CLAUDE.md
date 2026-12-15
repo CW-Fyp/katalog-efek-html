@@ -225,3 +225,11 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Betulkan limpahan mendatar `alat-crud-php.html` (grid `minmax(0,…)`) dan `belajar-upload-selamat.html` (teks keputusan panjang `overflow-wrap`).
 - sw `katalog-v37`. Ujian: en.py semua halaman (1366/390), suite regresi, penuh.py (semua laluan hash) + clk.py (klik semua butang, 0 ralat JS).
 - Isu tertunggak: rentetan dinamik baharu mesti ditambah ke `D` dalam i18n.js; laman penuh masih BM sahaja; thumbs penuh-* dari pakej.
+
+## v9.23 (15 Dis 2026) — 5 laman penuh baharu (rangka kerja kongsi)
+- `penuh-sekolah`, `penuh-bengkel`, `penuh-salun`, `penuh-gim`, `penuh-tuisyen` (katalog kini 154 templat). Kategori `penuh`, thumbs 640x400, didaftar di `templat.html` (T) + `tools/tpl_meta2.py`; `python3 tools/sync_catalog.py`.
+- Setiap fail = rangka kerja kongsi (router #hash, log masuk/daftar, CRUD admin + CSV, carta bar, dialog, toast, localStorage; render dalam `#root` supaya blok TPL-INFO kekal) + satu objek `APP` khusus tapak (seed, laluan, tab admin). Sumber penjana di luar repo (/tmp/pn: fw.js, fw.css, site-*.js, build.py) — untuk tapak baharu: salin satu site-*.js dan ubah `APP`; ATAU ubah terus fail penuh-*.html (kod sama).
+- Ciri: sekolah (semak keputusan ikut IC, kalendar, pendaftaran 3 langkah), bengkel (anggaran + SST, slot, jejak plat), salun (tempah 4 langkah, slider sebelum/selepas, mata ganjaran), gim (baki tempat langsung, BMI/TDEE, kad ahli), tuisyen (kuiz, yuran + resit, kehadiran).
+- Demo: admin@contoh.my / admin123, aina@contoh.my / demo123 (kata laluan dalam localStorage demo sahaja — kit PHP guna password_hash).
+- Pepijat dibetulkan semasa ujian: tukar tarikh memadam borang (kini nilai medan dikekalkan semasa render semula).
+- Keputusan pengguna: terjemahan EN DIHENTIKAN setakat v9.22 (sambung bila pengguna minta); kerja baharu BM sahaja. Tiada ZIP dihantar — push terus ke GitHub (ZIP AI lain hanya rujukan).

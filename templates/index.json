@@ -1,7 +1,117 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 149,
+ "jumlah": 154,
  "templat": [
+  {
+   "fail": "penuh-sekolah",
+   "nama": "SK Taman Harmoni — Portal Sekolah Penuh",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, biru + emas",
+   "penerangan": "Portal sekolah rendah penuh: Utama, Pengumuman (tapis), Kalendar bulanan, Semak Keputusan ikut IC (gred + carta + cetak), Pendaftaran murid 3 langkah, Akaun ibu bapa dan Admin (pengumuman, murid, markah auto-gred, acara, permohonan).",
+   "ciri": [
+    "Semak keputusan ikut IC",
+    "Kalendar bulanan",
+    "Pendaftaran 3 langkah",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#1d4ed8",
+    "#f59e0b",
+    "#e0e9ff",
+    "#f5f7fc"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-sekolah.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-sekolah.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-sekolah.jpg"
+  },
+  {
+   "fail": "penuh-bengkel",
+   "nama": "AutoPro — Bengkel Kereta Penuh + Jejak Servis",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, merah + hitam",
+   "penerangan": "Laman bengkel penuh: senarai servis, Anggaran Kos (jenis kenderaan + SST), Tempah slot masa (slot penuh dicoret), Jejak Kenderaan ikut no. plat dengan garis masa status, Akaun dan Admin (kerja bengkel, tempahan, harga).",
+   "ciri": [
+    "Jejak plat + garis masa",
+    "Anggaran kos",
+    "Slot tempahan",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#dc2626",
+    "#0f172a",
+    "#fee2e2",
+    "#f7f5f4"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-bengkel.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-bengkel.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-bengkel.jpg"
+  },
+  {
+   "fail": "penuh-salun",
+   "nama": "Ayu Salun — Tempahan Salun Penuh + Mata Ganjaran",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, merah jambu + emas",
+   "penerangan": "Laman salun penuh: servis, tempah ikut servis → stylist → tarikh → slot, galeri sebelum/selepas (slider), kad Mata Ganjaran dengan tahap Perak/Emas/Platinum, Akaun dan Admin.",
+   "ciri": [
+    "Tempah 4 langkah",
+    "Slider sebelum/selepas",
+    "Mata ganjaran",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#be185d",
+    "#a16207",
+    "#fce7f3",
+    "#fdf7f9"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-salun.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-salun.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-salun.jpg"
+  },
+  {
+   "fail": "penuh-gim",
+   "nama": "FitZone — Gim & Kelas Penuh",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, hijau + oren",
+   "penerangan": "Laman gim penuh: pelan bulanan/tahunan, jadual kelas ikut hari dengan baki tempat langsung, tempah/batal kelas, kalkulator BMI + kalori, kad ahli, Akaun dan Admin.",
+   "ciri": [
+    "Baki tempat langsung",
+    "Kalkulator BMI/TDEE",
+    "Kad ahli",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#16a34a",
+    "#ea580c",
+    "#dcfce7",
+    "#f4f8f4"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-gim.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-gim.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-gim.jpg"
+  },
+  {
+   "fail": "penuh-tuisyen",
+   "nama": "Cemerlang Tuisyen — Pusat Tuisyen Penuh",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, ungu + teal",
+   "penerangan": "Laman tuisyen penuh: kelas (tapis tingkatan), daftar pelajar, Kuiz Percubaan interaktif (Matematik/Sains), Akaun ibu bapa dengan kehadiran + bayar yuran + resit, dan Admin.",
+   "ciri": [
+    "Kuiz interaktif",
+    "Semak/bayar yuran",
+    "Kehadiran",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#7c3aed",
+    "#0891b2",
+    "#ede9fe",
+    "#f7f5fc"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-tuisyen.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-tuisyen.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-tuisyen.jpg"
+  },
   {
    "fail": "penuh-kedai",
    "nama": "Pasara.my — Laman E-Dagang Penuh + Admin",
