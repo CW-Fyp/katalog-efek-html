@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "penuh-kedai" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-kedai.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasara.my — Pasaran Moden Malaysia (E-Dagang Penuh)</title>
+<style>
+:root{
+  --bg:#f8f6f2;
+  --surface:#ffffff;
+  --surface-2:#f2eee6;
+  --ink:#1c1917;
+  --muted:#645f59;
+  --line:#e6e0d5;
+  --primary:#0f766e;
+  --primary-d:#115e59;
+  --primary-soft:#e6f4f1;
+  --accent:#ea580c;
+  --accent-d:#c2410c;
+  --accent-soft:#fff1e6;
+  --gold:#d97706;
+  --ok:#15803d;
+  --ok-soft:#dcfce7;
+  --warn:#b45309;
+  --warn-soft:#fef3c7;
+  --bad:#dc2626;
+  --bad-soft:#fee2e2;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 2px 10px rgba(28,25,23,.06);
+  --shadow-lg:0 16px 38px rgba(28,25,23,.12);
+  --max:1220px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI","Inter",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  overflow-x:clip;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.02em}
+.serif{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Demo Bar */
+.demo-bar{
+  background:#1c1917;
+  color:#e7e5e4;
+  font-size:12.5px;
+  padding:7px 16px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.demo-inner{
+  max-width:var(--max);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.demo-left,.demo-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(234,88,12,.18);color:#fdba74;
+  padding:3px 9px;border-radius:99px;font-weight:700;font-size:11.5px;
+}
+.demo-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#fb923c}
+.role-btn{
+  border:1px solid rgba(255,255,255,.18);
+  background:transparent;
+  color:#d6d3d1;
+  padding:4px 10px;
+  border-radius:99px;
+  font-size:12px;
+  font-weight:600;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.role-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.role-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.reset-btn{
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.06);
+  color:#fef3c7;
+  padding:4px 10px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:600;
+}
+.reset-btn:hover{background:rgba(234,88,12,.25);border-color:#fb923c}
+
+/* Navbar */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(248,246,242,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);white-space:nowrap;
+}
+.brand-mark{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--primary),#14b8a6);
+  color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;
+  box-shadow:0 4px 12px rgba(15,118,110,.28);
+}
+.brand span em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:8px}
+.nav-link{
+  padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);
+  display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s;white-space:nowrap;
+}
+.nav-link:hover{background:var(--surface-2);color:var(--ink)}
+.nav-link.active{background:var(--primary-soft);color:var(--primary)}
+.nav-search{
+  flex:1;max-width:300px;margin-left:auto;position:relative;
+}
+.nav-search input{
+  width:100%;padding:8px 34px 8px 13px;border-radius:99px;border:1.5px solid var(--line);
+  background:var(--surface);font-size:13.5px;
+}
+.nav-search input:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+.nav-search button{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  border:0;background:none;padding:4px 6px;color:var(--muted);font-size:14px;
+}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  position:relative;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 12px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--surface);font-size:13.5px;font-weight:700;color:var(--ink);
+  transition:border-color .15s,transform .15s;white-space:nowrap;
+}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary)}
+.count-pill{
+  min-width:20px;height:20px;padding:0 6px;border-radius:99px;
+  background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;
+  display:inline-grid;place-items:center;
+}
+.menu-toggle{display:none;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;font-size:18px;line-height:1}
+.mobile-drawer{
+  display:none;border-top:1px solid var(--line);background:var(--surface);padding:12px 16px;
+}
+.mobile-drawer.open{display:grid;gap:6px}
+.mobile-drawer .nav-link{width:100%;justify-content:space-between}
+
+/* Layout & Common */
+main{flex:1;width:100%;max-width:var(--max);margin:0 auto;padding:24px 16px 64px}
+.view-enter{animation:fadeUp .28s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font-size:26px}
+.sec-head p{color:var(--muted);font-size:14.5px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:11px;padding:10px 18px;font-weight:700;font-size:14px;
+  background:var(--primary);color:#fff;transition:background .15s,transform .15s,box-shadow .15s;
+  white-space:nowrap;
+}
+.btn:hover{background:var(--primary-d);box-shadow:0 6px 18px rgba(15,118,110,.26);transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-accent{background:var(--accent)}
+.btn-accent:hover{background:var(--accent-d);box-shadow:0 6px 18px rgba(234,88,12,.28)}
+.btn-ghost{background:var(--surface-2);color:var(--ink)}
+.btn-ghost:hover{background:#e7e1d5;box-shadow:none}
+.btn-outline{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft);box-shadow:none}
+.btn-danger{background:var(--bad-soft);color:var(--bad)}
+.btn-danger:hover{background:#fecaca;box-shadow:none}
+.btn-sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;
+  font-size:11.5px;font-weight:700;background:var(--surface-2);color:var(--ink);
+}
+.badge-primary{background:var(--primary-soft);color:var(--primary)}
+.badge-accent{background:var(--accent-soft);color:var(--accent)}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+.badge-bad{background:var(--bad-soft);color:var(--bad)}
+
+input,select,textarea{
+  border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);width:100%;
+  transition:border-color .15s,box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+label.field{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--muted)}
+label.field input,label.field select,label.field textarea{font-weight:400;color:var(--ink)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-grid .full{grid-column:1/-1}
+
+/* Hero */
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr);gap:24px;
+  background:linear-gradient(135deg,#0f4c46 0%,#0f766e 58%,#134e4a 100%);
+  color:#fff;border-radius:24px;padding:34px;position:relative;overflow:hidden;
+  margin-bottom:28px;box-shadow:var(--shadow-lg);
+}
+.hero::after{
+  content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(234,88,12,.36),transparent 68%);pointer-events:none;
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;
+  background:rgba(255,255,255,.14);font-size:12.5px;font-weight:700;margin-bottom:14px;
+}
+.hero h1{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
+.hero p.lead{color:rgba(255,255,255,.88);font-size:15.5px;max-width:520px;margin-bottom:20px}
+.countdown{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.26);
+  border:1px solid rgba(255,255,255,.16);padding:8px 14px;border-radius:12px;
+  margin-bottom:22px;flex-wrap:wrap;
+}
+.cd-box{
+  background:rgba(255,255,255,.14);padding:4px 9px;border-radius:8px;
+  font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;
+}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.hero-trust{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.82)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;padding:18px;display:grid;gap:12px;align-content:center;
+  backdrop-filter:blur(8px);position:relative;z-index:1;
+}
+.hero-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero-mini{
+  background:rgba(255,255,255,.96);color:var(--ink);border-radius:14px;padding:10px;
+  display:grid;gap:6px;transition:transform .18s;cursor:pointer;
+}
+.hero-mini:hover{transform:translateY(-3px)}
+.hero-mini .art-wrap{height:84px;border-radius:10px;overflow:hidden}
+.hero-mini strong{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-mini span{font-size:13px;font-weight:800;color:var(--primary)}
+
+/* Category strip */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:32px}
+.cat-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;
+  transition:transform .18s,border-color .18s,box-shadow .18s;text-align:left;
+}
+.cat-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:var(--shadow-lg)}
+.cat-ico{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:var(--primary-soft);font-size:22px;flex-shrink:0;
+}
+.cat-card strong{display:block;font-size:15.5px}
+.cat-card small{color:var(--muted);font-size:12.5px}
+
+/* Product Grid */
+.prod-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.prod-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+  position:relative;
+}
+.prod-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.prod-media{
+  position:relative;aspect-ratio:4/3;background:var(--surface-2);overflow:hidden;cursor:pointer;
+}
+.prod-media svg{width:100%;height:100%}
+.prod-badge{position:absolute;top:10px;left:10px}
+.wish-btn{
+  position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(28,25,23,.1);background:rgba(255,255,255,.92);
+  display:grid;place-items:center;font-size:16px;transition:transform .15s,background .15s;
+}
+.wish-btn:hover{transform:scale(1.08)}
+.wish-btn.on{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
+.prod-body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.prod-cat{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--primary)}
+.prod-title{font-size:15px;font-weight:700;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod-title:hover{color:var(--primary)}
+.prod-meta{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:1px}
+.prod-price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:4px}
+.price{font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.old-price{font-size:13px;color:var(--muted);text-decoration:line-through}
+.prod-foot{padding:0 14px 14px;display:flex;gap:8px}
+.prod-foot .btn{flex:1}
+
+/* Filter Bar */
+.filter-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;margin-bottom:18px;
+}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  border:1.5px solid var(--line);background:var(--surface);color:var(--muted);
+  padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700;transition:.15s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.filter-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filter-controls input,.filter-controls select{width:auto;min-width:170px}
+
+/* Testimonials & Newsletter */
+.testi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.testi-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:grid;gap:10px}
+.newsletter{
+  margin-top:32px;
+  background:linear-gradient(120deg,var(--accent-soft),var(--primary-soft));
+  border:1px solid var(--line);border-radius:20px;padding:28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.newsletter form{display:flex;gap:8px;flex:1;max-width:440px;min-width:250px}
+
+/* Product Detail */
+.crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-bottom:16px;flex-wrap:wrap}
+.crumb a:hover{color:var(--primary);text-decoration:underline}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;margin-bottom:26px}
+.reviews-split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:22px}
+.detail-gallery{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px}
+.detail-stage{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--surface-2)}
+.detail-stage svg{width:100%;height:100%}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{
+  padding:7px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);
+  font-size:13px;font-weight:600;transition:.15s;
+}
+.swatch.active{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.stepper{
+  display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);
+}
+.stepper button{border:0;background:transparent;width:36px;height:38px;font-size:17px;font-weight:700}
+.stepper button:hover{background:var(--surface-2)}
+.stepper span{min-width:34px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px;border-bottom:1.5px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.tab-btn{
+  border:0;background:none;padding:10px 16px;font-weight:700;font-size:14px;color:var(--muted);
+  border-bottom:3px solid transparent;margin-bottom:-1.5px;transition:.15s;
+}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary)}
+.spec-table{width:100%;border-collapse:collapse}
+.spec-table td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.spec-table td:first-child{font-weight:700;color:var(--muted);width:36%}
+.review-item{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.review-item:last-child{border-bottom:0}
+.star-pick{display:flex;gap:4px}
+.star-pick button{border:0;background:none;font-size:24px;color:#d6d3d1;padding:2px;line-height:1}
+.star-pick button.on{color:var(--gold)}
+
+/* Cart & Checkout */
+.cart-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.95fr);gap:22px;align-items:start}
+.cart-item{
+  display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--line);
+}
+.cart-item:last-child{border-bottom:0}
+.cart-thumb{width:86px;height:68px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.summary-row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+.summary-total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding-top:12px;margin-top:8px;border-top:2px solid var(--line)}
+
+/* Orders & Tracker */
+.order-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:16px;margin-bottom:16px}
+.order-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tracker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative}
+.step{
+  text-align:center;position:relative;padding:10px 6px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted);
+}
+.step.done{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.step.current{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 6px 14px rgba(15,118,110,.25)}
+.step-num{display:block;font-size:11px;opacity:.85;margin-bottom:2px}
+
+/* Admin */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.kpi small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.kpi strong{display:block;font-size:28px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:12.5px;color:var(--ok);font-weight:600}
+.kpi .sub.warn{color:var(--accent)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table.data{width:100%;border-collapse:collapse;font-size:13.5px}
+table.data th{text-align:left;padding:12px 14px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap}
+table.data td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data tbody tr:hover{background:#faf8f4}
+.admin-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:18px}
+
+/* Auth */
+.auth-wrap{max-width:480px;margin:16px auto}
+
+/* Dialogs */
+dialog{
+  margin:auto;padding:0;border:1px solid var(--line);border-radius:20px;
+  max-width:560px;width:calc(100% - 24px);background:var(--surface);color:var(--ink);
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(28,25,23,.54);backdrop-filter:blur(3px);overflow:hidden;overscroll-behavior:contain}
+.dlg-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:16px 20px;border-bottom:1px solid var(--line);
+}
+.dlg-body{padding:20px;max-height:74vh;overflow:auto;display:grid;gap:14px}
+.dlg-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+/* Chatbot Kak Sara */
+.chat-fab{
+  position:fixed;right:18px;bottom:18px;z-index:50;
+  border:0;border-radius:99px;padding:12px 18px;
+  background:linear-gradient(135deg,var(--primary),#0d9488);color:#fff;
+  font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:9px;
+  box-shadow:0 12px 30px rgba(15,118,110,.38);transition:transform .18s;
+}
+.chat-fab:hover{transform:translateY(-2px)}
+.chat-dot{width:9px;height:9px;border-radius:50%;background:#fde047}
+.chat-panel{
+  position:fixed;right:18px;bottom:76px;z-index:51;
+  width:min(365px,calc(100vw - 24px));max-height:min(520px,calc(100vh - 110px));
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 20px 50px rgba(28,25,23,.24);display:none;flex-direction:column;overflow:hidden;
+}
+.chat-panel.open{display:flex;animation:fadeUp .2s ease}
+.chat-head{
+  background:linear-gradient(135deg,var(--primary),#115e59);color:#fff;
+  padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.chat-head small{display:block;font-size:11.5px;opacity:.85;font-weight:500}
+.chat-msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#faf8f4}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.45}
+.msg.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:4px}
+.chat-link{
+  display:inline-flex;align-items:center;gap:5px;margin-top:6px;margin-right:6px;
+  padding:4px 9px;border-radius:8px;background:var(--primary-soft);color:var(--primary);
+  font-weight:700;font-size:12px;border:1px solid rgba(15,118,110,.2);
+}
+.chat-link:hover{background:var(--primary);color:#fff}
+.chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);background:var(--surface)}
+.chat-quick button{
+  border:1px solid var(--line);background:var(--surface-2);border-radius:99px;
+  padding:4px 10px;font-size:11.5px;font-weight:700;color:var(--ink);
+}
+.chat-quick button:hover{border-color:var(--primary);color:var(--primary)}
+.chat-form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:var(--surface)}
+.chat-form input{padding:8px 11px;font-size:13.5px}
+
+/* Toast */
+.toast-stack{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;
+  display:grid;gap:8px;pointer-events:none;max-width:calc(100vw - 24px);
+}
+.toast{
+  background:#1c1917;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:600;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);animation:fadeUp .2s ease;text-align:center;
+}
+
+/* Footer */
+footer{
+  margin-top:auto;border-top:1px solid var(--line);background:var(--surface);
+  padding:26px 16px;font-size:13.5px;color:var(--muted);
+}
+.foot-inner{
+  max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+}
+
+/* Responsive */
+@media (max-width:1024px){
+  .prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .admin-grid{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .nav-links,.nav-search{display:none}
+  .menu-toggle{display:inline-flex}
+  .hero{grid-template-columns:1fr;padding:24px}
+  .detail-grid,.cart-layout,.reviews-split{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .prod-body{padding:11px}
+  .prod-foot{padding:0 11px 11px}
+  .cat-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .tracker{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cart-item{grid-template-columns:68px minmax(0,1fr);gap:10px}
+  .cart-item-end{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+  .icon-btn .hide-xs{display:none}
+}
+@media (max-width:420px){
+  .prod-grid{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+@media print{
+  .demo-bar,.site-header,.chat-fab,.chat-panel,footer,main{display:none !important}
+  dialog[open]{position:static;box-shadow:none;border:0;max-width:100%;width:100%}
+  .no-print{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" aria-label="Bar penukaran peranan demo">
+  <div class="demo-inner">
+    <div class="demo-left">
+      <span class="demo-tag">MOD DEMO LANGSUNG</span>
+      <span>Tukar Peranan:</span>
+      <button type="button" class="role-btn" data-role="guest">Awam</button>
+      <button type="button" class="role-btn" data-role="customer">Pelanggan (Aina)</button>
+      <button type="button" class="role-btn" data-role="admin">Admin (Hafiz)</button>
+    </div>
+    <div class="demo-right">
+      <span id="demoWho">Melayari sebagai Tetamu</span>
+      <button type="button" class="reset-btn" id="btnResetDemo">Set Semula Data Demo</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="#utama" class="brand" aria-label="Pasara.my Utama">
+      <span class="brand-mark">P</span>
+      <span>Pasara<em>.my</em></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#utama" class="nav-link" data-nav="utama">Utama</a>
+      <a href="#kedai" class="nav-link" data-nav="kedai">Kedai</a>
+      <a href="#pesanan" class="nav-link" data-nav="pesanan">Pesanan</a>
+      <a href="#hajat" class="nav-link" data-nav="hajat">Hajat <span class="badge badge-primary" id="navWishCount">0</span></a>
+      <a href="#admin" class="nav-link" data-nav="admin">Portal Admin</a>
+    </nav>
+
+    <form class="nav-search" id="quickSearchForm">
+      <input type="search" id="quickSearchInput" placeholder="Cari produk, cth. batik, kopi..." aria-label="Cari produk">
+      <button type="submit" aria-label="Cari">&#128269;</button>
+    </form>
+
+    <div class="nav-actions">
+      <a href="#masuk" class="icon-btn" id="navAuthBtn"><span aria-hidden="true">&#128100;</span><span class="hide-xs" id="navAuthLabel">Masuk</span></a>
+      <a href="#troli" class="icon-btn" aria-label="Troli Beli-Belah">
+        <span aria-hidden="true">&#128722;</span>
+        <span class="hide-xs">Troli</span>
+        <span class="count-pill" id="navCartCount">0</span>
+      </a>
+      <button type="button" class="menu-toggle" id="btnMobileMenu" aria-label="Buka menu navigasi" aria-expanded="false">&#9776;</button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <form id="mobileSearchForm" style="display:flex;gap:8px;margin-bottom:6px">
+      <input type="search" id="mobileSearchInput" placeholder="Cari produk Pasara.my...">
+      <button type="submit" class="btn btn-sm">Cari</button>
+    </form>
+    <a href="#utama" class="nav-link" data-nav="utama">Utama</a>
+    <a href="#kedai" class="nav-link" data-nav="kedai">Kedai (12+ Produk)</a>
+    <a href="#pesanan" class="nav-link" data-nav="pesanan">Pesanan Saya</a>
+    <a href="#hajat" class="nav-link" data-nav="hajat">Senarai Hajat</a>
+    <a href="#admin" class="nav-link" data-nav="admin">Portal Admin</a>
+    <a href="#masuk" class="nav-link" data-nav="masuk">Akaun / Log Masuk</a>
+  </div>
+</header>
+
+<main id="appMain" tabindex="-1"></main>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <strong>Pasara.my</strong> — Pasaran Pilihan Jenama &amp; Kraf Tempatan Malaysia.
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="#kedai">Katalog</a>
+      <a href="#pesanan">Jejak Pesanan</a>
+      <a href="#hajat">Senarai Hajat</a>
+      <a href="#admin">Portal Admin</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Chatbot Kak Sara -->
+<button type="button" class="chat-fab" id="chatToggle" aria-expanded="false" aria-controls="chatPanel">
+  <span class="chat-dot" aria-hidden="true"></span>
+  <span>Tanya Kak Sara</span>
+</button>
+<section class="chat-panel" id="chatPanel" aria-label="Pembantu Maya Kak Sara">
+  <div class="chat-head">
+    <div>
+      <strong>Kak Sara &middot; Pembantu Pasara.my</strong>
+      <small>Aktif sekarang &middot; Tanya baucer, stok &amp; jejak</small>
+    </div>
+    <button type="button" id="chatClose" style="border:0;background:rgba(255,255,255,.18);color:#fff;width:30px;height:30px;border-radius:8px;font-weight:700" aria-label="Tutup sembang">&times;</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-quick" id="chatQuick">
+    <button type="button" data-q="baucer">Baucer aktif</button>
+    <button type="button" data-q="bawah RM50">Bawah RM50</button>
+    <button type="button" data-q="jejak PSR-1001">Jejak PSR-1001</button>
+    <button type="button" data-q="stok rendah">Semak stok</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Tanya Kak Sara..." autocomplete="off">
+    <button type="submit" class="btn btn-sm">Hantar</button>
+  </form>
+</section>
+
+<!-- Receipt Dialog -->
+<dialog id="receiptDlg" closedby="any">
+  <div class="dlg-head">
+    <strong id="receiptTitle">Resit Rasmi Pasara.my</strong>
+    <button type="button" class="btn btn-ghost btn-sm no-print" data-close-dlg="receiptDlg">Tutup</button>
+  </div>
+  <div class="dlg-body" id="receiptBody"></div>
+  <div class="dlg-foot no-print">
+    <button type="button" class="btn btn-outline btn-sm" data-close-dlg="receiptDlg">Tutup</button>
+    <button type="button" class="btn btn-sm" id="btnPrintReceipt">Cetak Resit</button>
+  </div>
+</dialog>
+
+<!-- Product Add/Edit Dialog (Admin) -->
+<dialog id="productDlg" closedby="any">
+  <div class="dlg-head">
+    <strong id="prodDlgTitle">Tambah Produk Baharu</strong>
+    <button type="button" class="btn btn-ghost btn-sm" data-close-dlg="productDlg">Tutup</button>
+  </div>
+  <form id="prodForm">
+    <div class="dlg-body">
+      <input type="hidden" id="pfId">
+      <div class="form-grid">
+        <label class="field full">Nama Produk
+          <input type="text" id="pfName" required placeholder="Cth. Beg Galas Kalisan Air">
+        </label>
+        <label class="field">Kategori
+          <select id="pfCat">
+            <option value="Elektronik">Elektronik</option>
+            <option value="Fesyen">Fesyen</option>
+            <option value="Rumah">Rumah</option>
+            <option value="Makanan">Makanan</option>
+          </select>
+        </label>
+        <label class="field">Ikon Visual
+          <select id="pfArt">
+            <option value="headphones">Fon Kepala</option>
+            <option value="watch">Jam Pintar</option>
+            <option value="keyboard">Papan Kekunci</option>
+            <option value="powerbank">Powerbank</option>
+            <option value="batik">Baju / Batik</option>
+            <option value="tote">Beg Kanvas</option>
+            <option value="sneaker">Kasut</option>
+            <option value="lamp">Lampu Meja</option>
+            <option value="mug">Seramik</option>
+            <option value="coffee">Kopi / Gelas</option>
+            <option value="sambal">Balang Makanan</option>
+            <option value="giftbox">Kotak Hadiah</option>
+          </select>
+        </label>
+        <label class="field">Harga (RM)
+          <input type="number" id="pfPrice" min="1" step="0.5" required>
+        </label>
+        <label class="field">Stok Semasa
+          <input type="number" id="pfStock" min="0" step="1" required>
+        </label>
+        <label class="field full">Varian (pisahkan dengan koma)
+          <input type="text" id="pfVariants" placeholder="Cth. Hitam, Hijau Zamrud, Krim">
+        </label>
+        <label class="field full">Penerangan Ringkas
+          <textarea id="pfDesc" rows="3" required placeholder="Kelebihan dan bahan produk..."></textarea>
+        </label>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-outline btn-sm" data-close-dlg="productDlg">Batal</button>
+      <button type="submit" class="btn btn-sm">Simpan Produk</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'pasara_my_living_v1';
+  const CATEGORIES = ['Elektronik', 'Fesyen', 'Rumah', 'Makanan'];
+  const ORDER_STEPS = ['Dibayar', 'Dibungkus', 'Dihantar', 'Selesai'];
+
+  function esc(val) {
+    return String(val == null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function rm(n) {
+    return 'RM' + Number(n || 0).toFixed(2);
+  }
+
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function buildSeedState() {
+    return {
+      nextOrderNum: 1005,
+      currentUser: null,
+      voucher: '',
+      shippingMethod: 'standard',
+      newsletter: ['salam@pasara.my'],
+      users: [
+        { email: 'pelanggan@pasara.my', pass: 'demo123', name: 'Aina Sofea', role: 'customer', phone: '012-348 9910', address: 'No. 18, Jalan Setia Tropika 4, 40170 Shah Alam, Selangor' },
+        { email: 'admin@pasara.my', pass: 'admin123', name: 'Hafiz Razak', role: 'admin', phone: '019-772 1104', address: 'Hab Operasi Pasara.my, Bangsar South, Kuala Lumpur' }
+      ],
+      wishlist: ['p1', 'p5', 'p11'],
+      cart: [
+        { productId: 'p11', variant: 'Pedas Berapi', qty: 2 }
+      ],
+      products: [
+        {
+          id: 'p1', sku: 'PSR-EL01', name: 'Fon Kepala Studio Nadi ANC', cat: 'Elektronik',
+          price: 289, oldPrice: 349, stock: 14, badge: 'Terlaris', art: 'headphones', c1: '#0f766e', c2: '#134e4a',
+          variants: ['Hitam Arang', 'Hijau Zamrud', 'Krim Pasir'],
+          desc: 'Pembatalan hingar aktif hibrid sehingga 42dB dengan bateri 45 jam dan kusyen busa memori yang selesa sepanjang hari.',
+          specs: [['Sambungan', 'Bluetooth 5.3 + USB-C Audio'], ['Hayat Bateri', '45 Jam (ANC Hidup)'], ['Berat', '248 gram'], ['Jaminan', '1 Tahun Pasara Care']],
+          reviews: [
+            { id: 'r1', author: 'Amirul H.', rating: 5, date: '2026-04-02', text: 'Bunyi bass sangat bersih dan ANC memang senyap bila kerja di kafe.' },
+            { id: 'r2', author: 'Nurul Izzah', rating: 5, date: '2026-04-09', text: 'Bateri tahan hampir seminggu guna ulang-alik LRT. Berbaloi!' }
+          ]
+        },
+        {
+          id: 'p2', sku: 'PSR-EL02', name: 'Jam Pintar Kilat S4 AMOLED', cat: 'Elektronik',
+          price: 399, oldPrice: 459, stock: 9, badge: 'Baharu', art: 'watch', c1: '#1d4ed8', c2: '#0f172a',
+          variants: ['Perak Titanium', 'Hitam Matte'],
+          desc: 'Paparan AMOLED 1.43 inci super cerah, GPS dwi-jalur terbina, pemantauan denyutan nadi 24/7 serta kalis air 5ATM.',
+          specs: [['Skrin', '1.43" AMOLED 60Hz'], ['Kalis Air', '5ATM (Berenang)'], ['Bateri', 'Sehingga 12 Hari'], ['Ciri', 'GPS Dwi-Jalur & NFC']],
+          reviews: [
+            { id: 'r3', author: 'Farhan M.', rating: 5, date: '2026-04-06', text: 'GPS cepat kunci masa lari di Taman Tasik Titiwangsa.' }
+          ]
+        },
+        {
+          id: 'p3', sku: 'PSR-EL03', name: 'Papan Kekunci Mekanikal Senja 75%', cat: 'Elektronik',
+          price: 249, oldPrice: 289, stock: 4, badge: 'Stok Terhad', art: 'keyboard', c1: '#ea580c', c2: '#7c2d12',
+          variants: ['Suis Coklat Taktil', 'Suis Merah Linear'],
+          desc: 'Reka bentuk gasket-mount yang lembut, tombol kawalan audio aluminium, sokongan 3 mod sambungan dan keycap PBT.',
+          specs: [['Susun Atur', '75% (82 Kekunci + Tombol)'], ['Sambungan', '2.4GHz / Bluetooth / USB-C'], ['Hot-Swap', 'Ya (3/5-Pin)'], ['Bateri', '4000mAh']],
+          reviews: [
+            { id: 'r4', author: 'Syafiq Dev', rating: 5, date: '2026-04-11', text: 'Bunyi thock sedap terus keluar kotak. Seronok menaip kod!' }
+          ]
+        },
+        {
+          id: 'p4', sku: 'PSR-EL04', name: 'Powerbank Pantas 20000mAh GaN', cat: 'Elektronik',
+          price: 119, oldPrice: 149, stock: 22, badge: 'Jimat', art: 'powerbank', c1: '#334155', c2: '#0f172a',
+          variants: ['Kelabu Grafit', 'Biru Laut'],
+          desc: 'Pengecasan pantas PD 65W yang mampu mengecas telefon pintar, tablet dan komputer riba nipis dengan skrin peratus digital.',
+          specs: [['Kapasiti', '20,000mAh (Lulus Kabin)'], ['Output Maksimum', '65W USB-C PD'], ['Port', '2x USB-C, 1x USB-A'], ['Berat', '360 gram']],
+          reviews: [
+            { id: 'r5', author: 'Mei Ling', rating: 4, date: '2026-04-04', text: 'Boleh cas MacBook Air saya waktu kecemasan. Mantap.' }
+          ]
+        },
+        {
+          id: 'p5', sku: 'PSR-FS01', name: 'Kemeja Batik Moden Terengganu', cat: 'Fesyen',
+          price: 148, oldPrice: 175, stock: 18, badge: 'Kraf Tempatan', art: 'batik', c1: '#0f766e', c2: '#d97706',
+          variants: ['Saiz S', 'Saiz M', 'Saiz L', 'Saiz XL'],
+          desc: 'Batik lukis tangan motif pucuk rebung kontemporari menggunakan kapas satin sejuk yang tidak mudah berkedut.',
+          specs: [['Fabrik', '100% Kapas Satin Sejuk'], ['Potongan', 'Tailored Regular Fit'], ['Asal', 'Kuala Terengganu'], ['Penjagaan', 'Basuhan Tangan Lembut']],
+          reviews: [
+            { id: 'r6', author: 'Zulhelmi', rating: 5, date: '2026-04-08', text: 'Kain sejuk sangat pakai kenduri tengah hari. Warna eksklusif!' }
+          ]
+        },
+        {
+          id: 'p6', sku: 'PSR-FS02', name: 'Beg Tote Kanvas Tenun Nusantara', cat: 'Fesyen',
+          price: 79, oldPrice: 0, stock: 26, badge: 'Pilihan Editor', art: 'tote', c1: '#b45309', c2: '#78350f',
+          variants: ['Krim Natural', 'Hijau Lumut'],
+          desc: 'Kanvas berat 16oz kalis percikan air dengan ruang komputer riba 15 inci berlapik, poket botol dan tali bahu ergonomik.',
+          specs: [['Bahan', 'Kanvas Kapas 16oz'], ['Ruang Laptop', 'Muat sehingga 15.6"'], ['Dimensi', '40cm x 34cm x 13cm'], ['Penutup', 'Zip Loyang YKK']],
+          reviews: [
+            { id: 'r7', author: 'Aina Sofea', rating: 5, date: '2026-04-05', text: 'Beg harian paling lasak pernah saya beli. Jahitan kemas.' }
+          ]
+        },
+        {
+          id: 'p7', sku: 'PSR-FS03', name: 'Kasut Lari Ringan Merapi Pro', cat: 'Fesyen',
+          price: 229, oldPrice: 269, stock: 5, badge: 'Stok Terhad', art: 'sneaker', c1: '#dc2626', c2: '#7f1d1d',
+          variants: ['UK 7', 'UK 8', 'UK 9', 'UK 10'],
+          desc: 'Tapak tengah busa anjal berdaya lantun tinggi dengan bahagian atas jaringan bernafas untuk larian bandar dan jalan harian.',
+          specs: [['Berat', '235g (UK 8)'], ['Tapak', 'Getah Cengkaman Basah'], ['Jatuhan Tumit', '8mm'], ['Kegunaan', 'Larian 5K–21K & Harian']],
+          reviews: [
+            { id: 'r8', author: 'Arvind K.', rating: 5, date: '2026-04-10', text: 'Sangat ringan dan kusyen empuk, tak sakit lutut lepas 10km.' }
+          ]
+        },
+        {
+          id: 'p8', sku: 'PSR-RM01', name: 'Lampu Meja Pintar Kayu Jati', cat: 'Rumah',
+          price: 135, oldPrice: 159, stock: 11, badge: 'Estetik', art: 'lamp', c1: '#92400e', c2: '#451a03',
+          variants: ['Cahaya Hangat', '3-Mod Suhu Warna'],
+          desc: 'Tapak kayu jati semula jadi digandingkan dengan kawalan sentuh malap berperingkat dan pencahayaan bebas kelipan mesra mata.',
+          specs: [['Kecerahan', '600 Lumen CRI 95+'], ['Suhu Warna', '2700K – 5000K'], ['Bahan', 'Kayu Jati & Aluminium'], ['Kuasa', 'USB-C 10W']],
+          reviews: [
+            { id: 'r9', author: 'Hana L.', rating: 5, date: '2026-04-03', text: 'Terus naik seri meja kerja rumah. Cahaya lembut sangat.' }
+          ]
+        },
+        {
+          id: 'p9', sku: 'PSR-RM02', name: 'Set Cawan Seramik Kraf Ipoh (4 Biji)', cat: 'Rumah',
+          price: 88, oldPrice: 0, stock: 15, badge: 'Kraf Tangan', art: 'mug', c1: '#57534e', c2: '#292524',
+          variants: ['Tanah Liat Hangat', 'Kelabu Kabut'],
+          desc: 'Dibakar pada suhu 1240°C oleh tukang tembikar tempatan. Kemasan glis matte organik, selamat untuk mesin basuh pinggan.',
+          specs: [['Kandungan', '4x Cawan 280ml'], ['Bahan', 'Stoneware Kraf'], ['Ketuhar Gelombang', 'Selamat'], ['Asal', 'Ipoh, Perak']],
+          reviews: [
+            { id: 'r10', author: 'Puan Salmah', rating: 5, date: '2026-04-07', text: 'Bungkusan tebal dengan kotak selamat, tiada retak langsung!' }
+          ]
+        },
+        {
+          id: 'p10', sku: 'PSR-RM03', name: 'Penapis Kopi Tuang Kaca Borosilikat', cat: 'Rumah',
+          price: 65, oldPrice: 78, stock: 19, badge: 'Popular', art: 'coffee', c1: '#0f766e', c2: '#155e75',
+          variants: ['400ml', '600ml'],
+          desc: 'Karaf kaca borosilikat tahan haba bersama penapis keluli tahan karat mikro-halus untuk bancuhan kopi V60 yang bersih.',
+          specs: [['Kaca', 'Borosilikat Tahan 150°C'], ['Penapis', 'Keluli 304 Tanpa Kertas'], ['Pemegang', 'Lengan Kayu Walnut'], ['Penjagaan', 'Mudah Dibilas']],
+          reviews: [
+            { id: 'r11', author: 'Firdaus B.', rating: 4, date: '2026-04-01', text: 'Senang cuci dan tak perlu beli kertas penapis tiap bulan.' }
+          ]
+        },
+        {
+          id: 'p11', sku: 'PSR-MK01', name: 'Sambal Bilis Garing Warisan Mak', cat: 'Makanan',
+          price: 24, oldPrice: 28, stock: 42, badge: 'Bawah RM50', art: 'sambal', c1: '#b91c1c', c2: '#7f1d1d',
+          variants: ['Pedas Manja', 'Pedas Berapi'],
+          desc: 'Ikan bilis mata biru Pangkor digoreng rangup bersama cili kering kisar dan bawang goreng garing tanpa bahan pengawet.',
+          specs: [['Berat Bersih', '220 gram'], ['Status', 'Halal JAKIM'], ['Ketahanan', '6 Bulan Suhu Bilik'], ['Ramuan Utama', 'Bilis Pangkor & Cili']],
+          reviews: [
+            { id: 'r12', author: 'Nadia R.', rating: 5, date: '2026-04-12', text: 'Makan dengan nasi panas dan telur mata saja dah cukup padu!' },
+            { id: 'r13', author: 'Irfan Z.', rating: 5, date: '2026-04-13', text: 'Bilis rangup walaupun dah buka seminggu. Repeat order kali ke-3.' }
+          ]
+        },
+        {
+          id: 'p12', sku: 'PSR-MK02', name: 'Kotak Hadiah Kopi Liberica & Dodol', cat: 'Makanan',
+          price: 46, oldPrice: 54, stock: 3, badge: 'Bawah RM50', art: 'giftbox', c1: '#ca8a04', c2: '#713f12',
+          variants: ['Pek Klasik Melaka', 'Pek Pandan Wangi'],
+          desc: 'Gabungan serbuk kopi Liberica Johor panggang sederhana (200g) bersama 12 kiub dodol gula melaka cair di mulut dalam kotak hadiah.',
+          specs: [['Kandungan', 'Kopi 200g + 12 Kiub Dodol'], ['Status', 'Halal & Buatan Muslim'], ['Pembungkusan', 'Kotak Keras + Kad Ucapan'], ['Sesuai Untuk', 'Hadiah Korporat / Keluarga']],
+          reviews: [
+            { id: 'r14', author: 'Siti Aishah', rating: 5, date: '2026-04-11', text: 'Beli untuk buah tangan mak mertua, semua puji dodol lembut!' }
+          ]
+        }
+      ],
+      orders: [
+        {
+          id: 'PSR-1001', date: '2026-04-11', customer: 'Aina Sofea', email: 'pelanggan@pasara.my',
+          phone: '012-348 9910', address: 'No. 18, Jalan Setia Tropika 4, Shah Alam',
+          payment: 'FPX Perbankan Dalam Talian', shipping: 'Kurier Standard', shippingFee: 8,
+          voucher: 'JIMAT10', discount: 31.30, sst: 16.90, total: 306.60, status: 'Dihantar',
+          items: [
+            { productId: 'p1', name: 'Fon Kepala Studio Nadi ANC', cat: 'Elektronik', variant: 'Hijau Zamrud', price: 289, qty: 1 },
+            { productId: 'p11', name: 'Sambal Bilis Garing Warisan Mak', cat: 'Makanan', variant: 'Pedas Berapi', price: 24, qty: 1 }
+          ]
+        },
+        {
+          id: 'PSR-1002', date: '2026-04-12', customer: 'Danial Hakim', email: 'danial@contoh.my',
+          phone: '013-661 2049', address: '22-05 Residensi Vista, Cheras, KL',
+          payment: 'DuitNow QR', shipping: 'Ekspres Esok Sampai', shippingFee: 15,
+          voucher: '', discount: 0, sst: 17.76, total: 328.76, status: 'Dibungkus',
+          items: [
+            { productId: 'p5', name: 'Kemeja Batik Moden Terengganu', cat: 'Fesyen', variant: 'Saiz L', price: 148, qty: 2 }
+          ]
+        },
+        {
+          id: 'PSR-1003', date: '2026-04-09', customer: 'Aina Sofea', email: 'pelanggan@pasara.my',
+          phone: '012-348 9910', address: 'No. 18, Jalan Setia Tropika 4, Shah Alam',
+          payment: 'Kad Kredit / Debit', shipping: 'Kurier Standard', shippingFee: 0,
+          voucher: 'POSPERCUMA', discount: 0, sst: 13.38, total: 236.38, status: 'Selesai',
+          items: [
+            { productId: 'p8', name: 'Lampu Meja Pintar Kayu Jati', cat: 'Rumah', variant: '3-Mod Suhu Warna', price: 135, qty: 1 },
+            { productId: 'p9', name: 'Set Cawan Seramik Kraf Ipoh (4 Biji)', cat: 'Rumah', variant: 'Tanah Liat Hangat', price: 88, qty: 1 }
+          ]
+        },
+        {
+          id: 'PSR-1004', date: '2026-04-14', customer: 'Farah Nadia', email: 'farah@contoh.my',
+          phone: '017-891 4450', address: 'Lot 8, Taman Melawati, 53100 Kuala Lumpur',
+          payment: 'DuitNow QR', shipping: 'Kurier Standard', shippingFee: 8,
+          voucher: '', discount: 0, sst: 14.94, total: 271.94, status: 'Dibayar',
+          items: [
+            { productId: 'p3', name: 'Papan Kekunci Mekanikal Senja 75%', cat: 'Elektronik', variant: 'Suis Coklat Taktil', price: 249, qty: 1 }
+          ]
+        }
+      ]
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return buildSeedState();
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.products)) return buildSeedState();
+      return parsed;
+    } catch {
+      return buildSeedState();
+    }
+  }
+
+  let state = loadState();
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    syncHeaderUI();
+  }
+
+  // Ephemeral UI state
+  const ui = {
+    shopCat: 'Semua',
+    shopQuery: '',
+    shopSort: 'popular',
+    detailVariant: '',
+    detailQty: 1,
+    detailTab: 'specs',
+    detailRating: 5,
+    adminTab: 'ringkasan',
+    orderSearch: '',
+    authMode: 'masuk',
+    chatOpen: false,
+    chatMessages: [
+      {
+        from: 'bot',
+        html: 'Hai! Saya <strong>Kak Sara</strong> dari Pasara.my. Tanya saya tentang <strong>baucer</strong>, produk <strong>bawah RM50</strong>, semakan <strong>stok</strong>, atau <strong>jejak PSR-1001</strong>!'
+      }
+    ]
+  };
+
+  // Offline SVG Product Art
+  function productArtSVG(art, c1, c2, label) {
+    const g1 = c1 || '#0f766e';
+    const g2 = c2 || '#134e4a';
+    const uid = 'g' + Math.random().toString(36).slice(2, 8);
+    let shape = '';
+    switch (art) {
+      case 'headphones':
+        shape = `
+          <path d="M90 122 C90 66 210 66 210 122" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+          <rect x="74" y="112" width="32" height="58" rx="14" fill="#fff"/>
+          <rect x="194" y="112" width="32" height="58" rx="14" fill="#fff"/>
+          <rect x="86" y="122" width="12" height="38" rx="6" fill="${g1}" opacity=".85"/>
+          <rect x="202" y="122" width="12" height="38" rx="6" fill="${g1}" opacity=".85"/>
+        `;
+        break;
+      case 'watch':
+        shape = `
+          <rect x="128" y="34" width="44" height="156" rx="14" fill="rgba(255,255,255,.32)"/>
+          <circle cx="150" cy="112" r="46" fill="#0f172a" stroke="#fff" stroke-width="8"/>
+          <circle cx="150" cy="112" r="34" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="140 80"/>
+          <line x1="150" y1="112" x2="150" y2="88" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="150" y1="112" x2="170" y2="112" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/>
+        `;
+        break;
+      case 'keyboard':
+        shape = `
+          <rect x="52" y="74" width="196" height="84" rx="14" fill="#fff" opacity=".95"/>
+          <g fill="${g1}" opacity=".82">
+            <rect x="66" y="88" width="22" height="16" rx="4"/><rect x="94" y="88" width="22" height="16" rx="4"/>
+            <rect x="122" y="88" width="22" height="16" rx="4"/><rect x="150" y="88" width="22" height="16" rx="4"/>
+            <rect x="178" y="88" width="22" height="16" rx="4"/><circle cx="224" cy="96" r="10" fill="#ea580c"/>
+            <rect x="66" y="110" width="28" height="16" rx="4"/><rect x="100" y="110" width="22" height="16" rx="4"/>
+            <rect x="128" y="110" width="22" height="16" rx="4"/><rect x="156" y="110" width="22" height="16" rx="4"/>
+            <rect x="184" y="110" width="48" height="16" rx="4"/>
+            <rect x="96" y="132" width="104" height="14" rx="4"/>
+          </g>
+        `;
+        break;
+      case 'powerbank':
+        shape = `
+          <rect x="96" y="48" width="108" height="134" rx="20" fill="#fff" opacity=".96"/>
+          <rect x="114" y="68" width="72" height="32" rx="8" fill="#0f172a"/>
+          <text x="150" y="90" text-anchor="middle" fill="#4ade80" font-size="16" font-weight="800" font-family="sans-serif">98%</text>
+          <path d="M156 112 L138 140 L152 140 L144 166 L166 134 L151 134 Z" fill="${g1}"/>
+        `;
+        break;
+      case 'batik':
+        shape = `
+          <path d="M110 56 L150 72 L190 56 L222 86 L202 114 L186 102 L186 178 L114 178 L114 102 L98 114 L78 86 Z" fill="#fff" opacity=".95"/>
+          <path d="M126 98 Q150 82 174 98 Q150 116 126 98 Z M126 132 Q150 116 174 132 Q150 150 126 132 Z" fill="${g2}" opacity=".85"/>
+          <line x1="150" y1="72" x2="150" y2="176" stroke="${g1}" stroke-width="3"/>
+        `;
+        break;
+      case 'tote':
+        shape = `
+          <path d="M120 82 C120 42 180 42 180 82" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+          <rect x="86" y="80" width="128" height="100" rx="16" fill="#fff" opacity=".95"/>
+          <path d="M86 126 H214" stroke="${g1}" stroke-width="10" opacity=".28"/>
+          <rect x="128" y="108" width="44" height="34" rx="8" fill="${g1}" opacity=".85"/>
+        `;
+        break;
+      case 'sneaker':
+        shape = `
+          <path d="M62 142 C72 110 108 106 128 84 L162 108 C184 118 224 118 238 138 C242 146 238 156 226 156 H68 C58 156 58 148 62 142 Z" fill="#fff" opacity=".96"/>
+          <rect x="60" y="152" width="180" height="14" rx="7" fill="#fef3c7"/>
+          <path d="M108 128 L164 138" stroke="${g1}" stroke-width="8" stroke-linecap="round"/>
+        `;
+        break;
+      case 'lamp':
+        shape = `
+          <path d="M106 60 H194 L214 114 H86 Z" fill="#fef3c7" opacity=".96"/>
+          <rect x="144" y="114" width="12" height="44" fill="#fff"/>
+          <rect x="112" y="156" width="76" height="22" rx="10" fill="#fff"/>
+          <ellipse cx="150" cy="126" rx="44" ry="10" fill="#fde047" opacity=".35"/>
+        `;
+        break;
+      case 'mug':
+        shape = `
+          <rect x="92" y="76" width="96" height="94" rx="18" fill="#fff" opacity=".96"/>
+          <path d="M188 94 C216 94 216 146 188 146" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+          <path d="M122 58 Q128 46 122 38 M146 58 Q152 46 146 38 M170 58 Q176 46 170 38" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+          <rect x="92" y="138" width="96" height="18" fill="${g1}" opacity=".25"/>
+        `;
+        break;
+      case 'coffee':
+        shape = `
+          <polygon points="104,54 196,54 166,104 134,104" fill="#fff" opacity=".92"/>
+          <path d="M122 104 H178 L194 166 C196 174 190 180 182 180 H118 C110 180 104 174 106 166 Z" fill="#fff" opacity=".88"/>
+          <path d="M114 146 H186 L191 168 C192 173 188 176 182 176 H118 C112 176 108 173 109 168 Z" fill="#78350f"/>
+          <rect x="128" y="100" width="44" height="12" rx="4" fill="#d97706"/>
+        `;
+        break;
+      case 'sambal':
+        shape = `
+          <rect x="114" y="48" width="72" height="22" rx="7" fill="#1c1917"/>
+          <rect x="98" y="68" width="104" height="112" rx="22" fill="#fff" opacity=".95"/>
+          <rect x="106" y="84" width="88" height="86" rx="14" fill="#b91c1c"/>
+          <rect x="112" y="106" width="76" height="38" rx="8" fill="#fef3c7"/>
+          <text x="150" y="129" text-anchor="middle" fill="#7f1d1d" font-size="13" font-weight="800" font-family="sans-serif">SAMBAL</text>
+        `;
+        break;
+      default:
+        shape = `
+          <rect x="84" y="82" width="132" height="96" rx="14" fill="#fff" opacity=".96"/>
+          <rect x="76" y="68" width="148" height="24" rx="8" fill="#fef3c7"/>
+          <rect x="142" y="68" width="16" height="110" fill="${g1}"/>
+          <path d="M150 68 C130 42 108 56 124 68 M150 68 C170 42 192 56 176 68" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        `;
+    }
+    return `
+      <svg viewBox="0 0 300 225" role="img" aria-label="${esc(label || 'Ilustrasi produk')}">
+        <defs>
+          <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${g1}"/>
+            <stop offset="100%" stop-color="${g2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="225" fill="url(#${uid})"/>
+        <circle cx="48" cy="42" r="66" fill="#fff" opacity=".08"/>
+        <circle cx="262" cy="196" r="80" fill="#fff" opacity=".1"/>
+        ${shape}
+      </svg>
+    `;
+  }
+
+  function avgRating(p) {
+    if (!p.reviews || !p.reviews.length) return 4.8;
+    const sum = p.reviews.reduce((a, r) => a + Number(r.rating || 5), 0);
+    return Math.round((sum / p.reviews.length) * 10) / 10;
+  }
+
+  function starText(r) {
+    const full = Math.round(r);
+    return '\u2605'.repeat(full) + '\u2606'.repeat(Math.max(0, 5 - full));
+  }
+
+  function toast(msg) {
+    const stack = document.getElementById('toastStack');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    stack.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  // Accessible Dialog helpers (native showModal, closedby="any", outside pointer fallback, reset returnValue)
+  function wireDialog(id) {
+    const dlg = document.getElementById(id);
+    if (!dlg) return;
+    let downOutside = false;
+    dlg.addEventListener('pointerdown', (e) => {
+      if (e.target === dlg) {
+        const rect = dlg.getBoundingClientRect();
+        downOutside = e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+      } else {
+        downOutside = false;
+      }
+    });
+    dlg.addEventListener('pointerup', (e) => {
+      if (downOutside && e.target === dlg) {
+        const rect = dlg.getBoundingClientRect();
+        const upOutside = e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+        if (upOutside) dlg.close('backdrop');
+      }
+      downOutside = false;
+    });
+    dlg.addEventListener('close', () => {
+      dlg.returnValue = '';
+    });
+  }
+  wireDialog('receiptDlg');
+  wireDialog('productDlg');
+
+  document.addEventListener('click', (e) => {
+    const closeId = e.target.closest('[data-close-dlg]')?.getAttribute('data-close-dlg');
+    if (closeId) {
+      const dlg = document.getElementById(closeId);
+      if (dlg && dlg.open) dlg.close('cancel');
+    }
+  });
+
+  // Cart & Wishlist Actions
+  function addToCart(productId, variant, qty) {
+    const p = state.products.find(x => x.id === productId);
+    if (!p) return;
+    if (p.stock <= 0) {
+      toast('Maaf, produk ini telah habis stok.');
+      return;
+    }
+    const chosenVariant = variant || (p.variants && p.variants[0]) || 'Standard';
+    const addQty = Math.max(1, Number(qty) || 1);
+    const existing = state.cart.find(c => c.productId === productId && c.variant === chosenVariant);
+    const totalWanted = (existing ? existing.qty : 0) + addQty;
+    if (totalWanted > p.stock) {
+      toast('Kuantiti melebihi baki stok (' + p.stock + ' unit).');
+      return;
+    }
+    if (existing) existing.qty += addQty;
+    else state.cart.push({ productId, variant: chosenVariant, qty: addQty });
+    saveState();
+    toast('Ditambah ke troli: ' + p.name);
+  }
+
+  function toggleWishlist(productId) {
+    const idx = state.wishlist.indexOf(productId);
+    if (idx >= 0) {
+      state.wishlist.splice(idx, 1);
+      toast('Dibuang daripada Senarai Hajat.');
+    } else {
+      state.wishlist.push(productId);
+      toast('Disimpan ke Senarai Hajat!');
+    }
+    saveState();
+  }
+
+  function switchDemoRole(role) {
+    if (role === 'guest') {
+      state.currentUser = null;
+      toast('Bertukar ke mod Awam (Tetamu).');
+    } else if (role === 'customer') {
+      const u = state.users.find(x => x.email === 'pelanggan@pasara.my') || state.users[0];
+      state.currentUser = { email: u.email, name: u.name, role: 'customer' };
+      toast('Log masuk sebagai Pelanggan: ' + u.name);
+    } else if (role === 'admin') {
+      const u = state.users.find(x => x.role === 'admin');
+      state.currentUser = { email: u.email, name: u.name, role: 'admin' };
+      toast('Log masuk sebagai Admin: ' + u.name);
+    }
+    saveState();
+    renderRoute();
+  }
+
+  function syncHeaderUI() {
+    const cartCount = state.cart.reduce((a, c) => a + c.qty, 0);
+    document.getElementById('navCartCount').textContent = cartCount;
+    document.getElementById('navWishCount').textContent = state.wishlist.length;
+
+    const u = state.currentUser;
+    const role = u ? u.role : 'guest';
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.role === role);
+    });
+    document.getElementById('demoWho').textContent = u
+      ? (u.role === 'admin' ? 'Admin: ' : 'Pelanggan: ') + u.name
+      : 'Melayari sebagai Tetamu';
+    document.getElementById('navAuthLabel').textContent = u ? u.name.split(' ')[0] : 'Masuk';
+  }
+
+  // Promo Countdown Timer
+  let countdownEnd = Date.now() + (7 * 3600 + 42 * 60 + 19) * 1000;
+  function updateCountdownDOM() {
+    const el = document.getElementById('promoCountdown');
+    if (!el) return;
+    let diff = Math.max(0, Math.floor((countdownEnd - Date.now()) / 1000));
+    if (diff === 0) {
+      countdownEnd = Date.now() + 8 * 3600 * 1000;
+      diff = 8 * 3600;
+    }
+    const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+    const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+    const s = String(diff % 60).padStart(2, '0');
+    el.innerHTML = `<span style="font-size:12.5px;font-weight:700">Tamat Dalam:</span> <span class="cd-box">${h}j</span> <span class="cd-box">${m}m</span> <span class="cd-box">${s}s</span>`;
+  }
+  setInterval(updateCountdownDOM, 1000);
+
+  // Reusable Product Card HTML
+  function renderProductCard(p) {
+    const wished = state.wishlist.includes(p.id);
+    const rating = avgRating(p);
+    const out = p.stock <= 0;
+    return `
+      <article class="prod-card">
+        <div class="prod-media" data-go="#produk-${esc(p.id)}">
+          ${productArtSVG(p.art, p.c1, p.c2, p.name)}
+          ${p.badge ? `<span class="badge badge-accent prod-badge">${esc(p.badge)}</span>` : ''}
+          <button type="button" class="wish-btn ${wished ? 'on' : ''}" data-wish="${esc(p.id)}" aria-label="${wished ? 'Buang dari hajat' : 'Simpan ke hajat'}">${wished ? '&#9829;' : '&#9825;'}</button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">${esc(p.cat)}</div>
+          <a href="#produk-${esc(p.id)}" class="prod-title">${esc(p.name)}</a>
+          <div class="prod-meta">
+            <span><span class="stars">${starText(rating)}</span> ${rating.toFixed(1)} (${p.reviews.length})</span>
+            <span class="${p.stock <= 5 ? 'badge badge-warn' : ''}">${out ? 'Habis' : 'Stok ' + p.stock}</span>
+          </div>
+          <div class="prod-price-row">
+            <span class="price">${rm(p.price)}</span>
+            ${p.oldPrice > p.price ? `<span class="old-price">${rm(p.oldPrice)}</span>` : ''}
+          </div>
+        </div>
+        <div class="prod-foot">
+          <button type="button" class="btn btn-sm" data-add="${esc(p.id)}" ${out ? 'disabled' : ''}>${out ? 'Habis Stok' : '+ Troli'}</button>
+          <a href="#produk-${esc(p.id)}" class="btn btn-outline btn-sm">Butiran</a>
+        </div>
+      </article>
+    `;
+  }
+
+  // VIEWS
+  function viewUtama() {
+    const catIcons = { Elektronik: '&#127911;', Fesyen: '&#128085;', Rumah: '&#127968;', Makanan: '&#127835;' };
+    const catCards = CATEGORIES.map(cat => {
+      const cnt = state.products.filter(p => p.cat === cat).length;
+      return `
+        <button type="button" class="cat-card" data-jump-cat="${esc(cat)}">
+          <span class="cat-ico" aria-hidden="true">${catIcons[cat] || '&#128717;'}</span>
+          <div>
+            <strong>${esc(cat)}</strong>
+            <small>${cnt} produk pilihan</small>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    const bestsellers = state.products.slice(0, 4).map(renderProductCard).join('');
+    const heroMini = [state.products[0], state.products[4], state.products[7], state.products[10]].filter(Boolean).map(p => `
+      <div class="hero-mini" data-go="#produk-${esc(p.id)}">
+        <div class="art-wrap">${productArtSVG(p.art, p.c1, p.c2, p.name)}</div>
+        <strong>${esc(p.name)}</strong>
+        <span>${rm(p.price)}</span>
+      </div>
+    `).join('');
+
+    return `
+      <div class="view-enter">
+        <section class="hero">
+          <div>
+            <span class="hero-kicker">&#9889; Jualan Kilat Hujung Minggu &middot; Kod: JIMAT10</span>
+            <h1 class="serif">Kurasi Produk Moden &amp; Kraf Terbaik Malaysia.</h1>
+            <p class="lead">Dari gajet harian berprestasi tinggi hingga batik lukis tangan dan juadah warisan — dihantar terus dari gudang tempatan dalam 24 jam.</p>
+            <div class="countdown" id="promoCountdown"></div>
+            <div class="hero-cta">
+              <a href="#kedai" class="btn btn-accent">Teroka Katalog (${state.products.length})</a>
+              <a href="#pesanan" class="btn" style="background:rgba(255,255,255,.16)">Jejak Pesanan</a>
+            </div>
+            <div class="hero-trust">
+              <span>&#10003; Pos Percuma (POSPERCUMA)</span>
+              <span>&#10003; FPX &amp; DuitNow QR</span>
+              <span>&#10003; Jaminan 30 Hari</span>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:14px">Pilihan Hangat Minggu Ini</strong>
+              <span class="badge" style="background:rgba(255,255,255,.2);color:#fff">Stok Langsung</span>
+            </div>
+            <div class="hero-mini-grid">${heroMini}</div>
+          </div>
+        </section>
+
+        <section style="margin-bottom:32px">
+          <div class="sec-head">
+            <div>
+              <h2>Kategori Utama</h2>
+              <p>Pilih kategori untuk menapis katalog Pasara.my secara serta-merta.</p>
+            </div>
+          </div>
+          <div class="cat-grid">${catCards}</div>
+        </section>
+
+        <section style="margin-bottom:34px">
+          <div class="sec-head">
+            <div>
+              <h2>Produk Terlaris</h2>
+              <p>Dinilai tinggi oleh ribuan pembeli seluruh Semenanjung, Sabah &amp; Sarawak.</p>
+            </div>
+            <a href="#kedai" class="btn btn-outline btn-sm">Lihat Semua &rarr;</a>
+          </div>
+          <div class="prod-grid">${bestsellers}</div>
+        </section>
+
+        <section>
+          <div class="sec-head">
+            <div>
+              <h2>Kata Pelanggan Pasara.my</h2>
+              <p>Ulasan disahkan daripada pesanan sebenar.</p>
+            </div>
+          </div>
+          <div class="testi-grid">
+            <div class="testi-card">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>"Beli kemeja batik Terengganu dan sambal bilis petang semalam, pagi ni dah sampai Shah Alam. Kualiti memang kelas pertama!"</p>
+              <small style="color:var(--muted)"><strong>Aina Sofea</strong> &middot; Pembeli Disahkan</small>
+            </div>
+            <div class="testi-card">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>"Suka sangat guna baucer JIMAT10 dan semak jejak pesanan secara langsung. Pembungkusan set cawan seramik sangat rapi."</p>
+              <small style="color:var(--muted)"><strong>Danial Hakim</strong> &middot; Kuala Lumpur</small>
+            </div>
+            <div class="testi-card">
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p>"Pembantu Kak Sara cepat bantu cari hadiah bawah RM50. Terus beli kotak kopi Liberica &amp; dodol untuk keluarga di Kuching."</p>
+              <small style="color:var(--muted)"><strong>Siti Aishah</strong> &middot; Kuching, Sarawak</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="newsletter">
+          <div>
+            <h3>Dapatkan Baucer Rahsia &amp; Pelancaran Baharu</h3>
+            <p style="color:var(--muted);font-size:14px">Sertai ${state.newsletter.length + 2400} pelanggan untuk info promosi hujung minggu.</p>
+          </div>
+          <form id="newsletterForm">
+            <input type="email" id="newsletterEmail" required placeholder="nama@emel.my" aria-label="Alamat emel">
+            <button type="submit" class="btn btn-accent">Langgan</button>
+          </form>
+        </section>
+      </div>
+    `;
+  }
+
+  function viewKedai() {
+    const q = ui.shopQuery.trim().toLowerCase();
+    let list = state.products.filter(p => {
+      const catOk = ui.shopCat === 'Semua' || p.cat === ui.shopCat;
+      const qOk = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+    if (ui.shopSort === 'low') list.sort((a, b) => a.price - b.price);
+    else if (ui.shopSort === 'high') list.sort((a, b) => b.price - a.price);
+    else if (ui.shopSort === 'rating') list.sort((a, b) => avgRating(b) - avgRating(a));
+
+    const chips = ['Semua', ...CATEGORIES].map(cat => `
+      <button type="button" class="chip ${ui.shopCat === cat ? 'active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>
+    `).join('');
+
+    return `
+      <div class="view-enter">
+        <div class="sec-head">
+          <div>
+            <h1>Katalog Pasara.my</h1>
+            <p>Menunjukkan <strong>${list.length}</strong> daripada ${state.products.length} produk tersedia.</p>
+          </div>
+          <span class="badge badge-accent">Guna kod JIMAT10 di troli</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chips">${chips}</div>
+          <div class="filter-controls">
+            <input type="search" id="shopSearch" value="${esc(ui.shopQuery)}" placeholder="Tapis nama produk..." aria-label="Tapis produk">
+            <select id="shopSort" aria-label="Susun produk">
+              <option value="popular" ${ui.shopSort === 'popular' ? 'selected' : ''}>Susun: Pilihan Utama</option>
+              <option value="low" ${ui.shopSort === 'low' ? 'selected' : ''}>Harga: Rendah &rarr; Tinggi</option>
+              <option value="high" ${ui.shopSort === 'high' ? 'selected' : ''}>Harga: Tinggi &rarr; Rendah</option>
+              <option value="rating" ${ui.shopSort === 'rating' ? 'selected' : ''}>Penarafan Tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        ${list.length
+          ? `<div class="prod-grid">${list.map(renderProductCard).join('')}</div>`
+          : `<div class="card" style="text-align:center;padding:42px">
+              <h3>Tiada produk ditemui</h3>
+              <p style="color:var(--muted);margin:8px 0 16px">Cuba tukar kata kunci atau pilih kategori lain.</p>
+              <button type="button" class="btn btn-sm" id="btnClearFilters">Set Semula Tapisan</button>
+            </div>`
+        }
+      </div>
+    `;
+  }
+
+  function viewProduk(id) {
+    const p = state.products.find(x => x.id === id);
+    if (!p) {
+      return `
+        <div class="card view-enter" style="text-align:center;padding:48px">
+          <h2>Produk tidak ditemui</h2>
+          <p style="color:var(--muted);margin:8px 0 16px">Produk mungkin telah dipadam atau pautan tidak sah.</p>
+          <a href="#kedai" class="btn">Kembali ke Kedai</a>
+        </div>
+      `;
+    }
+    if (!ui.detailVariant || !p.variants.includes(ui.detailVariant)) {
+      ui.detailVariant = p.variants[0] || 'Standard';
+    }
+    const wished = state.wishlist.includes(p.id);
+    const rating = avgRating(p);
+    const out = p.stock <= 0;
+    const related = state.products.filter(x => x.id !== p.id && x.cat === p.cat).slice(0, 4);
+
+    const swatches = p.variants.map(v => `
+      <button type="button" class="swatch ${ui.detailVariant === v ? 'active' : ''}" data-variant="${esc(v)}">${esc(v)}</button>
+    `).join('');
+
+    const specsHtml = `
+      <p style="margin-bottom:14px;color:var(--ink)">${esc(p.desc)}</p>
+      <table class="spec-table">
+        <tbody>
+          ${(p.specs || []).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}
+          <tr><td>SKU</td><td>${esc(p.sku || p.id.toUpperCase())}</td></tr>
+        </tbody>
+      </table>
+    `;
+
+    const reviewsHtml = `
+      <div class="reviews-split">
+        <div>
+          <h3 style="margin-bottom:8px">Ulasan Pembeli (${p.reviews.length})</h3>
+          ${p.reviews.length
+            ? p.reviews.map(r => `
+                <div class="review-item">
+                  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                    <strong>${esc(r.author)}</strong>
+                    <small style="color:var(--muted)">${esc(r.date)}</small>
+                  </div>
+                  <div class="stars">${starText(r.rating)}</div>
+                  <p style="font-size:14px">${esc(r.text)}</p>
+                </div>
+              `).join('')
+            : '<p style="color:var(--muted)">Belum ada ulasan. Jadilah pembeli pertama yang berkongsi pengalaman!</p>'
+          }
+        </div>
+        <div class="card" style="background:var(--surface-2);box-shadow:none">
+          <h3 style="margin-bottom:10px">Tulis Ulasan Anda</h3>
+          <form id="reviewForm" data-pid="${esc(p.id)}" style="display:grid;gap:10px">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px">Penarafan Bintang</div>
+              <div class="star-pick" id="starPick">
+                ${[1, 2, 3, 4, 5].map(n => `<button type="button" data-star="${n}" class="${n <= ui.detailRating ? 'on' : ''}" aria-label="${n} bintang">&#9733;</button>`).join('')}
+              </div>
+            </div>
+            <label class="field">Nama Anda
+              <input type="text" id="revAuthor" required value="${esc(state.currentUser ? state.currentUser.name : '')}" placeholder="Cth. Amirul Hakim">
+            </label>
+            <label class="field">Komen Ulasan
+              <textarea id="revText" rows="3" required placeholder="Kongsikan kualiti, saiz atau penghantaran..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-sm">Hantar Ulasan</button>
+          </form>
+        </div>
+      </div>
+    `;
+
+    return `
+      <div class="view-enter">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href="#utama">Utama</a> &rsaquo;
+          <a href="#kedai">Kedai</a> &rsaquo;
+          <span>${esc(p.cat)}</span> &rsaquo;
+          <strong>${esc(p.name)}</strong>
+        </nav>
+
+        <div class="detail-grid">
+          <div class="detail-gallery">
+            <div class="detail-stage">${productArtSVG(p.art, p.c1, p.c2, p.name)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:8px">
+              <span>Varian Dipilih: <strong style="color:var(--ink)">${esc(ui.detailVariant)}</strong></span>
+              <span>SKU: ${esc(p.sku || p.id.toUpperCase())}</span>
+            </div>
+          </div>
+
+          <div class="card" style="display:grid;gap:14px;align-content:start">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="badge badge-primary">${esc(p.cat)}</span>
+              ${p.badge ? `<span class="badge badge-accent">${esc(p.badge)}</span>` : ''}
+              <span class="badge ${out ? 'badge-bad' : p.stock <= 5 ? 'badge-warn' : 'badge-ok'}">
+                ${out ? 'Habis Stok' : p.stock <= 5 ? 'Stok Terhad: ' + p.stock + ' unit' : 'Stok Tersedia: ' + p.stock + ' unit'}
+              </span>
+            </div>
+
+            <h1 style="font-size:28px">${esc(p.name)}</h1>
+
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+              <span class="stars" style="font-size:16px">${starText(rating)}</span>
+              <strong>${rating.toFixed(1)}</strong>
+              <span style="color:var(--muted)">(${p.reviews.length} ulasan pelanggan)</span>
+            </div>
+
+            <div style="display:flex;align-items:baseline;gap:10px">
+              <span style="font-size:30px;font-weight:900;color:var(--primary)">${rm(p.price)}</span>
+              ${p.oldPrice > p.price ? `<span class="old-price" style="font-size:16px">${rm(p.oldPrice)}</span>` : ''}
+            </div>
+
+            <p style="color:var(--muted);font-size:14.5px">${esc(p.desc)}</p>
+
+            <div>
+              <div style="font-size:13px;font-weight:700;margin-bottom:7px">Pilih Varian / Saiz:</div>
+              <div class="swatches">${swatches}</div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:6px">
+              <div class="stepper" aria-label="Kuantiti">
+                <button type="button" id="qtyMinus" aria-label="Kurangkan kuantiti">&minus;</button>
+                <span id="qtyVal">${ui.detailQty}</span>
+                <button type="button" id="qtyPlus" aria-label="Tambah kuantiti">+</button>
+              </div>
+              <button type="button" class="btn btn-accent" id="btnDetailAdd" data-pid="${esc(p.id)}" ${out ? 'disabled' : ''} style="flex:1">
+                ${out ? 'Habis Stok' : 'Tambah ke Troli &middot; ' + rm(p.price * ui.detailQty)}
+              </button>
+              <button type="button" class="btn btn-outline" data-wish="${esc(p.id)}">
+                ${wished ? '&#9829; Disimpan' : '&#9825; Hajat'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:28px">
+          <div class="tabs">
+            <button type="button" class="tab-btn ${ui.detailTab === 'specs' ? 'active' : ''}" data-dtab="specs">Spesifikasi &amp; Maklumat</button>
+            <button type="button" class="tab-btn ${ui.detailTab === 'reviews' ? 'active' : ''}" data-dtab="reviews">Ulasan Pelanggan (${p.reviews.length})</button>
+          </div>
+          <div>${ui.detailTab === 'specs' ? specsHtml : reviewsHtml}</div>
+        </div>
+
+        ${related.length ? `
+          <section>
+            <div class="sec-head"><h2>Produk Berkaitan</h2></div>
+            <div class="prod-grid">${related.map(renderProductCard).join('')}</div>
+          </section>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  function calcCartTotals() {
+    let subtotal = 0;
+    const enriched = [];
+    for (const item of state.cart) {
+      const p = state.products.find(x => x.id === item.productId);
+      if (!p) continue;
+      const line = p.price * item.qty;
+      subtotal += line;
+      enriched.push({ ...item, product: p, line });
+    }
+    const code = (state.voucher || '').trim().toUpperCase();
+    let discount = 0;
+    let freeShip = false;
+    let voucherMsg = '';
+    if (code === 'JIMAT10') {
+      discount = Math.round(subtotal * 0.10 * 100) / 100;
+      voucherMsg = 'Baucer JIMAT10 aktif (Diskaun 10%)';
+    } else if (code === 'POSPERCUMA') {
+      freeShip = true;
+      voucherMsg = 'Baucer POSPERCUMA aktif (Penghantaran Percuma)';
+    }
+    const baseShip = state.shippingMethod === 'express' ? 15 : state.shippingMethod === 'pickup' ? 0 : 8;
+    const shippingFee = enriched.length ? (freeShip ? 0 : baseShip) : 0;
+    const taxable = Math.max(0, subtotal - discount);
+    const sst = Math.round(taxable * 0.06 * 100) / 100;
+    const total = Math.round((taxable + sst + shippingFee) * 100) / 100;
+    return { enriched, subtotal, discount, shippingFee, sst, total, code, voucherMsg };
+  }
+
+  function viewTroli() {
+    const t = calcCartTotals();
+    const u = state.currentUser ? state.users.find(x => x.email === state.currentUser.email) : null;
+
+    if (!t.enriched.length) {
+      return `
+        <div class="card view-enter" style="text-align:center;padding:52px 20px">
+          <div style="font-size:46px;margin-bottom:10px">&#128722;</div>
+          <h2>Troli Anda Masih Kosong</h2>
+          <p style="color:var(--muted);margin:8px 0 18px">Teroka produk tempatan dan gajet pilihan di Pasara.my hari ini.</p>
+          <a href="#kedai" class="btn btn-accent">Mula Membeli-Belah</a>
+        </div>
+      `;
+    }
+
+    const itemsHtml = t.enriched.map((c, idx) => `
+      <div class="cart-item">
+        <div class="cart-thumb">${productArtSVG(c.product.art, c.product.c1, c.product.c2, c.product.name)}</div>
+        <div>
+          <a href="#produk-${esc(c.product.id)}" style="font-weight:700;font-size:15px">${esc(c.product.name)}</a>
+          <div style="font-size:12.5px;color:var(--muted)">Varian: ${esc(c.variant)} &middot; ${rm(c.product.price)} / unit</div>
+          <div style="font-size:12px;color:var(--primary)">Baki stok: ${c.product.stock}</div>
+        </div>
+        <div class="cart-item-end" style="display:flex;align-items:center;gap:10px">
+          <div class="stepper">
+            <button type="button" data-cart-dec="${idx}" aria-label="Kurangkan">&minus;</button>
+            <span>${c.qty}</span>
+            <button type="button" data-cart-inc="${idx}" aria-label="Tambah">+</button>
+          </div>
+          <strong style="min-width:78px;text-align:right">${rm(c.line)}</strong>
+          <button type="button" class="btn btn-danger btn-sm" data-cart-del="${idx}" aria-label="Buang">&times;</button>
+        </div>
+      </div>
+    `).join('');
+
+    return `
+      <div class="view-enter">
+        <div class="sec-head">
+          <div>
+            <h1>Troli &amp; Pembayaran</h1>
+            <p>${t.enriched.reduce((a, b) => a + b.qty, 0)} item dalam troli anda.</p>
+          </div>
+          <a href="#kedai" class="btn btn-outline btn-sm">&larr; Sambung Membeli</a>
+        </div>
+
+        <div class="cart-layout">
+          <div style="display:grid;gap:18px">
+            <div class="card">${itemsHtml}</div>
+
+            <div class="card">
+              <h3 style="margin-bottom:14px">Maklumat Penghantaran &amp; Bayaran</h3>
+              <form id="checkoutForm" class="form-grid">
+                <label class="field">Nama Penuh
+                  <input type="text" id="coName" required value="${esc(u ? u.name : '')}" placeholder="Nama penerima">
+                </label>
+                <label class="field">No. Telefon
+                  <input type="tel" id="coPhone" required value="${esc(u ? u.phone : '')}" placeholder="012-345 6789">
+                </label>
+                <label class="field full">Alamat Penghantaran
+                  <textarea id="coAddr" rows="2" required placeholder="No. rumah, jalan, poskod, bandar &amp; negeri">${esc(u ? u.address : '')}</textarea>
+                </label>
+                <label class="field">Kaedah Penghantaran
+                  <select id="coShipping">
+                    <option value="standard" ${state.shippingMethod === 'standard' ? 'selected' : ''}>Kurier Standard (2–3 Hari) — RM8.00</option>
+                    <option value="express" ${state.shippingMethod === 'express' ? 'selected' : ''}>Ekspres Esok Sampai — RM15.00</option>
+                    <option value="pickup" ${state.shippingMethod === 'pickup' ? 'selected' : ''}>Ambil di Hab Bangsar South — Percuma</option>
+                  </select>
+                </label>
+                <label class="field">Kaedah Bayaran
+                  <select id="coPayment">
+                    <option value="FPX Perbankan Dalam Talian">FPX Perbankan Dalam Talian</option>
+                    <option value="DuitNow QR">DuitNow QR (Imbas &amp; Bayar)</option>
+                    <option value="Kad Kredit / Debit">Kad Kredit / Debit (Visa / Mastercard)</option>
+                  </select>
+                </label>
+                <div class="full" style="padding-top:6px">
+                  <button type="submit" class="btn btn-accent" style="width:100%;padding:13px;font-size:15.5px">
+                    Sahkan &amp; Bayar Sekarang (${rm(t.total)})
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <aside class="card" style="display:grid;gap:14px;position:sticky;top:84px">
+            <h3>Ringkasan Pesanan</h3>
+            <form id="voucherForm" style="display:flex;gap:8px">
+              <input type="text" id="voucherInput" value="${esc(state.voucher)}" placeholder="Kod baucer (cth. JIMAT10)">
+              <button type="submit" class="btn btn-sm">Guna</button>
+            </form>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="chip" data-apply-v="JIMAT10" style="padding:4px 10px;font-size:12px">JIMAT10 (-10%)</button>
+              <button type="button" class="chip" data-apply-v="POSPERCUMA" style="padding:4px 10px;font-size:12px">POSPERCUMA</button>
+            </div>
+            ${t.voucherMsg ? `<div class="badge badge-ok">${esc(t.voucherMsg)}</div>` : ''}
+
+            <div style="border-top:1px solid var(--line);padding-top:10px">
+              <div class="summary-row"><span>Subjumlah</span><span>${rm(t.subtotal)}</span></div>
+              ${t.discount > 0 ? `<div class="summary-row" style="color:var(--ok)"><span>Diskaun (${esc(t.code)})</span><span>-${rm(t.discount)}</span></div>` : ''}
+              <div class="summary-row"><span>Penghantaran</span><span>${t.shippingFee === 0 ? 'Percuma' : rm(t.shippingFee)}</span></div>
+              <div class="summary-row"><span>SST (6%)</span><span>${rm(t.sst)}</span></div>
+              <div class="summary-total"><span>Jumlah Besar</span><span style="color:var(--primary)">${rm(t.total)}</span></div>
+            </div>
+            <small style="color:var(--muted)">Pesanan baharu akan menjana nombor penjejakan <strong>PSR-${state.nextOrderNum}</strong> dan mengemas kini stok secara automatik.</small>
+          </aside>
+        </div>
+      </div>
+    `;
+  }
+
+  function viewPesanan() {
+    const q = ui.orderSearch.trim().toLowerCase();
+    const list = state.orders.filter(o => !q || o.id.toLowerCase().includes(q) || o.customer.toLowerCase().includes(q));
+
+    return `
+      <div class="view-enter">
+        <div class="sec-head">
+          <div>
+            <h1>Pesanan &amp; Penjejakan Langsung</h1>
+            <p>Status pesanan dikemas kini secara langsung daripada Portal Admin.</p>
+          </div>
+          <input type="search" id="orderSearchInput" value="${esc(ui.orderSearch)}" placeholder="Cari ID pesanan (cth. PSR-1001)..." style="max-width:260px">
+        </div>
+
+        ${list.length ? list.map(o => {
+          const stepIdx = Math.max(0, ORDER_STEPS.indexOf(o.status));
+          return `
+            <article class="order-card">
+              <div class="order-top">
+                <div>
+                  <strong style="font-size:17px">${esc(o.id)}</strong>
+                  <span style="color:var(--muted);font-size:13px;margin-left:8px">${esc(o.date)} &middot; ${esc(o.customer)}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span class="badge ${o.status === 'Selesai' ? 'badge-ok' : o.status === 'Dihantar' ? 'badge-primary' : 'badge-warn'}">${esc(o.status)}</span>
+                  <strong>${rm(o.total)}</strong>
+                  <button type="button" class="btn btn-outline btn-sm" data-receipt="${esc(o.id)}">Resit</button>
+                </div>
+              </div>
+
+              <div class="tracker" aria-label="Status penjejakan pesanan">
+                ${ORDER_STEPS.map((st, idx) => `
+                  <div class="step ${idx < stepIdx ? 'done' : idx === stepIdx ? 'current' : ''}">
+                    <span class="step-num">Langkah ${idx + 1}</span>
+                    ${esc(st)}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)">
+                <div>${o.items.map(it => `${esc(it.name)} (${esc(it.variant)}) &times;${it.qty}`).join(' &middot; ')}</div>
+                <div>Bayaran: <strong style="color:var(--ink)">${esc(o.payment)}</strong></div>
+              </div>
+            </article>
+          `;
+        }).join('') : `<div class="card" style="text-align:center;padding:38px">Tiada rekod pesanan sepadan.</div>`}
+      </div>
+    `;
+  }
+
+  function viewHajat() {
+    const items = state.wishlist.map(id => state.products.find(p => p.id === id)).filter(Boolean);
+    return `
+      <div class="view-enter">
+        <div class="sec-head">
+          <div>
+            <h1>Senarai Hajat (${items.length})</h1>
+            <p>Simpan produk kegemaran anda dan alihkan ke troli bila-bila masa.</p>
+          </div>
+          <a href="#kedai" class="btn btn-outline btn-sm">Teroka Lagi</a>
+        </div>
+
+        ${items.length ? `
+          <div class="prod-grid">
+            ${items.map(p => `
+              <article class="prod-card">
+                <div class="prod-media" data-go="#produk-${esc(p.id)}">
+                  ${productArtSVG(p.art, p.c1, p.c2, p.name)}
+                </div>
+                <div class="prod-body">
+                  <div class="prod-cat">${esc(p.cat)}</div>
+                  <a href="#produk-${esc(p.id)}" class="prod-title">${esc(p.name)}</a>
+                  <div class="prod-price-row"><span class="price">${rm(p.price)}</span></div>
+                </div>
+                <div class="prod-foot">
+                  <button type="button" class="btn btn-sm" data-move-cart="${esc(p.id)}" ${p.stock <= 0 ? 'disabled' : ''}>Alih ke Troli</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-wish="${esc(p.id)}">Buang</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="card" style="text-align:center;padding:48px">
+            <h3>Senarai hajat anda kosong</h3>
+            <p style="color:var(--muted);margin:8px 0 16px">Tekan ikon hati pada mana-mana produk untuk menyimpannya di sini.</p>
+            <a href="#kedai" class="btn">Pergi ke Kedai</a>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  function viewAuth(mode) {
+    ui.authMode = mode;
+    if (state.currentUser) {
+      const u = state.currentUser;
+      const myOrders = state.orders.filter(o => o.email === u.email).length;
+      return `
+        <div class="auth-wrap view-enter">
+          <div class="card" style="display:grid;gap:14px">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div class="brand-mark" style="width:50px;height:50px;font-size:22px">${esc(u.name.charAt(0).toUpperCase())}</div>
+              <div>
+                <h2>${esc(u.name)}</h2>
+                <div style="color:var(--muted);font-size:13.5px">${esc(u.email)} &middot; <span class="badge badge-primary">${u.role === 'admin' ? 'Pentadbir' : 'Pelanggan'}</span></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div class="kpi"><small>Pesanan Saya</small><strong>${myOrders}</strong></div>
+              <div class="kpi"><small>Senarai Hajat</small><strong>${state.wishlist.length}</strong></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a href="#pesanan" class="btn btn-sm">Lihat Pesanan</a>
+              ${u.role === 'admin' ? `<a href="#admin" class="btn btn-accent btn-sm">Buka Portal Admin</a>` : ''}
+              <button type="button" class="btn btn-danger btn-sm" id="btnLogout">Log Keluar</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="auth-wrap view-enter">
+        <div class="card">
+          <div class="tabs">
+            <a href="#masuk" class="tab-btn ${mode === 'masuk' ? 'active' : ''}">Log Masuk</a>
+            <a href="#daftar" class="tab-btn ${mode === 'daftar' ? 'active' : ''}">Daftar Akaun</a>
+          </div>
+
+          ${mode === 'masuk' ? `
+            <form id="loginForm" style="display:grid;gap:12px">
+              <div style="background:var(--surface-2);padding:11px;border-radius:11px;font-size:12.5px;display:grid;gap:8px">
+                <strong>Akses Pantas Demo (1-Klik):</strong>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="btn btn-outline btn-sm" id="fillCustDemo">Isi Akaun Pelanggan</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="fillAdminDemo">Isi Akaun Admin</button>
+                </div>
+              </div>
+              <label class="field">Emel
+                <input type="email" id="lgEmail" required placeholder="pelanggan@pasara.my">
+              </label>
+              <label class="field">Kata Laluan
+                <input type="password" id="lgPass" required placeholder="••••••••">
+              </label>
+              <button type="submit" class="btn">Log Masuk</button>
+            </form>
+          ` : `
+            <form id="registerForm" style="display:grid;gap:12px">
+              <label class="field">Nama Penuh
+                <input type="text" id="rgName" required placeholder="Cth. Nurul Huda">
+              </label>
+              <label class="field">Emel
+                <input type="email" id="rgEmail" required placeholder="nama@emel.my">
+              </label>
+              <label class="field">Kata Laluan
+                <input type="password" id="rgPass" required minlength="4" placeholder="Minimum 4 aksara">
+              </label>
+              <button type="submit" class="btn btn-accent">Daftar &amp; Masuk</button>
+            </form>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  function viewAdmin() {
+    if (!state.currentUser || state.currentUser.role !== 'admin') {
+      return `
+        <div class="auth-wrap view-enter">
+          <div class="card" style="text-align:center;display:grid;gap:14px;padding:34px">
+            <div style="font-size:40px">&#128274;</div>
+            <h2>Portal Admin Pasara.my</h2>
+            <p style="color:var(--muted)">Bahagian ini memerlukan peranan <strong>Admin</strong> untuk mengurus pesanan, inventori produk dan ulasan pelanggan.</p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+              <button type="button" class="btn btn-accent" id="btnQuickAdmin">Masuk sebagai Admin Demo (1-Klik)</button>
+              <a href="#masuk" class="btn btn-outline">Borang Log Masuk</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const totalRev = state.orders.reduce((a, o) => a + Number(o.total || 0), 0);
+    const activeOrders = state.orders.filter(o => o.status !== 'Selesai').length;
+    const lowStock = state.products.filter(p => p.stock <= 5);
+    const totalReviews = state.products.reduce((a, p) => a + p.reviews.length, 0);
+
+    // Revenue by category for SVG Bar Chart
+    const catTotals = { Elektronik: 0, Fesyen: 0, Rumah: 0, Makanan: 0 };
+    state.orders.forEach(o => {
+      (o.items || []).forEach(it => {
+        const prod = state.products.find(p => p.id === it.productId);
+        const cat = it.cat || (prod ? prod.cat : 'Elektronik');
+        catTotals[cat] = (catTotals[cat] || 0) + (it.price * it.qty);
+      });
+    });
+    const maxVal = Math.max(100, ...Object.values(catTotals));
+
+    let tabBody = '';
+    if (ui.adminTab === 'ringkasan') {
+      const bars = CATEGORIES.map((cat, idx) => {
+        const val = catTotals[cat] || 0;
+        const barH = Math.round((val / maxVal) * 140);
+        const x = 44 + idx * 104;
+        const y = 170 - barH;
+        const colors = ['#0f766e', '#ea580c', '#0284c7', '#ca8a04'];
+        return `
+          <g>
+            <rect x="${x}" y="${y}" width="58" height="${Math.max(4, barH)}" rx="8" fill="${colors[idx % colors.length]}"/>
+            <text x="${x + 29}" y="${y - 8}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c1917">${rm(val)}</text>
+            <text x="${x + 29}" y="192" text-anchor="middle" font-size="12" font-weight="600" fill="#645f59">${esc(cat)}</text>
+          </g>
+        `;
+      }).join('');
+
+      tabBody = `
+        <div class="kpi-grid">
+          <div class="kpi"><small>Jumlah Hasil</small><strong>${rm(totalRev)}</strong><span class="sub">Dari ${state.orders.length} pesanan</span></div>
+          <div class="kpi"><small>Pesanan Aktif</small><strong>${activeOrders}</strong><span class="sub">Perlu tindakan penghantaran</span></div>
+          <div class="kpi"><small>Stok Rendah (&le;5)</small><strong>${lowStock.length}</strong><span class="sub warn">${lowStock.length ? 'Perlu tambah stok' : 'Semua mencukupi'}</span></div>
+          <div class="kpi"><small>Jumlah Pelanggan</small><strong>${state.users.length + 124}</strong><span class="sub">${totalReviews} ulasan disahkan</span></div>
+        </div>
+
+        <div class="admin-grid">
+          <div class="card">
+            <h3 style="margin-bottom:10px">Jualan Mengikut Kategori (Langsung)</h3>
+            <svg viewBox="0 0 460 210" style="width:100%;height:auto" role="img" aria-label="Carta bar jualan mengikut kategori">
+              <line x1="24" y1="170" x2="440" y2="170" stroke="#e6e0d5" stroke-width="2"/>
+              ${bars}
+            </svg>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:10px">Amaran Stok Rendah</h3>
+            ${lowStock.length ? lowStock.map(p => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);gap:8px">
+                <div>
+                  <strong style="font-size:14px">${esc(p.name)}</strong>
+                  <div style="font-size:12px;color:var(--muted)">${esc(p.cat)} &middot; ${rm(p.price)}</div>
+                </div>
+                <span class="badge badge-warn">Tinggal ${p.stock}</span>
+              </div>
+            `).join('') : '<p style="color:var(--muted)">Semua produk mempunyai stok yang mencukupi.</p>'}
+          </div>
+        </div>
+      `;
+    } else if (ui.adminTab === 'pesanan') {
+      tabBody = `
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>ID Pesanan</th><th>Tarikh</th><th>Pelanggan</th><th>Item</th><th>Jumlah</th><th>Status (Kemas Kini)</th><th>Tindakan</th></tr>
+            </thead>
+            <tbody>
+              ${state.orders.map(o => `
+                <tr>
+                  <td><strong>${esc(o.id)}</strong></td>
+                  <td>${esc(o.date)}</td>
+                  <td>${esc(o.customer)}<br><small style="color:var(--muted)">${esc(o.payment)}</small></td>
+                  <td>${o.items.reduce((a, b) => a + b.qty, 0)} unit</td>
+                  <td><strong>${rm(o.total)}</strong></td>
+                  <td>
+                    <select data-order-status="${esc(o.id)}" style="width:auto;min-width:130px;padding:6px 10px">
+                      ${ORDER_STEPS.map(st => `<option value="${esc(st)}" ${o.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td><button type="button" class="btn btn-outline btn-sm" data-receipt="${esc(o.id)}">Resit</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else if (ui.adminTab === 'produk') {
+      tabBody = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap">
+          <p style="color:var(--muted);font-size:14px">Sebarang perubahan di sini akan terus kelihatan di halaman <strong>#kedai</strong>.</p>
+          <button type="button" class="btn btn-accent btn-sm" id="btnAddProduct">+ Tambah Produk</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Ulasan</th><th>Tindakan</th></tr>
+            </thead>
+            <tbody>
+              ${state.products.map(p => `
+                <tr>
+                  <td><strong>${esc(p.name)}</strong><br><small style="color:var(--muted)">${esc(p.sku || p.id)}</small></td>
+                  <td><span class="badge badge-primary">${esc(p.cat)}</span></td>
+                  <td><strong>${rm(p.price)}</strong></td>
+                  <td><span class="badge ${p.stock <= 5 ? 'badge-warn' : 'badge-ok'}">${p.stock} unit</span></td>
+                  <td>${avgRating(p).toFixed(1)} &#9733; (${p.reviews.length})</td>
+                  <td style="white-space:nowrap">
+                    <button type="button" class="btn btn-outline btn-sm" data-edit-prod="${esc(p.id)}">Sunting</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-del-prod="${esc(p.id)}">Padam</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else {
+      const allRevs = [];
+      state.products.forEach(p => {
+        p.reviews.forEach(r => allRevs.push({ pid: p.id, pname: p.name, ...r }));
+      });
+      tabBody = `
+        <div class="admin-grid">
+          <div class="card">
+            <h3 style="margin-bottom:12px">Moderasi Ulasan Pelanggan (${allRevs.length})</h3>
+            ${allRevs.length ? allRevs.map(r => `
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)">
+                <div>
+                  <strong style="font-size:14px">${esc(r.author)}</strong>
+                  <span style="font-size:12px;color:var(--muted)"> pada ${esc(r.pname)} (${esc(r.date)})</span>
+                  <div class="stars" style="font-size:13px">${starText(r.rating)}</div>
+                  <p style="font-size:13.5px">${esc(r.text)}</p>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" data-del-rev="${esc(r.pid)}|${esc(r.id)}">Padam</button>
+              </div>
+            `).join('') : '<p style="color:var(--muted)">Tiada ulasan lagi.</p>'}
+          </div>
+          <div class="card" style="align-self:start;display:grid;gap:12px">
+            <h3>Pengurusan Data Demo</h3>
+            <p style="font-size:14px;color:var(--muted)">Semua produk, pesanan, troli, hajat dan ulasan disimpan di <code>localStorage</code> pelayar anda secara luar talian.</p>
+            <div style="font-size:13px;background:var(--surface-2);padding:12px;border-radius:10px">
+              Produk: <strong>${state.products.length}</strong> &middot; Pesanan: <strong>${state.orders.length}</strong> &middot; Pelanggan Newsletter: <strong>${state.newsletter.length}</strong>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="btnAdminReset">Set Semula Semua Data Demo</button>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="view-enter">
+        <div class="sec-head">
+          <div>
+            <h1>Portal Admin Pasara.my</h1>
+            <p>Urus operasi kedai, kemas kini status pesanan dan inventori secara masa nyata.</p>
+          </div>
+          <span class="badge badge-ok">Log masuk: ${esc(state.currentUser.name)}</span>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn ${ui.adminTab === 'ringkasan' ? 'active' : ''}" data-atab="ringkasan">Ringkasan</button>
+          <button type="button" class="tab-btn ${ui.adminTab === 'pesanan' ? 'active' : ''}" data-atab="pesanan">Pesanan (${state.orders.length})</button>
+          <button type="button" class="tab-btn ${ui.adminTab === 'produk' ? 'active' : ''}" data-atab="produk">Produk (CRUD)</button>
+          <button type="button" class="tab-btn ${ui.adminTab === 'ulasan' ? 'active' : ''}" data-atab="ulasan">Ulasan &amp; Data</button>
+        </div>
+
+        ${tabBody}
+      </div>
+    `;
+  }
+
+  // Receipt Modal
+  function openReceipt(orderId) {
+    const o = state.orders.find(x => x.id === orderId);
+    if (!o) return;
+    document.getElementById('receiptTitle').textContent = 'Resit Pesanan ' + o.id;
+    document.getElementById('receiptBody').innerHTML = `
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:12px">
+        <div>
+          <strong style="font-size:18px">Pasara.my Sdn. Bhd.</strong>
+          <div style="font-size:12.5px;color:var(--muted)">Bangsar South, 59200 Kuala Lumpur</div>
+        </div>
+        <div style="text-align:right;font-size:13px">
+          <div>No. Resit: <strong>${esc(o.id)}</strong></div>
+          <div>Tarikh: ${esc(o.date)}</div>
+          <div>Status: <strong>${esc(o.status)}</strong></div>
+        </div>
+      </div>
+      <div style="font-size:13.5px">
+        <strong>Penerima:</strong> ${esc(o.customer)} (${esc(o.phone || '-')})<br>
+        <strong>Alamat:</strong> ${esc(o.address || '-')}<br>
+        <strong>Bayaran:</strong> ${esc(o.payment)}
+      </div>
+      <table class="spec-table">
+        <tbody>
+          ${o.items.map(it => `
+            <tr>
+              <td style="width:auto;font-weight:600;color:var(--ink)">${esc(it.name)} <small style="color:var(--muted)">(${esc(it.variant)}) &times;${it.qty}</small></td>
+              <td style="text-align:right">${rm(it.price * it.qty)}</td>
+            </tr>
+          `).join('')}
+          ${o.discount > 0 ? `<tr><td>Diskaun (${esc(o.voucher)})</td><td style="text-align:right;color:var(--ok)">-${rm(o.discount)}</td></tr>` : ''}
+          <tr><td>Penghantaran (${esc(o.shipping || 'Standard')})</td><td style="text-align:right">${o.shippingFee ? rm(o.shippingFee) : 'Percuma'}</td></tr>
+          <tr><td>SST (6%)</td><td style="text-align:right">${rm(o.sst)}</td></tr>
+          <tr><td><strong>Jumlah Dibayar</strong></td><td style="text-align:right"><strong style="font-size:17px;color:var(--primary)">${rm(o.total)}</strong></td></tr>
+        </tbody>
+      </table>
+    `;
+    document.getElementById('receiptDlg').showModal();
+  }
+
+  // Admin Product Modal
+  function openProductModal(prodId) {
+    const p = prodId ? state.products.find(x => x.id === prodId) : null;
+    document.getElementById('prodDlgTitle').textContent = p ? 'Sunting Produk' : 'Tambah Produk Baharu';
+    document.getElementById('pfId').value = p ? p.id : '';
+    document.getElementById('pfName').value = p ? p.name : '';
+    document.getElementById('pfCat').value = p ? p.cat : 'Elektronik';
+    document.getElementById('pfArt').value = p ? p.art : 'giftbox';
+    document.getElementById('pfPrice').value = p ? p.price : 59;
+    document.getElementById('pfStock').value = p ? p.stock : 15;
+    document.getElementById('pfVariants').value = p ? p.variants.join(', ') : 'Standard, Edisi Khas';
+    document.getElementById('pfDesc').value = p ? p.desc : '';
+    document.getElementById('productDlg').showModal();
+  }
+
+  // Router
+  function parseHash() {
+    const raw = (location.hash || '#utama').replace(/^#/, '');
+    if (raw.startsWith('produk-')) return { route: 'produk', id: raw.slice(7) };
+    if (['utama', 'kedai', 'troli', 'pesanan', 'hajat', 'masuk', 'daftar', 'admin'].includes(raw)) {
+      return { route: raw };
+    }
+    return { route: 'utama' };
+  }
+
+  function renderRoute() {
+    const { route, id } = parseHash();
+    const main = document.getElementById('appMain');
+    let html = '';
+    if (route === 'utama') html = viewUtama();
+    else if (route === 'kedai') html = viewKedai();
+    else if (route === 'produk') html = viewProduk(id);
+    else if (route === 'troli') html = viewTroli();
+    else if (route === 'pesanan') html = viewPesanan();
+    else if (route === 'hajat') html = viewHajat();
+    else if (route === 'masuk' || route === 'daftar') html = viewAuth(route);
+    else if (route === 'admin') html = viewAdmin();
+    main.innerHTML = html;
+
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      const target = a.getAttribute('data-nav');
+      const active = target === route || (target === 'kedai' && route === 'produk');
+      a.classList.toggle('active', active);
+    });
+    document.getElementById('mobileDrawer').classList.remove('open');
+    document.getElementById('btnMobileMenu').setAttribute('aria-expanded', 'false');
+    syncHeaderUI();
+    updateCountdownDOM();
+  }
+
+  window.addEventListener('hashchange', () => {
+    ui.detailQty = 1;
+    ui.detailTab = 'specs';
+    renderRoute();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+
+  // Global Event Delegation inside main
+  document.getElementById('appMain').addEventListener('click', (e) => {
+    const wishBtn = e.target.closest('[data-wish]');
+    if (wishBtn) {
+      e.stopPropagation();
+      toggleWishlist(wishBtn.getAttribute('data-wish'));
+      renderRoute();
+      return;
+    }
+    const addBtn = e.target.closest('[data-add]');
+    if (addBtn) {
+      e.stopPropagation();
+      addToCart(addBtn.getAttribute('data-add'), null, 1);
+      return;
+    }
+    const moveBtn = e.target.closest('[data-move-cart]');
+    if (moveBtn) {
+      const pid = moveBtn.getAttribute('data-move-cart');
+      addToCart(pid, null, 1);
+      state.wishlist = state.wishlist.filter(x => x !== pid);
+      saveState();
+      renderRoute();
+      return;
+    }
+    const goEl = e.target.closest('[data-go]');
+    if (goEl) {
+      location.hash = goEl.getAttribute('data-go');
+      return;
+    }
+    const jumpCat = e.target.closest('[data-jump-cat]');
+    if (jumpCat) {
+      ui.shopCat = jumpCat.getAttribute('data-jump-cat');
+      ui.shopQuery = '';
+      location.hash = '#kedai';
+      renderRoute();
+      return;
+    }
+    const catChip = e.target.closest('[data-cat]');
+    if (catChip) {
+      ui.shopCat = catChip.getAttribute('data-cat');
+      renderRoute();
+      return;
+    }
+    if (e.target.id === 'btnClearFilters') {
+      ui.shopCat = 'Semua';
+      ui.shopQuery = '';
+      ui.shopSort = 'popular';
+      renderRoute();
+      return;
+    }
+    const varBtn = e.target.closest('[data-variant]');
+    if (varBtn) {
+      ui.detailVariant = varBtn.getAttribute('data-variant');
+      renderRoute();
+      return;
+    }
+    if (e.target.id === 'qtyMinus') {
+      ui.detailQty = Math.max(1, ui.detailQty - 1);
+      renderRoute();
+      return;
+    }
+    if (e.target.id === 'qtyPlus') {
+      const { id } = parseHash();
+      const p = state.products.find(x => x.id === id);
+      ui.detailQty = Math.min(p ? p.stock : 10, ui.detailQty + 1);
+      renderRoute();
+      return;
+    }
+    if (e.target.id === 'btnDetailAdd') {
+      addToCart(e.target.getAttribute('data-pid'), ui.detailVariant, ui.detailQty);
+      return;
+    }
+    const dtab = e.target.closest('[data-dtab]');
+    if (dtab) {
+      ui.detailTab = dtab.getAttribute('data-dtab');
+      renderRoute();
+      return;
+    }
+    const starBtn = e.target.closest('[data-star]');
+    if (starBtn) {
+      ui.detailRating = Number(starBtn.getAttribute('data-star'));
+      renderRoute();
+      return;
+    }
+    const cDec = e.target.closest('[data-cart-dec]');
+    if (cDec) {
+      const i = Number(cDec.getAttribute('data-cart-dec'));
+      if (state.cart[i].qty > 1) state.cart[i].qty -= 1;
+      else state.cart.splice(i, 1);
+      saveState();
+      renderRoute();
+      return;
+    }
+    const cInc = e.target.closest('[data-cart-inc]');
+    if (cInc) {
+      const i = Number(cInc.getAttribute('data-cart-inc'));
+      const p = state.products.find(x => x.id === state.cart[i].productId);
+      if (p && state.cart[i].qty < p.stock) {
+        state.cart[i].qty += 1;
+        saveState();
+        renderRoute();
+      } else {
+        toast('Mencapai had stok tersedia.');
+      }
+      return;
+    }
+    const cDel = e.target.closest('[data-cart-del]');
+    if (cDel) {
+      state.cart.splice(Number(cDel.getAttribute('data-cart-del')), 1);
+      saveState();
+      renderRoute();
+      return;
+    }
+    const applyV = e.target.closest('[data-apply-v]');
+    if (applyV) {
+      state.voucher = applyV.getAttribute('data-apply-v');
+      saveState();
+      toast('Kod baucer ' + state.voucher + ' digunakan!');
+      renderRoute();
+      return;
+    }
+    const rcptBtn = e.target.closest('[data-receipt]');
+    if (rcptBtn) {
+      openReceipt(rcptBtn.getAttribute('data-receipt'));
+      return;
+    }
+    if (e.target.id === 'fillCustDemo') {
+      document.getElementById('lgEmail').value = 'pelanggan@pasara.my';
+      document.getElementById('lgPass').value = 'demo123';
+      return;
+    }
+    if (e.target.id === 'fillAdminDemo') {
+      document.getElementById('lgEmail').value = 'admin@pasara.my';
+      document.getElementById('lgPass').value = 'admin123';
+      return;
+    }
+    if (e.target.id === 'btnLogout') {
+      state.currentUser = null;
+      saveState();
+      toast('Anda telah log keluar.');
+      renderRoute();
+      return;
+    }
+    if (e.target.id === 'btnQuickAdmin') {
+      switchDemoRole('admin');
+      return;
+    }
+    const atab = e.target.closest('[data-atab]');
+    if (atab) {
+      ui.adminTab = atab.getAttribute('data-atab');
+      renderRoute();
+      return;
+    }
+    if (e.target.id === 'btnAddProduct') {
+      openProductModal(null);
+      return;
+    }
+    const editProd = e.target.closest('[data-edit-prod]');
+    if (editProd) {
+      openProductModal(editProd.getAttribute('data-edit-prod'));
+      return;
+    }
+    const delProd = e.target.closest('[data-del-prod]');
+    if (delProd) {
+      const pid = delProd.getAttribute('data-del-prod');
+      state.products = state.products.filter(x => x.id !== pid);
+      state.cart = state.cart.filter(x => x.productId !== pid);
+      state.wishlist = state.wishlist.filter(x => x !== pid);
+      saveState();
+      toast('Produk telah dipadam.');
+      renderRoute();
+      return;
+    }
+    const delRev = e.target.closest('[data-del-rev]');
+    if (delRev) {
+      const [pid, rid] = delRev.getAttribute('data-del-rev').split('|');
+      const p = state.products.find(x => x.id === pid);
+      if (p) {
+        p.reviews = p.reviews.filter(r => r.id !== rid);
+        saveState();
+        toast('Ulasan dipadam.');
+        renderRoute();
+      }
+      return;
+    }
+    if (e.target.id === 'btnAdminReset') {
+      resetAllDemoData();
+    }
+  });
+
+  // Input / Change Delegation
+  document.getElementById('appMain').addEventListener('input', (e) => {
+    if (e.target.id === 'shopSearch') {
+      ui.shopQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      renderRoute();
+      const el = document.getElementById('shopSearch');
+      if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+    } else if (e.target.id === 'orderSearchInput') {
+      ui.orderSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      renderRoute();
+      const el = document.getElementById('orderSearchInput');
+      if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+    }
+  });
+
+  document.getElementById('appMain').addEventListener('change', (e) => {
+    if (e.target.id === 'shopSort') {
+      ui.shopSort = e.target.value;
+      renderRoute();
+    } else if (e.target.id === 'coShipping') {
+      state.shippingMethod = e.target.value;
+      saveState();
+      renderRoute();
+    } else if (e.target.hasAttribute('data-order-status')) {
+      const oid = e.target.getAttribute('data-order-status');
+      const o = state.orders.find(x => x.id === oid);
+      if (o) {
+        o.status = e.target.value;
+        saveState();
+        toast('Status ' + oid + ' dikemas kini ke: ' + o.status);
+      }
+    }
+  });
+
+  // Submit Delegation
+  document.getElementById('appMain').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (e.target.id === 'newsletterForm') {
+      const email = document.getElementById('newsletterEmail').value.trim();
+      if (email && !state.newsletter.includes(email)) state.newsletter.push(email);
+      saveState();
+      toast('Terima kasih! Emel anda didaftarkan untuk baucer eksklusif.');
+      renderRoute();
+      return;
+    }
+    if (e.target.id === 'reviewForm') {
+      const pid = e.target.getAttribute('data-pid');
+      const p = state.products.find(x => x.id === pid);
+      const author = document.getElementById('revAuthor').value.trim();
+      const text = document.getElementById('revText').value.trim();
+      if (p && author && text) {
+        p.reviews.unshift({
+          id: 'r' + Date.now(),
+          author,
+          rating: ui.detailRating,
+          date: todayStr(),
+          text
+        });
+        saveState();
+        toast('Ulasan anda telah disiarkan!');
+        renderRoute();
+      }
+      return;
+    }
+    if (e.target.id === 'voucherForm') {
+      const code = document.getElementById('voucherInput').value.trim().toUpperCase();
+      if (!code || code === 'JIMAT10' || code === 'POSPERCUMA') {
+        state.voucher = code;
+        saveState();
+        toast(code ? 'Baucer ' + code + ' berjaya digunakan!' : 'Baucer dikosongkan.');
+        renderRoute();
+      } else {
+        toast('Kod tidak sah. Cuba JIMAT10 atau POSPERCUMA.');
+      }
+      return;
+    }
+    if (e.target.id === 'checkoutForm') {
+      const t = calcCartTotals();
+      if (!t.enriched.length) return;
+      for (const c of t.enriched) {
+        if (c.qty > c.product.stock) {
+          toast('Stok tidak mencukupi untuk ' + c.product.name);
+          return;
+        }
+      }
+      // Deduct stock
+      t.enriched.forEach(c => {
+        c.product.stock = Math.max(0, c.product.stock - c.qty);
+      });
+      const newId = 'PSR-' + state.nextOrderNum;
+      state.nextOrderNum += 1;
+      const shipLabels = { standard: 'Kurier Standard', express: 'Ekspres Esok Sampai', pickup: 'Ambil di Hab KL' };
+      const order = {
+        id: newId,
+        date: todayStr(),
+        customer: document.getElementById('coName').value.trim(),
+        email: state.currentUser ? state.currentUser.email : 'tetamu@pasara.my',
+        phone: document.getElementById('coPhone').value.trim(),
+        address: document.getElementById('coAddr').value.trim(),
+        payment: document.getElementById('coPayment').value,
+        shipping: shipLabels[state.shippingMethod] || 'Kurier Standard',
+        shippingFee: t.shippingFee,
+        voucher: t.code,
+        discount: t.discount,
+        sst: t.sst,
+        total: t.total,
+        status: 'Dibayar',
+        items: t.enriched.map(c => ({
+          productId: c.product.id,
+          name: c.product.name,
+          cat: c.product.cat,
+          variant: c.variant,
+          price: c.product.price,
+          qty: c.qty
+        }))
+      };
+      state.orders.unshift(order);
+      state.cart = [];
+      state.voucher = '';
+      saveState();
+      toast('Pesanan ' + newId + ' berjaya dibuat!');
+      location.hash = '#pesanan';
+      return;
+    }
+    if (e.target.id === 'loginForm') {
+      const email = document.getElementById('lgEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('lgPass').value;
+      const found = state.users.find(u => u.email.toLowerCase() === email && u.pass === pass);
+      if (!found) {
+        toast('Emel atau kata laluan tidak tepat. Gunakan butang Isi Akaun Demo.');
+        return;
+      }
+      state.currentUser = { email: found.email, name: found.name, role: found.role };
+      saveState();
+      toast('Selamat kembali, ' + found.name + '!');
+      location.hash = found.role === 'admin' ? '#admin' : '#utama';
+      return;
+    }
+    if (e.target.id === 'registerForm') {
+      const name = document.getElementById('rgName').value.trim();
+      const email = document.getElementById('rgEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('rgPass').value;
+      if (state.users.some(u => u.email.toLowerCase() === email)) {
+        toast('Emel ini sudah didaftarkan.');
+        return;
+      }
+      const user = { email, pass, name, role: 'customer', phone: '', address: '' };
+      state.users.push(user);
+      state.currentUser = { email, name, role: 'customer' };
+      saveState();
+      toast('Akaun berjaya didaftarkan! Selamat datang, ' + name);
+      location.hash = '#utama';
+    }
+  });
+
+  // Admin Product Form Submit
+  document.getElementById('prodForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('pfId').value;
+    const name = document.getElementById('pfName').value.trim();
+    const cat = document.getElementById('pfCat').value;
+    const art = document.getElementById('pfArt').value;
+    const price = Number(document.getElementById('pfPrice').value);
+    const stock = Number(document.getElementById('pfStock').value);
+    const variants = document.getElementById('pfVariants').value.split(',').map(s => s.trim()).filter(Boolean);
+    const desc = document.getElementById('pfDesc').value.trim();
+    const palette = {
+      Elektronik: ['#0f766e', '#134e4a'],
+      Fesyen: ['#ea580c', '#9a3412'],
+      Rumah: ['#57534e', '#292524'],
+      Makanan: ['#b91c1c', '#7f1d1d']
+    }[cat] || ['#0f766e', '#134e4a'];
+
+    if (id) {
+      const p = state.products.find(x => x.id === id);
+      if (p) {
+        p.name = name; p.cat = cat; p.art = art; p.price = price; p.stock = stock;
+        p.variants = variants.length ? variants : ['Standard'];
+        p.desc = desc;
+      }
+      toast('Produk dikemas kini!');
+    } else {
+      state.products.unshift({
+        id: 'p' + Date.now(),
+        sku: 'PSR-NEW' + String(state.products.length + 1),
+        name, cat, price, oldPrice: 0, stock, badge: 'Baharu',
+        art, c1: palette[0], c2: palette[1],
+        variants: variants.length ? variants : ['Standard'],
+        desc,
+        specs: [['Kategori', cat], ['Jaminan', 'Pasara Care']],
+        reviews: []
+      });
+      toast('Produk baharu ditambah ke kedai!');
+    }
+    saveState();
+    document.getElementById('productDlg').close('save');
+    renderRoute();
+  });
+
+  // Demo bar, nav search, mobile menu, print receipt
+  document.querySelectorAll('.role-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchDemoRole(btn.dataset.role));
+  });
+
+  function resetAllDemoData() {
+    state = buildSeedState();
+    saveState();
+    toast('Data demo telah ditetapkan semula!');
+    renderRoute();
+  }
+  document.getElementById('btnResetDemo').addEventListener('click', resetAllDemoData);
+  document.getElementById('btnPrintReceipt').addEventListener('click', () => window.print());
+
+  function handleQuickSearch(inputId) {
+    ui.shopQuery = document.getElementById(inputId).value;
+    ui.shopCat = 'Semua';
+    location.hash = '#kedai';
+    renderRoute();
+  }
+  document.getElementById('quickSearchForm').addEventListener('submit', (e) => { e.preventDefault(); handleQuickSearch('quickSearchInput'); });
+  document.getElementById('mobileSearchForm').addEventListener('submit', (e) => { e.preventDefault(); handleQuickSearch('mobileSearchInput'); });
+
+  document.getElementById('btnMobileMenu').addEventListener('click', () => {
+    const drawer = document.getElementById('mobileDrawer');
+    const open = drawer.classList.toggle('open');
+    document.getElementById('btnMobileMenu').setAttribute('aria-expanded', String(open));
+  });
+
+  // Floating Chatbot "Kak Sara"
+  function renderChat() {
+    const box = document.getElementById('chatMsgs');
+    box.innerHTML = ui.chatMessages.map(m => `<div class="msg ${m.from}">${m.html}</div>`).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function kakSaraReply(rawText) {
+    const text = rawText.trim();
+    const low = text.toLowerCase();
+
+    if (/baucer|promo|diskaun|kupon|kod/.test(low)) {
+      return `Ini baucer aktif hari ini:<br>&bull; <strong>JIMAT10</strong> — Diskaun 10% semua produk<br>&bull; <strong>POSPERCUMA</strong> — Penghantaran percuma<br><a class="chat-link" href="#troli">Guna di Troli &rarr;</a>`;
+    }
+
+    const trackMatch = text.match(/PSR-\d+/i);
+    if (trackMatch || /jejak|pesanan|order/.test(low)) {
+      if (trackMatch) {
+        const oid = trackMatch[0].toUpperCase();
+        const o = state.orders.find(x => x.id.toUpperCase() === oid);
+        if (o) {
+          return `Pesanan <strong>${esc(o.id)}</strong> (${esc(o.customer)}) kini berstatus <strong>${esc(o.status)}</strong> &middot; Jumlah ${rm(o.total)}.<br><a class="chat-link" href="#pesanan">Buka Penjejak &rarr;</a>`;
+        }
+        return `Maaf, Kak Sara tak jumpa pesanan <strong>${esc(oid)}</strong>. Cuba <strong>PSR-1001</strong> atau semak senarai penuh:<br><a class="chat-link" href="#pesanan">Lihat Pesanan &rarr;</a>`;
+      }
+      const latest = state.orders[0];
+      return latest
+        ? `Pesanan terkini ialah <strong>${esc(latest.id)}</strong> (${esc(latest.status)}). Taip nombor seperti <code>jejak PSR-1001</code> untuk semak khusus.<br><a class="chat-link" href="#pesanan">Buka Halaman Pesanan &rarr;</a>`
+        : 'Belum ada pesanan direkodkan.';
+    }
+
+    const underMatch = low.match(/(?:bawah|under|<)\s*(?:rm)?\s*(\d+)/);
+    if (underMatch || /murah/.test(low)) {
+      const cap = underMatch ? Number(underMatch[1]) : 50;
+      const found = state.products.filter(p => p.price <= cap);
+      if (!found.length) return `Tiada produk di bawah RM${cap} buat masa ini. Cuba julat lebih tinggi seperti bawah RM100.`;
+      const links = found.slice(0, 4).map(p => `<a class="chat-link" href="#produk-${esc(p.id)}">${esc(p.name)} (${rm(p.price)})</a>`).join('');
+      return `Kak Sara jumpa <strong>${found.length} produk</strong> bawah RM${cap}:<br>${links}`;
+    }
+
+    if (/stok|habis|tinggal/.test(low)) {
+      const lowItems = state.products.filter(p => p.stock <= 5);
+      if (!lowItems.length) return 'Semua produk masih mempunyai stok yang selesa!';
+      const links = lowItems.map(p => `<a class="chat-link" href="#produk-${esc(p.id)}">${esc(p.name)} (Tinggal ${p.stock})</a>`).join('');
+      return `Produk stok terhad sekarang:<br>${links}`;
+    }
+
+    // Match product keywords
+    const matches = state.products.filter(p =>
+      p.name.toLowerCase().includes(low) ||
+      p.cat.toLowerCase().includes(low) ||
+      low.split(/\s+/).some(w => w.length >= 3 && (p.name.toLowerCase().includes(w) || p.desc.toLowerCase().includes(w)))
+    );
+    if (matches.length) {
+      const links = matches.slice(0, 4).map(p => `<a class="chat-link" href="#produk-${esc(p.id)}">${esc(p.name)} &middot; ${rm(p.price)}</a>`).join('');
+      return `Ini cadangan produk yang sepadan dengan "<em>${esc(text)}</em>":<br>${links}`;
+    }
+
+    return `Saya sedia membantu! Cuba tanya <strong>"baucer"</strong>, <strong>"bawah RM50"</strong>, <strong>"jejak PSR-1001"</strong>, atau nama produk seperti <strong>"batik"</strong> atau <strong>"kopi"</strong>.<br><a class="chat-link" href="#kedai">Buka Katalog &rarr;</a>`;
+  }
+
+  function sendChat(text) {
+    if (!text.trim()) return;
+    ui.chatMessages.push({ from: 'user', html: esc(text) });
+    ui.chatMessages.push({ from: 'bot', html: kakSaraReply(text) });
+    renderChat();
+  }
+
+  function toggleChat(force) {
+    ui.chatOpen = typeof force === 'boolean' ? force : !ui.chatOpen;
+    document.getElementById('chatPanel').classList.toggle('open', ui.chatOpen);
+    document.getElementById('chatToggle').setAttribute('aria-expanded', String(ui.chatOpen));
+    if (ui.chatOpen) {
+      renderChat();
+      document.getElementById('chatInput').focus();
+    }
+  }
+  document.getElementById('chatToggle').addEventListener('click', () => toggleChat());
+  document.getElementById('chatClose').addEventListener('click', () => toggleChat(false));
+  document.getElementById('chatForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('chatInput');
+    sendChat(inp.value);
+    inp.value = '';
+  });
+  document.getElementById('chatQuick').addEventListener('click', (e) => {
+    const q = e.target.closest('[data-q]')?.getAttribute('data-q');
+    if (q) sendChat(q);
+  });
+
+  // Boot
+  renderChat();
+  renderRoute();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>penuh-kedai.html</b> · satu fail (HTML + CSS + JS) · <b>123 KB</b> · <b>1</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Multi-halaman #hash</li><li>Troli bergerak</li><li>Carta SVG admin</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Katalog + varian</li><li>Troli + baucer + checkout</li><li>Jejak pesanan</li><li>Log masuk/daftar</li><li>Admin CRUD</li><li>Chatbot (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#d97706"></i>Sederhana</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">ada SVG/@property/banyak animasi serentak; dijeda bila luar skrin.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="w">backdrop-filter ⚠️</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media print</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">setInterval</span><span class="">setTimeout</span><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>chart</td><td><code>SVG / canvas (tiada kelas khas)</code></td><td><code>SVG / canvas (tiada kelas khas)</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/penuh-kedai.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="penuh-kedai">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

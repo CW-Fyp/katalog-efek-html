@@ -1,0 +1,4184 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "penuh-hartanah" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-hartanah.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kediaman.my — Portal Hartanah Malaysia</title>
+<meta name="description" content="Portal hartanah penuh Malaysia: cari rumah jual dan sewa, banding 3 hartanah, kira pinjaman perumahan, jadual lawatan tapak dan urus iklan ejen.">
+<style>
+:root{
+  --bg:#faf8f4;
+  --surface:#ffffff;
+  --surface-alt:#f3efe7;
+  --surface-tint:#edf5ef;
+  --ink:#1c1917;
+  --ink-soft:#44403c;
+  --muted:#68625c;
+  --line:#e5dfd4;
+  --line-strong:#d4cbbd;
+  --emerald:#14532d;
+  --emerald-hover:#0f3f22;
+  --emerald-soft:#e6f4ea;
+  --emerald-mid:#1e7240;
+  --terra:#c2410c;
+  --terra-hover:#9a3412;
+  --terra-soft:#fff1e6;
+  --gold:#b45309;
+  --gold-soft:#fef3c7;
+  --danger:#b91c1c;
+  --danger-soft:#fee2e2;
+  --radius-sm:8px;
+  --radius:14px;
+  --radius-lg:20px;
+  --shadow-sm:0 1px 3px rgba(28,25,23,.06),0 1px 2px rgba(28,25,23,.04);
+  --shadow:0 8px 24px rgba(28,25,23,.08),0 2px 6px rgba(28,25,23,.04);
+  --shadow-lg:0 20px 44px rgba(28,25,23,.14);
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-serif:Georgia,"Times New Roman",serif;
+  --maxw:1220px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.55;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* Top Demo Role Bar */
+.demo-bar{
+  background:#1c1917;
+  color:#f5f2ec;
+  font-size:12.5px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.demo-bar-in{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:8px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.demo-label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#d6d0c7;
+  font-weight:500;
+}
+.demo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#22c55e;
+  box-shadow:0 0 0 3px rgba(34,197,94,.22);
+  flex-shrink:0;
+}
+.demo-controls{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.role-seg{
+  display:inline-flex;
+  background:rgba(255,255,255,.08);
+  padding:3px;
+  border-radius:999px;
+  gap:2px;
+}
+.role-btn{
+  border:0;
+  background:transparent;
+  color:#d6d0c7;
+  padding:4px 11px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  transition:background .18s,color .18s;
+}
+.role-btn:hover{color:#fff}
+.role-btn.active{background:var(--terra);color:#fff}
+.demo-reset-btn{
+  border:1px solid rgba(255,255,255,.22);
+  background:transparent;
+  color:#f5f2ec;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:500;
+  transition:background .18s,border-color .18s;
+}
+.demo-reset-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38)}
+
+/* Main Header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(250,248,244,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+.brand-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--emerald);
+  color:#fff;
+  display:grid;place-items:center;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-family:var(--font-serif);font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--emerald)}
+.brand-name span{color:var(--terra)}
+.brand-tag{font-size:11px;color:var(--muted);letter-spacing:.03em}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.nav-link{
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink-soft);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:background .16s,color .16s;
+  white-space:nowrap;
+}
+.nav-link:hover{background:var(--surface-alt);color:var(--ink)}
+.nav-link.active{background:var(--emerald-soft);color:var(--emerald)}
+.nav-badge{
+  background:var(--terra);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  min-width:18px;
+  height:18px;
+  padding:0 5px;
+  border-radius:999px;
+  display:inline-grid;
+  place-items:center;
+}
+.nav-badge.muted{background:var(--surface-alt);color:var(--muted);border:1px solid var(--line)}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.menu-toggle{
+  display:none;
+  width:40px;height:40px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  align-items:center;
+  justify-content:center;
+}
+.mobile-nav{
+  display:none;
+  border-top:1px solid var(--line);
+  background:var(--surface);
+  padding:10px 16px 14px;
+}
+.mobile-nav.open{display:flex;flex-direction:column;gap:4px}
+
+/* Buttons & Inputs */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:9px 16px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  border:1px solid transparent;
+  transition:background .16s,border-color .16s,transform .12s,color .16s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--emerald);color:#fff}
+.btn-primary:hover{background:var(--emerald-hover)}
+.btn-accent{background:var(--terra);color:#fff}
+.btn-accent:hover{background:var(--terra-hover)}
+.btn-outline{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
+.btn-outline:hover{background:var(--surface-alt);border-color:var(--ink-soft)}
+.btn-ghost{background:transparent;color:var(--ink-soft)}
+.btn-ghost:hover{background:var(--surface-alt);color:var(--ink)}
+.btn-danger{background:var(--danger-soft);color:var(--danger);border-color:#fecaca}
+.btn-danger:hover{background:#fecaca}
+.btn-sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn-xs{padding:4px 8px;font-size:12px;border-radius:7px}
+.btn-wa{background:#15803d;color:#fff}
+.btn-wa:hover{background:#166534}
+
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+.input,.select,.textarea{
+  width:100%;
+  min-width:0;
+  padding:9px 12px;
+  border-radius:10px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:14px;
+  transition:border-color .16s,box-shadow .16s;
+}
+.input:focus,.select:focus,.textarea:focus{
+  outline:none;
+  border-color:var(--emerald);
+  box-shadow:0 0 0 3px rgba(20,83,45,.12);
+}
+.textarea{resize:vertical;min-height:84px}
+
+/* Layout Containers */
+main#app{
+  flex:1;
+  width:100%;
+}
+.container{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:24px 16px 56px;
+}
+.section{padding:36px 0}
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.section-kicker{
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--terra);
+  margin-bottom:4px;
+}
+.section-title{
+  font-family:var(--font-serif);
+  font-size:clamp(22px,3vw,30px);
+  line-height:1.2;
+  color:var(--ink);
+}
+.section-sub{color:var(--muted);font-size:14.5px;margin-top:4px}
+
+/* Hero Section */
+.hero{
+  background:linear-gradient(135deg,#123d23 0%,#14532d 55%,#1b6337 100%);
+  color:#faf8f4;
+  position:relative;
+  overflow:hidden;
+  border-bottom:4px solid var(--terra);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(194,65,12,.28),transparent 42%),
+    radial-gradient(circle at 12% 85%,rgba(250,248,244,.08),transparent 38%);
+  pointer-events:none;
+}
+.hero-in{
+  position:relative;
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:42px 16px 46px;
+}
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  margin-bottom:14px;
+}
+.hero h1{
+  font-family:var(--font-serif);
+  font-size:clamp(28px,4.5vw,46px);
+  line-height:1.14;
+  max-width:740px;
+  letter-spacing:-.02em;
+  margin-bottom:12px;
+}
+.hero p.lead{
+  color:rgba(250,248,244,.86);
+  max-width:620px;
+  font-size:16px;
+  margin-bottom:24px;
+}
+.hero-search{
+  background:var(--surface);
+  color:var(--ink);
+  border-radius:16px;
+  padding:14px;
+  box-shadow:var(--shadow-lg);
+  display:grid;
+  grid-template-columns:130px 160px 175px minmax(0,1fr) auto;
+  gap:10px;
+  align-items:end;
+}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-top:24px;
+}
+.hero-stat{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;
+  padding:14px 16px;
+}
+.hero-stat strong{
+  display:block;
+  font-size:24px;
+  font-weight:700;
+  color:#fff;
+  line-height:1.15;
+}
+.hero-stat span{font-size:12.5px;color:rgba(250,248,244,.8)}
+
+/* Badges & Pills */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.badge-jual{background:var(--emerald);color:#fff}
+.badge-sewa{background:var(--terra);color:#fff}
+.badge-tersedia{background:var(--emerald-soft);color:var(--emerald)}
+.badge-ditempah{background:var(--gold-soft);color:var(--gold)}
+.badge-terjual{background:var(--danger-soft);color:var(--danger)}
+.badge-menunggu{background:var(--gold-soft);color:var(--gold)}
+.badge-disahkan{background:var(--emerald-soft);color:var(--emerald)}
+.badge-selesai{background:#e0f2fe;color:#0369a1}
+.badge-batal{background:var(--danger-soft);color:var(--danger)}
+.badge-neutral{background:var(--surface-alt);color:var(--ink-soft);border:1px solid var(--line)}
+
+/* Property Grid & Cards */
+.prop-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+.prop-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+  min-width:0;
+}
+.prop-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+  border-color:var(--line-strong);
+}
+.prop-media{
+  position:relative;
+  aspect-ratio:16/10;
+  background:var(--surface-alt);
+  overflow:hidden;
+  cursor:pointer;
+}
+.prop-media svg{width:100%;height:100%}
+.prop-media-top{
+  position:absolute;
+  top:10px;left:10px;right:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:8px;
+  pointer-events:none;
+}
+.prop-media-badges{display:flex;gap:5px;flex-wrap:wrap}
+.save-btn{
+  pointer-events:auto;
+  width:34px;height:34px;
+  border-radius:50%;
+  border:1px solid rgba(28,25,23,.12);
+  background:rgba(255,255,255,.92);
+  color:var(--ink-soft);
+  display:grid;place-items:center;
+  transition:transform .15s,background .15s,color .15s;
+}
+.save-btn:hover{transform:scale(1.06);background:#fff}
+.save-btn.saved{background:var(--terra);color:#fff;border-color:var(--terra)}
+.prop-body{
+  padding:15px 16px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+}
+.prop-price-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.prop-price{
+  font-size:20px;
+  font-weight:800;
+  color:var(--emerald);
+  letter-spacing:-.02em;
+}
+.prop-psf{font-size:12px;color:var(--muted);font-weight:500}
+.prop-title{
+  font-family:var(--font-serif);
+  font-size:17px;
+  line-height:1.3;
+  color:var(--ink);
+  font-weight:700;
+}
+.prop-title a:hover{color:var(--terra)}
+.prop-loc{
+  font-size:13px;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.prop-specs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  padding-top:8px;
+  border-top:1px solid var(--line);
+  font-size:12.5px;
+  color:var(--ink-soft);
+}
+.prop-spec{display:inline-flex;align-items:center;gap:4px}
+.prop-foot{
+  margin-top:auto;
+  padding:10px 16px;
+  background:var(--bg);
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.compare-check{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink-soft);
+  cursor:pointer;
+  user-select:none;
+}
+.compare-check input{
+  width:16px;height:16px;
+  accent-color:var(--emerald);
+  cursor:pointer;
+}
+
+/* Neighborhoods & Steps */
+.hood-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+}
+.hood-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  text-align:left;
+  transition:border-color .16s,transform .16s,box-shadow .16s;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.hood-card:hover{
+  border-color:var(--emerald);
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-sm);
+}
+.hood-state{font-size:11.5px;font-weight:700;color:var(--terra);text-transform:uppercase;letter-spacing:.05em}
+.hood-name{font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--ink)}
+.hood-meta{font-size:12.5px;color:var(--muted)}
+
+.steps-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.step-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px;
+}
+.step-num{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--terra-soft);
+  color:var(--terra);
+  font-weight:800;
+  display:grid;place-items:center;
+  margin-bottom:10px;
+}
+.step-card h3{font-size:15.5px;margin-bottom:6px}
+.step-card p{font-size:13.5px;color:var(--muted)}
+
+/* Filters Bar on #senarai */
+.filter-panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow-sm);
+}
+.filter-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:10px;
+  align-items:end;
+}
+.filter-bar-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.compare-dock{
+  position:sticky;
+  bottom:14px;
+  z-index:25;
+  margin-top:18px;
+  background:var(--emerald);
+  color:#fff;
+  border-radius:14px;
+  padding:12px 16px;
+  box-shadow:var(--shadow-lg);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.compare-dock-items{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.compare-chip{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.22);
+  padding:4px 10px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+}
+.compare-chip button{
+  border:0;background:none;color:#fff;font-weight:700;line-height:1;padding:0 2px;
+}
+
+/* Detail Page #rumah-<id> */
+.breadcrumb{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+.breadcrumb a:hover{color:var(--emerald);text-decoration:underline}
+.detail-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow-sm);
+  min-width:0;
+}
+.panel + .panel{margin-top:18px}
+.panel h2,.panel h3{
+  font-family:var(--font-serif);
+  color:var(--ink);
+}
+.detail-tabs{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:10px;
+}
+.tab-btn{
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink-soft);
+  padding:7px 13px;
+  border-radius:9px;
+  font-size:13.5px;
+  font-weight:600;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.tab-btn:hover{border-color:var(--emerald);color:var(--emerald)}
+.tab-btn.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.visual-stage{
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--bg);
+}
+.specs-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-top:16px;
+}
+.spec-box{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:11px 12px;
+}
+.spec-box small{display:block;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.spec-box strong{font-size:14.5px;color:var(--ink)}
+
+.nearby-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.nearby-item{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.nearby-cat{font-size:11px;font-weight:700;color:var(--terra);text-transform:uppercase}
+.nearby-name{font-size:13.5px;font-weight:600;color:var(--ink)}
+.nearby-dist{font-size:12px;font-weight:700;color:var(--emerald);background:var(--emerald-soft);padding:3px 8px;border-radius:999px;white-space:nowrap}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:12.5px;
+  color:var(--ink-soft);
+}
+
+/* Loan Calculator */
+.calc-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:14px;
+}
+.range-row{display:flex;align-items:center;gap:8px}
+.range-row input[type="range"]{flex:1;accent-color:var(--emerald)}
+.calc-result{
+  margin-top:16px;
+  background:linear-gradient(135deg,#14532d,#1b6337);
+  color:#fff;
+  border-radius:14px;
+  padding:16px 18px;
+}
+.calc-monthly-label{font-size:12.5px;color:rgba(255,255,255,.8)}
+.calc-monthly-val{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px}
+.calc-breakdown{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  border-top:1px solid rgba(255,255,255,.18);
+  padding-top:12px;
+}
+.calc-breakdown small{display:block;font-size:11.5px;color:rgba(255,255,255,.78)}
+.calc-breakdown strong{font-size:14px;color:#fff}
+.calc-bar{
+  height:10px;border-radius:999px;overflow:hidden;
+  background:rgba(255,255,255,.2);
+  display:flex;margin-top:12px;
+}
+.calc-bar-principal{background:#86efac}
+.calc-bar-interest{background:#fb923c}
+.dsr-note{
+  margin-top:10px;
+  font-size:12.5px;
+  background:var(--terra-soft);
+  color:var(--terra-hover);
+  border:1px solid #fed7aa;
+  border-radius:10px;
+  padding:10px 12px;
+}
+
+/* Agent Card */
+.agent-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.agent-avatar{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--emerald);
+  color:#fff;
+  font-weight:800;
+  font-size:17px;
+  display:grid;place-items:center;
+  flex-shrink:0;
+}
+
+/* Responsive Table Wrapper */
+.table-wrapper{
+  container-type:inline-size;
+  width:100%;
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+}
+table.data-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:640px;
+  font-size:13.5px;
+}
+table.data-table th,table.data-table td{
+  padding:11px 13px;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+table.data-table th{
+  background:var(--surface-alt);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--ink-soft);
+  font-weight:700;
+}
+table.data-table tr:last-child td{border-bottom:0}
+table.compare-table{min-width:680px}
+table.compare-table th.row-label{
+  width:170px;
+  background:var(--surface-alt);
+  position:sticky;
+  left:0;
+  z-index:2;
+}
+.best-pill{
+  display:inline-block;
+  margin-left:6px;
+  background:var(--emerald-soft);
+  color:var(--emerald);
+  font-size:10.5px;
+  font-weight:700;
+  padding:2px 6px;
+  border-radius:999px;
+}
+
+/* Agent Portal KPIs & Chart */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:18px;
+}
+.kpi-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow:var(--shadow-sm);
+}
+.kpi-card small{color:var(--muted);font-size:12.5px;font-weight:600}
+.kpi-card strong{display:block;font-size:26px;font-weight:800;color:var(--emerald);margin:4px 0}
+.kpi-card span{font-size:12px;color:var(--ink-soft)}
+.agent-grid-2{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  gap:16px;
+}
+.subtab-bar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.role-banner{
+  background:var(--terra-soft);
+  border:1px solid #fed7aa;
+  color:var(--terra-hover);
+  border-radius:12px;
+  padding:12px 15px;
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:13.5px;
+}
+
+/* Auth Card */
+.auth-wrap{
+  max-width:480px;
+  margin:14px auto;
+}
+.demo-fill-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:14px;
+}
+
+/* Native Dialog Rules */
+dialog{
+  margin:auto;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--surface);
+  color:var(--ink);
+  width:min(620px,calc(100vw - 24px));
+  max-height:calc(100vh - 32px);
+  box-shadow:var(--shadow-lg);
+  overflow:auto;
+}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{
+  overflow:hidden;
+  overscroll-behavior:contain;
+  background:rgba(28,25,23,.56);
+  backdrop-filter:blur(3px);
+}
+.dlg-head{
+  padding:16px 20px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  position:sticky;
+  top:0;
+  background:var(--surface);
+  z-index:2;
+}
+.dlg-head h3{font-family:var(--font-serif);font-size:19px}
+.dlg-body{padding:18px 20px}
+.dlg-foot{
+  padding:14px 20px;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+}
+.form-grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+/* Floating Assistant "Afiq" */
+.afiq-fab{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:50;
+  background:var(--emerald);
+  color:#fff;
+  border:2px solid #fff;
+  border-radius:999px;
+  padding:10px 16px;
+  font-size:13.5px;
+  font-weight:700;
+  box-shadow:var(--shadow-lg);
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  transition:transform .16s,background .16s;
+}
+.afiq-fab:hover{background:var(--emerald-hover);transform:translateY(-2px)}
+.afiq-avatar{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--terra);
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  display:grid;place-items:center;
+}
+.afiq-panel{
+  position:fixed;
+  right:18px;
+  bottom:74px;
+  z-index:51;
+  width:min(370px,calc(100vw - 24px));
+  max-height:min(540px,calc(100vh - 110px));
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  border-radius:18px;
+  box-shadow:var(--shadow-lg);
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+}
+.afiq-panel.open{display:flex}
+.afiq-head{
+  background:var(--emerald);
+  color:#fff;
+  padding:13px 15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.afiq-head-info{display:flex;align-items:center;gap:10px}
+.afiq-head strong{display:block;font-size:14px}
+.afiq-head small{font-size:11.5px;color:rgba(255,255,255,.82)}
+.afiq-close{
+  border:0;background:rgba(255,255,255,.15);color:#fff;
+  width:28px;height:28px;border-radius:8px;font-size:16px;line-height:1;
+}
+.afiq-msgs{
+  flex:1;
+  overflow-y:auto;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:var(--bg);
+}
+.afiq-msg{
+  max-width:90%;
+  padding:10px 12px;
+  border-radius:13px;
+  font-size:13px;
+  line-height:1.45;
+}
+.afiq-msg.bot{
+  align-self:flex-start;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-bottom-left-radius:4px;
+}
+.afiq-msg.user{
+  align-self:flex-end;
+  background:var(--emerald);
+  color:#fff;
+  border-bottom-right-radius:4px;
+}
+.afiq-links{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.afiq-prop-link{
+  display:block;
+  padding:7px 9px;
+  border-radius:9px;
+  background:var(--surface-tint);
+  border:1px solid #cce3d2;
+  color:var(--emerald);
+  font-weight:600;
+  font-size:12.5px;
+}
+.afiq-prop-link:hover{background:var(--emerald-soft)}
+.afiq-prop-link small{display:block;color:var(--muted);font-weight:500}
+.afiq-quick{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  padding:8px 12px;
+  background:var(--surface);
+  border-top:1px solid var(--line);
+}
+.afiq-quick button{
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink-soft);
+  padding:4px 9px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:600;
+}
+.afiq-quick button:hover{border-color:var(--terra);color:var(--terra)}
+.afiq-form{
+  display:flex;
+  gap:6px;
+  padding:10px 12px;
+  background:var(--surface);
+  border-top:1px solid var(--line);
+}
+.afiq-form input{flex:1;min-width:0}
+
+/* Toast Notification */
+.toast-wrap{
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  transform:translateX(-50%);
+  z-index:60;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  pointer-events:none;
+  width:min(420px,calc(100vw - 24px));
+}
+.toast{
+  background:#1c1917;
+  color:#faf8f4;
+  padding:11px 16px;
+  border-radius:12px;
+  font-size:13.5px;
+  font-weight:500;
+  box-shadow:var(--shadow-lg);
+  border-left:4px solid var(--terra);
+  pointer-events:auto;
+}
+
+/* Empty State & Footer */
+.empty-box{
+  background:var(--surface);
+  border:1px dashed var(--line-strong);
+  border-radius:var(--radius);
+  padding:36px 20px;
+  text-align:center;
+  color:var(--muted);
+}
+.empty-box h3{color:var(--ink);margin-bottom:6px;font-family:var(--font-serif)}
+.site-footer{
+  background:#1c1917;
+  color:#d6d0c7;
+  margin-top:auto;
+  border-top:3px solid var(--emerald);
+}
+.footer-in{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:28px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  font-size:13px;
+}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.footer-links a:hover{color:#fff;text-decoration:underline}
+
+/* Responsive Breakpoints */
+@media (max-width:1040px){
+  .hero-search{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-search .btn{grid-column:1 / -1}
+  .prop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hood-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .detail-layout{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .agent-grid-2{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .nav-links,.header-actions .desktop-auth{display:none}
+  .menu-toggle{display:inline-flex}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .specs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .prop-grid{grid-template-columns:1fr}
+  .hood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps-grid{grid-template-columns:1fr}
+  .filter-grid{grid-template-columns:1fr}
+  .hero-search{grid-template-columns:1fr}
+  .calc-grid,.nearby-grid,.form-grid-2,.demo-fill-row{grid-template-columns:1fr}
+  .calc-breakdown{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:1fr}
+  .afiq-fab span.afiq-fab-txt{display:none}
+  .afiq-fab{padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+}
+</style>
+<style>@media(max-width:600px){div:has(>#cmp-add-select){max-width:100%;min-width:0;flex:1 1 100%}#cmp-add-select{min-width:0!important;width:100%!important}}</style>
+</head>
+<body>
+
+<!-- Top Demo Role Switcher Bar -->
+<div class="demo-bar" role="region" aria-label="Kawalan Mod Demo">
+  <div class="demo-bar-in">
+    <div class="demo-label">
+      <span class="demo-dot" aria-hidden="true"></span>
+      <span id="demo-status-text">Mod Demo Interaktif · Awam</span>
+    </div>
+    <div class="demo-controls">
+      <div class="role-seg" role="group" aria-label="Tukar peranan demo">
+        <button type="button" class="role-btn" data-switch-role="awam">Awam</button>
+        <button type="button" class="role-btn" data-switch-role="pembeli">Pembeli</button>
+        <button type="button" class="role-btn" data-switch-role="ejen">Ejen (Admin)</button>
+      </div>
+      <button type="button" class="demo-reset-btn" id="btn-top-reset">Set Semula Data Demo</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Header -->
+<header class="site-header">
+  <div class="header-in">
+    <a href="#utama" class="brand" aria-label="Kediaman.my Halaman Utama">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+          <path d="M9.5 21v-6.5a2.5 2.5 0 0 1 5 0V21"></path>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Kediaman<span>.my</span></span>
+        <span class="brand-tag">Portal Hartanah Malaysia</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="desktop-nav" aria-label="Navigasi Utama"></nav>
+
+    <div class="header-actions">
+      <div id="header-auth-slot" class="desktop-auth"></div>
+      <button type="button" class="menu-toggle" id="btn-mobile-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Buka menu navigasi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi Mudah Alih"></nav>
+</header>
+
+<!-- Main View Outlet -->
+<main id="app" tabindex="-1"></main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-in">
+    <div>
+      <strong style="color:#fff;font-family:var(--font-serif);font-size:16px">Kediaman.my</strong>
+      <span style="margin-left:8px;color:#a8a29e">Portal Hartanah Contoh · Data disimpan secara tempatan (offline-first).</span>
+    </div>
+    <div class="footer-links">
+      <a href="#utama">Utama</a>
+      <a href="#senarai">Senarai Hartanah</a>
+      <a href="#banding">Banding Rumah</a>
+      <a href="#simpan">Simpan &amp; Lawatan</a>
+      <a href="#ejen">Portal Ejen</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Assistant "Afiq" -->
+<button type="button" class="afiq-fab" id="afiq-fab" aria-expanded="false" aria-controls="afiq-panel">
+  <span class="afiq-avatar" aria-hidden="true">AF</span>
+  <span class="afiq-fab-txt">Tanya Afiq (Penasihat)</span>
+</button>
+
+<section class="afiq-panel" id="afiq-panel" aria-label="Pembantu Hartanah Afiq">
+  <div class="afiq-head">
+    <div class="afiq-head-info">
+      <span class="afiq-avatar" aria-hidden="true">AF</span>
+      <div>
+        <strong>Afiq · Penasihat Hartanah</strong>
+        <small>Carian segera &amp; panduan pinjaman</small>
+      </div>
+    </div>
+    <button type="button" class="afiq-close" id="afiq-close" aria-label="Tutup panel Afiq">&times;</button>
+  </div>
+  <div class="afiq-msgs" id="afiq-msgs"></div>
+  <div class="afiq-quick" id="afiq-quick">
+    <button type="button" data-q="bawah RM400k">Bawah RM400k</button>
+    <button type="button" data-q="sewa KL">Sewa KL</button>
+    <button type="button" data-q="Selangor">Selangor</button>
+    <button type="button" data-q="pinjaman">Pinjaman</button>
+    <button type="button" data-q="banding">Banding</button>
+  </div>
+  <form class="afiq-form" id="afiq-form">
+    <label for="afiq-input" class="sr-only">Tanya soalan kepada Afiq</label>
+    <input type="text" id="afiq-input" class="input" placeholder="Cth: bawah RM400k, sewa KL, Selangor..." autocomplete="off">
+    <button type="submit" class="btn btn-accent btn-sm">Hantar</button>
+  </form>
+</section>
+
+<!-- Dialog: Tambah Iklan Hartanah Baharu -->
+<dialog id="dlg-listing" closedby="any">
+  <div class="dlg-head">
+    <h3>Tambah Iklan Hartanah Baharu</h3>
+    <button type="button" class="btn btn-ghost btn-sm" data-close-dlg="dlg-listing" aria-label="Tutup">&times;</button>
+  </div>
+  <form id="form-new-listing">
+    <div class="dlg-body">
+      <div class="form-grid-2">
+        <div class="field" style="grid-column:1 / -1">
+          <label for="nl-title">Tajuk Hartanah *</label>
+          <input id="nl-title" class="input" required placeholder="Cth: Residensi Harmoni Impian, Shah Alam">
+        </div>
+        <div class="field">
+          <label for="nl-area">Kawasan / Bandar *</label>
+          <input id="nl-area" class="input" required placeholder="Cth: Seksyen 13, Shah Alam">
+        </div>
+        <div class="field">
+          <label for="nl-state">Negeri *</label>
+          <select id="nl-state" class="select" required>
+            <option value="Selangor">Selangor</option>
+            <option value="Kuala Lumpur">Kuala Lumpur</option>
+            <option value="Pulau Pinang">Pulau Pinang</option>
+            <option value="Johor">Johor</option>
+            <option value="Perak">Perak</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nl-type">Jenis Hartanah *</label>
+          <select id="nl-type" class="select" required>
+            <option value="Teres 2 Tingkat">Teres 2 Tingkat</option>
+            <option value="Kondominium">Kondominium</option>
+            <option value="Pangsapuri">Pangsapuri</option>
+            <option value="Rumah Berkembar">Rumah Berkembar</option>
+            <option value="Kedai Pejabat">Kedai Pejabat</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nl-mode">Kategori *</label>
+          <select id="nl-mode" class="select" required>
+            <option value="Jual">Jual</option>
+            <option value="Sewa">Sewa</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nl-price">Harga (RM) *</label>
+          <input id="nl-price" type="number" min="500" step="500" class="input" required placeholder="Cth: 580000">
+        </div>
+        <div class="field">
+          <label for="nl-sqft">Keluasan (kps) *</label>
+          <input id="nl-sqft" type="number" min="300" step="10" class="input" required placeholder="Cth: 1650">
+        </div>
+        <div class="field">
+          <label for="nl-beds">Bilik Tidur *</label>
+          <input id="nl-beds" type="number" min="0" max="10" class="input" required value="3">
+        </div>
+        <div class="field">
+          <label for="nl-baths">Bilik Air *</label>
+          <input id="nl-baths" type="number" min="1" max="10" class="input" required value="2">
+        </div>
+        <div class="field">
+          <label for="nl-tenure">Pegangan *</label>
+          <select id="nl-tenure" class="select" required>
+            <option value="Pegangan Bebas">Pegangan Bebas</option>
+            <option value="Pajakan">Pajakan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nl-parking">Lot Parkir</label>
+          <input id="nl-parking" type="number" min="0" max="8" class="input" value="2">
+        </div>
+        <div class="field" style="grid-column:1 / -1">
+          <label for="nl-desc">Keterangan Hartanah *</label>
+          <textarea id="nl-desc" class="textarea" required placeholder="Nyatakan kelebihan unit, renovasi, jarak ke LRT/lebuhraya dan suasana kejiranan..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-outline" data-close-dlg="dlg-listing">Batal</button>
+      <button type="submit" class="btn btn-primary">Terbitkan Iklan Sekarang</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Dialog: Kemas Kini Harga -->
+<dialog id="dlg-price" closedby="any">
+  <div class="dlg-head">
+    <h3>Kemas Kini Harga Hartanah</h3>
+    <button type="button" class="btn btn-ghost btn-sm" data-close-dlg="dlg-price" aria-label="Tutup">&times;</button>
+  </div>
+  <form id="form-edit-price">
+    <div class="dlg-body">
+      <input type="hidden" id="ep-id">
+      <p id="ep-title" style="font-weight:700;margin-bottom:12px;color:var(--emerald)"></p>
+      <div class="field">
+        <label for="ep-price">Harga Baharu (RM) *</label>
+        <input id="ep-price" type="number" min="500" step="500" class="input" required>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-outline" data-close-dlg="dlg-price">Batal</button>
+      <button type="submit" class="btn btn-primary">Simpan Harga</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Dialog: Pengesahan Tindakan -->
+<dialog id="dlg-confirm" closedby="any">
+  <div class="dlg-head">
+    <h3 id="cf-title">Sahkan Tindakan</h3>
+    <button type="button" class="btn btn-ghost btn-sm" data-close-dlg="dlg-confirm" aria-label="Tutup">&times;</button>
+  </div>
+  <div class="dlg-body">
+    <p id="cf-msg" style="color:var(--ink-soft)"></p>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" class="btn btn-outline" data-close-dlg="dlg-confirm">Batal</button>
+    <button type="button" class="btn btn-accent" id="cf-ok">Teruskan</button>
+  </div>
+</dialog>
+
+<!-- Toast Region -->
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'kediaman_my_portal_v1';
+
+  const STATES = ['Selangor', 'Kuala Lumpur', 'Pulau Pinang', 'Johor', 'Perak'];
+  const TYPES = ['Teres 2 Tingkat', 'Kondominium', 'Pangsapuri', 'Rumah Berkembar', 'Kedai Pejabat'];
+
+  const PALETTES = {
+    emeraldTerra: { sky1: '#efe8da', sky2: '#fdfbf7', wall: '#f6f1e7', roof: '#9a3412', accent: '#14532d', trim: '#d6cbb8' },
+    skylineSage:  { sky1: '#dbeafe', sky2: '#f8fafc', wall: '#e7e5e4', roof: '#14532d', accent: '#c2410c', trim: '#a8a29e' },
+    sunsetAmber:  { sky1: '#ffedd5', sky2: '#faf8f4', wall: '#f5efe6', roof: '#7c2d12', accent: '#166534', trim: '#d6d3d1' },
+    coastalPine:  { sky1: '#e0f2fe', sky2: '#f0fdf4', wall: '#faf8f4', roof: '#1e3a2f', accent: '#c2410c', trim: '#cbd5e1' },
+    warmStone:    { sky1: '#f5ede0', sky2: '#fffdf9', wall: '#ede6d9', roof: '#44403c', accent: '#b45309', trim: '#c7bdb0' }
+  };
+
+  function getSeedData() {
+    return {
+      listings: [
+        {
+          id: 'kdm-101',
+          title: 'Laman Serai Residence, Setia Alam',
+          area: 'Setia Alam',
+          state: 'Selangor',
+          type: 'Teres 2 Tingkat',
+          mode: 'Jual',
+          price: 785000,
+          sqft: 2180,
+          beds: 4,
+          baths: 4,
+          tenure: 'Pegangan Bebas',
+          parking: 2,
+          yearBuilt: 2022,
+          status: 'Tersedia',
+          featured: true,
+          createdAt: '2026-12-09',
+          palette: PALETTES.emeraldTerra,
+          description: 'Rumah teres 2 tingkat berkonsep moden tropika di kejiranan berpagar dan berpengawal Setia Alam. Dilengkapi kabinet dapur basah & kering, siling tinggi 11 kaki serta laman belakang peribadi. Akses terus ke Lebuhraya NKVE dan 5 minit ke Setia City Mall.',
+          facilities: ['Keselamatan 24 Jam', 'Taman Rekreasi', 'Laluan Joging', 'Surau Komuniti', 'Taman Permainan', 'Laman Belakang'],
+          nearby: [
+            { category: 'Beli-Belah', name: 'Setia City Mall', distance: '2.1 km' },
+            { category: 'Pendidikan', name: 'Tenby International School', distance: '1.8 km' },
+            { category: 'Kesihatan', name: 'Hospital Columbia Asia Klang', distance: '4.6 km' },
+            { category: 'Lebuhraya', name: 'Susur Keluar NKVE Setia Alam', distance: '3.2 km' }
+          ],
+          agent: { name: 'Hafizuddin Zulkifli', ren: 'REN 48219', agency: 'Kediaman Premier Realty', phone: '012-674 8810', whatsapp: '60126748810', rating: '4.9', deals: 64 }
+        },
+        {
+          id: 'kdm-102',
+          title: 'Menara Kiara Vista, Mont Kiara',
+          area: 'Mont Kiara',
+          state: 'Kuala Lumpur',
+          type: 'Kondominium',
+          mode: 'Jual',
+          price: 1180000,
+          sqft: 1460,
+          beds: 3,
+          baths: 3,
+          tenure: 'Pegangan Bebas',
+          parking: 2,
+          yearBuilt: 2023,
+          status: 'Tersedia',
+          featured: true,
+          createdAt: '2026-12-10',
+          palette: PALETTES.skylineSage,
+          description: 'Unit sudut tingkat tinggi dengan pemandangan panoramik latar langit Kuala Lumpur. Susun atur luas, lif peribadi ke lobi, kemasan marmar ruang tamu serta kemudahan kolam infiniti aras bumbung.',
+          facilities: ['Kolam Infiniti', 'Gimnasium', 'Sky Lounge', 'Keselamatan 3-Lapis', 'Gelanggang Skuasy', 'Bilik Kerja Bersama'],
+          nearby: [
+            { category: 'Beli-Belah', name: '163 Retail Park & Plaza Mont Kiara', distance: '0.6 km' },
+            { category: 'Pendidikan', name: 'Garden International School', distance: '1.1 km' },
+            { category: 'Kesihatan', name: 'Global Doctors Hospital', distance: '0.9 km' },
+            { category: 'Lebuhraya', name: 'Lebuhraya SPRINT & DUKE', distance: '1.7 km' }
+          ],
+          agent: { name: 'Hafizuddin Zulkifli', ren: 'REN 48219', agency: 'Kediaman Premier Realty', phone: '012-674 8810', whatsapp: '60126748810', rating: '4.9', deals: 64 }
+        },
+        {
+          id: 'kdm-103',
+          title: 'Residensi Bayu Sentral, Bangsar South',
+          area: 'Bangsar South',
+          state: 'Kuala Lumpur',
+          type: 'Kondominium',
+          mode: 'Sewa',
+          price: 2850,
+          sqft: 980,
+          beds: 2,
+          baths: 2,
+          tenure: 'Pajakan',
+          parking: 1,
+          yearBuilt: 2021,
+          status: 'Tersedia',
+          featured: true,
+          createdAt: '2026-12-11',
+          palette: PALETTES.sunsetAmber,
+          description: 'Unit berperabot penuh siap masuk untuk profesional muda atau pasangan. Hanya 450 meter berjalan kaki berbumbung ke Stesen LRT Kerinchi dan hab pejabat The Vertical serta The Sphere.',
+          facilities: ['Berperabot Penuh', 'Kolam Renang', 'Gimnasium', 'Laluan Berbumbung LRT', 'Keselamatan 24 Jam'],
+          nearby: [
+            { category: 'Pengangkutan', name: 'Stesen LRT Kerinchi', distance: '0.45 km' },
+            { category: 'Beli-Belah', name: 'KL Gateway Mall & The Sphere', distance: '0.5 km' },
+            { category: 'Kesihatan', name: 'Pusat Perubatan Pantai KL', distance: '1.9 km' },
+            { category: 'Pendidikan', name: 'Universiti Malaya', distance: '2.2 km' }
+          ],
+          agent: { name: 'Siti Mariam Azman', ren: 'REN 51042', agency: 'Sentral Hartanah Sdn Bhd', phone: '019-332 4501', whatsapp: '60193324501', rating: '4.8', deals: 49 }
+        },
+        {
+          id: 'kdm-104',
+          title: 'Pangsapuri Harmoni Perdana, Kajang',
+          area: 'Kajang 2',
+          state: 'Selangor',
+          type: 'Pangsapuri',
+          mode: 'Jual',
+          price: 345000,
+          sqft: 920,
+          beds: 3,
+          baths: 2,
+          tenure: 'Pegangan Bebas',
+          parking: 2,
+          yearBuilt: 2020,
+          status: 'Tersedia',
+          featured: true,
+          createdAt: '2026-12-08',
+          palette: PALETTES.warmStone,
+          description: 'Pilihan rumah pertama mampu milik dengan pegangan bebas dan 2 lot parkir sebelah-menyebelah. Balkoni menghadap taman hijau, lengkap dengan gril keselamatan, kipas siling serta kabinet dapur asas.',
+          facilities: ['2 Parkir Berbumbung', 'Surau', 'Dewan Serbaguna', 'Taman Permainan', 'Keselamatan 24 Jam'],
+          nearby: [
+            { category: 'Pengangkutan', name: 'Stesen KTM Kajang 2', distance: '1.3 km' },
+            { category: 'Pengangkutan', name: 'Stesen MRT Kajang', distance: '4.2 km' },
+            { category: 'Pendidikan', name: 'SK & SMK Jalan Reko', distance: '2.0 km' },
+            { category: 'Beli-Belah', name: 'Econsave & Evo Mall Bangi', distance: '3.8 km' }
+          ],
+          agent: { name: 'Hafizuddin Zulkifli', ren: 'REN 48219', agency: 'Kediaman Premier Realty', phone: '012-674 8810', whatsapp: '60126748810', rating: '4.9', deals: 64 }
+        },
+        {
+          id: 'kdm-105',
+          title: 'Vila Tanjong Bayu, Tanjung Tokong',
+          area: 'Tanjung Tokong',
+          state: 'Pulau Pinang',
+          type: 'Rumah Berkembar',
+          mode: 'Jual',
+          price: 1650000,
+          sqft: 3120,
+          beds: 5,
+          baths: 5,
+          tenure: 'Pegangan Bebas',
+          parking: 3,
+          yearBuilt: 2024,
+          status: 'Tersedia',
+          featured: true,
+          createdAt: '2026-12-12',
+          palette: PALETTES.coastalPine,
+          description: 'Rumah berkembar eksklusif berhampiran pesisir laut Tanjung Tokong. Rekaan terbuka dengan ruang makan menghadap laman tepi berlandskap, bilik tidur utama bersaiz suite serta panel solar sedia pasang.',
+          facilities: ['Panel Solar Sedia', 'Laman Tepi Luas', 'Rumah Kelab', 'Keselamatan Berpagar', 'Sistem Rumah Pintar'],
+          nearby: [
+            { category: 'Beli-Belah', name: 'Straits Quay Marina Mall', distance: '1.2 km' },
+            { category: 'Beli-Belah', name: 'Gurney Plaza & Gurney Drive', distance: '3.6 km' },
+            { category: 'Kesihatan', name: 'Hospital Adventist Pulau Pinang', distance: '2.9 km' },
+            { category: 'Pendidikan', name: 'Stonyhurst International School', distance: '1.5 km' }
+          ],
+          agent: { name: 'Jason Lim Wei Ming', ren: 'REN 39205', agency: 'Mutiara Coastal Properties', phone: '016-441 7290', whatsapp: '60164417290', rating: '4.9', deals: 81 }
+        },
+        {
+          id: 'kdm-106',
+          title: 'Pangsapuri Seri Mutiara, Gelugor',
+          area: 'Gelugor',
+          state: 'Pulau Pinang',
+          type: 'Pangsapuri',
+          mode: 'Sewa',
+          price: 1650,
+          sqft: 860,
+          beds: 3,
+          baths: 2,
+          tenure: 'Pajakan',
+          parking: 1,
+          yearBuilt: 2018,
+          status: 'Tersedia',
+          featured: false,
+          createdAt: '2026-12-05',
+          palette: PALETTES.skylineSage,
+          description: 'Pangsapuri bersih dan terjaga rapi bersebelahan USM dan laluan Jambatan Pulau Pinang. Sesuai untuk keluarga kecil atau staf profesional di zon perindustrian Bayan Lepas.',
+          facilities: ['Separa Perabot', 'Kolam Renang', 'Kedai Serbaneka', 'Akses Kad Pintar', 'Taman Permainan'],
+          nearby: [
+            { category: 'Pendidikan', name: 'Universiti Sains Malaysia (USM)', distance: '1.1 km' },
+            { category: 'Lebuhraya', name: 'Jambatan Pulau Pinang', distance: '2.4 km' },
+            { category: 'Beli-Belah', name: 'Lotus’s E-Gate Gelugor', distance: '2.1 km' },
+            { category: 'Kesihatan', name: 'Hospital Lam Wah Ee', distance: '3.4 km' }
+          ],
+          agent: { name: 'Jason Lim Wei Ming', ren: 'REN 39205', agency: 'Mutiara Coastal Properties', phone: '016-441 7290', whatsapp: '60164417290', rating: '4.9', deals: 81 }
+        },
+        {
+          id: 'kdm-107',
+          title: 'Taman Eco Flora, Austin Heights',
+          area: 'Austin Heights',
+          state: 'Johor',
+          type: 'Teres 2 Tingkat',
+          mode: 'Jual',
+          price: 680000,
+          sqft: 1960,
+          beds: 4,
+          baths: 3,
+          tenure: 'Pegangan Bebas',
+          parking: 2,
+          yearBuilt: 2021,
+          status: 'Tersedia',
+          featured: true,
+          createdAt: '2026-12-07',
+          palette: PALETTES.emeraldTerra,
+          description: 'Kediaman teres 2 tingkat menghadap arah Utara di perbandaran matang Austin Heights, Johor Bahru. Ruang tamu luas dengan pencahayaan semula jadi serta kemudahan komersial yang lengkap di sekitar.',
+          facilities: ['Berpagar & Berpengawal', 'Tasik Rekreasi', 'Gelanggang Badminton', 'Anjung Kereta Luas'],
+          nearby: [
+            { category: 'Beli-Belah', name: 'AEON Mall Tebrau City & Toppen', distance: '3.1 km' },
+            { category: 'Kesihatan', name: 'Hospital Sultan Ismail', distance: '3.4 km' },
+            { category: 'Pendidikan', name: 'Austin Heights Private School', distance: '1.4 km' },
+            { category: 'Lebuhraya', name: 'Lebuhraya Pasir Gudang', distance: '4.5 km' }
+          ],
+          agent: { name: 'Farah Nabila Roslan', ren: 'REN 54118', agency: 'Selatan Vista Realty', phone: '013-778 2190', whatsapp: '60137782190', rating: '4.8', deals: 37 }
+        },
+        {
+          id: 'kdm-108',
+          title: 'Dataran Niaga Iskandar, Johor Bahru',
+          area: 'Iskandar Puteri',
+          state: 'Johor',
+          type: 'Kedai Pejabat',
+          mode: 'Sewa',
+          price: 4500,
+          sqft: 2400,
+          beds: 0,
+          baths: 2,
+          tenure: 'Pegangan Bebas',
+          parking: 4,
+          yearBuilt: 2019,
+          status: 'Tersedia',
+          featured: false,
+          createdAt: '2026-12-04',
+          palette: PALETTES.warmStone,
+          description: 'Lot kedai pejabat 2 tingkat strategik di jalan utama Iskandar Puteri dengan aliran trafik tinggi. Sesuai untuk klinik, kafe specialty, bilik pameran atau pejabat korporat. Ruang parkir hadapan luas.',
+          facilities: ['Fasad Kaca Lebar', 'Parkir Pelanggan Luas', 'Laluan Kaki Lima Berbumbung', 'Bekalan 3-Fasa', 'Fiber Unifi Sedia'],
+          nearby: [
+            { category: 'Komersial', name: 'EduCity & Medini Business Hub', distance: '2.8 km' },
+            { category: 'Beli-Belah', name: 'Sunway Big Box Retail Park', distance: '3.5 km' },
+            { category: 'Kesihatan', name: 'Gleneagles Hospital Medini', distance: '4.1 km' },
+            { category: 'Lebuhraya', name: 'Laluan Kedua Malaysia-Singapura', distance: '7.5 km' }
+          ],
+          agent: { name: 'Farah Nabila Roslan', ren: 'REN 54118', agency: 'Selatan Vista Realty', phone: '013-778 2190', whatsapp: '60137782190', rating: '4.8', deals: 37 }
+        },
+        {
+          id: 'kdm-109',
+          title: 'Meru Valley Courtyard, Ipoh',
+          area: 'Bandar Meru Raya',
+          state: 'Perak',
+          type: 'Rumah Berkembar',
+          mode: 'Jual',
+          price: 590000,
+          sqft: 2350,
+          beds: 4,
+          baths: 4,
+          tenure: 'Pajakan',
+          parking: 2,
+          yearBuilt: 2022,
+          status: 'Tersedia',
+          featured: false,
+          createdAt: '2026-12-06',
+          palette: PALETTES.coastalPine,
+          description: 'Rumah berkembar tenang dengan latar belakang bukit batu kapur Ipoh. Persekitaran damai, kejiranan keluarga dan hanya beberapa minit dari Terminal Amanjaya serta susur keluar PLUS.',
+          facilities: ['Berpagar & Berpengawal', 'Taman Poket', 'Surau', 'Pemandangan Bukit', 'Anjung Sisi'],
+          nearby: [
+            { category: 'Beli-Belah', name: 'Mydin Mall Meru Raya', distance: '1.9 km' },
+            { category: 'Pengangkutan', name: 'Terminal Amanjaya Ipoh', distance: '2.3 km' },
+            { category: 'Pendidikan', name: 'Tenby Schools Ipoh', distance: '1.6 km' },
+            { category: 'Lebuhraya', name: 'Plaza Tol Jelapang (PLUS)', distance: '3.0 km' }
+          ],
+          agent: { name: 'Hafizuddin Zulkifli', ren: 'REN 48219', agency: 'Kediaman Premier Realty', phone: '012-674 8810', whatsapp: '60126748810', rating: '4.9', deals: 64 }
+        },
+        {
+          id: 'kdm-110',
+          title: 'Anjung Kinta Suite, Ipoh',
+          area: 'Pusat Bandar Ipoh',
+          state: 'Perak',
+          type: 'Pangsapuri',
+          mode: 'Jual',
+          price: 298000,
+          sqft: 840,
+          beds: 3,
+          baths: 2,
+          tenure: 'Pegangan Bebas',
+          parking: 1,
+          yearBuilt: 2023,
+          status: 'Ditempah',
+          featured: false,
+          createdAt: '2026-12-03',
+          palette: PALETTES.sunsetAmber,
+          description: 'Pangsapuri moden di lokasi strategik berhampiran Hospital Raja Permaisuri Bainun dan pusat komersial Greentown. Potensi pulangan sewaan tinggi serta bayaran penyelenggaraan berpatutan.',
+          facilities: ['Kolam Renang', 'Gimnasium', 'Keselamatan 24 Jam', 'Dewan Komuniti', 'Balkoni'],
+          nearby: [
+            { category: 'Kesihatan', name: 'Hospital Raja Permaisuri Bainun', distance: '1.4 km' },
+            { category: 'Beli-Belah', name: 'Ipoh Parade Mall', distance: '1.7 km' },
+            { category: 'Pengangkutan', name: 'Stesen ETS Ipoh', distance: '2.9 km' },
+            { category: 'Komersial', name: 'Greentown Business Centre', distance: '0.9 km' }
+          ],
+          agent: { name: 'Siti Mariam Azman', ren: 'REN 51042', agency: 'Sentral Hartanah Sdn Bhd', phone: '019-332 4501', whatsapp: '60193324501', rating: '4.8', deals: 49 }
+        }
+      ],
+      savedIds: ['kdm-101', 'kdm-104'],
+      compareIds: ['kdm-101', 'kdm-102'],
+      viewings: [
+        {
+          ref: 'LWT-202',
+          propertyId: 'kdm-101',
+          propertyTitle: 'Laman Serai Residence, Setia Alam',
+          date: '2026-12-18',
+          slot: '11:00 PG',
+          buyerName: 'Nurul Aina binti Rahman',
+          buyerEmail: 'pembeli@kediaman.my',
+          phone: '017-842 1903',
+          note: 'Ingin lihat keluasan laman belakang & ruang dapur.',
+          status: 'Disahkan',
+          createdAt: '2026-12-12'
+        },
+        {
+          ref: 'LWT-203',
+          propertyId: 'kdm-103',
+          propertyTitle: 'Residensi Bayu Sentral, Bangsar South',
+          date: '2026-12-19',
+          slot: '02:30 PTG',
+          buyerName: 'Muhammad Irfan Hakim',
+          buyerEmail: 'irfan@contoh.my',
+          phone: '011-2309 4412',
+          note: 'Berminat masuk awal bulan hadapan.',
+          status: 'Menunggu',
+          createdAt: '2026-12-13'
+        },
+        {
+          ref: 'LWT-204',
+          propertyId: 'kdm-104',
+          propertyTitle: 'Pangsapuri Harmoni Perdana, Kajang',
+          date: '2026-12-14',
+          slot: '04:30 PTG',
+          buyerName: 'Nurul Aina binti Rahman',
+          buyerEmail: 'pembeli@kediaman.my',
+          phone: '017-842 1903',
+          note: 'Semakan kelayakan LPPSA / bank.',
+          status: 'Selesai',
+          createdAt: '2026-12-10'
+        }
+      ],
+      users: [
+        { email: 'pembeli@kediaman.my', pass: 'demo123', name: 'Nurul Aina binti Rahman', phone: '017-842 1903', role: 'pembeli' },
+        { email: 'ejen@kediaman.my', pass: 'ejen123', name: 'Hafizuddin Zulkifli (REN 48219)', phone: '012-674 8810', role: 'ejen' }
+      ],
+      session: null, // null = Awam, or { email, name, phone, role }
+      nextViewingNum: 205,
+      nextListingNum: 111
+    };
+  }
+
+  let state = loadState();
+  let filters = {
+    mode: 'Semua',
+    state: 'Semua',
+    type: 'Semua',
+    minBeds: '0',
+    maxPrice: '',
+    query: '',
+    sort: 'newest'
+  };
+  let agentSubtab = 'ringkasan';
+  let detailTab = 'gambaran';
+  let confirmCallback = null;
+  let afiqMessages = [
+    {
+      from: 'bot',
+      text: 'Salam sejahtera! Saya Afiq, Penasihat Hartanah Kediaman.my. Tanya saya tentang bajet (cth: "bawah RM400k"), sewa ("sewa KL"), negeri ("Selangor"), pinjaman atau perbandingan rumah.',
+      links: []
+    }
+  ];
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return getSeedData();
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.listings)) return getSeedData();
+      return parsed;
+    } catch {
+      return getSeedData();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // ignore quota errors in private browsing
+    }
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtRM(n) {
+    const num = Number(n) || 0;
+    return 'RM ' + num.toLocaleString('en-MY', { maximumFractionDigits: 0 });
+  }
+
+  function fmtPrice(prop) {
+    return prop.mode === 'Sewa' ? fmtRM(prop.price) + '/bln' : fmtRM(prop.price);
+  }
+
+  function calcMonthlyLoan(price, depositPct = 10, ratePct = 4.15, years = 35) {
+    const p = Math.max(0, Number(price) || 0);
+    const dep = Math.min(90, Math.max(0, Number(depositPct) || 0));
+    const principal = p * (1 - dep / 100);
+    const r = (Math.max(0.1, Number(ratePct) || 4.15) / 100) / 12;
+    const n = Math.max(1, Math.round((Number(years) || 35) * 12));
+    const factor = Math.pow(1 + r, n);
+    const monthly = principal > 0 ? (principal * r * factor) / (factor - 1) : 0;
+    const totalPay = monthly * n;
+    const totalInterest = Math.max(0, totalPay - principal);
+    return { principal, monthly, totalPay, totalInterest, depositAmt: p - principal };
+  }
+
+  function toast(msg) {
+    const wrap = document.getElementById('toast-wrap');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.remove();
+    }, 3400);
+  }
+
+  function getCurrentRole() {
+    if (!state.session) return 'awam';
+    return state.session.role === 'ejen' ? 'ejen' : 'pembeli';
+  }
+
+  function statusBadgeClass(st) {
+    const map = {
+      'Tersedia': 'badge-tersedia',
+      'Ditempah': 'badge-ditempah',
+      'Terjual': 'badge-terjual',
+      'Menunggu': 'badge-menunggu',
+      'Disahkan': 'badge-disahkan',
+      'Selesai': 'badge-selesai',
+      'Batal': 'badge-batal'
+    };
+    return map[st] || 'badge-neutral';
+  }
+
+  function tomorrowISO() {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return d.toISOString().slice(0, 10);
+  }
+
+  /* Architectural Exterior SVG Generator */
+  function renderPropertySVG(prop, variant = 'card') {
+    const pal = prop.palette || PALETTES.emeraldTerra;
+    const gid = 'g-' + prop.id.replace(/[^a-z0-9]/gi, '') + '-' + variant;
+    let building = '';
+
+    if (prop.type === 'Kondominium') {
+      building = `
+        <rect x="65" y="138" width="270" height="44" rx="4" fill="${pal.trim}" opacity="0.55"/>
+        <rect x="92" y="42" width="112" height="142" rx="4" fill="${pal.wall}" stroke="${pal.roof}" stroke-width="2"/>
+        <rect x="204" y="64" width="96" height="120" rx="4" fill="${pal.trim}" stroke="${pal.roof}" stroke-width="2"/>
+        <rect x="92" y="34" width="112" height="10" rx="2" fill="${pal.roof}"/>
+        <rect x="204" y="56" width="96" height="10" rx="2" fill="${pal.accent}"/>
+        ${[0,1,2,3,4].map(r => `
+          <rect x="106" y="${54 + r*22}" width="24" height="13" rx="2" fill="${pal.accent}" opacity="0.22"/>
+          <rect x="137" y="${54 + r*22}" width="24" height="13" rx="2" fill="${pal.accent}" opacity="0.22"/>
+          <rect x="168" y="${54 + r*22}" width="22" height="13" rx="2" fill="${pal.roof}" opacity="0.28"/>
+        `).join('')}
+        ${[0,1,2,3].map(r => `
+          <rect x="218" y="${76 + r*22}" width="30" height="13" rx="2" fill="#ffffff" opacity="0.72"/>
+          <rect x="256" y="${76 + r*22}" width="30" height="13" rx="2" fill="${pal.roof}" opacity="0.25"/>
+        `).join('')}
+        <rect x="115" y="168" width="166" height="14" rx="7" fill="#38bdf8" opacity="0.45"/>
+      `;
+    } else if (prop.type === 'Pangsapuri') {
+      building = `
+        <rect x="58" y="68" width="284" height="116" rx="6" fill="${pal.wall}" stroke="${pal.roof}" stroke-width="2"/>
+        <rect x="52" y="60" width="296" height="12" rx="3" fill="${pal.roof}"/>
+        <rect x="172" y="68" width="56" height="116" fill="${pal.accent}" opacity="0.16"/>
+        ${[0,1,2].map(r => `
+          <rect x="72" y="${84 + r*28}" width="38" height="18" rx="2" fill="#ffffff" stroke="${pal.roof}" stroke-width="1.2"/>
+          <rect x="120" y="${84 + r*28}" width="38" height="18" rx="2" fill="${pal.accent}" opacity="0.26"/>
+          <rect x="242" y="${84 + r*28}" width="38" height="18" rx="2" fill="${pal.accent}" opacity="0.26"/>
+          <rect x="290" y="${84 + r*28}" width="38" height="18" rx="2" fill="#ffffff" stroke="${pal.roof}" stroke-width="1.2"/>
+        `).join('')}
+        <rect x="184" y="148" width="32" height="36" rx="3" fill="${pal.roof}"/>
+      `;
+    } else if (prop.type === 'Rumah Berkembar') {
+      building = `
+        <polygon points="44,104 162,56 356,104" fill="${pal.roof}"/>
+        <rect x="64" y="102" width="272" height="82" fill="${pal.wall}" stroke="${pal.roof}" stroke-width="2"/>
+        <rect x="166" y="78" width="110" height="24" fill="${pal.accent}"/>
+        <rect x="80" y="114" width="70" height="30" rx="2" fill="#ffffff" stroke="${pal.roof}" stroke-width="1.5"/>
+        <rect x="176" y="112" width="62" height="72" rx="2" fill="${pal.accent}" opacity="0.22" stroke="${pal.accent}" stroke-width="1.5"/>
+        <rect x="254" y="114" width="66" height="30" rx="2" fill="#ffffff" stroke="${pal.roof}" stroke-width="1.5"/>
+        <line x1="207" y1="112" x2="207" y2="184" stroke="${pal.accent}" stroke-width="1.5"/>
+        <rect x="86" y="156" width="56" height="28" fill="${pal.trim}"/>
+        <rect x="262" y="156" width="52" height="28" rx="2" fill="${pal.roof}" opacity="0.8"/>
+      `;
+    } else if (prop.type === 'Kedai Pejabat') {
+      building = `
+        <rect x="46" y="64" width="308" height="120" rx="4" fill="${pal.wall}" stroke="${pal.roof}" stroke-width="2"/>
+        <rect x="46" y="64" width="308" height="18" fill="${pal.accent}"/>
+        <rect x="46" y="122" width="308" height="14" fill="${pal.roof}"/>
+        ${[0,1,2].map(c => `
+          <rect x="${64 + c*98}" y="90" width="76" height="24" rx="2" fill="#ffffff" stroke="${pal.roof}" stroke-width="1.4"/>
+          <rect x="${64 + c*98}" y="144" width="76" height="40" rx="2" fill="${pal.accent}" opacity="0.18" stroke="${pal.roof}" stroke-width="1.4"/>
+        `).join('')}
+        <rect x="130" y="69" width="140" height="8" rx="4" fill="#ffffff" opacity="0.85"/>
+      `;
+    } else {
+      // Teres 2 Tingkat
+      building = `
+        <polygon points="54,104 132,62 268,62 346,104" fill="${pal.roof}"/>
+        <rect x="74" y="102" width="252" height="82" fill="${pal.wall}" stroke="${pal.roof}" stroke-width="2"/>
+        <rect x="192" y="102" width="134" height="40" fill="${pal.trim}" opacity="0.65"/>
+        <rect x="88" y="110" width="44" height="26" rx="2" fill="#ffffff" stroke="${pal.roof}" stroke-width="1.5"/>
+        <rect x="140" y="110" width="42" height="26" rx="2" fill="#ffffff" stroke="${pal.roof}" stroke-width="1.5"/>
+        <rect x="206" y="112" width="98" height="24" rx="2" fill="${pal.accent}" opacity="0.22" stroke="${pal.accent}" stroke-width="1.5"/>
+        <rect x="74" y="142" width="252" height="6" fill="${pal.accent}"/>
+        <rect x="92" y="154" width="26" height="30" rx="2" fill="${pal.roof}"/>
+        <rect x="130" y="156" width="54" height="22" rx="2" fill="#ffffff" stroke="${pal.roof}" stroke-width="1.4"/>
+        <rect x="208" y="150" width="104" height="34" fill="${pal.trim}" opacity="0.45"/>
+        <line x1="208" y1="148" x2="208" y2="184" stroke="${pal.roof}" stroke-width="3"/>
+        <line x1="312" y1="148" x2="312" y2="184" stroke="${pal.roof}" stroke-width="3"/>
+      `;
+    }
+
+    return `
+      <svg viewBox="0 0 400 230" role="img" aria-label="Ilustrasi seni bina ${esc(prop.title)}">
+        <defs>
+          <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${pal.sky1}"/>
+            <stop offset="100%" stop-color="${pal.sky2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="230" fill="url(#${gid})"/>
+        <circle cx="338" cy="46" r="22" fill="${pal.accent}" opacity="0.14"/>
+        <circle cx="338" cy="46" r="13" fill="#f59e0b" opacity="0.32"/>
+        <path d="M0 184 Q95 170 200 182 T400 176 L400 230 L0 230 Z" fill="#14532d" opacity="0.14"/>
+        <rect x="0" y="184" width="400" height="46" fill="#e7e1d5"/>
+        <rect x="0" y="184" width="400" height="4" fill="${pal.accent}" opacity="0.25"/>
+        ${building}
+        <g opacity="0.9">
+          <circle cx="38" cy="166" r="16" fill="#15803d"/>
+          <circle cx="50" cy="172" r="11" fill="#166534"/>
+          <rect x="36" y="176" width="4" height="14" fill="#78350f"/>
+          <circle cx="364" cy="164" r="15" fill="#166534"/>
+          <circle cx="352" cy="172" r="10" fill="#15803d"/>
+          <rect x="362" y="174" width="4" height="16" fill="#78350f"/>
+        </g>
+        <text x="16" y="214" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#44403c">${esc(prop.type.toUpperCase())} · ${esc(prop.state.toUpperCase())}</text>
+        <text x="384" y="214" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#14532d">${Number(prop.sqft).toLocaleString('en-MY')} kps</text>
+      </svg>
+    `;
+  }
+
+  /* Architectural CAD Floorplan SVG Generator */
+  function renderFloorplanSVG(prop) {
+    const isCommercial = prop.type === 'Kedai Pejabat';
+    const beds = Number(prop.beds) || 0;
+    const baths = Number(prop.baths) || 1;
+    const room1 = isCommercial ? 'RUANG NIAGA UTAMA' : 'RUANG TAMU & MAKAN';
+    const room2 = isCommercial ? 'PEJABAT PENGURUS' : 'BILIK TIDUR UTAMA';
+    const room3 = isCommercial ? 'BILIK MESYUARAT' : (beds >= 2 ? 'BILIK TIDUR 2' : 'RUANG KERJA');
+    const room4 = isCommercial ? 'PANTRI & STOR' : 'DAPUR & UTILITI';
+    const room5 = isCommercial ? 'TANDAS & SURAU' : (beds >= 3 ? `BILIK TIDUR 3${beds > 3 ? ' & ' + beds : ''}` : 'BALKONI / LAMAN');
+
+    return `
+      <svg viewBox="0 0 640 360" role="img" aria-label="Pelan lantai seni bina ${esc(prop.title)}">
+        <defs>
+          <pattern id="fp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e7e1d5" stroke-width="0.8"/>
+          </pattern>
+        </defs>
+        <rect width="640" height="360" fill="#faf8f4"/>
+        <rect width="640" height="360" fill="url(#fp-grid)"/>
+
+        <!-- Title Block -->
+        <text x="28" y="30" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#14532d">PELAN LANTAI SKEMATIK · ${esc(prop.title)}</text>
+        <text x="28" y="48" font-family="system-ui,sans-serif" font-size="11.5" fill="#68625c">Keluasan Binaan: ${Number(prop.sqft).toLocaleString('en-MY')} kps · ${isCommercial ? 'Susun Atur Komersial' : beds + ' Bilik Tidur · ' + baths + ' Bilik Air'}</text>
+
+        <!-- North Compass -->
+        <g transform="translate(592,42)">
+          <circle r="18" fill="#fff" stroke="#14532d" stroke-width="1.5"/>
+          <polygon points="0,-13 5,4 0,0 -5,4" fill="#c2410c"/>
+          <text x="0" y="14" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">U</text>
+        </g>
+
+        <!-- Outer Structural Shell -->
+        <rect x="52" y="72" width="536" height="240" fill="#ffffff" stroke="#14532d" stroke-width="4"/>
+
+        <!-- Interior Walls -->
+        <line x1="292" y1="72" x2="292" y2="312" stroke="#14532d" stroke-width="3"/>
+        <line x1="52" y1="212" x2="292" y2="212" stroke="#14532d" stroke-width="2.5"/>
+        <line x1="292" y1="184" x2="588" y2="184" stroke="#14532d" stroke-width="2.5"/>
+        <line x1="444" y1="72" x2="444" y2="312" stroke="#14532d" stroke-width="2.5"/>
+
+        <!-- Door Swing Arcs -->
+        <path d="M 152 312 A 28 28 0 0 1 180 284" fill="none" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <line x1="152" y1="312" x2="152" y2="284" stroke="#c2410c" stroke-width="2"/>
+        <path d="M 292 156 A 24 24 0 0 0 316 132" fill="none" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <path d="M 292 248 A 24 24 0 0 0 316 224" fill="none" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+        <!-- Subtle Room Tints -->
+        <rect x="55" y="75" width="234" height="134" fill="#edf5ef" opacity="0.55"/>
+        <rect x="295" y="75" width="146" height="106" fill="#fff7ed" opacity="0.65"/>
+        <rect x="447" y="75" width="138" height="106" fill="#f3efe7" opacity="0.7"/>
+        <rect x="55" y="215" width="234" height="94" fill="#f8fafc"/>
+        <rect x="295" y="187" width="146" height="122" fill="#edf5ef" opacity="0.35"/>
+        <rect x="447" y="187" width="138" height="122" fill="#e0f2fe" opacity="0.35"/>
+
+        <!-- Room Labels -->
+        <text x="172" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#14532d">${room1}</text>
+        <text x="172" y="155" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#68625c">6.4m × 4.6m</text>
+
+        <text x="368" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#9a3412">${room2}</text>
+        <text x="368" y="140" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#68625c">4.2m × 3.8m</text>
+
+        <text x="516" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#1c1917">${room3}</text>
+        <text x="516" y="140" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#68625c">3.6m × 3.4m</text>
+
+        <text x="172" y="258" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#1c1917">${room4}</text>
+        <text x="172" y="274" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#68625c">Kabinet &amp; Ruang Basuh</text>
+
+        <text x="368" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#14532d">${room5}</text>
+        <text x="368" y="262" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#68625c">Pencahayaan Semula Jadi</text>
+
+        <text x="516" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">BILIK AIR (${baths})</text>
+        <text x="516" y="262" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#68625c">&amp; Ruang Anjung</text>
+
+        <!-- Dimension Lines -->
+        <line x1="52" y1="332" x2="588" y2="332" stroke="#c2410c" stroke-width="1.2"/>
+        <line x1="52" y1="326" x2="52" y2="338" stroke="#c2410c" stroke-width="1.2"/>
+        <line x1="588" y1="326" x2="588" y2="338" stroke="#c2410c" stroke-width="1.2"/>
+        <rect x="260" y="322" width="120" height="20" rx="4" fill="#faf8f4"/>
+        <text x="320" y="336" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#c2410c">PINTU MASUK UTAMA</text>
+      </svg>
+    `;
+  }
+
+  /* Navigation & Demo Bar Rendering */
+  function renderChrome() {
+    const role = getCurrentRole();
+    const roleNames = { awam: 'Awam', pembeli: 'Pembeli (Nurul Aina)', ejen: 'Ejen / Admin (Hafizuddin)' };
+    const activeName = state.session ? `${state.session.name} (${role === 'ejen' ? 'Ejen' : 'Pembeli'})` : roleNames.awam;
+    document.getElementById('demo-status-text').textContent = `Mod Demo Interaktif · ${activeName}`;
+
+    document.querySelectorAll('[data-switch-role]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.switchRole === role);
+    });
+
+    const hash = getRoute().base;
+    const compareCount = state.compareIds.length;
+    const savedCount = state.savedIds.length;
+    const pendingViewings = state.viewings.filter(v => v.status === 'Menunggu').length;
+
+    const navItems = [
+      { href: '#utama', id: 'utama', label: 'Utama' },
+      { href: '#senarai', id: 'senarai', label: 'Senarai' },
+      { href: '#banding', id: 'banding', label: 'Banding', badge: compareCount },
+      { href: '#simpan', id: 'simpan', label: 'Simpan & Lawatan', badge: savedCount },
+      { href: '#ejen', id: 'ejen', label: 'Portal Ejen', badge: pendingViewings }
+    ];
+
+    const navHtml = navItems.map(item => `
+      <a href="${item.href}" class="nav-link ${hash === item.id ? 'active' : ''}">
+        ${esc(item.label)}
+        ${item.badge !== undefined ? `<span class="nav-badge ${item.badge ? '' : 'muted'} num">${item.badge}</span>` : ''}
+      </a>
+    `).join('');
+
+    document.getElementById('desktop-nav').innerHTML = navHtml;
+
+    const authHtml = state.session
+      ? `<a href="${role === 'ejen' ? '#ejen' : '#simpan'}" class="btn btn-outline btn-sm">${esc(state.session.name.split(' ')[0])} · ${role === 'ejen' ? 'Ejen' : 'Pembeli'}</a>
+         <button type="button" class="btn btn-ghost btn-sm" id="btn-logout-hdr">Keluar</button>`
+      : `<a href="#masuk" class="btn btn-outline btn-sm">Log Masuk</a>
+         <a href="#daftar" class="btn btn-primary btn-sm">Daftar</a>`;
+
+    document.getElementById('header-auth-slot').innerHTML = authHtml;
+
+    const mobileHtml = navHtml + `
+      <div style="display:flex;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)">
+        ${state.session
+          ? `<a href="${role === 'ejen' ? '#ejen' : '#simpan'}" class="btn btn-outline btn-sm" style="flex:1">${esc(state.session.name.split(' ')[0])}</a>
+             <button type="button" class="btn btn-danger btn-sm" id="btn-logout-mob">Log Keluar</button>`
+          : `<a href="#masuk" class="btn btn-outline btn-sm" style="flex:1">Log Masuk</a>
+             <a href="#daftar" class="btn btn-primary btn-sm" style="flex:1">Daftar</a>`}
+      </div>
+    `;
+    document.getElementById('mobile-nav').innerHTML = mobileHtml;
+
+    const hdrOut = document.getElementById('btn-logout-hdr');
+    if (hdrOut) hdrOut.addEventListener('click', logoutUser);
+    const mobOut = document.getElementById('btn-logout-mob');
+    if (mobOut) mobOut.addEventListener('click', logoutUser);
+  }
+
+  function logoutUser() {
+    state.session = null;
+    saveState();
+    toast('Anda telah log keluar ke mod Awam.');
+    renderAll();
+  }
+
+  function switchDemoRole(targetRole) {
+    if (targetRole === 'awam') {
+      state.session = null;
+      saveState();
+      toast('Bertukar ke paparan Awam.');
+      if (getRoute().base === 'ejen') location.hash = '#utama';
+      else renderAll();
+      return;
+    }
+    const presetEmail = targetRole === 'ejen' ? 'ejen@kediaman.my' : 'pembeli@kediaman.my';
+    const user = state.users.find(u => u.email === presetEmail) || getSeedData().users.find(u => u.email === presetEmail);
+    state.session = { email: user.email, name: user.name, phone: user.phone, role: user.role };
+    saveState();
+    toast(targetRole === 'ejen' ? 'Mod Ejen (Admin) aktif — anda boleh urus iklan & lawatan.' : 'Mod Pembeli aktif sebagai ' + user.name + '.');
+    if (targetRole === 'ejen') {
+      location.hash = '#ejen';
+    } else if (getRoute().base === 'ejen' || getRoute().base === 'masuk' || getRoute().base === 'daftar') {
+      location.hash = '#simpan';
+    } else {
+      renderAll();
+    }
+  }
+
+  /* Route Parsing */
+  function getRoute() {
+    const raw = (location.hash || '#utama').replace(/^#/, '');
+    if (raw.startsWith('rumah-')) {
+      return { base: 'rumah', id: raw.slice(6) };
+    }
+    const valid = ['utama', 'senarai', 'banding', 'simpan', 'masuk', 'daftar', 'ejen'];
+    return { base: valid.includes(raw) ? raw : 'utama', id: null };
+  }
+
+  /* Reusable Property Card */
+  function renderPropertyCard(prop) {
+    const isSaved = state.savedIds.includes(prop.id);
+    const isCompared = state.compareIds.includes(prop.id);
+    const psf = prop.mode === 'Jual' && prop.sqft > 0
+      ? `RM ${Math.round(prop.price / prop.sqft).toLocaleString('en-MY')}/kps`
+      : 'Sewaan Bulanan';
+
+    return `
+      <article class="prop-card">
+        <div class="prop-media" data-open-prop="${esc(prop.id)}">
+          ${renderPropertySVG(prop, 'card')}
+          <div class="prop-media-top">
+            <div class="prop-media-badges">
+              <span class="badge ${prop.mode === 'Jual' ? 'badge-jual' : 'badge-sewa'}">${esc(prop.mode)}</span>
+              <span class="badge ${statusBadgeClass(prop.status)}">${esc(prop.status)}</span>
+            </div>
+            <button type="button" class="save-btn ${isSaved ? 'saved' : ''}" data-toggle-save="${esc(prop.id)}" aria-label="${isSaved ? 'Buang daripada simpanan' : 'Simpan hartanah'}" title="${isSaved ? 'Disimpan' : 'Simpan'}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-price-row">
+            <div class="prop-price num">${esc(fmtPrice(prop))}</div>
+            <div class="prop-psf num">${esc(psf)}</div>
+          </div>
+          <h3 class="prop-title"><a href="#rumah-${esc(prop.id)}">${esc(prop.title)}</a></h3>
+          <div class="prop-loc">
+            <span>${esc(prop.area)}, ${esc(prop.state)}</span>
+            <span>·</span>
+            <span>${esc(prop.tenure)}</span>
+          </div>
+          <div class="prop-specs">
+            <span class="prop-spec"><strong>${Number(prop.beds) > 0 ? Number(prop.beds) : 'Komersial'}</strong> ${Number(prop.beds) > 0 ? 'Bilik' : ''}</span>
+            <span class="prop-spec"><strong>${Number(prop.baths)}</strong> Bilik Air</span>
+            <span class="prop-spec num"><strong>${Number(prop.sqft).toLocaleString('en-MY')}</strong> kps</span>
+            <span class="prop-spec"><strong>${Number(prop.parking)}</strong> Parkir</span>
+          </div>
+        </div>
+        <div class="prop-foot">
+          <label class="compare-check">
+            <input type="checkbox" data-toggle-compare="${esc(prop.id)}" ${isCompared ? 'checked' : ''}>
+            <span>Banding</span>
+          </label>
+          <a href="#rumah-${esc(prop.id)}" class="btn btn-outline btn-xs">Lihat Butiran →</a>
+        </div>
+      </article>
+    `;
+  }
+
+  /* VIEW 1: #utama */
+  function renderUtama() {
+    const activeListings = state.listings.filter(p => p.status !== 'Terjual');
+    const uniqueStates = new Set(state.listings.map(p => p.state)).size;
+    const uniqueAgents = new Set(state.listings.map(p => p.agent.ren)).size + 14;
+    const featured = state.listings
+      .filter(p => p.featured || p.isNew)
+      .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''))
+      .slice(0, 6);
+
+    const hoods = [
+      { name: 'Setia Alam', state: 'Selangor', note: 'Perbandaran keluarga & akses NKVE' },
+      { name: 'Mont Kiara', state: 'Kuala Lumpur', note: 'Kondominium kosmopolitan & sekolah antarabangsa' },
+      { name: 'Tanjung Tokong', state: 'Pulau Pinang', note: 'Kediaman pesisir laut & gaya hidup marina' },
+      { name: 'Austin Heights', state: 'Johor', note: 'Hab komersial matang & teres moden' },
+      { name: 'Bandar Meru Raya', state: 'Perak', note: 'Suasana tenang berlatar bukit batu kapur' }
+    ];
+
+    return `
+      <section class="hero">
+        <div class="hero-in">
+          <div class="hero-eyebrow">Portal Hartanah Malaysia · Data Langsung &amp; Kalkulator Pinjaman</div>
+          <h1>Temui kediaman impian anda di seluruh Malaysia dengan yakin.</h1>
+          <p class="lead">Tapis hartanah jual dan sewa, banding hingga 3 rumah sebelah-menyebelah, kira ansuran bank secara langsung dan jadualkan lawatan tapak bersama ejen berdaftar.</p>
+
+          <form class="hero-search" id="hero-search-form">
+            <div class="field">
+              <label for="hs-mode">Kategori</label>
+              <select id="hs-mode" class="select">
+                <option value="Semua">Jual &amp; Sewa</option>
+                <option value="Jual">Untuk Dijual</option>
+                <option value="Sewa">Untuk Disewa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hs-state">Negeri</label>
+              <select id="hs-state" class="select">
+                <option value="Semua">Semua Negeri</option>
+                ${STATES.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="hs-type">Jenis Hartanah</label>
+              <select id="hs-type" class="select">
+                <option value="Semua">Semua Jenis</option>
+                ${TYPES.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="hs-query">Kata Kunci / Kawasan</label>
+              <input id="hs-query" class="input" placeholder="Cth: Setia Alam, LRT, Bangsar, Kajang...">
+            </div>
+            <button type="submit" class="btn btn-accent">Cari Hartanah</button>
+          </form>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong class="num">${activeListings.length}</strong>
+              <span>Iklan Aktif Semasa</span>
+            </div>
+            <div class="hero-stat">
+              <strong class="num">${uniqueStates}</strong>
+              <span>Negeri Diliputi</span>
+            </div>
+            <div class="hero-stat">
+              <strong class="num">${uniqueAgents}</strong>
+              <span>Ejen REN Berdaftar</span>
+            </div>
+            <div class="hero-stat">
+              <strong class="num">${state.viewings.length}</strong>
+              <span>Lawatan Tapak Direkod</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="section" style="padding-top:12px">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Pilihan Editor</div>
+              <h2 class="section-title">Hartanah Pilihan &amp; Terbaharu</h2>
+              <p class="section-sub">Setiap unit baharu yang diterbitkan di Portal Ejen akan muncul secara automatik di sini.</p>
+            </div>
+            <a href="#senarai" class="btn btn-outline">Lihat Semua (${state.listings.length}) →</a>
+          </div>
+          <div class="prop-grid">
+            ${featured.map(renderPropertyCard).join('')}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Sorotan Lokasi</div>
+              <h2 class="section-title">Kejiranan Popular di Malaysia</h2>
+              <p class="section-sub">Klik mana-mana kawasan untuk terus menapis senarai hartanah di lokasi tersebut.</p>
+            </div>
+          </div>
+          <div class="hood-grid">
+            ${hoods.map(h => {
+              const count = state.listings.filter(p => p.state === h.state).length;
+              return `
+                <button type="button" class="hood-card" data-hood-state="${esc(h.state)}">
+                  <span class="hood-state">${esc(h.state)}</span>
+                  <span class="hood-name">${esc(h.name)}</span>
+                  <span class="hood-meta">${esc(h.note)}</span>
+                  <span style="margin-top:auto;padding-top:6px;font-size:12px;font-weight:700;color:var(--emerald)">${count} iklan tersedia →</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Proses Mudah</div>
+              <h2 class="section-title">Cara Kediaman.my Berfungsi</h2>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3>Cari &amp; Tapis Tepat</h3>
+              <p>Gunakan penapis negeri, jenis rumah, bajet maksimum dan bilangan bilik untuk menyenarai pendek pilihan terbaik.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3>Banding Hingga 3 Unit</h3>
+              <p>Tandakan kotak Banding untuk melihat perbezaan RM/kps, keluasan, pegangan dan ansuran bulanan sebelah-menyebelah.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3>Kira Pinjaman &amp; DSR</h3>
+              <p>Semak anggaran bayaran bulanan bank, jumlah faedah dan garis panduan gaji bersih sebelum membuat keputusan.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <h3>Jadual Lawatan Tapak</h3>
+              <p>Pilih tarikh dan slot masa terus di halaman rumah; ejen akan mengesahkan temujanji anda secara langsung.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  /* VIEW 2: #senarai */
+  function getFilteredListings() {
+    let list = state.listings.slice();
+    if (filters.mode !== 'Semua') list = list.filter(p => p.mode === filters.mode);
+    if (filters.state !== 'Semua') list = list.filter(p => p.state === filters.state);
+    if (filters.type !== 'Semua') list = list.filter(p => p.type === filters.type);
+    const minBeds = Number(filters.minBeds) || 0;
+    if (minBeds > 0) list = list.filter(p => Number(p.beds) >= minBeds);
+    const maxPrice = Number(filters.maxPrice) || 0;
+    if (maxPrice > 0) list = list.filter(p => Number(p.price) <= maxPrice);
+    const q = filters.query.trim().toLowerCase();
+    if (q) {
+      list = list.filter(p =>
+        `${p.title} ${p.area} ${p.state} ${p.type} ${p.tenure} ${p.description}`.toLowerCase().includes(q)
+      );
+    }
+
+    if (filters.sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+    else if (filters.sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+    else if (filters.sort === 'sqft_desc') list.sort((a, b) => b.sqft - a.sqft);
+    else list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '') || b.id.localeCompare(a.id));
+
+    return list;
+  }
+
+  function renderSenarai() {
+    const list = getFilteredListings();
+    const comparedProps = state.compareIds.map(id => state.listings.find(p => p.id === id)).filter(Boolean);
+
+    return `
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Katalog Hartanah Malaysia</div>
+            <h1 class="section-title">Senarai Hartanah Jual &amp; Sewa</h1>
+            <p class="section-sub">Tapis mengikut bajet, lokasi dan keperluan ruang anda. Tandakan sehingga 3 unit untuk perbandingan terperinci.</p>
+          </div>
+          <a href="#ejen" class="btn btn-outline btn-sm">+ Iklankan Hartanah (Ejen)</a>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-grid">
+            <div class="field">
+              <label for="f-mode">Jual / Sewa</label>
+              <select id="f-mode" class="select">
+                <option value="Semua" ${filters.mode === 'Semua' ? 'selected' : ''}>Semua</option>
+                <option value="Jual" ${filters.mode === 'Jual' ? 'selected' : ''}>Jual</option>
+                <option value="Sewa" ${filters.mode === 'Sewa' ? 'selected' : ''}>Sewa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-state">Negeri</label>
+              <select id="f-state" class="select">
+                <option value="Semua" ${filters.state === 'Semua' ? 'selected' : ''}>Semua Negeri</option>
+                ${STATES.map(s => `<option value="${esc(s)}" ${filters.state === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-type">Jenis</label>
+              <select id="f-type" class="select">
+                <option value="Semua" ${filters.type === 'Semua' ? 'selected' : ''}>Semua Jenis</option>
+                ${TYPES.map(t => `<option value="${esc(t)}" ${filters.type === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-beds">Min Bilik Tidur</label>
+              <select id="f-beds" class="select">
+                <option value="0" ${filters.minBeds === '0' ? 'selected' : ''}>Semua</option>
+                <option value="1" ${filters.minBeds === '1' ? 'selected' : ''}>1+ Bilik</option>
+                <option value="2" ${filters.minBeds === '2' ? 'selected' : ''}>2+ Bilik</option>
+                <option value="3" ${filters.minBeds === '3' ? 'selected' : ''}>3+ Bilik</option>
+                <option value="4" ${filters.minBeds === '4' ? 'selected' : ''}>4+ Bilik</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-maxprice">Maks Harga (RM)</label>
+              <input id="f-maxprice" type="number" min="0" step="10000" class="input" placeholder="Cth: 700000" value="${esc(filters.maxPrice)}">
+            </div>
+            <div class="field">
+              <label for="f-sort">Susun Mengikut</label>
+              <select id="f-sort" class="select">
+                <option value="newest" ${filters.sort === 'newest' ? 'selected' : ''}>Terbaru</option>
+                <option value="price_asc" ${filters.sort === 'price_asc' ? 'selected' : ''}>Harga Terendah</option>
+                <option value="price_desc" ${filters.sort === 'price_desc' ? 'selected' : ''}>Harga Tertinggi</option>
+                <option value="sqft_desc" ${filters.sort === 'sqft_desc' ? 'selected' : ''}>Saiz Terbesar</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-bar-foot">
+            <div style="display:flex;gap:8px;align-items:center;flex:1;min-width:220px;max-width:420px">
+              <label for="f-query" class="sr-only">Cari kata kunci</label>
+              <input id="f-query" class="input" placeholder="Cari tajuk, kawasan, LRT, pegangan..." value="${esc(filters.query)}">
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <span style="font-size:13.5px;color:var(--muted)"><strong style="color:var(--ink)" class="num">${list.length}</strong> hartanah ditemui</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-reset-filters">Set Semula Penapis</button>
+            </div>
+          </div>
+        </div>
+
+        ${list.length
+          ? `<div class="prop-grid">${list.map(renderPropertyCard).join('')}</div>`
+          : `<div class="empty-box">
+               <h3>Tiada hartanah sepadan dengan penapis anda</h3>
+               <p style="margin-bottom:14px">Cuba longgarkan had harga maksimum atau pilih "Semua Negeri".</p>
+               <button type="button" class="btn btn-primary btn-sm" id="btn-empty-reset">Papar Semua Hartanah</button>
+             </div>`
+        }
+
+        ${comparedProps.length ? `
+          <div class="compare-dock">
+            <div class="compare-dock-items">
+              <strong>Banding (${comparedProps.length}/3):</strong>
+              ${comparedProps.map(p => `
+                <span class="compare-chip">
+                  ${esc(p.title.split(',')[0])}
+                  <button type="button" data-remove-compare="${esc(p.id)}" aria-label="Buang ${esc(p.title)} daripada perbandingan">&times;</button>
+                </span>
+              `).join('')}
+            </div>
+            <a href="#banding" class="btn btn-accent btn-sm">Buka Jadual Banding →</a>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  /* VIEW 3: #rumah-<id> */
+  function renderRumahDetail(id) {
+    const prop = state.listings.find(p => p.id === id);
+    if (!prop) {
+      return `
+        <div class="container">
+          <div class="empty-box">
+            <h3>Hartanah tidak dijumpai</h3>
+            <p style="margin-bottom:14px">Iklan ini mungkin telah dipadam atau pautan tidak sah.</p>
+            <a href="#senarai" class="btn btn-primary btn-sm">Kembali ke Senarai Hartanah</a>
+          </div>
+        </div>
+      `;
+    }
+
+    const isSaved = state.savedIds.includes(prop.id);
+    const isCompared = state.compareIds.includes(prop.id);
+    const psf = prop.mode === 'Jual' && prop.sqft > 0
+      ? 'RM ' + Math.round(prop.price / prop.sqft).toLocaleString('en-MY') + '/kps'
+      : 'RM ' + (prop.price / Math.max(1, prop.sqft)).toFixed(2) + '/kps (bln)';
+
+    const defaultCalcPrice = prop.mode === 'Jual' ? prop.price : Math.round(prop.price * 220 / 10000) * 10000;
+    const initLoan = calcMonthlyLoan(defaultCalcPrice, 10, 4.15, 35);
+    const principalShare = initLoan.totalPay > 0 ? Math.round((initLoan.principal / initLoan.totalPay) * 100) : 50;
+
+    const userName = state.session ? state.session.name.replace(/\s*\(REN.*\)/, '') : '';
+    const userPhone = state.session ? state.session.phone : '';
+    const waText = encodeURIComponent(`Salam ${prop.agent.name}, saya berminat dengan ${prop.title} (${fmtPrice(prop)}) di Kediaman.my. Boleh kongsikan maklumat lanjut?`);
+
+    let tabContent = '';
+    if (detailTab === 'pelan') {
+      tabContent = `<div class="visual-stage">${renderFloorplanSVG(prop)}</div>`;
+    } else if (detailTab === 'kemudahan') {
+      tabContent = `
+        <div class="nearby-grid">
+          ${(prop.nearby || []).map(n => `
+            <div class="nearby-item">
+              <div>
+                <div class="nearby-cat">${esc(n.category)}</div>
+                <div class="nearby-name">${esc(n.name)}</div>
+              </div>
+              <span class="nearby-dist num">${esc(n.distance)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div style="margin-top:14px">
+          <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft)">Kemudahan Dalam Projek &amp; Unit</div>
+          <div class="chips">
+            ${(prop.facilities || []).map(f => `<span class="chip">${esc(f)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    } else {
+      tabContent = `<div class="visual-stage">${renderPropertySVG(prop, 'hero')}</div>`;
+    }
+
+    return `
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Jejak halaman">
+          <a href="#utama">Utama</a><span>/</span>
+          <a href="#senarai">Senarai</a><span>/</span>
+          <span>${esc(prop.state)}</span><span>/</span>
+          <strong style="color:var(--ink)">${esc(prop.title)}</strong>
+        </nav>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px">
+          <div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+              <span class="badge ${prop.mode === 'Jual' ? 'badge-jual' : 'badge-sewa'}">${esc(prop.mode)}</span>
+              <span class="badge ${statusBadgeClass(prop.status)}">${esc(prop.status)}</span>
+              <span class="badge badge-neutral">${esc(prop.type)}</span>
+              <span class="badge badge-neutral">${esc(prop.tenure)}</span>
+            </div>
+            <h1 style="font-family:var(--font-serif);font-size:clamp(24px,3.2vw,34px);line-height:1.2">${esc(prop.title)}</h1>
+            <p style="color:var(--muted);margin-top:4px">${esc(prop.area)}, ${esc(prop.state)} · Kod Rujukan: <strong>${esc(prop.id.toUpperCase())}</strong></p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+            <div style="font-size:28px;font-weight:800;color:var(--emerald);line-height:1.1" class="num">${esc(fmtPrice(prop))}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn ${isSaved ? 'btn-accent' : 'btn-outline'} btn-sm" data-toggle-save="${esc(prop.id)}">
+                ${isSaved ? '♥ Disimpan' : '♡ Simpan'}
+              </button>
+              <button type="button" class="btn ${isCompared ? 'btn-primary' : 'btn-outline'} btn-sm" data-toggle-compare-btn="${esc(prop.id)}">
+                ${isCompared ? '✓ Dalam Banding' : '+ Banding'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-layout">
+          <div>
+            <!-- Visual + Tabs Panel -->
+            <section class="panel">
+              <div class="detail-tabs" role="tablist" aria-label="Paparan hartanah">
+                <button type="button" class="tab-btn ${detailTab === 'gambaran' ? 'active' : ''}" data-detail-tab="gambaran" role="tab" aria-selected="${detailTab === 'gambaran'}">Gambaran Seni Bina</button>
+                <button type="button" class="tab-btn ${detailTab === 'pelan' ? 'active' : ''}" data-detail-tab="pelan" role="tab" aria-selected="${detailTab === 'pelan'}">Pelan Lantai SVG</button>
+                <button type="button" class="tab-btn ${detailTab === 'kemudahan' ? 'active' : ''}" data-detail-tab="kemudahan" role="tab" aria-selected="${detailTab === 'kemudahan'}">Kemudahan Sekitar</button>
+              </div>
+              ${tabContent}
+
+              <div class="specs-grid">
+                <div class="spec-box"><small>Harga</small><strong class="num">${esc(fmtPrice(prop))}</strong></div>
+                <div class="spec-box"><small>Kadar / kps</small><strong class="num">${esc(psf)}</strong></div>
+                <div class="spec-box"><small>Keluasan</small><strong class="num">${Number(prop.sqft).toLocaleString('en-MY')} kps</strong></div>
+                <div class="spec-box"><small>Bilik Tidur</small><strong>${Number(prop.beds) > 0 ? Number(prop.beds) + ' Bilik' : 'Komersial'}</strong></div>
+                <div class="spec-box"><small>Bilik Air</small><strong>${Number(prop.baths)} Bilik Air</strong></div>
+                <div class="spec-box"><small>Pegangan</small><strong>${esc(prop.tenure)}</strong></div>
+                <div class="spec-box"><small>Parkir</small><strong>${Number(prop.parking)} Lot</strong></div>
+                <div class="spec-box"><small>Tahun Siap</small><strong class="num">${Number(prop.yearBuilt)}</strong></div>
+              </div>
+
+              <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+                <h2 style="font-size:19px;margin-bottom:8px">Maklumat &amp; Kelebihan Hartanah</h2>
+                <p style="color:var(--ink-soft)">${esc(prop.description)}</p>
+              </div>
+            </section>
+
+            <!-- Mortgage / Loan Calculator -->
+            <section class="panel" id="kalkulator-pinjaman">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <div>
+                  <h2 style="font-size:20px">Kalkulator Pinjaman Perumahan</h2>
+                  <p style="font-size:13px;color:var(--muted)">
+                    ${prop.mode === 'Sewa'
+                      ? 'Unit ini untuk sewaan; kalkulator diisi dengan anggaran nilai pasaran untuk semakan perbandingan beli vs sewa.'
+                      : 'Kira anggaran ansuran bulanan bank Malaysia, jumlah faedah dan garis panduan DSR.'}
+                  </p>
+                </div>
+                <span class="badge badge-neutral">Kadar OPR Semasa ~4.15%</span>
+              </div>
+
+              <div class="calc-grid">
+                <div class="field">
+                  <label for="calc-price">Harga Hartanah (RM)</label>
+                  <input id="calc-price" type="number" min="50000" step="5000" class="input num" value="${defaultCalcPrice}">
+                </div>
+                <div class="field">
+                  <label for="calc-dep">Deposit (<span id="calc-dep-lbl" class="num">10</span>%)</label>
+                  <div class="range-row">
+                    <input id="calc-dep" type="range" min="0" max="50" step="1" value="10">
+                    <span id="calc-dep-amt" style="font-size:12.5px;font-weight:700;color:var(--emerald)" class="num">${esc(fmtRM(initLoan.depositAmt))}</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="calc-rate">Kadar Faedah Tahunan (<span id="calc-rate-lbl" class="num">4.15</span>%)</label>
+                  <div class="range-row">
+                    <input id="calc-rate" type="range" min="2.5" max="7.0" step="0.05" value="4.15">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="calc-years">Tempoh Pinjaman (<span id="calc-years-lbl" class="num">35</span> Tahun)</label>
+                  <div class="range-row">
+                    <input id="calc-years" type="range" min="5" max="35" step="1" value="35">
+                  </div>
+                </div>
+              </div>
+
+              <div class="calc-result">
+                <div class="calc-monthly-label">Anggaran Ansuran Bulanan</div>
+                <div class="calc-monthly-val num" id="calc-monthly">${esc(fmtRM(Math.round(initLoan.monthly)))} / bln</div>
+                <div class="calc-breakdown">
+                  <div>
+                    <small>Jumlah Pinjaman</small>
+                    <strong class="num" id="calc-principal">${esc(fmtRM(Math.round(initLoan.principal)))}</strong>
+                  </div>
+                  <div>
+                    <small>Jumlah Faedah</small>
+                    <strong class="num" id="calc-interest">${esc(fmtRM(Math.round(initLoan.totalInterest)))}</strong>
+                  </div>
+                  <div>
+                    <small>Jumlah Bayaran Balik</small>
+                    <strong class="num" id="calc-total">${esc(fmtRM(Math.round(initLoan.totalPay)))}</strong>
+                  </div>
+                </div>
+                <div class="calc-bar" aria-hidden="true">
+                  <div class="calc-bar-principal" id="calc-bar-p" style="width:${principalShare}%"></div>
+                  <div class="calc-bar-interest" id="calc-bar-i" style="width:${100 - principalShare}%"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.82);margin-top:6px">
+                  <span>Prinsipal (<span id="calc-p-pct">${principalShare}</span>%)</span>
+                  <span>Faedah (<span id="calc-i-pct">${100 - principalShare}</span>%)</span>
+                </div>
+              </div>
+
+              <div class="dsr-note" id="calc-dsr-note">
+                <strong>Panduan DSR (Nisbah Khidmat Hutang):</strong> Untuk mengekalkan ansuran rumah di bawah 35% pendapatan bersih, anggaran gaji bersih isi rumah disarankan ialah <strong class="num">${esc(fmtRM(Math.round(initLoan.monthly / 0.35)))}/bln</strong> (atau had kelayakan asas DSR 60% tanpa komitmen lain: <strong class="num">${esc(fmtRM(Math.round(initLoan.monthly / 0.6)))}/bln</strong>).
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Sidebar: Viewing Booking + Agent Profile -->
+          <aside>
+            <section class="panel">
+              <h2 style="font-size:20px;margin-bottom:4px">Jadual Lawatan Tapak</h2>
+              <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Tempah temujanji terus dengan ejen. Rekod akan muncul serta-merta di Portal Ejen &amp; Lawatan Saya.</p>
+
+              <div id="viewing-confirm-box" style="display:none;background:var(--emerald-soft);border:1px solid #86efac;border-radius:12px;padding:13px;margin-bottom:14px;font-size:13px;color:var(--emerald)"></div>
+
+              <form id="form-book-viewing" data-prop-id="${esc(prop.id)}">
+                <div style="display:flex;flex-direction:column;gap:11px">
+                  <div class="field">
+                    <label for="bv-date">Tarikh Lawatan *</label>
+                    <input id="bv-date" type="date" class="input" required value="${tomorrowISO()}">
+                  </div>
+                  <div class="field">
+                    <label for="bv-slot">Slot Masa *</label>
+                    <select id="bv-slot" class="select" required>
+                      <option value="09:30 PG">09:30 PG</option>
+                      <option value="11:00 PG" selected>11:00 PG</option>
+                      <option value="02:30 PTG">02:30 PTG</option>
+                      <option value="04:30 PTG">04:30 PTG</option>
+                      <option value="06:00 PTG">06:00 PTG</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="bv-name">Nama Penuh *</label>
+                    <input id="bv-name" class="input" required placeholder="Cth: Ahmad Faiz" value="${esc(userName)}">
+                  </div>
+                  <div class="field">
+                    <label for="bv-phone">No. Telefon *</label>
+                    <input id="bv-phone" type="tel" class="input" required placeholder="Cth: 012-345 6789" value="${esc(userPhone)}">
+                  </div>
+                  <div class="field">
+                    <label for="bv-note">Nota Tambahan (Pilihan)</label>
+                    <input id="bv-note" class="input" placeholder="Cth: Ingin semak kawasan parkir & arah matahari">
+                  </div>
+                  <button type="submit" class="btn btn-accent" style="width:100%">Hantar Permintaan Lawatan</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel">
+              <div class="agent-head">
+                <div class="agent-avatar" aria-hidden="true">${esc(prop.agent.name.slice(0, 2).toUpperCase())}</div>
+                <div>
+                  <strong style="display:block;font-size:15.5px">${esc(prop.agent.name)}</strong>
+                  <small style="color:var(--muted)">${esc(prop.agent.ren)} · ${esc(prop.agent.agency)}</small>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;font-size:12.5px;color:var(--ink-soft);margin-bottom:14px;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--line)">
+                <span>Penarafan <strong>★ ${esc(prop.agent.rating)}</strong></span>
+                <span>·</span>
+                <span><strong>${Number(prop.agent.deals)}</strong> transaksi berjaya</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <a href="https://wa.me/${esc(prop.agent.whatsapp)}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="width:100%">
+                  Tanya Melalui WhatsApp
+                </a>
+                <div style="text-align:center;font-size:12.5px;color:var(--muted)">Telefon: <strong class="num">${esc(prop.agent.phone)}</strong></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    `;
+  }
+
+  /* VIEW 4: #banding */
+  function renderBanding() {
+    const selected = state.compareIds.map(id => state.listings.find(p => p.id === id)).filter(Boolean);
+    const available = state.listings.filter(p => !state.compareIds.includes(p.id));
+
+    const jualSelected = selected.filter(p => p.mode === 'Jual');
+    const minPsf = jualSelected.length > 1
+      ? Math.min(...jualSelected.map(p => Math.round(p.price / Math.max(1, p.sqft))))
+      : null;
+    const maxSqft = selected.length > 1
+      ? Math.max(...selected.map(p => Number(p.sqft) || 0))
+      : null;
+
+    return `
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Perbandingan Sebelah-Menyebelah</div>
+            <h1 class="section-title">Banding Hingga 3 Hartanah</h1>
+            <p class="section-sub">Nilai harga per kaki persegi, keluasan, pegangan, kemudahan dan anggaran ansuran bulanan secara serentak.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${available.length && selected.length < 3 ? `
+              <select id="cmp-add-select" class="select" style="width:auto;min-width:220px;max-width:100%" aria-label="Tambah hartanah ke jadual perbandingan">
+                <option value="">+ Tambah hartanah untuk banding...</option>
+                ${available.map(p => `<option value="${esc(p.id)}">${esc(p.title)} (${esc(fmtPrice(p))})</option>`).join('')}
+              </select>
+            ` : ''}
+            <a href="#senarai" class="btn btn-outline btn-sm">Pilih dari Senarai</a>
+          </div>
+        </div>
+
+        ${selected.length === 0 ? `
+          <div class="empty-box">
+            <h3>Belum ada hartanah dipilih untuk perbandingan</h3>
+            <p style="margin-bottom:14px">Tandakan kotak "Banding" pada mana-mana kad hartanah di Senarai atau pilih daripada menu di atas.</p>
+            <a href="#senarai" class="btn btn-primary btn-sm">Teroka Senarai Hartanah</a>
+          </div>
+        ` : `
+          <div class="table-wrapper">
+            <table class="data-table compare-table">
+              <thead>
+                <tr>
+                  <th class="row-label">Kriteria</th>
+                  ${selected.map(p => `
+                    <th>
+                      <div style="border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px;max-width:260px">
+                        ${renderPropertySVG(p, 'cmp')}
+                      </div>
+                      <div style="font-family:var(--font-serif);font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)">
+                        <a href="#rumah-${esc(p.id)}">${esc(p.title)}</a>
+                      </div>
+                      <div style="font-size:12px;font-weight:500;text-transform:none;color:var(--muted);margin:3px 0 8px">${esc(p.area)}, ${esc(p.state)}</div>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <a href="#rumah-${esc(p.id)}" class="btn btn-primary btn-xs">Lihat</a>
+                        <button type="button" class="btn btn-outline btn-xs" data-remove-compare="${esc(p.id)}">Buang</button>
+                      </div>
+                    </th>
+                  `).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="row-label">Kategori &amp; Status</th>
+                  ${selected.map(p => `
+                    <td>
+                      <span class="badge ${p.mode === 'Jual' ? 'badge-jual' : 'badge-sewa'}">${esc(p.mode)}</span>
+                      <span class="badge ${statusBadgeClass(p.status)}">${esc(p.status)}</span>
+                    </td>
+                  `).join('')}
+                </tr>
+                <tr>
+                  <th class="row-label">Harga</th>
+                  ${selected.map(p => `<td class="num"><strong style="font-size:16px;color:var(--emerald)">${esc(fmtPrice(p))}</strong></td>`).join('')}
+                </tr>
+                <tr>
+                  <th class="row-label">Harga / kps</th>
+                  ${selected.map(p => {
+                    if (p.mode !== 'Jual') return `<td class="num">RM ${(p.price / Math.max(1, p.sqft)).toFixed(2)}/kps (sewa)</td>`;
+                    const psf = Math.round(p.price / Math.max(1, p.sqft));
+                    const isBest = minPsf !== null && psf === minPsf;
+                    return `<td class="num">RM ${psf.toLocaleString('en-MY')}/kps ${isBest ? '<span class="best-pill">Nilai Terbaik</span>' : ''}</td>`;
+                  }).join('')}
+                </tr>
+                <tr>
+                  <th class="row-label">Keluasan (kps)</th>
+                  ${selected.map(p => {
+                    const isLargest = maxSqft !== null && Number(p.sqft) === maxSqft;
+                    return `<td class="num">${Number(p.sqft).toLocaleString('en-MY')} kps ${isLargest ? '<span class="best-pill">Paling Luas</span>' : ''}</td>`;
+                  }).join('')}
+                </tr>
+                <tr>
+                  <th class="row-label">Jenis &amp; Bilik</th>
+                  ${selected.map(p => `<td>${esc(p.type)}<br><small style="color:var(--muted)">${Number(p.beds) > 0 ? Number(p.beds) + ' Bilik Tidur' : 'Ruang Komersial'} · ${Number(p.baths)} Bilik Air · ${Number(p.parking)} Parkir</small></td>`).join('')}
+                </tr>
+                <tr>
+                  <th class="row-label">Pegangan &amp; Tahun</th>
+                  ${selected.map(p => `<td>${esc(p.tenure)}<br><small style="color:var(--muted)">Siap ${Number(p.yearBuilt)}</small></td>`).join('')}
+                </tr>
+                <tr>
+                  <th class="row-label">Anggaran Ansuran Bulanan</th>
+                  ${selected.map(p => {
+                    if (p.mode === 'Sewa') return `<td class="num"><strong>${esc(fmtRM(p.price))}/bln</strong><br><small style="color:var(--muted)">Bayaran sewaan bulanan</small></td>`;
+                    const loan = calcMonthlyLoan(p.price, 10, 4.15, 35);
+                    return `<td class="num"><strong>${esc(fmtRM(Math.round(loan.monthly)))}/bln</strong><br><small style="color:var(--muted)">Deposit 10% · 4.15% · 35 thn</small></td>`;
+                  }).join('')}
+                </tr>
+                <tr>
+                  <th class="row-label">Kemudahan Utama</th>
+                  ${selected.map(p => `
+                    <td>
+                      <div class="chips" style="margin-top:0">
+                        ${(p.facilities || []).slice(0, 4).map(f => `<span class="chip">${esc(f)}</span>`).join('')}
+                      </div>
+                    </td>
+                  `).join('')}
+                </tr>
+                <tr>
+                  <th class="row-label">Tukar Pilihan</th>
+                  ${selected.map(p => `
+                    <td>
+                      <select class="select" data-swap-compare="${esc(p.id)}" aria-label="Tukar ${esc(p.title)} dengan hartanah lain">
+                        <option value="">Tukar dengan unit lain...</option>
+                        ${available.map(a => `<option value="${esc(a.id)}">${esc(a.title)}</option>`).join('')}
+                      </select>
+                    </td>
+                  `).join('')}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  /* VIEW 5: #simpan (Portal Pembeli) */
+  function renderSimpan() {
+    const savedProps = state.savedIds.map(id => state.listings.find(p => p.id === id)).filter(Boolean);
+    const viewings = state.viewings.slice().sort((a, b) => b.ref.localeCompare(a.ref));
+
+    return `
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Portal Pembeli</div>
+            <h1 class="section-title">Hartanah Disimpan &amp; Lawatan Saya</h1>
+            <p class="section-sub">Pantau hartanah kegemaran anda dan semak status pengesahan lawatan tapak daripada ejen secara langsung.</p>
+          </div>
+          <a href="#senarai" class="btn btn-primary btn-sm">+ Cari Hartanah Lain</a>
+        </div>
+
+        <section style="margin-bottom:32px">
+          <h2 style="font-family:var(--font-serif);font-size:21px;margin-bottom:14px">Lawatan Tapak Saya (${viewings.length})</h2>
+          ${viewings.length === 0 ? `
+            <div class="empty-box">
+              <h3>Tiada jadual lawatan lagi</h3>
+              <p style="margin-bottom:12px">Buka mana-mana halaman hartanah dan isi borang Jadual Lawatan Tapak.</p>
+              <a href="#senarai" class="btn btn-outline btn-sm">Pilih Hartanah</a>
+            </div>
+          ` : `
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Rujukan</th>
+                    <th>Hartanah</th>
+                    <th>Tarikh &amp; Masa</th>
+                    <th>Nama / Telefon</th>
+                    <th>Status</th>
+                    <th>Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${viewings.map(v => `
+                    <tr>
+                      <td class="num"><strong>${esc(v.ref)}</strong></td>
+                      <td>
+                        <a href="#rumah-${esc(v.propertyId)}" style="font-weight:700;color:var(--emerald)">${esc(v.propertyTitle)}</a>
+                        ${v.note ? `<div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(v.note)}</div>` : ''}
+                      </td>
+                      <td class="num">${esc(v.date)}<br><small style="color:var(--muted)">${esc(v.slot)}</small></td>
+                      <td>${esc(v.buyerName)}<br><small class="num" style="color:var(--muted)">${esc(v.phone)}</small></td>
+                      <td><span class="badge ${statusBadgeClass(v.status)}">${esc(v.status)}</span></td>
+                      <td>
+                        ${v.status === 'Menunggu' || v.status === 'Disahkan'
+                          ? `<button type="button" class="btn btn-danger btn-xs" data-cancel-viewing="${esc(v.ref)}">Batal Lawatan</button>`
+                          : `<span style="font-size:12px;color:var(--muted)">Tiada tindakan</span>`}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </section>
+
+        <section>
+          <h2 style="font-family:var(--font-serif);font-size:21px;margin-bottom:14px">Hartanah Disimpan (${savedProps.length})</h2>
+          ${savedProps.length === 0 ? `
+            <div class="empty-box">
+              <h3>Tiada hartanah disimpan</h3>
+              <p style="margin-bottom:12px">Klik ikon hati pada kad hartanah untuk menyimpannya di sini.</p>
+              <a href="#senarai" class="btn btn-primary btn-sm">Lihat Senarai Hartanah</a>
+            </div>
+          ` : `<div class="prop-grid">${savedProps.map(renderPropertyCard).join('')}</div>`}
+        </section>
+      </div>
+    `;
+  }
+
+  /* VIEW 6: #masuk & #daftar */
+  function renderAuth(mode) {
+    const isRegister = mode === 'daftar';
+
+    if (state.session) {
+      return `
+        <div class="container">
+          <div class="auth-wrap panel">
+            <div class="section-kicker">Akaun Aktif</div>
+            <h1 style="font-family:var(--font-serif);font-size:24px;margin-bottom:8px">${esc(state.session.name)}</h1>
+            <p style="color:var(--muted);margin-bottom:16px">E-mel: <strong>${esc(state.session.email)}</strong> · Peranan: <strong>${state.session.role === 'ejen' ? 'Ejen / Admin' : 'Pembeli'}</strong></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a href="${state.session.role === 'ejen' ? '#ejen' : '#simpan'}" class="btn btn-primary">Buka Portal Saya</a>
+              <button type="button" class="btn btn-outline" id="btn-auth-logout">Log Keluar</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="container">
+        <div class="auth-wrap panel">
+          <div style="display:flex;gap:6px;margin-bottom:16px">
+            <a href="#masuk" class="tab-btn ${!isRegister ? 'active' : ''}" style="flex:1;text-align:center">Log Masuk</a>
+            <a href="#daftar" class="tab-btn ${isRegister ? 'active' : ''}" style="flex:1;text-align:center">Daftar Akaun</a>
+          </div>
+
+          ${!isRegister ? `
+            <h1 style="font-family:var(--font-serif);font-size:24px;margin-bottom:4px">Log Masuk ke Kediaman.my</h1>
+            <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">Gunakan butang 1-klik di bawah untuk mencuba akaun Pembeli atau Ejen demo.</p>
+
+            <div class="demo-fill-row">
+              <button type="button" class="btn btn-outline btn-sm" id="fill-buyer">Isi Akaun Pembeli</button>
+              <button type="button" class="btn btn-outline btn-sm" id="fill-agent">Isi Akaun Ejen</button>
+            </div>
+
+            <form id="form-login" style="display:flex;flex-direction:column;gap:12px">
+              <div class="field">
+                <label for="lg-email">E-mel</label>
+                <input id="lg-email" type="email" class="input" required placeholder="pembeli@kediaman.my">
+              </div>
+              <div class="field">
+                <label for="lg-pass">Kata Laluan</label>
+                <input id="lg-pass" type="password" class="input" required placeholder="••••••••">
+              </div>
+              <div id="auth-error" style="display:none;color:var(--danger);font-size:13px;font-weight:600"></div>
+              <button type="submit" class="btn btn-primary" style="width:100%">Log Masuk</button>
+            </form>
+            <p style="font-size:12px;color:var(--muted);margin-top:12px">
+              Akaun contoh: <code>pembeli@kediaman.my</code> / <code>demo123</code> · <code>ejen@kediaman.my</code> / <code>ejen123</code>
+            </p>
+          ` : `
+            <h1 style="font-family:var(--font-serif);font-size:24px;margin-bottom:4px">Daftar Akaun Baharu</h1>
+            <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px">Akaun anda disimpan secara tempatan pada pelayar ini untuk sesi demo penuh.</p>
+
+            <form id="form-register" style="display:flex;flex-direction:column;gap:12px">
+              <div class="field">
+                <label for="rg-name">Nama Penuh</label>
+                <input id="rg-name" class="input" required placeholder="Cth: Amirul Hakim">
+              </div>
+              <div class="field">
+                <label for="rg-email">E-mel</label>
+                <input id="rg-email" type="email" class="input" required placeholder="nama@emel.my">
+              </div>
+              <div class="field">
+                <label for="rg-phone">No. Telefon</label>
+                <input id="rg-phone" type="tel" class="input" required placeholder="012-345 6789">
+              </div>
+              <div class="field">
+                <label for="rg-role">Jenis Akaun</label>
+                <select id="rg-role" class="select">
+                  <option value="pembeli">Pembeli / Penyewa</option>
+                  <option value="ejen">Ejen Hartanah (Admin)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rg-pass">Kata Laluan (min 6 aksara)</label>
+                <input id="rg-pass" type="password" minlength="6" class="input" required placeholder="Minimum 6 aksara">
+              </div>
+              <div id="auth-error" style="display:none;color:var(--danger);font-size:13px;font-weight:600"></div>
+              <button type="submit" class="btn btn-accent" style="width:100%">Cipta Akaun &amp; Masuk</button>
+            </form>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  /* VIEW 7: #ejen (Portal Ejen & Admin) */
+  function renderStateChartSVG() {
+    const counts = STATES.map(st => ({
+      state: st,
+      short: st === 'Kuala Lumpur' ? 'KL' : st === 'Pulau Pinang' ? 'P. Pinang' : st,
+      count: state.listings.filter(p => p.state === st).length
+    }));
+    const maxCount = Math.max(1, ...counts.map(c => c.count));
+
+    return `
+      <svg viewBox="0 0 520 220" role="img" aria-label="Carta palang jumlah iklan mengikut negeri">
+        <line x1="36" y1="180" x2="500" y2="180" stroke="#d4cbbd" stroke-width="1.5"/>
+        <line x1="36" y1="130" x2="500" y2="130" stroke="#ece6dc" stroke-dasharray="4 4"/>
+        <line x1="36" y1="80" x2="500" y2="80" stroke="#ece6dc" stroke-dasharray="4 4"/>
+        <line x1="36" y1="30" x2="500" y2="30" stroke="#ece6dc" stroke-dasharray="4 4"/>
+        ${counts.map((item, idx) => {
+          const barW = 54;
+          const gap = 34;
+          const x = 56 + idx * (barW + gap);
+          const h = Math.round((item.count / maxCount) * 134);
+          const y = 180 - h;
+          const fill = idx % 2 === 0 ? '#14532d' : '#c2410c';
+          return `
+            <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(4, h)}" rx="7" fill="${fill}"/>
+            <text x="${x + barW / 2}" y="${y - 8}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1c1917">${item.count}</text>
+            <text x="${x + barW / 2}" y="202" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#57534e">${esc(item.short)}</text>
+          `;
+        }).join('')}
+      </svg>
+    `;
+  }
+
+  function renderEjen() {
+    const role = getCurrentRole();
+    const activeCount = state.listings.filter(p => p.status === 'Tersedia').length;
+    const pendingCount = state.viewings.filter(v => v.status === 'Menunggu').length;
+    const closedCount = state.listings.filter(p => p.status === 'Terjual' || p.status === 'Ditempah').length;
+    const jualList = state.listings.filter(p => p.mode === 'Jual' && p.sqft > 0);
+    const avgPsf = jualList.length
+      ? Math.round(jualList.reduce((acc, p) => acc + p.price / p.sqft, 0) / jualList.length)
+      : 0;
+
+    let subHtml = '';
+    if (agentSubtab === 'iklan') {
+      subHtml = `
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+            <div>
+              <h2 style="font-size:20px">Urus Senarai Iklan (${state.listings.length})</h2>
+              <p style="font-size:13px;color:var(--muted)">Sebarang penambahan, perubahan harga atau status akan terus dikemas kini di #senarai dan #utama.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-open-new-listing">+ Tambah Iklan Baharu</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hartanah</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Status</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.listings.map(p => `
+                  <tr>
+                    <td>
+                      <a href="#rumah-${esc(p.id)}" style="font-weight:700;color:var(--emerald)">${esc(p.title)}</a>
+                      <div style="font-size:12px;color:var(--muted)">${esc(p.type)} · ${esc(p.area)}, ${esc(p.state)} · ${Number(p.sqft).toLocaleString('en-MY')} kps</div>
+                    </td>
+                    <td><span class="badge ${p.mode === 'Jual' ? 'badge-jual' : 'badge-sewa'}">${esc(p.mode)}</span></td>
+                    <td class="num"><strong>${esc(fmtPrice(p))}</strong></td>
+                    <td>
+                      <select class="select" style="width:auto;padding:5px 8px;font-size:12.5px" data-change-status="${esc(p.id)}" aria-label="Status untuk ${esc(p.title)}">
+                        <option value="Tersedia" ${p.status === 'Tersedia' ? 'selected' : ''}>Tersedia</option>
+                        <option value="Ditempah" ${p.status === 'Ditempah' ? 'selected' : ''}>Ditempah</option>
+                        <option value="Terjual" ${p.status === 'Terjual' ? 'selected' : ''}>Terjual</option>
+                      </select>
+                    </td>
+                    <td>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button type="button" class="btn btn-outline btn-xs" data-edit-price="${esc(p.id)}">Ubah Harga</button>
+                        <a href="#rumah-${esc(p.id)}" class="btn btn-ghost btn-xs">Lihat</a>
+                        <button type="button" class="btn btn-danger btn-xs" data-delete-prop="${esc(p.id)}">Padam</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else if (agentSubtab === 'lawatan') {
+      const sortedViewings = state.viewings.slice().sort((a, b) => b.ref.localeCompare(a.ref));
+      subHtml = `
+        <div class="panel">
+          <div style="margin-bottom:14px">
+            <h2 style="font-size:20px">Permintaan Lawatan Tapak (${sortedViewings.length})</h2>
+            <p style="font-size:13px;color:var(--muted)">Klik Sahkan, Selesai atau Batal — status akan dikemas kini serta-merta di halaman Simpan &amp; Lawatan pembeli.</p>
+          </div>
+          ${sortedViewings.length === 0 ? `
+            <div class="empty-box"><h3>Tiada permintaan lawatan buat masa ini</h3></div>
+          ` : `
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Rujukan</th>
+                    <th>Hartanah</th>
+                    <th>Pembeli</th>
+                    <th>Tarikh &amp; Slot</th>
+                    <th>Status</th>
+                    <th>Tindakan Pantas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${sortedViewings.map(v => `
+                    <tr>
+                      <td class="num"><strong>${esc(v.ref)}</strong></td>
+                      <td>
+                        <a href="#rumah-${esc(v.propertyId)}" style="font-weight:700;color:var(--emerald)">${esc(v.propertyTitle)}</a>
+                        ${v.note ? `<div style="font-size:12px;color:var(--muted)">${esc(v.note)}</div>` : ''}
+                      </td>
+                      <td>${esc(v.buyerName)}<br><small class="num" style="color:var(--muted)">${esc(v.phone)}</small></td>
+                      <td class="num">${esc(v.date)}<br><small style="color:var(--muted)">${esc(v.slot)}</small></td>
+                      <td><span class="badge ${statusBadgeClass(v.status)}">${esc(v.status)}</span></td>
+                      <td>
+                        <div style="display:flex;gap:5px;flex-wrap:wrap">
+                          <button type="button" class="btn btn-primary btn-xs" data-viewing-status="${esc(v.ref)}" data-next-status="Disahkan">Sahkan</button>
+                          <button type="button" class="btn btn-outline btn-xs" data-viewing-status="${esc(v.ref)}" data-next-status="Selesai">Selesai</button>
+                          <button type="button" class="btn btn-danger btn-xs" data-viewing-status="${esc(v.ref)}" data-next-status="Batal">Batal</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    } else if (agentSubtab === 'tetapan') {
+      subHtml = `
+        <div class="panel">
+          <h2 style="font-size:20px;margin-bottom:6px">Tetapan Data Demo &amp; Eksport</h2>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px">Semua data iklan, lawatan, simpanan dan akaun disimpan dalam <code>localStorage</code> pelayar anda supaya perubahan kekal walaupun halaman dimuat semula.</p>
+
+          <div class="specs-grid" style="margin-top:0;margin-bottom:18px">
+            <div class="spec-box"><small>Jumlah Iklan</small><strong class="num">${state.listings.length} unit</strong></div>
+            <div class="spec-box"><small>Rekod Lawatan</small><strong class="num">${state.viewings.length} rekod</strong></div>
+            <div class="spec-box"><small>Hartanah Disimpan</small><strong class="num">${state.savedIds.length} unit</strong></div>
+            <div class="spec-box"><small>Akaun Berdaftar</small><strong class="num">${state.users.length} akaun</strong></div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="btn-export-csv">Eksport Senarai Iklan (CSV)</button>
+            <button type="button" class="btn btn-danger" id="btn-panel-reset">Set Semula Semua Data Demo</button>
+          </div>
+        </div>
+      `;
+    } else {
+      // Ringkasan
+      const latestViewings = state.viewings.slice().sort((a, b) => b.ref.localeCompare(a.ref)).slice(0, 4);
+      subHtml = `
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <small>Iklan Aktif (Tersedia)</small>
+            <strong class="num">${activeCount}</strong>
+            <span>Daripada ${state.listings.length} jumlah iklan</span>
+          </div>
+          <div class="kpi-card">
+            <small>Lawatan Menunggu</small>
+            <strong class="num" style="color:var(--terra)">${pendingCount}</strong>
+            <span>Perlu pengesahan ejen</span>
+          </div>
+          <div class="kpi-card">
+            <small>Ditempah / Terjual</small>
+            <strong class="num">${closedCount}</strong>
+            <span>Prestasi penutupan unit</span>
+          </div>
+          <div class="kpi-card">
+            <small>Purata Harga / kps (Jual)</small>
+            <strong class="num">RM ${avgPsf.toLocaleString('en-MY')}</strong>
+            <span>Merentasi ${jualList.length} unit jualan</span>
+          </div>
+        </div>
+
+        <div class="agent-grid-2">
+          <section class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <h2 style="font-size:18px">Taburan Iklan Mengikut Negeri</h2>
+              <span class="badge badge-neutral">Data Langsung</span>
+            </div>
+            ${renderStateChartSVG()}
+          </section>
+
+          <section class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <h2 style="font-size:18px">Lawatan Terkini</h2>
+              <button type="button" class="btn btn-outline btn-xs" data-agent-tab="lawatan">Urus Semua →</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              ${latestViewings.map(v => `
+                <div style="padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:flex;justify-content:space-between;gap:10px;align-items:center">
+                  <div style="min-width:0">
+                    <div style="font-size:13px;font-weight:700;color:var(--ink)">${esc(v.ref)} · ${esc(v.buyerName)}</div>
+                    <div style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(v.propertyTitle)}</div>
+                    <div style="font-size:11.5px;color:var(--ink-soft)" class="num">${esc(v.date)} · ${esc(v.slot)}</div>
+                  </div>
+                  <span class="badge ${statusBadgeClass(v.status)}">${esc(v.status)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Portal Ejen &amp; Pentadbir</div>
+            <h1 class="section-title">Papan Pemuka Ejen Hartanah</h1>
+            <p class="section-sub">Terbitkan iklan baharu, kemas kini harga, urus permintaan lawatan tapak dan eksport katalog CSV.</p>
+          </div>
+          <button type="button" class="btn btn-accent" id="btn-hero-new-listing">+ Iklan Baharu</button>
+        </div>
+
+        ${role !== 'ejen' ? `
+          <div class="role-banner">
+            <span>Anda sedang mengakses pratinjau Portal Ejen dalam mod <strong>${role === 'pembeli' ? 'Pembeli' : 'Awam'}</strong>. Aktifkan mod Ejen penuh untuk pengalaman pentadbir sebenar.</span>
+            <button type="button" class="btn btn-accent btn-sm" id="btn-activate-agent">Aktifkan Mod Ejen (Admin)</button>
+          </div>
+        ` : ''}
+
+        <div class="subtab-bar" role="tablist" aria-label="Sub-halaman Portal Ejen">
+          <button type="button" class="tab-btn ${agentSubtab === 'ringkasan' ? 'active' : ''}" data-agent-tab="ringkasan" role="tab" aria-selected="${agentSubtab === 'ringkasan'}">Ringkasan</button>
+          <button type="button" class="tab-btn ${agentSubtab === 'iklan' ? 'active' : ''}" data-agent-tab="iklan" role="tab" aria-selected="${agentSubtab === 'iklan'}">Urus Iklan (${state.listings.length})</button>
+          <button type="button" class="tab-btn ${agentSubtab === 'lawatan' ? 'active' : ''}" data-agent-tab="lawatan" role="tab" aria-selected="${agentSubtab === 'lawatan'}">Permintaan Lawatan (${pendingCount} baharu)</button>
+          <button type="button" class="tab-btn ${agentSubtab === 'tetapan' ? 'active' : ''}" data-agent-tab="tetapan" role="tab" aria-selected="${agentSubtab === 'tetapan'}">Tetapan Demo</button>
+        </div>
+
+        ${subHtml}
+      </div>
+    `;
+  }
+
+  /* Master Render + Bindings */
+  function renderAll() {
+    renderChrome();
+    const route = getRoute();
+    const app = document.getElementById('app');
+
+    if (route.base === 'senarai') app.innerHTML = renderSenarai();
+    else if (route.base === 'rumah') app.innerHTML = renderRumahDetail(route.id);
+    else if (route.base === 'banding') app.innerHTML = renderBanding();
+    else if (route.base === 'simpan') app.innerHTML = renderSimpan();
+    else if (route.base === 'masuk') app.innerHTML = renderAuth('masuk');
+    else if (route.base === 'daftar') app.innerHTML = renderAuth('daftar');
+    else if (route.base === 'ejen') app.innerHTML = renderEjen();
+    else app.innerHTML = renderUtama();
+
+    bindViewEvents(route);
+  }
+
+  function bindViewEvents(route) {
+    // Card click to open property
+    document.querySelectorAll('[data-open-prop]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        location.hash = '#rumah-' + el.dataset.openProp;
+      });
+    });
+
+    // Save favorite buttons
+    document.querySelectorAll('[data-toggle-save]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.toggleSave;
+        const idx = state.savedIds.indexOf(id);
+        if (idx >= 0) {
+          state.savedIds.splice(idx, 1);
+          toast('Hartanah dibuang daripada senarai simpanan.');
+        } else {
+          state.savedIds.push(id);
+          toast('Hartanah disimpan ke halaman Simpan & Lawatan.');
+        }
+        saveState();
+        renderAll();
+      });
+    });
+
+    // Compare checkboxes & buttons
+    document.querySelectorAll('[data-toggle-compare]').forEach(chk => {
+      chk.addEventListener('change', () => toggleCompare(chk.dataset.toggleCompare));
+    });
+    document.querySelectorAll('[data-toggle-compare-btn]').forEach(btn => {
+      btn.addEventListener('click', () => toggleCompare(btn.dataset.toggleCompareBtn));
+    });
+    document.querySelectorAll('[data-remove-compare]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.compareIds = state.compareIds.filter(id => id !== btn.dataset.removeCompare);
+        saveState();
+        toast('Unit dibuang daripada jadual perbandingan.');
+        renderAll();
+      });
+    });
+
+    // Utama events
+    if (route.base === 'utama') {
+      const hsForm = document.getElementById('hero-search-form');
+      if (hsForm) {
+        hsForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          filters.mode = document.getElementById('hs-mode').value;
+          filters.state = document.getElementById('hs-state').value;
+          filters.type = document.getElementById('hs-type').value;
+          filters.query = document.getElementById('hs-query').value.trim();
+          location.hash = '#senarai';
+        });
+      }
+      document.querySelectorAll('[data-hood-state]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          resetFilters();
+          filters.state = btn.dataset.hoodState;
+          location.hash = '#senarai';
+        });
+      });
+    }
+
+    // Senarai events
+    if (route.base === 'senarai') {
+      const bindFilter = (id, key) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const ev = el.tagName === 'INPUT' ? 'input' : 'change';
+        el.addEventListener(ev, () => {
+          filters[key] = el.value;
+          const pos = el.selectionStart;
+          renderAll();
+          const newEl = document.getElementById(id);
+          if (newEl && ev === 'input') {
+            newEl.focus();
+            if (typeof pos === 'number') {
+              try { newEl.setSelectionRange(pos, pos); } catch {}
+            }
+          }
+        });
+      };
+      bindFilter('f-mode', 'mode');
+      bindFilter('f-state', 'state');
+      bindFilter('f-type', 'type');
+      bindFilter('f-beds', 'minBeds');
+      bindFilter('f-maxprice', 'maxPrice');
+      bindFilter('f-sort', 'sort');
+      bindFilter('f-query', 'query');
+
+      const resetBtn = document.getElementById('btn-reset-filters');
+      if (resetBtn) resetBtn.addEventListener('click', () => { resetFilters(); renderAll(); });
+      const emptyBtn = document.getElementById('btn-empty-reset');
+      if (emptyBtn) emptyBtn.addEventListener('click', () => { resetFilters(); renderAll(); });
+    }
+
+    // Detail page events
+    if (route.base === 'rumah') {
+      document.querySelectorAll('[data-detail-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          detailTab = btn.dataset.detailTab;
+          renderAll();
+        });
+      });
+
+      // Live Loan Calculator
+      const priceEl = document.getElementById('calc-price');
+      const depEl = document.getElementById('calc-dep');
+      const rateEl = document.getElementById('calc-rate');
+      const yearsEl = document.getElementById('calc-years');
+      if (priceEl && depEl && rateEl && yearsEl) {
+        const updateCalc = () => {
+          const res = calcMonthlyLoan(priceEl.value, depEl.value, rateEl.value, yearsEl.value);
+          document.getElementById('calc-dep-lbl').textContent = depEl.value;
+          document.getElementById('calc-dep-amt').textContent = fmtRM(Math.round(res.depositAmt));
+          document.getElementById('calc-rate-lbl').textContent = Number(rateEl.value).toFixed(2);
+          document.getElementById('calc-years-lbl').textContent = yearsEl.value;
+          document.getElementById('calc-monthly').textContent = fmtRM(Math.round(res.monthly)) + ' / bln';
+          document.getElementById('calc-principal').textContent = fmtRM(Math.round(res.principal));
+          document.getElementById('calc-interest').textContent = fmtRM(Math.round(res.totalInterest));
+          document.getElementById('calc-total').textContent = fmtRM(Math.round(res.totalPay));
+          const pShare = res.totalPay > 0 ? Math.round((res.principal / res.totalPay) * 100) : 50;
+          document.getElementById('calc-bar-p').style.width = pShare + '%';
+          document.getElementById('calc-bar-i').style.width = (100 - pShare) + '%';
+          document.getElementById('calc-p-pct').textContent = pShare;
+          document.getElementById('calc-i-pct').textContent = 100 - pShare;
+          const dsr35 = fmtRM(Math.round(res.monthly / 0.35));
+          const dsr60 = fmtRM(Math.round(res.monthly / 0.6));
+          document.getElementById('calc-dsr-note').innerHTML =
+            `<strong>Panduan DSR (Nisbah Khidmat Hutang):</strong> Untuk mengekalkan ansuran rumah di bawah 35% pendapatan bersih, anggaran gaji bersih isi rumah disarankan ialah <strong class="num">${esc(dsr35)}/bln</strong> (atau had kelayakan asas DSR 60% tanpa komitmen lain: <strong class="num">${esc(dsr60)}/bln</strong>).`;
+        };
+        [priceEl, depEl, rateEl, yearsEl].forEach(el => el.addEventListener('input', updateCalc));
+      }
+
+      // Book Viewing form
+      const bvForm = document.getElementById('form-book-viewing');
+      if (bvForm) {
+        bvForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const propId = bvForm.dataset.propId;
+          const prop = state.listings.find(p => p.id === propId);
+          if (!prop) return;
+          const ref = 'LWT-' + state.nextViewingNum;
+          state.nextViewingNum += 1;
+          const record = {
+            ref,
+            propertyId: prop.id,
+            propertyTitle: prop.title,
+            date: document.getElementById('bv-date').value,
+            slot: document.getElementById('bv-slot').value,
+            buyerName: document.getElementById('bv-name').value.trim(),
+            buyerEmail: state.session ? state.session.email : 'tetamu@kediaman.my',
+            phone: document.getElementById('bv-phone').value.trim(),
+            note: document.getElementById('bv-note').value.trim(),
+            status: 'Menunggu',
+            createdAt: new Date().toISOString().slice(0, 10)
+          };
+          state.viewings.unshift(record);
+          saveState();
+          renderChrome();
+          const box = document.getElementById('viewing-confirm-box');
+          box.style.display = 'block';
+          box.innerHTML = `
+            <strong>Permintaan Lawatan Direkod (${esc(ref)})!</strong><br>
+            Tarikh: ${esc(record.date)} · ${esc(record.slot)}. Semak status di <a href="#simpan" style="text-decoration:underline;font-weight:700">Simpan &amp; Lawatan</a> atau sahkan terus di <a href="#ejen" style="text-decoration:underline;font-weight:700">Portal Ejen</a>.
+          `;
+          bvForm.reset();
+          document.getElementById('bv-date').value = tomorrowISO();
+          toast(`Lawatan tapak ${ref} berjaya dihantar!`);
+        });
+      }
+    }
+
+    // Banding events
+    if (route.base === 'banding') {
+      const addSel = document.getElementById('cmp-add-select');
+      if (addSel) {
+        addSel.addEventListener('change', () => {
+          if (addSel.value) toggleCompare(addSel.value);
+        });
+      }
+      document.querySelectorAll('[data-swap-compare]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const oldId = sel.dataset.swapCompare;
+          const newId = sel.value;
+          if (!newId) return;
+          const idx = state.compareIds.indexOf(oldId);
+          if (idx >= 0) {
+            state.compareIds[idx] = newId;
+            saveState();
+            toast('Pilihan perbandingan telah ditukar.');
+            renderAll();
+          }
+        });
+      });
+    }
+
+    // Simpan events
+    if (route.base === 'simpan') {
+      document.querySelectorAll('[data-cancel-viewing]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ref = btn.dataset.cancelViewing;
+          const v = state.viewings.find(item => item.ref === ref);
+          if (!v) return;
+          v.status = 'Batal';
+          saveState();
+          toast(`Lawatan ${ref} telah dibatalkan.`);
+          renderAll();
+        });
+      });
+    }
+
+    // Auth events
+    if (route.base === 'masuk' || route.base === 'daftar') {
+      const outBtn = document.getElementById('btn-auth-logout');
+      if (outBtn) outBtn.addEventListener('click', logoutUser);
+
+      const fillBuyer = document.getElementById('fill-buyer');
+      if (fillBuyer) {
+        fillBuyer.addEventListener('click', () => {
+          document.getElementById('lg-email').value = 'pembeli@kediaman.my';
+          document.getElementById('lg-pass').value = 'demo123';
+        });
+      }
+      const fillAgent = document.getElementById('fill-agent');
+      if (fillAgent) {
+        fillAgent.addEventListener('click', () => {
+          document.getElementById('lg-email').value = 'ejen@kediaman.my';
+          document.getElementById('lg-pass').value = 'ejen123';
+        });
+      }
+
+      const loginForm = document.getElementById('form-login');
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = document.getElementById('lg-email').value.trim().toLowerCase();
+          const pass = document.getElementById('lg-pass').value;
+          const user = state.users.find(u => u.email.toLowerCase() === email && u.pass === pass);
+          if (!user) {
+            const err = document.getElementById('auth-error');
+            err.style.display = 'block';
+            err.textContent = 'E-mel atau kata laluan tidak sepadan. Cuba gunakan butang isi pantas di atas.';
+            return;
+          }
+          state.session = { email: user.email, name: user.name, phone: user.phone, role: user.role };
+          saveState();
+          toast('Selamat kembali, ' + user.name + '!');
+          location.hash = user.role === 'ejen' ? '#ejen' : '#simpan';
+        });
+      }
+
+      const regForm = document.getElementById('form-register');
+      if (regForm) {
+        regForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = document.getElementById('rg-email').value.trim().toLowerCase();
+          if (state.users.some(u => u.email.toLowerCase() === email)) {
+            const err = document.getElementById('auth-error');
+            err.style.display = 'block';
+            err.textContent = 'E-mel ini sudah berdaftar. Sila log masuk.';
+            return;
+          }
+          const user = {
+            name: document.getElementById('rg-name').value.trim(),
+            email,
+            phone: document.getElementById('rg-phone').value.trim(),
+            role: document.getElementById('rg-role').value,
+            pass: document.getElementById('rg-pass').value
+          };
+          state.users.push(user);
+          state.session = { email: user.email, name: user.name, phone: user.phone, role: user.role };
+          saveState();
+          toast('Akaun baharu berjaya didaftarkan!');
+          location.hash = user.role === 'ejen' ? '#ejen' : '#simpan';
+        });
+      }
+    }
+
+    // Ejen portal events
+    if (route.base === 'ejen') {
+      const actBtn = document.getElementById('btn-activate-agent');
+      if (actBtn) actBtn.addEventListener('click', () => switchDemoRole('ejen'));
+
+      document.querySelectorAll('[data-agent-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          agentSubtab = btn.dataset.agentTab;
+          renderAll();
+        });
+      });
+
+      const openNew = () => {
+        document.getElementById('form-new-listing').reset();
+        document.getElementById('dlg-listing').showModal();
+      };
+      const b1 = document.getElementById('btn-hero-new-listing');
+      if (b1) b1.addEventListener('click', openNew);
+      const b2 = document.getElementById('btn-open-new-listing');
+      if (b2) b2.addEventListener('click', openNew);
+
+      document.querySelectorAll('[data-change-status]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const prop = state.listings.find(p => p.id === sel.dataset.changeStatus);
+          if (!prop) return;
+          prop.status = sel.value;
+          saveState();
+          toast(`Status ${prop.title} ditukar kepada ${prop.status}.`);
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-edit-price]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prop = state.listings.find(p => p.id === btn.dataset.editPrice);
+          if (!prop) return;
+          document.getElementById('ep-id').value = prop.id;
+          document.getElementById('ep-title').textContent = `${prop.title} (${prop.mode})`;
+          document.getElementById('ep-price').value = prop.price;
+          document.getElementById('dlg-price').showModal();
+        });
+      });
+
+      document.querySelectorAll('[data-delete-prop]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prop = state.listings.find(p => p.id === btn.dataset.deleteProp);
+          if (!prop) return;
+          openConfirm(
+            'Padam Iklan Hartanah?',
+            `Adakah anda pasti mahu memadam "${prop.title}"? Tindakan ini akan membuang iklan daripada senarai awam.`,
+            () => {
+              state.listings = state.listings.filter(p => p.id !== prop.id);
+              state.savedIds = state.savedIds.filter(id => id !== prop.id);
+              state.compareIds = state.compareIds.filter(id => id !== prop.id);
+              saveState();
+              toast(`Iklan "${prop.title}" telah dipadam.`);
+              renderAll();
+            }
+          );
+        });
+      });
+
+      document.querySelectorAll('[data-viewing-status]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ref = btn.dataset.viewingStatus;
+          const next = btn.dataset.nextStatus;
+          const v = state.viewings.find(item => item.ref === ref);
+          if (!v) return;
+          v.status = next;
+          saveState();
+          toast(`Status lawatan ${ref} dikemas kini kepada ${next}.`);
+          renderAll();
+        });
+      });
+
+      const csvBtn = document.getElementById('btn-export-csv');
+      if (csvBtn) csvBtn.addEventListener('click', exportListingsCSV);
+
+      const resetPanelBtn = document.getElementById('btn-panel-reset');
+      if (resetPanelBtn) resetPanelBtn.addEventListener('click', confirmResetDemo);
+    }
+  }
+
+  function toggleCompare(id) {
+    const idx = state.compareIds.indexOf(id);
+    if (idx >= 0) {
+      state.compareIds.splice(idx, 1);
+      toast('Hartanah dibuang daripada perbandingan.');
+    } else {
+      if (state.compareIds.length >= 3) {
+        toast('Maksimum 3 hartanah boleh dibandingkan serentak.');
+        renderAll();
+        return;
+      }
+      state.compareIds.push(id);
+      toast(`Ditambah ke perbandingan (${state.compareIds.length}/3).`);
+    }
+    saveState();
+    renderAll();
+  }
+
+  function resetFilters() {
+    filters = { mode: 'Semua', state: 'Semua', type: 'Semua', minBeds: '0', maxPrice: '', query: '', sort: 'newest' };
+  }
+
+  function openConfirm(title, message, onOk) {
+    document.getElementById('cf-title').textContent = title;
+    document.getElementById('cf-msg').textContent = message;
+    confirmCallback = onOk;
+    document.getElementById('dlg-confirm').showModal();
+  }
+
+  function confirmResetDemo() {
+    openConfirm(
+      'Set Semula Data Demo?',
+      'Semua iklan baharu, suntingan harga, jadual lawatan dan akaun tambahan akan dikembalikan ke data asal Kediaman.my.',
+      () => {
+        state = getSeedData();
+        resetFilters();
+        saveState();
+        toast('Data demo Kediaman.my telah diset semula.');
+        renderAll();
+      }
+    );
+  }
+
+  function exportListingsCSV() {
+    const headers = ['ID', 'Tajuk', 'Kawasan', 'Negeri', 'Jenis', 'Kategori', 'Harga_RM', 'Keluasan_kps', 'Bilik', 'Bilik_Air', 'Pegangan', 'Status'];
+    const rows = state.listings.map(p => [
+      p.id, p.title, p.area, p.state, p.type, p.mode, p.price, p.sqft, p.beds, p.baths, p.tenure, p.status
+    ].map(val => '"' + String(val).replace(/"/g, '""') + '"').join(','));
+    const csv = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'kediaman-my-senarai-hartanah.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('Fail CSV senarai hartanah sedang dimuat turun.');
+  }
+
+  /* Native Dialog Lifecycle (outside click pointerdown/pointerup + returnValue reset) */
+  function setupDialogs() {
+    ['dlg-listing', 'dlg-price', 'dlg-confirm'].forEach(id => {
+      const dlg = document.getElementById(id);
+      if (!dlg) return;
+      let downOutside = false;
+      dlg.addEventListener('pointerdown', (e) => {
+        downOutside = (e.target === dlg);
+      });
+      dlg.addEventListener('pointerup', (e) => {
+        if (downOutside && e.target === dlg) dlg.close('backdrop');
+        downOutside = false;
+      });
+      dlg.addEventListener('close', () => {
+        dlg.returnValue = '';
+      });
+    });
+
+    document.querySelectorAll('[data-close-dlg]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dlg = document.getElementById(btn.dataset.closeDlg);
+        if (dlg && dlg.open) dlg.close('cancel');
+      });
+    });
+
+    document.getElementById('cf-ok').addEventListener('click', () => {
+      const dlg = document.getElementById('dlg-confirm');
+      const fn = confirmCallback;
+      confirmCallback = null;
+      dlg.close('ok');
+      if (typeof fn === 'function') fn();
+    });
+
+    // New Listing Submit
+    document.getElementById('form-new-listing').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = 'kdm-' + state.nextListingNum;
+      state.nextListingNum += 1;
+      const paletteList = Object.values(PALETTES);
+      const chosenPal = paletteList[state.nextListingNum % paletteList.length];
+      const stateName = document.getElementById('nl-state').value;
+      const areaName = document.getElementById('nl-area').value.trim();
+
+      const newProp = {
+        id,
+        title: document.getElementById('nl-title').value.trim(),
+        area: areaName,
+        state: stateName,
+        type: document.getElementById('nl-type').value,
+        mode: document.getElementById('nl-mode').value,
+        price: Number(document.getElementById('nl-price').value) || 350000,
+        sqft: Number(document.getElementById('nl-sqft').value) || 1000,
+        beds: Number(document.getElementById('nl-beds').value) || 0,
+        baths: Number(document.getElementById('nl-baths').value) || 1,
+        tenure: document.getElementById('nl-tenure').value,
+        parking: Number(document.getElementById('nl-parking').value) || 1,
+        yearBuilt: 2026,
+        status: 'Tersedia',
+        featured: true,
+        isNew: true,
+        createdAt: new Date().toISOString().slice(0, 10),
+        palette: chosenPal,
+        description: document.getElementById('nl-desc').value.trim(),
+        facilities: ['Keselamatan 24 Jam', 'Parkir Berbumbung', 'Surau', 'Taman Rekreasi'],
+        nearby: [
+          { category: 'Komersial', name: 'Pusat Komersial ' + areaName, distance: '1.2 km' },
+          { category: 'Pendidikan', name: 'Sekolah Kebangsaan ' + areaName, distance: '1.8 km' },
+          { category: 'Kesihatan', name: 'Klinik Kesihatan ' + stateName, distance: '3.0 km' },
+          { category: 'Lebuhraya', name: 'Akses Lebuhraya Utama', distance: '2.5 km' }
+        ],
+        agent: {
+          name: state.session && state.session.role === 'ejen' ? state.session.name.replace(/\s*\(REN.*\)/, '') : 'Hafizuddin Zulkifli',
+          ren: 'REN 48219',
+          agency: 'Kediaman Premier Realty',
+          phone: '012-674 8810',
+          whatsapp: '60126748810',
+          rating: '4.9',
+          deals: 65
+        }
+      };
+
+      state.listings.unshift(newProp);
+      saveState();
+      document.getElementById('dlg-listing').close('saved');
+      agentSubtab = 'iklan';
+      toast(`Iklan baharu "${newProp.title}" kini aktif di Senarai & Utama!`);
+      renderAll();
+    });
+
+    // Edit Price Submit
+    document.getElementById('form-edit-price').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('ep-id').value;
+      const newPrice = Number(document.getElementById('ep-price').value);
+      const prop = state.listings.find(p => p.id === id);
+      if (prop && newPrice > 0) {
+        prop.price = newPrice;
+        saveState();
+        toast(`Harga ${prop.title} dikemas kini kepada ${fmtPrice(prop)}.`);
+      }
+      document.getElementById('dlg-price').close('saved');
+      renderAll();
+    });
+  }
+
+  /* Floating Assistant "Afiq" */
+  function renderAfiqMessages() {
+    const box = document.getElementById('afiq-msgs');
+    box.innerHTML = afiqMessages.map(m => `
+      <div class="afiq-msg ${m.from === 'user' ? 'user' : 'bot'}">
+        <div>${esc(m.text)}</div>
+        ${m.links && m.links.length ? `
+          <div class="afiq-links">
+            ${m.links.map(l => `
+              <a href="${esc(l.href)}" class="afiq-prop-link" data-afiq-nav>
+                ${esc(l.title)}
+                <small>${esc(l.meta)}</small>
+              </a>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `).join('');
+    box.scrollTop = box.scrollHeight;
+
+    box.querySelectorAll('[data-afiq-nav]').forEach(a => {
+      a.addEventListener('click', () => {
+        if (window.innerWidth < 680) toggleAfiq(false);
+      });
+    });
+  }
+
+  function handleAfiqQuery(raw) {
+    const q = raw.trim();
+    if (!q) return;
+    afiqMessages.push({ from: 'user', text: q, links: [] });
+    const low = q.toLowerCase();
+
+    let replyText = '';
+    let links = [];
+
+    if (low.includes('pinjaman') || low.includes('loan') || low.includes('ansuran') || low.includes('dsr')) {
+      const sample = calcMonthlyLoan(500000, 10, 4.15, 35);
+      replyText = `Untuk pinjaman perumahan Malaysia (deposit 10%, kadar 4.15%, tempoh 35 tahun), rumah RM 500,000 memerlukan ansuran sekitar ${fmtRM(Math.round(sample.monthly))}/bln. Klik mana-mana hartanah di bawah untuk buka Kalkulator Pinjaman terbina:`;
+      links = state.listings.filter(p => p.mode === 'Jual').slice(0, 3).map(p => ({
+        href: '#rumah-' + p.id,
+        title: p.title,
+        meta: `${fmtPrice(p)} · ${p.state}`
+      }));
+    } else if (low.includes('banding') || low.includes('compare')) {
+      const cnt = state.compareIds.length;
+      replyText = cnt > 0
+        ? `Anda kini mempunyai ${cnt} hartanah dalam jadual perbandingan. Anda boleh banding sehingga 3 hartanah serentak untuk menyemak RM/kps dan ansuran bulanan.`
+        : 'Anda belum memilih hartanah untuk dibandingkan. Tandakan kotak "Banding" di Senarai atau buka terus halaman Banding:';
+      links = [{ href: '#banding', title: 'Buka Jadual Banding Rumah →', meta: `${cnt}/3 hartanah dipilih` }];
+    } else {
+      // Dynamic property search parser
+      let matched = state.listings.filter(p => p.status !== 'Terjual');
+      let applied = false;
+
+      if (low.includes('sewa') || low.includes('rent')) {
+        matched = matched.filter(p => p.mode === 'Sewa');
+        applied = true;
+      } else if (low.includes('jual') || low.includes('beli')) {
+        matched = matched.filter(p => p.mode === 'Jual');
+        applied = true;
+      }
+
+      // Parse budget e.g. "bawah RM400k", "under 700k", "500000", "3k"
+      const mK = low.match(/(?:bawah|under|<|kurang|maks|rm\s*)?\s*rm?\s*(\d+(?:\.\d+)?)\s*k\b/);
+      const mFull = low.match(/(?:bawah|under|<|kurang|maks)\s*(?:rm)?\s*(\d{4,7})/);
+      const explicitMode = low.includes('sewa') || low.includes('rent') || low.includes('jual') || low.includes('beli');
+      if (mK || mFull) {
+        const cap = mK ? Number(mK[1]) * 1000 : Number(mFull[1]);
+        if (!explicitMode) {
+          matched = matched.filter(p => (cap >= 50000 ? p.mode === 'Jual' : p.mode === 'Sewa'));
+        }
+        matched = matched.filter(p => p.price <= cap);
+        applied = true;
+      }
+
+      // Location check
+      const locAliases = [
+        { keys: ['kl', 'kuala lumpur', 'bangsar', 'mont kiara'], state: 'Kuala Lumpur' },
+        { keys: ['selangor', 'setia alam', 'kajang', 'shah alam'], state: 'Selangor' },
+        { keys: ['penang', 'pulau pinang', 'gelugor', 'tanjung tokong'], state: 'Pulau Pinang' },
+        { keys: ['johor', 'jb', 'austin', 'iskandar'], state: 'Johor' },
+        { keys: ['perak', 'ipoh', 'meru', 'kinta'], state: 'Perak' }
+      ];
+      for (const loc of locAliases) {
+        if (loc.keys.some(k => low.includes(k))) {
+          matched = matched.filter(p => p.state === loc.state || p.area.toLowerCase().includes(low));
+          applied = true;
+          break;
+        }
+      }
+
+      // Type check
+      const typeMap = [
+        { keys: ['teres'], val: 'Teres 2 Tingkat' },
+        { keys: ['kondo', 'condo'], val: 'Kondominium' },
+        { keys: ['pangsapuri', 'apartment', 'flat'], val: 'Pangsapuri' },
+        { keys: ['berkembar', 'semi-d', 'vila'], val: 'Rumah Berkembar' },
+        { keys: ['kedai', 'pejabat', 'komersial'], val: 'Kedai Pejabat' }
+      ];
+      for (const t of typeMap) {
+        if (t.keys.some(k => low.includes(k))) {
+          matched = matched.filter(p => p.type === t.val);
+          applied = true;
+          break;
+        }
+      }
+
+      if (!applied) {
+        matched = matched.filter(p =>
+          `${p.title} ${p.area} ${p.state} ${p.type}`.toLowerCase().includes(low)
+        );
+      }
+
+      if (matched.length > 0) {
+        replyText = `Saya temui ${matched.length} hartanah yang sepadan dengan carian "${q}". Klik untuk melihat butiran, pelan lantai dan jadual lawatan:`;
+        links = matched.slice(0, 4).map(p => ({
+          href: '#rumah-' + p.id,
+          title: p.title,
+          meta: `${fmtPrice(p)} · ${p.type} · ${p.state}`
+        }));
+      } else {
+        replyText = `Maaf, tiada unit aktif yang tepat untuk "${q}" buat masa ini. Anda boleh cuba carian lain seperti "bawah RM400k", "sewa KL", "Selangor" atau lihat semua senarai:`;
+        links = [{ href: '#senarai', title: 'Buka Semua Senarai Hartanah →', meta: `${state.listings.length} unit tersedia` }];
+      }
+    }
+
+    afiqMessages.push({ from: 'bot', text: replyText, links });
+    renderAfiqMessages();
+  }
+
+  function toggleAfiq(forceState) {
+    const panel = document.getElementById('afiq-panel');
+    const fab = document.getElementById('afiq-fab');
+    const willOpen = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+    panel.classList.toggle('open', willOpen);
+    fab.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) {
+      renderAfiqMessages();
+      document.getElementById('afiq-input').focus();
+    }
+  }
+
+  /* Global Initialization */
+  function init() {
+    setupDialogs();
+
+    // Top demo bar buttons
+    document.querySelectorAll('[data-switch-role]').forEach(btn => {
+      btn.addEventListener('click', () => switchDemoRole(btn.dataset.switchRole));
+    });
+    document.getElementById('btn-top-reset').addEventListener('click', confirmResetDemo);
+
+    // Mobile nav toggle
+    const mobBtn = document.getElementById('btn-mobile-menu');
+    const mobNav = document.getElementById('mobile-nav');
+    mobBtn.addEventListener('click', () => {
+      const open = mobNav.classList.toggle('open');
+      mobBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Afiq assistant bindings
+    document.getElementById('afiq-fab').addEventListener('click', () => toggleAfiq());
+    document.getElementById('afiq-close').addEventListener('click', () => toggleAfiq(false));
+    document.getElementById('afiq-quick').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-q]');
+      if (btn) handleAfiqQuery(btn.dataset.q);
+    });
+    document.getElementById('afiq-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('afiq-input');
+      handleAfiqQuery(inp.value);
+      inp.value = '';
+    });
+
+    // Hash routing
+    window.addEventListener('hashchange', () => {
+      mobNav.classList.remove('open');
+      mobBtn.setAttribute('aria-expanded', 'false');
+      detailTab = 'gambaran';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+
+    if (!location.hash) {
+      history.replaceState(null, '', '#utama');
+    }
+    renderAll();
+  }
+
+  init();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>penuh-hartanah.html</b> · satu fail (HTML + CSS + JS) · <b>165 KB</b> · <b>0</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Multi-halaman #hash</li><li>Pelan lantai SVG</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Carian &amp; tapis</li><li>Banding 3 rumah</li><li>Kalkulator pinjaman</li><li>Tempah lawatan</li><li>Portal ejen CRUD (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#d97706"></i>Sederhana</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">ada SVG/@property/banyak animasi serentak; dijeda bila luar skrin.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="w">backdrop-filter ⚠️</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">setTimeout</span><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>chart</td><td><code>SVG / canvas (tiada kelas khas)</code></td><td><code>SVG / canvas (tiada kelas khas)</code></td></tr><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/penuh-hartanah.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="penuh-hartanah">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

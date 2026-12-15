@@ -140,9 +140,12 @@
   const lang = () => { try { return localStorage.getItem('lang') || 'ms'; } catch (e) { return 'ms'; } };
   lb.textContent = lang() === 'en' ? 'BM' : 'EN';
   lb.setAttribute('aria-label', 'Tukar bahasa / Switch language');
-  lb.onclick = () => { try { localStorage.setItem('lang', lang() === 'en' ? 'ms' : 'en'); } catch (e) {} lb.textContent = lang() === 'en' ? 'BM' : 'EN'; window.I18N && I18N.apply(); };
+  /* kamus EN besar (~1 MB): dimuat hanya bila bahasa EN dipilih */
+  let i18nLoading = false;
+  const loadI18n = () => { if (window.I18N || i18nLoading) return; i18nLoading = true; const sc = document.createElement('script'); sc.src = 'js/i18n.js'; sc.defer = true; document.body.appendChild(sc); };
+  lb.onclick = () => { try { localStorage.setItem('lang', lang() === 'en' ? 'ms' : 'en'); } catch (e) {} lb.textContent = lang() === 'en' ? 'BM' : 'EN'; if (window.I18N) I18N.apply(); else if (lang() === 'en') loadI18n(); };
   const tl = nav.querySelector('.tools'); tl.insertBefore(lb, tl.querySelector('.mbtn'));
-  const sc = document.createElement('script'); sc.src = 'js/i18n.js'; sc.defer = true; document.body.appendChild(sc);
+  if (lang() === 'en') loadI18n();
 
   /* ===== Efek halus: bar skrol + muncul bila skrol ===== */
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;

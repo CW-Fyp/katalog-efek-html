@@ -1,7 +1,117 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 144,
+ "jumlah": 149,
  "templat": [
+  {
+   "fail": "penuh-kedai",
+   "nama": "Pasara.my — Laman E-Dagang Penuh + Admin",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, zamrud + krim",
+   "penerangan": "Website e-dagang penuh berbilang halaman dalam 1 fail: Utama, Katalog 12 produk, Butiran + varian + ulasan, Troli + baucer JIMAT10 + checkout, Jejak Pesanan, Wishlist, Log Masuk/Daftar, Portal Admin CRUD + carta SVG dan Chatbot Kak Sara (localStorage).",
+   "ciri": [
+    "Multi-halaman #hash",
+    "Troli + baucer + jejak",
+    "Portal Admin CRUD",
+    "Chatbot Kak Sara"
+   ],
+   "warna": [
+    "#f8f6f2",
+    "#0f766e",
+    "#ea580c",
+    "#1c1b1f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-kedai.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-kedai.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-kedai.jpg"
+  },
+  {
+   "fail": "penuh-restoran",
+   "nama": "SeleraNusa — Laman Restoran Penuh + KDS Dapur",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, terakota + emas",
+   "penerangan": "Website restoran penuh hidup: Utama, Menu 14 hidangan, Butiran (tahap pedas + tambahan), Pesan Meja/Bungkus, Tempah Meja (semak kapasiti slot), Jejak Dapur & Mata Ganjaran, serta Portal Pengurusan dengan Skrin Dapur KDS langsung & Urus Menu CRUD.",
+   "ciri": [
+    "Skrin Dapur KDS",
+    "Semak kapasiti meja",
+    "Pesan meja & bungkus",
+    "Mata ganjaran"
+   ],
+   "warna": [
+    "#fbf7f0",
+    "#9a3412",
+    "#ca8a04",
+    "#1c140e"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-restoran.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-restoran.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-restoran.jpg"
+  },
+  {
+   "fail": "penuh-klinik",
+   "nama": "MediSentosa — Portal Klinik Penuh + Pesakit + Doktor",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, teal perubatan",
+   "penerangan": "Portal klinik penuh berbilang halaman: Utama + papan giliran langsung, Direktori Servis, Profil 4 Doktor + ulasan, Tempah slot kosong sebenar, Portal Pesakit (preskripsi & resit PDF), Portal Doktor/Kaunter (panggil giliran + tulis ubat) & Bot Triage.",
+   "ciri": [
+    "Portal Pesakit & Doktor",
+    "Panggil giliran langsung",
+    "Preskripsi & resit PDF",
+    "Bot Triage"
+   ],
+   "warna": [
+    "#f3faf9",
+    "#0f766e",
+    "#f97316",
+    "#0f2e2b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-klinik.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-klinik.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-klinik.jpg"
+  },
+  {
+   "fail": "penuh-akademi",
+   "nama": "AkademiBina — Platform Kursus Penuh + Bilik Belajar",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, indigo EdTech",
+   "penerangan": "Platform kursus online penuh ala Udemy: Utama, Katalog 6 kursus, Silibus & ulasan, Bilik Belajar interaktif (nota, kod, kuiz automatik, Q&A, sijil PDF cetak), Dashboard Pelajar dan Portal Pengajar (tambah kursus/bab & jawab Q&A).",
+   "ciri": [
+    "Bilik Belajar + Kuiz",
+    "Sijil cetak PDF",
+    "Q&A Pelajar & Pengajar",
+    "Portal Pengajar CRUD"
+   ],
+   "warna": [
+    "#f6f7fb",
+    "#4338ca",
+    "#10b981",
+    "#0f172a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-akademi.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-akademi.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-akademi.jpg"
+  },
+  {
+   "fail": "penuh-hartanah",
+   "nama": "Kediaman.my — Portal Hartanah Penuh + Ejen",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, hijau + terakota",
+   "penerangan": "Portal hartanah penuh ala PropertyGuru: Carian pintar 10 hartanah, Halaman Butiran + Pelan Lantai SVG + Kalkulator Pinjaman + Tempah Lawatan, Banding 3 Rumah sebelah-menyebelah, Portal Pembeli, Portal Ejen CRUD + status lawatan & Penasihat Afiq.",
+   "ciri": [
+    "Banding 3 rumah",
+    "Kalkulator pinjaman",
+    "Tempah & sah lawatan",
+    "Portal Ejen CRUD"
+   ],
+   "warna": [
+    "#faf8f4",
+    "#14532d",
+    "#c2410c",
+    "#1c1917"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-hartanah.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-hartanah.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-hartanah.jpg"
+  },
   {
    "fail": "dashboard-cerah",
    "nama": "Nadi — Dashboard cerah",

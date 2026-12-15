@@ -217,3 +217,11 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Nama contoh "Izzat" diganti (bertembung dengan imbasan privasi). Imbasan privasi mesti bersih sebelum push.
 - Dibetulkan: kuiz upload-selamat (tag <script> dalam teks soalan memecahkan innerHTML; guna &lt;), limpahan mudah alih (php-laravel, dok-kontrak-freelance, struktur-projek, lms), `site.js` menu: halaman dengan butang atas sendiri tidak menyalakan kumpulan (`topHere`).
 - sw.js `katalog-v36`. Tertunggak: terjemahan EN (esok), ujian MySQL/Telegram sebenar untuk kit PHP.
+
+## v9.22 (15 Dis 2026) — Terjemahan EN penuh + 5 laman penuh
+- **i18n**: `js/i18n.js` kini ~12,200 entri (≈1 MB), kamus teks tepat BM→EN meliputi semua halaman belajar, butang "?", glosari, kamus ralat, panduan, mula, latihan dsb. 100% rentetan BM asal (8,793) diterjemah; baki rentetan tak diterjemah ialah nama teknikal/kod/jenama. Templat dalaman (`templates/*`) TIDAK diterjemah.
+- **Muat malas**: `js/site.js` hanya memuatkan `js/i18n.js` bila `localStorage.lang==='en'` atau bila butang EN ditekan kali pertama (`loadI18n()`); pengguna BM tidak memuat 1 MB. Butang BM semula memulihkan teks asal (i18n.apply).
+- **5 laman penuh "hidup"** (kategori baharu `penuh`, dari pakej v36 pengguna): `penuh-kedai` (e-dagang + admin + chatbot), `penuh-restoran` (menu, pesan, tempah meja, KDS dapur), `penuh-klinik` (giliran langsung, portal pesakit/doktor, triage), `penuh-akademi` (kursus, bilik belajar+kuiz, sijil, pengajar), `penuh-hartanah` (carian, banding, kalkulator, portal ejen). Semua satu fail, #hash multi-halaman, data localStorage. Didaftar di `templat.html` (C, T, PF, pilihan wizard), `tools/tpl_meta2.py`; `python3 tools/sync_catalog.py` → 149 templat / 26 SQL. Tampalan mobile: klinik (brand mengecil), hartanah (select Banding).
+- Betulkan limpahan mendatar `alat-crud-php.html` (grid `minmax(0,…)`) dan `belajar-upload-selamat.html` (teks keputusan panjang `overflow-wrap`).
+- sw `katalog-v37`. Ujian: en.py semua halaman (1366/390), suite regresi, penuh.py (semua laluan hash) + clk.py (klik semua butang, 0 ralat JS).
+- Isu tertunggak: rentetan dinamik baharu mesti ditambah ke `D` dalam i18n.js; laman penuh masih BM sahaja; thumbs penuh-* dari pakej.
