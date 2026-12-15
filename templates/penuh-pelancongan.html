@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "penuh-pelancongan" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-pelancongan.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JelajahNusa — Portal Pelancongan, Pakej Percutian &amp; Pembina Itinerari</title>
+<style>
+:root{
+  --brand:#0c4a6e;
+  --brand-d:#082f49;
+  --brand-s:#e0f2fe;
+  --acc:#ea580c;
+  --acc-s:#ffedd5;
+  --bg:#faf8f4;
+  --sf:#ffffff;
+  --ink:#1c1917;
+  --mu:#57534e;
+  --ln:#e7e2d8;
+  --ok:#15803d;
+  --oks:#dcfce7;
+  --wn:#b45309;
+  --wns:#fef3c7;
+  --bd:#dc2626;
+  --bds:#fee2e2;
+  --r:18px;
+  --sh:0 6px 24px rgba(12,74,110,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font:15px/1.6 "Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-width:0}
+a{color:var(--brand)}
+svg{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+
+/* Bar penukar peranan demo */
+.rolebar{background:#0b1f2e;color:#e0f2fe;font-size:12.5px;padding:7px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.rolebar .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rbtns button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:4px 11px;font:600 12px inherit;cursor:pointer}
+.rbtns button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.cur-sel{background:#12344d;color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:8px;padding:3px 8px;font:600 12px inherit;cursor:pointer}
+
+/* Navigasi utama */
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.navin{max-width:1200px;margin:0 auto;padding:0 18px;min-height:66px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--acc));color:#fff;font-size:19px}
+nav.links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+nav.links a{text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px;white-space:nowrap;transition:background .15s}
+nav.links a:hover{background:var(--brand-s)}
+nav.links a.on{background:var(--brand);color:#fff}
+.badge-n{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;margin-left:4px}
+.burger{display:none;margin-left:auto;border:1px solid var(--ln);background:#fff;border-radius:10px;width:42px;height:40px;font-size:20px;cursor:pointer}
+@media(max-width:920px){
+  .burger{display:grid;place-items:center}
+  nav.links{display:none;position:absolute;left:0;right:0;top:66px;background:#fff;flex-direction:column;align-items:stretch;padding:12px 18px 18px;border-bottom:1px solid var(--ln);box-shadow:0 16px 32px rgba(0,0,0,.1)}
+  nav.links.open{display:flex}
+  nav.links a{padding:11px 12px}
+}
+
+/* Butang & komponen asas */
+main{min-height:66vh;padding:24px 0 56px}
+h1{font-size:clamp(28px,4.8vw,46px);line-height:1.12;letter-spacing:-.03em}
+h2{font-size:clamp(21px,3vw,29px);letter-spacing:-.02em;margin-bottom:6px}
+h3{font-size:17px;letter-spacing:-.01em}
+.sub{color:var(--mu);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:10px 18px;font:700 14px inherit;background:var(--brand);color:#fff;cursor:pointer;text-decoration:none;min-height:42px;transition:transform .15s,background .15s}
+.btn:hover{background:var(--brand-d);transform:translateY(-1px)}
+.btn.acc{background:var(--acc)}.btn.acc:hover{background:#c2410c}
+.btn.o{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}.btn.o:hover{background:var(--brand-s)}
+.btn.g{background:#f3f0ea;color:var(--ink)}.btn.g:hover{background:#e7e2d8}
+.btn.d{background:var(--bd)}.btn.d:hover{background:#b91c1c}
+.btn.s{padding:6px 12px;min-height:34px;font-size:13px;border-radius:9px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--brand-s);color:var(--brand-d)}
+.pill.ok{background:var(--oks);color:var(--ok)}
+.pill.wn{background:var(--wns);color:var(--wn)}
+.pill.bd{background:var(--bds);color:var(--bd)}
+.pill.acc{background:var(--acc-s);color:#c2410c}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:20px;box-shadow:var(--sh);min-width:0}
+.card.ho{transition:transform .2s,box-shadow .2s}.card.ho:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(12,74,110,.14)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr))}
+.g2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g4{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.mt{margin-top:18px}.mb{margin-bottom:14px}.mu{color:var(--mu)}.sm{font-size:13px}
+
+/* Hero pelancongan */
+.hero{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#082f49 0%,#0c4a6e 55%,#155e75 100%);color:#fff;padding:clamp(26px,4.5vw,52px);display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;margin-bottom:26px}
+.hero p{color:#bae6fd;margin:12px 0 20px;max-width:560px;font-size:15.5px}
+.searchbox{background:#fff;color:var(--ink);border-radius:16px;padding:12px;display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:10px;align-items:end;box-shadow:0 16px 36px rgba(0,0,0,.22)}
+.searchbox label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--mu)}
+.searchbox input,.searchbox select{padding:9px 10px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;min-height:40px;width:100%}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.searchbox{grid-template-columns:1fr}}
+
+/* Peta Laluan SVG */
+.mapbox{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:14px}
+.pin-btn{cursor:pointer;transition:transform .2s}
+.pin-btn:hover circle{fill:#fb923c}
+
+/* Kad Pakej */
+.pkg-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pkg-art{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0c4a6e}
+.pkg-art .tag-top{position:absolute;left:12px;top:12px;background:rgba(8,47,73,.84);color:#fff;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.pkg-art .tag-rate{position:absolute;right:12px;top:12px;background:#fff;color:#1c1917;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800}
+.pkg-bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.price{font-size:21px;font-weight:800;color:var(--brand)}
+.price small{font-size:12px;font-weight:600;color:var(--mu)}
+
+/* Chips & Tabs */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{border:1.5px solid var(--ln);background:#fff;border-radius:999px;padding:7px 14px;font:700 13px inherit;cursor:pointer;min-height:36px}
+.chips button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* Borang & validasi selepas interaksi */
+label.f{display:block;font-weight:700;font-size:13.5px;margin-bottom:12px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;background:#fff;min-height:42px}
+label.f input:focus,label.f select:focus,label.f textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+:is(input,select,textarea):user-invalid{border-color:var(--bd);background:#fff5f5}
+:is(input,select,textarea):user-valid{border-color:#16a34a}
+.err-txt{display:none;color:var(--bd);font-size:12.5px;margin-top:4px;font-weight:600}
+:is(input,select,textarea):user-invalid + .err-txt{display:block}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 14px}
+
+/* Jadual responsif @container */
+.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:min(520px,78vh);container-type:inline-size;border:1px solid var(--ln);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+caption{text-align:left;padding:12px 14px;font-weight:800;font-size:14px;color:var(--ink);background:#faf8f3;border-bottom:1px solid var(--ln)}
+thead{position:sticky;inset-block-start:0;z-index:1}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:middle}
+thead th{background:#f5f2eb;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);white-space:nowrap}
+tbody th{position:sticky;inset-inline-start:0;background:#fff;font-weight:700}
+@container (width < 600px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{margin:10px;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+  tbody th{position:static;background:#f5f2eb;border-bottom:1px solid var(--ln)}
+  td{display:flex;justify-content:space-between;gap:12px;text-align:right;border-bottom:1px solid #f0ece4}
+  td::before{content:attr(data-label) ": ";font-weight:700;color:var(--mu);text-align:left}
+}
+
+/* Itinerari hari */
+.day-col{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px}
+.day-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;margin-top:8px;background:#fcfbf8}
+
+/* Carta SVG & KPI */
+.kpi{text-align:left;display:flex;flex-direction:column;gap:4px}
+.kpi b{font-size:28px;color:var(--brand);letter-spacing:-.02em}
+.kpi span{font-size:13px;color:var(--mu);font-weight:600}
+
+/* Dialog asli patuh modern-web-guidance */
+dialog{margin:auto;border:0;border-radius:20px;padding:22px;width:min(620px,94vw);max-height:90vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.35);background:#fff;color:var(--ink)}
+dialog[open]{display:block}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(8,47,73,.62);overflow:hidden;overscroll-behavior:contain}
+
+/* Chatbot Hana */
+.chat-fab{position:fixed;right:18px;bottom:18px;z-index:40;border:0;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--acc));color:#fff;padding:12px 18px;font:700 14px inherit;box-shadow:0 12px 30px rgba(12,74,110,.32);cursor:pointer;display:flex;align-items:center;gap:8px}
+.chat-box{position:fixed;right:18px;bottom:76px;z-index:41;width:min(360px,calc(100vw - 24px));background:#fff;border:1px solid var(--ln);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);overflow:hidden;display:none;flex-direction:column}
+.chat-box.open{display:flex}
+.chat-hd{background:var(--brand);color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
+.chat-log{padding:12px;height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#faf8f4}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.45}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--ln)}
+.msg.me{align-self:flex-end;background:var(--brand);color:#fff}
+.chat-in{display:flex;gap:6px;padding:10px;border-top:1px solid var(--ln);background:#fff}
+.chat-in input{flex:1;padding:8px 11px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;min-width:0}
+
+/* Toast & Footer */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#082f49;color:#fff;padding:11px 18px;border-radius:12px;z-index:99;font-weight:700;font-size:13.5px;box-shadow:0 12px 28px rgba(0,0,0,.25);max-width:92vw}
+footer.ft{background:#0b1f2e;color:#cbd5e1;padding:30px 0;font-size:13.5px;margin-top:24px}
+footer.ft a{color:#fdba74}
+@media print{
+  .rolebar,header.top,.chat-fab,.chat-box,footer.ft,.np{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border-color:#ccc}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript>Templat laman penuh JelajahNusa memerlukan JavaScript.</noscript>
+<div id="app"></div>
+<script>
+(()=>{
+'use strict';
+const DB_KEY='jelajahnusa-full-v1', SESS_KEY='jelajahnusa-sess-v1';
+const CURR={MYR:{sym:'RM',rate:1},SGD:{sym:'S$',rate:0.30},USD:{sym:'US$',rate:0.22},JPY:{sym:'¥',rate:34}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>'JN'+Math.random().toString(36).slice(2,7).toUpperCase();
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+
+/* Ilustrasi pemandangan SVG 100% luar talian mengikut tema destinasi */
+function sceneSVG(theme,label){
+  const P={
+    pulau:['#0284c7','#38bdf8','#fb923c','#0369a1','#fde68a'],
+    gunung:['#1e3a5f','#0d9488','#f59e0b','#134e4a','#fef3c7'],
+    bandar:['#312e81','#7c3aed','#f43f5e','#1e1b4b','#fde047'],
+    budaya:['#7c2d12','#ea580c','#facc15','#431407','#fef08a'],
+    salji:['#0f172a','#3b82f6','#93c5fd','#1e293b','#f8fafc']
+  }[theme]||['#0c4a6e','#0284c7','#fb923c','#082f49','#fef08a'];
+  return `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(label)}">
+    <defs><linearGradient id="g-${theme}-${label.length}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${P[0]}"/><stop offset="100%" stop-color="${P[1]}"/></linearGradient></defs>
+    <rect width="480" height="300" fill="url(#g-${theme}-${label.length})"/>
+    <circle cx="380" cy="72" r="34" fill="${P[4]}" opacity=".9"/>
+    <path d="M0 210 Q110 135 230 195 T480 175 L480 300 L0 300 Z" fill="${P[3]}" opacity=".72"/>
+    <path d="M0 245 Q140 190 280 235 T480 220 L480 300 L0 300 Z" fill="${P[2]}" opacity=".55"/>
+    <path d="M0 265 Q120 245 240 268 T480 258 L480 300 L0 300 Z" fill="#fff" opacity=".18"/>
+    <g fill="#fff" opacity=".25"><circle cx="84" cy="56" r="14"/><circle cx="102" cy="54" r="18"/><circle cx="122" cy="58" r="12"/></g>
+  </svg>`;
+}
+
+/* Corak QR SVG deterministik untuk e-baucar */
+function qrSVG(code){
+  let h=2166136261;
+  for(let i=0;i<code.length;i++){h^=code.charCodeAt(i);h=Math.imul(h,16777619)}
+  let cells='';
+  for(let r=0;r<11;r++){
+    for(let c=0;c<11;c++){
+      const corner=(r<3&&c<3)||(r<3&&c>7)||(r>7&&c<3);
+      h=(Math.imul(h,1664525)+1013904223)>>>0;
+      if(corner||((h>>>28)&1))cells+=`<rect x="${c*10+5}" y="${r*10+5}" width="9" height="9" rx="1.5" fill="#082f49"/>`;
+    }
+  }
+  return `<svg viewBox="0 0 120 120" width="108" height="108" role="img" aria-label="Kod QR ${esc(code)}"><rect width="120" height="120" rx="10" fill="#fff" stroke="#e7e2d8"/>${cells}</svg>`;
+}
+
+function seed(){
+  return {
+    cur:'MYR',
+    users:[
+      {id:'u1',nama:'Aina Safiya',email:'aina@contoh.my',pass:'demo123',role:'user',tel:'012-441 8820'},
+      {id:'u2',nama:'Pengurus Agensi',email:'admin@contoh.my',pass:'admin123',role:'admin',tel:'013-900 1122'}
+    ],
+    pakej:[
+      {id:'p1',nama:'Langkawi Sky & Island Hopping 3H2M',lokasi:'Langkawi, Kedah',kat:'Pulau',hari:3,harga:680,tema:'pulau',rating:4.9,kuota:18,ringkas:'Penginapan tepi Pantai Cenang, kabel kereta SkyCab, Tasik Dayang Bunting dan makan malam BBQ.',termasuk:['Hotel 4 bintang (2 malam)','Bot Island Hopping','Tiket SkyCab & SkyBridge','Sarapan harian'],jadual:['Tiba, daftar masuk Cenang & matahari terbenam','Island Hopping + snorkeling Pulau Beras Basah','SkyCab, beli-belah bebas cukai & pulang']},
+      {id:'p2',nama:'Kundasang & Pulau Sapi Sabah 4H3M',lokasi:'Kota Kinabalu, Sabah',kat:'Alam',hari:4,harga:1190,tema:'gunung',rating:4.8,kuota:14,ringkas:'Suasana sejuk Desa Dairy Farm, jambatan gantung Tamparuli, kolam air panas Poring dan pulau jernih.',termasuk:['Penginapan Kundasang & KK','Van persendirian + pemandu','Tiket masuk Desa Farm & Poring','Bot Pulau Manukan & Sapi'],jadual:['Tiba KK, Rumah Terbalik & naik ke Kundasang','Desa Dairy Farm, Sosodikon Hill & Poring','Turun KK, Pasar Filipina & makanan laut','Pulau Sapi snorkeling & pulang']},
+      {id:'p3',nama:'Pulau Perhentian Snorkeling Escape 3H2M',lokasi:'Besut, Terengganu',kat:'Pulau',hari:3,harga:590,tema:'pulau',rating:4.9,kuota:20,ringkas:'Air biru kristal, 5 lokasi snorkeling bersama penyu & terumbu karang, chalet tepi pantai.',termasuk:['Bot laju pergi-balik Jeti Kuala Besut','Chalet berhawa dingin','Set snorkeling & jaket keselamatan','Makan malam BBQ pantai'],jadual:['Bot ke pulau, daftar masuk & santai pantai','Snorkeling Turtle Point, Shark Point & Kincir Angin','Kayak pagi & bertolak pulang']},
+      {id:'p4',nama:'Cameron Highlands Teh & Strawberi 2H1M',lokasi:'Pahang',kat:'Keluarga',hari:2,harga:340,tema:'gunung',rating:4.7,kuota:25,ringkas:'Percutian santai hujung minggu ke Ladang Teh BOH, Mossy Forest, Taman Flora dan pasar malam.',termasuk:['Resort butik Tanah Rata','Lawatan Mossy Forest 4x4','Hi-tea ladang teh','Baucar petik strawberi'],jadual:['Ladang Teh BOH, Taman Rama-rama & Pasar Malam','Mossy Forest pagi, Taman Flora & pulang']},
+      {id:'p5',nama:'Tokyo & Gunung Fuji Muslim-Friendly 5H4M',lokasi:'Jepun',kat:'Antarabangsa',hari:5,harga:4690,tema:'bandar',rating:4.9,kuota:12,ringkas:'Terokai Shibuya, Asakusa, Tasik Kawaguchiko berlatar Gunung Fuji dan sajian halal terjamin.',termasuk:['Hotel pusat Tokyo (4 malam)','Pas pengangkutan tren & bas Fuji','Makanan halal terpilih','Ketua rombongan BM'],jadual:['Tiba Narita, daftar masuk & Asakusa Sensoji','Lawatan sehari Gunung Fuji & Oshino Hakkai','Shibuya, Harajuku & Masjid Tokyo Camii','Membeli-belah Ginza / Akihabara','Santai pagi & penerbangan pulang']},
+      {id:'p6',nama:'Istanbul & Cappadocia Belon Udara 7H5M',lokasi:'Turki',kat:'Antarabangsa',hari:7,harga:5890,tema:'budaya',rating:4.8,kuota:10,ringkas:'Pelayaran Bosphorus, Masjid Biru, hotel gua Cappadocia dan pemandangan belon udara panas.',termasuk:['Hotel 4–5 bintang + Hotel Gua','Sarapan & makan malam halal','Tiket pelayaran Bosphorus','Pemandu pelancong berlesen'],jadual:['Penerbangan ke Istanbul','Hagia Sophia, Masjid Biru & Grand Bazaar','Pelayaran Bosphorus & ke Cappadocia','Belon udara panas & Lembah Goreme','Pamukkale & kolam travertine','Bursa kota sutera','Pulang ke KLIA']},
+      {id:'p7',nama:'Bali Ubud & Nusa Penida Retreat 4H3M',lokasi:'Indonesia',kat:'Pulau',hari:4,harga:1480,tema:'pulau',rating:4.8,kuota:16,ringkas:'Sawah bertingkat Tegalalang, ayunan hutan Ubud, Pantai Kelingking Nusa Penida dan spa tradisional.',termasuk:['Vila kolam peribadi Ubud','Bot laju Nusa Penida','Pemandu peribadi ber-AC','Makan malam Jimbaran'],jadual:['Tiba Denpasar, pantai Jimbaran','Ubud: Tegalalang, air terjun & kopi Luwak','Lawatan sehari Nusa Penida','Spa santai, cenderamata & pulang']},
+      {id:'p8',nama:'Seoul & Pulau Nami Musim Luruh 5H4M',lokasi:'Korea Selatan',kat:'Antarabangsa',hari:5,harga:3950,tema:'salji',rating:4.9,kuota:15,ringkas:'Istana Gyeongbokgung berbusana Hanbok, Pulau Nami romantik, Myeongdong & makanan halal Itaewon.',termasuk:['Hotel Myeongdong (4 malam)','Sewa Hanbok & tiket istana','Feri Pulau Nami','Makan tengah hari halal'],jadual:['Tiba Incheon & jalan malam Myeongdong','Istana Gyeongbokgung, Bukchon & Itaewon','Pulau Nami & Petite France','Menara N Seoul & beli-belah Dongdaemun','Sarapan & pulang']}
+    ],
+    aktiviti:[
+      {id:'a1',nama:'Snorkeling Terumbu Karang & Penyu',kos:95,masa:'3 jam',kat:'Pulau'},
+      {id:'a2',nama:'Kereta Kabel SkyCab & SkyBridge',kos:85,masa:'2 jam',kat:'Pemandangan'},
+      {id:'a3',nama:'Makan Malam BBQ Tepi Pantai',kos:75,masa:'2 jam',kat:'Makanan'},
+      {id:'a4',nama:'Lawatan 4x4 Mossy Forest',kos:120,masa:'3 jam',kat:'Alam'},
+      {id:'a5',nama:'Pelayaran Matahari Terbenam',kos:160,masa:'2.5 jam',kat:'Pulau'},
+      {id:'a6',nama:'Pasar Malam & Makanan Tempatan',kos:45,masa:'2 jam',kat:'Makanan'},
+      {id:'a7',nama:'Muzium & Bandar Warisan',kos:35,masa:'2 jam',kat:'Budaya'},
+      {id:'a8',nama:'Spa Urutan Tradisional 90 minit',kos:140,masa:'1.5 jam',kat:'Santai'}
+    ],
+    itinerari:{1:['a2','a6'],2:['a1','a3'],3:['a5']},
+    tempahan:[
+      {id:'JN-2601',pakejId:'p1',pakejNama:'Langkawi Sky & Island Hopping 3H2M',email:'aina@contoh.my',nama:'Aina Safiya',tarikh:addDays(14),dewasa:2,kanak:1,bilik:'Deluxe Pemandangan Laut',insurans:true,promo:'CUTI15',jumlah:1649,status:'Disahkan',dicipta:addDays(-3)},
+      {id:'JN-2602',pakejId:'p2',pakejNama:'Kundasang & Pulau Sapi Sabah 4H3M',email:'hafiz@contoh.my',nama:'Hafiz Rahman',tarikh:addDays(22),dewasa:4,kanak:0,bilik:'Standard Berkembar',insurans:true,promo:'',jumlah:4920,status:'Menunggu',dicipta:addDays(-1)},
+      {id:'JN-2603',pakejId:'p5',pakejNama:'Tokyo & Gunung Fuji Muslim-Friendly 5H4M',email:'farah@contoh.my',nama:'Farah Nabila',tarikh:addDays(35),dewasa:2,kanak:0,bilik:'Deluxe Pemandangan Laut',insurans:true,promo:'',jumlah:9860,status:'Disahkan',dicipta:addDays(-5)}
+    ],
+    ulasan:[
+      {id:'r1',pakejId:'p1',nama:'Aina S.',bintang:5,teks:'Pemandu pelancong sangat mesra, hotel bersih betul-betul depan pantai!',tarikh:addDays(-8)},
+      {id:'r2',pakejId:'p2',nama:'Daniel W.',bintang:5,teks:'Pemandangan Gunung Kinabalu dari bilik memang tak dapat dilupakan.',tarikh:addDays(-12)},
+      {id:'r3',pakejId:'p5',nama:'Nurul H.',bintang:5,teks:'Semua restoran halal yang dipilih sedap dan mudah untuk solat.',tarikh:addDays(-15)}
+    ]
+  };
+}
+
+let db;
+try{db=JSON.parse(localStorage.getItem(DB_KEY))}catch{db=null}
+if(!db||!db.pakej){db=seed();save()}
+function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(db))}catch{}}
+function me(){const id=localStorage.getItem(SESS_KEY);return id?db.users.find(u=>u.id===id)||null:null}
+function setSess(id){try{if(id)localStorage.setItem(SESS_KEY,id);else localStorage.removeItem(SESS_KEY)}catch{}}
+function money(myr){
+  const c=CURR[db.cur]||CURR.MYR;
+  const val=Number(myr||0)*c.rate;
+  return c.sym+' '+val.toLocaleString('en-MY',{minimumFractionDigits:db.cur==='JPY'?0:2,maximumFractionDigits:db.cur==='JPY'?0:2});
+}
+
+let state={q:'',kat:'Semua',maxHarga:7000,adminTab:'tempahan',navOpen:false,chatOpen:false,msgs:[{who:'bot',txt:'Hai! Saya Hana, penasihat percutian JelajahNusa. Beritahu bajet (cth: bawah RM1000) atau destinasi (Pulau, Sabah, Jepun) untuk saya cadangkan pakej terbaik!'}]};
+
+function toast(msg){
+  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),2700);
+}
+
+/* Modal dialog patuh modern-web-guidance */
+function openModal(title,bodyHtml,onSubmit,okLabel){
+  const d=document.createElement('dialog');
+  d.setAttribute('closedby','any');
+  d.setAttribute('aria-labelledby','dlg-title');
+  d.innerHTML=`<div class="row sp mb"><h1 id="dlg-title" style="font-size:21px;margin:0">${esc(title)}</h1><form method="dialog"><button class="btn s g" value="cancel" type="submit" aria-label="Tutup">✕</button></form></div><div id="dlg-bd">${bodyHtml}</div>`;
+  document.body.appendChild(d);
+  if(!('closedBy' in HTMLDialogElement.prototype)){
+    const out=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
+    let down=false;
+    d.addEventListener('pointerdown',e=>{down=out(e)});
+    d.addEventListener('pointerup',e=>{if(down&&out(e))d.close()});
+  }
+  d.addEventListener('close',()=>{d.returnValue='';d.remove()});
+  if(onSubmit){
+    const fm=d.querySelector('form[data-modal-form]');
+    if(fm)fm.addEventListener('submit',e=>{e.preventDefault();if(onSubmit(Object.fromEntries(new FormData(fm)),d)!==false)d.close()});
+  }
+  d.showModal();
+  return d;
+}
+
+function getRoute(){
+  const h=(location.hash||'#utama').replace(/^#\/?/,'');
+  if(h.startsWith('pakej-'))return{page:'detail',id:h.slice(6)};
+  return{page:h||'utama',id:''};
+}
+
+function badgeStatus(st){
+  const cls={Disahkan:'ok',Menunggu:'wn',Selesai:'',Dibatalkan:'bd'}[st]||'';
+  return `<span class="pill ${cls}">${esc(st)}</span>`;
+}
+
+function render(){
+  const rt=getRoute(), u=me();
+  const app=document.getElementById('app');
+  const myCount=u?db.tempahan.filter(t=>t.email===u.email).length:0;
+  const itCount=Object.values(db.itinerari).reduce((s,a)=>s+a.length,0);
+
+  let body='';
+  if(rt.page==='utama')body=viewHome();
+  else if(rt.page==='pakej')body=viewPackages();
+  else if(rt.page==='detail')body=viewDetail(rt.id);
+  else if(rt.page==='itinerari')body=viewItinerary();
+  else if(rt.page==='tempahan')body=viewBookings(u);
+  else if(rt.page==='masuk')body=viewAuth(u);
+  else if(rt.page==='admin')body=viewAdmin(u);
+  else body=viewHome();
+
+  app.innerHTML=`
+  <div class="rolebar">
+    <div class="in">
+      <span>✈️ <b>Mod Demo Hidup</b> · Tukar peranan serta-merta &amp; lihat data kekal dalam pelayar</span>
+      <div class="rbtns">
+        <button type="button" data-role="guest" class="${!u?'on':''}">Awam</button>
+        <button type="button" data-role="user" class="${u&&u.role==='user'?'on':''}">Pelancong (Aina)</button>
+        <button type="button" data-role="admin" class="${u&&u.role==='admin'?'on':''}">Admin Agensi</button>
+        <select class="cur-sel" id="curSel" aria-label="Pilih mata wang">
+          ${Object.keys(CURR).map(k=>`<option value="${k}"${db.cur===k?' selected':''}>${k}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+  </div>
+  <header class="top">
+    <div class="navin">
+      <a class="logo" href="#utama"><b>✈</b><span>JelajahNusa</span></a>
+      <button type="button" class="burger" id="burgerBtn" aria-label="Buka menu">☰</button>
+      <nav class="links${state.navOpen?' open':''}">
+        <a href="#utama" class="${rt.page==='utama'?'on':''}">Utama</a>
+        <a href="#pakej" class="${rt.page==='pakej'||rt.page==='detail'?'on':''}">Pakej (${db.pakej.length})</a>
+        <a href="#itinerari" class="${rt.page==='itinerari'?'on':''}">Pembina Itinerari<span class="badge-n">${itCount}</span></a>
+        <a href="#tempahan" class="${rt.page==='tempahan'?'on':''}">Tempahan Saya${myCount?`<span class="badge-n">${myCount}</span>`:''}</a>
+        ${u&&u.role==='admin'?`<a href="#admin" class="${rt.page==='admin'?'on':''}">Portal Admin</a>`:''}
+        <a href="#masuk" class="${rt.page==='masuk'?'on':''}">${u?esc(u.nama.split(' ')[0]):'Log Masuk'}</a>
+      </nav>
+    </div>
+  </header>
+  <main><div class="wrap">${body}</div></main>
+  <footer class="ft">
+    <div class="wrap row sp">
+      <div><b style="color:#fff">JelajahNusa Travel Sdn. Bhd.</b> (Jenama rekaan untuk templat)<br>No. Lesen KPK/LN 0000 · Data demo disimpan dalam pelayar anda (localStorage).</div>
+      <div class="row">
+        <a href="#pakej">Pakej</a> · <a href="#itinerari">Itinerari</a> · <a href="#admin">Portal Admin</a> · <button type="button" class="btn s g" id="resetDemo">Set Semula Demo</button>
+      </div>
+    </div>
+  </footer>
+  <button type="button" class="chat-fab" id="chatFab">💬 Tanya Hana</button>
+  <aside class="chat-box${state.chatOpen?' open':''}" aria-label="Penasihat Pelancongan Hana">
+    <div class="chat-hd"><b>✈️ Penasihat Hana</b><button type="button" class="btn s g" id="chatClose" aria-label="Tutup sembang">✕</button></div>
+    <div class="chat-log" id="chatLog">${state.msgs.map(m=>`<div class="msg ${m.who}">${esc(m.txt)}</div>`).join('')}</div>
+    <form class="chat-in" id="chatForm">
+      <input name="q" placeholder="Tanya: pulau bawah 1000, Sabah, promo…" autocomplete="off" required>
+      <button class="btn s acc" type="submit">Hantar</button>
+    </form>
+  </aside>`;
+  bindEvents(rt);
+}
+
+function viewHome(){
+  const featured=db.pakej.slice(0,4);
+  const totRev=db.tempahan.reduce((s,t)=>s+Number(t.jumlah||0),0);
+  return `
+  <section class="hero">
+    <div>
+      <span class="pill acc" style="background:rgba(234,88,12,.25);color:#fed7aa">Promo Cuti Sekolah · Guna kod CUTI15 (Diskaun 15%)</span>
+      <h1 style="margin-top:12px">Rancang percutian impian, tempah &amp; susun itinerari terus di sini</h1>
+      <p>Terokai destinasi Malaysia hingga antarabangsa mesra Muslim. Tukar mata wang langsung, bina jadual harian sendiri dan terima e-baucar berkod QR serta-merta.</p>
+      <form class="searchbox" id="heroSearch">
+        <label>Destinasi / kata kunci<input name="q" placeholder="Langkawi, Sabah, Tokyo…" value="${esc(state.q)}"></label>
+        <label>Kategori<select name="kat">${['Semua','Pulau','Alam','Keluarga','Antarabangsa'].map(k=>`<option${state.kat===k?' selected':''}>${k}</option>`).join('')}</select></label>
+        <label>Bajet Maks (MYR)<select name="max"><option value="7000">Semua bajet</option><option value="700">Bawah RM700</option><option value="1500">Bawah RM1,500</option><option value="5000">Bawah RM5,000</option></select></label>
+        <button class="btn acc" type="submit">Cari Pakej</button>
+      </form>
+    </div>
+    <div class="mapbox">
+      <div class="row sp mb"><b style="font-size:13.5px">🗺️ Peta Destinasi Interaktif (Klik pin)</b><span class="sm" style="color:#bae6fd">${db.pakej.length} pakej aktif</span></div>
+      <svg viewBox="0 0 420 230" role="img" aria-label="Peta destinasi pelancongan">
+        <rect width="420" height="230" rx="14" fill="#082f49"/>
+        <path d="M40 165 Q120 120 205 145 T370 70" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M105 168 Q170 185 265 162" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="4 4"/>
+        ${[
+          {x:68,y:148,id:'p1',l:'Langkawi'},
+          {x:126,y:152,id:'p3',l:'Perhentian'},
+          {x:108,y:186,id:'p4',l:'Cameron'},
+          {x:220,y:152,id:'p2',l:'Sabah'},
+          {x:255,y:198,id:'p7',l:'Bali'},
+          {x:322,y:92,id:'p8',l:'Seoul'},
+          {x:368,y:72,id:'p5',l:'Tokyo'},
+          {x:44,y:62,id:'p6',l:'Istanbul'}
+        ].map(p=>`<g class="pin-btn" data-goto="pakej-${p.id}" tabindex="0" role="button" aria-label="Buka pakej ${p.l}">
+          <circle cx="${p.x}" cy="${p.y}" r="8" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+          <text x="${p.x}" y="${p.y-12}" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="700">${p.l}</text>
+        </g>`).join('')}
+      </svg>
+    </div>
+  </section>
+
+  <div class="g4 mb">
+    <div class="card kpi"><b>${db.pakej.length}</b><span>Pakej Aktif Tersedia</span></div>
+    <div class="card kpi"><b>${db.tempahan.length}</b><span>Tempahan Direkod</span></div>
+    <div class="card kpi"><b>4.9 ★</b><span>Purata Penilaian Pelancong</span></div>
+    <div class="card kpi"><b>${money(totRev)}</b><span>Jumlah Nilai Tempahan</span></div>
+  </div>
+
+  <div class="row sp mb">
+    <div><h2>Pakej Pilihan Popular</h2><p class="sub" style="margin:0">Klik mana-mana pakej untuk kira harga penuh, pilih tarikh dan tempah terus.</p></div>
+    <a class="btn o" href="#pakej">Lihat Semua ${db.pakej.length} Pakej →</a>
+  </div>
+  <div class="grid">${featured.map(pkgCard).join('')}</div>
+
+  <section class="card mt" style="background:linear-gradient(135deg,#fff7ed,#e0f2fe);border-color:#bae6fd">
+    <div class="row sp">
+      <div>
+        <span class="pill acc">Alat Percuma</span>
+        <h2 style="margin-top:6px">Bina Itinerari Harian &amp; Kira Bajet Sendiri</h2>
+        <p class="mu">Susun aktiviti Hari 1 hingga Hari 3, lihat anggaran kos serta-merta dan cetak jadual perjalanan PDF untuk kumpulan anda.</p>
+      </div>
+      <a class="btn acc" href="#itinerari">Buka Pembina Itinerari →</a>
+    </div>
+  </section>`;
+}
+
+function pkgCard(p){
+  return `<article class="card ho pkg-card">
+    <div class="pkg-art">
+      ${sceneSVG(p.tema,p.nama)}
+      <span class="tag-top">${esc(p.kat)} · ${p.hari}H${p.hari-1}M</span>
+      <span class="tag-rate">★ ${p.rating}</span>
+    </div>
+    <div class="pkg-bd">
+      <span class="sm mu">📍 ${esc(p.lokasi)}</span>
+      <h3>${esc(p.nama)}</h3>
+      <p class="sm mu">${esc(p.ringkas)}</p>
+      <div class="row sp mt" style="margin-top:auto;padding-top:8px">
+        <div class="price">${money(p.harga)} <small>/ dewasa</small></div>
+        <a class="btn s" href="#pakej-${p.id}">Lihat &amp; Tempah</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function viewPackages(){
+  const q=state.q.trim().toLowerCase();
+  const list=db.pakej.filter(p=>{
+    if(state.kat!=='Semua'&&p.kat!==state.kat)return false;
+    if(p.harga>state.maxHarga)return false;
+    if(q&&!(p.nama+' '+p.lokasi+' '+p.ringkas+' '+p.kat).toLowerCase().includes(q))return false;
+    return true;
+  });
+  return `
+  <div class="row sp mb">
+    <div><h2>Semua Pakej Percutian</h2><p class="sub" style="margin:0">Harga dipaparkan dalam <b>${db.cur}</b> (tukar di bar atas).</p></div>
+    <input type="search" id="pkgSearch" placeholder="Cari destinasi…" value="${esc(state.q)}" style="padding:9px 13px;border:1.5px solid var(--ln);border-radius:11px;min-width:220px;font:inherit">
+  </div>
+  <div class="chips" id="katChips">
+    ${['Semua','Pulau','Alam','Keluarga','Antarabangsa'].map(k=>`<button type="button" data-kat="${k}" class="${state.kat===k?'on':''}">${k}</button>`).join('')}
+  </div>
+  <div class="row mb">
+    <label class="sm mu" style="display:flex;align-items:center;gap:10px">Bajet maks: <b style="color:var(--ink)">${money(state.maxHarga)}</b>
+      <input type="range" id="maxRange" min="300" max="7000" step="100" value="${state.maxHarga}">
+    </label>
+    <span class="pill">${list.length} daripada ${db.pakej.length} pakej</span>
+  </div>
+  <div class="grid">${list.length?list.map(pkgCard).join(''):'<div class="card">Tiada pakej padan dengan tapisan anda. Cuba naikkan bajet atau pilih Semua.</div>'}</div>`;
+}
+
+function viewDetail(id){
+  const p=db.pakej.find(x=>x.id===id)||db.pakej[0];
+  const u=me();
+  const revs=db.ulasan.filter(r=>r.pakejId===p.id);
+  return `
+  <p class="mb"><a href="#pakej">← Kembali ke semua pakej</a></p>
+  <div class="g2">
+    <div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="pkg-art" style="aspect-ratio:16/9">${sceneSVG(p.tema,p.nama)}<span class="tag-top">${esc(p.kat)} · ${p.hari}H${p.hari-1}M</span><span class="tag-rate">★ ${p.rating} · Baki ${p.kuota} tempat</span></div>
+        <div style="padding:20px">
+          <span class="sm mu">📍 ${esc(p.lokasi)}</span>
+          <h1 style="font-size:clamp(22px,3vw,30px);margin:4px 0 8px">${esc(p.nama)}</h1>
+          <p class="mu">${esc(p.ringkas)}</p>
+          <h3 class="mt mb">Apa yang Termasuk</h3>
+          <div class="row">${p.termasuk.map(t=>`<span class="pill ok">✓ ${esc(t)}</span>`).join('')}</div>
+          <h3 class="mt mb">Aturcara Ringkas</h3>
+          <ol style="padding-left:20px;display:grid;gap:6px;color:var(--mu)">${p.jadual.map((j,i)=>`<li><b style="color:var(--ink)">Hari ${i+1}:</b> ${esc(j)}</li>`).join('')}</ol>
+        </div>
+      </div>
+
+      <div class="card mt">
+        <h3>Ulasan Pelancong (${revs.length})</h3>
+        <div style="display:grid;gap:10px;margin:12px 0">
+          ${revs.map(r=>`<div style="padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:#fcfbf8"><div class="row sp"><b>${esc(r.nama)}</b><span style="color:#d97706">${'★'.repeat(r.bintang)}</span></div><p class="sm mu" style="margin-top:4px">${esc(r.teks)}</p></div>`).join('')||'<p class="sm mu">Jadilah yang pertama menulis ulasan.</p>'}
+        </div>
+        <form id="revForm" data-pid="${p.id}">
+          <div class="fg">
+            <label class="f">Nama anda<input name="nama" required value="${u?esc(u.nama):''}" placeholder="Nama panggilan"></label>
+            <label class="f">Penilaian<select name="bintang"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option></select></label>
+          </div>
+          <label class="f">Ulasan<textarea name="teks" rows="2" required placeholder="Kongsikan pengalaman anda…"></textarea></label>
+          <button class="btn s o" type="submit">Hantar Ulasan</button>
+        </form>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="position:sticky;top:82px">
+        <div class="row sp mb">
+          <div><span class="sm mu">Bermula daripada</span><div class="price">${money(p.harga)} <small>/ dewasa</small></div></div>
+          <span class="pill acc">Kod: CUTI15 (-15%)</span>
+        </div>
+        <form id="bookForm" data-pid="${p.id}">
+          <div class="fg">
+            <label class="f">Nama Penuh<input name="nama" required value="${u?esc(u.nama):''}" placeholder="Aina Safiya"><span class="err-txt">Sila isi nama penuh anda.</span></label>
+            <label class="f">E-mel<input name="email" type="email" required value="${u?esc(u.email):''}" placeholder="anda@contoh.my"><span class="err-txt">Masukkan format e-mel yang sah.</span></label>
+          </div>
+          <div class="fg">
+            <label class="f">Tarikh Bertolak<input name="tarikh" type="date" required min="${today()}" value="${addDays(10)}"></label>
+            <label class="f">Jenis Bilik<select name="bilik" id="bkBilik"><option value="0">Standard Berkembar (+RM0)</option><option value="180">Deluxe Pemandangan Laut (+RM180)</option><option value="350">Suite Keluarga (+RM350)</option></select></label>
+          </div>
+          <div class="fg">
+            <label class="f">Dewasa<input name="dewasa" id="bkDewasa" type="number" min="1" max="12" value="2" required></label>
+            <label class="f">Kanak-kanak (65%)<input name="kanak" id="bkKanak" type="number" min="0" max="10" value="0"></label>
+          </div>
+          <label class="row mb" style="cursor:pointer;font-size:13.5px"><input type="checkbox" name="insurans" id="bkIns" checked style="width:18px;height:18px"> Tambah Insurans Perjalanan (+RM40 / orang)</label>
+          <label class="f">Kod Promo (pilihan)<input name="promo" id="bkPromo" placeholder="Cuba: CUTI15"></label>
+          <div id="bkSummary" style="background:#f5f2eb;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px"></div>
+          <button class="btn acc" type="submit" style="width:100%">Sahkan Tempahan &amp; Jana E-Baucar</button>
+        </form>
+      </div>
+    </div>
+  </div>`;
+}
+
+function viewItinerary(){
+  let total=0;
+  Object.values(db.itinerari).forEach(ids=>ids.forEach(aid=>{const a=db.aktiviti.find(x=>x.id===aid);if(a)total+=a.kos}));
+  return `
+  <div class="row sp mb">
+    <div><h2>🗓️ Pembina Itinerari Harian</h2><p class="sub" style="margin:0">Tambah aktiviti ke mana-mana hari, kira bajet secara langsung dan cetak jadual perjalanan.</p></div>
+    <div class="row np">
+      <span class="pill acc" style="font-size:14px;padding:6px 14px">Anggaran Aktiviti: ${money(total)}</span>
+      <button type="button" class="btn o s" onclick="window.print()">🖨️ Cetak PDF</button>
+    </div>
+  </div>
+  <div class="g2" style="grid-template-columns:1fr 1.6fr">
+    <div class="card np">
+      <h3 class="mb">Katalog Aktiviti</h3>
+      <label class="f">Masukkan ke hari:
+        <select id="itDay"><option value="1">Hari 1 — Ketibaan</option><option value="2">Hari 2 — Aktiviti Utama</option><option value="3">Hari 3 — Santai &amp; Pulang</option></select>
+      </label>
+      <div style="display:grid;gap:8px">
+        ${db.aktiviti.map(a=>`<div class="day-item"><div><b>${esc(a.nama)}</b><div class="sm mu">${esc(a.kat)} · ${esc(a.masa)} · <b>${money(a.kos)}</b></div></div><button type="button" class="btn s" data-add-act="${a.id}">+ Tambah</button></div>`).join('')}
+      </div>
+    </div>
+    <div style="display:grid;gap:14px">
+      ${[1,2,3].map(d=>{
+        const items=(db.itinerari[d]||[]).map(aid=>db.aktiviti.find(x=>x.id===aid)).filter(Boolean);
+        const sub=items.reduce((s,x)=>s+x.kos,0);
+        return `<div class="day-col"><div class="row sp"><h3>Hari ${d}</h3><span class="pill">${items.length} aktiviti · ${money(sub)}</span></div>
+          ${items.length?items.map((a,idx)=>`<div class="day-item"><div><b>${idx+1}. ${esc(a.nama)}</b><div class="sm mu">${esc(a.masa)} · ${money(a.kos)}</div></div><button type="button" class="btn s g np" data-rm-act="${d}:${idx}" aria-label="Buang aktiviti">Buang</button></div>`).join(''):'<p class="sm mu mt">Belum ada aktiviti. Pilih daripada katalog di sebelah.</p>'}
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function viewBookings(u){
+  if(!u)return `<div class="card"><h2>Tempahan &amp; E-Baucar Saya</h2><p class="sub">Log masuk atau gunakan butang <b>Pelancong (Aina)</b> di bar atas untuk lihat e-baucar tempahan anda.</p><a class="btn" href="#masuk">Log Masuk Sekarang</a></div>`;
+  const list=db.tempahan.filter(t=>t.email===u.email);
+  return `
+  <div class="row sp mb">
+    <div><h2>🎫 Tempahan &amp; E-Baucar Saya</h2><p class="sub" style="margin:0">Akaun: <b>${esc(u.nama)}</b> (${esc(u.email)})</p></div>
+    <a class="btn acc" href="#pakej">+ Tempah Pakej Baharu</a>
+  </div>
+  ${list.length?`<div class="grid">${list.map(t=>`<article class="card">
+    <div class="row sp mb"><span class="pill">${esc(t.id)}</span>${badgeStatus(t.status)}</div>
+    <h3>${esc(t.pakejNama)}</h3>
+    <p class="sm mu" style="margin:6px 0">📅 Bertolak: <b>${esc(t.tarikh)}</b> · 👥 ${t.dewasa} dewasa${t.kanak?`, ${t.kanak} kanak-kanak`:''}<br>🛏️ ${esc(t.bilik)}</p>
+    <div class="row sp mt"><div class="price" style="font-size:18px">${money(t.jumlah)}</div><button type="button" class="btn s o" data-voucher="${t.id}">Lihat E-Baucar QR</button></div>
+  </article>`).join('')}</div>`:'<div class="card">Anda belum mempunyai tempahan lagi. <a href="#pakej">Terokai pakej →</a></div>'}`;
+}
+
+function viewAuth(u){
+  if(u)return `<div class="card" style="max-width:520px;margin:0 auto"><h2>Akaun Anda</h2><p class="sub">Log masuk sebagai <b>${esc(u.nama)}</b> (${esc(u.email)} · ${u.role==='admin'?'Admin Agensi':'Pelancong'})</p><div class="row"><a class="btn" href="${u.role==='admin'?'#admin':'#tempahan'}">Ke Dashboard Saya</a><button type="button" class="btn o" id="logoutBtn">Log Keluar</button></div></div>`;
+  return `<div class="g2" style="max-width:860px;margin:0 auto">
+    <form class="card" id="loginForm">
+      <h2>Log Masuk</h2><p class="sub">Demo: <code>aina@contoh.my / demo123</code> atau <code>admin@contoh.my / admin123</code></p>
+      <label class="f">E-mel<input name="email" type="email" required value="aina@contoh.my"></label>
+      <label class="f">Kata Laluan<input name="pass" type="password" required value="demo123"></label>
+      <button class="btn" type="submit" style="width:100%">Masuk</button>
+    </form>
+    <form class="card" id="regForm">
+      <h2>Daftar Akaun Baharu</h2><p class="sub">Simpan tempahan dan e-baucar percutian anda.</p>
+      <label class="f">Nama Penuh<input name="nama" required placeholder="Nama anda"></label>
+      <label class="f">E-mel<input name="email" type="email" required placeholder="nama@contoh.my"></label>
+      <label class="f">Kata Laluan<input name="pass" type="password" minlength="4" required placeholder="Min. 4 aksara"></label>
+      <button class="btn acc" type="submit" style="width:100%">Daftar &amp; Masuk</button>
+    </form>
+  </div>`;
+}
+
+function viewAdmin(u){
+  if(!u||u.role!=='admin')return `<div class="card"><h2>Portal Admin Agensi</h2><p class="sub">Sila tukar ke peranan <b>Admin Agensi</b> di bar atas atau log masuk sebagai <code>admin@contoh.my</code>.</p><button type="button" class="btn acc" data-role="admin">Masuk sebagai Admin Agensi</button></div>`;
+  const rev=db.tempahan.filter(t=>t.status!=='Dibatalkan').reduce((s,t)=>s+Number(t.jumlah||0),0);
+  const pend=db.tempahan.filter(t=>t.status==='Menunggu').length;
+  const byKat=['Pulau','Alam','Keluarga','Antarabangsa'].map(k=>{
+    const ids=new Set(db.pakej.filter(p=>p.kat===k).map(p=>p.id));
+    const v=db.tempahan.filter(t=>ids.has(t.pakejId)&&t.status!=='Dibatalkan').reduce((s,t)=>s+Number(t.jumlah||0),0);
+    return{k,v};
+  });
+  const maxV=Math.max(1000,...byKat.map(x=>x.v));
+  return `
+  <div class="row sp mb">
+    <div><h2>🏢 Portal Admin Agensi JelajahNusa</h2><p class="sub" style="margin:0">Urus tempahan pelanggan, tambah pakej baharu (terus muncul di laman awam) &amp; eksport CSV.</p></div>
+    <div class="row"><button type="button" class="btn acc s" id="addPkgBtn">+ Tambah Pakej Baharu</button><button type="button" class="btn o s" id="expCsvBtn">⬇️ Eksport CSV</button></div>
+  </div>
+  <div class="g4 mb">
+    <div class="card kpi"><b>${money(rev)}</b><span>Hasil Tempahan Aktif</span></div>
+    <div class="card kpi"><b>${db.tempahan.length}</b><span>Jumlah Tempahan</span></div>
+    <div class="card kpi"><b style="color:var(--acc)">${pend}</b><span>Menunggu Pengesahan</span></div>
+    <div class="card kpi"><b>${db.pakej.length}</b><span>Pakej Diterbitkan</span></div>
+  </div>
+
+  <div class="card mb">
+    <h3 class="mb">Carta Hasil Mengikut Kategori Destinasi</h3>
+    <svg viewBox="0 0 640 165" role="img" aria-label="Carta hasil ikut kategori">
+      ${byKat.map((x,i)=>{
+        const h=Math.max(8,Math.round((x.v/maxV)*105));
+        const cx=40+i*155;
+        return `<g><rect x="${cx}" y="${125-h}" width="76" height="${h}" rx="8" fill="${i%2?'#ea580c':'#0c4a6e'}"/><text x="${cx+38}" y="${118-h}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c1917">${money(x.v)}</text><text x="${cx+38}" y="148" text-anchor="middle" font-size="12.5" font-weight="600" fill="#57534e">${x.k}</text></g>`;
+      }).join('')}
+    </svg>
+  </div>
+
+  <div class="chips">
+    <button type="button" data-atab="tempahan" class="${state.adminTab==='tempahan'?'on':''}">Senarai Tempahan (${db.tempahan.length})</button>
+    <button type="button" data-atab="pakej" class="${state.adminTab==='pakej'?'on':''}">Urus Pakej CRUD (${db.pakej.length})</button>
+  </div>
+
+  ${state.adminTab==='tempahan'?`
+  <div tabindex="0" role="region" aria-labelledby="cap-tempahan" class="table-wrapper">
+    <table>
+      <caption id="cap-tempahan">Rekod Tempahan Pelancong</caption>
+      <thead><tr><th>Kod</th><th>Pelanggan</th><th>Pakej</th><th>Tarikh</th><th>Jumlah</th><th>Status</th><th>Tindakan</th></tr></thead>
+      <tbody>
+        ${db.tempahan.map(t=>`<tr>
+          <th>${esc(t.id)}</th>
+          <td data-label="Pelanggan">${esc(t.nama)}<br><span class="sm mu">${esc(t.email)}</span></td>
+          <td data-label="Pakej">${esc(t.pakejNama)}</td>
+          <td data-label="Tarikh">${esc(t.tarikh)}</td>
+          <td data-label="Jumlah"><b>${money(t.jumlah)}</b></td>
+          <td data-label="Status">${badgeStatus(t.status)}</td>
+          <td data-label="Tindakan"><div class="row">
+            <select data-st-id="${t.id}" aria-label="Tukar status ${t.id}" style="padding:5px 8px;border:1px solid var(--ln);border-radius:8px;font:600 12.5px inherit">
+              ${['Menunggu','Disahkan','Selesai','Dibatalkan'].map(s=>`<option${t.status===s?' selected':''}>${s}</option>`).join('')}
+            </select>
+          </div></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`:`
+  <div tabindex="0" role="region" aria-labelledby="cap-pakej" class="table-wrapper">
+    <table>
+      <caption id="cap-pakej">Katalog Pakej Percutian (CRUD)</caption>
+      <thead><tr><th>Nama Pakej</th><th>Lokasi</th><th>Kategori</th><th>Tempoh</th><th>Harga (MYR)</th><th>Tindakan</th></tr></thead>
+      <tbody>
+        ${db.pakej.map(p=>`<tr>
+          <th>${esc(p.nama)}</th>
+          <td data-label="Lokasi">${esc(p.lokasi)}</td>
+          <td data-label="Kategori"><span class="pill">${esc(p.kat)}</span></td>
+          <td data-label="Tempoh">${p.hari}H${p.hari-1}M</td>
+          <td data-label="Harga"><b>${money(p.harga)}</b></td>
+          <td data-label="Tindakan"><button type="button" class="btn s d" data-del-pkg="${p.id}">Padam</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`}`;
+}
+
+function botReply(q){
+  const s=q.toLowerCase();
+  if(s.includes('promo')||s.includes('diskaun')||s.includes('kod'))return 'Gunakan kod promo CUTI15 semasa tempahan untuk menikmati diskaun 15% serta-merta!';
+  const m=s.match(/(\d{3,4})/);
+  if(m){
+    const b=Number(m[1]);
+    const hit=db.pakej.filter(p=>p.harga<=b).slice(0,3);
+    if(hit.length)return `Untuk bajet bawah RM${b}, saya cadangkan: ${hit.map(p=>`${p.nama} (${money(p.harga)})`).join(', ')}.`;
+    return `Pakej paling jimat kami bermula RM340 (Cameron Highlands 2H1M).`;
+  }
+  const hit=db.pakej.filter(p=>(p.nama+' '+p.lokasi+' '+p.kat).toLowerCase().split(/\W+/).some(w=>w.length>3&&s.includes(w)));
+  if(hit.length)return `Saya jumpa ${hit.length} pakej sesuai: ${hit.map(p=>`${p.nama} (${money(p.harga)})`).join(' · ')}. Buka tab Pakej untuk tempah!`;
+  return 'Cuba tanya seperti "pulau bawah 700", "Sabah", "Jepun", atau "kod promo". Saya sedia membantu!';
+}
+
+function bindEvents(rt){
+  const app=document.getElementById('app');
+  app.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>{
+    const r=b.dataset.role;
+    if(r==='guest')setSess('');
+    else if(r==='user')setSess('u1');
+    else setSess('u2');
+    toast(r==='guest'?'Ditukar ke paparan Awam':r==='admin'?'Log masuk sebagai Admin Agensi':'Log masuk sebagai Pelancong (Aina)');
+    if(r==='admin')location.hash='#admin'; else render();
+  }));
+  const cur=app.querySelector('#curSel');
+  if(cur)cur.addEventListener('change',()=>{db.cur=cur.value;save();render()});
+  const bg=app.querySelector('#burgerBtn');
+  if(bg)bg.addEventListener('click',()=>{state.navOpen=!state.navOpen;render()});
+  const rst=app.querySelector('#resetDemo');
+  if(rst)rst.addEventListener('click',()=>{localStorage.removeItem(DB_KEY);localStorage.removeItem(SESS_KEY);db=seed();save();toast('Data demo diset semula');location.hash='#utama';render()});
+
+  /* Peta pin */
+  app.querySelectorAll('[data-goto]').forEach(g=>g.addEventListener('click',()=>{location.hash='#'+g.dataset.goto}));
+
+  /* Hero search */
+  const hs=app.querySelector('#heroSearch');
+  if(hs)hs.addEventListener('submit',e=>{
+    e.preventDefault();const fd=new FormData(hs);
+    state.q=String(fd.get('q')||'');state.kat=String(fd.get('kat')||'Semua');state.maxHarga=Number(fd.get('max')||7000);
+    location.hash='#pakej';
+  });
+
+  /* Tapis pakej */
+  const ps=app.querySelector('#pkgSearch');
+  if(ps)ps.addEventListener('input',()=>{state.q=ps.value;render();const el=document.getElementById('pkgSearch');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}});
+  app.querySelectorAll('[data-kat]').forEach(b=>b.addEventListener('click',()=>{state.kat=b.dataset.kat;render()}));
+  const mr=app.querySelector('#maxRange');
+  if(mr)mr.addEventListener('input',()=>{state.maxHarga=Number(mr.value);render()});
+
+  /* Kalkulator tempahan pakej */
+  const bf=app.querySelector('#bookForm');
+  if(bf){
+    const p=db.pakej.find(x=>x.id===bf.dataset.pid);
+    const calc=()=>{
+      const dw=Math.max(1,Number(bf.querySelector('#bkDewasa').value||1));
+      const kn=Math.max(0,Number(bf.querySelector('#bkKanak').value||0));
+      const bil=Number(bf.querySelector('#bkBilik').value||0);
+      const ins=bf.querySelector('#bkIns').checked?(dw+kn)*40:0;
+      const sub=(dw*p.harga)+(kn*Math.round(p.harga*0.65))+bil+ins;
+      const pr=bf.querySelector('#bkPromo').value.trim().toUpperCase();
+      const disc=pr==='CUTI15'?Math.round(sub*0.15):0;
+      const tot=Math.max(0,sub-disc);
+      bf.querySelector('#bkSummary').innerHTML=`<div class="row sp"><span>Subjumlah (${dw} dewasa${kn?`, ${kn} kanak`:''})</span><b>${money(sub)}</b></div>${disc?`<div class="row sp" style="color:var(--ok)"><span>Diskaun CUTI15 (15%)</span><b>−${money(disc)}</b></div>`:''}<div class="row sp mt" style="padding-top:8px;border-top:1px solid var(--ln);font-size:16px"><b>Jumlah Bayaran</b><b style="color:var(--brand)">${money(tot)}</b></div>`;
+      return{dw,kn,tot,pr};
+    };
+    calc();
+    bf.addEventListener('input',calc);bf.addEventListener('change',calc);
+    bf.addEventListener('submit',e=>{
+      e.preventDefault();
+      const fd=new FormData(bf), res=calc();
+      const bilTxt=bf.querySelector('#bkBilik').selectedOptions[0].textContent.split(' (')[0];
+      const rec={id:uid(),pakejId:p.id,pakejNama:p.nama,email:String(fd.get('email')).trim().toLowerCase(),nama:String(fd.get('nama')).trim(),tarikh:String(fd.get('tarikh')),dewasa:res.dw,kanak:res.kn,bilik:bilTxt,insurans:bf.querySelector('#bkIns').checked,promo:res.pr,jumlah:res.tot,status:'Menunggu',dicipta:today()};
+      db.tempahan.unshift(rec);
+      if(p.kuota>0)p.kuota--;
+      if(!me()){
+        let usr=db.users.find(x=>x.email===rec.email);
+        if(!usr){usr={id:uid(),nama:rec.nama,email:rec.email,pass:'demo123',role:'user',tel:''};db.users.push(usr)}
+        setSess(usr.id);
+      }
+      save();toast('Tempahan '+rec.id+' berjaya! E-baucar dijana.');location.hash='#tempahan';
+    });
+  }
+
+  /* Ulasan */
+  const rf=app.querySelector('#revForm');
+  if(rf)rf.addEventListener('submit',e=>{
+    e.preventDefault();const fd=new FormData(rf);
+    db.ulasan.unshift({id:uid(),pakejId:rf.dataset.pid,nama:String(fd.get('nama')).trim(),bintang:Number(fd.get('bintang')),teks:String(fd.get('teks')).trim(),tarikh:today()});
+    save();toast('Terima kasih! Ulasan anda diterbitkan.');render();
+  });
+
+  /* Itinerari */
+  app.querySelectorAll('[data-add-act]').forEach(b=>b.addEventListener('click',()=>{
+    const day=Number(document.getElementById('itDay').value||1);
+    db.itinerari[day]=db.itinerari[day]||[];
+    db.itinerari[day].push(b.dataset.addAct);
+    save();toast('Aktiviti ditambah ke Hari '+day);render();
+  }));
+  app.querySelectorAll('[data-rm-act]').forEach(b=>b.addEventListener('click',()=>{
+    const [d,i]=b.dataset.rmAct.split(':').map(Number);
+    db.itinerari[d].splice(i,1);save();render();
+  }));
+
+  /* E-Baucar modal */
+  app.querySelectorAll('[data-voucher]').forEach(b=>b.addEventListener('click',()=>{
+    const t=db.tempahan.find(x=>x.id===b.dataset.voucher);if(!t)return;
+    openModal('E-Baucar Percutian · '+t.id,`
+      <div style="border:2px dashed var(--brand);border-radius:16px;padding:18px;background:#fcfbf8">
+        <div class="row sp">
+          <div><span class="pill acc">E-BAUCAR RASMI</span><h2 style="margin:6px 0 4px">${esc(t.pakejNama)}</h2><p class="sm mu">Pelancong: <b>${esc(t.nama)}</b> (${esc(t.email)})<br>Tarikh bertolak: <b>${esc(t.tarikh)}</b> · ${t.dewasa} dewasa${t.kanak?`, ${t.kanak} kanak`:''}<br>Bilik: ${esc(t.bilik)} · Status: <b>${esc(t.status)}</b></p><p class="mt"><b style="font-size:18px;color:var(--brand)">${money(t.jumlah)}</b></p></div>
+          <div style="text-align:center">${qrSVG(t.id)}<div class="sm mu" style="margin-top:4px;font-family:monospace">${esc(t.id)}</div></div>
+        </div>
+      </div>
+      <div class="row mt" style="justify-content:flex-end"><button type="button" class="btn o s" onclick="window.print()">🖨️ Cetak / Simpan PDF</button></div>`);
+  }));
+
+  /* Auth */
+  const lf=app.querySelector('#loginForm');
+  if(lf)lf.addEventListener('submit',e=>{
+    e.preventDefault();const fd=new FormData(lf);
+    const u=db.users.find(x=>x.email===String(fd.get('email')).trim().toLowerCase()&&x.pass===String(fd.get('pass')));
+    if(!u){toast('E-mel atau kata laluan salah');return}
+    setSess(u.id);toast('Selamat kembali, '+u.nama);location.hash=u.role==='admin'?'#admin':'#tempahan';
+  });
+  const rg=app.querySelector('#regForm');
+  if(rg)rg.addEventListener('submit',e=>{
+    e.preventDefault();const fd=new FormData(rg);const em=String(fd.get('email')).trim().toLowerCase();
+    if(db.users.some(x=>x.email===em)){toast('E-mel sudah didaftarkan');return}
+    const u={id:uid(),nama:String(fd.get('nama')).trim(),email:em,pass:String(fd.get('pass')),role:'user',tel:''};
+    db.users.push(u);setSess(u.id);save();toast('Akaun berjaya didaftar!');location.hash='#tempahan';
+  });
+  const lo=app.querySelector('#logoutBtn');
+  if(lo)lo.addEventListener('click',()=>{setSess('');toast('Anda telah log keluar');location.hash='#utama';render()});
+
+  /* Admin */
+  app.querySelectorAll('[data-atab]').forEach(b=>b.addEventListener('click',()=>{state.adminTab=b.dataset.atab;render()}));
+  app.querySelectorAll('[data-st-id]').forEach(s=>s.addEventListener('change',()=>{
+    const t=db.tempahan.find(x=>x.id===s.dataset.stId);
+    if(t){t.status=s.value;save();toast('Status '+t.id+' dikemas kini ke '+t.status);render()}
+  }));
+  app.querySelectorAll('[data-del-pkg]').forEach(b=>b.addEventListener('click',()=>{
+    db.pakej=db.pakej.filter(p=>p.id!==b.dataset.delPkg);save();toast('Pakej dipadam daripada katalog');render();
+  }));
+  const ap=app.querySelector('#addPkgBtn');
+  if(ap)ap.addEventListener('click',()=>{
+    openModal('Tambah Pakej Baharu',`<form data-modal-form>
+      <label class="f">Nama Pakej<input name="nama" required placeholder="cth: Pulau Redang 3H2M"></label>
+      <div class="fg">
+        <label class="f">Lokasi<input name="lokasi" required placeholder="Terengganu"></label>
+        <label class="f">Kategori<select name="kat"><option>Pulau</option><option>Alam</option><option>Keluarga</option><option>Antarabangsa</option></select></label>
+      </div>
+      <div class="fg">
+        <label class="f">Tempoh (Hari)<input name="hari" type="number" min="2" max="14" value="3" required></label>
+        <label class="f">Harga Dewasa (MYR)<input name="harga" type="number" min="100" value="750" required></label>
+      </div>
+      <label class="f">Penerangan Ringkas<textarea name="ringkas" rows="2" required placeholder="Penginapan tepi pantai, snorkeling & makan malam…"></textarea></label>
+      <div class="row" style="justify-content:flex-end"><button class="btn acc" type="submit">Terbitkan Pakej</button></div>
+    </form>`,fd=>{
+      const th={Pulau:'pulau',Alam:'gunung',Keluarga:'gunung',Antarabangsa:'bandar'}[fd.kat]||'pulau';
+      db.pakej.unshift({id:uid(),nama:fd.nama.trim(),lokasi:fd.lokasi.trim(),kat:fd.kat,hari:Number(fd.hari),harga:Number(fd.harga),tema:th,rating:5.0,kuota:20,ringkas:fd.ringkas.trim(),termasuk:['Hotel pilihan','Sarapan harian','Pemandu pelancong'],jadual:['Ketibaan & daftar masuk','Aktiviti utama destinasi','Santai & pulang']});
+      save();toast('Pakej baharu diterbitkan ke laman awam!');render();
+    });
+  });
+  const ec=app.querySelector('#expCsvBtn');
+  if(ec)ec.addEventListener('click',()=>{
+    const rows=[['Kod','Pelanggan','Emel','Pakej','Tarikh','Dewasa','Kanak','JumlahMYR','Status'],...db.tempahan.map(t=>[t.id,t.nama,t.email,t.pakejNama,t.tarikh,t.dewasa,t.kanak,t.jumlah,t.status])];
+    const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='jelajahnusa-tempahan.csv';a.click();
+  });
+
+  /* Chatbot Hana */
+  const fab=app.querySelector('#chatFab'), cc=app.querySelector('#chatClose'), cf=app.querySelector('#chatForm');
+  if(fab)fab.addEventListener('click',()=>{state.chatOpen=!state.chatOpen;render()});
+  if(cc)cc.addEventListener('click',()=>{state.chatOpen=false;render()});
+  if(cf)cf.addEventListener('submit',e=>{
+    e.preventDefault();const q=new FormData(cf).get('q').trim();if(!q)return;
+    state.msgs.push({who:'me',txt:q},{who:'bot',txt:botReply(q)});
+    render();const log=document.getElementById('chatLog');if(log)log.scrollTop=log.scrollHeight;
+  });
+}
+
+window.addEventListener('hashchange',()=>{state.navOpen=false;render();window.scrollTo(0,0)});
+render();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>penuh-pelancongan.html</b> · satu fail (HTML + CSS + JS) · <b>59 KB</b> · <b>0</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Multi-halaman #hash</li><li>Peta destinasi SVG</li><li>Carta hasil SVG</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Penukar mata wang MYR/SGD/USD/JPY</li><li>Kalkulator tempahan + kod CUTI15</li><li>Pembina itinerari harian + cetak PDF</li><li>E-baucar QR SVG</li><li>Admin CRUD + Chatbot Hana (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#d97706"></i>Sederhana</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">ada SVG/@property/banyak animasi serentak; dijeda bila luar skrin.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="w">backdrop-filter ⚠️</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media print</span><span class="">@media (responsif)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">setTimeout</span><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>chart</td><td><code>SVG / canvas (tiada kelas khas)</code></td><td><code>SVG / canvas (tiada kelas khas)</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/penuh-pelancongan.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="penuh-pelancongan">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

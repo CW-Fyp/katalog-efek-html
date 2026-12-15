@@ -242,3 +242,11 @@ Tiada library, tiada build step. Bahasa Melayu.
 - **Sumber laman penuh**: `tools/penuh/` (fw.js, fw.css, site-*.js, build.py) menjana 5 laman (sekolah, bengkel, salun, gim, tuisyen) ke `templates/`. Selepas `python3 tools/penuh/build.py` JALANKAN `python3 tools/sync_catalog.py` (suntik semula TPL-INFO).
 - `.gitignore`: `__pycache__/`, `*.pyc` (2 fail .pyc dibuang dari git). `php-kit/sql/homestay-database.sql` dibuang (sama dengan `php-kit/homestay/database.sql`).
 - Keputusan pengguna: EN dihentikan setakat v9.22; tiada ZIP dihantar (push terus); ujian PENUH setiap kali.
+
+## v9.25 (16 Dis 2026) — semakan ZIP v924 (AI lain) digabung 3 hala
+- ZIP `katalog-efek-html-v924` berasas v9.23 (1ae6dff), bukan v9.24: JANGAN tindih terus (akan buang CSRF, sw.js tanpa i18n, kamus.js). Digabung dengan `diff` asas→ZIP + `patch` ke HEAD (fail ZIP berhujung CRLF; dinormalkan ke LF).
+- Diterima: 5 laman penuh baharu (`penuh-pelancongan` JelajahNusa, `penuh-kerja` KerjayaMY, `penuh-acara` TiketKita, `penuh-projek` KerjaRuang, `penuh-komuniti` ForumBina) → 159 templat, 15 laman penuh; bahagian sorotan + tapis (Semua/Katalog/Belajar) di `index.html`; `templat.html?cat=penuh&q=`; penukar warna pratonton `#pvCol` kini kemas kini semua pemboleh ubah warna utama; `sync_catalog.py` segerakkan kiraan dalam `js/site.js`.
+- Tidak diterima: `sw.js` ZIP (pra-cache i18n.js semula). sw dinaikkan ke `katalog-v40`.
+- Pepijat dijumpai & dibetulkan: `penuh-komuniti` melimpah mendatar di 390px pada halaman soalan (`.q-item` grid `64px 1fr` mengembang ikut `<pre>`) → `minmax(0,1fr)`.
+- Jurang ujian dibetulkan: `tools/jalan-ujian.sh` tidak menandakan GAGAL untuk output `bad [(...)]` penuh.py; kini ditandakan. Runner hanya papar 4 baris terakhir tiap suite — untuk lihat semua guna `python3 tools/tests/penuh.py <nama>` terus.
+- Laporan ZIP sendiri: privasi bersih, tiada skrip luaran, JS sintaks OK. Tiada ZIP dihantar; push terus.

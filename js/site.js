@@ -15,7 +15,7 @@
       ['Perniagaan', [['belajar-seo.html', '🔍', 'SEO', 'Supaya dijumpai Google'], ['belajar-bisnes.html', '💰', 'Perniagaan asas', 'Harga & margin']]]
     ] },
     { t: 'Katalog', g: [
-      ['Cari idea & pakej', [['pakej-industri.html', '📦', 'Pakej Siap Lancar', 'Bundle ikut industri & FYP'], ['templat.html', '📄', 'Templat', '138 laman & sistem siap guna'], ['alat-crud-php.html', '⚙️', 'Penjana CRUD PHP', 'SQL → kod PHP 8.2 selamat'], ['idea-projek.html', '💡', 'Idea projek', 'Idea web, IoT, sistem'], ['idea-ralat.html', '🧯', 'Idea paparan ralat', '404, 500, offline, borang'], ['efek-ui.html', '🧩', 'Komponen UI', 'Komponen interaktif']]],
+      ['Cari idea & pakej', [['templat.html?cat=penuh', '🌟', 'Laman Penuh (Hidup)', '15 website multi-halaman berfungsi'], ['pakej-industri.html', '📦', 'Pakej Siap Lancar', 'Bundle ikut industri & FYP'], ['templat.html', '📄', 'Templat', '159 laman & sistem siap guna'], ['alat-crud-php.html', '⚙️', 'Penjana CRUD PHP', 'SQL → kod PHP 8.2 selamat'], ['idea-projek.html', '💡', 'Idea projek', 'Idea web, IoT, sistem'], ['idea-ralat.html', '🧯', 'Idea paparan ralat', '404, 500, offline, borang'], ['efek-ui.html', '🧩', 'Komponen UI', 'Komponen interaktif']]],
       ['Pustaka efek', [['index.html', '🏠', 'Utama', 'Semua bahagian'], ['efek.html', '✨', 'Efek', '224 efek & animasi'], ['pustaka.html', '📚', 'Pustaka', '600+ demo hidup'], ['makmal-3d.html', '🧪', 'Makmal 3D', 'Shader & canvas']]],
       ['Reka & teknologi', [['reka-bentuk.html', '🎨', 'Reka Bentuk', '20 gaya, palet, font'], ['banding.html', '⚖️', '3 Cara', 'CSS / Tailwind / Bootstrap'], ['teknologi.html', '🛠️', 'Teknologi', '62 teknologi']]]
     ] },

@@ -1,7 +1,117 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 154,
+ "jumlah": 159,
  "templat": [
+  {
+   "fail": "penuh-pelancongan",
+   "nama": "JelajahNusa — Portal Pelancongan, Itinerari &amp; Admin",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, biru laut + oren",
+   "penerangan": "Website pelancongan penuh hidup: Peta destinasi SVG, penukar mata wang MYR/SGD/USD/JPY, kalkulator tempahan + kod CUTI15, pembina itinerari harian cetak PDF, e-baucar QR SVG, Portal Admin CRUD &amp; Penasihat Hana.",
+   "ciri": [
+    "Peta SVG + 4 mata wang",
+    "Pembina itinerari PDF",
+    "E-baucar QR SVG",
+    "Admin CRUD + Hana"
+   ],
+   "warna": [
+    "#0c4a6e",
+    "#ea580c",
+    "#e0f2fe",
+    "#faf8f4"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-pelancongan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-pelancongan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-pelancongan.jpg"
+  },
+  {
+   "fail": "penuh-kerja",
+   "nama": "KerjayaMY — Portal Kerja, Pembina Resume &amp; ATS",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, biru + zamrud",
+   "penerangan": "Portal kerja kosong penuh ala JobStreet: 12 jawatan dengan skor padanan kemahiran automatik, Pembina Resume langsung cetak PDF, mohon 1-klik + garis masa status, Portal Majikan ATS (jadual temu duga &amp; siar jawatan) + Penasihat Amir.",
+   "ciri": [
+    "Skor padanan resume",
+    "Pembina resume PDF",
+    "Portal Majikan ATS",
+    "Jadual temu duga"
+   ],
+   "warna": [
+    "#1e40af",
+    "#059669",
+    "#dbeafe",
+    "#f4f7fb"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-kerja.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-kerja.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-kerja.jpg"
+  },
+  {
+   "fail": "penuh-acara",
+   "nama": "TiketKita — Konsert, Pilih Kerusi &amp; Check-In",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh gelap, ungu + cyan",
+   "penerangan": "Platform acara &amp; konsert hidup: kiraan detik langsung, pelan tempat duduk interaktif VIP/Gold/Standard (kerusi dibeli terus dikunci), kod AWAL20, dompet E-Tiket QR SVG cetak &amp; Kaunter Imbas Check-In Penganjur.",
+   "ciri": [
+    "Pilih kerusi interaktif",
+    "Dompet E-Tiket QR",
+    "Kaunter Check-In",
+    "Cipta acara CRUD"
+   ],
+   "warna": [
+    "#090b14",
+    "#7c3aed",
+    "#06b6d4",
+    "#f59e0b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-acara.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-acara.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-acara.jpg"
+  },
+  {
+   "fail": "penuh-projek",
+   "nama": "KerjaRuang — Agensi Digital, Kanban &amp; Invois FPX",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, indigo + pudina",
+   "penerangan": "Laman agensi + portal klien SaaS penuh: kalkulator sebut harga terus masuk Admin, Papan Kanban 4 lajur + komen klien, Pemasa Kerja langsung, Invois berperingkat + simulasi bayaran FPX &amp; resit PDF.",
+   "ciri": [
+    "Kanban + Pemasa Kerja",
+    "Kalkulator sebut harga",
+    "Invois + Simulasi FPX",
+    "Portal Agensi CRUD"
+   ],
+   "warna": [
+    "#0f172a",
+    "#4f46e5",
+    "#10b981",
+    "#f8fafc"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-projek.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-projek.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-projek.jpg"
+  },
+  {
+   "fail": "penuh-komuniti",
+   "nama": "ForumBina — Komuniti Soal Jawab &amp; Reputasi",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, tema Sistem/Cerah/Gelap",
+   "penerangan": "Portal komuniti pembangun ala StackOverflow: undi naik/turun yang menaikkan reputasi ahli, tanya &amp; jawab dengan blok kod, tanda Penyelesaian Terbaik, papan pendahulu lencana, tema 3-keadaan tanpa FOUC &amp; Portal Moderator.",
+   "ciri": [
+    "Undi &amp; reputasi hidup",
+    "Tanda jawapan terbaik",
+    "Tema Sistem/Cerah/Gelap",
+    "Portal Moderator"
+   ],
+   "warna": [
+    "#0b1120",
+    "#0d9488",
+    "#f59e0b",
+    "#f6f7f9"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-komuniti.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-komuniti.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-komuniti.jpg"
+  },
   {
    "fail": "penuh-sekolah",
    "nama": "SK Taman Harmoni — Portal Sekolah Penuh",

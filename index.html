@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katalog Web — Efek, Reka Bentuk, Teknologi &amp; Templat</title>
 <meta name="description" content="Katalog peribadi untuk bina website: efek & animasi, pustaka animasi, gaya reka bentuk, teknologi web dan templat siap guna.">
-<meta property="og:type" content="website"><meta property="og:title" content="Katalog Web: belajar &amp; bina"><meta property="og:description" content="Katalog efek, 154 templat, dan pelajaran web, PHP, struktur projek, UI/UX, API, SQL, SEO dan IoT. Percuma untuk semua."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg">
+<meta property="og:type" content="website"><meta property="og:title" content="Katalog Web: belajar &amp; bina"><meta property="og:description" content="Katalog efek, 159 templat, dan pelajaran web, PHP, struktur projek, UI/UX, API, SQL, SEO dan IoT. Percuma untuk semua."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg">
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -36,7 +36,20 @@
 .how div{background:#fff;border:1px dashed #d9d2c7;border-radius:16px;padding:16px;font-size:14px;color:#45413c}
 .how b{display:block;font-size:15px;color:#1c1b1f;margin-bottom:4px}
 .how i{font-style:normal;font-size:22px;display:block;margin-bottom:6px}
-@media (max-width:760px){.hub,.how{grid-template-columns:1fr}.hero{padding-top:36px}}
+.spot{background:linear-gradient(135deg,#0f172a,#134e4a);color:#fff;border-radius:24px;padding:22px;margin:0 0 22px}
+.spot-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.spot-hd h2{font-size:21px;margin:0;color:#fff}
+.spot-hd p{font-size:13.5px;color:#cbd5e1;margin:2px 0 0}
+.spot-all{background:#f97316;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:12px;white-space:nowrap}
+.spot-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.spot-c{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:15px;padding:13px 14px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:4px;transition:transform .2s,background .2s}
+.spot-c:hover{transform:translateY(-3px);background:rgba(255,255,255,.15)}
+.spot-c b{font-size:14.5px}.spot-c span{font-size:12.5px;color:#cbd5e1}
+.hub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px;align-items:center}
+.hub-tabs button{border:1.5px solid #e7e2db;background:#fff;color:#1c1b1f;border-radius:999px;padding:7px 14px;font:700 13px system-ui;cursor:pointer}
+.hub-tabs button.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.hub .hc.h-off{display:none}
+@media (max-width:760px){.hub,.how,.spot-g{grid-template-columns:1fr}.hero{padding-top:36px}}
 </style>
 <!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/"><meta property="og:site_name" content="Katalog Web"><meta name="twitter:title" content="Katalog Web — Efek, Reka Bentuk, Teknologi &amp; Templat"><meta name="twitter:description" content="Katalog peribadi untuk bina website: efek &amp; animasi, pustaka animasi, gaya reka bentuk, teknologi web dan templat siap guna."><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Katalog Web — Efek, Reka Bentuk, Teknologi & Templat", "description": "Katalog peribadi untuk bina website: efek & animasi, pustaka animasi, gaya reka bentuk, teknologi web dan templat siap guna.", "url": "https://cw-fyp.github.io/katalog-efek-html/", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}}</script><!--/seo-->
 </head>
@@ -54,9 +67,30 @@
   </div>
   <style>@media (max-width:760px){.split{grid-template-columns:1fr!important}}</style>
 
-  <div class="hub">
+  <section class="spot" aria-label="Sorotan Laman Web Penuh Hidup">
+    <div class="spot-hd">
+      <div><h2>🌟 15 Laman Web Penuh (Hidup) — Bukan Sekadar Landing Page</h2><p>Setiap templat ialah website berbilang halaman lengkap dengan akaun pengguna, troli/tempahan, portal admin CRUD &amp; data tersimpan dalam satu fail HTML.</p></div>
+      <a class="spot-all" href="templat.html?cat=penuh">Lihat Semua 15 Laman Penuh →</a>
+    </div>
+    <div class="spot-g">
+      <a class="spot-c" href="templates/penuh-pelancongan.html" target="_blank" rel="noopener"><b>✈️ JelajahNusa — Pelancongan</b><span>Peta SVG, 4 mata wang, pembina itinerari PDF, e-baucar QR &amp; Admin.</span></a>
+      <a class="spot-c" href="templates/penuh-kerja.html" target="_blank" rel="noopener"><b>💼 KerjayaMY — Portal Kerja + ATS</b><span>Padanan kemahiran automatik, pembina resume PDF &amp; pipeline calon.</span></a>
+      <a class="spot-c" href="templates/penuh-acara.html" target="_blank" rel="noopener"><b>🎟️ TiketKita — Konsert &amp; Kerusi</b><span>Pelan kerusi interaktif VIP/Gold, E-Tiket QR &amp; kaunter Check-In.</span></a>
+      <a class="spot-c" href="templates/penuh-projek.html" target="_blank" rel="noopener"><b>⚡ KerjaRuang — Agensi &amp; Kanban</b><span>Kalkulator sebut harga, Kanban, pemasa kerja langsung &amp; invois FPX.</span></a>
+      <a class="spot-c" href="templates/penuh-komuniti.html" target="_blank" rel="noopener"><b>💬 ForumBina — Komuniti Q&amp;A</b><span>Undi naik, reputasi, tanda jawapan terbaik &amp; tema 3-keadaan.</span></a>
+      <a class="spot-c" href="templates/penuh-kedai.html" target="_blank" rel="noopener"><b>🛍️ Pasara.my — E-Dagang Penuh</b><span>Troli, baucer JIMAT10, jejak pesanan, Admin CRUD &amp; Chatbot.</span></a>
+    </div>
+  </section>
+
+  <div class="hub-tabs" role="group" aria-label="Tapis bahagian utama">
+    <button type="button" class="on" data-ht="all">Semua bahagian</button>
+    <button type="button" data-ht="katalog">🧭 Katalog, Efek &amp; Templat</button>
+    <button type="button" data-ht="belajar">📘 Belajar, Rujukan &amp; Makmal</button>
+  </div>
+
+  <div class="hub" id="hubGrid">
     <a class="hc" href="efek.html"><span class="go">→</span><span class="ic" style="background:#efeaff">✨</span><h2>Efek &amp; Animasi</h2><p>Transition, keyframes, 3D, scroll, SVG, kursor, borang, navigasi, Canvas/WebGL. Ditapis ikut beban dan penggunaan GPU.</p><div class="n"><span id="n-efek">224 efek</span><span>20 kategori</span><span>Demo hidup</span></div></a>
-    <a class="hc" href="pustaka.html"><span class="go">→</span><span class="ic" style="background:#e6f0ff">📚</span><h2>Pustaka Animasi</h2><p>Ratusan animasi siap salin: masuk/keluar, perhatian, easing, butang, kad, loader, teks, 180 latar &amp; corak (termasuk 10 aurora &amp; motif nusantara), 44 mikro-interaksi, penjana corak, serta rujukan Tailwind, Bootstrap, JS API, GSAP, Motion dan AOS.</p><div class="n"><span>529 demo hidup</span><span>180 latar &amp; corak + penjana</span><span>44 mikro-interaksi</span><span>Tapis kos C/P/L/H</span></div></a>
+    <a class="hc" href="pustaka.html"><span class="go">→</span><span class="ic" style="background:#e6f0ff">📚</span><h2>Pustaka Animasi</h2><p>Ratusan animasi siap salin: masuk/keluar, perhatian, easing, butang, kad, loader, teks, 188 latar &amp; corak (termasuk 10 aurora &amp; motif nusantara), 44 mikro-interaksi, 65 motion graphic, penjana corak, serta rujukan Tailwind, Bootstrap, JS API, GSAP, Motion dan AOS.</p><div class="n"><span>602 demo hidup</span><span>188 latar &amp; corak + penjana</span><span>44 mikro-interaksi</span><span>Tapis kos C/P/L/H</span></div></a>
     <a class="hc" href="rujukan-css.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">🎨</span><h2>Rujukan fungsi CSS</h2><p>16 fungsi CSS (clamp, grid, transform, filter dan lain-lain), kod dengan demo yang dijalankan sebenar.</p></a>
     <a class="hc" href="rujukan-js.html"><span class="go">→</span><span class="ic" style="background:#fff1e6">⚡</span><h2>Rujukan fungsi JavaScript</h2><p>Fungsi web yang paling banyak digunakan, boleh dicuba terus di halaman.</p></a>
     <a class="hc" href="rujukan-python-php.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">🐍</span><h2>Python &amp; PHP dalam web</h2><p>Apa yang kod pelayan lakukan: contoh dijalankan, Flask dan borang PHP yang selamat.</p></a>
@@ -89,7 +123,7 @@
     <a class="hc" href="makmal-debug.html"><span class="go">→</span><span class="ic" style="background:#fdeaea">🔎</span><h2>Makmal Debug (Cari Bug)</h2><p>Latihan nyahpepijat interaktif: kesan baris kod yang mengandungi SQL Injection, XSS, ralat PHP 8, CSRF hilang, Flexbox limpah dan kebocoran kata laluan.</p><div class="n"><span>6 kes sebenar</span><span>Lencana</span></div></a>
     <a class="hc" href="alat-crud-php.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">⚙️</span><h2>Penjana CRUD PHP daripada SQL</h2><p>Tampal arahan CREATE TABLE MySQL dan jana rangka kod senarai.php &amp; borang.php yang selamat (PDO prepared statements, CSRF dan htmlspecialchars).</p><div class="n"><span>SQL → PHP 8.2</span><span>Salin kod</span></div></a>
     <a class="hc" href="belajar-erd.html"><span class="go">→</span><span class="ic" style="background:#ece8ff">📐</span><h2>Sistem Lanjutan: ERD, FPX, RBAC &amp; Laravel</h2><p>8 modul mendalam baharu: Reka Bentuk ERD, Gerbang Bayaran Malaysia (FPX/Webhook), Auth &amp; RBAC, Upload Selamat, Ujian UAT, Prestasi &amp; Cache, Cron Job dan PHP ke Laravel.</p><div class="n"><span>8 modul baharu</span><span>Simulator + Kuiz</span></div></a>
-    <a class="hc wide" href="templat.html"><span class="go">→</span><span class="ic" style="background:#fff3d6">🧩</span><h2>Templat Siap Guna</h2><p>154 templat dalam 19 kategori: korporat, kerajaan (contoh), pelancaran, sistem (26 skema SQL termasuk POS, HR, CRM, LMS, klinik, sewa, e-tiket, baiki gajet, tempah bilik, kantin, e-undi, dobi, armada, projek &amp; veterinar), dokumentasi API, PDPA, kontrak A4, pembina ERD, SEO preview, DevKit, e-dagang, katering, kereta sewa, pindah rumah dan banyak lagi. Dilengkapi Wizard Cadangan, Pratonton Responsif 390px/1280px, Penukar Warna langsung, Kegemaran ★ dan 6 kit PHP 8.2.</p><div class="n"><span>154 templat</span><span>26 skema SQL</span><span>Wizard + Pratonton</span></div></a>
+    <a class="hc wide" href="templat.html"><span class="go">→</span><span class="ic" style="background:#fff3d6">🧩</span><h2>Templat Siap Guna</h2><p>159 templat dalam 20 kategori: termasuk 15 Laman Web Penuh (Hidup), korporat, kerajaan (contoh), pelancaran, sistem (26 skema SQL termasuk POS, HR, CRM, LMS, klinik, sewa, e-tiket, baiki gajet, tempah bilik, kantin, e-undi, dobi, armada, projek &amp; veterinar), dokumentasi API, PDPA, kontrak A4, pembina ERD, SEO preview, DevKit, e-dagang, katering, kereta sewa, pindah rumah dan banyak lagi. Dilengkapi Wizard Cadangan, Pratonton Responsif 390px/1280px, Penukar Warna langsung, Kegemaran ★ dan 6 kit PHP 8.2.</p><div class="n"><span>159 templat</span><span>15 Laman Penuh</span><span>26 skema SQL</span><span>Wizard + Pratonton</span></div></a>
   </div>
 
   <div class="how">
@@ -101,5 +135,20 @@
   <footer>Katalog Web · Tiada library · Boleh dibuka tanpa internet selepas kali pertama</footer>
 </div>
 <script src="js/site.js"></script>
+<script>
+(()=>{
+  const katSet=new Set(['efek.html','pustaka.html','efek-ui.html','idea-ralat.html','idea-projek.html','reka-bentuk.html','teknologi.html','banding.html','makmal-3d.html','pakej-industri.html','alat-crud-php.html','templat.html']);
+  const cards=[...document.querySelectorAll('#hubGrid > a.hc')];
+  document.querySelectorAll('[data-ht]').forEach(btn=>btn.addEventListener('click',()=>{
+    const mode=btn.dataset.ht;
+    document.querySelectorAll('[data-ht]').forEach(b=>b.classList.toggle('on',b===btn));
+    cards.forEach(c=>{
+      const isK=katSet.has(c.getAttribute('href'));
+      const show=mode==='all'||(mode==='katalog'?isK:!isK);
+      c.classList.toggle('h-off',!show);
+    });
+  }));
+})();
+</script>
 </body>
 </html>

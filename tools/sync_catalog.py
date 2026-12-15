@@ -32,6 +32,9 @@ def sync_counts(n_tpl, n_sql):
             (r'\b\d+\s+templat\b', f'{n_tpl} templat'),
             (r'\b\d+\s+sistem ada fail SQL\b', f'{n_sql} sistem ada fail SQL'),
         ]),
+        ('js/site.js', [
+            (r'\b\d+\s+laman & sistem siap guna\b', f'{n_tpl} laman & sistem siap guna'),
+        ]),
     ]
     for rel, rules in targets:
         p = os.path.join(ROOT, rel)
