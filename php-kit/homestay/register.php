@@ -48,7 +48,7 @@ require_once __DIR__ . '/includes/header.php';
       <span class="pill">✨ Akaun Baharu</span>
       <h1>Daftar akaun percuma</h1>
       <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
-      <form method="post" class="stack">
+      <form method="post" class="stack"><?= csrf_field() ?>
         <label>Nama penuh<input type="text" name="name" required value="<?= e($_POST['name'] ?? '') ?>" placeholder="Ahmad bin Ali"></label>
         <div class="two">
           <label>E-mel<input type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>" placeholder="nama@email.com"></label>

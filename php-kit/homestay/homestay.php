@@ -151,7 +151,7 @@ require_once __DIR__ . '/includes/header.php';
 
       <h2 id="ulasan">Ulasan tetamu <?php if ($h['review_count']): ?><small class="muted">★ <?= e(number_format($h['rating'], 1)) ?> · <?= (int)$h['review_count'] ?> ulasan</small><?php endif; ?></h2>
       <?php if ($canReview): ?>
-        <form method="post" class="review-form">
+        <form method="post" class="review-form"><?= csrf_field() ?>
           <input type="hidden" name="action" value="review">
           <div class="star-input" role="radiogroup" aria-label="Rating">
             <?php for ($i = 5; $i >= 1; $i--): ?>
@@ -182,7 +182,7 @@ require_once __DIR__ . '/includes/header.php';
         <?php if ($h['review_count']): ?><span class="rating">★ <?= e(number_format($h['rating'], 1)) ?></span><?php endif; ?></div>
       <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
       <?php if (is_logged_in()): ?>
-      <form method="post" id="bookForm" data-price="<?= (float)$h['price_per_night'] ?>">
+      <form method="post" id="bookForm" data-price="<?= (float)$h['price_per_night'] ?><?= csrf_field() ?>">
         <input type="hidden" name="action" value="book">
         <div class="date-pair">
           <label>Daftar masuk<input type="date" name="check_in" min="<?= date('Y-m-d') ?>" required value="<?= e($_POST['check_in'] ?? '') ?>"></label>

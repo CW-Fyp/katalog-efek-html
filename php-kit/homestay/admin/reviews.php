@@ -35,7 +35,7 @@ require_once __DIR__ . '/_top.php';
       <p><?= e($r['comment']) ?></p>
       <footer>
         <small class="muted"><?= e(date('d M Y', strtotime($r['created_at']))) ?></small>
-        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="delete_id" value="<?= (int)$r['id'] ?>"><button class="act act-no">🗑 Padam</button></form>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><?= csrf_field() ?><input type="hidden" name="delete_id" value="<?= (int)$r['id'] ?>"><button class="act act-no">🗑 Padam</button></form>
       </footer>
     </article>
   <?php endforeach; ?>

@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Log masuk admin</h1>
     <p class="al-sub">Kawasan terhad. Hanya untuk tuan rumah dan pentadbir sistem.</p>
     <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
-    <form method="post" class="stack">
+    <form method="post" class="stack"><?= csrf_field() ?>
       <label>E-mel admin<input type="email" name="email" required autofocus value="<?= e($_POST['email'] ?? '') ?>" placeholder="admin@homestay.com"></label>
       <label>Kata laluan
         <span class="pw"><input type="password" name="password" required placeholder="••••••••"><button type="button" class="pw-toggle" aria-label="Tunjuk kata laluan">👁</button></span>

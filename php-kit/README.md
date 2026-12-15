@@ -167,5 +167,5 @@ Projek penuh yang menjadi asal templat `templates/homestay.html`. Rupa sama; ver
 3. **Laluan folder:** kit dibina untuk `/homestaybookingsystem/`. Jika dipasang di laluan lain (cth akar domain `/`), tukar teks `/homestaybookingsystem/` dalam: `config.php` (`base_url`, `safe_next`), `sw.js` (`BASE`), `manifest.webmanifest`, `offline.html`, `.htaccess`, `assets/app.js`, `assets/chatbot.js`.
 4. Log masuk demo: pengguna `user@homestay.com` / `user123`, admin `admin@homestay.com` / `admin123` di `/admin/login.php`. **Tukar kata laluan admin sebelum guna sebenar.**
 
-Butiran chatbot: `homestay/docs/PANDUAN-CHATBOT.md`. Salinan SQL rujukan: `sql/homestay-database.sql`.
+Butiran chatbot: `homestay/docs/PANDUAN-CHATBOT.md`. SQL kit: `homestay/database.sql`.
 Versi tanpa pelayan (semua fungsi, data dalam localStorage): `templates/homestay.html`.

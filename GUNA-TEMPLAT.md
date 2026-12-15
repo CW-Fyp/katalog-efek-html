@@ -44,7 +44,7 @@ Jika pengguna mahu fungsi sebenar (borang, tempahan, admin):
 |---|---|---|
 | `restoran` | `php-kit/restoran/` | MySQL (`restoran/install.sql`, rujukan dalam `php-kit/sql/`) |
 | `korporat` | `php-kit/korporat/` | Tiada (CSV) |
-| `homestay` | `php-kit/homestay/` | MySQL (`homestay/database.sql`, salinan `php-kit/sql/homestay-database.sql`) |
+| `homestay` | `php-kit/homestay/` | MySQL (`homestay/database.sql`) |
 
 Peraturan PHP: `header.php` & `footer.php` berasingan, PHP 8.2, PDO prepared statement, `htmlspecialchars` untuk output.
 Rupa laman PHP mesti sama dengan templat HTML.

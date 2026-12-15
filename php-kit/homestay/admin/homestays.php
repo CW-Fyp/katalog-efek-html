@@ -79,7 +79,7 @@ require_once __DIR__ . '/_top.php';
 <?php if ($showForm): ?>
 <section class="apanel form-panel">
   <header><h2><?= $edit ? 'Kemas kini: ' . e($edit['name']) : 'Tambah homestay baharu' ?></h2><a href="homestays.php">✕ Tutup</a></header>
-  <form method="post" class="aform">
+  <form method="post" class="aform"><?= csrf_field() ?>
     <input type="hidden" name="id" value="<?= e($edit['id'] ?? '') ?>">
     <label class="span-2">Nama homestay<input type="text" name="name" required value="<?= e($edit['name'] ?? '') ?>"></label>
     <label>Kategori<select name="category"><?php foreach ($CATEGORIES as $c): ?><option <?= ($edit['category'] ?? '') === $c ? 'selected' : '' ?>><?= $c ?></option><?php endforeach; ?></select></label>
@@ -122,8 +122,8 @@ require_once __DIR__ . '/_top.php';
         </div>
         <div class="hcard-actions">
           <a class="act act-mid" href="?edit=<?= (int)$h['id'] ?>">✎ Edit</a>
-          <form method="post"><input type="hidden" name="toggle_id" value="<?= (int)$h['id'] ?>"><button class="act"><?= $h['is_active'] ? '🙈 Sorok' : '👁 Papar' ?></button></form>
-          <form method="post" onsubmit="return confirm('Padam homestay ini? Semua tempahan dan ulasannya juga akan dipadam.')"><input type="hidden" name="delete_id" value="<?= (int)$h['id'] ?>"><button class="act act-no">🗑</button></form>
+          <form method="post"><?= csrf_field() ?><input type="hidden" name="toggle_id" value="<?= (int)$h['id'] ?>"><button class="act"><?= $h['is_active'] ? '🙈 Sorok' : '👁 Papar' ?></button></form>
+          <form method="post" onsubmit="return confirm('Padam homestay ini? Semua tempahan dan ulasannya juga akan dipadam.')"><?= csrf_field() ?><input type="hidden" name="delete_id" value="<?= (int)$h['id'] ?>"><button class="act act-no">🗑</button></form>
         </div>
       </div>
     </article>

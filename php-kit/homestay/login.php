@@ -40,7 +40,7 @@ require_once __DIR__ . '/includes/header.php';
       <h1>Log masuk ke akaun anda</h1>
       <p class="muted">Urus tempahan, beri ulasan dan tempah lebih pantas.</p>
       <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?><?php if (str_contains($error, 'admin')): ?> <a href="admin/login.php">Pergi ke Portal Admin →</a><?php endif; ?></div><?php endif; ?>
-      <form method="post" class="stack">
+      <form method="post" class="stack"><?= csrf_field() ?>
         <input type="hidden" name="next" value="<?= e($next) ?>">
         <label>E-mel<input type="email" name="email" required autofocus value="<?= e($_POST['email'] ?? '') ?>" placeholder="nama@email.com"></label>
         <label>Kata laluan

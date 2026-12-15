@@ -233,3 +233,12 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Demo: admin@contoh.my / admin123, aina@contoh.my / demo123 (kata laluan dalam localStorage demo sahaja — kit PHP guna password_hash).
 - Pepijat dibetulkan semasa ujian: tukar tarikh memadam borang (kini nilai medan dikekalkan semasa render semula).
 - Keputusan pengguna: terjemahan EN DIHENTIKAN setakat v9.22 (sambung bila pengguna minta); kerja baharu BM sahaja. Tiada ZIP dihantar — push terus ke GitHub (ZIP AI lain hanya rujukan).
+
+## v9.24 (15 Dis 2026) — pembetulan audit (ponytail-audit)
+- **CSRF kit homestay**: `php-kit/homestay/config.php` kini ada `csrf_token()/csrf_field()/csrf_check()`; `csrf_check()` dipanggil di hujung config.php (disertakan semua halaman) → semua POST disemak; 11 borang POST ada `<?= csrf_field() ?>`. `homestay-php-kit.zip` dijana semula (kekal pautan muat turun): `cd /tmp/x && cp -r php-kit/homestay . && zip -qr homestay-php-kit.zip README.md homestay` (README.md di akar zip diambil dari zip lama).
+- **sw.js**: `js/i18n.js` (1 MB) dibuang dari pra-cache (dicache bila EN dipakai); VERSION `katalog-v39`.
+- **kamus.js**: hash guna `getElementById` (hash seperti `#1abc` tidak lagi menyebabkan ralat).
+- **Ujian dalam repo**: `tools/jalan-ujian.sh` (semak.py + csrf PHP + semua suite Playwright dalam `tools/tests/`; mula pelayan 8770 sementara; flag GAGAL bila Traceback/EXC/pageerror/overflow). Perlu playwright + chromium. JALANKAN PENUH sebelum setiap push.
+- **Sumber laman penuh**: `tools/penuh/` (fw.js, fw.css, site-*.js, build.py) menjana 5 laman (sekolah, bengkel, salun, gim, tuisyen) ke `templates/`. Selepas `python3 tools/penuh/build.py` JALANKAN `python3 tools/sync_catalog.py` (suntik semula TPL-INFO).
+- `.gitignore`: `__pycache__/`, `*.pyc` (2 fail .pyc dibuang dari git). `php-kit/sql/homestay-database.sql` dibuang (sama dengan `php-kit/homestay/database.sql`).
+- Keputusan pengguna: EN dihentikan setakat v9.22; tiada ZIP dihantar (push terus); ujian PENUH setiap kali.

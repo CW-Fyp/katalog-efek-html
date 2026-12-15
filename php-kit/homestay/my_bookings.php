@@ -44,7 +44,7 @@ function booking_row($b) {
     <div class="trip-side">
       <strong><?= rm($b['total_price']) ?></strong>
       <?php if ($b['status'] === 'pending'): ?>
-      <form method="post" onsubmit="return confirm('Batalkan tempahan ini?')">
+      <form method="post" onsubmit="return confirm('Batalkan tempahan ini?')"><?= csrf_field() ?>
         <input type="hidden" name="cancel_id" value="<?= (int)$b['id'] ?>">
         <button class="btn btn-sm btn-danger">Batal</button>
       </form>

@@ -76,3 +76,14 @@ function safe_next($next, $fallback) {
 // Senarai homestay dengan purata rating
 const HOMESTAY_SELECT = "SELECT h.*, COALESCE(ROUND(AVG(r.rating),1),0) AS rating, COUNT(r.id) AS review_count
     FROM homestays h LEFT JOIN reviews r ON r.homestay_id = h.id";
+
+// Perlindungan CSRF: setiap borang POST membawa token sesi; config.php disertakan oleh semua halaman, jadi semakan di sini meliputi semuanya
+function csrf_token() { return $_SESSION['csrf'] ??= bin2hex(random_bytes(32)); }
+function csrf_field() { return '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '">'; }
+function csrf_check() {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals($_SESSION['csrf'] ?? '', (string)($_POST['csrf'] ?? ''))) {
+        http_response_code(400);
+        die('Permintaan tidak sah (token CSRF). Muat semula halaman dan cuba lagi.');
+    }
+}
+csrf_check();

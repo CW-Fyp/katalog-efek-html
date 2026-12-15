@@ -73,7 +73,7 @@ require_once __DIR__ . '/_top.php';
         <td><span class="badge badge-<?= e($b['status']) ?>"><?= e(status_label($b['status'])) ?></span></td>
         <td class="actions">
           <?php foreach (['confirmed' => ['✓', 'Sahkan', 'ok'], 'cancelled' => ['✕', 'Batal', 'no'], 'pending' => ['↺', 'Pending', 'mid']] as $st => [$ic, $lbl, $cls]): if ($b['status'] === $st) continue; ?>
-            <form method="post"><input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>"><input type="hidden" name="status" value="<?= $st ?>">
+            <form method="post"><?= csrf_field() ?><input type="hidden" name="booking_id" value="<?= (int)$b['id'] ?>"><input type="hidden" name="status" value="<?= $st ?>">
               <button class="act act-<?= $cls ?>" title="<?= $lbl ?>"><?= $ic ?> <?= $lbl ?></button></form>
           <?php endforeach; ?>
         </td>
