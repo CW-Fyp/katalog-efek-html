@@ -40,7 +40,7 @@
 .spot-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .spot-hd h2{font-size:21px;margin:0;color:#fff}
 .spot-hd p{font-size:13.5px;color:#cbd5e1;margin:2px 0 0}
-.spot-all{background:#f97316;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:12px;white-space:nowrap}
+.spot-all{background:#f97316;color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:12px;white-space:nowrap}.spot-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spot-lnk{color:#cbd5e1;font-size:13px;font-weight:600}.spot-g:not(.all) .spot-x{display:none}
 .spot-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .spot-c{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:15px;padding:13px 14px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:4px;transition:transform .2s,background .2s}
 .spot-c:hover{transform:translateY(-3px);background:rgba(255,255,255,.15)}
@@ -70,7 +70,7 @@
   <section class="spot" aria-label="Sorotan Laman Web Penuh Hidup">
     <div class="spot-hd">
       <div><h2>🌟 15 Laman Web Penuh (Hidup) — Bukan Sekadar Landing Page</h2><p>Setiap templat ialah website berbilang halaman lengkap dengan akaun pengguna, troli/tempahan, portal admin CRUD &amp; data tersimpan dalam satu fail HTML.</p></div>
-      <a class="spot-all" href="templat.html?cat=penuh">Lihat Semua 15 Laman Penuh →</a>
+      <div class="spot-btns"><button type="button" class="spot-all" id="spotMore" aria-expanded="false">Tunjuk semua 15 ▾</button><a class="spot-lnk" href="templat.html?cat=penuh">Buka dalam Templat →</a></div>
     </div>
     <div class="spot-g">
       <a class="spot-c" href="templates/penuh-pelancongan.html" target="_blank" rel="noopener"><b>✈️ JelajahNusa — Pelancongan</b><span>Peta SVG, 4 mata wang, pembina itinerari PDF, e-baucar QR &amp; Admin.</span></a>
@@ -79,6 +79,15 @@
       <a class="spot-c" href="templates/penuh-projek.html" target="_blank" rel="noopener"><b>⚡ KerjaRuang — Agensi &amp; Kanban</b><span>Kalkulator sebut harga, Kanban, pemasa kerja langsung &amp; invois FPX.</span></a>
       <a class="spot-c" href="templates/penuh-komuniti.html" target="_blank" rel="noopener"><b>💬 ForumBina — Komuniti Q&amp;A</b><span>Undi naik, reputasi, tanda jawapan terbaik &amp; tema 3-keadaan.</span></a>
       <a class="spot-c" href="templates/penuh-kedai.html" target="_blank" rel="noopener"><b>🛍️ Pasara.my — E-Dagang Penuh</b><span>Troli, baucer JIMAT10, jejak pesanan, Admin CRUD &amp; Chatbot.</span></a>
+      <a class="spot-c spot-x" href="templates/penuh-restoran.html" target="_blank" rel="noopener"><b>🍜 SeleraNusa — Restoran + KDS</b><span>Menu 14 hidangan, tempah meja ikut kapasiti slot &amp; paparan dapur langsung.</span></a>
+      <a class="spot-c spot-x" href="templates/penuh-klinik.html" target="_blank" rel="noopener"><b>🩺 MediSentosa — Klinik</b><span>Papan giliran langsung, tempah slot kosong, portal pesakit &amp; doktor.</span></a>
+      <a class="spot-c spot-x" href="templates/penuh-akademi.html" target="_blank" rel="noopener"><b>🎓 AkademiBina — Kursus Online</b><span>Bilik belajar, kuiz automatik, sijil PDF &amp; Q&amp;A.</span></a>
+      <a class="spot-c spot-x" href="templates/penuh-hartanah.html" target="_blank" rel="noopener"><b>🏡 Kediaman.my — Hartanah</b><span>Carian pintar, pelan lantai SVG, kalkulator pinjaman &amp; banding.</span></a>
+      <a class="spot-c spot-x" href="templates/penuh-sekolah.html" target="_blank" rel="noopener"><b>🏫 SK Taman Harmoni — Sekolah</b><span>Semak keputusan ikut IC, kalendar, pendaftaran 3 langkah.</span></a>
+      <a class="spot-c spot-x" href="templates/penuh-bengkel.html" target="_blank" rel="noopener"><b>🔧 AutoPro — Bengkel</b><span>Anggaran kos + SST, tempah slot &amp; jejak kenderaan ikut plat.</span></a>
+      <a class="spot-c spot-x" href="templates/penuh-salun.html" target="_blank" rel="noopener"><b>💇 Ayu Salun — Tempahan</b><span>Servis → stylist → slot, slider sebelum/selepas &amp; mata ganjaran.</span></a>
+      <a class="spot-c spot-x" href="templates/penuh-gim.html" target="_blank" rel="noopener"><b>🏋️ FitZone — Gim &amp; Kelas</b><span>Baki tempat kelas langsung, BMI/TDEE &amp; kad ahli.</span></a>
+      <a class="spot-c spot-x" href="templates/penuh-tuisyen.html" target="_blank" rel="noopener"><b>📚 Cemerlang — Tuisyen</b><span>Kuiz percubaan, daftar pelajar, yuran + resit &amp; kehadiran.</span></a>
     </div>
   </section>
 
@@ -137,6 +146,8 @@
 <script src="js/site.js"></script>
 <script>
 (()=>{
+  const sb=document.getElementById('spotMore'),sg=document.querySelector('.spot-g');
+  if(sb)sb.addEventListener('click',()=>{const on=sg.classList.toggle('all');sb.textContent=on?'Tunjuk kurang ▴':'Tunjuk semua 15 ▾';sb.setAttribute('aria-expanded',on)});
   const katSet=new Set(['efek.html','pustaka.html','efek-ui.html','idea-ralat.html','idea-projek.html','reka-bentuk.html','teknologi.html','banding.html','makmal-3d.html','pakej-industri.html','alat-crud-php.html','templat.html']);
   const cards=[...document.querySelectorAll('#hubGrid > a.hc')];
   document.querySelectorAll('[data-ht]').forEach(btn=>btn.addEventListener('click',()=>{

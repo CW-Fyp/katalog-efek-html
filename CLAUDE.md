@@ -250,3 +250,9 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Pepijat dijumpai & dibetulkan: `penuh-komuniti` melimpah mendatar di 390px pada halaman soalan (`.q-item` grid `64px 1fr` mengembang ikut `<pre>`) → `minmax(0,1fr)`.
 - Jurang ujian dibetulkan: `tools/jalan-ujian.sh` tidak menandakan GAGAL untuk output `bad [(...)]` penuh.py; kini ditandakan. Runner hanya papar 4 baris terakhir tiap suite — untuk lihat semua guna `python3 tools/tests/penuh.py <nama>` terus.
 - Laporan ZIP sendiri: privasi bersih, tiada skrip luaran, JS sintaks OK. Tiada ZIP dihantar; push terus.
+
+## v9.26 (16 Dis 2026) — sorotan 15 kad + ujian aliran 5 laman penuh baharu
+- `index.html`: sorotan "15 Laman Web Penuh" kini ada 15 kad (6 kelihatan; `.spot-x` disembunyi sehingga `.spot-g.all`). Butang `#spotMore` (aria-expanded) tunjuk semua/kurang; pautan kedua "Buka dalam Templat" ke `templat.html?cat=penuh`. Tambah laman penuh baharu = tambah satu `<a class="spot-c spot-x">`.
+- `tools/tests/flow2.py`: ujian aliran pelancongan, kerja, acara, projek, komuniti (26 semakan): log masuk salah ditolak, log masuk betul, tindakan utama (tempah, mohon, beli tiket, sebut harga, soalan/jawapan/undi), peranan admin. Penilaian = perubahan data dalam localStorage. Beralih peranan guna butang `button[data-role]` (klik melalui JS kerana bar peranan sentiasa bergerak); selepas log masuk berjaya halaman keluar dari `#masuk`.
+- Nota data demo: Aiman (kerja) sudah memohon j1 (guna j3); kod promo rawak ditolak (borang diuji tanpa promo); `min` pada input nombor dihormati.
+- `tools/jalan-ujian.sh`: `flow2` didaftar; perkataan ` GAGAL ` dalam output suite kini dianggap kegagalan. sw `katalog-v41`.
