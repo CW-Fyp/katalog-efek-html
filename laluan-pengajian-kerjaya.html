@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laluan Diploma, Degree, Master &amp; 6 Pengkhususan IT/CS — Katalog Web</title>
+<meta name="description" content="Panduan peralihan Diploma ke Degree, Kerja atau Master beserta 6 pengkhususan IT/CS (AI, Software Engineering, Networking, Data Science, IM &amp; Game).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Laluan Diploma, Degree, Master &amp; 6 Pengkhususan IT/CS — Katalog Web">
+<meta property="og:description" content="Apa perlu dikukuhkan dari Diploma ke Degree, Master atau industri beserta peta 6 pengkhususan IT/CS dan simulator cara AI bekerja.">
+<meta property="og:locale" content="ms_MY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.lp-tablist{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid #e7e2db;padding-bottom:2px;margin:10px 0;scrollbar-width:thin}
+.lp-tablist button{flex:none;position:relative;border:0;background:none;padding:10px 14px;font:700 13.5px system-ui;color:#475569;cursor:pointer;white-space:nowrap}
+.lp-tablist button[aria-selected="true"]{color:#0f766e}
+.lp-tablist button[aria-selected="true"]::after{content:"";position:absolute;inset:auto 0 -2px;border-block-end:3px solid #0f766e}
+.lp-panel-in{background:#fff;border:1px solid #cfe7e4;border-radius:16px;padding:16px;margin-top:10px}
+.lp-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:10px 0}
+.lp-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:13.5px;min-width:0}
+.lp-box h4{margin:0 0 6px;color:#0b5a54;font-size:14.5px}
+.lp-box ul{padding-left:18px;margin:4px 0}
+.lp-box li{margin:4px 0}
+.mj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;margin:10px 0}
+.mj-btn{border:2px solid #cfe7e4;background:#fff;border-radius:14px;padding:10px;text-align:left;cursor:pointer;font:700 13px system-ui;color:#0f172a;transition:border-color .15s,background .15s}
+.mj-btn small{display:block;font-weight:500;color:#64748b;font-size:11.5px;margin-top:2px}
+.mj-btn[aria-pressed="true"]{background:#0f766e;border-color:#0f766e;color:#fff}
+.mj-btn[aria-pressed="true"] small{color:#ccfbf1}
+.ai-pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin:10px 0}
+.ai-st{border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:10px;cursor:pointer;text-align:left;font:inherit}
+.ai-st b{display:block;color:#0b5a54;font-size:13.5px}
+.ai-st small{display:block;color:#64748b;font-size:12px;margin-top:2px}
+.ai-st.on{border-color:#0f766e;background:#f0fdfa}
+.adv-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.adv-f label{display:grid;gap:4px;font-size:13.5px;font-weight:600;margin:0;min-width:0}
+.adv-f select{padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:14px system-ui;background:#fff;width:100%;min-width:0;max-width:100%}
+.chk-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.chk-list li label{display:flex;align-items:flex-start;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;font-size:13.5px;cursor:pointer;margin:0}
+.chk-list input{margin-top:3px;width:17px;height:17px;accent-color:#0f766e;flex-shrink:0}
+.chk-done{text-decoration:line-through;color:#64748b}
+.acc-wrap details{background:#fff;border:1px solid #cfe7e4;border-radius:14px;margin:8px 0;padding:0 14px}
+.acc-wrap summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 0;font-weight:700;cursor:pointer;color:#0b5a54}
+.acc-wrap summary::-webkit-details-marker{display:none}
+.acc-wrap summary::before{content:"▸";display:inline-block;transition:rotate .2s;rotate:0deg;font-size:14px;flex-shrink:0}
+.acc-wrap details[open]>summary::before{rotate:90deg}
+.acc-wrap details::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+.acc-wrap details:not([open])::details-content{block-size:0}
+@media(prefers-reduced-motion:no-preference){.acc-wrap details::details-content{transition:block-size .28s ease,content-visibility .28s ease allow-discrete;transition-behavior:allow-discrete}}
+.acc-body{padding:0 0 14px;font-size:14px}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/laluan-pengajian-kerjaya.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/laluan-pengajian-kerjaya.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Katalog Web: belajar dan bina laman web"><meta name="twitter:title" content="Laluan Diploma, Degree, Master &amp; 6 Pengkhususan IT/CS — Katalog Web"><meta name="twitter:description" content="Panduan peralihan Diploma ke Degree, Kerja atau Master beserta 6 pengkhususan IT/CS (AI, Software Engineering, Networking, Data Science, IM &amp; Game)."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Laluan Diploma, Degree, Master & 6 Pengkhususan IT/CS — Katalog Web", "description": "Panduan peralihan Diploma ke Degree, Kerja atau Master beserta 6 pengkhususan IT/CS (AI, Software Engineering, Networking, Data Science, IM & Game).", "url": "https://cw-fyp.github.io/katalog-efek-html/laluan-pengajian-kerjaya.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+<header class="pg-head">
+  <h1>Laluan Pengajian &amp; 6 Pengkhususan IT/CS 🧭</h1>
+  <p>Peta jelas untuk pelajar yang baru mahu mula, pelajar Diploma yang bersedia melangkah ke Degree, serta graduan Degree yang memilih antara masuk industri atau sambung Master.</p>
+</header>
+
+<div class="bar" style="justify-content:flex-start">
+  <a class="chip" href="#s-1">Peralihan Tahap</a>
+  <a class="chip" href="#s-2">6 Pengkhususan (Majoring)</a>
+  <a class="chip" href="#s-3">Fokus: Cara AI Bekerja</a>
+  <a class="chip" href="#s-4">Penasihat &amp; Senarai Semak</a>
+  <a class="chip" href="#s-5">Soalan Lazim</a>
+  <a class="chip" href="#s-6">Kuiz</a>
+</div>
+
+<section class="sec" id="s-1">
+  <h2><span class="n">1</span>Peta Peralihan: Apa Perlu Dikukuhkan Sebelum Melangkah?</h2>
+  <p class="lead">Ramai pelajar rasa terkejut bukan kerana tidak pandai, tetapi kerana tidak tahu jurang sebenar antara tahap. Pilih fasa anda di bawah untuk lihat perkara wajib dikuasai.</p>
+  <div class="lp-tablist" id="stageTabs" role="tablist" aria-label="Fasa peralihan pengajian dan kerjaya">
+    <button type="button" id="st-spm" role="tab" aria-selected="true" data-s="spm">🌱 SPM / Asasi → Masuk Kuliah</button>
+    <button type="button" id="st-dip" role="tab" aria-selected="false" data-s="dip">🎓 Diploma → Degree</button>
+    <button type="button" id="st-work" role="tab" aria-selected="false" data-s="work">💼 Degree → Masuk Kerja</button>
+    <button type="button" id="st-msc" role="tab" aria-selected="false" data-s="msc">🔬 Degree → Sambung Master</button>
+  </div>
+  <div id="stagePanel" role="tabpanel" aria-labelledby="st-spm">
+    <div class="lp-panel-in" id="stageBody"></div>
+  </div>
+</section>
+
+<section class="sec" id="s-2">
+  <h2><span class="n">2</span>Terokai 6 Cabang Pengkhususan (Majoring) CS &amp; IT</h2>
+  <p class="lead">Di peringkat Degree dan industri, bidang teknologi terbahagi kepada beberapa cabang besar. Klik setiap pengkhususan untuk lihat fokus subjek, bahasa, alat wajib dan jenis kerjaya.</p>
+  <div class="mj-grid" id="majorBtns">
+    <button type="button" class="mj-btn" aria-pressed="true" data-m="ai">🤖 Intelligent Systems (AI)<small>ML, Deep Learning, LLM, CV</small></button>
+    <button type="button" class="mj-btn" aria-pressed="false" data-m="swe">⚙️ Software Engineering<small>SDLC, Seni Bina, Testing, Web</small></button>
+    <button type="button" class="mj-btn" aria-pressed="false" data-m="net">🌐 Networking &amp; Sekuriti<small>TCP/IP, Linux, Cloud, SOC</small></button>
+    <button type="button" class="mj-btn" aria-pressed="false" data-m="ds">📊 Data Science<small>Statistik, Pandas, BI, Ramalan</small></button>
+    <button type="button" class="mj-btn" aria-pressed="false" data-m="im">🗂️ Information Management<small>Rekod, PDPA, ERP, Tadbir Urus</small></button>
+    <button type="button" class="mj-btn" aria-pressed="false" data-m="mm">🎮 Multimedia &amp; Game<small>UI/UX, 3D, C# Unity/Godot</small></button>
+  </div>
+  <div class="dm" id="majorDetail"></div>
+</section>
+
+<section class="sec" id="s-3">
+  <h2><span class="n">3</span>Fokus Mendalam: Bagaimana Intelligent Systems &amp; AI Bekerja?</h2>
+  <p class="lead">Pelajar pengkhususan <strong>Intelligent Systems / AI</strong> perlu faham bahawa AI bukan sihir: ia adalah gabungan data, matematik, latihan model dan pengaturcaraan. Klik setiap langkah aliran di bawah untuk lihat apa yang berlaku di sebalik tabir.</p>
+  <div class="dm">
+    <div class="ai-pipe" id="aiPipe">
+      <button type="button" class="ai-st on" data-i="0"><b>1. Data Mentah</b><small>Teks, imej, jadual CSV</small></button>
+      <button type="button" class="ai-st" data-i="1"><b>2. Pra-Proses</b><small>Bersih, label &amp; pecahan</small></button>
+      <button type="button" class="ai-st" data-i="2"><b>3. Latihan Model</b><small>Belajar pola &amp; weights</small></button>
+      <button type="button" class="ai-st" data-i="3"><b>4. Penilaian</b><small>Accuracy, F1, Loss</small></button>
+      <button type="button" class="ai-st" data-i="4"><b>5. Inferens / API</b><small>Guna dalam web &amp; app</small></button>
+    </div>
+    <div id="aiStepInfo" style="margin-top:8px"></div>
+  </div>
+
+  <div class="dm">
+    <h4>🧩 Bandingkan 4 Jenis Sistem Pintar &amp; Modul Bahasanya</h4>
+    <div class="tw">
+      <table class="tb">
+        <thead><tr><th>Jenis Sistem</th><th>Cara Ia Bekerja</th><th>Contoh Dunia Sebenar</th><th>Bahasa &amp; Pustaka Utama</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rule-Based / Sistem Pakar</strong></td><td>Peraturan <code>IF-THEN</code> yang ditulis oleh pakar manusia.</td><td>Penapis permohonan pinjaman asas, sistem triage awal.</td><td>Python, Prolog, C#, SQL</td></tr>
+          <tr><td><strong>Machine Learning Klasik</strong></td><td>Belajar pola statistik daripada jadual data berlabel (Supervised/Unsupervised).</td><td>Ramal harga rumah, kesan transaksi kad kredit palsu.</td><td>Python: <code>pandas</code>, <code>scikit-learn</code>, <code>XGBoost</code></td></tr>
+          <tr><td><strong>Deep Learning &amp; Visi (CV)</strong></td><td>Rangkaian saraf berlapis (CNN/RNN) belajar terus daripada piksel imej atau audio.</td><td>Kesan penyakit daun padi, pengecaman plat nombor kereta.</td><td>Python: <code>PyTorch</code>, <code>TensorFlow</code>, <code>OpenCV</code>, <code>YOLO</code></td></tr>
+          <tr><td><strong>Generative AI &amp; LLM / RAG</strong></td><td>Model Transformer meramal token dan merujuk dokumen tempatan (RAG) + alat (MCP).</td><td>Pembantu pelanggan dokumen syarikat, pembantu kod, ringkas laporan.</td><td>Python / JS / Dart + API Gemini/Claude, <code>FastAPI</code>, Vector DB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s-4">
+  <h2><span class="n">4</span>Penasihat Pelan Fokus Peribadi &amp; Senarai Semak (Tersimpan)</h2>
+  <p class="lead">Pilih tahap semasa, cabang minat dan matlamat anda. Sistem menjana pelan fokus peribadi berserta senarai semak yang disimpan dalam pelayar (<code>localStorage</code>).</p>
+  <div class="dm">
+    <div class="adv-f">
+      <label>Tahap Semasa Anda
+        <select id="advStage">
+          <option value="spm">Baru Mula (SPM / Asasi / Semester 1)</option>
+          <option value="dip" selected>Pelajar Diploma (Mahu Sambung Degree)</option>
+          <option value="work">Pelajar Degree (Mahu Masuk Industri)</option>
+          <option value="msc">Graduan Degree (Mahu Sambung Master)</option>
+        </select>
+      </label>
+      <label>Cabang Pengkhususan Pilihan
+        <select id="advMajor">
+          <option value="ai">Intelligent Systems &amp; AI</option>
+          <option value="swe">Software Engineering</option>
+          <option value="net">Networking &amp; Cybersecurity</option>
+          <option value="ds">Data Science &amp; Analytics</option>
+          <option value="im">Information Management / MIS</option>
+          <option value="mm">Multimedia, UI/UX &amp; Game Dev</option>
+        </select>
+      </label>
+    </div>
+    <div id="advOut"></div>
+  </div>
+</section>
+
+<section class="sec" id="s-5">
+  <h2><span class="n">5</span>Soalan Lazim Pelajar Diploma, Degree &amp; Master</h2>
+  <p class="lead">Jawapan jujur untuk persoalan yang paling kerap ditanya oleh pelajar sebelum membuat keputusan besar.</p>
+  <div class="acc-wrap">
+    <details open>
+      <summary>Dari Diploma ke Degree: perlukah saya tunggu kelas bermula untuk belajar algoritma dan matematik?</summary>
+      <div class="acc-body">
+        <p>Tidak perlu tunggu. Pelajar Diploma biasanya sudah kuat membina borang dan sistem praktikal (PHP/HTML/SQL), tetapi cabaran terbesar di Degree ialah <strong>Struktur Data &amp; Algoritma (DSA)</strong>, <strong>Matematik Diskret</strong>, <strong>Pengaturcaraan Berorientasikan Objek (OOP)</strong> yang kemas dan <strong>kaedah penyelidikan FYP</strong>. Luangkan 4 minggu cuti semester untuk ulang kaji 4 topik ini dan semester pertama Degree akan terasa jauh lebih ringan.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Antara terus bekerja selepas Degree atau sambung Master, mana lebih baik?</summary>
+      <div class="acc-body">
+        <p>Jika matlamat anda ialah menjadi <strong>pembina perisian/jurutera industri</strong>, bekerja 1 hingga 2 tahun dahulu memberi pengalaman sistem sebenar yang sangat bernilai. Sambung <strong>Master secara terus</strong> sangat sesuai jika anda menyasarkan kerjaya pensyarah/penyelidik R&amp;D, bidang khusus berintensif teori seperti penyelidikan AI/Sains Data, atau mendapat tajaan biasiswa penuh.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Apakah beza Master Kerja Kursus (Coursework), Campuran (Mixed) dan Penyelidikan (Research)?</summary>
+      <div class="acc-body">
+        <ul>
+          <li><strong>Kerja Kursus (Coursework):</strong> Fokus kelas mingguan + projek akhir (~1–1.5 tahun). Paling sesuai untuk profesional bekerja yang mahu naik taraf kemahiran industri.</li>
+          <li><strong>Campuran (Mixed Mode):</strong> Separuh subjek kelas, separuh disertasi penyelidikan. Seimbang antara praktikal dan akademik.</li>
+          <li><strong>Penyelidikan Penuh (Full Research):</strong> Tiada kelas biasa; fokus eksperimen, kajian literatur, penerbitan jurnal dan tesis penuh (~2 tahun). Laluan paling terus ke PhD dan R&amp;D.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>Saya minat Intelligent Systems (AI), tetapi matematik saya sederhana. Masih boleh masuk?</summary>
+      <div class="acc-body">
+        <p>Boleh, asalkan anda sanggup mengukuhkan <strong>3 cabang matematik praktikal</strong> secara berperingkat: <strong>Aljabar Linear asas</strong> (vektor dan matriks), <strong>Kebarangkalian &amp; Statistik</strong> (purata, sisihan piawai, taburan), dan <strong>Kalkulus asas</strong> (konsep kecerunan untuk mengurangkan ralat model). Mulakan dengan Python dan eksperimen visual supaya matematik terasa bermakna, bukan sekadar menghafal formula.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="s-6">
+  <h2><span class="n">6</span>Uji kefahaman</h2>
+  <p class="lead">Jawab 4 soalan ringkas untuk mengesahkan peta peralihan dan cabang IT/CS.</p>
+  <div id="qz"></div>
+</section>
+
+</div>
+<script src="js/site.js"></script>
+<script src="js/belajar-core.js"></script>
+<script src="js/laluan-pengajian-kerjaya.js"></script>
+</body>
+</html>

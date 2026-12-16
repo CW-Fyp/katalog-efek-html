@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asas Dart &amp; Flutter untuk Pemula — Katalog Web</title>
+<meta name="description" content="Belajar bahasa Dart dan widget Flutter dari asas: pemboleh ubah, null safety, fungsi, kelas, async/await dan simulator skrin aplikasi telefon secara langsung.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Asas Dart &amp; Flutter untuk Pemula — Katalog Web">
+<meta property="og:description" content="Belajar bahasa Dart dan widget Flutter dari asas bersama simulator skrin telefon interaktif.">
+<meta property="og:locale" content="ms_MY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.dart-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px;align-items:start}
+@media(max-width:760px){.dart-grid{grid-template-columns:minmax(0,1fr)}}
+.phone-frame{background:#0f172a;border-radius:28px;padding:12px;max-width:300px;margin:0 auto;box-shadow:0 16px 36px rgba(15,23,42,.22);border:3px solid #334155}
+.phone-notch{width:84px;height:14px;background:#0f172a;border-radius:0 0 10px 10px;margin:-4px auto 8px;position:relative;z-index:2}
+.phone-screen{background:#f8fafc;border-radius:18px;min-height:370px;overflow:hidden;display:flex;flex-direction:column;color:#0f172a;border:1px solid #cbd5e1}
+.fl-appbar{padding:12px 14px;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between}
+.fl-body{padding:16px 14px;flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:center;text-align:center}
+.fl-fab-wrap{padding:10px 14px;display:flex;justify-content:flex-end}
+.fl-btn{border:0;border-radius:10px;padding:10px 18px;font:700 13.5px system-ui;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .12s}
+.fl-btn:active{transform:scale(.96)}
+.fl-out{background:transparent;border:2px solid currentColor}
+.fl-txt{background:transparent;border:0}
+.fl-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;width:100%;text-align:left;box-shadow:0 4px 12px rgba(15,23,42,.06)}
+.fl-input{width:100%;padding:9px 11px;border:2px solid #94a3b8;border-radius:10px;font:13.5px system-ui;background:#fff;color:#0f172a}
+.fl-fab{width:46px;height:46px;border-radius:14px;border:0;color:#fff;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 6px 14px rgba(15,23,42,.24)}
+.fl-toast{font-size:12px;background:#1e293b;color:#f8fafc;padding:7px 12px;border-radius:8px;margin-top:4px;width:100%}
+.fl-ctrl{display:grid;gap:8px}
+.fl-ctrl label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.fl-ctrl input,.fl-ctrl select{padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:14px system-ui;background:#fff;color:#0f172a;max-width:100%}
+.acc-wrap details{background:#fff;border:1px solid #cfe7e4;border-radius:14px;margin:8px 0;padding:0 14px}
+.acc-wrap summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 0;font-weight:700;cursor:pointer;color:#0b5a54}
+.acc-wrap summary::-webkit-details-marker{display:none}
+.acc-wrap summary::before{content:"▸";display:inline-block;transition:rotate .2s;rotate:0deg;font-size:14px;flex-shrink:0}
+.acc-wrap details[open]>summary::before{rotate:90deg}
+.acc-wrap details::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+.acc-wrap details:not([open])::details-content{block-size:0}
+@media(prefers-reduced-motion:no-preference){.acc-wrap details::details-content{transition:block-size .28s ease,content-visibility .28s ease allow-discrete;transition-behavior:allow-discrete}}
+.acc-body{padding:0 0 14px;font-size:14px}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.dm pre.cd{max-width:100%}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-dart.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-dart.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Asas Dart &amp; Flutter untuk Pemula — Katalog Web"><meta name="twitter:description" content="Belajar bahasa Dart dan widget Flutter dari asas: pemboleh ubah, null safety, fungsi, kelas, async/await dan simulator skrin aplikasi telefon secara langsung."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Asas Dart & Flutter untuk Pemula — Katalog Web", "description": "Belajar bahasa Dart dan widget Flutter dari asas: pemboleh ubah, null safety, fungsi, kelas, async/await dan simulator skrin aplikasi telefon secara langsung.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-dart.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+<header class="pg-head">
+  <h1>Asas Dart &amp; Flutter 🎯</h1>
+  <p>Satu bahasa untuk bina aplikasi Android, iOS, Web dan Desktop sekali jalan. Fahami asas sintaks Dart dan cuba simulator skrin Flutter di bawah.</p>
+</header>
+
+<div class="bar" style="justify-content:flex-start">
+  <a class="chip" href="#s-1">Apa itu Dart?</a>
+  <a class="chip" href="#s-2">Asas Sintaks</a>
+  <a class="chip" href="#s-3">Null Safety</a>
+  <a class="chip" href="#s-4">Simulator Flutter</a>
+  <a class="chip" href="#s-5">Langkah Mula</a>
+  <a class="chip" href="#s-6">Kuiz</a>
+</div>
+
+<section class="sec" id="s-1">
+  <h2><span class="n">1</span>Kenapa belajar Dart dan Flutter?</h2>
+  <p class="lead"><strong>Dart</strong> ialah bahasa pengaturcaraan ciptaan Google, dan <strong>Flutter</strong> ialah rangka kerja (framework) yang menggunakan Dart untuk melukis antara muka aplikasi mudah alih, web dan desktop daripada satu pangkalan kod sahaja.</p>
+  <div class="cmp-grid">
+    <div class="dm">
+      <h4>📱 Satu Kod, Semua Skrin</h4>
+      <p>Tulis sekali dalam Dart, jana aplikasi <strong>Android (.apk)</strong>, <strong>iOS (.ipa)</strong>, <strong>Web</strong> dan <strong>Windows/macOS</strong> tanpa perlu belajar 4 bahasa berasingan.</p>
+    </div>
+    <div class="dm">
+      <h4>⚡ Hot Reload (Kurang 1 Saat)</h4>
+      <p>Tukar warna butang atau susunan teks, tekan simpan, dan skrin telefon terus berubah serta-merta tanpa mula semula aplikasi.</p>
+    </div>
+    <div class="dm">
+      <h4>🧱 Semuanya Ialah Widget</h4>
+      <p>Teks, butang, baris, lajur, padding malah seluruh skrin ialah <strong>Widget</strong> yang disusun seperti blok Lego bersarang.</p>
+    </div>
+  </div>
+  <div class="tip"><b>Mahu senarai fungsi lengkap?</b> Buka <a href="fungsi-dart.html">Pustaka 42 Fungsi Dart &amp; Widget Flutter</a> untuk semak butang, susun atur, borang, navigasi dan API.</div>
+</section>
+
+<section class="sec" id="s-2">
+  <h2><span class="n">2</span>Asas Sintaks Dart 3 (Klik topik untuk lihat kod)</h2>
+  <p class="lead">Jika anda pernah lihat JavaScript, Java atau C#, sintaks Dart sangat mudah dikenali kerana menggunakan kurungan <code>{ }</code> dan noktah bertitik <code>;</code>.</p>
+  <div class="chips" id="dartTabs" role="tablist" aria-label="Topik asas Dart">
+    <button type="button" class="on" role="tab" aria-selected="true" data-t="var">Pemboleh Ubah</button>
+    <button type="button" role="tab" aria-selected="false" data-t="fn">Fungsi &amp; Arrow</button>
+    <button type="button" role="tab" aria-selected="false" data-t="list">List &amp; Map</button>
+    <button type="button" role="tab" aria-selected="false" data-t="cls">Kelas &amp; Objek</button>
+    <button type="button" role="tab" aria-selected="false" data-t="async">Async / Await</button>
+  </div>
+  <div class="dm">
+    <h4 id="dtTitle">Pemboleh ubah (var, final, const)</h4>
+    <p id="dtDesc">Gunakan <code>final</code> untuk nilai yang ditetapkan sekali semasa larian, dan <code>const</code> untuk nilai tetap sejak awal kompil.</p>
+    <pre class="cd" id="dtCode"></pre>
+    <div class="out" id="dtOut"></div>
+  </div>
+</section>
+
+<section class="sec" id="s-3">
+  <h2><span class="n">3</span>Null Safety: Cegah Aplikasi Terhenti (Crash)</h2>
+  <p class="lead">Salah satu punca terbesar aplikasi telefon terhenti ialah nilai kosong (<code>null</code>). Dart menyemaknya sebelum aplikasi dijalankan lagi.</p>
+  <div class="tw">
+    <table class="tb">
+      <thead><tr><th>Simbol</th><th>Maksud Mudah</th><th>Contoh Dart</th></tr></thead>
+      <tbody>
+        <tr><td><code>String nama</code></td><td>Tidak boleh kosong (wajib ada teks).</td><td><code>String nama = 'Aina';</code></td></tr>
+        <tr><td><code>String? gelaran</code></td><td>Boleh jadi <code>null</code> (pilihan).</td><td><code>String? gelaran = null;</code></td></tr>
+        <tr><td><code>??</code></td><td>Nilai ganti jika sebelah kiri kosong.</td><td><code>print(gelaran ?? 'Tetamu');</code></td></tr>
+        <tr><td><code>?.</code></td><td>Panggil sifat hanya jika bukan <code>null</code>.</td><td><code>int? p = gelaran?.length;</code></td></tr>
+        <tr><td><code>late</code></td><td>Janji akan diisi sebelum digunakan.</td><td><code>late String token;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="dm">
+    <h4>🧪 Uji Operator Null Safety</h4>
+    <label><b>Nilai input:</b>
+      <select id="nsSel">
+        <option value="Aina Sofea">'Aina Sofea' (ada nilai)</option>
+        <option value="">null (kosong)</option>
+      </select>
+    </label>
+    <div class="out" id="nsOut"></div>
+  </div>
+</section>
+
+<section class="sec" id="s-4">
+  <h2><span class="n">4</span>Simulator Widget Flutter Langsung (Bina Butang &amp; UI)</h2>
+  <p class="lead">Tukar jenis widget, teks, warna dan ikon di sebelah kiri. Perhatikan bagaimana pratonton skrin telefon dan kod Dart dikemas kini serentak.</p>
+  <div class="dm">
+    <div class="dart-grid">
+      <div class="fl-ctrl">
+        <label>Pilih Widget Utama
+          <select id="flWidget">
+            <option value="elevated">ElevatedButton (Butang Utama Berbayang)</option>
+            <option value="outlined">OutlinedButton (Butang Garis Luar)</option>
+            <option value="text">TextButton (Butang Teks Ringan)</option>
+            <option value="card">Card + ListTile (Kad Maklumat)</option>
+            <option value="input">TextField + Butang Hantar</option>
+          </select>
+        </label>
+        <label>Teks Label / Tajuk
+          <input id="flLabel" type="text" value="Tempah Sekarang" maxlength="32">
+        </label>
+        <label>Warna Tema (Color)
+          <select id="flColor">
+            <option value="#0f766e|Colors.teal">Teal (Colors.teal)</option>
+            <option value="#2563eb|Colors.blue">Biru (Colors.blue)</option>
+            <option value="#ea580c|Colors.deepOrange">Jingga (Colors.deepOrange)</option>
+            <option value="#7c3aed|Colors.deepPurple">Ungu (Colors.deepPurple)</option>
+            <option value="#be123c|Colors.pink">Merah Jambu (Colors.pink)</option>
+          </select>
+        </label>
+        <label>Ikon Depan (Icons.*)
+          <select id="flIcon">
+            <option value="🛒|Icons.shopping_cart">🛒 Troli (shopping_cart)</option>
+            <option value="🚀|Icons.rocket_launch">🚀 Lancar (rocket_launch)</option>
+            <option value="❤️|Icons.favorite">❤️ Suka (favorite)</option>
+            <option value="📩|Icons.send">📩 Hantar (send)</option>
+            <option value="⭐|Icons.star">⭐ Bintang (star)</option>
+          </select>
+        </label>
+        <div>
+          <button type="button" class="btn" id="flCopy">Salin Kod Dart</button>
+          <span id="flCopied" class="pill" style="display:none">✓ Disalin</span>
+        </div>
+        <pre class="cd" id="flCode"></pre>
+      </div>
+      <div>
+        <div class="phone-frame" aria-label="Pratonton skrin Flutter">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="fl-appbar" id="flBar"><span>Aplikasi Demo</span><span>12:30</span></div>
+            <div class="fl-body" id="flStage"></div>
+            <div class="fl-fab-wrap">
+              <button type="button" class="fl-fab" id="flFab" aria-label="FloatingActionButton tambah">+</button>
+            </div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:10px;font-size:13px">Cuba klik butang atau ikon <strong>+</strong> di dalam skrin telefon untuk lihat tindak balas <code>setState()</code> dan <code>SnackBar</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s-5">
+  <h2><span class="n">5</span>Langkah Pasang &amp; Jalankan Projek Flutter Pertama</h2>
+  <p class="lead">Buka setiap langkah di bawah apabila bersedia memasang Flutter di komputer anda atau cuba terus di pelayar tanpa pemasangan melalui DartPad.</p>
+  <div class="acc-wrap">
+    <details open>
+      <summary>Pilihan 1: Cuba terus di pelayar tanpa pasang apa-apa (DartPad)</summary>
+      <div class="acc-body">
+        <p>Layari <code>dartpad.dev</code>, pilih templat <strong>Flutter</strong>, tampal kod dari simulator di atas, dan tekan <strong>Run</strong>. Sesuai untuk latihan kelas atau pelajar yang komputer mereka terhad ruang storan.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Pilihan 2: Pasang Flutter SDK di Windows / macOS dengan VS Code</summary>
+      <div class="acc-body">
+        <pre class="cd"># 1. Semak keperluan sistem
+flutter doctor
+
+# 2. Cipta projek aplikasi baharu
+flutter create kedai_pertama
+cd kedai_pertama
+
+# 3. Jalankan pada Chrome (Web) atau emulator Android
+flutter run -d chrome</pre>
+      </div>
+    </details>
+    <details>
+      <summary>Struktur folder penting dalam projek Flutter</summary>
+      <div class="acc-body">
+        <ul>
+          <li><code>lib/main.dart</code> : fail utama tempat aplikasi bermula (<code>void main()</code>).</li>
+          <li><code>pubspec.yaml</code> : senarai pakej luar (seperti <code>http</code>, <code>provider</code>, <code>shared_preferences</code>) dan gambar/font.</li>
+          <li><code>android/</code> &amp; <code>ios/</code> : tetapan khusus telefon seperti ikon dan kebenaran internet.</li>
+          <li><code>test/</code> : ujian automatik untuk pastikan butang dan fungsi tidak rosak selepas diubah.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="s-6">
+  <h2><span class="n">6</span>Uji kefahaman</h2>
+  <p class="lead">Jawab 4 soalan ringkas untuk mengesahkan kefahaman asas Dart dan Flutter anda.</p>
+  <div id="qz"></div>
+</section>
+
+</div>
+<script src="js/site.js"></script>
+<script src="js/belajar-core.js"></script>
+<script src="js/belajar-dart.js"></script>
+</body>
+</html>

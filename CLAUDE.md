@@ -256,3 +256,11 @@ Tiada library, tiada build step. Bahasa Melayu.
 - `tools/tests/flow2.py`: ujian aliran pelancongan, kerja, acara, projek, komuniti (26 semakan): log masuk salah ditolak, log masuk betul, tindakan utama (tempah, mohon, beli tiket, sebut harga, soalan/jawapan/undi), peranan admin. Penilaian = perubahan data dalam localStorage. Beralih peranan guna butang `button[data-role]` (klik melalui JS kerana bar peranan sentiasa bergerak); selepas log masuk berjaya halaman keluar dari `#masuk`.
 - Nota data demo: Aiman (kerja) sudah memohon j1 (guna j3); kod promo rawak ditolak (borang diuji tanpa promo); `min` pada input nombor dihormati.
 - `tools/jalan-ujian.sh`: `flow2` didaftar; perkataan ` GAGAL ` dalam output suite kini dianggap kegagalan. sw `katalog-v41`.
+
+## v9.27 (16 Dis 2026) — 7 halaman Belajar baharu dari ZIP AI lain (ZIP 2 digunakan; ZIP 1 ialah subset)
+- ZIP 1 (6 halaman) ialah subset ZIP 2 (7 halaman, tambah `laluan-pengajian-kerjaya`); hanya ZIP 2 digabung. Pakej tidak menyentuh `sw.js`/`site.js`/`index.html`, jadi pendaftaran dibuat di sini.
+- Halaman baharu (+ `js/<nama>.js`): `belajar-dart` (Dart 3, null safety, simulator Flutter), `fungsi-dart` (42 fungsi/widget), `fungsi-game-csharp` (32 fungsi + makmal Game Feel), `makmal-warna` (kontras WCAG, palet 50-950, buta warna, 148 warna HTML), `bina-produk-ai` (prompt, 12 produk, kalkulator), `kit-cikgu` (5 laluan kerjaya, rubrik 100 markah), `laluan-pengajian-kerjaya` (peralihan tahap, 6 majoring, penasihat).
+- Didaftar: `js/site.js` MENU (Mulakan, Bahasa & kod, Fungsi bahasa, Reka bentuk & data, Perniagaan) + LALUAN; `sw.js` FILES (+14 fail, `katalog-v42`; `i18n.js` kekal di luar pra-cache); 7 kad di `index.html` (kumpulan Belajar); `sync_catalog.py` (carian 953 entri, SEO 78 halaman).
+- Disemak: privasi bersih, `node --check` semua JS, matematik kontras sepadan pengiraan bebas (17.06, 4.54, 4.48, 21.00), bilangan 148/42/32 sah, 0 limpahan 1366/390.
+- Dibetulkan: `bina-produk-ai` menyebut "anggaran pendapatan realistik" tanpa penafian → "contoh" + nota bukan jaminan pendapatan/harga pasaran.
+- Tertunggak: halaman baharu BM sahaja (EN dihentikan); angka harga dalam `bina-produk-ai` ialah contoh, bukan hasil kajian pasaran.

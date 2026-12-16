@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pustaka Fungsi Dart &amp; Widget Flutter — Katalog Web</title>
+<meta name="description" content="42 fungsi Dart dan widget Flutter paling kerap digunakan: cara buat butang, susun atur, borang, navigasi, state, panggilan API dan manipulasi data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pustaka Fungsi Dart &amp; Widget Flutter — Katalog Web">
+<meta property="og:description" content="Rujukan pantas 42 fungsi teras Dart dan widget Flutter lengkap dengan contoh kod dan kegunaan sebenar.">
+<meta property="og:locale" content="ms_MY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.goal-c{background:#fff;border:1px solid #cfe7e4;border-radius:14px;padding:12px;font-size:13.5px}
+.goal-c b{display:block;color:#0b5a54;margin-bottom:4px}
+.goal-c code{background:#f0fdfa;color:#0f766e;padding:2px 6px;border-radius:6px;font-weight:700}
+.rf-list,.rf-list .rc{min-width:0;max-width:100%}
+.rf-list pre.cd,.rf-list pre.ro{max-width:100%;overflow-x:auto}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/fungsi-dart.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/fungsi-dart.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rujukan fungsi, komponen UI dan idea projek"><meta name="twitter:title" content="Pustaka Fungsi Dart &amp; Widget Flutter — Katalog Web"><meta name="twitter:description" content="42 fungsi Dart dan widget Flutter paling kerap digunakan: cara buat butang, susun atur, borang, navigasi, state, panggilan API dan manipulasi data."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Pustaka Fungsi Dart & Widget Flutter — Katalog Web", "description": "42 fungsi Dart dan widget Flutter paling kerap digunakan: cara buat butang, susun atur, borang, navigasi, state, panggilan API dan manipulasi data.", "url": "https://cw-fyp.github.io/katalog-efek-html/fungsi-dart.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+<header class="pg-head">
+  <h1>Pustaka Fungsi Dart &amp; Widget Flutter 📚</h1>
+  <p>Nak buat butang, senarai, borang, tukar halaman atau panggil API? Cari fungsi atau widget yang tepat di sini bersama kod siap pakai.</p>
+</header>
+
+<div class="bar" style="justify-content:flex-start">
+  <a class="chip" href="#s-1">Nak Buat Apa?</a>
+  <a class="chip" href="#s-2">Pustaka (42 Entri)</a>
+  <a class="chip" href="#s-3">Kuiz</a>
+  <a class="chip" href="belajar-dart.html">Asas Dart &amp; Simulator →</a>
+</div>
+
+<section class="sec" id="s-1">
+  <h2><span class="n">1</span>Peta Pantas: "Nak buat apa? Guna widget/fungsi ini"</h2>
+  <p class="lead">Jadual ringkas ini membantu pemula tahu nama komponen yang perlu dicari tanpa menghafal ratusan nama dahulu.</p>
+  <div class="goal-grid">
+    <div class="goal-c"><b>Buat butang klik utama</b><code>ElevatedButton</code> / <code>FilledButton</code> / <code>FloatingActionButton</code></div>
+    <div class="goal-c"><b>Susun atas-bawah / kiri-kanan</b><code>Column</code> / <code>Row</code> / <code>Stack</code> / <code>Wrap</code></div>
+    <div class="goal-c"><b>Papar senarai panjang (100+ item)</b><code>ListView.builder</code> / <code>GridView.builder</code></div>
+    <div class="goal-c"><b>Terima input &amp; sahkan borang</b><code>Form</code> + <code>TextFormField</code> + <code>TextEditingController</code></div>
+    <div class="goal-c"><b>Tukar skrin / papar popup</b><code>Navigator.push</code> / <code>showDialog</code> / <code>SnackBar</code></div>
+    <div class="goal-c"><b>Kemas kini data &amp; panggil API</b><code>setState()</code> / <code>FutureBuilder</code> / <code>http.get()</code></div>
+  </div>
+</section>
+
+<section class="sec" id="s-2">
+  <h2><span class="n">2</span>Senarai Lengkap (42 Fungsi &amp; Widget)</h2>
+  <p class="lead">Taip kata kunci (contoh: <code>button</code>, <code>api</code>, <code>senarai</code>, <code>null</code>, <code>tarikh</code>) atau tapis mengikut kumpulan.</p>
+  <div class="rf-bar">
+    <input id="rfq" type="search" placeholder="Cari: button, ListView, Navigator, async, map..." aria-label="Cari fungsi Dart atau widget Flutter">
+    <div class="chips" id="dartChips">
+      <button type="button" class="on" data-c="">Semua</button>
+      <button type="button" data-c="Butang &amp; Interaksi">Butang &amp; Interaksi</button>
+      <button type="button" data-c="Susun Atur">Susun Atur</button>
+      <button type="button" data-c="Borang &amp; Input">Borang &amp; Input</button>
+      <button type="button" data-c="Navigasi &amp; Maklum Balas">Navigasi &amp; Maklum Balas</button>
+      <button type="button" data-c="State &amp; API">State &amp; API</button>
+      <button type="button" data-c="Teras Dart">Teras Dart</button>
+    </div>
+    <span class="rf-n" id="rfn"></span>
+  </div>
+  <div class="rf-list" id="dartList"></div>
+  <div class="rf-none" style="display:none">Tiada padanan. Cuba kata kunci lain seperti <code>Button</code>, <code>Column</code> atau <code>List</code>.</div>
+</section>
+
+<section class="sec" id="s-3">
+  <h2><span class="n">3</span>Uji kefahaman</h2>
+  <p class="lead">Jawab untuk menguji pilihan widget dan fungsi Dart yang tepat.</p>
+  <div id="qz"></div>
+</section>
+
+</div>
+<script src="js/site.js"></script>
+<script src="js/belajar-core.js"></script>
+<script src="js/fungsi-dart.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pustaka Fungsi C# untuk Game Dev (Unity &amp; Godot) — Katalog Web</title>
+<meta name="description" content="32 fungsi C# untuk pembangun game Unity dan Godot: gerak, lompat, perlanggaran, butang UI, audio, skor dan makmal Game Feel interaktif.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pustaka Fungsi C# untuk Game Dev (Unity &amp; Godot) — Katalog Web">
+<meta property="og:description" content="Rujukan 32 fungsi C# untuk bina game 2D/3D bersama makmal Game Feel (Screen Shake, Hitstop, Partikel) di pelayar.">
+<meta property="og:locale" content="ms_MY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>
+.jf-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:14px;align-items:start}
+@media(max-width:740px){.jf-wrap{grid-template-columns:minmax(0,1fr)}}
+.jf-cv{width:100%;height:260px;background:#0f172a;border-radius:14px;display:block;cursor:crosshair;border:2px solid #334155;touch-action:none}
+.jf-tog{display:grid;gap:8px}
+.jf-tog label{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;font-size:13.5px;margin:0;cursor:pointer}
+.jf-tog input{width:18px;height:18px;accent-color:#0f766e}
+.jf-stat{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.map-c{background:#fff;border:1px solid #cfe7e4;border-radius:14px;padding:12px;font-size:13.5px}
+.map-c b{display:block;color:#0b5a54;margin-bottom:4px}
+.rf-list,.rf-list .rc{min-width:0;max-width:100%}
+.rf-list pre.cd,.rf-list pre.ro{max-width:100%;overflow-x:auto}
+</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/fungsi-game-csharp.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/fungsi-game-csharp.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rujukan fungsi, komponen UI dan idea projek"><meta name="twitter:title" content="Pustaka Fungsi C# untuk Game Dev (Unity &amp; Godot) — Katalog Web"><meta name="twitter:description" content="32 fungsi C# untuk pembangun game Unity dan Godot: gerak, lompat, perlanggaran, butang UI, audio, skor dan makmal Game Feel interaktif."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/rujukan.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Pustaka Fungsi C# untuk Game Dev (Unity & Godot) — Katalog Web", "description": "32 fungsi C# untuk pembangun game Unity dan Godot: gerak, lompat, perlanggaran, butang UI, audio, skor dan makmal Game Feel interaktif.", "url": "https://cw-fyp.github.io/katalog-efek-html/fungsi-game-csharp.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+<header class="pg-head">
+  <h1>Pustaka Fungsi C# untuk Game Dev 🎮</h1>
+  <p>Apa fungsi C# untuk gerakkan watak, kesan perlanggaran, buat butang menu, bunyikan efek dan hasilkan rasa game yang "hidup" dalam Unity dan Godot 4.</p>
+</header>
+
+<div class="bar" style="justify-content:flex-start">
+  <a class="chip" href="#s-1">Makmal Game Feel</a>
+  <a class="chip" href="#s-2">Unity vs Godot (C#)</a>
+  <a class="chip" href="#s-3">32 Fungsi C# Game</a>
+  <a class="chip" href="#s-4">Kuiz</a>
+  <a class="chip" href="rujukan-game.html">Kod Game Asas →</a>
+</div>
+
+<section class="sec" id="s-1">
+  <h2><span class="n">1</span>Makmal "Game Feel / Juice": Kenapa game terasa hidup?</h2>
+  <p class="lead">Dua game boleh guna logik tepat yang sama, tetapi satu rasa hambar dan satu lagi rasa sangat seronok. Klik atau sentuh <strong>sasaran sasaran jingga</strong> di bawah, kemudian matikan/hidupkan setiap teknik <em>Game Juice</em> untuk rasa sendiri bezanya.</p>
+  <div class="dm">
+    <div class="jf-wrap">
+      <div>
+        <canvas class="jf-cv" id="jfCanvas" width="560" height="260" aria-label="Kanvas demonstrasi Game Feel"></canvas>
+        <div class="jf-stat">
+          <span class="pill" id="jfScore">Skor: 0</span>
+          <span class="pill o" id="jfCombo">Kombo: 0x</span>
+          <button type="button" class="btn" id="jfAllOn">Hidupkan Semua Juice</button>
+          <button type="button" class="btn" id="jfAllOff">Matikan Semua (Kosong)</button>
+        </div>
+      </div>
+      <div class="jf-tog">
+        <label><input type="checkbox" id="tShake" checked> <span><b>Screen Shake</b> (gegaran skrin bila kena)</span></label>
+        <label><input type="checkbox" id="tHitstop" checked> <span><b>Hitstop</b> (beku 45ms beri rasa impak)</span></label>
+        <label><input type="checkbox" id="tPart" checked> <span><b>Particle Burst</b> (percikan zarah)</span></label>
+        <label><input type="checkbox" id="tPop" checked> <span><b>Floating Damage</b> (teks skor terapung)</span></label>
+        <label><input type="checkbox" id="tFlash" checked> <span><b>Flash &amp; Squash</b> (kilat putih + anjal)</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s-2">
+  <h2><span class="n">2</span>Padanan Pantas C#: Unity vs Godot 4</h2>
+  <p class="lead">Kedua-dua enjin popular ini menyokong <strong>C#</strong>. Jika anda faham corak satu enjin, anda boleh berpindah ke enjin satu lagi dengan mudah.</p>
+  <div class="tw">
+    <table class="tb">
+      <thead><tr><th>Tugas dalam Game</th><th>Unity (C# MonoBehaviour)</th><th>Godot 4 (C# Node)</th></tr></thead>
+      <tbody>
+        <tr><td>Jalankan sekali bila objek muncul</td><td><code>void Start()</code> / <code>Awake()</code></td><td><code>public override void _Ready()</code></td></tr>
+        <tr><td>Gelung setiap bingkai (frame)</td><td><code>void Update()</code> + <code>Time.deltaTime</code></td><td><code>public override void _Process(double delta)</code></td></tr>
+        <tr><td>Gelung fizik tetap (gerak/lompat)</td><td><code>void FixedUpdate()</code></td><td><code>public override void _PhysicsProcess(double delta)</code></td></tr>
+        <tr><td>Cipta objek/peluru baharu</td><td><code>Instantiate(prefab, pos, rot)</code></td><td><code>var p = scene.Instantiate(); AddChild(p);</code></td></tr>
+        <tr><td>Kesan klik butang UI</td><td><code>btn.onClick.AddListener(Mula)</code></td><td><code>btn.Pressed += Mula;</code></td></tr>
+        <tr><td>Padam objek dari dunia</td><td><code>Destroy(gameObject)</code></td><td><code>QueueFree();</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="s-3">
+  <h2><span class="n">3</span>Pustaka 32 Fungsi C# Pembangun Game</h2>
+  <p class="lead">Cari ikut tugas (contoh: <code>lompat</code>, <code>butang</code>, <code>peluru</code>, <code>kamera</code>, <code>skor</code>, <code>bunyi</code>) atau tapis mengikut kategori.</p>
+  <div class="rf-bar">
+    <input id="rfq" type="search" placeholder="Cari: Rigidbody, Button, Raycast, Audio, Godot, Lerp..." aria-label="Cari fungsi C# game">
+    <div class="chips" id="gmChips">
+      <button type="button" class="on" data-c="">Semua</button>
+      <button type="button" data-c="Pergerakan &amp; Fizik">Pergerakan &amp; Fizik</button>
+      <button type="button" data-c="Perlanggaran &amp; Raycast">Perlanggaran &amp; Raycast</button>
+      <button type="button" data-c="UI &amp; Butang Game">UI &amp; Butang Game</button>
+      <button type="button" data-c="Spawn, Audio &amp; Animasi">Spawn, Audio &amp; Animasi</button>
+      <button type="button" data-c="Data, Masa &amp; Seni Bina">Data, Masa &amp; Seni Bina</button>
+      <button type="button" data-c="Godot 4 C#">Godot 4 C#</button>
+    </div>
+    <span class="rf-n" id="rfn"></span>
+  </div>
+  <div class="rf-list" id="gmList"></div>
+  <div class="rf-none" style="display:none">Tiada padanan ditemui. Cuba kata kunci lain seperti <code>Update</code>, <code>Button</code> atau <code>Godot</code>.</div>
+</section>
+
+<section class="sec" id="s-4">
+  <h2><span class="n">4</span>Uji kefahaman</h2>
+  <p class="lead">Sahkan kefahaman anda tentang fungsi C# dalam pembangunan game.</p>
+  <div id="qz"></div>
+</section>
+
+</div>
+<script src="js/site.js"></script>
+<script src="js/belajar-core.js"></script>
+<script src="js/fungsi-game-csharp.js"></script>
+</body>
+</html>
