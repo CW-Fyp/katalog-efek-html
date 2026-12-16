@@ -264,3 +264,9 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Disemak: privasi bersih, `node --check` semua JS, matematik kontras sepadan pengiraan bebas (17.06, 4.54, 4.48, 21.00), bilangan 148/42/32 sah, 0 limpahan 1366/390.
 - Dibetulkan: `bina-produk-ai` menyebut "anggaran pendapatan realistik" tanpa penafian → "contoh" + nota bukan jaminan pendapatan/harga pasaran.
 - Tertunggak: halaman baharu BM sahaja (EN dihentikan); angka harga dalam `bina-produk-ai` ialah contoh, bukan hasil kajian pasaran.
+
+## v9.28 — Pembetulan menu rosak
+- Pepijat: selepas v9.27 mega menu memaparkan "undefined" dan teks berselerak. Punca: skrip integrasi menyelit 7 entri 2-elemen (`[fail,tajuk]`) ke dalam `MENU` (patutnya 4 elemen) kerana carian anchor terpadan di MENU dahulu, bukan LALUAN.
+- Dibetulkan: 7 entri rosak dibuang dari MENU; 7 halaman baharu ditambah ke `LALUAN` (67 topik). `sw.js` → `katalog-v43`.
+- Ujian baharu `tools/tests/menu.py` (didaftar dalam `jalan-ujian.sh` sebagai `menu`): tiada teks undefined/null/NaN dalam menu (1366 & 390), semua pautan menu wujud sebagai fail, "Topik seterusnya" sah untuk setiap halaman LALUAN. Disahkan GAGAL pada commit rosak 8143fcc dan LULUS selepas pembetulan.
+- Pengajaran: sunting js/site.js melalui skrip mesti dihadkan kepada sub-rentetan MENU atau LALUAN.
