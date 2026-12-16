@@ -1,0 +1,78 @@
+/* Data: ikon, font & aset percuma. [kat, nama, url, huraian, harga, tag, nota] */
+window.DIR = {
+  cats: [['ikon', 'Ikon'], ['font', 'Font'], ['imej', 'Gambar & video'], ['ilus', 'Ilustrasi & 3D'], ['warna', 'Warna & gradien'], ['corak', 'Corak & latar'], ['bunyi', 'Bunyi & muzik'], ['mock', 'Mockup & UI kit'], ['alat', 'Alat bantu aset']],
+  items: [
+    ['ikon', 'Lucide', 'https://lucide.dev', 'Ikon garisan yang kemas dan konsisten (cabang Feather). Pakej untuk React, Vue, Svelte dan SVG biasa.', 'P', ['SVG', 'garisan', 'ISC']],
+    ['ikon', 'Heroicons', 'https://heroicons.com', 'Ikon SVG daripada pencipta Tailwind: outline, solid, mini.', 'P', ['SVG', 'MIT']],
+    ['ikon', 'Tabler Icons', 'https://tabler.io/icons', 'Lebih 5,000 ikon SVG garisan, boleh laras tebal garis.', 'P', ['SVG', 'MIT']],
+    ['ikon', 'Phosphor Icons', 'https://phosphoricons.com', 'Keluarga ikon fleksibel dengan enam berat (thin hingga duotone).', 'P', ['SVG', 'MIT']],
+    ['ikon', 'Font Awesome (Free)', 'https://fontawesome.com', 'Pustaka ikon paling dikenali; set percuma besar, set Pro berbayar.', 'F', ['font ikon', 'SVG'], 'Set percuma mempunyai syarat atribusi berbeza mengikut jenis; baca lesen.'],
+    ['ikon', 'Material Symbols', 'https://fonts.google.com/icons', 'Ikon Google yang boleh dilaras (berat, isian, saiz) sebagai font berubah.', 'P', ['Google', 'Apache 2.0']],
+    ['ikon', 'Bootstrap Icons', 'https://icons.getbootstrap.com', 'Ikon SVG dan font ikon daripada pasukan Bootstrap.', 'P', ['SVG', 'MIT']],
+    ['ikon', 'Remix Icon', 'https://remixicon.com', 'Ikon neutral dalam gaya garisan dan isian.', 'P', ['SVG']],
+    ['ikon', 'Iconify', 'https://iconify.design', 'Enjin dan pangkalan data lebih 200,000 ikon daripada banyak set, dimuat ikut keperluan.', 'P', ['pelbagai set'], 'Lesen mengikut set ikon masing-masing.'],
+    ['ikon', 'SVG Repo', 'https://www.svgrepo.com', 'Pangkalan besar SVG percuma, termasuk ikon dan logo.', 'F', ['SVG'], 'Lesen berbeza mengikut item; semak sebelum guna komersial.'],
+    ['ikon', 'Simple Icons', 'https://simpleicons.org', 'SVG logo jenama (teknologi, media sosial) dalam satu warna.', 'P', ['logo jenama'], 'Logo ialah cap dagang pemiliknya; gunakan dengan patut.'],
+    ['ikon', 'Flagpack / Flag Icons', 'https://flagicons.lipis.dev', 'Ikon bendera negara dalam SVG.', 'P', ['bendera']],
+    ['ikon', 'Emoji (Noto, Twemoji, Fluent)', 'https://fonts.google.com/noto/specimen/Noto+Color+Emoji', 'Set emoji terbuka supaya rupa seragam merentas peranti.', 'P', ['emoji']],
+
+    ['font', 'Google Fonts', 'https://fonts.google.com', 'Ribuan font percuma yang boleh dimuat naik atau dihos sendiri. Rujukan utama font web.', 'P', ['font web', 'OFL'], 'Hos sendiri untuk privasi dan prestasi lebih baik.'],
+    ['font', 'Fontsource', 'https://fontsource.org', 'Pakej npm untuk font sumber terbuka supaya anda hos sendiri tanpa panggilan Google.', 'P', ['hos sendiri']],
+    ['font', 'Inter', 'https://rsms.me/inter/', 'Font UI neutral dan sangat mudah dibaca pada skrin; fon berubah (variable).', 'P', ['sans-serif', 'UI']],
+    ['font', 'Geist', 'https://vercel.com/font', 'Font sans dan mono daripada Vercel.', 'P', ['sans', 'mono']],
+    ['font', 'Plus Jakarta Sans', 'https://fonts.google.com/specimen/Plus+Jakarta+Sans', 'Sans moden yang mesra tajuk dan UI.', 'P', ['sans']],
+    ['font', 'Poppins', 'https://fonts.google.com/specimen/Poppins', 'Sans geometri popular untuk tajuk dan laman perniagaan.', 'P', ['sans']],
+    ['font', 'Playfair Display', 'https://fonts.google.com/specimen/Playfair+Display', 'Serif beraksen tinggi untuk tajuk editorial.', 'P', ['serif']],
+    ['font', 'JetBrains Mono', 'https://www.jetbrains.com/lp/mono/', 'Font monospace untuk kod dengan ligatur pilihan.', 'P', ['mono', 'kod']],
+    ['font', 'Fira Code', 'https://github.com/tonsky/FiraCode', 'Monospace untuk kod dengan ligatur.', 'P', ['mono', 'kod']],
+    ['font', 'Font Squirrel', 'https://www.fontsquirrel.com', 'Pilihan font percuma untuk kegunaan komersial dengan penjana @font-face.', 'P', ['komersial']],
+    ['font', 'Fontshare', 'https://www.fontshare.com', 'Font berkualiti daripada Indian Type Foundry, percuma untuk peribadi dan komersial.', 'P', ['sans', 'serif']],
+    ['font', 'Fontjoy / Typewolf', 'https://www.typewolf.com', 'Inspirasi pasangan font dan contoh penggunaan di laman sebenar.', 'P', ['pasangan font']],
+
+    ['imej', 'Unsplash', 'https://unsplash.com', 'Foto resolusi tinggi percuma dengan lesen Unsplash.', 'P', ['foto'], 'Lesen membenarkan kegunaan luas tetapi bukan untuk menjual semula foto itu sahaja.'],
+    ['imej', 'Pexels', 'https://www.pexels.com', 'Foto dan video percuma.', 'P', ['foto', 'video']],
+    ['imej', 'Pixabay', 'https://pixabay.com', 'Foto, ilustrasi, video dan muzik percuma.', 'P', ['foto', 'video']],
+    ['imej', 'Lorem Picsum', 'https://picsum.photos', 'Gambar pemegang tempat rawak melalui URL (picsum.photos/400/300).', 'N', ['placeholder']],
+    ['imej', 'Wikimedia Commons', 'https://commons.wikimedia.org', 'Berjuta media berlesen terbuka. Setiap fail ada lesen dan atribusi sendiri.', 'P', ['pelbagai lesen']],
+    ['imej', 'Coverr', 'https://coverr.co', 'Video latar percuma untuk laman web.', 'P', ['video']],
+    ['imej', 'Openverse', 'https://openverse.org', 'Enjin carian media berlesen Creative Commons daripada pelbagai sumber.', 'P', ['CC']],
+
+    ['ilus', 'unDraw', 'https://undraw.co', 'Ilustrasi SVG yang boleh ditukar warna utamanya.', 'P', ['SVG', 'ilustrasi']],
+    ['ilus', 'Storyset', 'https://storyset.com', 'Ilustrasi beranimasi dan statik yang boleh disuaikan.', 'F', ['ilustrasi'], 'Percuma dengan atribusi; tanpa atribusi memerlukan langganan.'],
+    ['ilus', 'DiceBear', 'https://www.dicebear.com', 'Jana avatar SVG daripada benih (nama) melalui API atau pakej.', 'P', ['avatar', 'API']],
+    ['ilus', 'Open Doodles / Open Peeps', 'https://www.opendoodles.com', 'Ilustrasi lukisan tangan domain awam (CC0).', 'P', ['CC0']],
+    ['ilus', 'Blush', 'https://blush.design', 'Ilustrasi dari pelbagai artis yang boleh dicampur dan dipadankan.', 'F', ['ilustrasi']],
+    ['ilus', 'Poly Haven', 'https://polyhaven.com', 'Model 3D, tekstur dan HDRI percuma (CC0), sesuai untuk Three.js dan Blender.', 'P', ['3D', 'CC0']],
+    ['ilus', 'Kenney', 'https://kenney.nl/assets', 'Aset permainan percuma domain awam: sprite, UI, model 3D, bunyi.', 'P', ['game', 'CC0']],
+    ['ilus', 'Quaternius', 'https://quaternius.com', 'Pek model 3D low-poly percuma untuk permainan.', 'P', ['3D', 'game']],
+    ['ilus', 'OpenGameArt', 'https://opengameart.org', 'Aset permainan sumbangan komuniti dengan pelbagai lesen.', 'P', ['game'], 'Semak lesen setiap aset.'],
+    ['ilus', 'Sketchfab (CC)', 'https://sketchfab.com/features/free-3d-models', 'Model 3D dengan lesen Creative Commons yang boleh dimuat turun.', 'F', ['3D'], 'Lesen berbeza setiap model.'],
+
+    ['warna', 'Coolors', 'https://coolors.co', 'Penjana dan penjelajah palet warna.', 'F', ['palet']],
+    ['warna', 'uiGradients / CSS Gradient', 'https://cssgradient.io', 'Penjana gradien CSS dengan kod siap salin.', 'P', ['gradien']],
+    ['warna', 'Realtime Colors', 'https://www.realtimecolors.com', 'Lihat palet dan font pada laman sebenar serta-merta.', 'P', ['palet', 'pratonton']],
+    ['warna', 'Adobe Color', 'https://color.adobe.com', 'Roda warna, harmoni dan semak kebolehcapaian.', 'F', ['palet']],
+    ['warna', 'Tailwind Colors / Radix Colors', 'https://www.radix-ui.com/colors', 'Skala warna 12 langkah yang direka untuk UI terang dan gelap.', 'P', ['skala', 'tema']],
+    ['warna', 'Makmal Warna (katalog ini)', 'makmal-warna.html', 'Semak kontras WCAG, jana skala 50–950 dan simulasi buta warna terus dalam katalog ini.', 'P', ['katalog']],
+
+    ['corak', 'Hero Patterns', 'https://heropatterns.com', 'Corak SVG berulang yang boleh ditukar warna.', 'P', ['SVG', 'latar']],
+    ['corak', 'Haikei / Shape Divider', 'https://haikei.app', 'Jana gelombang, blob dan pembahagi bahagian sebagai SVG.', 'F', ['SVG']],
+    ['corak', 'Pustaka Animasi (katalog ini)', 'pustaka.html', '188 corak dan latar CSS termasuk aurora dan motif Nusantara dengan penjana.', 'P', ['katalog']],
+    ['corak', 'Pattern Monster', 'https://pattern.monster', 'Corak SVG yang boleh disuaikan saiz, warna dan putaran.', 'P', ['SVG']],
+
+    ['bunyi', 'Pixabay Music / Sound', 'https://pixabay.com/music/', 'Muzik dan kesan bunyi percuma.', 'P', ['muzik']],
+    ['bunyi', 'Freesound', 'https://freesound.org', 'Pangkalan bunyi sumbangan komuniti, lesen CC berbeza.', 'P', ['SFX'], 'Semak lesen setiap bunyi.'],
+    ['bunyi', 'Mixkit', 'https://mixkit.co', 'Kesan bunyi, muzik dan video percuma.', 'P', ['SFX', 'muzik']],
+    ['bunyi', 'Incompetech / Free Music Archive', 'https://freemusicarchive.org', 'Arkib muzik berlesen terbuka.', 'P', ['muzik'], 'Banyak lagu perlu atribusi.'],
+
+    ['mock', 'Figma Community', 'https://www.figma.com/community', 'Beribu UI kit, ikon dan templat percuma daripada komuniti.', 'P', ['Figma', 'kit']],
+    ['mock', 'Mockuuups / Shots', 'https://shots.so', 'Letakkan tangkapan skrin dalam bingkai peranti.', 'F', ['mockup']],
+    ['mock', 'Screely', 'https://www.screely.com', 'Bingkai pelayar ringkas untuk tangkapan skrin.', 'F', ['mockup']],
+
+    ['alat', 'Squoosh', 'https://squoosh.app', 'Mampat gambar ke WebP/AVIF dalam pelayar tanpa muat naik.', 'P', ['mampat']],
+    ['alat', 'SVGOMG (SVGO)', 'https://jakearchibald.github.io/svgomg/', 'Kecilkan fail SVG tanpa rosakkan rupa.', 'P', ['SVG']],
+    ['alat', 'RealFaviconGenerator', 'https://realfavicongenerator.net', 'Jana semua saiz favicon dan ikon PWA.', 'P', ['favicon']],
+    ['alat', 'remove.bg (alternatif: rembg)', 'https://github.com/danielgatis/rembg', 'Buang latar gambar; rembg ialah alat sumber terbuka yang boleh dijalankan sendiri.', 'P', ['gambar']],
+    ['alat', 'Can I use', 'https://caniuse.com', 'Semak sokongan pelayar untuk ciri CSS/JS sebelum guna.', 'P', ['keserasian']]
+  ]
+};

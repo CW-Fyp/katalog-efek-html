@@ -1,0 +1,1 @@
+document.querySelectorAll('.lbt').forEach(function(t){t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=t.nextElementSibling;d.classList.remove('bad','good');d.classList.add(b.getAttribute('data-m'));[].forEach.call(t.children,function(x){x.setAttribute('aria-pressed',x===b)})})});

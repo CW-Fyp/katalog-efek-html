@@ -270,3 +270,14 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Dibetulkan: 7 entri rosak dibuang dari MENU; 7 halaman baharu ditambah ke `LALUAN` (67 topik). `sw.js` → `katalog-v43`.
 - Ujian baharu `tools/tests/menu.py` (didaftar dalam `jalan-ujian.sh` sebagai `menu`): tiada teks undefined/null/NaN dalam menu (1366 & 390), semua pautan menu wujud sebagai fail, "Topik seterusnya" sah untuk setiap halaman LALUAN. Disahkan GAGAL pada commit rosak 8143fcc dan LULUS selepas pembetulan.
 - Pengajaran: sunting js/site.js melalui skrip mesti dihadkan kepada sub-rentetan MENU atau LALUAN.
+
+## v9.29 — Direktori & rujukan (Katalog)
+Lapan halaman baharu (BM sahaja), kumpulan menu "Direktori & rujukan" di Katalog; kad di index.html (dalam `katSet`).
+- **Enjin kongsi:** `js/direktori.js` + `css/direktori.css`. Setiap halaman `direktori-*.html` hanya ada `<div id="dir">` dan memuatkan satu fail data `js/dir-<x>.js` yang menetapkan `window.DIR = {cats:[[kunci,label]], items:[[cat,nama,url,penerangan,harga,tag,nota,contoh]]}`. Tambah entri = tambah satu baris.
+- **Kod harga:** P percuma, N tanpa kunci (API), K perlu kunci, F percuma + Pro, B berbayar, S semak harga. Penapis "Percuma sahaja" = P/N/K. URL kosong = "Tiada pautan"; URL bukan http = pautan dalaman.
+- **Halaman:** `direktori-ui` (59), `direktori-ai` (44, termasuk aitmpl.com), `direktori-aset` (64), `direktori-js` (107, termasuk bahagian Java), `direktori-api` (81, termasuk data Malaysia + contoh titik akhir).
+- **`komponen-salin.html`** (22 komponen) dan **`corak-susun-atur.html`** (14 corak + studio token): data `js/komponen-data.js` / `js/corak-data.js`, enjin `js/komponen-salin.js` (iframe sandbox srcdoc dimuat malas, tab HTML/CSS/JS, Salin / Salin semua, butang lebar telefon), `js/corak-token.js` (editor token CSS).
+- **`belajar-laman-bagus.html`**: 10 pelajaran dengan togol kurang baik / lebih baik (`css/laman-bagus.css`, `js/laman-bagus.js`).
+- **Ujian:** `tools/tests/direktori.py` (daftar dalam jalan-ujian.sh). Ralat "serviceWorker ... sandboxed" dalam iframe ialah bunyi Playwright dan ditapis.
+- **PENTING / had:** URL, lesen dan harga dalam direktori sebahagian besarnya daripada pengetahuan model, BUKAN disahkan langsung (sandbox tiada akses ke kebanyakan laman). Dahulu disahkan dengan web: Aceternity, Bencho, transitions.dev, BoardUI, aitmpl.com, data.gov.my, Open-Meteo, JAKIM e-Solat. HorizonX hanya disahkan melalui penyenaraian pihak ketiga; "ObsidianUI" bertembung nama dengan projek lain. Halaman ada amaran "semak sebelum guna".
+- **Isu tertunggak:** skrip semak pautan (link checker) dari mesin dengan internet; bahagian Java kecil; belum ada ujian keselamatan untuk proksi PHP (hanya dicadangkan dalam teks).

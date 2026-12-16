@@ -1,0 +1,44 @@
+/* Direktori: carian + penapis + kad. Digunakan oleh direktori-*.html */
+.dir-tools{position:sticky;top:var(--navh,0px);z-index:25;background:#f6f4f1;border-bottom:1px solid #e7e2db;margin:14px -16px 0;padding:10px 16px;display:grid;gap:8px}
+.dir-tools input[type=search]{width:100%;font:15px system-ui;padding:10px 14px;border:2px solid #cfe7e4;border-radius:12px;background:#fff;min-width:0}
+.dir-tools input[type=search]:focus{outline:3px solid #0f766e55;border-color:#0f766e}
+.dir-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.dir-chips .chip{white-space:nowrap;flex-shrink:0}
+.dir-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#6f6a64}
+.dir-meta label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.dir-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin:16px 0}
+.dcard{background:#fff;border:2px solid #cfe7e4;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0;transition:transform .2s,box-shadow .2s}
+.dcard:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0001}
+.dcard h3{font-size:16px;margin:0;display:flex;gap:8px;justify-content:space-between;align-items:flex-start;overflow-wrap:anywhere}
+.dcard p{font-size:13.5px;margin:0;color:#3d3a36;overflow-wrap:anywhere}
+.dcard .nota{font-size:12.5px;background:#fff7e0;border-radius:10px;padding:6px 9px;color:#5c4a00}
+.dcard .ex{font:12px ui-monospace,Menlo,monospace;background:#f1efeb;border-radius:8px;padding:6px 8px;overflow-wrap:anywhere;word-break:break-all}
+.dcard .tg{display:flex;flex-wrap:wrap;gap:4px}
+.dcard .tg span{font-size:11px;background:#eef6f5;color:#0b5a53;border-radius:999px;padding:2px 8px}
+.dcard .ft{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:4px}
+.dcard .go{font-size:13px;font-weight:600;color:#0f766e;text-decoration:none}
+.dcard .go:hover{text-decoration:underline}
+.dcard .nolink{font-size:12px;color:#8a8479}
+.hg{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;flex-shrink:0}
+.hg.P{background:#dcf5e4;color:#14612e}.hg.N{background:#dcf5e4;color:#14612e}.hg.K{background:#e3eefc;color:#1d4a8a}
+.hg.F{background:#fff0d6;color:#7a4a00}.hg.B{background:#fbe0e0;color:#8a1c1c}.hg.S{background:#ece9e4;color:#4d4a45}
+.dir-empty{padding:30px;text-align:center;color:#6f6a64;background:#fff;border-radius:16px;border:2px dashed #cfe7e4;grid-column:1/-1}
+.dir-legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;margin:8px 0}
+@media(max-width:560px){.dir-tools{margin:14px -12px 0;padding:8px 12px}}
+@media print{.dir-tools{display:none}.dcard{break-inside:avoid}}
+/* Komponen salin / corak susun atur */
+.kgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));margin:16px 0}
+.kcard{background:#fff;border:2px solid #cfe7e4;border-radius:16px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.kcard header{padding:12px 14px 6px}.kcard h3{margin:0;font-size:16px}.kcard header p{margin:2px 0 0;font-size:13px;color:#6f6a64}
+.kview{position:relative;background:repeating-conic-gradient(#f4f1ec 0 25%,#fff 0 50%) 0 0/16px 16px;border-block:1px solid #e7e2db;overflow:auto;text-align:center}
+.kview iframe{border:0;display:block;background:#fff;margin:0 auto;width:100%;max-width:100%}
+.kbtns{position:absolute;top:6px;right:6px;z-index:2;display:flex;gap:4px}.kbtns button{border:1px solid #e7e2db;background:#fff;border-radius:8px;font-size:13px;padding:2px 8px;cursor:pointer}.kbtns button[aria-pressed=true]{background:#0f766e;color:#fff;border-color:#0f766e}
+.ktabs{display:flex;gap:4px;align-items:center;padding:8px 10px;background:#f6f4f1;flex-wrap:wrap}.ktabs .sp{flex:1}
+.ktabs button{font:600 12.5px system-ui;border:1px solid #e7e2db;background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer}.ktabs [aria-selected=true]{background:#1c1b1f;color:#fff;border-color:#1c1b1f}.ktabs .kcp{border-color:#0f766e;color:#0f766e}.ktabs .kcp:hover{background:#0f766e;color:#fff}
+.kcode{margin:0;max-height:210px;overflow:auto;background:#1c1b1f;color:#e9e6e1;font:12.5px/1.55 ui-monospace,Menlo,monospace;padding:12px 14px;white-space:pre;tab-size:2}
+@media(max-width:480px){.kgrid{grid-template-columns:1fr}}
+.tkc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:12px}.tkc label{display:grid;gap:4px;font-weight:600;font-size:13px}.tkc input[type=range]{width:100%}.tkc select{padding:6px;border-radius:8px}
+.tkp{border:2px dashed #cfe7e4;border-radius:16px;padding:16px;margin-bottom:12px;--warna-utama:#0f766e;font-family:var(--font,system-ui)}
+.tkk{background:#fff;border-radius:var(--sudut,12px);padding:var(--jarak,16px);box-shadow:var(--bayang,0 7px 14px #0003);font-size:var(--tulisan,16px);max-width:420px}.tkk h3{margin:0 0 6px}.tkk p{margin:0 0 var(--jarak,16px)}
+.tkr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:var(--jarak,16px)}.tkk .b{border:2px solid var(--warna-utama);background:var(--warna-utama);color:var(--warna-atas-utama,#fff);border-radius:var(--sudut,12px);padding:8px 16px;font-weight:700;cursor:pointer}.tkk .b.o{background:transparent;color:var(--warna-utama)}.tkg{background:var(--warna-utama);color:var(--warna-atas-utama,#fff);border-radius:99px;padding:3px 12px;font-size:.8em}.tkk input{width:100%;padding:8px 10px;border:2px solid #ddd;border-radius:var(--sudut,12px);font:inherit}
+.kcode code{background:none;padding:0;color:inherit;border-radius:0;font:inherit;white-space:pre}
