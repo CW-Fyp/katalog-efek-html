@@ -1,0 +1,31 @@
+(()=>{
+const N=70;let g=Array(N).fill(1),sp=0,thr=4,cnt=0,pk=0,cd=0,shown=false;
+const E=s=>FW.esc(s);
+const idle=()=>`<h3>✅ Memantau</h3><p class="sub">Tiada kejadian. Cuba butang "Rempuh!" untuk melihat amaran dan kiraan detik.</p>`;
+function done(sent){const f=FW;f.db.insiden.unshift({id:f.uid(),tarikh:f.today(),lokasi:'Lokasi simulasi (GPS rekaan)',g:+pk.toFixed(1),status:sent?'Amaran dihantar':'Dibatalkan',catatan:sent?'Tiada respons dalam 10 saat':'Pemandu mengesahkan selamat'});f.save();
+ const k=f.db.kenalan.map(x=>x.nama).join(', ');cnt=0;shown=false;cd=40;
+ K.out('al',sent?`<div class="alrt"><h3>📨 Amaran dihantar (simulasi)</h3><p>Kepada: ${E(k)}<br>Lokasi: 3.1390, 101.6869 · Daya ${pk.toFixed(1)} g</p></div>`:`<h3>👍 Dibatalkan</h3><p class="sub">Direkodkan sebagai penggera palsu.</p>`);f.toast(sent?'Amaran dihantar kepada kenalan':'Amaran dibatalkan')}
+function tick(){let v=1+Math.random()*.25+Math.sin(Date.now()/400)*.05;if(sp>.05){v+=sp;sp*=.55}else sp=0;g.push(v);g.shift();
+ const e=document.getElementById('gv');if(e)e.textContent=v.toFixed(1)+' g';
+ const hot=g.map((x,i)=>x>thr?i:-1).filter(i=>i>=0);K.out('gs',K.line(g,{min:0,max:10,thr,hot,label:'Daya-g masa nyata'}));
+ if(cd>0)cd--;
+ if(cnt>0){pk=Math.max(pk,v);cnt--;const s=document.getElementById('cs');if(s)s.textContent=Math.ceil(cnt/10);if(cnt===0)done(true)}
+ else if(v>thr&&!cd&&!shown){shown=true;pk=v;cnt=100;K.out('al',`<div class="alrt"><h3>⚠️ Kemalangan dikesan! <span id="pk">${v.toFixed(1)}</span> g</h3><p>Amaran dihantar dalam <b class="big2" id="cs">10</b> saat.</p><button class="btn" data-act="rc">Saya selamat — batalkan</button></div>`)}
+ else if(!shown&&!cd){const a=document.getElementById('al');if(a&&!a.dataset.i){a.dataset.i=1;a.innerHTML=idle()}}}
+K.site({key:'rempuh',name:'Rempuh Siaga',icon:'🚨',foot:'Simulasi rekaan untuk pembelajaran. Bukan alat keselamatan sebenar; tiada SMS atau GPS sebenar dihantar.',
+hero:{h:'Dikesan dalam saat, dimaklumkan sebelum terlambat',p:'Simulasi pengesan kemalangan: sensor pecutan, ambang daya-g, kiraan detik pembatalan dan amaran automatik kepada kenalan kecemasan.',cta:[['Cuba Simulasi','simulasi'],['Kenalan Kecemasan','kenalan']],em:'🚗'},
+feats:[['📈','Sensor masa nyata','Graf daya-g bergerak dengan garis ambang yang boleh dilaras.'],['⏱️','Kiraan detik 10 saat','Pemandu boleh batalkan penggera palsu sebelum kenalan dimaklumkan.'],['📋','Log insiden','Setiap kejadian direkod: tarikh, lokasi, daya-g dan status.']],
+data:f=>({kenalan:K.rows('nama,hubungan,tel,utama',[['Puan Salmah','Ibu','012-300 0001','Ya'],['Encik Daud','Abang','012-300 0002','Tidak'],['Klinik 24 Jam Maju','Klinik','03-5555 0100','Tidak']]),
+ insiden:K.rows('tarikh,lokasi,g,status,catatan',[[f.addDays(-12),'Lebuhraya Utara, KM 112',6.8,'Amaran dihantar','Rempuh belakang'],[f.addDays(-5),'Jalan Kampung Baru',4.4,'Dibatalkan','Brek mengejut'],[f.addDays(-2),'Persiaran Seri',5.9,'Amaran dihantar','Langgar bahu jalan']])}),
+pages:[
+{id:'simulasi',nav:'Simulasi',t:'Simulasi sensor',html:()=>`<h2>Simulasi Sensor Pecutan</h2><p class="sub">Tekan butang untuk menghasilkan hentakan. Jika melepasi ambang, kiraan detik bermula.</p><div class="grid g2"><div class="card"><div class="row sp"><b>Daya-g semasa</b><span class="big2" id="gv">1.0 g</span></div><div id="gs"></div><label class="f">Ambang pengesanan: <b id="tv">${thr}</b> g<input type="range" id="thr" min="2" max="9" step="0.5" value="${thr}" aria-label="Ambang"></label><div class="row"><button class="btn o" data-act="rk">Lubang jalan</button><button class="btn o" data-act="rb">Brek mengejut</button><button class="btn" data-act="rr">💥 Rempuh!</button></div></div><div class="card" id="al">${idle()}</div></div><p class="sub mt">Lubang jalan ≈ 2.5 g, brek mengejut ≈ 3.5 g, rempuh ≈ 8 g. Laraskan ambang untuk lihat kesannya.</p>`,
+ init:()=>{shown=false;cnt=0;cd=0;const r=document.getElementById('thr');r.oninput=()=>{thr=+r.value;document.getElementById('tv').textContent=thr};K.live('#gv',tick,100)}},
+{id:'insiden',nav:'Log Insiden',html:f=>`<h2>Log Insiden</h2>${K.list('insiden',{q:['lokasi','status','catatan'],cat:'status',table:[['tarikh','Tarikh',r=>f.tarikh(r.tarikh)],['lokasi','Lokasi'],['g','Daya',r=>r.g+' g'],['status','Status',r=>f.badge(r.status,{'Amaran dihantar':'bd',Dibatalkan:'wn'})],['catatan','Catatan']]})}`},
+{id:'kenalan',nav:'Kenalan',html:f=>`<h2>Kenalan Kecemasan</h2><div class="grid">${f.db.kenalan.map(k=>`<div class="card"><div class="row sp"><h3>${E(k.nama)}</h3>${k.utama==='Ya'?'<span class="pill ok">Utama</span>':''}</div><p class="sub">${E(k.hubungan)}</p><a class="btn s" href="tel:${E(k.tel.replace(/\s/g,''))}">📞 ${E(k.tel)}</a></div>`).join('')}</div><p class="sub mt">Pentadbir boleh tambah/ubah kenalan di tab Admin.</p>`},
+{id:'panduan',nav:'Selepas Kemalangan',html:()=>`<h2>Selepas Kemalangan</h2><div class="grid">${[['1','Selamatkan diri','Pastikan keadaan selamat, hidupkan lampu kecemasan, keluar dari laluan trafik jika mampu.'],['2','Hubungi 999','Nyatakan lokasi, bilangan cedera dan keadaan kenderaan.'],['3','Jangan alih mangsa cedera','Kecuali ada bahaya api atau letupan.'],['4','Ambil gambar','Kedudukan kenderaan, plat, kerosakan dan keadaan jalan.'],['5','Tukar maklumat','Nama, nombor plat, insurans. Jangan akui salah di tempat kejadian.'],['6','Buat laporan polis','Biasanya dalam masa 24 jam, dan maklumkan syarikat insurans.']].map(x=>`<div class="card"><span class="pill a">Langkah ${x[0]}</span><h3>${x[1]}</h3><p class="sub">${x[2]}</p></div>`).join('')}</div>`}],
+tabs:[['insiden','🚑 Insiden','tarikh:Tarikh~*,lokasi:Lokasi*,g:Daya-g#,status:Status|Amaran dihantar/Dibatalkan/Disemak,catatan:Catatan@',5],['kenalan','📞 Kenalan','nama:Nama*,hubungan:Hubungan,tel:Telefon*,utama:Utama|Ya/Tidak']],
+chartTitle:'Daya-g puncak ikut insiden',stats:d=>[{l:'Insiden',v:d.insiden.length,ic:'🚑'},{l:'Amaran dihantar',v:d.insiden.filter(x=>x.status==='Amaran dihantar').length,ic:'📨'},{l:'Penggera palsu',v:d.insiden.filter(x=>x.status==='Dibatalkan').length,ic:'👍'},{l:'Kenalan',v:d.kenalan.length,ic:'📞'}],
+chart:d=>d.insiden.slice(0,8).map(x=>({l:x.tarikh.slice(5),v:Math.round(x.g)})),
+mine:()=>'',
+init:f=>{const hit=v=>()=>{sp=Math.max(sp,v)};f.ACT.rk=hit(2.5);f.ACT.rb=hit(3.5);f.ACT.rr=hit(8);f.ACT.rc=()=>{if(cnt>0)done(false)}}});
+})();

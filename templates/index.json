@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 164,
+ "jumlah": 184,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -111,6 +111,446 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-komuniti.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-komuniti.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-komuniti.jpg"
+  },
+  {
+   "fail": "penuh-rempuh",
+   "nama": "Rempuh Siaga — Pengesan Kemalangan &amp; Amaran Kecemasan",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, merah + amber",
+   "penerangan": "Pengesan kemalangan: simulasi sensor g-force langsung, amaran dengan kiraan 10 saat, log insiden, kenalan kecemasan dan Admin.",
+   "ciri": [
+    "G-force langsung",
+    "Kiraan 10 saat",
+    "Log insiden",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#dc2626",
+    "#f59e0b",
+    "#fee2e2",
+    "#fbf6f5"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-rempuh.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-rempuh.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-rempuh.jpg"
+  },
+  {
+   "fail": "penuh-pintas",
+   "nama": "Pintas — Pengesan Panggilan Penipu",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, teal + merah jambu",
+   "penerangan": "Pengesan panggilan penipu: skor risiko berasaskan peraturan dengan penyerlah frasa, pangkalan kes, nombor dilaporkan, kuiz dan Admin.",
+   "ciri": [
+    "Skor penipuan",
+    "Penyerlah frasa",
+    "Kuiz",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#0f766e",
+    "#e11d48",
+    "#ccfbf1",
+    "#f3f8f7"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-pintas.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-pintas.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-pintas.jpg"
+  },
+  {
+   "fail": "penuh-siaga",
+   "nama": "Siaga Komuniti — Amaran &amp; Tindak Balas Bencana",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, biru + oren",
+   "penerangan": "Amaran bencana komuniti: peta zon ikut tahap, laporan warga, pusat pemindahan dengan kapasiti langsung, senarai beg kecemasan dan Admin.",
+   "ciri": [
+    "Peta zon amaran",
+    "Laporan warga",
+    "Kapasiti pusat langsung",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#0369a1",
+    "#ea580c",
+    "#e0f2fe",
+    "#f3f8fb"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-siaga.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-siaga.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-siaga.jpg"
+  },
+  {
+   "fail": "penuh-teduh",
+   "nama": "Teduh — Keselamatan Warga Emas",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, ambar + teal",
+   "penerangan": "Keselamatan warga emas: simulasi garis masa dengan amaran jatuh dan tiada aktiviti, semakan kod tetamu, senarai jaga dan Admin.",
+   "ciri": [
+    "Simulasi garis masa",
+    "Amaran jatuh",
+    "Kod tetamu",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#b45309",
+    "#0d9488",
+    "#fef3c7",
+    "#fbf7f1"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-teduh.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-teduh.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-teduh.jpg"
+  },
+  {
+   "fail": "penuh-prognosys",
+   "nama": "Prognosys — Penyelenggaraan Ramalan",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, kelabu + oren",
+   "penerangan": "Penyelenggaraan ramalan: indeks kesihatan mesin dan baki hayat, sensor langsung dengan anomali 3σ, trend regresi, jadual dan kalkulator penjimatan.",
+   "ciri": [
+    "Indeks kesihatan",
+    "Anomali 3σ",
+    "Trend regresi",
+    "Kalkulator jimat"
+   ],
+   "warna": [
+    "#475569",
+    "#f97316",
+    "#e2e8f0",
+    "#f4f6f8"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-prognosys.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-prognosys.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-prognosys.jpg"
+  },
+  {
+   "fail": "penuh-tuai",
+   "nama": "Tuai — Ramalan Hasil Tani Pintar",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, hijau + emas",
+   "penerangan": "Ramalan hasil tani: model hasil dan ROI 3 senario, ramalan cuaca sendiri berbanding rasmi dengan MAE, sejarah ladang dan Admin.",
+   "ciri": [
+    "Model hasil/ROI",
+    "Ramalan cuaca MAE",
+    "Sejarah ladang",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#15803d",
+    "#ca8a04",
+    "#dcfce7",
+    "#f4f8f3"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-tuai.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-tuai.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-tuai.jpg"
+  },
+  {
+   "fail": "penuh-tadika",
+   "nama": "Tadika Cerdas — Dashboard Perkembangan Kanak-kanak",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, merah jambu + biru",
+   "penerangan": "Dashboard tadika: bar kemahiran, grid kehadiran, risiko ketidakhadiran dengan amaran awal, portal ibu bapa dan Admin.",
+   "ciri": [
+    "Bar kemahiran",
+    "Grid kehadiran",
+    "Risiko ponteng",
+    "Portal ibu bapa"
+   ],
+   "warna": [
+    "#db2777",
+    "#2563eb",
+    "#fce7f3",
+    "#fdf6f9"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-tadika.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-tadika.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-tadika.jpg"
+  },
+  {
+   "fail": "penuh-gridguard",
+   "nama": "GridGuardian — Anomali Grid Kuasa",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, kuning + biru",
+   "penerangan": "Anomali grid kuasa: beban langsung dengan skor-z dan suntikan lonjakan/jatuh, analisis CSV tampal, penyuap dan tiket.",
+   "ciri": [
+    "Skor-z langsung",
+    "Suntik lonjakan",
+    "Analisis CSV",
+    "Tiket"
+   ],
+   "warna": [
+    "#ca8a04",
+    "#1d4ed8",
+    "#fef9c3",
+    "#faf8f1"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-gridguard.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-gridguard.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-gridguard.jpg"
+  },
+  {
+   "fail": "penuh-risiko",
+   "nama": "Risiko Siber — Penilaian untuk PKS",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, biru tua + merah",
+   "penerangan": "Penilaian risiko siber PKS: 15 soalan dengan bar kategori, sejarah skor, kekuatan kata laluan, tarikh tamat sokongan perisian dan ancaman.",
+   "ciri": [
+    "15 soalan",
+    "Kekuatan kata laluan",
+    "Tamat sokongan",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#1e40af",
+    "#dc2626",
+    "#dbeafe",
+    "#f4f6fb"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-risiko.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-risiko.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-risiko.jpg"
+  },
+  {
+   "fail": "penuh-rasapulse",
+   "nama": "RasaPulse — Sentimen Pelancongan Makanan",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, oren + ungu",
+   "penerangan": "Sentimen pelancongan makanan: leksikon Melayu dengan penafian dan penguat, donat dan topik, penganalisis teks, ranking dan Admin.",
+   "ciri": [
+    "Leksikon sentimen",
+    "Donat & topik",
+    "Penganalisis teks",
+    "Ranking"
+   ],
+   "warna": [
+    "#ea580c",
+    "#7c3aed",
+    "#ffedd5",
+    "#fcf7f3"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-rasapulse.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-rasapulse.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-rasapulse.jpg"
+  },
+  {
+   "fail": "penuh-hafizmate",
+   "nama": "HafizMate — Teman Hafazan (Ulang Kaji Berjarak)",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, hijau + ambar",
+   "penerangan": "Teman hafazan: ulang kaji berjarak Leitner (6 kotak), streak, jadual 14 hari, tambah unit dan paparan ustaz.",
+   "ciri": [
+    "Kotak Leitner",
+    "Streak",
+    "Jadual 14 hari",
+    "Paparan ustaz"
+   ],
+   "warna": [
+    "#047857",
+    "#b45309",
+    "#d1fae5",
+    "#f3f8f5"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-hafizmate.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-hafizmate.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-hafizmate.jpg"
+  },
+  {
+   "fail": "penuh-lexilearn",
+   "nama": "LexiLearn — Belajar Inggeris Mesra Disleksia",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, ungu + kuning",
+   "penerangan": "Bahasa Inggeris mesra disleksia: permainan susun huruf dan huruf hilang, alat bantu baca tersimpan, sebutan suara dan papan mata.",
+   "ciri": [
+    "Permainan huruf",
+    "Alat bantu baca",
+    "Sebutan suara",
+    "Papan mata"
+   ],
+   "warna": [
+    "#7c3aed",
+    "#f59e0b",
+    "#ede9fe",
+    "#fdfaf0"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-lexilearn.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-lexilearn.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-lexilearn.jpg"
+  },
+  {
+   "fail": "penuh-usahawan",
+   "nama": "Usahawan LMS — Pembelajaran Keusahawanan",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, indigo + oren",
+   "penerangan": "LMS keusahawanan: kursus bermodul dengan kemajuan, kuiz, kanvas model perniagaan, sesi mentor dan sijil boleh cetak.",
+   "ciri": [
+    "Modul & kemajuan",
+    "Kuiz kursus",
+    "Kanvas model perniagaan",
+    "Sijil cetak"
+   ],
+   "warna": [
+    "#4338ca",
+    "#f97316",
+    "#e0e7ff",
+    "#f5f5fc"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-usahawan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-usahawan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-usahawan.jpg"
+  },
+  {
+   "fail": "penuh-sijilchain",
+   "nama": "SijilChain — Pengesahan Sijil Rantaian Blok",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh gelap, slate + zamrud",
+   "penerangan": "Pengesahan sijil: rantaian blok SHA-256 sebenar dengan bukti kerja, sahkan, demo ubah/pulih, terbit sijil (admin) dan cetak.",
+   "ciri": [
+    "SHA-256 sebenar",
+    "Bukti kerja",
+    "Demo ubah data",
+    "Terbit & cetak"
+   ],
+   "warna": [
+    "#0f172a",
+    "#10b981",
+    "#e2e8f0",
+    "#f4f5f7"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-sijilchain.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-sijilchain.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-sijilchain.jpg"
+  },
+  {
+   "fail": "penuh-jobmate",
+   "nama": "JobMate — Panduan Kerjaya RIASEC",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, sian + mawar",
+   "penerangan": "Panduan kerjaya: ujian RIASEC 24 soalan, radar SVG, padanan kerjaya, jurang kemahiran resume dan laluan belajar.",
+   "ciri": [
+    "Ujian RIASEC",
+    "Radar SVG",
+    "Padanan kerjaya",
+    "Jurang kemahiran"
+   ],
+   "warna": [
+    "#0891b2",
+    "#e11d48",
+    "#cffafe",
+    "#f2f8fa"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-jobmate.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-jobmate.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-jobmate.jpg"
+  },
+  {
+   "fail": "penuh-danakampus",
+   "nama": "DanaKampus — Dana Ramai Projek Pelajar",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, ungu + hijau",
+   "penerangan": "Dana ramai projek pelajar: kad projek dengan kemajuan dan hari berbaki, ganjaran, derma simulasi, mula projek, papan kedudukan dan kelulusan admin.",
+   "ciri": [
+    "Bar kemajuan dana",
+    "Ganjaran",
+    "Derma simulasi",
+    "Papan kedudukan"
+   ],
+   "warna": [
+    "#9333ea",
+    "#16a34a",
+    "#f3e8ff",
+    "#f8f4fc"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-danakampus.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-danakampus.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-danakampus.jpg"
+  },
+  {
+   "fail": "penuh-tender",
+   "nama": "TenderPintar — e-Perolehan Tender",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, slate + biru",
+   "penerangan": "e-Perolehan: senarai tender, hantar bida dengan semakan kelengkapan, penilaian berpemberat, buka/tutup tender dan jejak audit.",
+   "ciri": [
+    "Semakan bida",
+    "Skor berpemberat",
+    "Buka/tutup tender",
+    "Jejak audit"
+   ],
+   "warna": [
+    "#334155",
+    "#0ea5e9",
+    "#e2e8f0",
+    "#f4f6f8"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-tender.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-tender.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-tender.jpg"
+  },
+  {
+   "fail": "penuh-smarttailor",
+   "nama": "SmartTailor — Padanan Kerja Jahitan",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, mawar + ambar",
+   "penerangan": "Padanan kerja jahitan: skor padanan 4 faktor dengan pecahan, galeri tukang, jejak pesanan, bayaran simulasi dan komisen 8%.",
+   "ciri": [
+    "Skor padanan",
+    "Jejak pesanan",
+    "Bayaran simulasi",
+    "Komisen 8%"
+   ],
+   "warna": [
+    "#be123c",
+    "#a16207",
+    "#ffe4e6",
+    "#fcf5f6"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-smarttailor.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-smarttailor.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-smarttailor.jpg"
+  },
+  {
+   "fail": "penuh-gigmoney",
+   "nama": "Gig Money — Rancang Masa &amp; Ramal Pendapatan",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, hijau + ungu",
+   "penerangan": "Rancang masa dan ramal pendapatan pekerja gig: perancang mingguan, pelan sasaran, rekod dan ramalan 4 minggu regresi linear.",
+   "ciri": [
+    "Perancang mingguan",
+    "Pelan sasaran",
+    "Ramalan 4 minggu",
+    "Rekod"
+   ],
+   "warna": [
+    "#059669",
+    "#7c3aed",
+    "#d1fae5",
+    "#f2f9f6"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-gigmoney.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-gigmoney.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-gigmoney.jpg"
+  },
+  {
+   "fail": "penuh-dokuauto",
+   "nama": "DokuAuto — Pemprosesan Dokumen Automatik",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, biru + teal",
+   "penerangan": "Pemprosesan dokumen automatik: tampal teks invois/resit/kontrak, kenal jenis, ekstrak medan (regex), keyakinan, semakan jumlah dan baris semakan.",
+   "ciri": [
+    "Kenal jenis",
+    "Ekstrak regex",
+    "Semakan jumlah",
+    "Baris semakan"
+   ],
+   "warna": [
+    "#2563eb",
+    "#0d9488",
+    "#dbeafe",
+    "#f3f6fc"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-dokuauto.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-dokuauto.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-dokuauto.jpg"
   },
   {
    "fail": "penuh-sekolah",
