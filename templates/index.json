@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 159,
+ "jumlah": 164,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -3261,6 +3261,118 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dok-pdpa-terma.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dok-pdpa-terma.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dok-pdpa-terma.jpg"
+  },
+  {
+   "fail": "dashboard-lanjutan",
+   "nama": "Lorong — Dashboard logistik gelap",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Gelap, hijau lime",
+   "penerangan": "Dashboard penghantaran gelap dengan sidebar ikon bertip alat, kad statistik, carta bar, gauge muatan, heatmap hari×jam, senarai pemandu bertapis dan log langsung.",
+   "ciri": [
+    "Sidebar ikon",
+    "Border berputar",
+    "Gauge conic",
+    "Heatmap",
+    "Log langsung"
+   ],
+   "warna": [
+    "#09090b",
+    "#a3e635",
+    "#38bdf8",
+    "#fbbf24"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dashboard-lanjutan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dashboard-lanjutan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dashboard-lanjutan.jpg"
+  },
+  {
+   "fail": "layout-scrolly",
+   "nama": "Kisah Sebiji Kopi — Scrollytelling",
+   "kategori": "Landing & Marketing",
+   "gaya": "Krim hangat, serif",
+   "penerangan": "Cerita bersiri: panel visual melekat bertukar ikut langkah teks semasa skrol, dengan bar kemajuan.",
+   "ciri": [
+    "Panel melekat",
+    "Langkah ikut skrol",
+    "Bar kemajuan",
+    "IntersectionObserver"
+   ],
+   "warna": [
+    "#f6efe4",
+    "#2a1a10",
+    "#b4531e",
+    "#e7d6bf"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/layout-scrolly.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/layout-scrolly.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/layout-scrolly.jpg"
+  },
+  {
+   "fail": "dok-panduan-3panel",
+   "nama": "Pelangi Docs — Dokumentasi 3 panel",
+   "kategori": "Dokumen Cetak",
+   "gaya": "Bersih, ungu + tema gelap",
+   "penerangan": "Susun atur dokumentasi tiga panel: navigasi kiri, kandungan, isi kandungan kanan dengan scrollspy, carian, salin kod dan tema gelap.",
+   "ciri": [
+    "3 panel",
+    "Scrollspy",
+    "Carian topik",
+    "Salin kod",
+    "Tema gelap"
+   ],
+   "warna": [
+    "#ffffff",
+    "#4f46e5",
+    "#1c2230",
+    "#eef2ff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dok-panduan-3panel.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dok-panduan-3panel.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dok-panduan-3panel.jpg"
+  },
+  {
+   "fail": "layout-kolaj",
+   "nama": "Kolaj Studio — Kolaj & tipografi gergasi",
+   "kategori": "Landing & Marketing",
+   "gaya": "Neo-brutal, krim + warna terang",
+   "penerangan": "Laman studio dengan tajuk gergasi, marquee senget, kolaj kad bertaburan boleh diseret dan butang bayang keras.",
+   "ciri": [
+    "Tipografi gergasi",
+    "Kolaj boleh seret",
+    "Marquee senget",
+    "Bayang keras"
+   ],
+   "warna": [
+    "#f4f0e6",
+    "#ff5d3a",
+    "#2b59ff",
+    "#ffd23f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/layout-kolaj.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/layout-kolaj.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/layout-kolaj.jpg"
+  },
+  {
+   "fail": "landing-animasi",
+   "nama": "Gerak Hidup — Landing prinsip animasi",
+   "kategori": "Landing & Marketing",
+   "gaya": "Gelap indigo, ungu + cyan",
+   "penerangan": "Landing enam prinsip animasi (antisipasi, easing, stagger, susulan, sekunder, mampat) dengan kad demo hidup dan butang jeda.",
+   "ciri": [
+    "6 prinsip animasi",
+    "Stagger",
+    "Easing spring",
+    "Jeda semua"
+   ],
+   "warna": [
+    "#0e0f1a",
+    "#7c5cff",
+    "#22d3ee",
+    "#ffb020"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/landing-animasi.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/landing-animasi.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/landing-animasi.jpg"
   },
   {
    "fail": "dok-kontrak-freelance",

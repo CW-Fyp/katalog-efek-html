@@ -18,7 +18,7 @@ async def main():
             for i in range(6):
                 box=pg.locator('.qzb').nth(i);await box.locator('.o').nth(1).click()
             print('kuiz',await pg.locator('.qzb .o.y').count(),'badges',await pg.evaluate("Object.keys((JSON.parse(localStorage.getItem('belajar-progress'))||{}).b||{})"))
-            await pg.click('#kt');await pg.click('#kk');print('kid',await pg.evaluate("document.body.classList.contains('kid')"))
+            await pg.locator('#kt').dispatch_event('click');await pg.locator('#kk').dispatch_event('click');print('kid',await pg.evaluate("document.body.classList.contains('kid')"))
             await pg.click('#tgr');await pg.locator('.tgt').click();print('game',await pg.inner_text('#tgs'))
             await pg.click('#spg');await pg.wait_for_timeout(1500);print('seo bot',await pg.inner_text('#spt'))
             await pg.locator('#seo label').nth(0).click();await pg.locator('#seo label').nth(2).click();print('rank',await pg.inner_text('#sr'))

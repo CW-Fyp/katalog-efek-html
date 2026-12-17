@@ -302,3 +302,8 @@ Lapan halaman baharu (BM sahaja), kumpulan menu "Direktori & rujukan" di Katalog
 ## v9.32 — Contoh Vite + Action semak pautan
 - `contoh-vite/` (React 19, Tailwind 4, framer-motion, Vite 6): pratonton hidup 18 coretan `r`, dijana oleh `node tools/jana-vite.mjs` ke `src/snip/`. Build lulus dan semua 18 butang dipaparkan tanpa ralat konsol. node_modules/dist tidak dalam repo. Bukan sebahagian laman statik.
 - `.github/workflows/semak-pautan.yml`: setiap Isnin (dan manual) menjalankan `tools/semak-pautan.py` di GitHub (ada internet) dan memuat naik `laporan-pautan.txt` sebagai artifak. Laporan pertama belum dilihat.
+
+## v9.33 — 5 templat daripada video rujukan
+- Ditambah (164 templat): `dashboard-lanjutan` (dash; sidebar ikon, kad stat, carta, gauge, heatmap hari×jam, pemandu bertapis, log langsung), `layout-scrolly` (land; scrollytelling panel melekat), `dok-panduan-3panel` (dok; 3 panel + scrollspy + carian + tema gelap), `layout-kolaj` (land; tipografi gergasi + kolaj boleh seret), `landing-animasi` (land; 6 prinsip animasi). Fail tunggal, tiada library, data rekaan.
+- Didaftar dalam `templat.html` (T), `tools/tpl_meta2.py`, thumbnail 640x400 `templates/thumbs/*.jpg` (tangkapan skrin Playwright), blok TPL-INFO via `tools/tpl_info.py`, `sync_catalog.py`.
+- Pepijat dijumpai sewaktu uji: limpahan mendatar (docs mobile 55px: carian/butang bar atas tidak mengecut; kolaj 11px: marquee diputar) dibetulkan; kod scrollspy ada rujukan `io` sebelum ditakrif (dibuang); `font:600 1rem inherit` tidak sah (dibetulkan).
