@@ -16,6 +16,8 @@ with sync_playwright() as p:
             elif pg=='belajar-tailwind':
                 css=P.evaluate("document.querySelector('#tw-o').textContent")
                 ok='padding:1rem' in css and 'border-radius:.75rem' in css and 'background-color:#0f766e' in css
+                P.fill('#tw-i','bg-teal-700 hover:bg-red-500 md:text-2xl dark:bg-black');ok=ok and '#tw-x:hover{background-color:#ef4444}' in P.evaluate("document.querySelector('#tw-st').textContent") and '@media (min-width:768px)' in P.evaluate("document.querySelector('#tw-st').textContent") and 'min-width:768px' in P.evaluate("document.querySelector('#tw-o').textContent")
+                P.fill('#tw-i','bg-violet-500 ring-2 rounded-t-lg');ok=ok and 'background-color:#8b5cf6' in P.evaluate("document.querySelector('#tw-o').textContent")
                 P.fill('#tw-i','xyz-1');ok=ok and 'Tidak dikenali' in P.evaluate("document.querySelector('#tw-u').textContent")
                 P.evaluate("var r=document.getElementById('rw');r.value=1100;r.dispatchEvent(new Event('input'))")
                 ok=ok and 'grid-cols-4' in P.evaluate("document.querySelector('#ro').textContent")

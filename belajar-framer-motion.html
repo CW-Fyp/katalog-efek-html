@@ -20,7 +20,7 @@
 </head>
 <body>
 <div class="wrap bl"><header class="pg-head"><h1>Belajar Framer Motion 🎬</h1><p>Animasi React yang deklaratif: keadaan, spring, stagger dan animasi keluar.</p></header>
-<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">1</a><a class="chip" href="#s-2">2</a><a class="chip" href="#s-3">3</a><a class="chip" href="#s-4">4</a><a class="chip" href="#s-5">5</a><a class="chip" href="#s-6">6</a></div>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">1</a><a class="chip" href="#s-2">2</a><a class="chip" href="#s-3">3</a><a class="chip" href="#s-4">4</a><a class="chip" href="#s-5">5</a><a class="chip" href="#s-6">6</a><a class="chip" href="#s-7">7</a></div>
 <section class="sec" id="s-1"><h2><span class="n">1</span>Apa itu Framer Motion</h2><p class="lead">Framer Motion (kini dinamakan pakej <code>motion</code>) ialah pustaka animasi untuk React. Anda tulis keadaan yang dimahukan (<code>animate</code>) dan ia mengurus peralihan, termasuk fizik spring.</p><pre class="cd">import { motion } from 'framer-motion';
 
 &lt;motion.div
@@ -51,7 +51,9 @@ const item  = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } };
       exit={{ opacity: 0, x: 40 }} /&gt;
   ))}
 &lt;/AnimatePresence&gt;</pre><div class="tip"><b>Prestasi:</b> animasi <code>transform</code> dan <code>opacity</code> (x, y, scale, opacity) paling lancar. Elak menganimasi width/height/top secara terus; guna <code>layout</code>. Hormati <code>useReducedMotion()</code> untuk pengguna yang memilih gerakan dikurangkan.</div></section>
-<section class="sec" id="s-6"><h2><span class="n">6</span>Kuiz</h2><p class="lead">Uji kefahaman anda.</p><div id="qz"></div></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Cuba dengan Motion sebenar</h2><p class="lead">Demo di atas meniru gaya Framer Motion dengan WAAPI supaya halaman ini tanpa library. Di sini anda boleh muat <b>library sebenar</b> (pakej <code>motion</code>, MIT, dimuat dari CDN jsDelivr bila anda tekan butang) dan lihat <code>animate()</code>, <code>spring</code> dan <code>stagger</code> yang sebenar. Perlu sambungan internet.</p><div class="dm"><h4>Motion.animate</h4><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:60px;margin:6px 0"><button class="btn" id="rm-load">Muat library sebenar</button> <span id="rm-st" class="tip" style="display:inline-block;margin:0 0 0 8px"></span></div><div id="rm-box" hidden><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:70px;margin:6px 0;overflow:hidden"><div id="rm-a" style="width:42px;height:42px;border-radius:12px;background:#0f766e"></div><ul id="rm-l" style="list-style:none;margin:0;padding:0;display:flex;gap:6px"><li style="width:30px;height:30px;border-radius:8px;background:#14b8a6"></li><li style="width:30px;height:30px;border-radius:8px;background:#14b8a6"></li><li style="width:30px;height:30px;border-radius:8px;background:#14b8a6"></li><li style="width:30px;height:30px;border-radius:8px;background:#14b8a6"></li></ul><button class="btn" id="rm-go">Main</button></div><pre class="code">animate(box, { x: 160 }, { type: spring, stiffness: 300, damping: 14 })
+animate("#rm-l li", { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.1) })</pre></div></div></section>
+<section class="sec" id="s-7"><h2><span class="n">7</span>Kuiz</h2><p class="lead">Uji kefahaman anda.</p><div id="qz"></div></section>
 </div>
 <script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-framer-motion.js"></script>
 </body></html>
