@@ -298,3 +298,7 @@ Lapan halaman baharu (BM sahaja), kumpulan menu "Direktori & rujukan" di Katalog
 - **`tools/semak-pautan.py`**: semak semua URL luar dalam `js/dir-*.js` dan `*.html` (HEAD kemudian GET, selari). Lapor MATI (404/410/ralat sambungan) dan SEMAK (403/429/5xx). WAJIB dijalankan di mesin dengan internet; sandbox menyekat hampir semua hos jadi hasil di sini tidak bermakna (logik diuji pada pelayan tempatan: 200 dan 404 betul).
 - **Mod pantas ujian:** `tools/jalan-ujian.sh --pantas` (hash, menu, direktori, rtm, pustaka2, lazy, flow2). Sebelum push tetap jalankan penuh. Ujian baharu `tools/tests/pustaka2.py`; `rtm.py` kini menguji varian Tailwind.
 - sw `katalog-v47`. Tertunggak: jalankan `semak-pautan.py` di mesin berinternet dan betulkan URL mati; Tailwind mini tiada `space-x/y` (selektor anak), arbitrary value `[...]`; coretan React di Pustaka tidak dipaparkan (hanya HTML/CSS/JS dalam iframe).
+
+## v9.32 — Contoh Vite + Action semak pautan
+- `contoh-vite/` (React 19, Tailwind 4, framer-motion, Vite 6): pratonton hidup 18 coretan `r`, dijana oleh `node tools/jana-vite.mjs` ke `src/snip/`. Build lulus dan semua 18 butang dipaparkan tanpa ralat konsol. node_modules/dist tidak dalam repo. Bukan sebahagian laman statik.
+- `.github/workflows/semak-pautan.yml`: setiap Isnin (dan manual) menjalankan `tools/semak-pautan.py` di GitHub (ada internet) dan memuat naik `laporan-pautan.txt` sebagai artifak. Laporan pertama belum dilihat.

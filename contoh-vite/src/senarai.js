@@ -1,0 +1,21 @@
+// Dijana oleh tools/jana-vite.mjs — jangan sunting.
+export const senarai = [
+  ["Kad statistik kaca (asal video)", () => import('./snip/dash0.jsx')],
+  ["Kad dengan sempadan berputar", () => import('./snip/dash1.jsx')],
+  ["Gauge separa bulatan", () => import('./snip/dash2.jsx')],
+  ["Carta bar beranimasi", () => import('./snip/dash3.jsx')],
+  ["Peta haba (heatmap)", () => import('./snip/dash4.jsx')],
+  ["Sidebar ikon dengan tooltip", () => import('./snip/dash7.jsx')],
+  ["Senarai pemandu dengan status", () => import('./snip/dash8.jsx')],
+  ["useState: kaunter", () => import('./snip/rtm0.jsx')],
+  ["Senarai tugasan dengan key", () => import('./snip/rtm1.jsx')],
+  ["useEffect: muat data + keadaan", () => import('./snip/rtm2.jsx')],
+  ["Kad produk Tailwind", () => import('./snip/rtm3.jsx')],
+  ["Grid responsif", () => import('./snip/rtm4.jsx')],
+  ["Butang dengan varian (props)", () => import('./snip/rtm5.jsx')],
+  ["Mod gelap dengan dark:", () => import('./snip/rtm6.jsx')],
+  ["motion.div: masuk beranimasi", () => import('./snip/rtm7.jsx')],
+  ["whileHover dan whileTap", () => import('./snip/rtm8.jsx')],
+  ["Senarai stagger (variants)", () => import('./snip/rtm9.jsx')],
+  ["AnimatePresence: modal", () => import('./snip/rtm10.jsx')],
+];
