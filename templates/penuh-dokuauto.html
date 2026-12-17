@@ -199,7 +199,7 @@ function parse(t){const L=t.toLowerCase();let jenis='Tidak dikenali';
  const got=need.filter(k=>fld[k]).length,conf=jenis==='Tidak dikenali'?0:Math.round(got/need.length*100);
  const warn=[];if(jenis==='Invois'&&fld.kecil&&fld.sst&&Math.abs(fld.kecil+fld.sst-fld.jumlah)>.01)warn.push(`Jumlah tidak padan: ${fld.kecil}+${fld.sst} ≠ ${fld.jumlah}`);
  return{jenis,fld,conf,warn,need}}
-const LBL={no:'Nombor',tarikh:'Tarikh',pembekal:'Pembekal',jumlah:'Jumlah (RM)',sst:'SST (RM)',kecil:'Jumlah kecil (RM)',pihak:'Pihak',tempoh:'Tempoh'};
+const LBL={no:'Nombor',tarikh:'Tarikh (mula untuk kontrak)',pembekal:'Pembekal',jumlah:'Jumlah (RM)',sst:'SST (RM)',kecil:'Jumlah kecil (RM)',pihak:'Pihak',tempoh:'Tempoh'};
 K.site({key:'dokuauto',name:'DokuAuto',icon:'🗂️',foot:'Demo pengekstrakan dokumen berasaskan peraturan (regex) dalam pelayar anda. Tiada OCR dan tiada data dihantar ke mana-mana. Dokumen sebenar yang berbeza format memerlukan model yang lebih canggih.',
 hero:{h:'Dokumen masuk, data keluar',p:'Tampal teks invois, resit atau kontrak. Sistem mengenal jenis, mengekstrak medan, mengira keyakinan dan menyemak jumlah sebelum masuk ke daftar atau baris semakan.',cta:[['Cuba Ekstrak','ekstrak'],['Daftar','daftar']],em:'🗂️'},
 feats:[['🔎','Kenal jenis','Invois, resit atau kontrak.'],['🧮','Semakan jumlah','Jumlah kecil + SST mesti sama dengan jumlah.'],['👀','Baris semakan','Keyakinan rendah perlu disemak manusia.']],

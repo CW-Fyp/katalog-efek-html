@@ -13,9 +13,11 @@ def run(n):
             P.on('pageerror', lambda e: errs.append(str(e))); P.on('dialog', lambda d: d.accept())
             P.goto(B + n + '.html'); P.wait_for_timeout(400)
             navs = P.eval_on_selector_all('nav.m a', 'a=>a.map(x=>x.getAttribute("href"))')
+            arg=set()
             for hr in navs:
                 if hr == '#/akaun': continue
                 P.evaluate(f"location.hash='{hr[1:]}'"); P.wait_for_timeout(350)
+                arg.update(x for x in P.eval_on_selector_all('#app a[href^="#/"]','a=>a.map(x=>x.getAttribute("href"))') if x.count('/')>=3)
                 ov = P.evaluate('document.documentElement.scrollWidth-innerWidth')
                 if ov > 1: bad.append((n, w, hr, 'limpahan', ov))
                 for f in P.query_selector_all('#app form[data-sub]'):
@@ -24,6 +26,12 @@ def run(n):
                     except Exception as e: errs.append('submit '+str(e)[:80])
                 if P.query_selector('#out') and not P.inner_text('#out').strip() and P.query_selector('#app form[data-sub]'):
                     bad.append((n, w, hr, 'keluaran kosong'))
+            # laluan beraguman (cth #/belajar/r0): dilawat sekali, mesti ada kandungan, tiada limpahan
+            for hr in sorted(arg - set(navs))[:12]:
+                P.evaluate(f"location.hash='{hr[1:]}'"); P.wait_for_timeout(350)
+                tx = P.inner_text('#app').strip()
+                if len(tx) < 20 or 'tidak dijumpai' in tx.lower(): bad.append((n, w, hr, 'kosong/tidak dijumpai'))
+                if P.evaluate('document.documentElement.scrollWidth-innerWidth') > 1: bad.append((n, w, hr, 'limpahan'))
             if w == 1366:
                 P.evaluate("location.hash='#/akaun'"); P.wait_for_timeout(300)
                 P.fill('[name=email]', 'admin@contoh.my'); P.fill('[name=pass]', 'admin123'); P.click('form[data-sub=login] button'); P.wait_for_timeout(400)
