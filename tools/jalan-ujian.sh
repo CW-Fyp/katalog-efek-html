@@ -12,7 +12,7 @@ if command -v php >/dev/null; then
 fi
 HALAMAN=$(ls *.html | sed 's/\.html$//' | tr '\n' ' ')
 PENUH=$(ls templates/penuh-*.html | sed 's#templates/##;s/\.html$//' | tr '\n' ' ')
-for s in hash all nf js2 v911 bn2 v913 gq v919 v920 v921 lazy flow flow2 menu direktori "en $HALAMAN" "penuh $PENUH" "clk $PENUH"; do
+for s in hash all nf js2 v911 bn2 v913 gq v919 v920 v921 lazy flow flow2 menu direktori rtm "en $HALAMAN" "penuh $PENUH" "clk $PENUH"; do
   n=${s%% *}; a=${s#"$n"}; echo "== $n"
   python3 tools/tests/$n.py $a > "$T/out.txt" 2>&1; tail -4 "$T/out.txt" | cut -c1-200
   grep -qE "Traceback|EXC |pageerror| ov [1-9]|overflow [1-9]| bad \[\(| GAGAL " "$T/out.txt" && { echo "GAGAL: $n"; GAGAL=1; }

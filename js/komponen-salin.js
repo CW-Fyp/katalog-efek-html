@@ -12,11 +12,11 @@
   var doc = function (i) { return '<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + D.base + (i.c || '') + '</style></head><body>' + i.h + (i.j ? '<script>' + i.j.replace(/<\/script/gi, '<\\/script') + '<\/script>' : '') + '</body></html>'; };
   var full = function (i) { return '<!DOCTYPE html>\n<html lang="ms">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' + i.n + '</title>\n<style>\n' + D.base.replace(/\}/g, '}\n') + pretty(i.c || '', 'c') + '</style>\n</head>\n<body>\n' + i.h.replace(/></g, '>\n<') + '\n' + (i.j ? '<script>\n' + pretty(i.j, 'j') + '\n<\/script>\n' : '') + '</body>\n</html>\n'; };
   var brk = function (s, ch) { var o = '', q = '', n = 0; for (var x = 0; x < s.length; x++) { var c = s[x]; if (q) { if (c === q && s[x - 1] !== '\\') q = ''; } else if (c === '"' || c === "'") q = c; else if (c === '(') n++; else if (c === ')') n--; o += c; if (!q && !n && c === ch) o += '\n'; } return o; };
-  var pretty = function (s, k) { return k === 'h' ? s.replace(/></g, '>\n<') : k === 'c' ? brk(brk(s.replace(/\{/g, '{\n'), ';').replace(/\}/g, '\n}'), '}').replace(/\n\n/g, '\n') : brk(brk(s, ';'), '{'); };
+  var pretty = function (s, k) { return k === 'r' ? s : k === 'h' ? s.replace(/></g, '>\n<') : k === 'c' ? brk(brk(s.replace(/\{/g, '{\n'), ';').replace(/\}/g, '\n}'), '}').replace(/\n\n/g, '\n') : brk(brk(s, ';'), '{'); };
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' }) : null;
   function load(f) { if (f.getAttribute('data-ok')) return; f.setAttribute('data-ok', 1); f.srcdoc = doc(D.items[+f.getAttribute('data-i')]); }
   function card(i, k) {
-    var tabs = [['h', 'HTML', i.h], ['c', 'CSS', i.c]]; if (i.j) tabs.push(['j', 'JS', i.j]);
+    var tabs = [['h', 'HTML', i.h], ['c', 'CSS', i.c]]; if (i.j) tabs.push(['j', 'JS', i.j]); if (i.r) tabs.push(['r', 'React + Tailwind', i.r]);
     return '<article class="kcard" data-i="' + k + '"><header><h3>' + esc(i.n) + '</h3><p>' + esc(i.d) + '</p></header>' +
       '<div class="kview"><div class="kbtns" role="group" aria-label="Lebar pratonton"><button data-w="360" aria-pressed="false" title="Lebar telefon">📱</button><button data-w="100%" aria-pressed="true" title="Lebar penuh">🖥</button></div>' +
       '<iframe sandbox="allow-scripts" title="Pratonton ' + esc(i.n) + '" data-i="' + k + '" style="height:' + (i.t || 200) + 'px"></iframe></div>' +

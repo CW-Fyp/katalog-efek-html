@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar React: komponen, props, state — Katalog Web</title>
+<meta name="description" content="Pengenalan React untuk pemula: komponen, props, state, senarai, key dan useEffect, dengan demo interaktif dan kuiz.">
+<meta property="og:type" content="website"><meta property="og:title" content="Belajar React: komponen, props, state — Katalog Web"><meta property="og:description" content="Pengenalan React untuk pemula: komponen, props, state, senarai, key dan useEffect, dengan demo interaktif dan kuiz.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-react.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-react.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Belajar React: komponen, props, state — Katalog Web"><meta name="twitter:description" content="Pengenalan React untuk pemula: komponen, props, state, senarai, key dan useEffect, dengan demo interaktif dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Belajar React: komponen, props, state — Katalog Web", "description": "Pengenalan React untuk pemula: komponen, props, state, senarai, key dan useEffect, dengan demo interaktif dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-react.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Belajar React ⚛️</h1><p>UI sebagai fungsi data: komponen, props dan state dengan demo yang boleh dicuba.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">1</a><a class="chip" href="#s-2">2</a><a class="chip" href="#s-3">3</a><a class="chip" href="#s-4">4</a><a class="chip" href="#s-5">5</a><a class="chip" href="#s-6">6</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Apa itu React</h2><p class="lead">React ialah pustaka JavaScript untuk membina antara muka dengan idea mudah: <b>UI = fungsi(data)</b>. Anda menerangkan rupa skrin untuk satu keadaan data, dan React mengemas kini halaman bila data berubah.</p><div class="dm"><h4>Cara lama lawan cara React</h4><div class="tw"><table class="tb"><tr><th>Cara biasa (imperatif)</th><th>Cara React (deklaratif)</th></tr><tr><td>"Cari elemen, tukar teksnya, tambah kelas, buang elemen."</td><td>"Bila kiraan = 3, skrin patut nampak begini."</td></tr><tr><td>Anda urus setiap perubahan DOM</td><td>React membandingkan dan mengubah DOM untuk anda</td></tr></table></div></div><pre class="cd">function Salam({ nama }) {
+  return &lt;h1&gt;Selamat datang, {nama}!&lt;/h1&gt;;
+}
+
+// guna:  &lt;Salam nama="Aina" /&gt;</pre><div class="tip"><b>Perlu diketahui.</b> React perlu langkah binaan (Vite atau Next.js) dan bukan fail HTML tunggal. Laman katalog ini sengaja tidak memakainya. Demo di bawah meniru <i>idea</i> React dengan JavaScript biasa supaya awak boleh cuba terus.</div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Komponen dan props</h2><p class="lead">Komponen ialah fungsi yang pulangkan sebahagian UI. <b>Props</b> ialah input kepada komponen (seperti atribut HTML). Ubah props dan lihat hasilnya.</p><div class="dm"><h4>Cuba: ubah props Kad</h4><label><b>nama</b><input id="p-n" value="Fon Telinga Aura" style="flex:1;min-width:140px"></label><label><b>harga</b><input id="p-h" type="number" value="129" style="width:90px"></label><label><b>baharu</b><input id="p-b" type="checkbox" checked></label><div id="p-o" class="out"></div><div id="p-v" style="margin-top:10px"></div></div><pre class="cd">function Kad({ nama, harga, baharu }) {
+  return (
+    &lt;article className="kad"&gt;
+      {baharu &amp;&amp; &lt;span className="tag"&gt;Baharu&lt;/span&gt;}
+      &lt;h3&gt;{nama}&lt;/h3&gt;
+      &lt;b&gt;RM {harga}&lt;/b&gt;
+    &lt;/article&gt;
+  );
+}</pre><p>Komponen boleh digunakan semula berkali-kali dengan props berbeza: itulah kekuatan utama React.</p></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>State: data yang berubah</h2><p class="lead"><b>State</b> ialah ingatan komponen. Bila state berubah, komponen dipaparkan semula. Demo di bawah menggunakan corak sama: satu objek state, satu fungsi render.</p><div class="dm"><h4>Kaunter dan senarai tugasan</h4><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="c-m">−</button><b id="c-v" style="min-width:30px;text-align:center">0</b><button class="btn" id="c-p">+</button><span id="c-s" class="tip" style="margin:0;padding:4px 10px"></span></div><div style="margin-top:12px;display:flex;gap:6px"><input id="t-i" placeholder="Tugas baharu" style="flex:1"><button class="btn" id="t-a">Tambah</button></div><ul id="t-l"></ul><div class="out" id="t-o"></div></div><pre class="cd">import { useState } from 'react';
+
+function Kaunter() {
+  const [kira, setKira] = useState(0);   // state + fungsi pengubah
+  return (
+    &lt;&gt;
+      &lt;button onClick={() =&gt; setKira(kira - 1)}&gt;−&lt;/button&gt;
+      &lt;b&gt;{kira}&lt;/b&gt;
+      &lt;button onClick={() =&gt; setKira(kira + 1)}&gt;+&lt;/button&gt;
+    &lt;/&gt;
+  );
+}</pre><div class="tip"><b>Peraturan emas:</b> jangan ubah state terus (<code>kira++</code>). Sentiasa guna fungsi pengubah (<code>setKira</code>) supaya React tahu perlu paparkan semula. Untuk array, buat salinan baharu: <code>[...tugas, baharu]</code>.</div></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Senarai, key dan useEffect</h2><p class="lead">Bila memaparkan senarai guna <code>.map()</code> dan beri setiap item <b>key</b> yang unik dan stabil. <code>useEffect</code> menjalankan kod sampingan (muat data, pemasa) selepas paparan.</p><pre class="cd">function Senarai({ item }) {
+  return (
+    &lt;ul&gt;
+      {item.map(i =&gt; &lt;li key={i.id}&gt;{i.nama}&lt;/li&gt;)}
+    &lt;/ul&gt;
+  );
+}
+
+function Pengunjung() {
+  const [data, setData] = useState(null);
+  useEffect(() =&gt; {
+    fetch('/api/pengunjung').then(r =&gt; r.json()).then(setData);
+  }, []);                       // [] = jalankan sekali sahaja
+  if (!data) return &lt;p&gt;Memuatkan…&lt;/p&gt;;
+  return &lt;b&gt;{data.jumlah}&lt;/b&gt;;
+}</pre><div class="tw"><table class="tb"><tr><th>Kesilapan lazim</th><th>Akibat</th></tr><tr><td>Guna indeks sebagai key bila senarai boleh disusun semula</td><td>Input dan state tersalah tempat</td></tr><tr><td>Tiada senarai kebergantungan dalam useEffect</td><td>Berjalan setiap paparan; mungkin gelung tanpa henti</td></tr><tr><td>Ubah state terus</td><td>Skrin tidak dikemas kini</td></tr></table></div></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>Bila guna React, bila tidak</h2><p class="lead">React hebat untuk aplikasi dengan banyak keadaan yang berubah (papan pemuka, editor). Untuk laman kandungan biasa ia sering berlebihan.</p><div class="tw"><table class="tb"><tr><th>Projek</th><th>Cadangan</th></tr><tr><td>Laman portfolio atau syarikat</td><td>HTML + CSS biasa (atau PHP untuk header/footer)</td></tr><tr><td>Borang dan beberapa interaksi</td><td>JavaScript biasa</td></tr><tr><td>Papan pemuka, aplikasi dengan banyak skrin, state kompleks</td><td>React (Vite atau Next.js)</td></tr><tr><td>Perlu SEO dan render pelayan</td><td>Next.js</td></tr></table></div><div class="tip">Lihat juga <a href="belajar-framework.html">Framework dan pustaka</a>, <a href="belajar-framer-motion.html">Framer Motion</a>, <a href="belajar-tailwind.html">Tailwind CSS</a> dan <a href="react-tailwind-motion.html">pustaka coretan React/Tailwind/Motion</a> dalam Katalog.</div></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Kuiz</h2><p class="lead">Uji kefahaman anda.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-react.js"></script>
+</body></html>

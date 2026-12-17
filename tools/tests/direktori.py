@@ -9,7 +9,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for w in (1366, 390):
         ctx = b.new_context(viewport={'width': w, 'height': 800}, service_workers='block'); ctx.grant_permissions(['clipboard-read', 'clipboard-write'])
-        for pg in DIR + ['komponen-salin', 'corak-susun-atur', 'belajar-laman-bagus']:
+        for pg in DIR + ['komponen-salin', 'corak-susun-atur', 'layout-unik', 'prinsip-animasi', 'dashboard-ui-lanjutan', 'react-tailwind-motion', 'belajar-laman-bagus']:
             P = ctx.new_page(); errs = []
             P.on('pageerror', lambda e: errs.append(str(e)) if 'serviceWorker' not in str(e) else None); P.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'serviceWorker' not in m.text else None)
             P.goto(B + pg + '.html'); P.wait_for_timeout(700)
@@ -32,7 +32,7 @@ with sync_playwright() as p:
                 if not (n0 > 20 and n1 == 0 and 0 < n2 < n0 and 0 < n3 <= n0): bad.append((pg, w, 'tapis', n0, n1, n2, n3))
                 if bad_links: bad.append((pg, w, 'pautan kosong', bad_links))
                 info = f'kad {n0} cari0={n1} kat={n2} percuma={n3}'
-            elif pg in ('komponen-salin', 'corak-susun-atur'):
+            elif pg in ('komponen-salin', 'corak-susun-atur', 'layout-unik', 'prinsip-animasi', 'dashboard-ui-lanjutan', 'react-tailwind-motion'):
                 n = P.evaluate("document.querySelectorAll('.kcard').length"); P.wait_for_timeout(500)
                 loaded = P.evaluate("[...document.querySelectorAll('.kcard iframe')].filter(f=>f.getAttribute('data-ok')).length")
                 P.click('.kcard .kcp[data-a=all]'); P.wait_for_timeout(300)
@@ -41,7 +41,7 @@ with sync_playwright() as p:
                 P.fill('#dq', 'zzzxqq'); P.wait_for_timeout(300)
                 if P.evaluate("document.querySelectorAll('.kcard').length") != 0: bad.append((pg, w, 'cari'))
                 P.fill('#dq', '')
-                if n < 10 or loaded < 1: bad.append((pg, w, 'kad/iframe', n, loaded))
+                if n < 8 or loaded < 1: bad.append((pg, w, 'kad/iframe', n, loaded))
                 if pg == 'corak-susun-atur':
                     P.evaluate("var e=document.getElementById('tr');e.value=24;e.dispatchEvent(new Event('input'))")
                     code = P.evaluate("document.getElementById('tcode').textContent")

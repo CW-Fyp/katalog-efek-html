@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Framer Motion: animasi untuk React — Katalog Web</title>
+<meta name="description" content="Pengenalan Framer Motion: initial/animate, whileHover, spring, variants, stagger, AnimatePresence dan layout, dengan demo interaktif dan kuiz.">
+<meta property="og:type" content="website"><meta property="og:title" content="Belajar Framer Motion: animasi untuk React — Katalog Web"><meta property="og:description" content="Pengenalan Framer Motion: initial/animate, whileHover, spring, variants, stagger, AnimatePresence dan layout, dengan demo interaktif dan kuiz.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>.mh{height:90px;display:grid;place-items:center;background:#f4faf9;border-radius:12px;margin-bottom:8px}.bx{background:#0f766e;color:#fff;font-weight:800;padding:14px 26px;border-radius:12px}.mb{border:0;background:#0f766e;color:#fff;font:700 15px inherit;padding:12px 24px;border-radius:12px;cursor:pointer}.trk{position:relative;height:34px;background:#f4faf9;border-radius:99px;margin:8px 0}.trk i{position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#f97316}.trk small{position:absolute;right:10px;top:8px;color:#6f6a64}.ml{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}.ml li{background:#e6f6f4;border-radius:10px;padding:9px 14px;font-weight:600;display:flex;justify-content:space-between}.ml li button{border:0;background:none;cursor:pointer;color:#c62828;font-weight:700}</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-framer-motion.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-framer-motion.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Belajar Framer Motion: animasi untuk React — Katalog Web"><meta name="twitter:description" content="Pengenalan Framer Motion: initial/animate, whileHover, spring, variants, stagger, AnimatePresence dan layout, dengan demo interaktif dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Belajar Framer Motion: animasi untuk React — Katalog Web", "description": "Pengenalan Framer Motion: initial/animate, whileHover, spring, variants, stagger, AnimatePresence dan layout, dengan demo interaktif dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-framer-motion.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl"><header class="pg-head"><h1>Belajar Framer Motion 🎬</h1><p>Animasi React yang deklaratif: keadaan, spring, stagger dan animasi keluar.</p></header>
+<div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">1</a><a class="chip" href="#s-2">2</a><a class="chip" href="#s-3">3</a><a class="chip" href="#s-4">4</a><a class="chip" href="#s-5">5</a><a class="chip" href="#s-6">6</a></div>
+<section class="sec" id="s-1"><h2><span class="n">1</span>Apa itu Framer Motion</h2><p class="lead">Framer Motion (kini dinamakan pakej <code>motion</code>) ialah pustaka animasi untuk React. Anda tulis keadaan yang dimahukan (<code>animate</code>) dan ia mengurus peralihan, termasuk fizik spring.</p><pre class="cd">import { motion } from 'framer-motion';
+
+&lt;motion.div
+  initial={{ opacity: 0, y: 20 }}   // keadaan mula
+  animate={{ opacity: 1, y: 0 }}    // keadaan akhir
+  transition={{ duration: 0.4 }}
+/&gt;</pre><div class="dm"><h4>Cuba: initial → animate</h4><div class="mh" id="m1"><div class="bx" id="m1b">Hai!</div></div><button class="btn" id="m1g">Main semula</button></div><div class="tip">Demo di halaman ini menggunakan Web Animations API biasa untuk meniru tingkah laku Framer Motion supaya anda faham idea di sebaliknya. Pustaka sebenar mesti dipasang dalam projek React.</div></section>
+<section class="sec" id="s-2"><h2><span class="n">2</span>Gerak isyarat: whileHover dan whileTap</h2><p class="lead">Tambah maklum balas pada tuding dan tekan tanpa menulis CSS atau pendengar acara.</p><div class="dm"><h4>Tuding dan tekan butang</h4><button class="mb" id="m2">Tekan saya</button></div><pre class="cd">&lt;motion.button
+  whileHover={{ scale: 1.08 }}
+  whileTap={{ scale: 0.94 }}
+  transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+&gt;
+  Tekan saya
+&lt;/motion.button&gt;</pre></section>
+<section class="sec" id="s-3"><h2><span class="n">3</span>Spring lawan tween</h2><p class="lead"><b>Tween</b> ialah gerakan berasaskan masa dan lengkung easing. <b>Spring</b> berasaskan fizik (kekakuan dan redaman), jadi terasa hidup dan boleh melantun.</p><div class="dm"><h4>Bandingkan</h4><label><b>stiffness</b><input type="range" id="m3s" min="40" max="600" value="260"><span id="m3sv">260</span></label><label><b>damping</b><input type="range" id="m3d" min="4" max="40" value="12"><span id="m3dv">12</span></label><div class="trk"><i id="m3a"></i><small>tween</small></div><div class="trk"><i id="m3b"></i><small>spring</small></div><button class="btn" id="m3g">Main</button></div><pre class="cd">transition={{ type: 'tween', duration: 0.5, ease: 'easeInOut' }}
+transition={{ type: 'spring', stiffness: 260, damping: 12 }}</pre><p>Kekakuan tinggi = lebih pantas. Redaman rendah = lebih banyak lantunan. Untuk antara muka profesional, redaman sederhana-tinggi biasanya lebih kemas.</p></section>
+<section class="sec" id="s-4"><h2><span class="n">4</span>Variants dan stagger</h2><p class="lead"><b>Variants</b> ialah nama keadaan yang boleh diwarisi anak. Dengan <code>staggerChildren</code>, anak masuk berturutan.</p><div class="dm"><h4>Senarai masuk berturutan</h4><ul class="ml" id="m4"></ul><button class="btn" id="m4g">Main</button></div><pre class="cd">const kotak = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
+const item  = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } };
+
+&lt;motion.ul variants={kotak} initial="hidden" animate="show"&gt;
+  {senarai.map(s =&gt; &lt;motion.li key={s} variants={item}&gt;{s}&lt;/motion.li&gt;)}
+&lt;/motion.ul&gt;</pre></section>
+<section class="sec" id="s-5"><h2><span class="n">5</span>AnimatePresence dan layout</h2><p class="lead">Elemen yang dibuang dari React biasanya hilang serta-merta. <b>AnimatePresence</b> membenarkan animasi keluar (<code>exit</code>). Prop <b>layout</b> menganimasi perubahan kedudukan secara automatik.</p><div class="dm"><h4>Tambah dan buang (dengan animasi keluar dan susun semula)</h4><div style="display:flex;gap:6px"><button class="btn" id="m5a">Tambah</button><button class="btn" id="m5s">Kocok</button></div><ul class="ml" id="m5"></ul></div><pre class="cd">&lt;AnimatePresence&gt;
+  {tugas.map(t =&gt; (
+    &lt;motion.li key={t.id} layout
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, x: 40 }} /&gt;
+  ))}
+&lt;/AnimatePresence&gt;</pre><div class="tip"><b>Prestasi:</b> animasi <code>transform</code> dan <code>opacity</code> (x, y, scale, opacity) paling lancar. Elak menganimasi width/height/top secara terus; guna <code>layout</code>. Hormati <code>useReducedMotion()</code> untuk pengguna yang memilih gerakan dikurangkan.</div></section>
+<section class="sec" id="s-6"><h2><span class="n">6</span>Kuiz</h2><p class="lead">Uji kefahaman anda.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-framer-motion.js"></script>
+</body></html>
