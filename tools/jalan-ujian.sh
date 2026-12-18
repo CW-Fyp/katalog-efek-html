@@ -14,7 +14,7 @@ if command -v php >/dev/null; then
 fi
 HALAMAN=$(ls *.html | sed 's/\.html$//' | tr '\n' ' ')
 PENUH=$(ls templates/penuh-*.html | sed 's#templates/##;s/\.html$//' | tr '\n' ' ')
-PENUH3="rempuh pintas siaga teduh prognosys tuai tadika gridguard risiko rasapulse hafizmate lexilearn usahawan sijilchain jobmate danakampus tender smarttailor gigmoney dokuauto hadirpintar klinikq stokku invoisku mejabantuan"
+PENUH3="rempuh pintas siaga teduh prognosys tuai tadika gridguard risiko rasapulse hafizmate lexilearn usahawan sijilchain jobmate danakampus tender smarttailor gigmoney dokuauto hadirpintar klinikq stokku invoisku mejabantuan posku bilikku asetku pelawat kelabku"
 if [ $PANTAS = 1 ]; then SUITE="hash
 menu
 direktori

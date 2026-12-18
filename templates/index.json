@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 189,
+ "jumlah": 194,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -661,6 +661,116 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-mejabantuan.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-mejabantuan.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-mejabantuan.jpg"
+  },
+  {
+   "fail": "penuh-posku",
+   "nama": "PosKu",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, hijau + emas",
+   "penerangan": "Kaunter jualan: klik produk, diskaun, tunai/kad/QR dengan baki, resit cetak, batal jualan pulihkan stok, tutup hari semak wang laci.",
+   "ciri": [
+    "Troli & resit",
+    "Baki tunai",
+    "Batal jualan",
+    "Tutup hari"
+   ],
+   "warna": [
+    "#16a34a",
+    "#f59e0b",
+    "#dcfce7",
+    "#14532d"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-posku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-posku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-posku.jpg"
+  },
+  {
+   "fail": "penuh-bilikku",
+   "nama": "BilikKu",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, sian + ungu",
+   "penerangan": "Tempahan bilik mesyuarat: semakan pertindihan dan kapasiti, jadual harian, daftar masuk, bilik dilepaskan jika tidak hadir, kos dalaman.",
+   "ciri": [
+    "Tiada pertindihan",
+    "Jadual harian",
+    "Daftar masuk",
+    "Kos bilik"
+   ],
+   "warna": [
+    "#0891b2",
+    "#7c3aed",
+    "#cffafe",
+    "#164e63"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-bilikku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-bilikku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-bilikku.jpg"
+  },
+  {
+   "fail": "penuh-asetku",
+   "nama": "AsetKu",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, slate + biru langit",
+   "penerangan": "Pengurusan aset: tag, pinjam dan pulang, amaran lewat, sejarah servis, nilai buku susut garis lurus dan jadual susut.",
+   "ciri": [
+    "Pinjam & pulang",
+    "Servis",
+    "Nilai buku",
+    "Jadual susut"
+   ],
+   "warna": [
+    "#475569",
+    "#0ea5e9",
+    "#e2e8f0",
+    "#1e293b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-asetku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-asetku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-asetku.jpg"
+  },
+  {
+   "fail": "penuh-pelawat",
+   "nama": "PintuMasuk",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, coklat + teal",
+   "penerangan": "Pengurusan pelawat: jemputan dengan kod pas, daftar masuk pengawal, senarai hitam, siapa di dalam, lencana cetak dan laporan.",
+   "ciri": [
+    "Kod pas",
+    "Senarai hitam",
+    "Di dalam",
+    "Lencana"
+   ],
+   "warna": [
+    "#b45309",
+    "#0f766e",
+    "#fef3c7",
+    "#78350f"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-pelawat.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-pelawat.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-pelawat.jpg"
+  },
+  {
+   "fail": "penuh-kelabku",
+   "nama": "KelabKu",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, ungu + mawar",
+   "penerangan": "Keahlian dan yuran: bayaran bulanan tanpa berganda, tunggakan, peringatan WhatsApp, acara dengan kapasiti dan laporan kutipan.",
+   "ciri": [
+    "Yuran bulanan",
+    "Tertunggak",
+    "WhatsApp",
+    "Acara"
+   ],
+   "warna": [
+    "#9333ea",
+    "#e11d48",
+    "#f3e8ff",
+    "#581c87"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-kelabku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-kelabku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-kelabku.jpg"
   },
   {
    "fail": "penuh-sekolah",

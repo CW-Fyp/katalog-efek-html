@@ -331,3 +331,9 @@ Lapan halaman baharu (BM sahaja), kumpulan menu "Direktori & rujukan" di Katalog
 - Pengajaran: pengendali `data-sub` tidak menerima butang penghantar (submitter) — guna butang `data-act` bila identiti butang penting (kiosk masuk/keluar). Borang mesti ada nilai lalai supaya `penuh3.py` boleh menghantarnya.
 - Pepijat dijumpai & dibetulkan: kiosk Keluar tidak berfungsi (submitter), klinikq `const cur` ditugaskan semula, slot pertama tidak dipilih lalai, tajuk tiket mejabantuan tiada nilai lalai.
 - Tertunggak: `semak-pautan.py` hanya boleh dijalankan di mesin berinternet (GitHub Action mingguan menjalankannya); OT kiosk belum diuji dengan masa sebenar; data demo masih teks biasa dalam localStorage.
+
+## v9.36 — 5 laman penuh lagi (194 templat)
+- Baharu: **posku** (kaunter POS: troli, diskaun, baki tunai, resit, batal jualan pulihkan stok, tutup hari semak laci), **bilikku** (tempahan bilik: tolak pertindihan/kapasiti/di luar 08:00–18:00, jadual 30 minit, daftar masuk ±15 min, dilepaskan jika lewat, kos dalaman), **asetku** (tag aset, pinjam/pulang, lewat, servis, nilai buku garis lurus, jadual susut), **pelawat** (PintuMasuk: jemputan dengan kod pas 6 aksara, daftar masuk pengawal, senarai hitam nama/plat, siapa di dalam >4 jam, lencana, laporan), **kelabku** (yuran bulanan tanpa berganda, tunggakan, peringatan wa.me, acara berkapasiti, laporan).
+- `BH` (Baharu) kini 5 laman ini. Didaftar di `templat.html`, `tools/tpl_meta2.py`, `PENUH3`.
+- Pengajaran: JANGAN namakan `data-act` / `FW.ACT` sama dengan rangka (`add`, `csv`, `del`, `edit`, `fill`, `go`, `logout`, `reset`) — `ACT.add` dalam posku menimpa butang tambah admin dan penuh3 gagal. Label `K.spec` tidak boleh ada `:` atau `,` (memecahkan penghuraian).
+- Had: daftar masuk bilikku guna jam sebenar pelayar (di luar waktu mesyuarat akan beri mesej "terlalu awal"); pelawat dan kelabku guna nama rekaan sahaja.

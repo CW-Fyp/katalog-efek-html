@@ -32,6 +32,11 @@ SITES={ # fail:(tajuk, c, cd, cs, a, as, bg)
 'stokku':('StokKu — Inventori, Pembelian & Stok','#ea580c','#7c2d12','#ffedd5','#0ea5e9','#e0f2fe','#fdf6f1'),
 'invoisku':('Invoisku — Invois, Bayaran & Untung Rugi','#7c3aed','#4c1d95','#ede9fe','#16a34a','#dcfce7','#f7f4fd'),
 'mejabantuan':('MejaBantuan — Tiket Sokongan & SLA','#e11d48','#881337','#ffe4e6','#0284c7','#e0f2fe','#fdf3f5'),
+'posku':('PosKu — Kaunter Jualan (POS)','#16a34a','#14532d','#dcfce7','#f59e0b','#fef3c7','#f4fbf6'),
+'bilikku':('BilikKu — Tempahan Bilik Mesyuarat','#0891b2','#164e63','#cffafe','#7c3aed','#ede9fe','#f2fbfd'),
+'asetku':('AsetKu — Pengurusan Aset','#475569','#1e293b','#e2e8f0','#0ea5e9','#e0f2fe','#f6f8fa'),
+'pelawat':('PintuMasuk — Pengurusan Pelawat','#b45309','#78350f','#fef3c7','#0f766e','#ccfbf1','#fdf8f0'),
+'kelabku':('KelabKu — Keahlian & Yuran','#9333ea','#581c87','#f3e8ff','#e11d48','#ffe4e6','#faf5fe'),
 }
 for k,(t,c,cd,cs,a,as_,bg) in SITES.items():
     try:s=open(f'{D}/site-{k}.js').read()

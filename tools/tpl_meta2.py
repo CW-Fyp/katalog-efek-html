@@ -144,4 +144,9 @@ M2 = {
 'penuh-stokku': ('Sederhana', ['Multi-halaman #hash', 'PO automatik', 'Terima barang', 'Kiraan stok', 'Margin'], ['Stok rendah', 'Penyelarasan', 'Hari liputan'], ['navbar', 'table', 'form', 'chart']),
 'penuh-invoisku': ('Sederhana', ['Multi-halaman #hash', 'Invois SST', 'Bayaran separa', 'Umur hutang', 'Untung rugi'], ['Jumlah automatik', 'Donat', 'Cetak'], ['navbar', 'form', 'table', 'chart']),
 'penuh-mejabantuan': ('Sederhana', ['Multi-halaman #hash', 'SLA kira detik', 'Cadangan artikel', 'Templat balasan'], ['Padanan kata kunci', 'SLA langsung', 'Utas tiket'], ['navbar', 'form', 'table', 'chart']),
+'penuh-posku': ('Sederhana', ['Multi-halaman #hash', 'Troli', 'Resit cetak', 'Tutup hari'], ['Pengiraan baki', 'Pemulihan stok', 'Donat'], ['navbar', 'card', 'table', 'form']),
+'penuh-bilikku': ('Sederhana', ['Multi-halaman #hash', 'Jadual 30 minit', 'Semak pertindihan', 'Daftar masuk'], ['Semakan masa', 'Kapasiti', 'Kos sejam'], ['navbar', 'form', 'table', 'grid']),
+'penuh-asetku': ('Sederhana', ['Multi-halaman #hash', 'Susut garis lurus', 'Garis masa aset'], ['Nilai buku', 'Lewat pulang', 'Kos servis'], ['navbar', 'table', 'form', 'progress']),
+'penuh-pelawat': ('Sederhana', ['Multi-halaman #hash', 'Kod pas', 'Lencana cetak'], ['Jana kod', 'Semak senarai hitam', 'Tempoh lawatan'], ['navbar', 'form', 'table', 'badge']),
+'penuh-kelabku': ('Sederhana', ['Multi-halaman #hash', 'Peringatan WhatsApp', 'Kapasiti acara'], ['Tunggakan bulan', 'wa.me', 'Kadar pengekalan'], ['navbar', 'form', 'table', 'chart']),
 }
