@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 184,
+ "jumlah": 189,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -551,6 +551,116 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-dokuauto.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-dokuauto.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-dokuauto.jpg"
+  },
+  {
+   "fail": "penuh-hadirpintar",
+   "nama": "HadirPintar",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, teal + hijau",
+   "penerangan": "Kehadiran pintar: kiosk dengan token berputar 30 saat atau geo-pagar, lewat dan lebihmasa dikira, permohonan cuti, laporan bulanan dan slip gaji cetak.",
+   "ciri": [
+    "Token berputar",
+    "Geo-pagar",
+    "Slip gaji",
+    "Admin CRUD"
+   ],
+   "warna": [
+    "#0d9488",
+    "#10b981",
+    "#ecfeff",
+    "#134e4a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-hadirpintar.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-hadirpintar.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-hadirpintar.jpg"
+  },
+  {
+   "fail": "penuh-klinikq",
+   "nama": "KlinikQ",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, biru + putih",
+   "penerangan": "Tempahan klinik: pilih slot elak berganda, nombor giliran di kaunter, konsol doktor, nota rawatan, bil cetak dan papan TV langsung.",
+   "ciri": [
+    "Slot tempahan",
+    "Giliran",
+    "Konsol doktor",
+    "Papan TV"
+   ],
+   "warna": [
+    "#2563eb",
+    "#60a5fa",
+    "#eff6ff",
+    "#1e3a8a"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-klinikq.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-klinikq.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-klinikq.jpg"
+  },
+  {
+   "fail": "penuh-stokku",
+   "nama": "StokKu",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, oren + kelabu",
+   "penerangan": "Inventori kecil: stok masuk/keluar dengan semakan tiada negatif, PO automatik daripada stok rendah, terima barang, kiraan stok dan laporan margin.",
+   "ciri": [
+    "Stok rendah",
+    "PO automatik",
+    "Kiraan stok",
+    "Laporan margin"
+   ],
+   "warna": [
+    "#ea580c",
+    "#fb923c",
+    "#fff7ed",
+    "#7c2d12"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-stokku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-stokku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-stokku.jpg"
+  },
+  {
+   "fail": "penuh-invoisku",
+   "nama": "Invoisku",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, ungu + putih",
+   "penerangan": "Invois dan akaun: cipta invois SST 8%, bayaran separa, umur hutang, untung rugi dan cetak.",
+   "ciri": [
+    "Invois SST",
+    "Bayaran separa",
+    "Umur hutang",
+    "Untung rugi"
+   ],
+   "warna": [
+    "#7c3aed",
+    "#a78bfa",
+    "#f5f3ff",
+    "#4c1d95"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-invoisku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-invoisku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-invoisku.jpg"
+  },
+  {
+   "fail": "penuh-mejabantuan",
+   "nama": "MejaBantuan",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Laman penuh, mawar + putih",
+   "penerangan": "Meja bantuan: hantar tiket dengan cadangan artikel, SLA 4/8/24 jam, templat balasan, penugasan ejen dan laporan masa selesai.",
+   "ciri": [
+    "Cadangan jawapan",
+    "SLA",
+    "Templat balasan",
+    "Laporan"
+   ],
+   "warna": [
+    "#e11d48",
+    "#fb7185",
+    "#fff1f2",
+    "#881337"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-mejabantuan.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-mejabantuan.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-mejabantuan.jpg"
   },
   {
    "fail": "penuh-sekolah",

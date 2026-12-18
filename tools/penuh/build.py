@@ -27,6 +27,11 @@ SITES={ # fail:(tajuk, c, cd, cs, a, as, bg)
 'smarttailor':('SmartTailor — Padanan Kerja Jahitan','#be123c','#881337','#ffe4e6','#a16207','#fef3c7','#fcf5f6'),
 'gigmoney':('Gig Money — Rancang Masa & Ramal Pendapatan','#059669','#064e3b','#d1fae5','#7c3aed','#ede9fe','#f2f9f6'),
 'dokuauto':('DokuAuto — Pemprosesan Dokumen Automatik','#2563eb','#1e3a8a','#dbeafe','#0d9488','#ccfbf1','#f3f6fc'),
+'hadirpintar':('HadirPintar — Kehadiran, Cuti & Gaji','#0d9488','#134e4a','#ccfbf1','#f59e0b','#fef3c7','#f2faf9'),
+'klinikq':('KlinikQ — Tempahan & Giliran Klinik','#2563eb','#1e3a8a','#dbeafe','#10b981','#d1fae5','#f3f7fd'),
+'stokku':('StokKu — Inventori, Pembelian & Stok','#ea580c','#7c2d12','#ffedd5','#0ea5e9','#e0f2fe','#fdf6f1'),
+'invoisku':('Invoisku — Invois, Bayaran & Untung Rugi','#7c3aed','#4c1d95','#ede9fe','#16a34a','#dcfce7','#f7f4fd'),
+'mejabantuan':('MejaBantuan — Tiket Sokongan & SLA','#e11d48','#881337','#ffe4e6','#0284c7','#e0f2fe','#fdf3f5'),
 }
 for k,(t,c,cd,cs,a,as_,bg) in SITES.items():
     try:s=open(f'{D}/site-{k}.js').read()

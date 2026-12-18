@@ -139,4 +139,9 @@ M2 = {
 'penuh-smarttailor': ('Sederhana', ['Multi-halaman #hash', 'Bar skor'], ['Padanan berskor', 'Notifikasi', 'Komisen'], ['navbar', 'card', 'progress', 'form', 'table']),
 'penuh-gigmoney': ('Sederhana', ['Multi-halaman #hash', 'Garis ramalan'], ['Regresi linear', 'Agihan jam', 'Rekod'], ['navbar', 'chart', 'form', 'table']),
 'penuh-dokuauto': ('Sederhana', ['Multi-halaman #hash', 'Bar keyakinan'], ['Regex', 'Semakan SST', 'Daftar'], ['navbar', 'form', 'table', 'progress']),
+'penuh-hadirpintar': ('Sederhana', ['Multi-halaman #hash', 'Token berputar', 'Geo-pagar', 'Lewat & OT', 'Slip gaji'], ['Token SHA-256', 'Haversine', 'Pengiraan gaji'], ['navbar', 'form', 'table', 'slip']),
+'penuh-klinikq': ('Sederhana', ['Multi-halaman #hash', 'Slot', 'Nombor giliran', 'Konsol doktor', 'Papan TV'], ['Semak pertindihan', 'Papan langsung', 'Bil cetak'], ['navbar', 'form', 'table', 'tv']),
+'penuh-stokku': ('Sederhana', ['Multi-halaman #hash', 'PO automatik', 'Terima barang', 'Kiraan stok', 'Margin'], ['Stok rendah', 'Penyelarasan', 'Hari liputan'], ['navbar', 'table', 'form', 'chart']),
+'penuh-invoisku': ('Sederhana', ['Multi-halaman #hash', 'Invois SST', 'Bayaran separa', 'Umur hutang', 'Untung rugi'], ['Jumlah automatik', 'Donat', 'Cetak'], ['navbar', 'form', 'table', 'chart']),
+'penuh-mejabantuan': ('Sederhana', ['Multi-halaman #hash', 'SLA kira detik', 'Cadangan artikel', 'Templat balasan'], ['Padanan kata kunci', 'SLA langsung', 'Utas tiket'], ['navbar', 'form', 'table', 'chart']),
 }

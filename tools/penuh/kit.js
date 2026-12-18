@@ -36,15 +36,7 @@ const quiz=(id,qs)=>{const q=Q[id]||(Q[id]={i:0,s:0,p:null});q.qs=qs;
 /* aliran langsung: berhenti sendiri bila elemen sel hilang */
 let T=null;const live=(sel,fn,ms)=>{clearInterval(T);T=setInterval(()=>{if(!document.querySelector(sel)){clearInterval(T);return}fn()},ms)};
 const stop=()=>clearInterval(T);
-const SH=(()=>{const P=[];for(let n=2;P.length<64;n++)if(P.every(p=>n%p))P.push(n);const fr=x=>(x-Math.floor(x))*4294967296|0;return{k:P.map(p=>fr(Math.cbrt(p))),h:P.slice(0,8).map(p=>fr(Math.sqrt(p)))}})();
-const sha=m=>{const r=(n,x)=>x>>>n|x<<32-n,k=SH.k;let h=SH.h.slice();
- const b=[...new TextEncoder().encode(m)],l=b.length*8;b.push(128);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(i>3?0:(l>>>(i*8))&255);
- for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<16;i++)w[i]=b[o+4*i]<<24|b[o+4*i+1]<<16|b[o+4*i+2]<<8|b[o+4*i+3];
-  for(let i=16;i<64;i++){const s0=r(7,w[i-15])^r(18,w[i-15])^w[i-15]>>>3,s1=r(17,w[i-2])^r(19,w[i-2])^w[i-2]>>>10;w[i]=w[i-16]+s0+w[i-7]+s1|0}
-  let[a,c,d,e,f,g,hh,j]=h;
-  for(let i=0;i<64;i++){const S1=r(6,f)^r(11,f)^r(25,f),ch=f&g^~f&hh,t1=j+S1+ch+k[i]+w[i]|0,S0=r(2,a)^r(13,a)^r(22,a),mj=a&c^a&d^c&d,t2=S0+mj|0;j=hh;hh=g;g=f;f=e+t1|0;e=d;d=c;c=a;a=t1+t2|0}
-  h=[h[0]+a|0,h[1]+c|0,h[2]+d|0,h[3]+e|0,h[4]+f|0,h[5]+g|0,h[6]+hh|0,h[7]+j|0]}
- return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')};
+const sha=m=>FW.sha(m);
 const home=c=>{const f=F(),h=c.hero;return`<section class="hero"><div><h1>${h.h}</h1><p>${h.p}</p><div class="row">${h.cta.map((b,i)=>`<a class="btn ${i?'':'w'}"${i?' style="background:rgba(255,255,255,.18)"':''} href="#/${b[1]}">${b[0]}</a>`).join('')}</div></div><div class="em">${h.em}</div></section>${c.feats?`<div class="grid mb">${c.feats.map(x=>`<div class="card"><div class="ic" style="font-size:34px">${x[0]}</div><h3>${x[1]}</h3><p class="sub">${x[2]}</p></div>`).join('')}</div>`:''}${c.home?c.home(f):''}`};
 const site=c=>{const routes={home:{t:'Utama',html:()=>home(c)}};
  c.pages.forEach(p=>{routes[p.id]={t:p.t||p.nav,auth:p.auth,html:(...a)=>p.html(F(),...a),init:p.init?(...a)=>p.init(F(),...a):undefined}});
