@@ -1,7 +1,7 @@
 (()=>{
 const E=s=>FW.esc(s);
 const net=(p,h)=>Math.round(h*p.kadar-p.kos*h);
-const wk=d=>{const x=new Date(d+'T00:00:00'),k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x.toISOString().slice(0,10)};
+const wk=d=>{const x=new Date(d+'T00:00:00'),k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return FW.ymd(x)};
 function weekly(f){const m={};f.db.rekod.forEach(r=>{const w=wk(r.tarikh);m[w]=(m[w]||0)+(+r.pendapatan)-(+r.kos||0)});return Object.entries(m).sort((a,b)=>a[0].localeCompare(b[0])).map(x=>x[1])}
 function reg(y){const n=y.length,xs=y.map((_,i)=>i),mx=K.avg(xs),my=K.avg(y);let a=0,b=0;xs.forEach((x,i)=>{a+=(x-mx)*(y[i]-my);b+=(x-mx)**2});const s=b?a/b:0;return{s,c:my-s*mx}}
 K.site({key:'gigmoney',name:'Gig Money',icon:'💸',foot:'Alat perancang rekaan untuk pekerja gig. Angka ialah contoh dan ramalan hanya anggaran regresi linear mudah, bukan jaminan pendapatan.',

@@ -37,6 +37,11 @@ SITES={ # fail:(tajuk, c, cd, cs, a, as, bg)
 'asetku':('AsetKu — Pengurusan Aset','#475569','#1e293b','#e2e8f0','#0ea5e9','#e0f2fe','#f6f8fa'),
 'pelawat':('PintuMasuk — Pengurusan Pelawat','#b45309','#78350f','#fef3c7','#0f766e','#ccfbf1','#fdf8f0'),
 'kelabku':('KelabKu — Keahlian & Yuran','#9333ea','#581c87','#f3e8ff','#e11d48','#ffe4e6','#faf5fe'),
+'projekflow':('ProjekFlow — Projek, Kanban & Gantt','#2563eb','#1e3a8a','#dbeafe','#dc2626','#fee2e2','#f4f7fd'),
+'rumahsewa':('RumahSewa — Pengurusan Rumah Sewa','#0f766e','#134e4a','#ccfbf1','#d97706','#fef3c7','#f2fbf9'),
+'kurierku':('KurierKu — Kurier & Jejak Bungkusan','#ea580c','#7c2d12','#ffedd5','#2563eb','#dbeafe','#fff8f2'),
+'rotaku':('RotaKu — Jadual Syif Staf','#4f46e5','#312e81','#e0e7ff','#16a34a','#dcfce7','#f5f5fe'),
+'soalselidik':('SoalSelidik — Pembina Kaji Selidik','#db2777','#831843','#fce7f3','#0ea5e9','#e0f2fe','#fdf4f8'),
 }
 for k,(t,c,cd,cs,a,as_,bg) in SITES.items():
     try:s=open(f'{D}/site-{k}.js').read()

@@ -8,7 +8,7 @@ const tax=i=>+i.sst?Math.round(sub(i)*SST*100)/100:0;
 const jum=i=>Math.round((sub(i)+tax(i))*100)/100;
 const bayar=(f,i)=>f.db.bayaran.filter(b=>b.invois===i.id).reduce((s,b)=>s+ +b.jumlah,0);
 const baki=(f,i)=>Math.round((jum(i)-bayar(f,i))*100)/100;
-const due=i=>{const d=new Date(i.tarikh+'T00:00:00');d.setDate(d.getDate()+(+i.tempoh||0));return d.toISOString().slice(0,10)};
+const due=i=>{const d=new Date(i.tarikh+'T00:00:00');d.setDate(d.getDate()+(+i.tempoh||0));return FW.ymd(d)};
 const status=(f,i)=>{if(i.status==='Draf')return'Draf';if(baki(f,i)<=0.004)return'Dibayar';if(due(i)<f.today())return'Lewat';return bayar(f,i)>0?'Separa':'Dihantar'};
 const ST={Draf:'a',Dihantar:'wn',Separa:'wn',Lewat:'bd',Dibayar:'ok'};
 const cust=(f,id)=>f.db.pelanggan.find(x=>x.id===id)||{nama:'-',emel:'',tel:''};

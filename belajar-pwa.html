@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWA: Pasang & Luar Talian — Katalog Web</title>
+<meta name="description" content="Belajar PWA: penjana manifest, simulator strategi cache dan service worker minimum dengan perangkap biasa.">
+<meta property="og:type" content="website"><meta property="og:title" content="PWA: Pasang & Luar Talian — Katalog Web"><meta property="og:description" content="Belajar PWA: penjana manifest, simulator strategi cache dan service worker minimum dengan perangkap biasa."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>.cr-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0}.cr-row label{display:flex;flex-direction:column;gap:4px;font-size:13px}.cr-row input,.cr-row select{padding:6px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:14px system-ui}</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-pwa.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-pwa.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="PWA: Pasang &amp; Luar Talian — Katalog Web"><meta name="twitter:description" content="Belajar PWA: penjana manifest, simulator strategi cache dan service worker minimum dengan perangkap biasa."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "PWA: Pasang & Luar Talian — Katalog Web", "description": "Belajar PWA: penjana manifest, simulator strategi cache dan service worker minimum dengan perangkap biasa.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-pwa.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>PWA: Laman yang Boleh Dipasang &amp; Berfungsi Tanpa Internet 📲</h1><p>Faham manifest, service worker dan strategi cache dengan simulator yang boleh dicuba.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Apa itu PWA</a><a class="chip" href="#s-2">Penjana manifest</a><a class="chip" href="#s-3">Simulator cache</a><a class="chip" href="#s-4">Service worker</a><a class="chip" href="#s-5">Kuiz</a></div>
+  <section class="sec" id="s-1"><h2><span class="n">1</span>Apa itu PWA?</h2><p class="lead">PWA (Progressive Web App) ialah laman web yang boleh dipasang di skrin utama dan masih berfungsi tanpa internet. Katalog ini sendiri ialah PWA. Tiga bahan sahaja: <b>HTTPS</b>, fail <b>manifest</b> dan <b>service worker</b>.</p>
+  <div class="tw"><table class="tb"><tr><th>Bahan</th><th>Fungsi</th><th>Jika tiada</th></tr><tr><td><code>HTTPS</code></td><td>Service worker hanya dibenarkan pada sambungan selamat (localhost dikecualikan)</td><td>Tidak boleh didaftarkan</td></tr><tr><td><code>manifest.webmanifest</code></td><td>Nama, ikon, warna dan cara paparan apabila dipasang</td><td>Tiada butang "Pasang"</td></tr><tr><td><code>sw.js</code></td><td>Mencegat permintaan dan menyimpan salinan (cache)</td><td>Tiada mod luar talian</td></tr></table></div></section>
+  <section class="sec" id="s-2"><h2><span class="n">2</span>Penjana manifest</h2><p class="lead">Ubah nilai dan lihat JSON yang perlu disimpan sebagai <code>manifest.webmanifest</code>.</p><div class="dm"><div class="cr-row"><label><b>Nama penuh</b><input id="pnN" value="Katalog Web Saya"></label><label><b>Nama pendek</b><input id="pnS" value="Katalog"></label><label><b>Warna tema</b><input id="pnT" type="color" value="#0f766e"></label><label><b>Paparan</b><select id="pnD"><option>standalone</option><option>minimal-ui</option><option>fullscreen</option><option>browser</option></select></label></div><pre class="cd" id="pnJ"></pre><div id="pnC" class="note"></div><button class="btn" id="pnCp" type="button">📋 Salin JSON</button></div>
+  <div class="tip">Letak dalam <code>&lt;head&gt;</code>: <code>&lt;link rel="manifest" href="manifest.webmanifest"&gt;</code> dan <code>&lt;meta name="theme-color"&gt;</code>. Sediakan sekurang-kurangnya ikon <b>192×192</b> dan <b>512×512</b> (satu ikon <i>maskable</i> untuk Android).</div></section>
+  <section class="sec" id="s-3"><h2><span class="n">3</span>Simulator strategi cache</h2><p class="lead">Pilih strategi, kemudian cuba minta fail <code>data.json</code> ketika dalam talian dan luar talian. Pelayan kini menyimpan versi baharu (v2); cache menyimpan v1.</p><div class="dm"><div class="cr-row"><label><b>Strategi</b><select id="smS"><option value="cf">Cache dahulu (cache-first)</option><option value="nf">Rangkaian dahulu (network-first)</option><option value="sw">Stale-while-revalidate</option></select></label><label><b>Sambungan</b><select id="smN"><option value="on">Dalam talian</option><option value="off">Luar talian</option></select></label><button class="btn" id="smG" type="button">Minta data.json</button><button class="btn o" id="smR" type="button">Set semula</button></div><div id="smO" class="note"></div><div id="smL" class="cd" style="min-height:60px"></div></div>
+  <div class="tw"><table class="tb"><tr><th>Strategi</th><th>Sesuai untuk</th><th>Kelemahan</th></tr><tr><td>Cache dahulu</td><td>Fail statik (CSS, JS, imej, fon)</td><td>Pengguna boleh melihat versi lama sehingga cache dikemas kini</td></tr><tr><td>Rangkaian dahulu</td><td>Halaman HTML dan data yang kerap berubah</td><td>Perlahan jika rangkaian lemah (tunggu masa tamat)</td></tr><tr><td>Stale-while-revalidate</td><td>Avatar, senarai, data yang tidak kritikal</td><td>Muatan pertama selepas kemas kini masih lama</td></tr></table></div></section>
+  <section class="sec" id="s-4"><h2><span class="n">4</span>Service worker minimum</h2><pre class="cd">const VERSION = 'v3';            // NAIKKAN setiap kali ada kemas kini
+const FILES = ['./', './index.html', './css/main.css', './js/app.js'];
+self.addEventListener('install', e =&gt;
+  e.waitUntil(caches.open(VERSION).then(c =&gt; c.addAll(FILES))));
+self.addEventListener('activate', e =&gt;
+  e.waitUntil(caches.keys().then(ks =&gt;
+    Promise.all(ks.filter(k =&gt; k !== VERSION).map(k =&gt; caches.delete(k))))));
+self.addEventListener('fetch', e =&gt; {
+  if (e.request.method !== 'GET') return;     // jangan cache POST
+  e.respondWith(fetch(e.request).catch(() =&gt; caches.match(e.request)));  // rangkaian dahulu
+});</pre>
+  <div class="note"><b>Tiga perangkap biasa:</b> (1) lupa naikkan <code>VERSION</code> → pengguna terus nampak versi lama; (2) cache fail yang sangat besar ketika <code>install</code> → pemasangan gagal; (3) cache respons <b>POST</b> atau halaman log masuk → data peribadi tersimpan. Untuk menguji: DevTools → Application → Service Workers (tanda <i>Offline</i>), dan Lighthouse → PWA.</div></section>
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-pwa.js"></script>
+</body></html>

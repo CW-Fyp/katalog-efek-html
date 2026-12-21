@@ -149,4 +149,9 @@ M2 = {
 'penuh-asetku': ('Sederhana', ['Multi-halaman #hash', 'Susut garis lurus', 'Garis masa aset'], ['Nilai buku', 'Lewat pulang', 'Kos servis'], ['navbar', 'table', 'form', 'progress']),
 'penuh-pelawat': ('Sederhana', ['Multi-halaman #hash', 'Kod pas', 'Lencana cetak'], ['Jana kod', 'Semak senarai hitam', 'Tempoh lawatan'], ['navbar', 'form', 'table', 'badge']),
 'penuh-kelabku': ('Sederhana', ['Multi-halaman #hash', 'Peringatan WhatsApp', 'Kapasiti acara'], ['Tunggakan bulan', 'wa.me', 'Kadar pengekalan'], ['navbar', 'form', 'table', 'chart']),
+'penuh-projekflow': ('Sederhana', ['Multi-halaman #hash', 'Kebergantungan tugas', 'Gantt SVG'], ['Laluan kritikal', 'Garis hari ini', 'Beban pasukan'], ['navbar', 'table', 'chart', 'progress']),
+'penuh-rumahsewa': ('Sederhana', ['Multi-halaman #hash', 'Perjanjian boleh cetak', 'Denda 2%'], ['Tunggakan bulan', 'wa.me', 'Kos baiki'], ['navbar', 'form', 'table', 'chart']),
+'penuh-kurierku': ('Sederhana', ['Multi-halaman #hash', 'Tarif ikut berat', 'Garis masa jejak'], ['AWB', 'COD 1%', 'Pulang selepas 3 gagal'], ['navbar', 'form', 'table', 'timeline']),
+'penuh-rotaku': ('Sederhana', ['Multi-halaman #hash', 'Peraturan rehat 11 jam', 'Jana auto'], ['Had 48 jam', '6 hari berturut', 'Tukar syif'], ['navbar', 'table', 'form', 'grid']),
+'penuh-soalselidik': ('Sederhana', ['Multi-halaman #hash', 'Soalan pilihan/skala/teks', 'Skor NPS'], ['Eksport CSV', 'Soalan wajib', 'Bar hasil'], ['navbar', 'form', 'chart', 'table']),
 }

@@ -159,7 +159,7 @@ return{site,rows,spec,out,days,avg,sd,pill,prog,gauge,donut,line,list,quiz,live,
 (()=>{
 const E=s=>FW.esc(s);
 const net=(p,h)=>Math.round(h*p.kadar-p.kos*h);
-const wk=d=>{const x=new Date(d+'T00:00:00'),k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x.toISOString().slice(0,10)};
+const wk=d=>{const x=new Date(d+'T00:00:00'),k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return FW.ymd(x)};
 function weekly(f){const m={};f.db.rekod.forEach(r=>{const w=wk(r.tarikh);m[w]=(m[w]||0)+(+r.pendapatan)-(+r.kos||0)});return Object.entries(m).sort((a,b)=>a[0].localeCompare(b[0])).map(x=>x[1])}
 function reg(y){const n=y.length,xs=y.map((_,i)=>i),mx=K.avg(xs),my=K.avg(y);let a=0,b=0;xs.forEach((x,i)=>{a+=(x-mx)*(y[i]-my);b+=(x-mx)**2});const s=b?a/b:0;return{s,c:my-s*mx}}
 K.site({key:'gigmoney',name:'Gig Money',icon:'💸',foot:'Alat perancang rekaan untuk pekerja gig. Angka ialah contoh dan ramalan hanya anggaran regresi linear mudah, bukan jaminan pendapatan.',
@@ -227,15 +227,16 @@ const form=(fs,v={})=>`<div class="fg">${fs.map(f=>field(f,v[f.k])).join('')}</d
 const coerce=(fs,o)=>{const r={...o};fs.forEach(f=>{if(f.t==='number'&&r[f.k]!=='')r[f.k]=Number(r[f.k])});return r};
 function bars(d){const mx=Math.max(1,...d.map(x=>x.v));return`<div class="bars" role="img" aria-label="Carta bar">${d.map(x=>`<div title="${esc(x.l)}: ${x.v}"><em>${x.v}</em><i style="height:${Math.max(4,x.v/mx*100)}%"></i><span>${esc(x.l)}</span></div>`).join('')}</div>`}
 const go=h=>{location.hash=h};
-const today=()=>new Date().toISOString().slice(0,10);
-const addDays=(n,d=new Date())=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); // tarikh tempatan (bukan UTC)
+const today=()=>ymd(new Date());
+const addDays=(n,d=new Date())=>{const x=new Date(d);x.setDate(x.getDate()+n);return ymd(x)};
 const hari=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
 const tarikh=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?s:`${hari[d.getDay()]}, ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`};
 const badge=(s,m={})=>{const c=m[s]||'';return`<span class="pill ${c}">${esc(s)}</span>`};
 const empty=t=>`<div class="empty">${esc(t||'Tiada rekod lagi.')}</div>`;
 const table=(cols,rows,act)=>rows.length?`<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}${act?'<th></th>':''}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[2]?c[2](r):esc(r[c[0]])}</td>`).join('')}${act?`<td class="r" style="white-space:nowrap">${act(r)}</td>`:''}</tr>`).join('')}</tbody></table></div>`:empty();
 function countUp(root){$$('[data-cu]',root).forEach(el=>{const to=+el.dataset.cu,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-MY');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-const FW=window.FW={$,$$,esc,uid,fmt,toast,dlg,field,form,coerce,bars,go,today,addDays,tarikh,badge,empty,table,hari,hash,sha,save,me,countUp,get db(){return db},ACT:{},SUB:{}};
+const FW=window.FW={ymd,$,$$,esc,uid,fmt,toast,dlg,field,form,coerce,bars,go,today,addDays,tarikh,badge,empty,table,hari,hash,sha,save,me,countUp,get db(){return db},ACT:{},SUB:{}};
 
 /* ---------- laluan piawai ---------- */
 const R={};

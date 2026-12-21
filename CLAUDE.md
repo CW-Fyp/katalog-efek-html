@@ -337,3 +337,12 @@ Lapan halaman baharu (BM sahaja), kumpulan menu "Direktori & rujukan" di Katalog
 - `BH` (Baharu) kini 5 laman ini. Didaftar di `templat.html`, `tools/tpl_meta2.py`, `PENUH3`.
 - Pengajaran: JANGAN namakan `data-act` / `FW.ACT` sama dengan rangka (`add`, `csv`, `del`, `edit`, `fill`, `go`, `logout`, `reset`) — `ACT.add` dalam posku menimpa butang tambah admin dan penuh3 gagal. Label `K.spec` tidak boleh ada `:` atau `,` (memecahkan penghuraian).
 - Had: daftar masuk bilikku guna jam sebenar pelayar (di luar waktu mesyuarat akan beri mesej "terlalu awal"); pelawat dan kelabku guna nama rekaan sahaja.
+
+## v9.37 — 5 laman penuh + 2 halaman Belajar (199 templat, 96 halaman)
+- Baharu: **projekflow** (Kanban dengan kebergantungan tugas: tak boleh mula jika bergantung belum Siap; Gantt SVG dengan laluan kritikal & garis hari ini; beban pasukan; laporan), **rumahsewa** (rumah/penyewa, perjanjian boleh cetak, bayaran YYYY-MM tanpa duplikasi, tunggakan + denda 2%/bulan selepas 6 hari tempoh, aduan baiki berkos, laporan), **kurierku** (tarif berat, COD 1%, AWB, garis masa jejak, rider, gagal 3× → Dipulangkan), **rotaku** (rota mingguan, jana auto, rehat Malam→Pagi ≥11 j, ≤48 j/minggu, ≤6 hari berturut, tiada syif ketika cuti, tukar syif lulus/tolak disemak semula), **soalselidik** (pembina soalan, borang jawab wajib, hasil bar/purata/NPS, CSV).
+- Halaman Belajar baharu: `belajar-pwa.html` (penjana manifest, simulator cache-first/network-first/stale-while-revalidate) dan `belajar-demo-ke-sebenar.html` (peta demo → PHP+MySQL, cincang kata laluan, senarai semak). BM sahaja (terjemahan EN dihentikan selepas v9.22). `sw.js` katalog-v48.
+- **Pepijat zon waktu (penting):** `today()`/`addDays()` dalam `fw.js` dahulu guna `toISOString()` (UTC) → di UTC+8 tarikh mundur sehari. Kini `FW.ymd(d)` (tarikh tempatan). JANGAN guna `toISOString().slice(0,10)` untuk tarikh tempatan; tiga tapak lama (gigmoney, invoisku, kelabku) dibetulkan. Templat bukan-penuh yang lebih lama belum diaudit.
+- BilikKu: daftar masuk kini ada input masa simulasi (`#mj`) supaya demo boleh diuji pada bila-bila masa; tanpa nilai guna jam sebenar.
+- Pengajaran: label `K.spec` tidak boleh mengandungi `:` atau `,`; nama ACT rangka dikhaskan (lihat v9.36); kunci jawapan soal selidik ialah `q<idSoalan>`.
+- `BH` (Baharu) kini 5 laman ini. Didaftar di `templat.html`, `tools/tpl_meta2.py`, `PENUH3`, thumbnail.
+- Had: semua data masih localStorage (demo) — rujuk halaman Belajar "Dari demo ke sistem sebenar"; `semak-pautan.py` hanya di mesin berinternet (Action mingguan).

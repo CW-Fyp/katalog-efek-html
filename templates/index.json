@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 194,
+ "jumlah": 199,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -771,6 +771,116 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-kelabku.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-kelabku.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-kelabku.jpg"
+  },
+  {
+   "fail": "penuh-projekflow",
+   "nama": "ProjekFlow — Papan Kanban, Gantt & Laluan Kritikal",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Palet biru",
+   "penerangan": "Pengurusan projek penuh: papan Kanban dengan kebergantungan tugas, carta Gantt dengan laluan kritikal & garis hari ini, beban kerja pasukan dan laporan kemajuan.",
+   "ciri": [
+    "Kanban + kebergantungan",
+    "Gantt & laluan kritikal",
+    "Beban pasukan",
+    "Laporan kemajuan"
+   ],
+   "warna": [
+    "#2563eb",
+    "#0f172a",
+    "#f59e0b",
+    "#f8fafc"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-projekflow.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-projekflow.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-projekflow.jpg"
+  },
+  {
+   "fail": "penuh-rumahsewa",
+   "nama": "RumahSewa — Urus Rumah, Penyewa & Tunggakan",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Palet teal",
+   "penerangan": "Sistem tuan rumah: rumah & penyewa, perjanjian boleh cetak, rekod bayaran bulanan, tunggakan dengan denda 2% & peringatan WhatsApp, aduan penyelenggaraan dan laporan.",
+   "ciri": [
+    "Perjanjian boleh cetak",
+    "Tunggakan & denda",
+    "Aduan baiki",
+    "Laporan hasil"
+   ],
+   "warna": [
+    "#0f766e",
+    "#134e4a",
+    "#f59e0b",
+    "#f0fdfa"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-rumahsewa.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-rumahsewa.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-rumahsewa.jpg"
+  },
+  {
+   "fail": "penuh-kurierku",
+   "nama": "KurierKu — Penjejakan Bungkusan & Dispatch Rider",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Palet oren",
+   "penerangan": "Pengendalian kurier: tarif ikut berat, COD, nombor AWB, garis masa penjejakan, dispatch rider, kegagalan hantar dan pemulangan automatik selepas 3 cubaan.",
+   "ciri": [
+    "Tarif & COD",
+    "Jejak AWB",
+    "Dispatch rider",
+    "Pulang auto"
+   ],
+   "warna": [
+    "#ea580c",
+    "#1c1917",
+    "#0ea5e9",
+    "#fff7ed"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-kurierku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-kurierku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-kurierku.jpg"
+  },
+  {
+   "fail": "penuh-rotaku",
+   "nama": "RotaKu — Jadual Syif, Tukar Syif & Peraturan Rehat",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Palet indigo",
+   "penerangan": "Penjadualan staf: grid rota mingguan, jana auto liputan minimum, semakan rehat 11 jam, had 48 jam & 6 hari berturut, cuti dan permohonan tukar syif.",
+   "ciri": [
+    "Rota mingguan",
+    "Jana auto",
+    "Peraturan rehat",
+    "Tukar syif"
+   ],
+   "warna": [
+    "#4f46e5",
+    "#1e1b4b",
+    "#10b981",
+    "#eef2ff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-rotaku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-rotaku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-rotaku.jpg"
+  },
+  {
+   "fail": "penuh-soalselidik",
+   "nama": "SoalSelidik — Bina Kaji Selidik & Analisis Hasil",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Palet merah jambu",
+   "penerangan": "Pembina kaji selidik: soalan pilihan/skala/teks, borang jawab dengan pengesahan wajib, keputusan dengan bar, purata, skor NPS dan eksport CSV.",
+   "ciri": [
+    "Pembina soalan",
+    "Borang jawab",
+    "Hasil & NPS",
+    "Eksport CSV"
+   ],
+   "warna": [
+    "#db2777",
+    "#500724",
+    "#6366f1",
+    "#fdf2f8"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-soalselidik.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-soalselidik.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-soalselidik.jpg"
   },
   {
    "fail": "penuh-sekolah",

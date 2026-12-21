@@ -3,7 +3,7 @@ const E=s=>FW.esc(s);
 const adm=f=>f.me()&&f.me().role==='admin';
 const PK={Asas:30,Premium:60,Pelajar:15};
 const ST={Aktif:'ok',Tertunggak:'bd',Tamat:'wn'};
-const bln=(f,n)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);return d.toISOString().slice(0,7)};
+const bln=(f,n)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);return FW.ymd(d).slice(0,7)};
 const ahli=(f,id)=>f.db.ahli.find(a=>a.id===id)||{nama:'-',pakej:'Asas'};
 const dibayar=(f,a)=>new Set(f.db.yuran.filter(y=>y.ahli===a.id).map(y=>y.bulan));
 const kini=f=>f.today().slice(0,7);

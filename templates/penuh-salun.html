@@ -183,15 +183,16 @@ const form=(fs,v={})=>`<div class="fg">${fs.map(f=>field(f,v[f.k])).join('')}</d
 const coerce=(fs,o)=>{const r={...o};fs.forEach(f=>{if(f.t==='number'&&r[f.k]!=='')r[f.k]=Number(r[f.k])});return r};
 function bars(d){const mx=Math.max(1,...d.map(x=>x.v));return`<div class="bars" role="img" aria-label="Carta bar">${d.map(x=>`<div title="${esc(x.l)}: ${x.v}"><em>${x.v}</em><i style="height:${Math.max(4,x.v/mx*100)}%"></i><span>${esc(x.l)}</span></div>`).join('')}</div>`}
 const go=h=>{location.hash=h};
-const today=()=>new Date().toISOString().slice(0,10);
-const addDays=(n,d=new Date())=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); // tarikh tempatan (bukan UTC)
+const today=()=>ymd(new Date());
+const addDays=(n,d=new Date())=>{const x=new Date(d);x.setDate(x.getDate()+n);return ymd(x)};
 const hari=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
 const tarikh=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?s:`${hari[d.getDay()]}, ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`};
 const badge=(s,m={})=>{const c=m[s]||'';return`<span class="pill ${c}">${esc(s)}</span>`};
 const empty=t=>`<div class="empty">${esc(t||'Tiada rekod lagi.')}</div>`;
 const table=(cols,rows,act)=>rows.length?`<div class="tw"><table><thead><tr>${cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}${act?'<th></th>':''}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[2]?c[2](r):esc(r[c[0]])}</td>`).join('')}${act?`<td class="r" style="white-space:nowrap">${act(r)}</td>`:''}</tr>`).join('')}</tbody></table></div>`:empty();
 function countUp(root){$$('[data-cu]',root).forEach(el=>{const to=+el.dataset.cu,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-MY');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-const FW=window.FW={$,$$,esc,uid,fmt,toast,dlg,field,form,coerce,bars,go,today,addDays,tarikh,badge,empty,table,hari,hash,sha,save,me,countUp,get db(){return db},ACT:{},SUB:{}};
+const FW=window.FW={ymd,$,$$,esc,uid,fmt,toast,dlg,field,form,coerce,bars,go,today,addDays,tarikh,badge,empty,table,hari,hash,sha,save,me,countUp,get db(){return db},ACT:{},SUB:{}};
 
 /* ---------- laluan piawai ---------- */
 const R={};
