@@ -174,7 +174,7 @@ dialog::backdrop{background:rgba(5,46,22,.55);overflow:hidden;overscroll-behavio
 
 <script>
 const KEY = 'ruangkita_v1';
-const todayISO = () => new Date().toISOString().slice(0,10);
+const todayISO = () => new Date().toLocaleDateString('en-CA');
 const RUANG = [
   {id:'F1', nama:'Gelanggang Futsal A (Rumput)', jenis:'Futsal', biasa:80, puncak:120},
   {id:'B1', nama:'Gelanggang Badminton 1', jenis:'Badminton', biasa:22, puncak:32},
@@ -412,7 +412,7 @@ render();
 </div>
 <div class="ti-g">
 <div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">CSS variables</span><span class="">@media print</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span></div></div>
-<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
 </div>
 <div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr></tbody></table></div>
 <p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>

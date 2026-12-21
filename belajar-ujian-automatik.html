@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ujian Automatik: Playwright & GitHub Actions — Katalog Web</title>
+<meta name="description" content="Belajar tulis ujian Playwright, kenapa ujian rapuh, dan fail GitHub Actions yang menjalankannya setiap push.">
+<meta property="og:type" content="website"><meta property="og:title" content="Ujian Automatik: Playwright & GitHub Actions — Katalog Web"><meta property="og:description" content="Belajar tulis ujian Playwright, kenapa ujian rapuh, dan fail GitHub Actions yang menjalankannya setiap push."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/belajar-anim.css">
+<link rel="stylesheet" href="css/belajar-core.css">
+<link rel="stylesheet" href="css/belajar-pages.css">
+<style>.cr-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0}.cr-row label{display:flex;flex-direction:column;gap:4px;font-size:13px}.cr-row input,.cr-row select{padding:6px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:14px system-ui}</style>
+<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-ujian-automatik.html"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-ujian-automatik.html"><meta property="og:site_name" content="Katalog Web"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar web dan pengaturcaraan, percuma"><meta name="twitter:title" content="Ujian Automatik: Playwright &amp; GitHub Actions — Katalog Web"><meta name="twitter:description" content="Belajar tulis ujian Playwright, kenapa ujian rapuh, dan fail GitHub Actions yang menjalankannya setiap push."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Ujian Automatik: Playwright & GitHub Actions — Katalog Web", "description": "Belajar tulis ujian Playwright, kenapa ujian rapuh, dan fail GitHub Actions yang menjalankannya setiap push.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-ujian-automatik.html", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><!--/seo-->
+</head>
+<body>
+<div class="wrap bl">
+  <header class="pg-head"><h1>Ujian Automatik: Playwright &amp; GitHub Actions 🧪</h1><p>Supaya anda tahu sesuatu rosak sebelum pengguna tahu.</p></header>
+  <div class="bar" style="justify-content:flex-start"><a class="chip" href="#s-1">Kenapa</a><a class="chip" href="#s-2">Ujian pertama</a><a class="chip" href="#s-3">Ujian rapuh</a><a class="chip" href="#s-4">GitHub Actions</a><a class="chip" href="#s-5">Kuiz</a></div>
+  <section class="sec" id="s-1"><h2><span class="n">1</span>Kenapa perlu ujian automatik?</h2><p class="lead">Setiap kali anda ubah satu fail, sesuatu yang lain boleh rosak tanpa disedari. Ujian automatik membuka pelayar sebenar, klik seperti pengguna, dan memberi tahu jika ada yang tidak menjadi. Katalog ini sendiri diuji dengan Playwright sebelum setiap push.</p>
+  <div class="tw"><table class="tb"><tr><th>Jenis</th><th>Menguji</th><th>Contoh</th></tr><tr><td>Unit</td><td>Satu fungsi</td><td>Kira denda 2% untuk 3 bulan</td></tr><tr><td>Hujung-ke-hujung (E2E)</td><td>Aliran penuh dalam pelayar</td><td>Log masuk, tambah bayaran, lihat tunggakan berkurang</td></tr><tr><td>Visual</td><td>Tangkap skrin dan banding</td><td>Reka bentuk mobile tidak melimpah</td></tr></table></div></section>
+  <section class="sec" id="s-2"><h2><span class="n">2</span>Ujian Playwright pertama (Python)</h2><pre class="cd">pip install playwright pytest
+playwright install chromium
+
+# test_laman.py
+from playwright.sync_api import sync_playwright
+
+def test_tajuk_dan_tiada_ralat():
+    ralat = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={'width': 390, 'height': 800})   # saiz telefon
+        pg.on('pageerror', lambda e: ralat.append(str(e)))
+        pg.goto('http://127.0.0.1:8000/index.html')
+        assert 'Katalog' in pg.title()
+        lebar = pg.evaluate('document.documentElement.scrollWidth')
+        assert lebar &lt;= 390, 'halaman melimpah mendatar'
+        b.close()
+    assert ralat == []</pre>
+  <div class="tip">Jalankan pelayan dahulu: <code>python3 -m http.server 8000</code>, kemudian <code>pytest</code>. Uji dua saiz: komputer (1366) dan telefon (390).</div></section>
+  <section class="sec" id="s-3"><h2><span class="n">3</span>Kenal pasti ujian rapuh</h2><p class="lead">Ujian rapuh kadang-kadang lulus, kadang-kadang gagal tanpa kod berubah. Pilih yang betul untuk setiap kes.</p><div class="dm"><div id="rp"></div></div>
+  <div class="note"><b>Peraturan ringkas:</b> tunggu <i>keadaan</i> (elemen kelihatan), jangan tunggu <i>masa</i>; guna pemilih yang stabil (<code>data-act</code>, <code>id</code>) bukan kedudukan (<code>div:nth-child(3)</code>); dan jangan bergantung pada jam sebenar. Itulah sebab demo katalog ini ada input masa simulasi.</div></section>
+  <section class="sec" id="s-4"><h2><span class="n">4</span>Jalankan setiap push dengan GitHub Actions</h2><p class="lead">Simpan sebagai <code>.github/workflows/ujian.yml</code>. Setiap push dan pull request akan menjalankan ujian di pelayan GitHub, percuma untuk repo awam.</p><pre class="cd">name: ujian
+on: [push, pull_request]
+jobs:
+  ujian:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright pytest &amp;&amp; playwright install --with-deps chromium
+      - run: python3 -m http.server 8000 &amp;
+      - run: pytest -q</pre>
+  <div class="note"><b>Perangkap:</b> (1) lupa <code>--with-deps</code> → Chromium gagal dilancar; (2) pelayan tidak sempat bermula → tambah <code>sleep 2</code>; (3) jangan simpan kata laluan dalam fail, guna <i>Settings → Secrets</i>; (4) tandakan ujian sebagai syarat sebelum <i>merge</i> (Branch protection).</div></section>
+  <section class="sec" id="s-5"><h2><span class="n">5</span>Uji kefahaman</h2><p class="lead">Jawab untuk mendapat lencana.</p><div id="qz"></div></section>
+</div>
+<script src="js/site.js"></script><script src="js/belajar-core.js"></script><script src="js/belajar-ujian-automatik.js"></script>
+</body></html>

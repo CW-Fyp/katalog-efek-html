@@ -580,7 +580,7 @@ footer{background:var(--dark);color:#9ca3af;padding:28px 0;font-size:13.5px}
   });
 
   const nextWeek = new Date(Date.now() + 7 * 86400000);
-  $('moveDate').value = nextWeek.toISOString().slice(0,10);
+  $('moveDate').value = nextWeek.toLocaleDateString('en-CA');
   renderLorries();
   calc();
 })();

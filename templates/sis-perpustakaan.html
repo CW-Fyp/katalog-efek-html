@@ -171,7 +171,7 @@ function pinjam(){$$('#ch .chip').forEach(function(c){c.classList.toggle('on',c.
 function ahli(){$('#ml').innerHTML=db.M.map(function(m){var n=db.L.filter(function(l){return l.m===m.id&&!l.r}).length;return '<div class="card mc hv"><div class="no">'+m.no+'</div><h4>'+esc(m.n)+'</h4><small style="color:var(--mut)">'+n+' pinjaman aktif</small></div>'}).join('')}
 function all(){papan();buku();pinjam();ahli()}
 document.addEventListener('click',function(e){var b;if((b=e.target.closest('[data-r]'))){var l=db.L.filter(function(x){return x.id===b.dataset.r})[0];var f=dd(l)*.2;l.r=S.today(0);save();all();toast(f?'Dipulangkan. Denda '+rm(f):'Buku dipulangkan')}
- else if((b=e.target.closest('[data-n]'))&&b.closest('#tl')){var l2=db.L.filter(function(x){return x.id===b.dataset.n})[0];var nd=new Date(l2.due);nd.setDate(nd.getDate()+7);l2.due=nd.toISOString().slice(0,10);save();all();toast('Dilanjutkan 7 hari')}
+ else if((b=e.target.closest('[data-n]'))&&b.closest('#tl')){var l2=db.L.filter(function(x){return x.id===b.dataset.n})[0];var nd=new Date(l2.due);nd.setDate(nd.getDate()+7);l2.due=nd.toLocaleDateString('en-CA');save();all();toast('Dilanjutkan 7 hari')}
  else if((b=e.target.closest('[data-f]'))){flt=b.dataset.f;pinjam()}
  else if((b=e.target.closest('[data-b]'))){var k=B(b.dataset.b);S.form('Ubah buku',[{k:'t',l:'Tajuk',w:1},{k:'p',l:'Pengarang'},{k:'k',l:'Kategori'},{k:'s',l:'Salinan',t:'number'}],k,function(o){Object.assign(k,o);save();all()},function(){db.B=db.B.filter(function(x){return x!==k});save();all()})}});
 $('#addB').onclick=function(){S.form('Buku baharu',[{k:'t',l:'Tajuk',w:1},{k:'p',l:'Pengarang'},{k:'k',l:'Kategori'},{k:'s',l:'Salinan',t:'number',v:1}],{},function(o){o.id=S.uid();db.B.push(o);save();all()})};

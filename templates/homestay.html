@@ -632,7 +632,7 @@ const ST={pending:'Menunggu',confirmed:'Disahkan',cancelled:'Dibatalkan'};
 const noTRT=id=>'#TRT'+String(id).padStart(5,'0');
 const ymd=d=>d.toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'});
 const today=ymd(new Date());
-const addD=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const addD=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
 const nights=b=>Math.round((new Date(b.co)-new Date(b.ci))/864e5);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 window.tkImg=img=>img.closest('.ph')?.classList.add('noimg');
@@ -765,7 +765,7 @@ function detail(id){
       else if(v.g<1||v.g>h.g)err=`Bilangan tetamu mesti antara 1 hingga ${h.g}.`;
       else if(busy(id,v.ci,v.co))err='Maaf, homestay ini sudah ditempah untuk sebahagian tarikh tersebut. Sila pilih tarikh lain.';
       $('#bkErr',V).innerHTML=err?`<div class="alert" role="alert">${esc(err)}</div>`:'';if(err)return;
-      const n=nights(v);DB.B.push({id:next(DB.B),u:u.id,h:id,...v,t:n*h.p,s:'pending',c:new Date().toISOString().slice(0,16).replace('T',' ')});save();
+      const n=nights(v);DB.B.push({id:next(DB.B),u:u.id,h:id,...v,t:n*h.p,s:'pending',c:new Date().toLocaleString('sv-SE').slice(0,16)});save();
       toast(`Tempahan berjaya dihantar! ${n} malam, ${rm(n*h.p)}. Menunggu pengesahan tuan rumah.`);go('tempahan')});}
   const rf=$('#revForm',V);
   if(rf)rf.addEventListener('submit',e=>{e.preventDefault();const t=$('#revText',V).value.trim(),r=+($('input[name=rating]:checked',V)||{}).value;
@@ -860,7 +860,7 @@ function dash(){
   const cust=DB.U.filter(u=>u.role==='customer').length,avg=DB.R.length?(DB.R.reduce((a,r)=>a+r.r,0)/DB.R.length).toFixed(2):'0';
   const occ=B.filter(b=>b.s!=='cancelled'&&today>=b.ci&&today<b.co).length;
   /* carta bulanan: 6 bulan lepas hingga 2 bulan hadapan */
-  const months=[];const d0=new Date(today.slice(0,7)+'-01T12:00:00');for(let i=-6;i<=2;i++){const d=new Date(d0);d.setMonth(d.getMonth()+i);months.push(d.toISOString().slice(0,7))}
+  const months=[];const d0=new Date(today.slice(0,7)+'-01T12:00:00');for(let i=-6;i<=2;i++){const d=new Date(d0);d.setMonth(d.getMonth()+i);months.push(d.toLocaleDateString('en-CA').slice(0,7))}
   const M=months.map(m=>({m,rev:conf.filter(b=>b.ci.startsWith(m)).reduce((a,b)=>a+b.t,0),n:B.filter(b=>b.ci.startsWith(m)).length}));
   const mx=Math.max(1,...M.map(x=>x.rev)),mn=Math.max(1,...M.map(x=>x.n)),W=640,Hh=260,pl=46,pb=28,cw=(W-pl-10)/M.length;
   const svg=`<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Hasil dan tempahan bulanan">${[0,.25,.5,.75,1].map(t=>{const y=10+(Hh-pb-10)*(1-t);return `<line x1="${pl}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#eee8da"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${t?Math.round(mx*t/1000)+'k':'0'}</text>`}).join('')}

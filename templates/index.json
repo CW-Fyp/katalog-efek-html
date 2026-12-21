@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 199,
+ "jumlah": 204,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -881,6 +881,116 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-soalselidik.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-soalselidik.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-soalselidik.jpg"
+  },
+  {
+   "fail": "penuh-tiketacara",
+   "nama": "TiketAcara — Jual & Imbas Tiket Acara",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Palet ungu",
+   "penerangan": "Jualan tiket acara: had kapasiti dan 6 tiket seorang, kod promosi bertempoh, pembatalan sehingga 2 hari sebelum acara, imbasan pintu yang menolak tiket digunakan atau salah acara, dan laporan hasil.",
+   "ciri": [
+    "Had kapasiti & promosi",
+    "Imbasan pintu",
+    "Batal tiket",
+    "Laporan hasil"
+   ],
+   "warna": [
+    "#7c3aed",
+    "#4c1d95",
+    "#f59e0b",
+    "#f8f5ff"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-tiketacara.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-tiketacara.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-tiketacara.jpg"
+  },
+  {
+   "fail": "penuh-kuizku",
+   "nama": "KuizKu — Kursus, Kuiz & Sijil",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Palet sian",
+   "penerangan": "E-pembelajaran: pelajaran berkunci ikut urutan, kuiz lulus ≥70% dengan had 3 cubaan, kemajuan setiap pelajar, dan sijil boleh cetak.",
+   "ciri": [
+    "Pelajaran berkunci",
+    "Kuiz & had cubaan",
+    "Kemajuan pelajar",
+    "Sijil cetak"
+   ],
+   "warna": [
+    "#0891b2",
+    "#164e63",
+    "#f59e0b",
+    "#f0fbfd"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-kuizku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-kuizku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-kuizku.jpg"
+  },
+  {
+   "fail": "penuh-makmalstok",
+   "nama": "MakmalStok — Stok Bahan Makmal & FEFO",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Palet hijau",
+   "penerangan": "Inventori makmal: stok mengikut kelompok dan tarikh luput, pengeluaran FEFO, bahan berbahaya perlu kelulusan penyelia, amaran stok rendah dan senarai lupus.",
+   "ciri": [
+    "Kelompok & luput",
+    "Pengeluaran FEFO",
+    "Kelulusan bahaya",
+    "Laporan pesanan"
+   ],
+   "warna": [
+    "#16a34a",
+    "#14532d",
+    "#dc2626",
+    "#f2fbf5"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-makmalstok.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-makmalstok.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-makmalstok.jpg"
+  },
+  {
+   "fail": "penuh-armadaku",
+   "nama": "ArmadaKu — Armada, Tugasan & Servis",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Palet kelabu",
+   "penerangan": "Pengurusan armada: tugasan menolak kenderaan dalam servis, lesen tamat dan servis tertunggak, odometer tidak boleh mundur, servis 10,000 km atau 6 bulan, kos per km.",
+   "ciri": [
+    "Semakan tugasan",
+    "Servis berjadual",
+    "Lesen pemandu",
+    "Kos per km"
+   ],
+   "warna": [
+    "#475569",
+    "#1e293b",
+    "#f97316",
+    "#f5f7fa"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-armadaku.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-armadaku.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-armadaku.jpg"
+  },
+  {
+   "fail": "penuh-crmringkas",
+   "nama": "CRMRingkas — Saluran Jualan & Susulan",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Palet ros",
+   "penerangan": "CRM ringkas: saluran jualan dengan kebarangkalian, tutup Menang perlu aktiviti, Kalah wajib sebab, senarai susulan lewat, ramalan wajaran dan kadar menang.",
+   "ciri": [
+    "Saluran peringkat",
+    "Susulan lewat",
+    "Ramalan wajaran",
+    "Sebab kalah"
+   ],
+   "warna": [
+    "#be123c",
+    "#881337",
+    "#2563eb",
+    "#fff5f6"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-crmringkas.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-crmringkas.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-crmringkas.jpg"
   },
   {
    "fail": "penuh-sekolah",

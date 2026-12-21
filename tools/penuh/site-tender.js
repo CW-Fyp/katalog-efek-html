@@ -2,7 +2,7 @@
 const E=s=>FW.esc(s);
 const W={h:.4,t:.3,p:.2,j:.1};
 const adm=f=>f.me()&&f.me().role==='admin';
-const log=(f,t)=>{f.db.audit.unshift({id:f.uid(),masa:new Date().toISOString().slice(0,16).replace('T',' '),pengguna:f.me()?f.me().nama:'Sistem',tindakan:t});f.db.audit=f.db.audit.slice(0,60)};
+const log=(f,t)=>{f.db.audit.unshift({id:f.uid(),masa:new Date().toLocaleString('sv-SE').slice(0,16),pengguna:f.me()?f.me().nama:'Sistem',tindakan:t});f.db.audit=f.db.audit.slice(0,60)};
 const sc=(f,t)=>{const bs=f.db.bida.filter(b=>b.tender===t),lo=Math.min(...bs.map(b=>+b.harga));return bs.map(b=>{const h=b.harga>0?lo/b.harga*100:0,tot=W.h*h+W.t*b.skorT+W.p*b.skorP+W.j*b.skorJ;return{b,h,tot}}).sort((a,c)=>c.tot-a.tot)};
 let selT=null;
 K.site({key:'tender',name:'TenderPintar',icon:'📑',foot:'Sistem e-perolehan rekaan; agensi, syarikat dan angka ialah contoh. Tiada dokumen sebenar dimuat naik. Sistem sebenar memerlukan penyulitan, tandatangan digital dan audit bebas.',

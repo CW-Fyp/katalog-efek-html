@@ -154,4 +154,9 @@ M2 = {
 'penuh-kurierku': ('Sederhana', ['Multi-halaman #hash', 'Tarif ikut berat', 'Garis masa jejak'], ['AWB', 'COD 1%', 'Pulang selepas 3 gagal'], ['navbar', 'form', 'table', 'timeline']),
 'penuh-rotaku': ('Sederhana', ['Multi-halaman #hash', 'Peraturan rehat 11 jam', 'Jana auto'], ['Had 48 jam', '6 hari berturut', 'Tukar syif'], ['navbar', 'table', 'form', 'grid']),
 'penuh-soalselidik': ('Sederhana', ['Multi-halaman #hash', 'Soalan pilihan/skala/teks', 'Skor NPS'], ['Eksport CSV', 'Soalan wajib', 'Bar hasil'], ['navbar', 'form', 'chart', 'table']),
+'penuh-tiketacara': ('Sederhana', ['Multi-halaman #hash', 'Kod tiket unik', 'Kod promosi bertempoh'], ['Had 6 seorang', 'Imbas pintu', 'Batal 2 hari'], ['navbar', 'form', 'table', 'progress']),
+'penuh-kuizku': ('Sederhana', ['Multi-halaman #hash', 'Pelajaran berkunci', 'Sijil boleh cetak'], ['Lulus 70%', '3 cubaan', 'Kemajuan'], ['navbar', 'form', 'progress', 'table']),
+'penuh-makmalstok': ('Sederhana', ['Multi-halaman #hash', 'FEFO', 'Kelulusan bahan berbahaya'], ['Kelompok luput', 'Stok rendah', 'Lupus'], ['navbar', 'form', 'table', 'badge']),
+'penuh-armadaku': ('Sederhana', ['Multi-halaman #hash', 'Semak lesen & servis', 'Odometer'], ['10,000 km', 'Kos per km', 'Tugasan'], ['navbar', 'form', 'table', 'chart']),
+'penuh-crmringkas': ('Sederhana', ['Multi-halaman #hash', 'Saluran jualan', 'Susulan lewat'], ['Ramalan wajaran', 'Kadar menang', 'Sebab kalah'], ['navbar', 'table', 'chart', 'form']),
 }

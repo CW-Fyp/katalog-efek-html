@@ -85,7 +85,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:12px;letter-s
 <footer>© 2026 THE SERAYA (HOTEL REKAAN) · TEMPLAT HOTEL MEWAH</footer>
 <script>
 const ci=document.getElementById('ci'),co=document.getElementById('co'),rm=document.getElementById('room');
-const t=new Date(),add=d=>{const x=new Date(t);x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)};ci.value=add(7);co.value=add(10);ci.min=add(0);
+const t=new Date(),add=d=>{const x=new Date(t);x.setDate(x.getDate()+d);return x.toLocaleDateString('en-CA')};ci.value=add(7);co.value=add(10);ci.min=add(0);
 function calc(){const n=Math.round((new Date(co.value)-new Date(ci.value))/864e5);document.getElementById('nights').textContent=n>0?`${n} malam × RM ${(+rm.value).toLocaleString('en')}`:'Tarikh keluar mesti selepas tarikh masuk';document.getElementById('total').textContent='RM '+(n>0?n*rm.value:0).toLocaleString('en');
 document.querySelectorAll('.rm').forEach(r=>r.classList.toggle('sel',r.dataset.v===rm.value))}
 [ci,co,rm].forEach(x=>x.addEventListener('input',calc));calc();

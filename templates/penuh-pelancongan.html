@@ -189,8 +189,8 @@ const DB_KEY='jelajahnusa-full-v1', SESS_KEY='jelajahnusa-sess-v1';
 const CURR={MYR:{sym:'RM',rate:1},SGD:{sym:'S$',rate:0.30},USD:{sym:'US$',rate:0.22},JPY:{sym:'¥',rate:34}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>'JN'+Math.random().toString(36).slice(2,7).toUpperCase();
-const today=()=>new Date().toISOString().slice(0,10);
-const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const today=()=>new Date().toLocaleDateString('en-CA');
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
 
 /* Ilustrasi pemandangan SVG 100% luar talian mengikut tema destinasi */
 function sceneSVG(theme,label){

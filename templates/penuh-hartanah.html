@@ -1859,7 +1859,7 @@ dialog::backdrop{
   function tomorrowISO() {
     const d = new Date();
     d.setDate(d.getDate() + 1);
-    return d.toISOString().slice(0, 10);
+    return d.toLocaleDateString('en-CA');
   }
 
   /* Architectural Exterior SVG Generator */
@@ -3462,7 +3462,7 @@ dialog::backdrop{
             phone: document.getElementById('bv-phone').value.trim(),
             note: document.getElementById('bv-note').value.trim(),
             status: 'Menunggu',
-            createdAt: new Date().toISOString().slice(0, 10)
+            createdAt: new Date().toLocaleDateString('en-CA')
           };
           state.viewings.unshift(record);
           saveState();
@@ -3790,7 +3790,7 @@ dialog::backdrop{
         status: 'Tersedia',
         featured: true,
         isNew: true,
-        createdAt: new Date().toISOString().slice(0, 10),
+        createdAt: new Date().toLocaleDateString('en-CA'),
         palette: chosenPal,
         description: document.getElementById('nl-desc').value.trim(),
         facilities: ['Keselamatan 24 Jam', 'Parkir Berbumbung', 'Surau', 'Taman Rekreasi'],

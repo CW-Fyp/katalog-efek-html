@@ -7,9 +7,10 @@ Dua kit + satu alat:
 | `korporat/` | Laman syarikat 4 page, borang sebut harga | Tiada (simpan ke CSV) |
 | `restoran/` | Laman restoran, menu, **tempahan meja dengan had kapasiti**, **panel admin**, notifikasi e-mel/Telegram, semakan pemasangan | MySQL (PDO) |
 | `homestay/` | Laman tempahan homestay penuh (Teratak.my): carian, butiran, log masuk/daftar, Tempahan Saya, ulasan, portal admin (Chart.js), chatbot Mak Teh, PWA | MySQL (`homestay/database.sql`) |
+| `rumahsewa/` | Versi SEBENAR templat `penuh-rumahsewa`: log masuk `password_hash`, CSRF, PDO, tunggakan + denda, bayaran dengan `UNIQUE` supaya tiada duplikasi | MySQL (`rumahsewa/database.sql`) |
 | `waktu-solat/` | Proksi + cache waktu solat JAKIM (untuk templat masjid) | Tiada (cache fail) |
 
-Muat turun: `korporat-php-kit.zip`, `restoran-php-kit.zip`, `homestay-php-kit.zip`, `waktu-solat-php.zip`.
+Muat turun: `korporat-php-kit.zip`, `restoran-php-kit.zip`, `homestay-php-kit.zip`, `rumahsewa-php-kit.zip`, `waktu-solat-php.zip`.
 
 **Fail SQL rujukan** ada dalam folder [`sql/`](sql/) (jadual, data contoh, semua pertanyaan yang dipakai PHP). Ia tidak berjalan di GitHub Pages — salin ke phpMyAdmin di cPanel.
 

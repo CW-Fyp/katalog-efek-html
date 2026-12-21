@@ -497,7 +497,7 @@ ${retSection}
     toast('Tetapan contoh dipulihkan');
   });
 
-  $('effDate').value = new Date().toISOString().slice(0,10);
+  $('effDate').value = new Date().toLocaleDateString('en-CA');
   render();
 })();
 </script>

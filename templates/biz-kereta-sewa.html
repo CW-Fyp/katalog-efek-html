@@ -817,7 +817,7 @@ dialog::backdrop{background:rgba(15,23,42,.58);backdrop-filter:blur(3px);overflo
 
   // Set default date = tomorrow
   const tmr = new Date(Date.now() + 86400000);
-  pickupDate.value = tmr.toISOString().slice(0,10);
+  pickupDate.value = tmr.toLocaleDateString('en-CA');
 
   populateSelect();
   renderFleet();

@@ -288,7 +288,7 @@ function openInvoice(projId, onlyId){
   const total = sameProjItems.reduce((a,m) => a + Number(m.amaun), 0);
   const totalHrs = sameProjItems.reduce((a,m) => a + Number(m.jam), 0);
   const invNo = 'INV-' + state.invSeq;
-  const tarikh = new Date().toISOString().slice(0,10);
+  const tarikh = new Date().toLocaleDateString('en-CA');
 
   $('#invContent').innerHTML = `
     <div class="inv-paper">
@@ -324,7 +324,7 @@ const projForm = $('#projForm'), msForm = $('#msForm');
 
 $('#addProjBtn').addEventListener('click', () => {
   projForm.reset();
-  projForm.due.value = new Date(Date.now() + 30*86400000).toISOString().slice(0,10);
+  projForm.due.value = new Date(Date.now() + 30*86400000).toLocaleDateString('en-CA');
   projDlg.showModal();
 });
 $('#addMsBtn').addEventListener('click', () => {
@@ -493,7 +493,7 @@ render();
 </div>
 <div class="ti-g">
 <div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">CSS variables</span><span class="">@media print</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span></div></div>
-<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
 </div>
 <div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>progress</td><td><code>h-2 rounded-full bg-gray-200 &gt; div</code></td><td><code>.progress &gt; .progress-bar</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr></tbody></table></div>
 <p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>

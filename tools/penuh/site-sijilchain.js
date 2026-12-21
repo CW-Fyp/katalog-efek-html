@@ -5,7 +5,7 @@ const hx=(i,prev,n,data)=>K.sha(i+'|'+prev+'|'+n+'|'+data);
 function mine(i,prev,data){let n=0,h;do{h=hx(i,prev,n,data);if(h.startsWith(Z))return{n,h,t:n+1};n++}while(n<2e6);return{n,h,t:n}}
 function check(ch){let bad=-1;ch.forEach((b,i)=>{if(bad>=0)return;if(b.hash!==hx(b.idx,b.prev,b.nonce,b.data)||!b.hash.startsWith(Z)||b.prev!==(i?ch[i-1].hash:G0))bad=i});return bad}
 const P=b=>{try{return JSON.parse(b.data)}catch(e){return{}}};
-const mk=(ch,d)=>{const i=ch.length,prev=i?ch[i-1].hash:G0,data=JSON.stringify(d),m=mine(i,prev,data);return{id:'b'+i,idx:i,masa:new Date().toISOString().slice(0,16).replace('T',' '),prev,data,nonce:m.n,hash:m.h,iter:m.t}};
+const mk=(ch,d)=>{const i=ch.length,prev=i?ch[i-1].hash:G0,data=JSON.stringify(d),m=mine(i,prev,data);return{id:'b'+i,idx:i,masa:new Date().toLocaleString('sv-SE').slice(0,16),prev,data,nonce:m.n,hash:m.h,iter:m.t}};
 K.site({key:'sijilchain',name:'SijilChain',icon:'⛓️',foot:'Demo pendidikan: rantaian blok hidup dalam pelayar anda (SHA-256 sebenar dan bukti kerja ringkas). Bukan rangkaian blockchain awam atau sistem pengesahan rasmi; nama dan sijil rekaan.',
 hero:{h:'Sijil yang tidak boleh dipalsukan senyap-senyap',p:'Setiap sijil disimpan dalam blok berantai dengan cincang SHA-256 dan bukti kerja. Ubah satu huruf dan seluruh rantaian selepasnya menjadi tidak sah. Cuba sendiri.',cta:[['Sahkan Sijil','sahkan'],['Lihat Rantaian','rantaian']],em:'⛓️'},
 feats:[['🔗','Rantaian cincang','Setiap blok mengandungi cincang blok sebelumnya.'],['⛏️','Bukti kerja','Cincang mesti bermula dengan 000, perlu ribuan percubaan.'],['🧪','Cuba pecahkan','Ubah data satu blok dan lihat rantaian patah.']],

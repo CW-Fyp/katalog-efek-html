@@ -137,7 +137,7 @@ footer.ft a{color:#6ee7b7}
 const DB_KEY='kerjaruang-full-v1', SESS_KEY='kerjaruang-sess-v1';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=p=>p+'-'+Math.floor(100+Math.random()*899);
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>new Date().toLocaleDateString('en-CA');
 const rm=n=>'RM '+Number(n||0).toLocaleString('en-MY');
 const COLS=['Belum Mula','Sedang Jalan','Semakan Klien','Siap'];
 

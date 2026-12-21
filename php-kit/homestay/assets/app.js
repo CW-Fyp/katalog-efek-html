@@ -66,7 +66,7 @@
     const calc = () => {
       if (ci.value) {
         const min = new Date(ci.value); min.setDate(min.getDate() + 1);
-        co.min = min.toISOString().slice(0, 10);
+        co.min = min.toLocaleDateString('en-CA');
         if (co.value && co.value <= ci.value) co.value = co.min;
       }
       const n = ci.value && co.value ? Math.round((new Date(co.value) - new Date(ci.value)) / 864e5) : 0;

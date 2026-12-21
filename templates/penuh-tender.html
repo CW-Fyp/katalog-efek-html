@@ -93,6 +93,8 @@ textarea.in{min-height:150px;font:inherit;padding:10px;border:1.5px solid var(--
 @media(prefers-reduced-motion:reduce){.alrt{animation:none}}
 .f textarea,.f select,.f input{font-weight:400}
 
+@page{margin:14mm}@media print{.btn,button,[data-act],form.f,.np,dialog{display:none!important}.card,.sheet,table{break-inside:avoid}a{color:inherit;text-decoration:none}body{background:#fff!important;color:#000}.grid{display:block}.grid>*{margin-bottom:8px}}
+
 :root{--c:#334155;--cd:#0f172a;--cs:#e2e8f0;--a:#0ea5e9;--as:#e0f2fe;--bg:#f4f6f8}
 </style>
 </head>
@@ -160,7 +162,7 @@ return{site,rows,spec,out,days,avg,sd,pill,prog,gauge,donut,line,list,quiz,live,
 const E=s=>FW.esc(s);
 const W={h:.4,t:.3,p:.2,j:.1};
 const adm=f=>f.me()&&f.me().role==='admin';
-const log=(f,t)=>{f.db.audit.unshift({id:f.uid(),masa:new Date().toISOString().slice(0,16).replace('T',' '),pengguna:f.me()?f.me().nama:'Sistem',tindakan:t});f.db.audit=f.db.audit.slice(0,60)};
+const log=(f,t)=>{f.db.audit.unshift({id:f.uid(),masa:new Date().toLocaleString('sv-SE').slice(0,16),pengguna:f.me()?f.me().nama:'Sistem',tindakan:t});f.db.audit=f.db.audit.slice(0,60)};
 const sc=(f,t)=>{const bs=f.db.bida.filter(b=>b.tender===t),lo=Math.min(...bs.map(b=>+b.harga));return bs.map(b=>{const h=b.harga>0?lo/b.harga*100:0,tot=W.h*h+W.t*b.skorT+W.p*b.skorP+W.j*b.skorJ;return{b,h,tot}}).sort((a,c)=>c.tot-a.tot)};
 let selT=null;
 K.site({key:'tender',name:'TenderPintar',icon:'📑',foot:'Sistem e-perolehan rekaan; agensi, syarikat dan angka ialah contoh. Tiada dokumen sebenar dimuat naik. Sistem sebenar memerlukan penyulitan, tandatangan digital dan audit bebas.',
@@ -327,7 +329,7 @@ window.addEventListener('DOMContentLoaded',()=>{load();shell();render();window.a
 </style>
 <div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
 <span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
-<p class="ti-p">Fail: <b>penuh-tender.html</b> · satu fail (HTML + CSS + JS) · <b>41 KB</b> · <b>4</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
+<p class="ti-p">Fail: <b>penuh-tender.html</b> · satu fail (HTML + CSS + JS) · <b>42 KB</b> · <b>4</b> @keyframes · tiada library / CDN · jenama &amp; data rekaan</p>
 <div class="ti-g">
 <div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Multi-halaman #hash</li><li>Matriks skor</li></ul></div>
 <div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Skor berpemberat</li><li>Semakan automatik</li><li>Log audit</li></ul></div>

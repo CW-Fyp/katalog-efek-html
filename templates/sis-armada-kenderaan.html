@@ -193,8 +193,8 @@ dialog::backdrop{background:rgba(24,24,27,.58);overflow:hidden;overscroll-behavi
 
 <script>
 const KEY = 'armadaku_v1';
-const todayISO = () => new Date().toISOString().slice(0,10);
-const addDays = (d) => { const dt = new Date(); dt.setDate(dt.getDate() + d); return dt.toISOString().slice(0,10); };
+const todayISO = () => new Date().toLocaleDateString('en-CA');
+const addDays = (d) => { const dt = new Date(); dt.setDate(dt.getDate() + d); return dt.toLocaleDateString('en-CA'); };
 const daysLeft = (iso) => Math.ceil((new Date(iso + 'T00:00:00') - new Date(todayISO() + 'T00:00:00')) / 86400000);
 
 const SEED = {

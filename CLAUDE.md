@@ -346,3 +346,12 @@ Lapan halaman baharu (BM sahaja), kumpulan menu "Direktori & rujukan" di Katalog
 - Pengajaran: label `K.spec` tidak boleh mengandungi `:` atau `,`; nama ACT rangka dikhaskan (lihat v9.36); kunci jawapan soal selidik ialah `q<idSoalan>`.
 - `BH` (Baharu) kini 5 laman ini. Didaftar di `templat.html`, `tools/tpl_meta2.py`, `PENUH3`, thumbnail.
 - Had: semua data masih localStorage (demo) — rujuk halaman Belajar "Dari demo ke sistem sebenar"; `semak-pautan.py` hanya di mesin berinternet (Action mingguan).
+
+## v9.38 — 5 laman lagi, kit PHP RumahSewa, audit UTC, mod cetak (204 templat)
+- Baharu (kategori `penuh`, BM, rekaan): **tiketacara** (kapasiti, had 6 seorang, promosi AWAL10 hanya ≥14 hari sebelum acara, batal ≥2 hari, imbasan pintu tolak guna semula/salah acara/belum bermula), **kuizku** (pelajaran berkunci ikut urutan, kuiz lulus ≥70%, had 3 cubaan, sijil boleh cetak; pelajar dipilih disimpan dalam sessionStorage), **makmalstok** (kelompok + luput, keluar FEFO, bahan berbahaya perlu kelulusan, kelompok luput tidak dikira), **armadaku** (tolak servis/bertugas/lesen tamat/servis tertunggak 10,000 km atau 6 bulan, odometer tidak boleh mundur, kos per km), **crmringkas** (saluran, Menang perlu aktiviti, Kalah wajib sebab, susulan lewat, ramalan wajaran).
+- `php-kit/rumahsewa/` (+ zip): versi sebenar RumahSewa PHP 8.2 + MySQL (password_hash, CSRF, PDO, UNIQUE bulan, zon waktu pelayan). Logik tunggakan diuji dengan SQLite dalam-memori; skema MySQL belum diuji pada pelayan MySQL sebenar.
+- Audit UTC: 31 penggunaan `toISOString().slice(0,10)` dalam templat lama ditukar kepada `toLocaleDateString('en-CA')`; cap masa `slice(0,16)` kepada `toLocaleString('sv-SE')`. Baris yang sudah menolak `getTimezoneOffset` tidak disentuh.
+- Mod cetak: `kit.css` `@media print` (sembunyi butang/borang, `@page` 14mm) + butang Cetak/PDF pada kurierku, projekflow, rotaku, tiketacara, crmringkas (invois & perjanjian sedia ada).
+- Belajar baharu: `belajar-ujian-automatik.html` (Playwright, ujian rapuh, GitHub Actions). `sw.js` katalog-v49.
+- Pengajaran: label `K.spec` tidak boleh ada `|` selain `:` dan `,`; pembolehubah modul hilang bila halaman dimuat semula (guna sessionStorage jika perlu kekal); SQLite tanpa jenis lajur membanding "1" dengan 1 sebagai berbeza (artifak ujian, bukan pepijat MySQL).
+- `BH` (Baharu) kini 5 laman ini.

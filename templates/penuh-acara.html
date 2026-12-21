@@ -156,7 +156,7 @@ footer.ft{background:#05070e;color:var(--mu);padding:28px 0;font-size:13.5px;bor
 const DB_KEY='tiketkita-full-v1', SESS_KEY='tiketkita-sess-v1';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>'TK-'+Math.floor(1000+Math.random()*8999);
-const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
 const rm=n=>'RM '+Number(n||0).toLocaleString('en-MY');
 
 function posterSVG(c1,c2,label){
