@@ -399,6 +399,9 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
 
+## v9.45 — Pelawat lama dapat CSS baru
+Hosting menghantar CSS dengan max-age 7 hari. `sw.js` menyalin CSS lama dari cache pelayar ke versi baru, jadi menu v9.44 bercelaru untuk pelawat lama. Kini pemasangan guna `cache:'reload'` dan kemas kini belakang guna `cache:'no-cache'`. sw v53. Ujian: `tools/tests/sw_segar.py`.
+
 ## v9.44 — 10 Tip UX, menu Tips, susunan menu baharu, 8 penomboran, direktori
 - **`tip-ux.html`** (Belajar) dan **`efek.html`** berkongsi enjin `js/tip-ux.js` + `css/tip-ux.css`. `<div class="tux tux-l" data-tux="pulse" data-kata="sebelum|selepas">` = dua kotak + Cuba/Ulang; `class="demo tux tux-1"` = versi Selepas sahaja. `--k` melambatkan demo (3 di Belajar, 1 di Katalog); tip 7 dan 10 sengaja ikut masa sebenar.
 - Entri Katalog: `#e-pulse`, `#e-expand`, `#e-crossfade`, `#e-stage` (Komponen UI), `#e-band` (Scroll), `#e-mask` (menggantikan "Wipe (inset) reveal" lama), dan kategori baharu `#ux` Prinsip UX (`#e-freq`, `#e-fitts`, `#e-hick`, `#e-doherty`). Kod dalam `<pre class="code">` dijalankan satu per satu oleh ujian.
