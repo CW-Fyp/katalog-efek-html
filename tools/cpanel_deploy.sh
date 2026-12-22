@@ -5,6 +5,34 @@
 # memuat naik fail, dan pemasang Gerak memberi admin kepada orang pertama yang membukanya. ZIP kit tetap disalin.
 # Fail lain dalam folder laman (cth. .well-known, cgi-bin) tidak disentuh.
 set -euo pipefail
+# Tulis semula blok kita sahaja; baris cPanel (cth. pengendali PHP) dikekalkan.
+htaccess() {
+  local h=$1 t; t=$(mktemp); touch "$h"
+  sed '/^# BEGIN katalog$/,/^# END katalog$/d' "$h" > "$t"
+  cat >> "$t" <<'HT'
+# BEGIN katalog
+Options -Indexes
+ErrorDocument 404 /404.html
+# Laman ini statik: tiada PHP patut berjalan di sini, walaupun fail berjaya diselitkan
+<FilesMatch "(?i)(^\.|\.(php[0-9]?|phtml|phar|cgi|pl|py|sh|ini|log|bak)$)">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# END katalog
+HT
+  cmp -s "$t" "$h" || cat "$t" > "$h"; rm -f "$t"
+}
 main() {
   local web=${1:?beri folder laman awam} repo kerja baru senarai lama
   repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); kerja=$repo/.git/deploy; mkdir -p "$kerja"   # rekod skrip disimpan dalam .git klon
@@ -20,8 +48,7 @@ main() {
   grep -qx index.html "$senarai.baru" || { echo "$(date '+%F %T') GAGAL: index.html tiada dalam repo"; exit 1; }
   tar -cf - -T "$senarai.baru" | tar -xf - -C "$web"
   sed -i 's#<base href="/katalog-efek-html/">#<base href="/">#' "$web/404.html"
-  grep -qs '^Options -Indexes' "$web/.htaccess" || printf '\nOptions -Indexes\n' >> "$web/.htaccess"
-  grep -qs 'ErrorDocument 404' "$web/.htaccess" || printf '\nErrorDocument 404 /404.html\n' >> "$web/.htaccess"
+  htaccess "$web/.htaccess"
 
   # Buang fail yang pernah kita salin tetapi sudah dipadam dari repo
   if [ -f "$senarai" ]; then

@@ -397,3 +397,4 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Hanya fail statik + ZIP disalin. Kod PHP dalam `php-kit/` dan `php-sistem/` SENGAJA ditinggalkan (kit galeri tiada log masuk; pemasang Gerak terbuka). Jika halaman baharu memaut ke fail dalam folder itu, tambah dalam skrip; `tools/tests/cpanel_deploy_test.py` menangkap pautan putus.
 - Fail yang dipadam dari repo turut dibuang dari laman; fail lain dalam folder laman tidak disentuh. `<base>` 404 ditukar kepada `/`.
 - Jangan tulis domain sebenar dalam repo awam ini.
+- Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
