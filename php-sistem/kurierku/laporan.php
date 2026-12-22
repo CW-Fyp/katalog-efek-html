@@ -1,0 +1,11 @@
+<?php require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+$dari = sah_tarikh(get('dari')) ? get('dari') : tambah_hari(hari_ini(), -29); $hingga = sah_tarikh(get('hingga')) ? get('hingga') : hari_ini();
+$rid = rows("SELECT r.nama, COUNT(b.id) jum, SUM(b.status='Dihantar') siap, SUM(b.gagal) gagal, COALESCE(SUM(CASE WHEN b.status='Dihantar' THEN b.cod END),0) cod FROM rider r LEFT JOIN bungkusan b ON b.rider_id=r.id AND date(b.dicipta) BETWEEN ? AND ? GROUP BY r.id ORDER BY siap DESC", [$dari, $hingga]);
+if (get('csv') === '1') { csv_keluar("kurier-$dari-$hingga.csv", ['AWB', 'Tarikh', 'Penerima', 'Berat', 'COD', 'Yuran', 'Status'], array_map(fn($b) => [$b['awb'], $b['dicipta'], $b['penerima'], $b['berat'], $b['cod'], $b['yuran'], $b['status']], rows('SELECT * FROM bungkusan WHERE date(dicipta) BETWEEN ? AND ? ORDER BY id', [$dari, $hingga]))); }
+$t = row("SELECT COUNT(*) n, COALESCE(SUM(yuran),0) y, SUM(status='Dihantar') s, SUM(status='Dipulangkan') p FROM bungkusan WHERE date(dicipta) BETWEEN ? AND ?", [$dari, $hingga]);
+head('Laporan', 'Prestasi dan hasil bagi tempoh dipilih.');
+echo '<form class="baris noprint" method="get">' . medan('dari', 'Dari', 'date', $dari) . medan('hingga', 'Hingga', 'date', $hingga) . '<button class="btn">Papar</button> <a class="btn sekunder" href="?csv=1&dari=' . e($dari) . '&hingga=' . e($hingga) . '">⬇ CSV</a> <button type="button" class="btn sekunder" data-cetak>🖨️</button></form>';
+echo '<div class="kpis" style="margin-top:14px">' . kpi('Bungkusan', (string)(int)$t['n'], '', '📦') . kpi('Hasil yuran', rm($t['y']), '', '💰', 'ok') . kpi('Kadar hantar', ($t['s'] + $t['p'] ? round($t['s'] / ($t['s'] + $t['p']) * 100) : 0) . '%', (int)$t['p'] . ' dipulangkan', '✅') . '</div>';
+$h = []; for ($d = $dari, $i = 0; $d <= $hingga && $i < 31; $d = tambah_hari($d, 1), $i++) { $h[substr($d, 5)] = (int)val('SELECT COUNT(*) FROM bungkusan WHERE date(dicipta)=?', [$d]); }
+echo '<div class="kad"><h3>Bungkusan setiap hari (maks 31 hari)</h3>' . bar_chart($h) . '</div><div class="kad"><h3>Prestasi rider</h3>' . tabel(['Rider' => fn($r) => e($r['nama']), 'Bungkusan' => fn($r) => (int)$r['jum'], 'Dihantar' => fn($r) => (int)$r['siap'], 'Gagal cuba' => fn($r) => (int)$r['gagal'], 'COD dikutip' => fn($r) => rm($r['cod'])], $rid, null, 'Tiada data.', false) . '</div>';
+foot();

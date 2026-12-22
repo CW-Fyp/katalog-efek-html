@@ -1,0 +1,4 @@
+<?php require __DIR__ . '/inc/boot.php';
+crud(['table' => 'pembekal', 'tajuk' => 'Pembekal', 'order' => 'nama', 'cols' => ['nama' => ['Nama', 'text', ['req' => 1]], 'tel' => ['Telefon', 'tel'], 'email' => ['Emel', 'email'], 'tempoh_hari' => ['Tempoh hantar (hari)', 'number', ['min' => 0]]],
+ 'list' => ['Pembekal' => fn($r) => '<b>' . e($r['nama']) . '</b>', 'Telefon' => fn($r) => $r['tel'] ? '<a target="_blank" rel="noopener" href="' . e(wa_pautan($r['tel'], 'Salam, saya ingin buat pesanan.')) . '">' . e($r['tel']) . '</a>' : '-', 'Tempoh' => fn($r) => (int)$r['tempoh_hari'] . ' hari'],
+ 'sebelum_padam' => fn($id) => val('SELECT COUNT(*) FROM barang WHERE pembekal_id=?', [$id]) + val('SELECT COUNT(*) FROM po WHERE pembekal_id=?', [$id]) ? 'Pembekal masih digunakan oleh barang atau PO.' : null, 'admin_padam' => true]);

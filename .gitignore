@@ -4,3 +4,5 @@ esp32/web/config.php
 !**/config.sample.php
 __pycache__/
 *.pyc
+
+php-sistem/dist/*/

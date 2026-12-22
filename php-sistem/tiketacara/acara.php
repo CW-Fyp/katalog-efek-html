@@ -1,0 +1,6 @@
+<?php $PUBLIC = true; require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+head('Acara akan datang', 'Pilih acara dan beli tiket anda. Tiket dihantar sebagai kod yang ditunjukkan di pintu.');
+$d = rows("SELECT * FROM acara WHERE terbit=1 AND tarikh>=? ORDER BY tarikh", [hari_ini()]);
+echo '<div class="grid3">' . implode('', array_map(function ($a) { $b = $a['kapasiti'] - terjual((int)$a['id']); return '<div class="kad"><span class="lencana info">' . tkh($a['tarikh']) . ' · ' . e($a['masa']) . '</span><h2 style="margin-top:10px">' . e($a['nama']) . '</h2><p class="senyap">📍 ' . e($a['tempat']) . '</p><p>' . e($a['penerangan']) . '</p><div class="prog"><i style="width:' . round((1 - $b / $a['kapasiti']) * 100) . '%"></i></div><p class="baris" style="justify-content:space-between"><b style="font-size:1.3rem">' . ($a['harga'] > 0 ? rm($a['harga']) : 'PERCUMA') . '</b>' . ($b <= 0 ? badge('Habis dijual', 'bd') : ($b <= 5 ? badge("$b lagi", 'wn') : badge("$b tersedia", 'ok'))) . '</p>' . ($b > 0 ? '<a class="btn besar" href="beli.php?id=' . $a['id'] . '">Beli tiket</a>' : '') . '</div>'; }, $d)) . '</div>';
+if (!$d) { echo '<div class="kad kosong">Tiada acara buat masa ini.</div>'; }
+foot();

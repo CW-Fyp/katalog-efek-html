@@ -43,6 +43,8 @@ en $HALAMAN
 penuh $PENUH
 penuh3 $PENUH3
 clk $PENUH"; fi
+echo "== php_sistem"; python3 tools/tests/php_sistem_test.py > "$T/php.txt" 2>&1; cat "$T/php.txt" | cut -c1-200 | tail -15
+grep -qE "GAGAL|Traceback" "$T/php.txt" && { echo "GAGAL: php_sistem"; GAGAL=1; }
 IFS='
 '; for s in $SUITE; do
   n=${s%% *}; a=${s#"$n"}; echo "== $n"; IFS=" "

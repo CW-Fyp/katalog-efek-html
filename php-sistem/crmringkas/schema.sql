@@ -1,0 +1,6 @@
+CREATE TABLE pelanggan (id INTEGER PRIMARY KEY AUTOINCREMENT, nama TEXT NOT NULL, syarikat TEXT NOT NULL DEFAULT '', tel TEXT NOT NULL DEFAULT '', email TEXT NOT NULL DEFAULT '', sumber TEXT NOT NULL DEFAULT 'Lain-lain', nota TEXT NOT NULL DEFAULT '', dicipta TEXT NOT NULL DEFAULT (date('now','localtime')));
+CREATE INDEX ix_pel_tel ON pelanggan(tel);
+CREATE TABLE peluang (id INTEGER PRIMARY KEY AUTOINCREMENT, pelanggan_id INTEGER NOT NULL REFERENCES pelanggan(id), tajuk TEXT NOT NULL, nilai REAL NOT NULL DEFAULT 0 CHECK (nilai >= 0), peringkat TEXT NOT NULL DEFAULT 'Baharu' CHECK (peringkat IN ('Baharu','Dihubungi','Cadangan','Rundingan','Menang','Kalah')), jangka_tutup TEXT, sebab_kalah TEXT NOT NULL DEFAULT '', dicipta TEXT NOT NULL DEFAULT (date('now','localtime')), ditutup TEXT);
+CREATE INDEX ix_pel_peringkat ON peluang(peringkat);
+CREATE TABLE aktiviti (id INTEGER PRIMARY KEY AUTOINCREMENT, pelanggan_id INTEGER NOT NULL REFERENCES pelanggan(id), peluang_id INTEGER REFERENCES peluang(id), jenis TEXT NOT NULL CHECK (jenis IN ('Panggilan','Mesyuarat','Emel','WhatsApp','Nota')), ringkasan TEXT NOT NULL, tarikh TEXT NOT NULL DEFAULT (date('now','localtime')), susulan TEXT, susulan_siap INTEGER NOT NULL DEFAULT 0, user_id INTEGER);
+CREATE INDEX ix_akt_susulan ON aktiviti(susulan, susulan_siap);

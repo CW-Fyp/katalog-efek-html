@@ -1,0 +1,5 @@
+<?php require __DIR__ . '/inc/boot.php';
+crud(['table' => 'doktor', 'tajuk' => 'Doktor & bilik', 'sub' => 'Awalan ialah huruf nombor giliran (cth A001).', 'order' => 'nama', 'cols' => ['nama' => ['Nama doktor', 'text', ['req' => 1]], 'bilik' => ['Bilik', 'text'], 'awalan' => ['Awalan nombor', 'text', ['req' => 1, 'maxlength' => 2]], 'aktif' => ['Aktif', 'select', ['opts' => [1 => 'Ya', 0 => 'Tidak']]]],
+ 'list' => ['Doktor' => fn($r) => '<b>' . e($r['nama']) . '</b>', 'Bilik' => fn($r) => e($r['bilik']), 'Awalan' => fn($r) => e($r['awalan']), 'Status' => fn($r) => $r['aktif'] ? badge('Aktif', 'ok') : badge('Tidak aktif')],
+ 'validate' => function (&$d, $id) { $d['awalan'] = strtoupper(preg_replace('/[^A-Za-z]/', '', $d['awalan'])); return $d['awalan'] === '' ? 'Awalan mesti huruf.' : null; },
+ 'sebelum_padam' => fn($id) => val('SELECT COUNT(*) FROM giliran WHERE doktor_id=?', [$id]) + val('SELECT COUNT(*) FROM temujanji WHERE doktor_id=?', [$id]) ? 'Doktor ada rekod giliran. Tandakan tidak aktif.' : null, 'admin_padam' => true]);

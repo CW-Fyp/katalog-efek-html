@@ -1,0 +1,11 @@
+<?php require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('act') === 'stok') {
+    $id = (int)post('id'); $n = (int)post('tambah'); $p = row('SELECT * FROM produk WHERE id=?', [$id]);
+    if (!$p || $n === 0) { back('Bilangan tidak sah.', 'err'); } if ($p['stok'] + $n < 0) { back('Stok tidak boleh negatif.', 'err'); }
+    q('UPDATE produk SET stok=stok+? WHERE id=?', [$n, $id]); audit("Laras stok {$p['nama']} " . ($n > 0 ? '+' : '') . $n); back('Stok dikemas kini.');
+}
+crud(['table' => 'produk', 'tajuk' => 'Produk & stok', 'sub' => 'Kod bar boleh diimbas di kaunter. Stok ditolak automatik apabila jualan dibuat.', 'order' => 'nama',
+ 'cols' => ['kod' => ['Kod / bar', 'text', ['req' => 1]], 'nama' => ['Nama produk', 'text', ['req' => 1]], 'harga' => ['Harga jual (RM)', 'number', ['req' => 1, 'min' => 0, 'step' => '0.01']], 'kos' => ['Kos (RM)', 'number', ['min' => 0, 'step' => '0.01']], 'stok' => ['Stok', 'number', ['req' => 1, 'min' => 0]], 'min_stok' => ['Amaran stok bawah', 'number', ['min' => 0]], 'aktif' => ['Aktif', 'select', ['opts' => [1 => 'Ya', 0 => 'Tidak']]]],
+ 'list' => ['Produk' => fn($r) => '<b>' . e($r['nama']) . '</b><br><small class="senyap">' . e($r['kod']) . '</small>', 'Harga' => fn($r) => rm($r['harga']), 'Margin' => fn($r) => $r['harga'] > 0 ? round(($r['harga'] - $r['kos']) / $r['harga'] * 100) . '%' : '-', 'Stok' => fn($r) => ($r['stok'] <= $r['min_stok'] ? badge($r['stok'] . ' rendah', $r['stok'] == 0 ? 'bd' : 'wn') : badge((string)$r['stok'], 'ok')) . ' ' . '<form method="post" class="baris" style="display:inline-flex;gap:4px;margin:0">' . csrf_field() . '<input type="hidden" name="act" value="stok"><input type="hidden" name="id" value="' . $r['id'] . '"><input name="tambah" type="number" style="width:64px" placeholder="±"><button class="btn kecil sekunder">Laras</button></form>'],
+ 'validate' => function (&$d, $id) { if ((float)$d['kos'] > (float)$d['harga']) { return 'Amaran: kos melebihi harga jual.'; } return null; },
+ 'sebelum_padam' => fn($id) => val('SELECT COUNT(*) FROM jualan_item WHERE produk_id=?', [$id]) ? 'Produk sudah ada jualan. Tandakan Tidak aktif sahaja.' : null, 'admin_padam' => true]);

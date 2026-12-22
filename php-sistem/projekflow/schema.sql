@@ -1,0 +1,5 @@
+CREATE TABLE ahli (id INTEGER PRIMARY KEY AUTOINCREMENT, nama TEXT NOT NULL, peranan TEXT NOT NULL DEFAULT '', aktif INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE projek (id INTEGER PRIMARY KEY AUTOINCREMENT, nama TEXT NOT NULL, mula TEXT NOT NULL, sasaran TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Aktif' CHECK (status IN ('Aktif','Selesai','Arkib')), nota TEXT NOT NULL DEFAULT '');
+CREATE TABLE tugas (id INTEGER PRIMARY KEY AUTOINCREMENT, projek_id INTEGER NOT NULL REFERENCES projek(id), tajuk TEXT NOT NULL, ahli_id INTEGER REFERENCES ahli(id), tempoh INTEGER NOT NULL DEFAULT 1 CHECK (tempoh >= 1 AND tempoh <= 365), status TEXT NOT NULL DEFAULT 'Todo' CHECK (status IN ('Todo','Sedang','Semak','Siap')), keutamaan TEXT NOT NULL DEFAULT 'Sederhana' CHECK (keutamaan IN ('Rendah','Sederhana','Tinggi')), siap_pada TEXT);
+CREATE TABLE dep (tugas_id INTEGER NOT NULL REFERENCES tugas(id), dep_id INTEGER NOT NULL REFERENCES tugas(id), PRIMARY KEY (tugas_id, dep_id), CHECK (tugas_id != dep_id));
+CREATE INDEX ix_tugas_p ON tugas(projek_id, status);

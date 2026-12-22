@@ -1,0 +1,18 @@
+<?php require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { try { $a = post('act');
+    if ($a === 'baru') { $dr = (int)post('doktor_id'); $t = post('tarikh'); $m = post('masa'); $tl = preg_replace('/\D/', '', post('tel'));
+        if (!val('SELECT 1 FROM doktor WHERE id=? AND aktif=1', [$dr])) { throw new Ralat('Pilih doktor.'); } if (!sah_tarikh($t)) { throw new Ralat('Tarikh tidak sah.'); } if (!in_array($m, slot_masa(), true)) { throw new Ralat('Masa mesti slot ' . $APP['slot_minit'] . ' minit antara ' . $APP['buka'] . '–' . $APP['tutup'] . '.'); }
+        if ($t . ' ' . $m <= hari_ini() . ' ' . date('H:i')) { throw new Ralat('Tidak boleh menempah masa yang telah berlalu.'); } if (post('nama') === '' || strlen($tl) < 9) { throw new Ralat('Nama dan telefon sah diperlukan.'); }
+        if (val("SELECT 1 FROM temujanji WHERE tarikh=? AND tel=? AND status='Aktif'", [$t, $tl])) { throw new Ralat('Pesakit ini sudah ada temujanji pada hari itu.'); }
+        try { q('INSERT INTO temujanji (doktor_id,tarikh,masa,nama,tel) VALUES (?,?,?,?,?)', [$dr, $t, $m, post('nama'), $tl]); } catch (PDOException $x) { throw new Ralat('Slot ' . $m . ' sudah ditempah.'); } back('Temujanji ditempah.'); }
+    if ($a === 'batal') { q("UPDATE temujanji SET status='Batal' WHERE id=? AND status='Aktif'", [(int)post('id')]); back('Dibatalkan.', 'wn'); }
+    if ($a === 'hadir') { $t = row("SELECT * FROM temujanji WHERE id=? AND status='Aktif'", [(int)post('id')]); if (!$t) { throw new Ralat('Temujanji tidak aktif.'); } if ($t['tarikh'] !== hari_ini()) { throw new Ralat('Pendaftaran hadir hanya pada hari temujanji.'); }
+        tx_segera(function () use ($t) { $g = ambil_nombor((int)$t['doktor_id'], $t['nama'], $t['tel'], 'Temujanji', (int)$t['id']); q("UPDATE temujanji SET status='Hadir' WHERE id=?", [$t['id']]); }); back('Pesakit didaftarkan hadir (diutamakan dalam giliran).'); }
+} catch (Ralat $x) { back($x->getMessage(), 'err'); } }
+$t = get('t', hari_ini()); if (!sah_tarikh($t)) { $t = hari_ini(); }
+head('Temujanji', 'Slot ' . $APP['slot_minit'] . ' minit. Tiada dua tempahan pada slot sama bagi doktor yang sama.');
+echo '<form method="post" class="kad borang">' . csrf_field() . '<input type="hidden" name="act" value="baru"><div class="grid3">' . medan('doktor_id', 'Doktor', 'select', '', ['req' => 1, 'opts' => array_column(rows('SELECT id,nama FROM doktor WHERE aktif=1 ORDER BY nama'), 'nama', 'id')]) . medan('tarikh', 'Tarikh', 'date', $t, ['req' => 1]) . medan('masa', 'Masa', 'select', '09:00', ['opts' => array_combine(slot_masa(), slot_masa())]) . medan('nama', 'Nama pesakit', 'text', '', ['req' => 1]) . medan('tel', 'Telefon', 'tel', '', ['req' => 1]) . '</div><button class="btn">Tempah</button></form>';
+echo '<form class="baris noprint" method="get">' . medan('t', 'Lihat tarikh', 'date', $t) . '<button class="btn sekunder">Papar</button></form>';
+echo '<div class="kad">' . tabel(['Masa' => fn($x) => '<b>' . e($x['masa']) . '</b>', 'Doktor' => fn($x) => e($x['doktor']), 'Pesakit' => fn($x) => e($x['nama']) . '<br><small class="senyap">' . e($x['tel']) . '</small>', 'Status' => fn($x) => badge($x['status'], ['Aktif' => 'info', 'Hadir' => 'ok', 'Batal' => 'bd', 'Tiada hadir' => 'bd'][$x['status']])], rows('SELECT t.*, d.nama doktor FROM temujanji t JOIN doktor d ON d.id=t.doktor_id WHERE t.tarikh=? ORDER BY t.masa', [$t]),
+  fn($x) => $x['status'] === 'Aktif' ? ($x['tarikh'] === hari_ini() ? btn_post('Hadir', ['act' => 'hadir', 'id' => $x['id']], 'btn kecil ok') : '') . btn_post('Batal', ['act' => 'batal', 'id' => $x['id']], 'btn kecil bahaya', 'Batalkan temujanji?') : '', 'Tiada temujanji.') . '</div>';
+foot();

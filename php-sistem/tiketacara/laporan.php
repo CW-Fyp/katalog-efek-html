@@ -1,0 +1,5 @@
+<?php require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+$d = rows("SELECT a.*, COUNT(t.id) jual, COALESCE(SUM(t.harga),0) hasil, SUM(t.status='Digunakan') masuk FROM acara a LEFT JOIN tiket t ON t.acara_id=a.id AND t.status!='Dibatalkan' GROUP BY a.id ORDER BY a.tarikh DESC");
+if (get('csv') === '1') { csv_keluar('tiket-laporan.csv', ['Acara', 'Tarikh', 'Kapasiti', 'Terjual', 'Hasil', 'Masuk'], array_map(fn($a) => [$a['nama'], $a['tarikh'], $a['kapasiti'], $a['jual'], $a['hasil'], (int)$a['masuk']], $d)); }
+head('Laporan'); echo '<p class="noprint"><a class="btn sekunder" href="?csv=1">⬇ CSV</a> <button class="btn sekunder" data-cetak>🖨️ Cetak</button></p><div class="kad">' . tabel(['Acara' => fn($a) => '<b>' . e($a['nama']) . '</b><br><small class="senyap">' . tkh($a['tarikh']) . '</small>', 'Terjual' => fn($a) => $a['jual'] . ' / ' . $a['kapasiti'] . ' (' . round($a['jual'] / $a['kapasiti'] * 100) . '%)', 'Hasil' => fn($a) => rm($a['hasil']), 'Hadir' => fn($a) => (int)$a['masuk'] . ($a['jual'] ? ' (' . round($a['masuk'] / $a['jual'] * 100) . '%)' : '')], $d, null, 'Tiada acara.', false) . '</div>';
+foot();

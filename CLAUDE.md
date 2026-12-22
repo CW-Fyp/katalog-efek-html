@@ -355,3 +355,13 @@ Lapan halaman baharu (BM sahaja), kumpulan menu "Direktori & rujukan" di Katalog
 - Belajar baharu: `belajar-ujian-automatik.html` (Playwright, ujian rapuh, GitHub Actions). `sw.js` katalog-v49.
 - Pengajaran: label `K.spec` tidak boleh ada `|` selain `:` dan `,`; pembolehubah modul hilang bila halaman dimuat semula (guna sessionStorage jika perlu kekal); SQLite tanpa jenis lajur membanding "1" dengan 1 sebagai berbeza (artifak ujian, bukan pepijat MySQL).
 - `BH` (Baharu) kini 5 laman ini.
+
+## v9.39 — Sistem PHP penuh (php-sistem/)
+Permintaan pengguna: bukan demo/landing; mahu laman/sistem penuh yang boleh dimuat naik ke cPanel dan terus digunakan. Pilihan: PHP 8.2 + SQLite, 10 sistem dahulu, demo dikekalkan + pautan "Muat turun sistem PHP".
+- Sepuluh sistem: rumahsewa, kurierku, tiketacara, posku, stokku, invoisku, klinikq, hadirpintar, projekflow, crmringkas. ZIP siap dalam `php-sistem/dist/<k>-php.zip` (folder `dist/*/` diabaikan git).
+- Seni bina: `_core/` dikongsi (`inc/boot.php` sesi+CSRF automatik+PDO SQLite+skema bila `user_version=0`; `lib.php` pembantu & `crud()`; login/pasang/pengguna/akaun/audit; `assets/app.css|js`) + folder per sistem (`app.php`, `schema.sql`, `seed.php`, `fungsi.php`, halaman, README). `$PUBLIC=true` sebelum `require boot.php` = halaman awam.
+- Alat: `tools/php_sistem.py [k]` (gabung+`php -l`+ZIP); `tools/tests/php_sistem_test.py [k]` (pasang, rangkak 1366/390, `php_flows.py` aliran per sistem); `php_shot.py` tangkapan skrin. Ditambah ke `jalan-ujian.sh`.
+- Tambah sistem baharu: salin folder sedia ada, tulis `app.php`/`schema.sql`/`fungsi.php`/halaman/`seed.php`, tambah fungsi aliran bernama kunci dalam `php_flows.py`, tambah kunci ke `SISTEM` dalam `tools/tpl_info.py`.
+- Peraturan emas: harga/stok/kapasiti dikira di pelayan dalam `tx_segera()` (BEGIN IMMEDIATE, bersarang selamat); ralat jangkaan = `throw new Ralat`.
+- Pengajaran: (1) `throw` dalam transaksi membatalkan kemas kini kiraan percubaan PIN → pulangkan keputusan, lempar selepas commit (bug HadirPintar); (2) `PDO::inTransaction()` tidak nampak `BEGIN` mentah → guna bendera static; (3) `strtotime("+-3 days")` tidak sah (seed invois/CRM); (4) `php -S` tidak mematuhi `.htaccess` (perlindungan `data/` hanya boleh disahkan di Apache); (5) ujian tidak boleh bergantung jam (KlinikQ walk-in dilangkau selepas 17:00).
+- Terbuka: TiketAcara tiada gateway bayaran; gaji HadirPintar anggaran (tiada KWSP/PCB); 190+ templat penuh lain masih demo; cuti umum perlu dikemas kini tahunan.

@@ -1,0 +1,9 @@
+<?php require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+$d = rows("SELECT i.*, p.nama pelanggan, p.tel FROM invois i JOIN pelanggan p ON p.id=i.pelanggan_id WHERE i.status='Dihantar'"); $j = ['Belum due' => 0, '1–30 hari' => 0, '31–60 hari' => 0, '61+ hari' => 0]; $senarai = [];
+foreach ($d as $x) { $b = baki_inv($x); if ($b <= 0.004) { continue; } $lw = hari_antara($x['akhir'], hari_ini()); $k = $lw <= 0 ? 'Belum due' : ($lw <= 30 ? '1–30 hari' : ($lw <= 60 ? '31–60 hari' : '61+ hari')); $j[$k] += $b; $x['baki'] = $b; $x['lewat'] = max(0, $lw); $senarai[] = $x; }
+usort($senarai, fn($a, $b) => $b['lewat'] <=> $a['lewat']);
+if (get('csv') === '1') { csv_keluar('hutang.csv', ['Invois', 'Pelanggan', 'Akhir', 'Lewat (hari)', 'Baki'], array_map(fn($x) => [$x['no'], $x['pelanggan'], $x['akhir'], $x['lewat'], $x['baki']], $senarai)); }
+head('Umur hutang', 'Invois belum dibayar dikumpul ikut tempoh lewat.');
+echo '<div class="kpis">' . implode('', array_map(fn($k, $v) => kpi($k, rm($v), '', '⏳', $k === '61+ hari' && $v > 0 ? 'bd' : ($v > 0 && $k !== 'Belum due' ? 'wn' : '')), array_keys($j), $j)) . '</div><p class="noprint"><a class="btn sekunder" href="?csv=1">⬇ CSV</a></p>';
+echo '<div class="kad">' . tabel(['Invois' => fn($x) => '<a href="invois.php?id=' . $x['id'] . '">' . e($x['no']) . '</a>', 'Pelanggan' => fn($x) => e($x['pelanggan']), 'Tarikh akhir' => fn($x) => tkh($x['akhir']), 'Lewat' => fn($x) => $x['lewat'] ? badge($x['lewat'] . ' hari', 'bd') : badge('Belum due', 'ok'), 'Baki' => fn($x) => '<b>' . rm($x['baki']) . '</b>'], $senarai, fn($x) => $x['tel'] && $x['lewat'] ? '<a class="btn kecil sekunder" target="_blank" rel="noopener" href="' . e(wa_pautan($x['tel'], 'Salam, peringatan: invois ' . $x['no'] . ' baki ' . rm($x['baki']) . ' telah lewat ' . $x['lewat'] . ' hari. Terima kasih.')) . '">Ingatkan</a>' : '', 'Tiada hutang tertunggak. 🎉') . '</div>';
+foot();

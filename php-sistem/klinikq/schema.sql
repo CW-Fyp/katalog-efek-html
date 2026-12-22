@@ -1,0 +1,6 @@
+CREATE TABLE doktor (id INTEGER PRIMARY KEY AUTOINCREMENT, nama TEXT NOT NULL, bilik TEXT NOT NULL DEFAULT '', awalan TEXT NOT NULL DEFAULT 'A', aktif INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE giliran (id INTEGER PRIMARY KEY AUTOINCREMENT, tarikh TEXT NOT NULL, bil INTEGER NOT NULL, kod TEXT NOT NULL, doktor_id INTEGER NOT NULL REFERENCES doktor(id), nama TEXT NOT NULL DEFAULT '', tel TEXT NOT NULL DEFAULT '', jenis TEXT NOT NULL DEFAULT 'Walk-in' CHECK (jenis IN ('Walk-in','Temujanji')),
+  status TEXT NOT NULL DEFAULT 'Menunggu' CHECK (status IN ('Menunggu','Dipanggil','Dalam','Selesai','Tiada hadir')), ambil TEXT NOT NULL DEFAULT (datetime('now','localtime')), panggil TEXT, mula TEXT, selesai TEXT, temujanji_id INTEGER, UNIQUE(tarikh, kod));
+CREATE INDEX ix_giliran ON giliran(tarikh, doktor_id, status);
+CREATE TABLE temujanji (id INTEGER PRIMARY KEY AUTOINCREMENT, doktor_id INTEGER NOT NULL REFERENCES doktor(id), tarikh TEXT NOT NULL, masa TEXT NOT NULL, nama TEXT NOT NULL, tel TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Aktif' CHECK (status IN ('Aktif','Hadir','Batal','Tiada hadir')));
+CREATE UNIQUE INDEX ux_temujanji_slot ON temujanji(doktor_id, tarikh, masa) WHERE status IN ('Aktif','Hadir');

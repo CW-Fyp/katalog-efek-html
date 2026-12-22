@@ -1,0 +1,10 @@
+<?php require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+$hari = hari_ini(); $dc = (int)val('SELECT COUNT(*) FROM bungkusan WHERE date(dicipta)=?', [$hari]);
+$jalan = (int)val("SELECT COUNT(*) FROM bungkusan WHERE status NOT IN ('Dihantar','Dipulangkan')"); $siap = (int)val("SELECT COUNT(*) FROM bungkusan WHERE status='Dihantar'"); $jum = (int)val('SELECT COUNT(*) FROM bungkusan');
+$tolak = (int)val("SELECT COUNT(*) FROM bungkusan WHERE status='Dipulangkan'");
+$cod = (float)val("SELECT COALESCE(SUM(cod),0) FROM bungkusan WHERE status='Dihantar' AND cod>0 AND cod_disetor=0");
+head('Ringkasan', 'Operasi kurier anda pada ' . tkh($hari) . '.');
+echo '<div class="kpis">' . kpi('Dicipta hari ini', (string)$dc, '', '📦') . kpi('Dalam perjalanan', (string)$jalan, '', '🚚', $jalan ? 'wn' : '') . kpi('Kadar hantar', ($siap + $tolak ? round($siap / ($siap + $tolak) * 100) : 0) . '%', "$siap dihantar, $tolak dipulangkan", '✅', 'ok') . kpi('COD belum disetor', rm($cod), 'dikutip rider', '💵', $cod ? 'bd' : 'ok') . '</div><div class="grid3">';
+echo '<div class="kad"><h3>Ikut status</h3>' . donut(array_column(rows('SELECT status, COUNT(*) n FROM bungkusan GROUP BY status'), 'n', 'status')) . '</div>';
+echo '<div class="kad" style="grid-column:span 2"><h3>Terkini</h3>' . tabel(['AWB' => fn($r) => '<a href="jejak.php?awb=' . e($r['awb']) . '"><b>' . e($r['awb']) . '</b></a>', 'Penerima' => fn($r) => e($r['penerima']), 'Status' => fn($r) => badge($r['status'], WARNA_ST[$r['status']]), 'Yuran' => fn($r) => rm($r['yuran'])], rows('SELECT * FROM bungkusan ORDER BY id DESC LIMIT 8'), null, 'Belum ada bungkusan.', false) . '</div></div>';
+foot();

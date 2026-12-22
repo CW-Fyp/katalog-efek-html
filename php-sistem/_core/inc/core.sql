@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nama TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  hash TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'staf' CHECK (role IN ('admin','staf')),
+  aktif INTEGER NOT NULL DEFAULT 1,
+  gagal INTEGER NOT NULL DEFAULT 0,
+  kunci_hingga INTEGER NOT NULL DEFAULT 0,
+  dicipta TEXT NOT NULL DEFAULT (datetime('now','localtime'))
+);
+CREATE TABLE IF NOT EXISTS audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  masa TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+  user_id INTEGER, aksi TEXT NOT NULL
+);

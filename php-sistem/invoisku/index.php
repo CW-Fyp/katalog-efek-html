@@ -1,0 +1,6 @@
+<?php require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+$d = rows("SELECT * FROM invois WHERE status='Dihantar'"); $belum = 0; $lewat = 0; $nl = 0; foreach ($d as $x) { $b = baki_inv($x); if ($b > 0.004) { $belum += $b; if ($x['akhir'] < hari_ini()) { $lewat += $b; $nl++; } } }
+$bln = substr(hari_ini(), 0, 7); $msk = (float)val('SELECT COALESCE(SUM(jumlah),0) FROM bayaran WHERE substr(tarikh,1,7)=?', [$bln]); $kel = (float)val('SELECT COALESCE(SUM(jumlah),0) FROM belanja WHERE substr(tarikh,1,7)=?', [$bln]);
+head('Ringkasan', 'Bulan ini: ' . $bln);
+echo '<div class="kpis">' . kpi('Belum dibayar', rm($belum), '', '🧾', 'wn') . kpi('Lewat', rm($lewat), $nl . ' invois', '⏳', $lewat ? 'bd' : '') . kpi('Masuk bulan ini', rm($msk), '', '💰', 'ok') . kpi('Keluar bulan ini', rm($kel), '', '💸') . '</div><p><a class="btn besar" href="invois.php">+ Invois</a></p>';
+echo '<div class="kad"><h3>Invois terkini</h3>' . tabel(['Invois' => fn($x) => '<a href="invois.php?id=' . $x['id'] . '">' . e($x['no'] ?: 'Draf') . '</a>', 'Pelanggan' => fn($x) => e($x['pelanggan']), 'Jumlah' => fn($x) => rm(jumlah_inv($x)['total']), 'Status' => fn($x) => badge(...status_inv($x))], rows('SELECT i.*, p.nama pelanggan FROM invois i JOIN pelanggan p ON p.id=i.pelanggan_id ORDER BY i.id DESC LIMIT 8'), null, 'Belum ada invois.', false) . '</div>'; foot();

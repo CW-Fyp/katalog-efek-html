@@ -1,0 +1,4 @@
+<?php require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+crud(['table' => 'pelanggan', 'tajuk' => 'Pelanggan', 'order' => 'nama', 'cols' => ['nama' => ['Nama / syarikat', 'text', ['req' => 1]], 'tel' => ['Telefon', 'tel'], 'email' => ['Emel', 'email'], 'tempoh_hari' => ['Tempoh bayaran (hari)', 'number', ['min' => 0, 'req' => 1]], 'alamat' => ['Alamat', 'textarea', ['lebar' => 1]]],
+ 'list' => ['Pelanggan' => fn($r) => '<b>' . e($r['nama']) . '</b><br><small class="senyap">' . e($r['email']) . '</small>', 'Tempoh' => fn($r) => (int)$r['tempoh_hari'] . ' hari', 'Tertunggak' => fn($r) => rm(array_sum(array_map(fn($i) => max(0, baki_inv($i)), rows("SELECT * FROM invois WHERE pelanggan_id=? AND status='Dihantar'", [$r['id']]))))],
+ 'sebelum_padam' => fn($id) => val('SELECT COUNT(*) FROM invois WHERE pelanggan_id=?', [$id]) ? 'Pelanggan ada invois; tidak boleh dipadam.' : null, 'admin_padam' => true]);

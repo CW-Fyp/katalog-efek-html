@@ -1,0 +1,9 @@
+<?php require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+$a = get('a', substr(hari_ini(), 0, 8) . '01'); $b = get('b', hari_ini()); if (!sah_tarikh($a) || !sah_tarikh($b) || $a > $b) { $a = substr(hari_ini(), 0, 8) . '01'; $b = hari_ini(); }
+$prod = rows("SELECT ji.nama, SUM(ji.qty) qty, SUM(ji.qty*ji.harga) hasil, SUM(ji.qty*(ji.harga-ji.kos)) untung FROM jualan_item ji JOIN jualan j ON j.id=ji.jualan_id WHERE j.status='Sah' AND j.tarikh BETWEEN ? AND ? GROUP BY ji.produk_id ORDER BY hasil DESC", [$a, $b]);
+$kd = rows("SELECT kaedah, COUNT(*) n, SUM(jumlah) j FROM jualan WHERE status='Sah' AND tarikh BETWEEN ? AND ? GROUP BY kaedah", [$a, $b]);
+if (get('csv') === '1') { csv_keluar('posku-laporan.csv', ['Produk', 'Qty', 'Hasil', 'Untung kasar'], array_map(fn($p) => [$p['nama'], $p['qty'], $p['hasil'], $p['untung']], $prod)); }
+head('Laporan jualan'); echo '<form class="baris noprint" method="get">' . medan('a', 'Dari', 'date', $a) . medan('b', 'Hingga', 'date', $b) . '<button class="btn">Papar</button> <a class="btn sekunder" href="?csv=1&a=' . e($a) . '&b=' . e($b) . '">⬇ CSV</a> <button type="button" class="btn sekunder" data-cetak>🖨️</button></form>';
+echo '<div class="grid2"><div class="kad"><h3>Ikut kaedah bayaran</h3>' . donut(array_column(array_map(fn($k) => ['k' => $k['kaedah'], 'v' => (float)$k['j']], $kd), 'v', 'k')) . '</div><div class="kad"><h3>Jumlah</h3><p style="font-size:1.6rem"><b>' . rm(array_sum(array_column($kd, 'j'))) . '</b></p><p class="senyap">Untung kasar ' . rm(array_sum(array_column($prod, 'untung'))) . ' (sebelum diskaun)</p></div></div>';
+echo '<div class="kad"><h3>Produk terlaris</h3>' . tabel(['Produk' => fn($p) => e($p['nama']), 'Qty' => fn($p) => (int)$p['qty'], 'Hasil' => fn($p) => rm($p['hasil']), 'Untung' => fn($p) => rm($p['untung'])], $prod, null, 'Tiada jualan.') . '</div>';
+foot();
