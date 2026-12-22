@@ -365,3 +365,10 @@ Permintaan pengguna: bukan demo/landing; mahu laman/sistem penuh yang boleh dimu
 - Peraturan emas: harga/stok/kapasiti dikira di pelayan dalam `tx_segera()` (BEGIN IMMEDIATE, bersarang selamat); ralat jangkaan = `throw new Ralat`.
 - Pengajaran: (1) `throw` dalam transaksi membatalkan kemas kini kiraan percubaan PIN → pulangkan keputusan, lempar selepas commit (bug HadirPintar); (2) `PDO::inTransaction()` tidak nampak `BEGIN` mentah → guna bendera static; (3) `strtotime("+-3 days")` tidak sah (seed invois/CRM); (4) `php -S` tidak mematuhi `.htaccess` (perlindungan `data/` hanya boleh disahkan di Apache); (5) ujian tidak boleh bergantung jam (KlinikQ walk-in dilangkau selepas 17:00).
 - Terbuka: TiketAcara tiada gateway bayaran; gaji HadirPintar anggaran (tiada KWSP/PCB); 190+ templat penuh lain masih demo; cuti umum perlu dikemas kini tahunan.
+
+## v9.40 — Gerak (pusat kawalan penghantaran 3D)
+ZIP pengguna `gerak-dashboard` dimasukkan sebagai templat ke-205 `penuh-gerak` + kit `php-kit/gerak/` (PHP 8.2 + MySQL, 3 peranan) + `php-kit/gerak-php-kit.zip`.
+- **Sumber tunggal: `php-kit/gerak/`.** Jangan edit `templates/penuh-gerak.html` terus. Ubah sumber → `python3 tools/gerak_build.py` (bina templat + ZIP) → `python3 tools/sync_catalog.py`.
+- Three.js (565 KB) dan fon tidak dibenam: templat merujuk `../php-kit/gerak/`. Aplikasi dibalut `.gerak-app` kerana body asal ialah flex dan bertindih dengan blok TPL-INFO.
+- Diubah daripada ZIP asal: nama lalai → "Admin"; folder `gambar/` dibuang; nama kawasan OpenStreetMap ditapis (`nama_tempat()` dalam `api.php`) sebab dipapar terus dalam HTML.
+- Ujian: `node php-kit/gerak/ujian/sim.test.js` (dalam `jalan-ujian.sh`), `ujian/e2e.py` (70), `ujian/e2e_server.py` (67, perlu MySQL; MEMADAM jadual DB ujian). Nota lanjut: `php-kit/gerak/README.md`.

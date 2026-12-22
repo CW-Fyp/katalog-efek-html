@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "penuh-gerak" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-gerak.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md Versi PHP+MySQL: php-kit/gerak/ -->
+<html lang="ms" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pusat Kawalan · Gerak</title>
+<meta name="description" content="Papan pemuka operasi penghantaran dengan peta bandar 3D secara langsung.">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="../php-kit/gerak/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Onest; src: url(../php-kit/gerak/fonts/onest.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url(../php-kit/gerak/fonts/geist-mono.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --bg: #08090b; --rail: #0e0f12; --card: #141519; --card2: #1b1c21; --card3: #25272d; --line: #ffffff12; --line2: #ffffff1f;
+  --ink: #f4f5f1; --ink2: #a9acb3; --ink3: #878a92;
+  --lime: #c8f549; --lime-ink: #12160a; --lime-soft: #c8f5491f;
+  --c0: #9a9da6; --c1: #d14b93; --c2: #a26bf0; --c3: #e0662a; --c4: #c8f549; --good: #7fd77f; --bad: #ff6b6b; --warn: #f5a35c;
+  --c1i: #fff; --c2i: #fff; --c3i: #12160a; --c4i: #12160a;
+  --glow: 0 6px 28px #c8f54938; --shade: 0 16px 48px #000a; --track: #ffffff14; --hatch: #ffffff1c;
+  --r: 20px; --font: Onest, system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; --ease: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: dark;
+}
+[data-theme=light] {
+  --bg: #edefe8; --rail: #f8f9f5; --card: #fff; --card2: #f3f4ee; --card3: #e6e8df; --line: #14160f14; --line2: #14160f26;
+  --ink: #14160f; --ink2: #50544a; --ink3: #696d61;
+  --lime-soft: #c8f54966; --c0: #7b8074; --c1: #c43a85; --c2: #7f45d8; --c3: #b93c0a; --c4: #7d9f14; --good: #2c7a2c; --bad: #c22f2f; --warn: #a34b0c; --c3i: #fff;
+  --glow: 0 6px 20px #a9cf3a40; --shade: 0 16px 40px #14160f2e; --track: #14160f14; --hatch: #14160f24;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--card3) transparent; }
+body { background: var(--bg); color: var(--ink); font: 400 14px/1.45 var(--font); -webkit-font-smoothing: antialiased; display: flex; min-height: 100dvh; -webkit-tap-highlight-color: transparent; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; padding: 0; }
+b { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--c4); outline-offset: 2px; }
+#main:focus { outline: none; }
+[hidden] { display: none !important; }
+.vh, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip:focus { position: fixed; top: 8px; left: 8px; z-index: 99; background: var(--lime); color: var(--lime-ink); padding: 10px 16px; border-radius: 10px; }
+.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.row { display: flex; align-items: center; gap: 10px; min-width: 0; } .sp { justify-content: space-between; } .wrap.row, .row.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; } .mut { color: var(--ink3); } .mut .i { width: 15px; height: 15px; } .mono { font-family: var(--mono); font-size: 12px; color: var(--ink3); }
+.t-bad { color: var(--bad); } .t-warn { color: var(--warn); font-variant-numeric: tabular-nums; }
+
+/* rangka */
+.rail { position: sticky; top: 0; height: 100dvh; width: 76px; flex: none; background: var(--rail); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; padding: 18px 0; gap: 22px; z-index: 5; }
+.rail nav, .rail-b { display: flex; flex-direction: column; gap: 6px; } .rail-b { margin-top: auto; }
+.logo svg { width: 38px; height: 38px; display: block; } .logo rect { fill: var(--lime); } .logo path { fill: none; stroke: var(--lime-ink); stroke-width: 4; stroke-linecap: round; } .logo circle { fill: var(--lime-ink); }
+.rail nav a, .rail-b a, .rail-b button { position: relative; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px; color: var(--ink3); transition: color .15s, background .15s; }
+.rail nav a span, .rail-b a span { display: none; }
+.rail a.on { background: var(--lime); color: var(--lime-ink); box-shadow: var(--glow); }
+.rail nav a b, .tabs a b { position: absolute; top: 2px; right: -1px; min-width: 20px; padding: 1px 5px; border-radius: 9px; background: var(--ink); color: var(--bg); font-size: 11px; line-height: 15px; text-align: center; font-variant-numeric: tabular-nums; }
+.wrap:not(.row) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.top { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: linear-gradient(var(--bg) 78%, transparent); }
+.crumb { display: flex; gap: 9px; white-space: nowrap; color: var(--ink3); } .crumb i { opacity: .5; font-style: normal; } .crumb b { color: var(--ink); }
+.logo.m, .tabs { display: none; }
+.live { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 5px 0 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font: 500 12px var(--mono); margin-left: 6px; white-space: nowrap; }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--c4); animation: pulse 1.8s infinite; } .live b { letter-spacing: .06em; font-size: 11px; } .live time { color: var(--ink2); } .live em { font-style: normal; color: var(--ink3); } .live span { background: var(--card3); border-radius: 11px; padding: 3px 8px; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c4) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+.hubsel, .sbtn, .auto, .icb, .find { height: 42px; border-radius: 13px; background: var(--card); border: 1px solid var(--line); display: flex; align-items: center; gap: 9px; padding: 0 13px; white-space: nowrap; }
+.hubsel { position: relative; padding-right: 10px; } .hubsel select { appearance: none; border: 0; background: none; outline: none; cursor: pointer; padding-right: 22px; margin-right: -22px; font-weight: 500; } .hubsel option, .fld option { background: var(--card); color: var(--ink); } .hubsel > .i:last-child { width: 15px; color: var(--ink3); pointer-events: none; } .hubsel:focus-within { border-color: var(--c4); }
+.sbtn { color: var(--ink3); min-width: 150px; overflow: hidden; } .sbtn span { flex: 1; text-align: left; } kbd { font: 500 11px var(--mono); background: var(--card3); border-radius: 6px; padding: 3px 6px; color: var(--ink2); }
+.auto { font-weight: 500; } .auto .i { color: var(--c4); }
+.icb { width: 42px; padding: 0; justify-content: center; position: relative; flex: none; } .icb b { position: absolute; top: 4px; right: 3px; min-width: 17px; height: 17px; border-radius: 9px; background: var(--bad); color: #1a0505; font-size: 11px; line-height: 17px; padding: 0 4px; } [data-theme=light] .icb b { color: #fff; }
+.me .av { width: 40px; height: 40px; font-size: 13px; }
+.btn { height: 42px; padding: 0 17px; border-radius: 13px; background: var(--card2); border: 1px solid var(--line); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; transition: transform .12s, background .15s; }
+.btn:active, .chip:active, .icb:active { transform: scale(.97); } .btn.sm { height: 34px; padding: 0 13px; border-radius: 10px; font-size: 13px; } .btn.sm .i { width: 15px; height: 15px; } .btn.ghost { background: none; } .btn.danger { color: var(--bad); }
+.btn.hot { background: var(--lime); color: var(--lime-ink); border-color: transparent; box-shadow: var(--glow); }
+#main { padding: 8px 24px 32px; flex: 1; min-width: 0; }
+
+.pg-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; margin-bottom: 20px; }
+h1 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; } .pg-h p { color: var(--ink3); margin-top: 5px; } .pg-h p b { color: var(--ink); } .pg-h p b.t-bad { color: var(--bad); }
+.pills, .tools, .fchips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .fchips { margin: 20px 0 14px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--card2); border: 1px solid var(--line); font-size: 13px; font-weight: 500; white-space: nowrap; } .chip .i { width: 14px; height: 14px; } .chip.s { height: 23px; padding: 0 9px; font-size: 12px; } .chip.warn { color: var(--warn); } .chip.late { color: var(--bad); } .chip.ok { color: var(--good); } .chip.b { height: 36px; border-radius: 18px; } .chip b { background: var(--card3); border-radius: 8px; padding: 1px 7px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed=true] { background: var(--ink); color: var(--bg); } .chip[aria-pressed=true] b { background: color-mix(in srgb, var(--bg) 18%, transparent); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; background: var(--c0); } .dot.c1 { background: var(--c1); } .dot.c2 { background: var(--c2); } .dot.c3 { background: var(--c3); } .dot.c4 { background: var(--c4); } .dot.cx { background: repeating-linear-gradient(-45deg, var(--ink3) 0 1.5px, transparent 1.5px 3px); } .dot.cl { height: 2px; width: 14px; border-radius: 0; background: var(--ink3); }
+.av { width: 38px; height: 38px; border-radius: 50%; flex: none; display: grid; place-items: center; position: relative; font-size: 12px; font-weight: 600; color: #11140c; background: radial-gradient(circle at 30% 25%, hsl(var(--h) 85% 84%), hsl(var(--h) 65% 62%)); } .av .dot { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border: 2.5px solid var(--card); }
+.segc { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 3px; } .segc button { height: 34px; padding: 0 13px; border-radius: 10px; color: var(--ink3); font-weight: 500; display: flex; gap: 7px; align-items: center; white-space: nowrap; } .segc .i { width: 15px; height: 15px; } .segc [aria-pressed=true] { background: var(--card3); color: var(--ink); }
+.find input { background: none; border: 0; outline: none; width: 190px; min-width: 0; } .find:focus-within { border-color: var(--c4); } .find .i { color: var(--ink3); } ::placeholder { color: var(--ink3); opacity: 1; }
+.sw { width: 40px; height: 24px; border-radius: 12px; background: var(--card3); position: relative; flex: none; transition: background .2s; } .sw i { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink2); transition: transform .22s var(--ease), background .2s; } .sw[aria-checked=true] { background: var(--lime); } .sw[aria-checked=true] i { transform: translateX(16px); background: var(--lime-ink); } .sw::after { content: ''; position: absolute; inset: -10px; }
+
+/* kad */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; }
+.card-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; } h2 { font-size: 15px; font-weight: 600; } .card-h p { color: var(--ink3); font-size: 13px; margin-top: 2px; } h3 { font-size: 13px; font-weight: 600; margin: 22px 0 10px; }
+.lbl { color: var(--ink2); font-size: 13px; display: flex; align-items: center; gap: 7px; } .lbl .i { width: 15px; height: 15px; } .big { font-size: 27px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; } .big small { font-size: 13px; font-weight: 400; color: var(--ink3); margin-left: 4px; letter-spacing: 0; } .foot { color: var(--ink3); font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; } .stat .lbl { margin: 14px 0 2px; } .stat .foot { margin-top: 5px; min-height: 20px; }
+.sq { width: 34px; height: 34px; border-radius: 11px; background: var(--card2); display: grid; place-items: center; flex: none; color: var(--ink2); } .sq .i { width: 16px; height: 16px; } .sq.hot, .sq.sampai { background: var(--lime); color: var(--lime-ink); } .sq.lewat, .sq.bateri { color: var(--bad); }
+.delta { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; } .delta .i { width: 13px; height: 13px; stroke-width: 2.4; } .delta.good { color: var(--good); } .delta.bad { color: var(--bad); }
+.kv3 { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--card2); border-radius: 13px; padding: 12px 0; margin: 14px 0; } .kv3 div { text-align: center; padding: 0 6px; min-width: 0; } .kv3 div + div { border-left: 1px solid var(--line); } .kv3 b { display: block; font-size: 16px; } .kv3 span { font-size: 12px; color: var(--ink3); }
+.meter { display: block; height: 5px; border-radius: 3px; background: var(--track); overflow: hidden; flex: 1; } .meter i { display: block; height: 100%; border-radius: 3px; background: var(--c4); transition: width .5s linear; } .meter.bad i { background: var(--bad); } .meter.c3 i { background: var(--c3); } .meter.c2 i { background: var(--c2); } .meter.fat { height: 10px; border-radius: 5px; } .meter.fat i { border-radius: 5px; }
+.bat { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink2); font-variant-numeric: tabular-nums; } .bat .i { width: 16px; height: 16px; color: var(--ink3); }
+.empty { padding: 26px 14px; text-align: center; color: var(--ink3); display: grid; gap: 3px; } .empty b { color: var(--ink2); font-weight: 500; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink2); } .legend li { display: flex; align-items: center; gap: 7px; } .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.lrow { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; padding: 9px 10px; border-radius: 12px; } .lrow b, .lrow span, .list b, .list span { display: block; } .lrow .grow b, .list .grow b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lrow .grow span, .list .grow span { font-size: 12.5px; color: var(--ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lrow > .i { width: 15px; color: var(--ink3); } .lrow.on { background: var(--lime-soft); } .lrow > .mut { font-size: 13px; white-space: nowrap; }
+.lrow .av, .list .av { display: grid; } .lrow .chip, .list .chip { display: inline-flex; } .list .sq, .lrow .sq { display: grid; } .lrow .av .dot { display: inline-block; }
+.list li { display: flex; align-items: center; gap: 11px; padding: 8px 0; } .list li + li { border-top: 1px solid var(--line); }
+
+/* Pusat Kawalan */
+.dash { display: grid; grid-template-columns: minmax(270px, 300px) minmax(0, 1fr) minmax(290px, 330px); gap: 14px; } .dl { display: grid; gap: 14px; grid-template-rows: auto 1fr; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lime { position: relative; overflow: hidden; background: linear-gradient(165deg, #d8fb66, #b4e532 75%); color: var(--lime-ink); border: 0; box-shadow: var(--glow); } .lime > * { position: relative; } .lime .deco { position: absolute; right: -34px; top: -40px; width: 230px; opacity: .13; } .deco path { fill: none; stroke: #2f4200; stroke-width: 15; stroke-linecap: round; stroke-dasharray: .1 23; } .deco circle { fill: #2f4200; }
+.lime .row { font-weight: 500; } .lime .delta { color: inherit; background: #12160a1c; border-radius: 9px; padding: 3px 9px; } .hero { font-size: 38px; font-weight: 650; letter-spacing: -.035em; line-height: 1.1; margin-top: 16px; } .cmp { font-size: 13px; color: #3b4a10; margin-top: 3px; }
+.roll { display: inline-flex; line-height: 1.1; } .rd { display: inline-block; height: 1.1em; overflow: hidden; } .rd { transition: width .5s var(--ease); } .rd i { display: block; width: 0;  font-style: normal; transition: transform .7s var(--ease); }
+.spark { position: relative; height: 62px; margin: 14px 6px 14px 0; } .spark svg { width: 100%; height: 100%; display: block; overflow: visible; } .spark path { vector-effect: non-scaling-stroke; } .spark .l { fill: none; stroke: #12160a; stroke-width: 2; stroke-linecap: round; } .spark .a { fill: #12160a14; } .spark i { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: #12160a; }
+.tri { display: grid; grid-template-columns: .8fr 1fr .8fr; gap: 8px; border-top: 1px solid #12160a26; padding-top: 12px; } .tri b { display: block; font-size: 16px; white-space: nowrap; } .tri span { font-size: 12.5px; color: #3b4a10; }
+.mini { display: flex; flex-direction: column; padding: 16px; } .mini .big { margin: 6px 0; } .mini .foot { margin-top: auto; font-size: 12.5px; } .mini .lbl { white-space: nowrap; } .ring { width: 84px; margin: 12px 0 2px; } .ring svg { display: block; } .ring .tr, .donut .tr { fill: none; stroke: var(--track); stroke-width: 12; } .ring .v { fill: none; stroke: var(--c4); stroke-width: 12; stroke-linecap: round; transition: stroke-dasharray .6s; }
+.mapc { position: relative; overflow: hidden; min-height: 500px; padding: 0; background: #101114; } [data-theme=light] .mapc { background: #f7f8f4; } .mapc .card-h { position: absolute; inset: 18px 18px auto; z-index: 2; pointer-events: none; } .mapc .card-h a { pointer-events: auto; }
+.map { position: absolute; inset: 0; } .map-canvas { display: block; width: 100%; height: 100%; cursor: grab; } .map-canvas:active { cursor: grabbing; } .map-canvas:focus-visible { outline-offset: -4px; border-radius: var(--r); } .map-fail { display: grid; place-items: center; height: 100%; padding: 60px 30px; text-align: center; color: var(--ink2); }
+.map-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; } .tag { position: absolute; left: 0; top: 0; white-space: nowrap; transition: opacity .25s; will-change: transform; } .tag.area { font-size: 11.5px; font-weight: 600; color: var(--ink); opacity: .5; text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); } .tag.river { font-size: 12px; font-style: italic; color: var(--ink2); } .tag.hub { font: 500 11px var(--mono); background: #08090be0; color: #f4f5f1; border-radius: 7px; padding: 3px 8px; } .tag.sel { margin-top: -26px; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 600; border-radius: 8px; padding: 3px 9px; }
+.mapc > .legend { position: absolute; left: 14px; bottom: 14px; z-index: 2; background: color-mix(in srgb, var(--card) 90%, transparent); border: 1px solid var(--line); border-radius: 14px; padding: 9px 14px; max-width: calc(100% - 230px); }
+.mtools { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: flex; gap: 2px; background: color-mix(in srgb, var(--card) 90%, transparent); border: 1px solid var(--line); border-radius: 15px; padding: 4px; } .mtools button { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; font-size: 13px; } .mtools .on { background: var(--lime); color: var(--lime-ink); }
+.stack { display: flex; gap: 2px; height: 10px; } .stack span { border-radius: 4px; min-width: 5px; transition: flex-grow .5s var(--ease); background: var(--c0); } .stack .c1 { background: var(--c1); color: var(--c1i); } .stack .c2 { background: var(--c2); color: var(--c2i); } .stack .c3 { background: var(--c3); color: var(--c3i); } .stack .c4 { background: var(--c4); color: var(--c4i); } .stack .cx { background: repeating-linear-gradient(-45deg, var(--hatch) 0 2px, transparent 2px 5px); }
+.disp { display: flex; flex-direction: column; } .disp .stack { height: 28px; } .disp .stack b { display: block; padding: 5px 0 0 9px; font-size: 13px; line-height: 18px; } .disp .stack span { min-width: 26px; } .disp > .legend { display: grid; grid-template-columns: auto auto; margin: 12px 0; gap: 5px 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); } .disp > .legend b { margin-left: auto; }
+.feed { flex: 1 1 0; min-height: 250px; overflow: hidden; mask: linear-gradient(#000 78%, transparent); } .feed li { display: flex; align-items: center; gap: 11px; padding: 6px 0; animation: drop .45s var(--ease); } .feed .sq { width: 28px; height: 28px; border-radius: 9px; } .feed .sq .i { width: 14px; height: 14px; } .feed button, .feed li > span:nth-child(2) { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; color: var(--ink2); } .feed button { padding: 8px 0; margin: -8px 0; } .feed time { font: 12px var(--mono); color: var(--ink3); }
+@keyframes drop { from { opacity: 0; transform: translateY(-14px); } }
+.dash { grid-template-areas: 'l m d' 'h h h'; } .dl { grid-area: l; } .mapc { grid-area: m; } .disp { grid-area: d; } .low { grid-area: h; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; }
+
+/* carta */
+.cols { position: relative; padding: 8px 0 24px 42px; } .plot { position: relative; height: 210px; display: flex; align-items: stretch; border-bottom: 1px solid var(--line2); } .gl { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
+.yax { position: absolute; left: 0; top: 8px; bottom: 24px; width: 34px; } .yax span { position: absolute; right: 0; transform: translateY(50%); font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; } .xax { position: absolute; left: 42px; right: 0; bottom: 0; display: flex; font-size: 12px; color: var(--ink3); height: 18px; } .xax span { flex: 1; text-align: center; white-space: nowrap; min-width: 0; display: flex; justify-content: center; } .xax.sparse span { position: absolute; transform: translateX(-50%); }
+.col { flex: 1; position: relative; } .col i { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: min(52%, 22px); border-radius: 4px 4px 0 0; transition: height .5s var(--ease); } .col .br { background: var(--c4); } .col .br.c3 { background: var(--c3); } .col .br.dim { background: color-mix(in srgb, var(--c4) 38%, var(--card)); } .col .gh { width: min(76%, 28px); background: repeating-linear-gradient(-45deg, var(--hatch) 0 2px, transparent 2px 6px), var(--track); } .col .gh + .br { width: min(40%, 16px); }
+.thin { padding: 0; margin: 8px 0 10px; } .thin .plot { height: 78px; border: 0; } .thin .col i { width: 62%; min-height: 1.5px; border-radius: 2px 2px 0 0; }
+.ref { position: absolute; top: -2px; bottom: 0; border-left: 1.5px dashed var(--ink2); pointer-events: none; } .ref span { position: absolute; left: 7px; top: -2px; font-size: 12px; white-space: nowrap; color: var(--ink2); }
+.line svg { position: absolute; inset: 0; width: 100%; height: 100%; } .line path { vector-effect: non-scaling-stroke; fill: none; stroke-linecap: round; stroke-linejoin: round; } .line .l { stroke: var(--c4); stroke-width: 2; } .line .p { stroke: var(--ink3); stroke-width: 1.5; opacity: .75; } .line .a { fill: color-mix(in srgb, var(--c4) 11%, transparent); } .hit { flex: 1; position: relative; } .hit i { position: absolute; left: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--c4); box-shadow: 0 0 0 2px var(--card); opacity: 0; } .hit:last-child i { opacity: 1; }
+.gauge { position: relative; max-width: 290px; margin: 12px auto 0; } .gauge line { stroke: var(--track); stroke-width: 2.6; stroke-linecap: round; } .gauge .on { stroke: var(--c4); } .gauge .pr { stroke: var(--ink); stroke-width: 2.6; } .gauge .nd { fill: var(--ink); transform-origin: 100px 100px; transition: transform .6s var(--ease); } .gauge p { text-align: center; margin-top: -42px; } .gauge b { display: block; font-size: 34px; font-weight: 600; letter-spacing: -.03em; line-height: 1; } .gauge span { color: var(--ink3); font-size: 13px; } .note { text-align: center; color: var(--ink2); font-size: 13px; margin-top: 16px; }
+.don { display: flex; flex-direction: column; } .dw { gap: 28px; flex: 1; } .donut { position: relative; width: 150px; flex: none; } .donut svg { display: block; } .donut path { fill: none; stroke-width: 12; stroke: var(--c0); } .donut .c1 { stroke: var(--c1); } .donut .c2 { stroke: var(--c2); } .donut .c3 { stroke: var(--c3); } .donut .c4 { stroke: var(--c4); } .donut p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; } .donut b { font-size: 30px; line-height: 1; } .donut span { font-size: 13px; color: var(--ink3); } .dw .legend { flex: 1; flex-direction: column; gap: 10px; } .dw .legend b { margin-left: auto; }
+
+/* Peta Langsung */
+#main.pg-peta { position: relative; padding: 0; margin: 0 24px 24px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); height: calc(100dvh - 94px); flex: none; }
+.float { position: absolute; z-index: 2; background: color-mix(in srgb, var(--card) 94%, transparent); box-shadow: var(--shade); padding: 14px; } .float.left { left: 14px; top: 14px; bottom: 14px; width: 300px; display: flex; flex-direction: column; } .float .fchips { margin: 0 0 10px; gap: 6px; display: grid; grid-template-columns: 1fr 1fr; } .float .fchips .chip { height: 34px; padding: 0 10px; font-size: 12.5px; } .float .fchips .dot { margin-right: -2px; } .float .chip b { margin-left: auto; }
+.rl { overflow-y: auto; flex: 1; margin: 0 -8px; padding: 0 4px; overscroll-behavior: contain; scrollbar-width: thin; } .float.sel { right: 14px; top: 14px; width: 300px; display: grid; gap: 12px; } .float.sel .grow span { display: block; font-size: 13px; } .float.sel .btn { flex: 1; } .btns { gap: 8px; }
+
+/* Pesanan */
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; } .bcol { display: flex; flex-direction: column; max-height: calc(100dvh - 176px); background: var(--rail); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; min-height: 180px; transition: border-color .15s, background .15s; } .bcol.over { border-color: var(--c4); background: var(--lime-soft); } .bcol > header { display: flex; justify-content: space-between; padding: 4px 6px 12px; } .bcol h2 { display: flex; align-items: center; gap: 9px; } .bcol header p { font-size: 12.5px; color: var(--ink3); margin-top: 2px; } .bcol header > b { background: var(--card3); height: 26px; min-width: 28px; padding: 0 8px; line-height: 26px; text-align: center; border-radius: 9px; font-size: 13px; } .bl { display: grid; gap: 10px; align-content: start; overflow-y: auto; scrollbar-width: thin; margin: 0 -6px; padding: 0 6px 2px; }
+.ocard { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 13px; display: grid; gap: 10px; animation: drop .4s var(--ease); } .ocard[data-drag] { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .ocard.drag { opacity: .4; } .cover { position: absolute; inset: 0; border-radius: 15px; z-index: 1; cursor: inherit; } .ocard .grow b, .ocard .grow span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ocard .grow b { font-weight: 500; } .ocard .grow span { color: var(--ink3); font-size: 12.5px; } .ocard time { margin-left: auto; } .ocard .chip { margin-left: 2px; } .ocard .sp .mut { gap: 6px; font-size: 13px; } .rd-r { border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; } .rd-r .av { width: 24px; height: 24px; font-size: 9.5px; } .rd-r span.grow { color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* jadual */
+.tbl .scroll { overflow-x: auto; margin: 0 -18px; padding: 0 18px; } table { width: 100%; border-collapse: collapse; } th { text-align: left; font-weight: 500; font-size: 12.5px; color: var(--ink3); padding: 0 12px 10px 0; white-space: nowrap; } td { border-top: 1px solid var(--line); padding: 10px 12px 10px 0; white-space: nowrap; } th:last-child, td:last-child { padding-right: 0; } .r { text-align: right; font-variant-numeric: tabular-nums; } td .chip { vertical-align: middle; } td > b { font-weight: 500; } td > b + span { display: block; font-size: 12.5px; color: var(--ink3); } .link { text-align: left; } .link.mono { font-size: 13px; color: var(--ink); min-height: 30px; } .link b { font-weight: 500; } td .av { width: 32px; height: 32px; font-size: 11px; } .more { width: 100%; margin-top: 14px; }
+
+/* Rider, Hab, lain-lain */
+.side { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; } .stats + .side { margin-top: 14px; } .fl { position: sticky; top: 84px; } .rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; } .rgrid > .card:only-child:not(.rc) { grid-column: 1 / -1; }
+.rc .grow b, .rc .grow span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rc .grow span { font-size: 13px; color: var(--ink3); } .job { display: flex; gap: 8px; align-items: center; color: var(--ink2); font-size: 13px; margin: 12px 0; } .job span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .job .i { width: 15px; height: 15px; color: var(--ink3); } .rc .btns .btn { flex: 1; }
+.frow { margin-bottom: 16px; } .frow .row { margin-bottom: 7px; }
+.hgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-bottom: 14px; } .hgrid > :only-child { max-width: 460px; } .hc .sp { margin: 14px 0 7px; font-size: 13px; } .hc .sp b { color: var(--ink); font-size: 15px; } .hc .sp:last-child { margin-bottom: 0; }
+.g2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: start; } .g21 { display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; margin: 14px 0; } .g12 { display: grid; grid-template-columns: 1fr 1.7fr; gap: 14px; }
+.hb { display: grid; gap: 17px; } .hb li { display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; } .hb .meter { grid-row: 2; grid-column: 1 / -1; } .hb b { font-variant-numeric: tabular-nums; }
+.heat { display: grid; gap: 3px; } .hr { display: grid; grid-template-columns: 34px repeat(24, 1fr); gap: 3px; align-items: center; } .hr span { font-size: 12px; color: var(--ink3); } .hr i, .hkey i { height: 24px; border-radius: 4px; background: color-mix(in srgb, var(--c4) calc(6% + var(--v) * 94%), var(--card2)); } .hx b { font: 400 12px var(--font); color: var(--ink3); width: 0; white-space: nowrap; } .hkey { display: flex; gap: 4px; align-items: center; justify-content: flex-end; margin-top: 10px; font-size: 12px; color: var(--ink3); } .hkey i { width: 18px; height: 12px; } .hkey span { margin: 0 4px; }
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 14px; align-items: start; } .sets .card-h { margin-bottom: 2px; } .srow { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; padding: 13px 0; } .srow + .srow { border-top: 1px solid var(--line); } .srow:last-child { padding-bottom: 0; } .srow > div:first-child { flex: 1 1 240px; } .srow b { font-weight: 500; display: block; } .srow > div > span { color: var(--ink3); font-size: 13px; } .inp, .fld input, .fld select { height: 44px; border-radius: 12px; border: 1px solid var(--line2); background: var(--card2); padding: 0 13px; outline: none; width: 100%; } .inp { width: 220px; } .inp:focus, .fld input:focus, .fld select:focus { border-color: var(--c4); } .rng { display: flex; align-items: center; gap: 14px; } .rng input { width: 190px; accent-color: var(--c4); height: 30px; } .rng b { min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* dialog */
+dialog { border: 1px solid var(--line2); background: var(--card); color: var(--ink); padding: 0; box-shadow: var(--shade); overscroll-behavior: contain; } dialog::backdrop { background: #000a; }
+.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(430px, 100vw); max-width: none; border-width: 0 0 0 1px; } .drawer[open] { display: flex; flex-direction: column; animation: slide .32s var(--ease); } @keyframes slide { from { transform: translateX(60px); opacity: 0; } } @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+.dlg-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 20px 20px 14px; } .dlg-h h2 { font-size: 20px; letter-spacing: -.01em; } .dlg-h p { color: var(--ink3); margin-top: 2px; } .dlg-b { padding: 0 20px 20px; overflow-y: auto; flex: 1; } .dlg-b .kv3 { margin: 16px 0; } .dlg-b > .bat { margin-bottom: 12px; } .dlg-b .lrow { padding-inline: 0; } .dlg-f { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); } .dlg-f:empty { display: none; } .dlg-f .btn { flex: 1; }
+.modal { margin: auto; width: min(420px, calc(100vw - 32px)); border-radius: 22px; } .modal[open], .palette[open], .bottom[open] { animation: rise .28s var(--ease); } .modal .dlg-b { display: grid; gap: 8px; }
+.palette { margin: 11vh auto auto; width: min(600px, calc(100vw - 24px)); border-radius: 20px; } .cmd { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--line); } .cmd input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font-size: 16px; height: 42px; } .cmd input::-webkit-search-cancel-button { display: none; } .res { padding: 8px; max-height: 56vh; overflow-y: auto; } .res button { display: flex; width: 100%; align-items: center; gap: 12px; padding: 8px 12px; min-height: 46px; border-radius: 12px; text-align: left; } .res .av { width: 28px; height: 28px; font-size: 10px; } .res span:last-child { margin-left: auto; color: var(--ink3); font-size: 13px; } .res b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .res span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; } .res .on { background: var(--card2); }
+.bottom { margin: auto 0 0; width: 100vw; max-width: none; border-radius: 24px 24px 0 0; border-width: 1px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); } .sheet nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .sheet nav button { display: flex; align-items: center; gap: 11px; height: 56px; padding: 0 15px; border-radius: 15px; background: var(--card2); font-weight: 500; } .sheet nav b { margin-left: auto; background: var(--card3); border-radius: 8px; padding: 1px 8px; font-size: 12px; } .sheet .on { background: var(--lime); color: var(--lime-ink); } .opt { margin-top: 16px; display: grid; gap: 6px; } .set { display: flex; justify-content: space-between; align-items: center; height: 46px; }
+.steps { margin-top: 4px; } .steps li { display: flex; gap: 13px; padding-bottom: 18px; position: relative; } .steps li:not(:last-child)::before { content: ''; position: absolute; left: 10.5px; top: 24px; bottom: 2px; width: 1.5px; background: var(--line2); } .steps li > i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--card3); display: grid; place-items: center; flex: none; } .steps .i { width: 12px; height: 12px; stroke-width: 3; } .steps .ok > i { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); } .steps .now > i { border-color: var(--c4); } .steps b, .steps span { display: block; } .steps b { font-weight: 500; } .steps span { color: var(--ink3); font-size: 13px; } .steps li:last-child { padding-bottom: 0; }
+.items li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; color: var(--ink2); } .items li + li { border-top: 1px solid var(--line); } .items b { color: var(--ink); font-weight: 500; white-space: nowrap; }
+.fld { display: grid; gap: 7px; margin-bottom: 14px; } .fld > span { font-weight: 500; font-size: 13px; } .fld select { appearance: auto; } .picker li { display: flex; align-items: center; gap: 12px; padding: 8px 0; } .picker li + li { border-top: 1px solid var(--line); } .picker b, .picker .grow span { display: block; } .picker b { font-weight: 500; } .picker .grow span { font-size: 13px; color: var(--ink3); } .stepper { display: flex; align-items: center; } .stepper button { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--card2); } .stepper button:disabled { opacity: .35; cursor: default; } .stepper output { width: 34px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; } .picker .on output { color: var(--c4); } .tot { flex: 1; display: grid; } .tot span { font-size: 12.5px; color: var(--ink3); } .tot b { font-size: 19px; line-height: 1.2; } .err { flex: 1 0 100%; color: var(--bad); display: flex; gap: 8px; align-items: center; font-size: 13px; }
+
+#tip { position: fixed; z-index: 90; background: var(--ink); color: var(--bg); font-size: 12.5px; font-weight: 500; line-height: 1.45; padding: 7px 11px; border-radius: 9px; white-space: pre-line; pointer-events: none; max-width: 260px; font-variant-numeric: tabular-nums; }
+#toasts { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); display: grid; gap: 8px; z-index: 80; width: max-content; max-width: calc(100vw - 28px); } .toast { display: flex; align-items: center; gap: 16px; background: var(--ink); color: var(--bg); padding: 12px 17px; border-radius: 14px; font-weight: 500; box-shadow: var(--shade); animation: rise .3s var(--ease); transition: opacity .25s; } .toast button { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } .toast.bye { opacity: 0; }
+
+@media (hover: hover) {
+  .rail nav a:not(.on):hover, .rail-b a:not(.on):hover, .rail-b button:hover { background: var(--card2); color: var(--ink); } .btn:not(.hot):hover, .icb:hover, .stepper button:not(:disabled):hover, .mtools button:not(.on):hover { background: var(--card3); } .btn.hot:hover { background: #d6fb66; } .lrow:not(.on):hover { background: var(--card2); } .dlg-b .lrow:hover { background: none; } .ocard:hover { border-color: var(--line2); } button.chip[aria-pressed=false]:hover { background: var(--card3); } .segc button:hover, .feed button:hover { color: var(--ink); } .link:hover b, .link.mono:hover { text-decoration: underline; text-underline-offset: 3px; } .res button:hover { background: var(--card2); } .hit:hover i { opacity: 1; } .hit:hover { background: linear-gradient(90deg, transparent calc(50% - .5px), var(--line2) 0 calc(50% + .5px), transparent 0); } .col:hover .br { filter: brightness(1.12); }
+}
+@media (min-width: 1700px) { .dash { grid-template-columns: 320px minmax(0, 1fr) 360px; } .mapc { min-height: 580px; } }
+@media (max-width: 1420px) { .auto > span { display: none; } .sbtn { min-width: 0; width: 42px; padding: 0; justify-content: center; flex: none; } .sbtn span, .sbtn kbd { display: none; } }
+@media (max-width: 1180px) {
+  .dash { grid-template-columns: minmax(260px, 300px) minmax(0, 1fr); grid-template-areas: 'l m' 'd d' 'h h'; } .low { grid-template-columns: 1fr 1fr; } .hrs { grid-column: 1 / -1; } .feed { max-height: 250px; } .side, .g2, .g21, .g12 { grid-template-columns: minmax(0, 1fr); } .fl { position: static; order: -1; } .pg-bayaran .fl { order: 1; } .stats { grid-template-columns: 1fr 1fr; } .board { grid-template-columns: repeat(4, 270px); overflow-x: auto; margin: 0 -24px; padding: 0 24px 8px; scroll-snap-type: x proximity; scroll-padding: 24px; } .bcol { scroll-snap-align: start; } .crumb span, .crumb i { display: none; }
+}
+@media (max-width: 760px) {
+  body { display: block; padding-bottom: calc(68px + env(safe-area-inset-bottom)); } .rail, .crumb, .hubsel, .auto, .me { display: none; } .logo.m { display: block; } .logo.m svg { width: 36px; height: 36px; }
+  .top { padding: calc(10px + env(safe-area-inset-top)) 14px 10px; gap: 8px; } .live { margin: 0; } .sbtn, .icb { width: 42px; padding: 0; justify-content: center; } .top .btn.hot { width: 42px; padding: 0; flex: none; } .live em { display: none; } .top .btn.hot span { display: none; }
+  #main { padding: 6px 14px 24px; } h1 { font-size: 24px; } .pg-h { margin-bottom: 16px; } .tools { width: 100%; } .tools .find { flex: 1 1 100%; } .find input { width: 100%; font-size: 16px; } .tools .segc { flex: 1; } .tools .segc button { flex: 1; justify-content: center; padding: 0 8px; height: 38px; } .tools .chip.b { height: 44px; border-radius: 13px; } .tools > .btn { flex: 1; }
+  .tabs { display: flex; position: fixed; inset: auto 0 0; z-index: 6; background: var(--rail); border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); } .tabs a, .tabs button { flex: 1; position: relative; display: grid; justify-items: center; gap: 3px; padding: 7px 0 5px; border-radius: 14px; font-size: 11.5px; font-weight: 500; color: var(--ink3); } .tabs .i { width: 21px; height: 21px; } .tabs .on { color: var(--c4); } .tabs a b { left: 54%; right: auto; top: 1px; justify-self: start; }
+  .pills, .fchips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding-inline: 14px; scrollbar-width: none; } .pills { width: calc(100% + 28px); }
+  .dash { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'l' 'm' 'd' 'h'; } .low { grid-template-columns: minmax(0, 1fr); gap: 12px; } .dash, .two, .stats, .rgrid, .hgrid, .dl { gap: 12px; } .mapc { min-height: 430px; } .mapc > .legend { max-width: none; right: 12px; left: 12px; bottom: 66px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; padding: 9px 14px; font-size: 12.5px; } .mapc > .legend b { margin-left: auto; } .mtools { right: 12px; bottom: 12px; } .mtools button { width: 44px; } .hero { font-size: 42px; } .card { padding: 16px; } .mapc { padding: 0; } .stat .lbl { margin-top: 11px; } .stat .big { font-size: 22px; } .stat .foot { font-size: 12.5px; }
+  .hr { grid-template-columns: 28px repeat(24, 1fr); gap: 2px; } .heat { gap: 2px; } .hr i { height: 22px; border-radius: 3px; } .cols:not(.thin) { padding-left: 36px; } .xax { left: 36px; } .yax { width: 28px; } .dw { gap: 20px; } .donut { width: 130px; } .card-h .legend { flex-direction: column; gap: 3px; }
+  .board { grid-template-columns: repeat(4, 84vw); margin: 0 -14px; padding: 0 14px 8px; scroll-padding: 14px; } .bcol { min-height: 0; max-height: calc(100dvh - 318px - env(safe-area-inset-bottom)); }
+  #main.pg-peta { margin: 0; border: 0; border-radius: 0; height: calc(100dvh - 131px - env(safe-area-inset-bottom) - env(safe-area-inset-top)); } .float.left { top: auto; right: 10px; left: 10px; bottom: 10px; width: auto; height: 34%; padding: 10px; } .float .fchips { display: flex; flex: none; margin: 0 -10px 6px; padding: 0 10px; } .float .fchips .chip { flex: none; } .float.sel { left: 10px; right: 10px; top: 10px; width: auto; } .pg-peta .mtools { bottom: calc(34% + 20px); right: 10px; }
+  .hm { display: none; } td .link.row { white-space: normal; }
+  .drawer { width: 100vw; border: 0; } .drawer[open] { animation-name: rise; } .palette { margin-top: 12px; } #toasts { bottom: calc(82px + env(safe-area-inset-bottom)); } .fld input, .fld select, .inp { font-size: 16px; } .card-h { flex-wrap: wrap; } .tbl .card-h .segc { width: 100%; } .tbl .card-h .segc button { flex: 1; justify-content: center; } .srow .segc, .srow .inp { width: 100%; } .srow .segc button { flex: 1; justify-content: center; } .rng { width: 100%; } .rng input { flex: 1; } .btn.sm { height: 40px; }
+}
+@media (max-width: 384px) { .live b { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* seret kad */
+.ocard.ghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; box-shadow: 0 18px 40px #0007; animation: none; }
+/* log masuk, pasang, peranan, borang tetapan */
+body.masuk { display: grid; place-items: center; min-height: 100dvh; padding: 24px 16px; }
+.kotak { width: min(400px, 100%); display: grid; gap: 14px; padding: 26px; } .kotak form, .frm { display: grid; gap: 12px; } .kotak h3 { margin: 8px 0 0; } .frm { margin-top: 14px; }
+body.r-hab .adm, body.r-rider .adm { display: none !important; }
+.muat { padding: 40px; color: var(--ink3); } .frm input[type=file] { height: auto; padding: 10px; }
+.tugas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; align-items: start; max-width: 860px; } .btn.lebar { width: 100%; justify-content: center; margin-top: 10px; min-height: 48px; }
+.osm { position: absolute; right: 10px; bottom: 6px; font-size: 10.5px; color: var(--ink3); }
+
+body { display: block; } .gerak-app { display: flex; min-height: 100dvh; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Terus ke kandungan</a>
+<div class="gerak-app">
+<aside class="rail" id="rail"></aside>
+<div class="wrap">
+  <header class="top" id="top"></header>
+  <main id="main" tabindex="-1"></main>
+</div>
+</div>
+<nav class="tabs" id="tabs" aria-label="Menu utama"></nav>
+<dialog id="dlg"></dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript>Halaman ini perlukan JavaScript.</noscript>
+
+<script src="../php-kit/gerak/vendor/three.min.js"></script>
+<script>
+/* js/config.js */
+// Semua yang biasa ditukar ada dalam fail ini: jenama, bandar, hab, kawasan, produk.
+const CONFIG = {
+  jenama: 'Gerak',
+  pengguna: 'Admin',
+  bandar: 'Teluk Permai',
+  sungai: 'Sungai Serai',
+  matawang: 'RM',
+  awalan: 'GK',          // awalan nombor pesanan, contoh GK-48210
+  jamMula: 12 * 60,      // jam simulasi bermula (minit selepas tengah malam)
+  janjiMinit: 20,        // janji masa penghantaran
+  upahHantar: 4.5,       // upah rider bagi satu penghantaran
+
+  // syer = bahagian pesanan (jumlah semua = 1)
+  // c = lajur jalan (0-24), r = baris jalan (0-7 utara sungai, 8-16 selatan sungai)
+  hab: [
+    { id: 'KTL', nama: 'Kota Lama', c: 8, r: 4, syer: .26 },
+    { id: 'BKH', nama: 'Bukit Hijau', c: 19, r: 3, syer: .27 },
+    { id: 'PSB', nama: 'Pasar Besar', c: 5, r: 12, syer: .25 },
+    { id: 'TKN', nama: 'Taman Teknologi', c: 19, r: 12, syer: .22 },
+  ],
+  kawasan: [
+    { id: 'desa', nama: 'Desa Damai', c: [0, 5], r: [0, 7], gaya: 'rumah', syer: .08 },
+    { id: 'kota', nama: 'Kota Lama', c: [6, 11], r: [0, 7], gaya: 'kedai', syer: .12 },
+    { id: 'pusat', nama: 'Pusat Bandar', c: [12, 17], r: [0, 7], gaya: 'menara', syer: .18 },
+    { id: 'bukit', nama: 'Bukit Hijau', c: [18, 24], r: [0, 7], gaya: 'pangsa', syer: .16 },
+    { id: 'pasar', nama: 'Pasar Besar', c: [0, 8], r: [8, 16], gaya: 'kedai', syer: .18 },
+    { id: 'tepi', nama: 'Tepi Sungai', c: [9, 16], r: [8, 16], gaya: 'pangsa', syer: .14 },
+    { id: 'tekno', nama: 'Taman Teknologi', c: [17, 24], r: [8, 16], gaya: 'kilang', syer: .14 },
+  ],
+  jambatan: [4, 11, 18],
+
+  produk: [
+    { id: 'telur', nama: 'Telur Gred A, 10 biji', harga: 5.9 },
+    { id: 'susu', nama: 'Susu segar 1L', harga: 8.5 },
+    { id: 'roti', nama: 'Roti putih', harga: 3.8 },
+    { id: 'beras', nama: 'Beras wangi 1kg', harga: 7.2 },
+    { id: 'ayam', nama: 'Dada ayam 500g', harga: 9.9 },
+    { id: 'ikan', nama: 'Ikan kembung 500g', harga: 8.9 },
+    { id: 'bayam', nama: 'Bayam seikat', harga: 1.9 },
+    { id: 'pisang', nama: 'Pisang berangan', harga: 4.5 },
+    { id: 'tomato', nama: 'Tomato 500g', harga: 2.9 },
+    { id: 'bawang', nama: 'Bawang besar 500g', harga: 2.6 },
+    { id: 'mi', nama: 'Mi segera, 5 bungkus', harga: 5.4 },
+    { id: 'kopi', nama: 'Kopi 3 dalam 1', harga: 11.9 },
+    { id: 'minyak', nama: 'Minyak masak 1L', harga: 6.9 },
+    { id: 'air', nama: 'Air mineral 1.5L', harga: 2.2 },
+  ],
+};
+</script>
+<script>
+/* js/icons.js */
+// Ikon Lucide (lesen ISC, lucide.dev). Dijana sekali, tak perlu build.
+const ICONS = {
+  pusat: '<rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" />',
+  peta: '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" />',
+  pesanan: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" />',
+  rider: '<path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" /><circle cx="16" cy="5" r="1" fill="currentColor" /><circle cx="18.5" cy="17.5" r="3.5" /><circle cx="5.5" cy="17.5" r="3.5" />',
+  hab: '<path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" />',
+  pelanggan: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" />',
+  analitik: '<path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" />',
+  bayaran: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />',
+  tetapan: '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" />',
+  sun: '<circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />',
+  moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />',
+  search: '<path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" />',
+  bolt: '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />',
+  bell: '<path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />',
+  plus: '<path d="M5 12h14" /><path d="M12 5v14" />',
+  minus: '<path d="M5 12h14" />',
+  x: '<path d="M18 6 6 18" /><path d="m6 6 12 12" />',
+  check: '<path d="M20 6 9 17l-5-5" />',
+  cart: '<path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" />',
+  clock: '<circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />',
+  target: '<circle cx="12" cy="12" r="10" /><line x1="22" x2="18" y1="12" y2="12" /><line x1="6" x2="2" y1="12" y2="12" /><line x1="12" x2="12" y1="6" y2="2" /><line x1="12" x2="12" y1="22" y2="18" />',
+  star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />',
+  battery: '<path d="M10 14v-4" /><path d="M22 14v-4" /><path d="M6 14v-4" /><rect x="2" y="6" width="16" height="12" rx="2" />',
+  home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />',
+  chev: '<path d="m6 9 6 6 6-6" />',
+  right: '<path d="m9 18 6-6-6-6" />',
+  out: '<path d="M7 7h10v10" /><path d="M7 17 17 7" />',
+  up: '<path d="m5 12 7-7 7 7" /><path d="M12 19V5" />',
+  down: '<path d="M12 5v14" /><path d="m19 12-7 7-7-7" />',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" />',
+  money: '<rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" />',
+  pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" />',
+  board: '<rect width="18" height="18" x="3" y="3" rx="2" /><path d="M8 7v7" /><path d="M12 7v4" /><path d="M16 7v9" />',
+  table: '<path d="M3 9h18" /><path d="M9 3v18" /><rect x="3" y="3" width="18" height="18" rx="2" />',
+  more: '<circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" />',
+  locate: '<line x1="2" x2="5" y1="12" y2="12" /><line x1="19" x2="22" y1="12" y2="12" /><line x1="12" x2="12" y1="2" y2="5" /><line x1="12" x2="12" y1="19" y2="22" /><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="3" />',
+  pause: '<rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" />',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" />',
+  phone: '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />',
+  route: '<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /><circle cx="18" cy="19" r="3" /><circle cx="6" cy="5" r="3" />',
+  box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" />',
+  power: '<path d="M12 2v10" /><path d="M18.4 6.6a9 9 0 1 1-12.77.04" />',
+};
+</script>
+<script>
+/* js/sim.js */
+// Enjin data demo: pesanan, rider, hab, pelanggan, bayaran. Tiada DOM di sini.
+// Bila sambung ke pangkalan data sebenar, fail inilah yang diganti; halaman hanya baca Sim.S.
+
+const City = (() => {
+  const U = 10, RIVER = 18, COLS = 25, ROWS = 17, NORTH = 8;
+  const X = c => (c - (COLS - 1) / 2) * U;
+  const Z = r => r < NORTH ? (r - NORTH + 1) * U - RIVER / 2 : (r - NORTH) * U + RIVER / 2;
+  const areaAt = (c, r) => CONFIG.kawasan.find(a => c >= a.c[0] && c < a.c[1] + 1 && r >= a.r[0] && r <= a.r[1]);
+
+  // Laluan ikut jalan; menyeberang sungai hanya di jambatan.
+  function path(a, b, alt) {
+    let pts;
+    if ((a.r < NORTH) !== (b.r < NORTH)) {
+      const br = CONFIG.jambatan.reduce((m, k) => Math.abs(a.c - k) + Math.abs(b.c - k) < Math.abs(a.c - m) + Math.abs(b.c - m) ? k : m);
+      pts = [[a.c, a.r], [br, a.r], [br, b.r], [b.c, b.r]];
+    } else if (alt) {
+      const k = b.c >= a.c ? Math.floor(b.c) : Math.ceil(b.c);
+      pts = [[a.c, a.r], [k, a.r], [k, b.r], [b.c, b.r]];
+    } else pts = [[a.c, a.r], [a.c, b.r], [b.c, b.r]];
+    return measure(pts.map(([c, r]) => ({ x: X(c), z: Z(r) })));
+  }
+  function measure(pts) {
+    const p = [pts[0]], s = [0];
+    for (const q of pts.slice(1)) {
+      const l = p[p.length - 1], d = Math.abs(q.x - l.x) + Math.abs(q.z - l.z);
+      if (d > .01) { p.push(q); s.push(s[s.length - 1] + d); }
+    }
+    return { p, s, len: s[s.length - 1] };
+  }
+  const reverse = path => measure([...path.p].reverse());
+  function at(path, d) {
+    const { p, s } = path;
+    if (d <= 0) return p[0];
+    for (let i = 1; i < p.length; i++) if (d <= s[i]) {
+      const f = (d - s[i - 1]) / (s[i] - s[i - 1]);
+      return { x: p[i - 1].x + (p[i].x - p[i - 1].x) * f, z: p[i - 1].z + (p[i].z - p[i - 1].z) * f };
+    }
+    return p[p.length - 1];
+  }
+  return { U, RIVER, COLS, ROWS, NORTH, X, Z, areaAt, path, reverse, at };
+})();
+
+const Sim = (() => {
+  const SPEED = 12;            // unit peta seminit
+  const BINS = 46;             // histogram masa hantar, 1 minit setiap bin
+  const HOURLY = [8, 4, 3, 2, 4, 10, 34, 74, 118, 142, 132, 130, 172, 162, 128, 120, 124, 160, 186, 198, 192, 166, 104, 48];
+  const DAYF = [1.12, .9, .88, .93, .97, 1.1, 1.18]; // Ahad..Sabtu
+  const BASKET = 18.4;
+  const RESTOCK = 4;           // stok ditambah sendiri bila sampai tahap ini
+
+  let seed = 20261;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const weighted = list => { let x = rnd(); return list.find(a => (x -= a.syer) < 0) || list[0]; };
+  const between = (a, b) => a + rnd() * (b - a);
+  const hubOf = id => S.hubs.find(h => h.id === id);
+  const round2 = n => Math.round(n * 100) / 100;
+
+  const S = {
+    t: CONFIG.jamMula, auto: true, promise: CONFIG.janjiMinit,
+    orders: [], done: [], riders: [], hubs: [], customers: [], feed: [], notifs: [], payouts: [],
+    today: {}, yday: {}, history: [], nextId: 48210, spawnIn: .3,
+  };
+
+  // Taburan masa hantar sekitar purata m (log-normal + ekor kecil lewat), jumlah = 1
+  const distCache = {};
+  function dist(m) {
+    const key = m.toFixed(1);
+    if (distCache[key]) return distCache[key];
+    const mu = Math.log(m * .96), sg = .26;
+    const w = Array.from({ length: BINS }, (_, i) => Math.exp(-((Math.log(i + .5) - mu) ** 2) / (2 * sg * sg)) / (i + .5) + (i > 21 && i < 34 ? .0011 : 0));
+    const sum = w.reduce((a, b) => a + b);
+    return distCache[key] = w.map(v => v / sum);
+  }
+
+  const emptyDay = () => ({ rev: 0, n: 0, done: 0, byHour: Array(24).fill(0), revHour: Array(24).fill(0), bins: Array(BINS).fill(0), sum: 0 });
+
+  function names() {
+    const lists = [
+      [['Aiman', 'Hafiz', 'Syafiq', 'Amir', 'Danish', 'Faris', 'Haziq', 'Iqbal', 'Khairul', 'Luqman', 'Nabil', 'Rizal', 'Syahmi', 'Zaki'], ['Hakim', 'Rahman', 'Zulkifli', 'Azman', 'Idris', 'Kamal', 'Osman', 'Salleh', 'Yusof', 'Halim']],
+      [['Aisyah', 'Balqis', 'Farah', 'Hanis', 'Liyana', 'Maisarah', 'Nadia', 'Puteri', 'Qistina', 'Sofea', 'Umairah', 'Wani'], ['Ahmad', 'Hamid', 'Ismail', 'Jamal', 'Latif', 'Mansor', 'Razak', 'Samad', 'Talib']],
+      [['Lim', 'Tan', 'Wong', 'Ng', 'Chong', 'Lee', 'Ooi', 'Teoh'], ['Wei Jie', 'Jia Hui', 'Kah Mun', 'Zi Xuan', 'Hui Min', 'Jun Hao', 'Mei Yee', 'Yi Ling']],
+      [['Kavitha', 'Suresh', 'Priya', 'Dinesh', 'Anand', 'Shalini', 'Vikram', 'Divya'], ['Raj', 'Kumar', 'Nair', 'Pillai', 'Maniam', 'Ramesh', 'Gopal']],
+      [['Jeffrey', 'Melissa', 'Ronny', 'Stella'], ['Anak Jugah', 'Gimbang', 'Lojuntin', 'Unggul']],
+    ];
+    const used = new Set();
+    return () => {
+      for (;;) {
+        const x = rnd(), l = lists[x < .36 ? 0 : x < .66 ? 1 : x < .84 ? 2 : x < .95 ? 3 : 4];
+        const n = pick(l[0]) + ' ' + pick(l[1]);
+        if (!used.has(n)) { used.add(n); return n; }
+      }
+    };
+  }
+
+  function homeIn(area) {
+    return { c: between(area.c[0] + .15, Math.min(area.c[1] + .85, City.COLS - 1.1)), r: Math.round(between(area.r[0], area.r[1])) };
+  }
+
+  function seedWorld() {
+    const name = names();
+    const kinds = ['Motosikal elektrik', 'E-basikal', 'Basikal kargo'];
+    CONFIG.hab.forEach(h => {
+      const stock = {};
+      CONFIG.produk.forEach(p => stock[p.id] = Math.round(between(5, 120)));
+      S.hubs.push({ ...h, open: true, cap: 14, stock, x: City.X(h.c), z: City.Z(h.r) });
+      S.today[h.id] = emptyDay(); S.yday[h.id] = emptyDay();
+    });
+    for (let i = 0; i < 44; i++) {
+      const h = S.hubs[i % 4], on = i < 36, drops = on ? Math.round(between(11, 25)) : 0;
+      S.riders.push({
+        id: 'R' + (101 + i), name: name(), hub: h.id, kind: pick(kinds), on, ending: false, state: on ? 'hub' : 'off',
+        order: null, path: null, d: 0, v: SPEED, x: h.x, z: h.z, drops, earned: round2(drops * CONFIG.upahHantar), rating: round2(between(4.55, 4.96)), bat: between(38, 98), phone: '01' + pick([2, 3, 7, 9]) + '-555 ' + String(1000 + i * 37),
+      });
+    }
+    for (let i = 0; i < 260; i++) {
+      const area = weighted(CONFIG.kawasan), n = Math.max(1, Math.round(rnd() ** 2.4 * 70));
+      S.customers.push({ id: 'P' + (1001 + i), name: name(), area: area.id, home: homeIn(area), orders: n, spend: round2(n * between(13, 26)), last: rnd() < .12 ? Math.round(between(31, 90)) : Math.round(rnd() ** 2 * 24) });
+    }
+    // Sejarah 180 hari setiap hab, hari terakhir = semalam
+    const day0 = new Date(); day0.setHours(12, 0, 0, 0);
+    for (let k = 180; k >= 1; k--) {
+      const date = new Date(day0); date.setDate(date.getDate() - k);
+      const base = 2480 * DAYF[date.getDay()] * (1 - k * .0011) * between(.95, 1.05);
+      const hubs = {};
+      CONFIG.hab.forEach((h, i) => {
+        const n = Math.round(base * h.syer * between(.96, 1.04));
+        hubs[h.id] = { n, rev: round2(n * BASKET * between(.97, 1.03)), mins: 13.6 + k * .006 + [.1, -.5, .7, -.2][i] + between(-.5, .5) };
+      });
+      S.history.push({ date, hubs });
+    }
+    // Semalam mengikut jam, dan hari ini sehingga jam mula
+    const last = S.history[S.history.length - 1], tot = HOURLY.reduce((a, b) => a + b);
+    CONFIG.hab.forEach(h => {
+      const y = S.yday[h.id], d = S.today[h.id];
+      for (let k = 0; k < 24; k++) {
+        const v = Math.round(HOURLY[k] / tot * last.hubs[h.id].n * between(.94, 1.06));
+        y.byHour[k] = v; y.revHour[k] = v * BASKET * between(.96, 1.04);
+        const part = Math.min(1, Math.max(0, S.t / 60 - k));
+        if (part) { const w = Math.round(HOURLY[k] * h.syer * between(.88, 1.02) * part); d.byHour[k] = w; d.revHour[k] = w * BASKET * between(.96, 1.04); d.n += w; d.rev += d.revHour[k]; }
+      }
+      dist(13.7).forEach((p, i) => { const v = Math.round(p * d.n); d.bins[i] = v; d.done += v; d.sum += v * (i + .5); });
+      d.n = d.done;
+    });
+    // Bayaran minggu lepas
+    const mon = new Date(day0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7) - 7);
+    const sun = new Date(mon); sun.setDate(sun.getDate() + 6);
+    S.payWeek = { from: mon, to: sun };
+    S.riders.forEach((r, i) => {
+      const drops = Math.round(between(62, 134)), base = drops * CONFIG.upahHantar, bonus = drops > 110 ? 40 : drops > 90 ? 20 : 0, tips = round2(between(4, 38));
+      S.payouts.push({ id: 'B' + (301 + i), rider: r.id, drops, base, bonus, tips, total: round2(base + bonus + tips), status: i === 7 ? 'dibayar' : 'menunggu' });
+    });
+    S.payWeeks = Array.from({ length: 8 }, (_, i) => {
+      const d = new Date(mon); d.setDate(d.getDate() - (7 - i) * 7);
+      return { date: d, total: i === 7 ? S.payouts.reduce((a, p) => a + p.total, 0) : Math.round(between(18600, 21400) * (.93 + i * .01)) };
+    });
+  }
+
+  // ---- pesanan ----
+  const feed = (kind, text, order) => { S.feed.unshift({ id: ++feed.n, t: S.t, kind, text, order }); S.feed.length = Math.min(S.feed.length, 40); };
+  feed.n = 0;
+  const notify = (kind, text, go) => { S.notifs.unshift({ id: ++notify.n, t: S.t, kind, text, go, read: false }); S.notifs.length = Math.min(S.notifs.length, 30); };
+  notify.n = 0;
+  const first = n => /^(Lim|Tan|Wong|Ng|Chong|Lee|Ooi|Teoh) /.test(n) ? n : n.split(' ')[0];
+
+  function nearestHub(home) {
+    const open = S.hubs.filter(h => h.open);
+    let best = null, len = Infinity;
+    for (const h of open) { const l = City.path(h, home).len; if (l < len) { len = l; best = h; } }
+    return best;
+  }
+
+  // lines: [{id: produk, q}]. Pulangkan {order} atau {error}.
+  function addOrder({ customer, name, area, lines }) {
+    let cust = customer || S.customers.find(c => c.name.toLowerCase() === String(name || '').trim().toLowerCase() && c.area === area);
+    const a = CONFIG.kawasan.find(k => k.id === (cust ? cust.area : area));
+    if (!cust && !String(name || '').trim()) return { error: 'Isi nama pelanggan.' };
+    if (!a) return { error: 'Pilih kawasan.' };
+    lines = (lines || []).filter(l => l.q > 0);
+    if (!lines.length) return { error: 'Pilih sekurang-kurangnya satu barang.' };
+    const home = cust ? cust.home : homeIn(a), hub = nearestHub(home);
+    if (!hub) return { error: 'Semua hab sedang ditutup. Buka satu hab dahulu.' };
+    for (const l of lines) if (hub.stock[l.id] < l.q) return { error: `Stok ${CONFIG.produk.find(p => p.id === l.id).nama} di hab ${hub.nama} tinggal ${hub.stock[l.id]}.` };
+    if (!cust) { cust = { id: 'P' + (1001 + S.customers.length), name: String(name).trim().slice(0, 40), area: a.id, home, orders: 0, spend: 0, last: 0 }; S.customers.push(cust); }
+
+    lines = lines.map(l => ({ ...l, ...CONFIG.produk.find(p => p.id === l.id) }));
+    lines.forEach(l => {
+      hub.stock[l.id] -= l.q;
+      if (hub.stock[l.id] <= RESTOCK) { hub.stock[l.id] += 60; feed('stok', `Stok ${l.nama} ditambah di ${hub.nama}`); }
+    });
+    const total = round2(lines.reduce((s, l) => s + l.harga * l.q, 0)), id = CONFIG.awalan + '-' + S.nextId++;
+    const o = {
+      id, cust: cust.id, name: cust.name, area: a.id, hub: hub.id, lines, items: lines.reduce((s, l) => s + l.q, 0), total,
+      t0: S.t, state: 'new', acceptAt: S.t + between(.4, 1.1), readyAt: 0, pickedAt: 0, rider: null, warned: false,
+      path: City.path(hub, home, S.nextId % 2),
+    };
+    S.orders.push(o);
+    cust.orders++; cust.spend = round2(cust.spend + total); cust.last = 0;
+    const d = S.today[hub.id], h = Math.floor(S.t / 60) % 24;
+    d.n++; d.rev += total; d.byHour[h]++; d.revHour[h] += total;
+    feed('pesan', `${first(cust.name)} pesan ${o.items} barang`, id);
+    return { order: o };
+  }
+
+  function spawn() {
+    let c; do c = pick(S.customers); while (c.last > 30 && rnd() < .9);
+    const hub = nearestHub(c.home);
+    if (!hub) return;
+    const n = 1 + Math.floor(rnd() * rnd() * 6), stock = CONFIG.produk.filter(p => hub.stock[p.id] > RESTOCK), lines = [];
+    for (let i = 0; i < n && stock.length; i++) lines.push({ id: stock.splice(Math.floor(rnd() * stock.length), 1)[0].id, q: rnd() < .25 ? 2 : 1 });
+    addOrder({ customer: c, lines });
+  }
+
+  function accept(o) { if (o.state !== 'new') return; o.state = 'packing'; o.readyAt = S.t + 4.3 + Math.min(o.items, 10) * .45 + between(0, 2.4); }
+
+  function start(o, r) {
+    o.state = 'way'; o.rider = r.id; o.pickedAt = S.t;
+    // lebih kurang 1 dalam 16 perjalanan tersekat trafik
+    Object.assign(r, { state: 'deliver', order: o.id, path: o.path, d: 0, v: SPEED * (rnd() < .06 ? between(.32, .5) : between(.92, 1.1)) });
+    feed('ambil', `${first(r.name)} ambil ${o.id}`, o.id);
+  }
+
+  // Rider bebas di hab dahulu, kemudian rider yang paling hampir balik ke hab.
+  function candidates(hubId) {
+    const mine = S.riders.filter(r => r.hub === hubId && r.on && !r.ending && r.bat > 15);
+    return [...mine.filter(r => r.state === 'hub').sort((a, b) => b.bat - a.bat),
+      ...mine.filter(r => r.state === 'return').sort((a, b) => (a.path.len - a.d) - (b.path.len - b.d))];
+  }
+  function assign(o, riderId) {
+    if (!['packing', 'ready'].includes(o.state) || o.rider) return false;
+    const list = candidates(o.hub), r = riderId ? list.find(x => x.id === riderId) : list[0];
+    if (!r) return false;
+    if (o.state === 'packing') { o.state = 'ready'; o.readyAt = S.t; }
+    if (r.state === 'hub') start(o, r);
+    else { r.state = 'pickup'; r.order = o.id; o.rider = r.id; }
+    return true;
+  }
+
+  function deliver(o) {
+    if (o.state !== 'way') return false;
+    const r = S.riders.find(x => x.id === o.rider), d = S.today[o.hub];
+    o.state = 'done'; o.doneAt = S.t; o.mins = S.t - o.t0;
+    d.done++; d.sum += o.mins; d.bins[Math.min(BINS - 1, Math.floor(o.mins))]++;
+    S.orders.splice(S.orders.indexOf(o), 1);
+    S.done.unshift(o); S.done.length = Math.min(S.done.length, 80);
+    r.drops++; r.earned = round2(r.earned + CONFIG.upahHantar);
+    const left = r.path.len - r.d;
+    Object.assign(r, { state: 'return', order: null, path: City.reverse(o.path), d: left, v: SPEED });
+    feed('sampai', `${o.id} sampai ke ${first(o.name)} dalam ${Math.round(o.mins)} minit`, o.id);
+    return true;
+  }
+
+  function setShift(r, on) {
+    if (on) Object.assign(r, { on: true, ending: false, state: r.state === 'off' ? 'hub' : r.state });
+    else if (r.state === 'hub') Object.assign(r, { on: false, ending: false, state: 'off' });
+    else r.ending = true;
+  }
+
+  function tick(dt) {
+    S.t += dt;
+    if (S.t >= 1440) rollover();
+    S.spawnIn -= dt;
+    while (S.spawnIn <= 0) { spawn(); S.spawnIn += -Math.log(1 - rnd()) / (HOURLY[Math.floor(S.t / 60) % 24] * .96 / 60); }
+
+    for (const o of [...S.orders]) {
+      if (o.state === 'new' && S.t >= o.acceptAt) accept(o);
+      if (o.state === 'packing' && S.t >= o.readyAt) o.state = 'ready';
+      if (o.state === 'ready' && !o.rider && S.auto) assign(o);
+      if (!o.warned && S.t - o.t0 > S.promise) { o.warned = true; feed('lewat', `${o.id} melebihi janji ${S.promise} minit`, o.id); notify('lewat', `${o.id} untuk ${o.name} sudah lewat`, 'order:' + o.id); }
+    }
+    for (const r of S.riders) {
+      if (r.state === 'hub') { r.bat = Math.min(100, r.bat + dt * 1.6); continue; }
+      if (r.state === 'off') continue;
+      r.d += r.v * dt; const was = r.bat; r.bat = Math.max(3, r.bat - r.v * dt * .045);
+      if (was >= 20 && r.bat < 20) notify('bateri', `Bateri ${r.name} tinggal ${Math.round(r.bat)}%`, 'rider:' + r.id);
+      if (r.d >= r.path.len) {
+        if (r.state === 'deliver') deliver(S.orders.find(o => o.id === r.order));
+        else {
+          const h = hubOf(r.hub), o = r.state === 'pickup' && S.orders.find(x => x.id === r.order);
+          Object.assign(r, { state: 'hub', order: null, path: null, d: 0, x: h.x, z: h.z });
+          if (o) start(o, r); else if (r.ending) setShift(r, false);
+        }
+      }
+      if (r.path) { const p = City.at(r.path, r.d); r.x = p.x; r.z = p.z; }
+    }
+  }
+
+  // Lepas tengah malam: hari ini jadi semalam.
+  function rollover() {
+    S.t -= 1440;
+    const shift = o => ['t0', 'acceptAt', 'readyAt', 'pickedAt', 'doneAt'].forEach(k => { if (o[k]) o[k] -= 1440; });
+    S.orders.forEach(shift); S.done.forEach(shift);
+    S.feed.forEach(f => f.t -= 1440); S.notifs.forEach(f => f.t -= 1440);
+    const last = S.history[S.history.length - 1], date = new Date(last.date), hubs = {};
+    date.setDate(date.getDate() + 1);
+    for (const h of S.hubs) {
+      const d = S.today[h.id];
+      hubs[h.id] = { n: d.n, rev: d.rev, mins: d.done ? d.sum / d.done : 13.6 };
+      S.yday[h.id] = d; S.today[h.id] = emptyDay();
+    }
+    S.history.push({ date, hubs }); S.history.shift();
+    S.riders.forEach(r => { r.drops = 0; r.earned = 0; });
+  }
+
+  function step(dt) { while (dt > 0) { const k = Math.min(dt, .1); tick(k); dt -= k; } }
+
+  // ---- bacaan untuk halaman; hub = 'all' atau id hab ----
+  const ids = hub => hub === 'all' ? CONFIG.hab.map(h => h.id) : [hub];
+  function today(hub) {
+    const o = emptyDay(), y = emptyDay(), h = Math.floor(S.t / 60) % 24, f = S.t / 60 - h;
+    for (const id of ids(hub)) {
+      const a = S.today[id], b = S.yday[id];
+      for (const k of ['rev', 'n', 'done', 'sum']) o[k] += a[k];
+      for (const k of ['byHour', 'revHour', 'bins']) a[k].forEach((v, i) => o[k][i] += v);
+      for (const k of ['byHour', 'revHour']) b[k].forEach((v, i) => y[k][i] += v);
+    }
+    y.rev = y.revHour.reduce((s, v, i) => s + (i < h ? v : i === h ? v * f : 0), 0);
+    const ontime = o.bins.reduce((s, v, i) => s + (i < S.promise ? v : 0), 0);
+    return { ...o, hour: h, avg: o.done ? o.sum / o.done : 0, ontime: o.done ? ontime / o.done * 100 : 100, basket: o.n ? o.rev / o.n : 0, yday: y, delta: y.rev ? (o.rev / y.rev - 1) * 100 : 0 };
+  }
+
+  function range(hub, days, back = 0) {
+    const end = S.history.length - back, rows = S.history.slice(Math.max(0, end - days), end), bins = Array(BINS).fill(0);
+    const out = { days: [], n: 0, rev: 0, bins, hubs: {} };
+    ids(hub).forEach(id => out.hubs[id] = { n: 0, ok: 0 });
+    let mins = 0;
+    for (const row of rows) {
+      let n = 0, rev = 0;
+      for (const id of ids(hub)) {
+        const d = row.hubs[id], w = dist(d.mins);
+        n += d.n; rev += d.rev; mins += d.mins * d.n; out.hubs[id].n += d.n;
+        w.forEach((p, i) => { bins[i] += p * d.n; if (i < S.promise) out.hubs[id].ok += p * d.n; });
+      }
+      out.days.push({ date: row.date, n, rev }); out.n += n; out.rev += rev;
+    }
+    out.mins = out.n ? mins / out.n : 0;
+    out.ontime = out.n ? Object.values(out.hubs).reduce((s, h) => s + h.ok, 0) / out.n * 100 : 0;
+    return out;
+  }
+
+  const inHub = (list, hub) => hub === 'all' ? list : list.filter(x => x.hub === hub);
+  const eta = o => {
+    if (o.state === 'way') { const r = S.riders.find(x => x.id === o.rider); return Math.max(0, (r.path.len - r.d) / r.v); }
+    const wait = o.rider ? (r => (r.path.len - r.d) / r.v)(S.riders.find(x => x.id === o.rider)) : 0;
+    return Math.max(wait, (o.readyAt || S.t + 3) - S.t, 0) + o.path.len / SPEED;
+  };
+  const isLate = o => (o.state === 'done' ? o.mins : S.t - o.t0) > S.promise;
+  const order = id => S.orders.find(o => o.id === id) || S.done.find(o => o.id === id);
+  const rider = id => S.riders.find(r => r.id === id);
+
+  seedWorld();
+  step(32); // panaskan enjin supaya sudah ada pesanan dan rider di jalan
+  S.notifs.forEach((n, i) => n.read = i > 2);
+
+  return { S, HOURLY, DAYF, step, addOrder, accept, assign, candidates, deliver, setShift, notify, feed, today, range, inHub, eta, isLate, order, rider, hub: hubOf, nearestHub, first };
+})();
+</script>
+<script>
+/* js/map3d.js */
+// Peta bandar 3D (Three.js). Satu kanvas dikongsi: dipindah ke halaman yang memerlukannya.
+const MapView = (() => {
+  const T3 = THREE, TELEFON = matchMedia('(pointer: coarse)').matches, DPR = Math.min(window.devicePixelRatio || 1, TELEFON ? 1.25 : 1.75);
+  const THEMES = {
+    dark: { bg: '#101114', road: '#15161b', pad: '#1b1d24', lane: '#2a2d36', build: '#323546', park: '#14301c', tree: '#245730', river: '#07090d', wave: '#1a2430', hemi: 1.5, sun: 2.1, glow: .8, dots: { deliver: '#c8f549', pickup: '#a78bfa', return: '#ff8a3d', hub: '#9a9da6' } },
+    light: { bg: '#f7f8f4', road: '#dfe2d8', pad: '#eceee6', lane: '#cdd1c5', build: '#fbfcf8', park: '#cfe5bf', tree: '#8dbb74', river: '#c4dae6', wave: '#dcebf3', hemi: 2.0, sun: 1.7, glow: .35, fade: .45, dots: { deliver: '#7d9f14', pickup: '#7f45d8', return: '#d2560f', hub: '#7b8074' } },
+  };
+  const VIEW = { panel: { az: -.26, pol: .98, dist: 250, tx: 0, tz: 14 }, full: { az: -.34, pol: .9, dist: 262, tx: 0, tz: 8 } };
+  let R, scene, cam, canvas, labels, host, mode = 'panel', theme = THEMES.dark, flat = false;
+  let mats, bmesh, routes, dots, glows, idles, pulse = [], hemi, sun, waves, ring;
+  let cur = { ...VIEW.panel }, goal = { ...VIEW.panel }, follow = null, onPick = () => {}, visible = true, failed = false;
+  const tags = [];
+
+  // rawak tetap supaya bandar sama setiap kali dibuka
+  let sd = 7; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  const M = new T3.Matrix4(), Q = new T3.Quaternion(), P = new T3.Vector3(), V = new T3.Vector3(), C = new T3.Color(), Y = new T3.Vector3(0, 1, 0), PAD = new T3.Color();
+
+  function boxes(list, mat, geo) {
+    const m = new T3.InstancedMesh(geo || box(), mat, list.length);
+    list.forEach((b, i) => { M.compose(P.set(b.x, b.y || 0, b.z), Q.identity(), V.set(b.w, b.h, b.d)); m.setMatrixAt(i, M); if (b.s) m.setColorAt(i, C.setScalar(b.s)); });
+    m.frustumCulled = false; scene.add(m); return m;
+  }
+  // kotak bertapak di y=0, bahagian bawah lebih gelap supaya nampak bayang di jalan
+  function box(shade) {
+    const g = new T3.BoxGeometry(1, 1, 1); g.translate(0, .5, 0);
+    if (shade) {
+      const n = g.attributes.position.count, col = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) col.fill(g.attributes.position.getY(i) > .5 ? 1 : .42, i * 3, i * 3 + 3);
+      g.setAttribute('color', new T3.BufferAttribute(col, 3));
+    }
+    return g;
+  }
+
+  function buildCity() {
+    const U = City.U, pads = [], builds = [], parks = [], trees = [], F = 4;
+    const parkAt = new Set(['2,2', '9,1', '10,5', '15,5', '21,5', '7,14', '12,9', '13,9', '14,12', '3,9', '21,14', '18,10']);
+    for (let c = -F; c < City.COLS - 1 + F; c++) for (let r = -F; r < City.ROWS - 1 + F; r++) {
+      if (r === City.NORTH - 1) continue; // sungai
+      const x = City.X(c) + U / 2, z = City.Z(r) + U / 2, inside = c >= 0 && c < City.COLS - 1 && r >= 0 && r < City.ROWS - 1;
+      const style = inside ? City.areaAt(c, r).gaya : 'pinggir', w = U - 2.4;
+      if (inside && parkAt.has(c + ',' + r)) {
+        parks.push({ x, z, w, h: .35, d: w });
+        for (let k = 0; k < 9; k++) { const s = .8 + rnd() * .9; trees.push({ x: x + (rnd() - .5) * w * .8, z: z + (rnd() - .5) * w * .8, y: s * .9, w: s, h: s * 1.2, d: s }); }
+        continue;
+      }
+      pads.push({ x, z, w, h: .3, d: w });
+      const [nx, nz, lo, hi] = { rumah: [3, 3, 1.1, 2.4], kedai: [2, 2, 2.2, 5], menara: [2, 2, 9, 31], pangsa: [2, 2, 3, 9], kilang: [1, 2, 3, 6.5], pinggir: [2, 2, 1, 3] }[style];
+      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+        if (rnd() < .07) continue;
+        const cw = w / nx, cd = w / nz, bw = cw * (.72 + rnd() * .18), bd = cd * (.72 + rnd() * .18), bx = x - w / 2 + cw * (i + .5), bz = z - w / 2 + cd * (j + .5), h = lo + rnd() ** 1.7 * (hi - lo), s = .82 + rnd() * .3;
+        if (h < 6) { builds.push({ x: bx, z: bz, w: bw, h, d: bd, s }); continue; }
+        // bangunan tinggi: susunan aras, makin ke atas makin kecil
+        let y = 0, k = 1; const seg = 3.1;
+        while (y < h) { const sh = Math.min(seg, h - y); builds.push({ x: bx, z: bz, y, w: bw * k, h: Math.max(.6, sh - .35), d: bd * k, s: s * (1 + y * .012) }); y += seg; if (rnd() < .4) k *= .88; }
+      }
+    }
+    boxes(pads, mats.pad); boxes(parks, mats.park); boxes(trees, mats.tree, new T3.IcosahedronGeometry(1, 0));
+    bmesh = boxes(builds, mats.build, box(true));
+    // jambatan
+    boxes(CONFIG.jambatan.flatMap(c => [{ x: City.X(c), z: 0, y: .1, w: 3.4, h: .5, d: City.RIVER - 1 }, { x: City.X(c) - 1.7, z: 0, y: .6, w: .25, h: .6, d: City.RIVER - 1 }, { x: City.X(c) + 1.7, z: 0, y: .6, w: .25, h: .6, d: City.RIVER - 1 }]), mats.lane);
+  }
+
+  // Peta sebenar (OpenStreetMap): jalan sebagai jalur, bangunan dinaikkan dari tapaknya, air sebagai poligon.
+  function buildReal(geo) {
+    const jalur = [];
+    for (const w of geo.roads) for (let i = 0; i + 3 < w.length; i += 2) jalur.push(w.slice(i, i + 4));
+    const jalan = new T3.InstancedMesh(box(), mats.lane, jalur.length);
+    jalur.forEach(([x1, z1, x2, z2], i) => { const l = Math.hypot(x2 - x1, z2 - z1); Q.setFromAxisAngle(Y, -Math.atan2(z2 - z1, x2 - x1)); M.compose(P.set((x1 + x2) / 2, 0, (z1 + z2) / 2), Q, V.set(l + 1, .2, 1.6)); jalan.setMatrixAt(i, M); });
+    jalan.frustumCulled = false; scene.add(jalan);
+
+    const pos = [], col = [], air = [];
+    const titik = p => { const v = []; for (let i = 0; i < p.length; i += 2) v.push(new T3.Vector2(p[i], p[i + 1])); if (!T3.ShapeUtils.isClockWise(v)) v.reverse(); return v; };
+    const tri = (out, a, b, c) => out.push(...a, ...b, ...c);
+    for (const { p, h } of geo.buildings) {
+      const v = titik(p), s = .82 + rnd() * .3, atas = [s, s, s], bawah = [s * .42, s * .42, s * .42];
+      for (const [a, b, c] of T3.ShapeUtils.triangulateShape(v, [])) { tri(pos, [v[a].x, h, v[a].y], [v[b].x, h, v[b].y], [v[c].x, h, v[c].y]); tri(col, atas, atas, atas); }
+      for (let i = 0; i < v.length; i++) {
+        const a = v[i], b = v[(i + 1) % v.length];
+        tri(pos, [a.x, 0, a.y], [b.x, h, b.y], [b.x, 0, b.y]); tri(col, bawah, atas, bawah);
+        tri(pos, [a.x, 0, a.y], [a.x, h, a.y], [b.x, h, b.y]); tri(col, bawah, atas, atas);
+      }
+    }
+    for (const p of geo.water) { const v = titik(p); for (const [a, b, c] of T3.ShapeUtils.triangulateShape(v, [])) tri(air, [v[a].x, .12, v[a].y], [v[b].x, .12, v[b].y], [v[c].x, .12, v[c].y]); }
+    const mesh = (p, mat, c) => { const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(p, 3)); if (c) g.setAttribute('color', new T3.Float32BufferAttribute(c, 3)); g.computeVertexNormals(); const m = new T3.Mesh(g, mat); m.frustumCulled = false; scene.add(m); return m; };
+    mats.build.side = mats.river.side = T3.DoubleSide;
+    bmesh = mesh(pos, mats.build, col); mesh(air, mats.river);
+  }
+
+  function dotTexture(kind) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 64;
+    if (kind === 'glow') { const a = g.createRadialGradient(32, 32, 2, 32, 32, 32); a.addColorStop(0, 'rgba(255,255,255,.75)'); a.addColorStop(.35, 'rgba(255,255,255,.22)'); a.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = a; g.fillRect(0, 0, 64, 64); }
+    else { g.fillStyle = 'rgba(8,9,11,1)'; g.beginPath(); g.arc(32, 32, 30, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(32, 32, 21, 0, 7); g.fill(); }
+    return new T3.CanvasTexture(c);
+  }
+  function points(max, size, tex, blend) {
+    const g = new T3.BufferGeometry();
+    g.setAttribute('position', new T3.BufferAttribute(new Float32Array(max * 3), 3).setUsage(T3.DynamicDrawUsage));
+    g.setAttribute('color', new T3.BufferAttribute(new Float32Array(max * 3), 3).setUsage(T3.DynamicDrawUsage));
+    const m = new T3.Points(g, new T3.PointsMaterial({ size, map: tex, vertexColors: true, transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false, blending: blend, fog: false }));
+    m.frustumCulled = false; m.renderOrder = blend === T3.AdditiveBlending ? 8 : 9; scene.add(m); return m;
+  }
+
+  function init() {
+    if (R || failed) return;
+    canvas = document.createElement('canvas'); canvas.className = 'map-canvas'; canvas.tabIndex = 0;
+    canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `Peta 3D ${CONFIG.bandar} dengan kedudukan rider secara langsung`);
+    labels = document.createElement('div'); labels.className = 'map-labels'; labels.setAttribute('aria-hidden', 'true');
+    try { R = new T3.WebGLRenderer({ canvas, antialias: !TELEFON, powerPreference: 'high-performance' }); } catch (e) { failed = true; return; }
+    R.setPixelRatio(DPR);
+    scene = new T3.Scene(); scene.fog = new T3.Fog('#000', 100, 500);
+    cam = new T3.PerspectiveCamera(34, 1, 5, 1500);
+    hemi = new T3.HemisphereLight('#dfe6ff', '#30333d', 1); sun = new T3.DirectionalLight('#ffffff', 1); sun.position.set(-90, 150, 60); scene.add(hemi, sun);
+    mats = {
+      pad: new T3.MeshLambertMaterial(), park: new T3.MeshLambertMaterial(), tree: new T3.MeshLambertMaterial(), lane: new T3.MeshLambertMaterial(),
+      build: new T3.MeshLambertMaterial({ vertexColors: true }), road: new T3.MeshBasicMaterial(), river: new T3.MeshBasicMaterial(),
+    };
+    const ground = (w, d, z, mat, y) => { const m = new T3.Mesh(new T3.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); scene.add(m); return m; };
+    ground(1400, 1400, 0, mats.road, 0);
+    const geo = CONFIG.geo;
+    if (!geo) ground(1400, City.RIVER - 2.4, 0, mats.river, .06);
+    waves = boxes(Array.from({ length: geo ? 0 : 46 }, () => ({ x: (rnd() - .5) * 420, z: (rnd() - .5) * 13, y: .1, w: 5 + rnd() * 13, h: .02, d: .16 })), new T3.MeshBasicMaterial({ transparent: true, opacity: .7 }));
+    if (geo) buildReal(geo); else buildCity();
+    routes = new T3.InstancedMesh(box(), new T3.MeshBasicMaterial({ transparent: true, opacity: .8, depthTest: false }), 260);
+    routes.setColorAt(0, C.set('#fff')); routes.frustumCulled = false; routes.renderOrder = 5; scene.add(routes);
+    glows = points(60, 40, dotTexture('glow'), T3.AdditiveBlending); idles = points(60, 8, dotTexture('dot'), T3.NormalBlending); dots = points(60, 15, dotTexture('dot'), T3.NormalBlending);
+    const rg = new T3.RingGeometry(.9, 1, 48); rg.rotateX(-Math.PI / 2);
+    for (const h of Sim.S.hubs) for (const k of [0, 1]) { const m = new T3.Mesh(rg, new T3.MeshBasicMaterial({ transparent: true, depthTest: false })); m.position.set(h.x, .5, h.z); m.userData.k = k; m.renderOrder = 6; scene.add(m); pulse.push(m); }
+    ring = new T3.Mesh(rg, new T3.MeshBasicMaterial({ transparent: true, depthTest: false })); ring.renderOrder = 7; ring.visible = false; scene.add(ring);
+
+    const tag = (cls, text, x, z, y = 1) => { const e = document.createElement('span'); e.className = 'tag ' + cls; e.textContent = text; labels.append(e); const t = { e, x, y, z }; tags.push(t); return t; };
+    if (geo) {
+      for (const a of CONFIG.kawasan) tag('area', a.nama, a.c[0], a.r[0], 4);
+      const c = document.createElement('span'); c.className = 'osm'; c.textContent = '© penyumbang OpenStreetMap'; labels.append(c);
+    } else {
+      for (const a of CONFIG.kawasan) tag('area', a.nama, (City.X(a.c[0]) + City.X(a.c[1])) / 2, City.Z(a.r[0]) + (City.Z(a.r[1]) - City.Z(a.r[0])) * .82, 4);
+      tag('river', CONFIG.sungai, City.X(1.4), 0);
+    }
+    for (const h of Sim.S.hubs) tag('hub', '', h.x, h.z, 9).hub = h.id;
+    tags.sel = tag('sel', '', 0, 0, 5);
+    bindInput(); setTheme(document.documentElement.dataset.theme || 'dark');
+    new IntersectionObserver(e => visible = e[e.length - 1].isIntersecting).observe(canvas);
+    canvas.addEventListener('webglcontextlost', e => e.preventDefault());
+  }
+
+  function setTheme(name) {
+    theme = THEMES[name] || THEMES.dark; if (!R) return;
+    scene.background = new T3.Color(theme.bg); scene.fog.color.set(theme.bg);
+    for (const k of ['pad', 'park', 'tree', 'lane', 'build', 'road', 'river']) mats[k].color.set(theme[k]);
+    waves.material.color.set(theme.wave); hemi.intensity = theme.hemi; sun.intensity = theme.sun;
+    glows.material.opacity = theme.glow; glows.material.blending = name === 'light' ? T3.NormalBlending : T3.AdditiveBlending; glows.material.needsUpdate = true;
+    pulse.forEach(p => p.material.color.set(theme.dots.deliver)); ring.material.color.set(name === 'light' ? '#14160f' : '#ffffff');
+  }
+
+  // ---- kawalan: seret = pusing, dua jari = zum dan gerak, Shift/klik kanan = gerak ----
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  function bindInput() {
+    const pt = new Map(); let moved = 0, pinch = 0, mid = null;
+    const pan = (dx, dy) => { const k = goal.dist / 620, s = Math.sin(goal.az), c = Math.cos(goal.az); goal.tx = clamp(goal.tx - (dx * c + dy * s) * k, -125, 125); goal.tz = clamp(goal.tz - (-dx * s + dy * c) * k, -95, 95); follow = null; };
+    canvas.addEventListener('pointerdown', e => { pt.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pt.size === 1) moved = 0; pinch = 0; mid = null; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => {
+      const p = pt.get(e.pointerId);
+      if (!p) { if (e.pointerType === 'mouse') canvas.style.cursor = hit(e) ? 'pointer' : 'grab'; return; }
+      const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+      if (pt.size === 2) {
+        const [a, b] = [...pt.values()], d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        if (pinch) { zoom(pinch / d); pan(m.x - mid.x, m.y - mid.y); } pinch = d; mid = m;
+      } else if (e.shiftKey || e.buttons === 2 || (flat && e.pointerType === 'mouse')) pan(dx, dy);
+      else { goal.az -= dx * .005; if (!flat) goal.pol = clamp(goal.pol - dy * .004, .2, 1.32); }
+    });
+    const up = e => { if (pt.delete(e.pointerId) && e.type === 'pointerup' && moved < 6) { const id = hit(e); onPick(id); } pinch = 0; mid = null; };
+    canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    // di papan pemuka, tatal biasa menatal halaman; Ctrl/⌘ + tatal mengezum
+    canvas.addEventListener('wheel', e => { if (mode === 'full' || e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(e.deltaY * (e.ctrlKey ? .008 : .0012))); } }, { passive: false });
+    canvas.addEventListener('keydown', e => {
+      const k = { ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40] }[e.key];
+      if (k) { e.preventDefault(); pan(-k[0], -k[1]); } else if (e.key === '+' || e.key === '=') zoom(.8); else if (e.key === '-') zoom(1.25);
+    });
+  }
+  function hit(e) {
+    const b = canvas.getBoundingClientRect(); let best = null, d = e.pointerType === 'touch' ? 30 : 18;
+    for (const r of Sim.S.riders) if (r.state !== 'off') { const p = project(r.x, 1.2, r.z), k = Math.hypot(p.x - (e.clientX - b.left), p.y - (e.clientY - b.top)); if (p.ok && k < d) { d = k; best = r.id; } }
+    return best;
+  }
+  function project(x, y, z) { P.set(x, y, z).project(cam); return { x: (P.x + 1) / 2 * host.clientWidth, y: (1 - P.y) / 2 * host.clientHeight, ok: P.z < 1 }; }
+
+  function zoom(f) { goal.dist = clamp(goal.dist * f, 45, 420); }
+  function toggleFlat() { flat = !flat; goal.pol = flat ? .02 : VIEW[mode].pol; if (flat) goal.az = 0; return flat; }
+  function reset() { follow = null; flat = false; goal = { ...VIEW[mode] }; if (host && host.clientWidth < 520) goal.dist *= mode === 'full' ? 1.2 : .95; }
+  function track(id) { follow = id; if (id) goal.dist = Math.min(goal.dist, 105); }
+
+  function mount(el, m, pick) {
+    init(); host = el; onPick = pick || (() => {});
+    if (failed) { el.innerHTML = '<p class="map-fail">Peta 3D perlukan WebGL, tetapi pelayar ini tidak menyokongnya. Halaman lain masih berfungsi seperti biasa.</p>'; return; }
+    el.append(canvas, labels); canvas.style.touchAction = m === 'full' ? 'none' : 'pan-y';
+    if (m !== mode) { mode = m; } reset(); cur = { ...goal, dist: goal.dist * 1.25, az: goal.az - .25 }; visible = true;
+  }
+  function unmount() { if (host) { canvas?.remove(); labels?.remove(); } host = null; }
+
+  function setDot(i, r, col, layers) {
+    for (const p of layers) { const a = p.geometry.attributes; a.position.setXYZ(i, r.x, 1.2, r.z); a.color.setXYZ(i, col.r, col.g, col.b); }
+  }
+  let fit = '', time = 0;
+  const cols = {};
+  let simpanan = 0;
+  function frame(dt, opt = {}) {
+    if (!host || !R || (!visible && !opt.force)) return;
+    // telefon: lukis 30 bingkai sesaat sahaja, jimat bateri dan tidak tersekat
+    if (TELEFON && !opt.force && (simpanan += dt) < 1 / 31) return;
+    if (TELEFON && !opt.force) { dt = simpanan; simpanan = 0; }
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    if (fit !== mode + w + 'x' + h) {
+      fit = mode + w + 'x' + h; R.setSize(w, h, false); cam.aspect = w / h;
+      // Peta Langsung: tengah pandangan dialih supaya tidak terlindung senarai rider
+      if (mode === 'full') cam.setViewOffset(w, h, w > 760 ? -155 : 0, w > 760 ? 0 : h * .16, w, h); else cam.clearViewOffset();
+      cam.updateProjectionMatrix();
+    }
+    time += dt;
+    const fr = follow && Sim.rider(follow); if (fr) { goal.tx = fr.x; goal.tz = fr.z; }
+    const k = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1 - Math.exp(-dt * 5);
+    for (const q in cur) cur[q] += (goal[q] - cur[q]) * k;
+    const sp = Math.sin(cur.pol), y = Math.cos(cur.pol) * cur.dist;
+    cam.position.set(cur.tx + Math.sin(cur.az) * sp * cur.dist, Math.max(4, y), cur.tz + Math.cos(cur.az) * sp * cur.dist); cam.lookAt(cur.tx, 0, cur.tz);
+    scene.fog.near = cur.dist * 1.02; scene.fog.far = cur.dist * 2.25;
+    bmesh.scale.y += ((flat ? .15 : 1) - bmesh.scale.y) * k;
+    waves.position.x = (time * 1.6) % 24;
+
+    const hub = opt.hub || 'all', sel = opt.sel; let i = 0, m = 0, n = 0;
+    for (const s in theme.dots) (cols[s] ||= new T3.Color()).set(theme.dots[s]);
+    const idle = {};
+    for (const r of Sim.S.riders) {
+      if (r.state === 'off') continue;
+      const on = (hub === 'all' || r.hub === hub) && (!opt.state || opt.state === r.state) || r.id === sel, col = C.copy(cols[r.state]); if (!on) col.lerp(PAD.set(theme.pad), .8);
+      let pos = r;
+      if (r.state === 'hub') { const q = idle[r.hub] = (idle[r.hub] || 0) + 1, a = q * 2.4; pos = { x: r.x + Math.cos(a) * 3.1, z: r.z + Math.sin(a) * 3.1 }; setDot(m++, pos, col, [idles]); }
+      else setDot(i++, pos, col, [dots, glows]);
+      if (!r.path || !on) continue;
+      // baki laluan sahaja
+      const { p, s } = r.path; let from = City.at(r.path, r.d);
+      for (let j = 1; j < p.length && n < 260; j++) if (s[j] > r.d) {
+        const a = from, b = p[j], t = r.id === sel ? 1.5 : .75; from = b;
+        Q.setFromAxisAngle(Y, -Math.atan2(b.z - a.z, b.x - a.x));
+        M.compose(P.set((a.x + b.x) / 2, .5, (a.z + b.z) / 2), Q, V.set(Math.hypot(b.x - a.x, b.z - a.z) + t, .05, t));
+        routes.setMatrixAt(n, M); routes.setColorAt(n++, C.copy(cols[r.state]).lerp(scene.background, r.id === sel ? 0 : (r.state === 'return' ? .62 : .42) * (theme.fade || 1)));
+      }
+    }
+    for (const p of [dots, glows, idles]) { p.geometry.setDrawRange(0, p === idles ? m : i); p.geometry.attributes.position.needsUpdate = p.geometry.attributes.color.needsUpdate = true; }
+    routes.count = n; routes.instanceMatrix.needsUpdate = routes.instanceColor.needsUpdate = true;
+    pulse.forEach(m => { const f = m.userData.k ? (time * .45) % 1 : 0, s = m.userData.k ? 4 + f * 9 : 4.4; m.scale.set(s, 1, s); m.material.opacity = m.userData.k ? (1 - f) * .5 : .75; });
+    const sr = sel && Sim.rider(sel); ring.visible = !!sr && sr.state !== 'off';
+    if (ring.visible) { const s = 2.6 + Math.sin(time * 4) * .3; ring.position.set(sr.x, .8, sr.z); ring.scale.set(s, 1, s); }
+    R.render(scene, cam);
+
+    for (const t of tags) {
+      if (t.hub) { const free = Sim.S.riders.filter(r => r.hub === t.hub && r.state === 'hub').length, s = `${t.hub} · ${free} bebas`; if (t.e.textContent !== s) t.e.textContent = s; }
+      if (t === tags.sel) { t.e.hidden = !ring.visible; if (!ring.visible) continue; t.x = sr.x; t.z = sr.z; const s = Sim.first(sr.name); if (t.e.textContent !== s) t.e.textContent = s; }
+      const p = project(t.x, t.y, t.z), near = t.hub && p.x > -20 && p.x < host.clientWidth + 20 ? 56 : 0, cut = t.e.classList.contains('area') && (p.x < 46 || p.x > host.clientWidth - 46), far = cam.position.distanceTo(V.set(t.x, 0, t.z)) > scene.fog.far * .8;
+      t.e.style.transform = `translate(-50%,-50%) translate(${(near ? clamp(p.x, near, host.clientWidth - near) : p.x).toFixed(1)}px,${p.y.toFixed(1)}px)`; t.e.style.opacity = !p.ok || far || cut ? 0 : '';
+    }
+  }
+  return { mount, unmount, frame, zoom, toggleFlat, reset, track, setTheme, get flat() { return flat; }, get following() { return follow; } };
+})();
+</script>
+<script>
+/* js/ui.js */
+// Alat bantu paparan: morph DOM, format, komponen kecil dan carta. Semua fungsi pulangkan HTML.
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const num = (n, d = 0) => Number(n).toLocaleString('en-MY', { minimumFractionDigits: d, maximumFractionDigits: d });
+const rm = (n, d = 0) => `${CONFIG.matawang} ${num(n, d)}`;
+const compact = n => n >= 1e4 ? +(n / 1e3).toFixed(1) + 'K' : num(n, n % 1 ? 1 : 0);
+const SENTUH = matchMedia('(pointer: coarse)').matches;
+const jam = t => { t = ((Math.floor(t) % 1440) + 1440) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const HARI = ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'], BULAN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+const tarikh = d => `${d.getDate()} ${BULAN[d.getMonth()]}`;
+const area = id => CONFIG.kawasan.find(a => a.id === id).nama;
+const seg = m => m < 1 ? '<1 min' : Math.round(m) + ' min';
+
+const STATE = { new: ['Baharu', 'c1'], packing: ['Dibungkus', 'c2'], ready: ['Siap', 'c3'], way: ['Dalam perjalanan', 'c4'], done: ['Sampai', 'c0'] };
+const RSTATE = { deliver: ['Menghantar', 'c4'], pickup: ['Ambil pesanan', 'c2'], return: ['Balik ke hab', 'c3'], hub: ['Di hab', 'c0'], off: ['Luar syif', 'cx'] };
+
+// ---- morph: kemas kini DOM sedia ada tanpa membuang fokus, tatal atau animasi CSS ----
+function morph(el, html) { const t = document.createElement('template'); t.innerHTML = html; kids(el, t.content); }
+function kids(a, b) {
+  const keyed = new Map(); for (const n of a.children) if (n.dataset.k) keyed.set(n.dataset.k, n);
+  let cur = a.firstChild;
+  for (const nb of [...b.childNodes]) {
+    const k = nb.dataset?.k, m = k ? keyed.get(k) : cur;
+    if (m && m.nodeName === nb.nodeName && m.dataset?.k === k) { if (m !== cur) a.insertBefore(m, cur); else cur = cur.nextSibling; same(m, nb); }
+    else a.insertBefore(nb, cur);
+  }
+  while (cur) { const n = cur.nextSibling; cur.remove(); cur = n; }
+}
+function same(a, b) {
+  if (a.nodeType !== 1) { if (a.data !== b.data) a.data = b.data; return; }
+  for (const { name, value } of b.attributes) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  for (const { name } of [...a.attributes]) if (!b.hasAttribute(name)) a.removeAttribute(name);
+  if (a.dataset.keep !== undefined) return;
+  if (a.nodeName === 'INPUT') { if (a.type === 'checkbox') a.checked = b.hasAttribute('checked'); else if (a !== document.activeElement) a.value = b.getAttribute('value') || ''; return; }
+  if (a.nodeName === 'SELECT') { if (a !== document.activeElement) { const v = b.value; kids(a, b); a.value = v; } return; }
+  kids(a, b);
+}
+
+// ---- komponen ----
+const hue = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+const initials = n => { const w = n.split(' '); return (w[0][0] + (w[1] ? w[1][0] : '')).toUpperCase(); };
+const avatar = (n, dot) => `<span class="av" style="--h:${hue(n)}" aria-hidden="true">${esc(initials(n))}${dot ? `<i class="dot ${dot}"></i>` : ''}</span>`;
+const chip = ([label, c]) => `<span class="chip"><i class="dot ${c}"></i>${label}</span>`;
+const head = (title, sub = '', right = '') => `<header class="card-h"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${right}</header>`;
+const stat = (icon, label, value, foot, hot) => `<section class="card stat"><span class="sq${hot ? ' hot' : ''}">${ico(icon)}</span><p class="lbl">${label}</p><p class="big">${value}</p><p class="foot">${foot}</p></section>`;
+const delta = (v, goodUp = true, unit = '%') => { const up = v >= 0, good = up === goodUp; return `<span class="delta ${Math.abs(v) < .05 ? '' : good ? 'good' : 'bad'}">${ico(up ? 'up' : 'down')}${num(Math.abs(v), 1)}${unit}</span>`; };
+const toggle = (act, on, label) => `<button class="sw" role="switch" aria-checked="${on}" aria-label="${esc(label)}" data-act="${act}"><i></i></button>`;
+const segmented = (act, items, cur, label) => `<div class="segc" role="group" aria-label="${esc(label)}">${items.map(([v, t]) => `<button data-act="${act}:${v}" aria-pressed="${v === cur}">${t}</button>`).join('')}</div>`;
+const searchBox = (id, value, ph) => `<label class="find">${ico('search')}<input type="search" data-in="${id}" value="${esc(value)}" placeholder="${esc(ph)}" aria-label="${esc(ph)}" autocomplete="off"></label>`;
+const meter = (f, cls = '', label = '') => `<span class="meter ${cls}" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}><i style="width:${(Math.min(1, Math.max(0, f)) * 100).toFixed(1)}%"></i></span>`;
+const empty = (t, s = '') => `<div class="empty"><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div>`;
+
+// angka bergolek; lebar ikut setiap angka dalam fon Onest supaya "1" tidak nampak renggang
+const DW = [.661, .386, .562, .611, .636, .615, .624, .511, .625, .621];
+function roll(text) {
+  return `<span class="roll" role="text" aria-label="${esc(text)}">${[...text].map((c, i, a) => /\d/.test(c) ? `<span class="rd" data-k="${a.length - i}" aria-hidden="true" style="width:${DW[c]}em"><i style="transform:translateY(-${c}0%)">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</i></span>` : `<span data-k="${a.length - i}" aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</span>`;
+}
+
+// ---- carta ----
+const stack = parts => { const tot = parts.reduce((s, p) => s + p.v, 0) || 1; return `<div class="stack" role="img" aria-label="${parts.map(p => `${p.t} ${p.v}`).join(', ')}">${parts.filter(p => p.v).map(p => `<span data-k="${p.c}" class="${p.c}" style="flex-grow:${p.v}" data-tip="${esc(p.t)}: ${p.v} (${Math.round(p.v / tot * 100)}%)">${p.big ? `<b>${p.v}</b>` : ''}</span>`).join('')}</div>`; };
+const legend = items => `<ul class="legend">${items.map(([c, t, v]) => `<li><i class="dot ${c}"></i>${t}${v === undefined ? '' : `<b>${v}</b>`}</li>`).join('')}</ul>`;
+
+function curve(pts) { // Catmull-Rom → Bezier
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) { const p = pts[Math.max(0, i - 1)], a = pts[i], b = pts[i + 1], n = pts[Math.min(pts.length - 1, i + 2)]; d += `C${(a[0] + (b[0] - p[0]) / 6).toFixed(2)},${(a[1] + (b[1] - p[1]) / 6).toFixed(2)} ${(b[0] - (n[0] - a[0]) / 6).toFixed(2)},${(b[1] - (n[1] - a[1]) / 6).toFixed(2)} ${b[0].toFixed(2)},${b[1].toFixed(2)}`; }
+  return d;
+}
+function spark(vals, label) {
+  const mx = Math.max(...vals, 1), pts = vals.map((v, i) => [i / Math.max(1, vals.length - 1) * 100, 38 - v / mx * 34]), d = curve(pts), l = pts[pts.length - 1];
+  return `<div class="spark" role="img" aria-label="${esc(label)}"><svg viewBox="0 0 100 42" preserveAspectRatio="none"><path class="a" d="${d}L100,42L0,42Z"/><path class="l" d="${d}"/></svg><i style="left:${l[0]}%;top:${l[1] / 42 * 100}%"></i></div>`;
+}
+const nice = m => { const p = 10 ** Math.floor(Math.log10(m || 1)), f = m / p; return [1, 2, 3, 4, 5, 6, 8, 10].find(k => f <= k) * p; };
+const yaxis = (mx, fmt = compact) => `<div class="yax" aria-hidden="true">${[1, .5, 0].map(f => `<span style="bottom:${f * 100}%">${fmt(mx * f)}</span>`).join('')}</div>`;
+
+// lajur: bars = [{v, ghost, tip, x, c}]
+function columns(bars, { max, label, cls = '', axis = true, ref, fmt } = {}) {
+  const mx = max || nice(Math.max(...bars.map(b => Math.max(b.v, b.ghost || 0)), 1));
+  return `<figure class="cols ${cls}" role="img" aria-label="${esc(label)}">${axis ? yaxis(mx, fmt) : ''}<div class="plot">${axis ? '<i class="gl" style="bottom:100%"></i><i class="gl" style="bottom:50%"></i>' : ''}
+    ${bars.map(b => `<div class="col" data-tip="${esc(b.tip)}">${b.ghost !== undefined ? `<i class="gh" style="height:${b.ghost / mx * 100}%"></i>` : ''}<i class="br ${b.c || ''}" style="height:${b.v / mx * 100}%"></i></div>`).join('')}
+    ${ref ? `<div class="ref" style="left:${ref.at * 100}%"><span>${ref.t}</span></div>` : ''}</div>
+    ${axis ? `<div class="xax" aria-hidden="true">${bars.map(b => `<span>${b.x ?? ''}</span>`).join('')}</div>` : ''}</figure>`;
+}
+function lines(cur, prev, { label, tips, xs }) {
+  const mx = nice(Math.max(...cur, ...prev)), n = cur.length, y = v => 100 - v / mx * 100, pt = a => a.map((v, i) => [(i + .5) / n * 100, y(v)]), c = pt(cur), d = curve(c);
+  return `<figure class="cols line" role="img" aria-label="${esc(label)}">${yaxis(mx)}<div class="plot"><i class="gl" style="bottom:100%"></i><i class="gl" style="bottom:50%"></i>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="a" d="${d}L${c[n - 1][0]},100L${c[0][0]},100Z"/><path class="p" d="${curve(pt(prev))}"/><path class="l" d="${d}"/></svg>
+    ${cur.map((v, i) => `<div class="hit" data-tip="${esc(tips[i])}"><i style="top:${y(v)}%"></i></div>`).join('')}</div>
+    <div class="xax sparse" aria-hidden="true">${xs.map(([i, t]) => `<span style="left:${(i + .5) / n * 100}%">${t}</span>`).join('')}</div></figure>`;
+}
+const arc = (cx, cy, r, a0, a1) => { const p = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)], [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0.toFixed(2)},${y0.toFixed(2)}A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1.toFixed(2)},${y1.toFixed(2)}`; };
+function donut(parts, center, sub, label) {
+  const tot = parts.reduce((s, p) => s + p.v, 0) || 1; let a = -Math.PI / 2;
+  const live = parts.filter(p => p.v), gap = live.length > 1 ? .07 : 0;
+  return `<div class="donut" role="img" aria-label="${esc(label)}"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="48"/>${live.map(p => { const w = p.v / tot * Math.PI * 2, d = live.length === 1 ? arc(60, 60, 48, a, a + 6.2830) : arc(60, 60, 48, a + gap / 2, a + Math.max(gap, w) - gap / 2); a += w; return `<path data-k="${p.c}" class="${p.c}" d="${d}" data-tip="${esc(p.t)}: ${p.v}"/>`; }).join('')}</svg><p><b>${center}</b><span>${sub}</span></p></div>`;
+}
+const ringPct = (v, label) => { const L = 2 * Math.PI * 48; return `<div class="ring" role="img" aria-label="${esc(label)}"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="48"/><circle class="v" cx="60" cy="60" r="48" stroke-dasharray="${(L * v / 100).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 60 60)"/></svg></div>`; };
+function gauge(v, promise) {
+  const max = Math.max(30, promise * 1.5), N = 45, A0 = Math.PI, ang = m => A0 + Math.min(1, m / max) * Math.PI; let t = '';
+  for (let i = 0; i <= N; i++) { const a = A0 + i / N * Math.PI, c = Math.cos(a), s = Math.sin(a); t += `<line class="${i / N <= v / max ? 'on' : ''}" x1="${(100 + 74 * c).toFixed(1)}" y1="${(100 + 74 * s).toFixed(1)}" x2="${(100 + 88 * c).toFixed(1)}" y2="${(100 + 88 * s).toFixed(1)}"/>`; }
+  const p = ang(promise), c = Math.cos(p), s = Math.sin(p);
+  return `<div class="gauge" role="img" aria-label="Purata ${num(v, 1)} minit berbanding janji ${promise} minit"><svg viewBox="0 0 200 112">${t}<line class="pr" x1="${100 + 68 * c}" y1="${100 + 68 * s}" x2="${100 + 93 * c}" y2="${100 + 93 * s}"/><path class="nd" style="transform:rotate(${(Math.min(1, v / max) * 180 - 90).toFixed(1)}deg)" d="M98.4,68L100,31L101.6,68Z"/></svg><p><b>${num(v, 1)}</b><span>minit</span></p></div>`;
+}
+
+// ---- petua bila tuding / sentuh ----
+const Tip = (() => {
+  const el = document.createElement('div'); el.id = 'tip'; el.hidden = true; el.setAttribute('role', 'tooltip');
+  const show = e => {
+    const t = e.target.closest?.('[data-tip]'); if (!t) { el.hidden = true; return; }
+    el.textContent = t.dataset.tip; el.hidden = false; (t.closest('dialog') || document.body).append(el);
+    const b = t.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, side = t.closest('.rail');
+    const x = side ? b.right + 10 : b.left + b.width / 2 - w / 2, y = side ? b.top + b.height / 2 - h / 2 : b.top - h - 8;
+    el.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px'; el.style.top = (y < 8 ? b.bottom + 8 : y) + 'px';
+  };
+  addEventListener('pointerover', show); addEventListener('focusin', e => e.target.matches?.(':focus-visible') && show(e));
+  addEventListener('scroll', () => el.hidden = true, true); addEventListener('pointerleave', () => el.hidden = true);
+  return { hide: () => el.hidden = true };
+})();
+</script>
+<script>
+/* js/app.js */
+// Rangka aplikasi: tetapan, navigasi, bar atas, dialog, tindakan dan gelung masa.
+const KEY = 'gerak.tetapan';
+const UI = { hub: 'all', speed: 20, theme: 'dark', user: CONFIG.pengguna, auto: true, promise: CONFIG.janjiMinit, alerts: { lewat: true, bateri: true }, q: {}, page: 'pusat', drag: false };
+const PAGES = {}, ACT = {}, INPUT = {};
+let HOME = 'pusat';
+const page = (id, def) => PAGES[id] = def;
+
+function loadSettings() {
+  let s = {}; try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storan disekat: guna lalai */ }
+  if (['dark', 'light'].includes(s.theme)) UI.theme = s.theme;
+  if ([1, 20, 60].includes(s.speed)) UI.speed = s.speed;
+  if (typeof s.user === 'string' && s.user.trim()) UI.user = s.user.slice(0, 30);
+  if (typeof s.auto === 'boolean') UI.auto = s.auto;
+  if (s.promise >= 10 && s.promise <= 45) UI.promise = Math.round(s.promise);
+  if (s.alerts) for (const k in UI.alerts) if (typeof s.alerts[k] === 'boolean') UI.alerts[k] = s.alerts[k];
+}
+function saveSettings() {
+  Sim.S.auto = UI.auto; Sim.S.promise = UI.promise;
+  const { theme, speed, user, auto, promise, alerts } = UI;
+  try { localStorage.setItem(KEY, JSON.stringify({ theme, speed, user, auto, promise, alerts })); } catch (e) { /* tetapan kekal untuk sesi ini sahaja */ }
+}
+function setTheme(t) { UI.theme = t; document.documentElement.dataset.theme = t; $('meta[name=theme-color]').content = t === 'light' ? '#edefe8' : '#08090b'; MapView.setTheme(t); }
+
+// ---- rangka ----
+const alerts = () => Sim.S.notifs.filter(n => UI.alerts[n.kind] !== false);
+const badges = { pesanan: () => Sim.inHub(Sim.S.orders, UI.hub).length, bayaran: () => Sim.S.payouts.filter(p => p.status === 'menunggu').length };
+function renderShell() {
+  const link = id => { const p = PAGES[id], n = badges[id]?.(); return `<a href="#/${id}" data-k="${id}" class="${id === UI.page ? 'on' : ''}" ${id === UI.page ? 'aria-current="page"' : ''} aria-label="${p.title}${n ? `, ${n}` : ''}" data-tip="${p.title}">${ico(id)}<span>${p.short || p.title}</span>${n ? `<b>${n}</b>` : ''}</a>`; };
+  const ids = Object.keys(PAGES), main = ids.filter(i => i !== 'tetapan');
+  morph($('#rail'), `<a class="logo" href="#/pusat" aria-label="${esc(CONFIG.jenama)}, ke Pusat Kawalan">${LOGO}</a><nav aria-label="Menu utama">${main.map(link).join('')}</nav><div class="rail-b"><button data-act="theme" data-tip="${UI.theme === 'dark' ? 'Tema terang' : 'Tema gelap'}" aria-label="Tukar tema">${ico(UI.theme === 'dark' ? 'sun' : 'moon')}</button>${link('tetapan')}</div>`);
+  const tabs = ['tugasan', 'pusat', 'peta', 'pesanan', 'rider'].filter(i => PAGES[i]);
+  morph($('#tabs'), tabs.map(link).join('') + `<button data-act="menu" class="${tabs.includes(UI.page) ? '' : 'on'}">${ico('more')}<span>Lagi</span></button>`);
+  const unread = alerts().filter(n => !n.read).length, s = Math.floor(Sim.S.t * 60) % 60;
+  morph($('#top'), `<a class="logo m" href="#/pusat" aria-label="${esc(CONFIG.jenama)}">${LOGO}</a>
+    <p class="crumb"><span>${esc(CONFIG.bandar)}</span><i>/</i><b>${PAGES[UI.page].title}</b></p>
+    <button class="live" data-act="speed" data-tip="Kelajuan simulasi. Tekan untuk tukar" aria-label="Simulasi langsung ${UI.speed} kali. Tukar kelajuan"><i></i><b>LIVE</b><time>${jam(Sim.S.t)}<em>:${String(s).padStart(2, '0')}</em></time><span>${UI.speed}×</span></button>
+    <span class="grow"></span>
+    <label class="hubsel adm">${ico('hab')}<select data-ch="hub" aria-label="Tapis ikut hab"><option value="all" ${UI.hub === 'all' ? 'selected' : ''}>Semua hab</option>${CONFIG.hab.map(h => `<option value="${h.id}" ${UI.hub === h.id ? 'selected' : ''}>${h.nama}</option>`).join('')}</select>${ico('chev')}</label>
+    <button class="sbtn" data-act="search" aria-label="Cari">${ico('search')}<span>Cari pesanan, rider…</span><kbd>Ctrl K</kbd></button>
+    <span class="auto adm">${ico('bolt')}<span>Auto-hantar</span>${toggle('auto', UI.auto, 'Auto-hantar rider')}</span>
+    <button class="icb" data-act="notif" aria-label="Pemberitahuan, ${unread} belum dibaca">${ico('bell')}${unread ? `<b>${unread}</b>` : ''}</button>
+    <button class="btn hot adm" data-act="new" aria-label="Pesanan baru">${ico('plus')}<span>Pesanan baru</span></button>
+    <a href="#/tetapan" class="me" aria-label="Tetapan akaun ${esc(UI.user)}">${avatar(UI.user)}</a>`);
+}
+// Logo: laluan dari hab ke rumah. Tukar SVG ini untuk guna logo sendiri.
+const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11"/><path d="M28 12.5h-7.5a7.5 7.5 0 0 0 0 15H28V21"/><circle cx="20.8" cy="20" r="2.6"/></svg>';
+
+let lastPage = null;
+function render() {
+  if (UI.drag) return;
+  const p = PAGES[UI.page], el = $('#main');
+  if (lastPage !== UI.page) { if (lastPage) PAGES[lastPage].leave?.(); el.innerHTML = ''; el.className = 'pg-' + UI.page; scrollTo(0, 0); document.title = `${p.title} · ${CONFIG.jenama}`; }
+  morph(el, p.render());
+  if (lastPage !== UI.page) { lastPage = UI.page; p.enter?.(); }
+  renderShell(); Dialog.refresh();
+}
+function route() { const id = location.hash.slice(2).split('/')[0]; UI.page = PAGES[id] ? id : HOME; Dialog.close(); render(); }
+const go = id => { if (UI.page === id) Dialog.close(); else location.hash = '#/' + id; };
+
+// ---- dialog tunggal: laci tepi, borang atau carian ----
+const Dialog = (() => {
+  let fn = null, back = null;
+  const el = () => $('#dlg');
+  function open(f, cls = 'drawer') { if (!el().open) back = document.activeElement; fn = f; el().className = cls; el().innerHTML = ''; morph(el(), f()); if (!el().open) el().showModal(); el().scrollTop = 0; $('[autofocus]', el())?.focus(); }
+  function close() { if (el().open) el().close(); }
+  function refresh() { if (fn && el().open) { const h = fn(); if (h === null) close(); else morph(el(), h); } }
+  function init() { el().addEventListener('close', () => { if (el().open) return; /* sudah dibuka semula sebelum acara ini sampai */ fn = null; Tip.hide(); if (back?.isConnected) back.focus(); }); el().addEventListener('pointerdown', e => { if (e.target === el()) { const b = el().getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) close(); } }); }
+  return { open, close, refresh, init };
+})();
+const dlgHead = (t, s = '') => `<header class="dlg-h"><div><h2>${t}</h2>${s ? `<p>${s}</p>` : ''}</div><button class="icb" data-act="close" aria-label="Tutup">${ico('x')}</button></header>`;
+
+function toast(text, act, label) {
+  const e = document.createElement('div'); e.className = 'toast'; e.innerHTML = `<span>${esc(text)}</span>${act ? `<button data-act="${act}">${label}</button>` : ''}`;
+  $('#toasts').append(e); setTimeout(() => { e.classList.add('bye'); setTimeout(() => e.remove(), 250); }, 4200);
+}
+
+// ---- laci pesanan ----
+function orderDrawer(id) {
+  return () => {
+    const o = Sim.order(id); if (!o) return null;
+    const r = o.rider && Sim.rider(o.rider), h = Sim.hub(o.hub), late = Sim.isLate(o), step = ['new', 'packing', 'ready', 'way', 'done'].indexOf(o.state);
+    const line = (n, t, sub) => `<li class="${step > n || o.state === 'done' ? 'ok' : step === n ? 'now' : ''}"><i>${step > n || o.state === 'done' ? ico('check') : ''}</i><div><b>${t}</b><span>${sub}</span></div></li>`;
+    const free = ['packing', 'ready'].includes(o.state) && !o.rider ? Sim.candidates(o.hub).slice(0, 4) : null;
+    return dlgHead(o.id, `${esc(o.name)} · ${area(o.area)}`) + `<div class="dlg-b">
+      <div class="row wrap">${chip(STATE[o.state])}${late ? `<span class="chip late">${ico('alert')}Lewat</span>` : ''}<span class="mut">Hab ${h.nama}</span></div>
+      <div class="kv3"><div><b>${o.state === 'done' ? seg(o.mins) : seg(Sim.eta(o))}</b><span>${o.state === 'done' ? 'masa hantar' : 'lagi sampai'}</span></div><div><b>${rm(o.total, 2)}</b><span>jumlah</span></div><div><b>${o.items}</b><span>barang</span></div></div>
+      <ol class="steps">${line(0, 'Pesanan diterima', jam(o.t0))}${line(1, 'Dibungkus di hab', step > 1 || o.state === 'done' ? 'Siap ' + jam(o.readyAt) : step === 1 ? 'Sedang dibungkus' : 'Belum mula')}${line(2, 'Rider ambil', o.pickedAt ? `${esc(r.name)}, ${jam(o.pickedAt)}` : r ? `${esc(r.name)} sedang balik ke hab` : step === 2 ? 'Menunggu rider' : 'Belum')}${line(3, 'Sampai ke pelanggan', o.doneAt ? jam(o.doneAt) : o.state === 'way' ? `Anggaran ${jam(Sim.S.t + Sim.eta(o))}` : 'Belum')}</ol>
+      ${free ? `<h3>Hantar rider</h3>${free.length ? `<ul class="list">${free.map(x => `<li>${avatar(x.name, RSTATE[x.state][1])}<div class="grow"><b>${esc(x.name)}</b><span>${x.state === 'hub' ? 'Bebas di hab' : 'Balik dalam ' + seg((x.path.len - x.d) / x.v)} · bateri ${Math.round(x.bat)}%</span></div><button class="btn sm" data-act="assign:${o.id}:${x.id}">Hantar</button></li>`).join('')}</ul>` : empty('Tiada rider bebas di hab ini', 'Rider pertama yang bebas akan muncul di sini.')}` : ''}
+      <h3>Barang</h3><ul class="items">${o.lines.map(l => `<li><span>${l.q}× ${l.nama}</span><b>${rm(l.harga * l.q, 2)}</b></li>`).join('')}</ul></div>
+      <footer class="dlg-f">${o.state === 'new' ? `<button class="btn hot" data-act="accept:${o.id}">Terima pesanan</button>` : ''}${o.state === 'way' ? `<button class="btn" data-act="onmap:${r.id}">${ico('peta')}Lihat di peta</button><button class="btn hot" data-act="deliver:${o.id}">Tanda sudah sampai</button>` : ''}${o.state !== 'new' && o.state !== 'way' && r ? `<button class="btn" data-act="rider:${r.id}">Profil rider</button>` : ''}</footer>`;
+  };
+}
+function riderDrawer(id) {
+  return () => {
+    const r = Sim.rider(id), h = Sim.hub(r.hub), o = r.order && Sim.order(r.order), past = Sim.S.done.filter(x => x.rider === id).slice(0, 5), pay = Sim.S.payouts.find(p => p.rider === id);
+    return dlgHead(esc(r.name), `${r.id} · ${r.kind}`) + `<div class="dlg-b">
+      <div class="row wrap">${chip(RSTATE[r.state])}${r.ending ? '<span class="chip">Tamat syif lepas balik</span>' : ''}<span class="mut">Hab ${h.nama}</span></div>
+      <div class="kv3"><div><b>${r.drops}</b><span>hantaran</span></div><div><b>${rm(r.earned, 2)}</b><span>upah hari ini</span></div><div><b>${num(r.rating, 2)}</b><span>rating</span></div></div>
+      <div class="bat">${ico('battery')}${meter(r.bat / 100, r.bat < 20 ? 'bad' : '', `Bateri ${Math.round(r.bat)}%`)}<span>${Math.round(r.bat)}%</span></div>
+      <p class="mut row">${ico('phone')}${r.phone}</p>
+      ${o ? `<h3>Sedang dibawa</h3><button class="lrow" data-act="order:${o.id}"><div class="grow"><b>${o.id}</b><span>${esc(o.name)} · ${area(o.area)}</span></div><span class="mut">${seg(Sim.eta(o))} lagi</span>${ico('right')}</button>` : ''}
+      <h3>Hantaran terkini</h3>${past.length ? past.map(x => `<button class="lrow" data-k="${x.id}" data-act="order:${x.id}"><div class="grow"><b>${x.id}</b><span>${esc(x.name)} · ${area(x.area)}</span></div><span class="mut">${seg(x.mins)}</span>${ico('right')}</button>`).join('') : empty('Belum ada sejak halaman dibuka')}
+      ${pay ? `<h3>Bayaran minggu lepas</h3><p class="row"><b>${rm(pay.total, 2)}</b><span class="mut">${pay.drops} hantaran · ${pay.status}</span></p>` : ''}</div>
+      <footer class="dlg-f">${r.state !== 'off' && r.state !== 'hub' ? `<button class="btn" data-act="onmap:${r.id}">${ico('peta')}Lihat di peta</button>` : ''}<button class="btn ${r.on ? '' : 'hot'}" data-act="shift:${r.id}">${ico('power')}${r.ending ? 'Batal tamat syif' : r.on ? 'Tamat syif' : 'Mula syif'}</button></footer>`;
+  };
+}
+
+// ---- borang pesanan baru ----
+let F = null;
+function newOrder() {
+  F = { name: '', area: '', q: {}, err: '' };
+  Dialog.open(() => {
+    const lines = CONFIG.produk.map(p => ({ ...p, n: F.q[p.id] || 0 })), total = lines.reduce((s, l) => s + l.n * l.harga, 0), known = Sim.S.customers.find(c => c.name.toLowerCase() === F.name.trim().toLowerCase());
+    const a = CONFIG.kawasan.find(k => k.id === (F.area || known?.area)), hub = a && Sim.nearestHub(known && known.area === a.id ? known.home : { c: (a.c[0] + a.c[1]) / 2, r: Math.round((a.r[0] + a.r[1]) / 2) });
+    return dlgHead('Pesanan baru', 'Hab paling hampir dipilih secara automatik') + `<div class="dlg-b">
+      <label class="fld"><span>Nama pelanggan</span><input data-in="f.name" value="${esc(F.name)}" list="cust" maxlength="40" placeholder="Contoh: Aisyah Ahmad" autocomplete="off" autofocus></label>
+      <datalist id="cust" data-keep>${Sim.S.customers.slice(0, 80).map(c => `<option value="${esc(c.name)}">`).join('')}</datalist>
+      <label class="fld"><span>Kawasan</span><select data-ch="f.area"><option value="">Pilih kawasan</option>${CONFIG.kawasan.map(k => `<option value="${k.id}" ${a?.id === k.id ? 'selected' : ''}>${k.nama}</option>`).join('')}</select></label>
+      <p class="mut row">${ico('hab')}${a ? (hub ? `Dihantar dari hab ${hub.nama}` : 'Semua hab sedang ditutup') : 'Pilih kawasan untuk lihat hab'}</p>
+      <h3>Barang</h3><ul class="picker">${lines.map(l => `<li class="${l.n ? 'on' : ''}"><div class="grow"><b>${l.nama}</b><span>${rm(l.harga, 2)}</span></div><div class="stepper"><button data-act="fq:${l.id}:-1" aria-label="Kurang ${l.nama}" ${l.n ? '' : 'disabled'}>${ico('minus')}</button><output>${l.n}</output><button data-act="fq:${l.id}:1" aria-label="Tambah ${l.nama}">${ico('plus')}</button></div></li>`).join('')}</ul></div>
+      <footer class="dlg-f">${F.err ? `<p class="err" role="alert">${ico('alert')}${esc(F.err)}</p>` : ''}<p class="tot"><span>Jumlah</span><b>${rm(total, 2)}</b></p><button class="btn hot" data-act="fsend">Hantar pesanan</button></footer>`;
+  }, 'drawer form');
+}
+INPUT['f.name'] = v => { F.name = v; F.err = ''; Dialog.refresh(); };
+INPUT['f.area'] = v => { F.area = v; F.err = ''; Dialog.refresh(); };
+ACT.fq = (id, d) => { F.q[id] = Math.min(20, Math.max(0, (F.q[id] || 0) + +d)); F.err = ''; Dialog.refresh(); };
+ACT.fsend = () => {
+  const known = Sim.S.customers.find(c => c.name.toLowerCase() === F.name.trim().toLowerCase());
+  const r = Sim.addOrder({ name: F.name, area: F.area || known?.area, lines: Object.entries(F.q).map(([id, q]) => ({ id, q })) });
+  if (r.error) { F.err = r.error; Dialog.refresh(); return; }
+  Dialog.close(); toast(`${r.order.id} diterima, ${rm(r.order.total, 2)}`, 'order:' + r.order.id, 'Lihat'); render();
+};
+
+// ---- carian (Ctrl/⌘ K) ----
+let sq = '', si = 0;
+function results() {
+  const q = sq.trim().toLowerCase(), hit = s => s.toLowerCase().includes(q), out = [];
+  for (const id in PAGES) if (!q || hit(PAGES[id].title)) out.push([ico(id), PAGES[id].title, 'Halaman', 'go:' + id]);
+  if (q) {
+    const top = (list, f) => list.filter(f).slice(0, 4); // empat setiap jenis supaya rider dan pelanggan tidak tenggelam
+    for (const o of top([...Sim.S.orders, ...Sim.S.done], o => hit(o.id) || hit(o.name))) out.push([ico('pesanan'), o.id, `${esc(o.name)} · ${STATE[o.state][0]}`, 'order:' + o.id]);
+    for (const r of top(Sim.S.riders, r => hit(r.name) || hit(r.id))) out.push([avatar(r.name), esc(r.name), `Rider · ${RSTATE[r.state][0]}`, 'rider:' + r.id]);
+    for (const c of top(Sim.S.customers, c => hit(c.name))) out.push([avatar(c.name), esc(c.name), `Pelanggan · ${area(c.area)}`, 'cust:' + c.id]);
+  }
+  return out;
+}
+ACT.search = () => { sq = ''; si = 0; Dialog.open(() => { const r = results(); si = Math.min(si, Math.max(0, r.length - 1)); return `<label class="cmd">${ico('search')}<input data-in="search" value="${esc(sq)}" placeholder="Nombor pesanan, nama rider atau pelanggan" aria-label="Cari" autocomplete="off" autofocus><button class="icb" data-act="close" aria-label="Tutup">${ico('x')}</button></label><ul class="res">${r.map((x, i) => `<li><button data-act="${x[3]}" class="${i === si ? 'on' : ''}">${x[0]}<b>${x[1]}</b><span>${x[2]}</span></button></li>`).join('') || `<li>${empty('Tiada padanan untuk “' + esc(sq) + '”')}</li>`}</ul>`; }, 'palette'); };
+INPUT.search = v => { sq = v; si = 0; Dialog.refresh(); };
+
+// ---- tindakan umum ----
+Object.assign(ACT, {
+  close: () => Dialog.close(), go: id => go(id), new: newOrder,
+  theme: () => { setTheme(UI.theme === 'dark' ? 'light' : 'dark'); saveSettings(); render(); },
+  speed: () => { UI.speed = { 1: 20, 20: 60, 60: 1 }[UI.speed]; saveSettings(); render(); },
+  auto: () => { UI.auto = !UI.auto; saveSettings(); toast(UI.auto ? 'Auto-hantar dibuka. Rider dipilih secara automatik.' : 'Auto-hantar ditutup. Pilih rider sendiri pada setiap pesanan.'); render(); },
+  order: id => Dialog.open(orderDrawer(id)), rider: id => Dialog.open(riderDrawer(id)),
+  onmap: id => { UI.q.sel = id; Dialog.close(); go('peta'); if (lastPage === 'peta') MapView.track(id); },
+  accept: id => { Sim.accept(Sim.order(id)); render(); },
+  assign: (id, rid) => { const o = Sim.order(id); toast(Sim.assign(o, rid) ? `${Sim.rider(o.rider).name} ambil ${id}` : 'Rider itu baru sahaja diambil. Pilih rider lain.'); render(); },
+  deliver: id => { if (Sim.deliver(Sim.order(id))) toast(`${id} ditanda sampai`); render(); },
+  shift: id => { const r = Sim.rider(id); Sim.setShift(r, !r.on || r.ending); toast(r.ending ? `${r.name} akan tamat syif selepas balik ke hab` : r.on ? `${r.name} dalam syif` : `${r.name} tamat syif`); render(); },
+  notif: () => { Dialog.open(() => { const a = alerts(); return dlgHead('Pemberitahuan') + `<div class="dlg-b">${a.length ? `<ul class="list">${a.map(n => `<li data-k="${n.id}"><button class="lrow" data-act="${n.go}"><span class="sq ${n.kind}">${ico(n.kind === 'lewat' ? 'clock' : 'battery')}</span><div class="grow"><b>${esc(n.text)}</b><span>${jam(n.t)}</span></div>${ico('right')}</button></li>`).join('')}</ul>` : empty('Tiada pemberitahuan', 'Pesanan lewat dan bateri rendah akan muncul di sini.')}</div>`; }); Sim.S.notifs.forEach(n => n.read = true); renderShell(); },
+  menu: () => Dialog.open(() => `<div class="sheet"><nav>${Object.keys(PAGES).filter(i => !['tugasan', 'pusat', 'peta', 'pesanan', 'rider'].includes(i)).map(i => `<button data-act="go:${i}" class="${i === UI.page ? 'on' : ''}">${ico(i)}<span>${PAGES[i].title}</span>${badges[i]?.() ? `<b>${badges[i]()}</b>` : ''}</button>`).join('')}</nav><div class="opt"><label class="fld adm"><span>Hab</span><select data-ch="hub"><option value="all">Semua hab</option>${CONFIG.hab.map(h => `<option value="${h.id}" ${UI.hub === h.id ? 'selected' : ''}>${h.nama}</option>`).join('')}</select></label><p class="set adm"><span>Auto-hantar</span>${toggle('auto', UI.auto, 'Auto-hantar rider')}</p><p class="set"><span>Tema terang</span>${toggle('theme', UI.theme === 'light', 'Tema terang')}</p></div></div>`, 'bottom'),
+  zin: () => MapView.zoom(.75), zout: () => MapView.zoom(1.33), flat: () => { MapView.toggleFlat(); render(); }, recentre: () => { UI.q.sel = null; MapView.reset(); render(); },
+});
+INPUT.hub = v => { UI.hub = v; render(); };
+
+const run = s => { const [k, ...a] = s.split(':'); ACT[k]?.(...a); };
+function bind() {
+  document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) { Tip.hide(); run(b.dataset.act); } });
+  document.addEventListener('input', e => { const k = e.target.dataset.in; if (k) INPUT[k](e.target.value); });
+  document.addEventListener('change', e => { const k = e.target.dataset.ch; if (k) INPUT[k](e.target.value); });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ACT.search(); }
+    if ($('#dlg').open && $('#dlg').className === 'palette') {
+      const r = results(); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); si = (si + (e.key === 'ArrowDown' ? 1 : -1) + r.length) % (r.length || 1); Dialog.refresh(); }
+      if (e.key === 'Enter' && r[si]) { e.preventDefault(); run(r[si][3]); }
+    }
+  });
+  addEventListener('hashchange', route); Dialog.init();
+}
+
+// ---- gelung: simulasi dan peta setiap bingkai, halaman dua kali sesaat ----
+let prev = 0, acc = 0;
+function loop(now) {
+  const dt = Math.min(.25, (now - prev) / 1000); prev = now;
+  Sim.step(dt * UI.speed / 60); MapView.frame(dt, { hub: UI.hub, sel: UI.q.sel, state: UI.page === 'peta' ? UI.q.mapState : null });
+  if ((acc += dt) > .5) { acc = 0; render(); }
+  requestAnimationFrame(loop);
+}
+function boot() { loadSettings(); saveSettings(); setTheme(UI.theme); bind(); route(); requestAnimationFrame(t => { prev = t; loop(t); }); }
+</script>
+<script>
+/* js/pages/pusat.js */
+const FEED = { pesan: 'cart', ambil: 'route', sampai: 'check', lewat: 'alert', stok: 'box' };
+const flight = hub => { const o = Sim.inHub(Sim.S.orders, hub), n = s => o.filter(x => x.state === s).length; return [{ t: 'Baharu', c: 'c1', v: n('new') }, { t: 'Dibungkus', c: 'c2', v: n('packing') }, { t: 'Siap', c: 'c3', v: n('ready') }, { t: 'Dalam perjalanan', c: 'c4', v: n('way') }]; };
+const mapTools = () => `<div class="mtools"><button data-act="zin" aria-label="Zum masuk">${ico('plus')}</button><button data-act="zout" aria-label="Zum keluar">${ico('minus')}</button><button data-act="flat" class="${MapView.flat ? '' : 'on'}" aria-pressed="${!MapView.flat}" aria-label="Paparan 3D">3D</button><button data-act="recentre" aria-label="Set semula pandangan">${ico('locate')}</button></div>`;
+
+page('pusat', {
+  title: 'Pusat Kawalan', short: 'Utama',
+  enter() { MapView.mount($('#dashmap'), 'panel', id => id && ACT.rider(id)); },
+  leave() { MapView.unmount(); },
+  render() {
+    const S = Sim.S, d = Sim.today(UI.hub), R = Sim.inHub(S.riders, UI.hub), rn = s => R.filter(r => r.state === s).length, fl = flight(UI.hub), act = fl.reduce((s, p) => s + p.v, 0);
+    const wait = Sim.inHub(S.orders, UI.hub).filter(o => o.state === 'ready' && !o.rider).length, late = Sim.inHub(S.orders, UI.hub).filter(Sim.isLate).length, road = R.filter(r => ['deliver', 'pickup', 'return'].includes(r.state)).length;
+    const h = d.hour, greet = h < 5 || h >= 19 ? 'Selamat malam' : h < 12 ? 'Selamat pagi' : h < 14 ? 'Selamat tengah hari' : 'Selamat petang';
+    const f = S.t / 60 - h, proj = d.revHour.slice(0, h + 1).map((v, i) => i === h ? (f > .25 ? v / f : d.revHour[h - 1] || v) : v);
+    const feed = UI.hub === 'all' ? S.feed : S.feed.filter(x => x.order && Sim.order(x.order)?.hub === UI.hub);
+    const bins = d.bins.slice(4, 32), late2 = i => i + 4 >= S.promise;
+    return `<header class="pg-h"><div><h1>${greet}, ${esc(UI.user)}</h1><p><b>${road}</b> rider di jalan · <b>${act}</b> pesanan aktif · ${late ? `<b class="t-bad">${late} lewat</b>` : 'tiada yang lewat'}</p></div>
+      <div class="pills"><span class="chip"><i class="dot c4"></i>${rn('deliver')} sedang menghantar</span><span class="chip"><i class="dot c0"></i>${rn('hub')} bebas di hab</span><button class="chip ${wait ? 'warn' : ''}" data-act="go:pesanan">${ico('pesanan')}${wait} menunggu rider</button></div></header>
+    <div class="dash">
+      <div class="dl">
+        <section class="card lime">
+          <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M160 40h-54a48 48 0 0 0 0 96h54V94"/><circle cx="110" cy="88" r="13"/></svg>
+          <div class="row sp"><span class="row">${ico('money')}Jualan hari ini</span>${delta(d.delta)}</div>
+          <p class="hero">${roll(rm(d.rev))}</p><p class="cmp">${rm(d.yday.rev)} waktu sama semalam</p>
+          ${spark(proj, `Jualan mengikut jam, terkini kadar ${rm(proj[proj.length - 1])} sejam`)}
+          <div class="tri"><div><b>${num(d.n)}</b><span>Pesanan</span></div><div><b>${rm(d.basket, 2)}</b><span>Purata troli</span></div><div><b>${num(d.done)}</b><span>Dihantar</span></div></div>
+        </section>
+        <div class="two">
+          <section class="card mini"><p class="lbl">${ico('clock')}Purata hantar</p><p class="big">${num(d.avg, 1)}<small>min</small></p>
+            ${columns(bins.map((v, i) => ({ v, c: late2(i) ? 'c3' : '', tip: `${i + 4}–${i + 5} min: ${v} pesanan` })), { max: Math.max(...bins, 1), axis: false, cls: 'thin', label: `Taburan masa hantar, purata ${num(d.avg, 1)} minit` })}
+            <p class="foot">Janji ${S.promise} min</p></section>
+          <section class="card mini"><p class="lbl">${ico('target')}Tepat masa</p>${ringPct(d.ontime, `${num(d.ontime, 1)} peratus tepat masa`)}<p class="big">${num(d.ontime, 1)}<small>%</small></p><p class="foot">${late ? late + ' sedang lewat' : 'Semua aktif ikut masa'}</p></section>
+        </div>
+      </div>
+      <section class="card mapc">${head(`${esc(CONFIG.bandar)}, langsung`, `Seret untuk pusing · ${SENTUH ? 'dua jari' : 'Ctrl + tatal'} untuk zum`, `<a class="btn sm" href="#/peta">Buka peta${ico('out')}</a>`)}
+        <div class="map" id="dashmap" data-keep></div>
+        ${legend([['c4', 'Menghantar', rn('deliver')], ['c2', 'Ambil', rn('pickup')], ['c3', 'Balik', rn('return')], ['c0', 'Di hab', rn('hub')]])}${mapTools()}</section>
+      <section class="card disp">${head('Penghantaran', 'Barisan dan aktiviti terkini', '<a class="btn sm" href="#/pesanan">Papan</a>')}
+        ${stack(fl.map(p => ({ ...p, big: 1 })))}${legend(fl.map(p => [p.c, p.t, p.v]))}
+        <ul class="feed">${feed.slice(0, 14).map(x => `<li data-k="${x.id}"><span class="sq ${x.kind}">${ico(FEED[x.kind])}</span>${x.order ? `<button data-act="order:${x.order}">${esc(x.text)}</button>` : `<span>${esc(x.text)}</span>`}<time>${jam(x.t)}</time></li>`).join('') || `<li>${empty('Belum ada aktiviti')}</li>`}</ul></section>
+      <div class="low"><section class="card hrs">${head('Pesanan ikut jam', 'Hari ini berbanding semalam', legend([['c4', 'Hari ini'], ['cx', 'Semalam']]))}
+        ${columns(d.byHour.map((v, i) => ({ v, ghost: d.yday.byHour[i], x: i % 3 ? '' : String(i).padStart(2, '0'), tip: `${String(i).padStart(2, '0')}:00\n${i <= h ? `Hari ini ${v}\n` : ''}Semalam ${d.yday.byHour[i]}` })), { label: `Pesanan setiap jam. Jumlah hari ini ${d.n}` })}</section>
+      <section class="card gau">${head('Masa penghantaran', `Purata hari ini, janji ${S.promise} minit`)}${gauge(d.avg, S.promise)}<p class="note">${d.avg <= S.promise ? `${num(S.promise - d.avg, 1)} minit lebih awal daripada janji` : `${num(d.avg - S.promise, 1)} minit melebihi janji`}</p></section>
+      <section class="card don">${head('Pesanan aktif', 'Di mana mereka sekarang')}<div class="row dw">${donut(fl, act, 'aktif', fl.map(p => `${p.t} ${p.v}`).join(', '))}${legend(fl.map(p => [p.c, p.t, p.v]))}</div></section></div>
+    </div>`;
+  },
+});
+</script>
+<script>
+/* js/pages/peta.js */
+ACT.mstate = s => { UI.q.mapState = UI.q.mapState === s ? null : s; render(); };
+ACT.msel = id => { UI.q.sel = UI.q.sel === id ? null : id; MapView.track(UI.q.sel); render(); };
+ACT.mfollow = () => { MapView.track(MapView.following ? null : UI.q.sel); render(); };
+
+page('peta', {
+  title: 'Peta Langsung', short: 'Peta',
+  enter() { MapView.mount($('#bigmap'), 'full', id => { UI.q.sel = id; if (!id) MapView.track(null); render(); }); if (UI.q.sel) MapView.track(UI.q.sel); },
+  leave() { MapView.unmount(); UI.q.sel = null; },
+  render() {
+    const R = Sim.inHub(Sim.S.riders, UI.hub), n = s => R.filter(r => r.state === s).length, st = UI.q.mapState, rank = ['deliver', 'pickup', 'return', 'hub'];
+    const list = R.filter(r => r.state !== 'off' && (!st || r.state === st)).sort((a, b) => rank.indexOf(a.state) - rank.indexOf(b.state) || a.name.localeCompare(b.name));
+    const r = UI.q.sel && Sim.rider(UI.q.sel), o = r?.order && Sim.order(r.order);
+    return `<h1 class="vh">Peta Langsung</h1><div class="map" id="bigmap" data-keep></div>
+      <section class="card float left"><div class="fchips" role="group" aria-label="Tapis rider">${rank.map(s => `<button class="chip" data-act="mstate:${s}" aria-pressed="${st === s}"><i class="dot ${RSTATE[s][1]}"></i>${{ pickup: 'Ambil', return: 'Balik' }[s] || RSTATE[s][0]}<b>${n(s)}</b></button>`).join('')}</div>
+        <ul class="rl">${list.map(x => { const q = x.order && Sim.order(x.order); return `<li data-k="${x.id}"><button class="lrow ${x.id === UI.q.sel ? 'on' : ''}" data-act="msel:${x.id}">${avatar(x.name, RSTATE[x.state][1])}<div class="grow"><b>${esc(x.name)}</b><span>${x.state === 'deliver' ? `${q.id} · ${area(q.area)}` : RSTATE[x.state][0] + ' ' + (x.state === 'pickup' ? q.id : Sim.hub(x.hub).nama)}</span></div>${x.path ? `<span class="mut">${seg((x.path.len - x.d) / x.v)}</span>` : ''}</button></li>`; }).join('') || `<li>${empty('Tiada rider dalam status ini')}</li>`}</ul></section>
+      ${r && r.state !== 'off' ? `<section class="card float sel"><div class="row">${avatar(r.name, RSTATE[r.state][1])}<div class="grow"><b>${esc(r.name)}</b><span class="mut">${RSTATE[r.state][0]} · bateri ${Math.round(r.bat)}%</span></div><button class="icb" data-act="msel:${r.id}" aria-label="Tutup">${ico('x')}</button></div>
+        ${r.path ? `<div class="bat">${meter(r.d / r.path.len, RSTATE[r.state][1])}<span>${seg((r.path.len - r.d) / r.v)}</span></div>` : ''}
+        ${o ? `<p class="mut">${o.id} untuk ${esc(o.name)}, ${area(o.area)}</p>` : ''}
+        <div class="row btns"><button class="btn sm" data-act="mfollow" aria-pressed="${!!MapView.following}">${ico('locate')}${MapView.following ? 'Henti ikut' : 'Ikut'}</button>${o ? `<button class="btn sm" data-act="order:${o.id}">Pesanan</button>` : ''}<button class="btn sm" data-act="rider:${r.id}">Profil</button></div></section>` : ''}
+      ${mapTools()}`;
+  },
+});
+</script>
+<script>
+/* js/pages/pesanan.js */
+const COLS4 = [['new', 'Baharu', 'Menunggu diterima', 'c1'], ['packing', 'Dibungkus', 'Sedang disiapkan di hab', 'c2'], ['way', 'Dalam perjalanan', 'Sudah dengan rider', 'c4'], ['done', 'Sampai', 'Hantaran terkini', 'c0']];
+const colOf = o => o.state === 'ready' ? 'packing' : o.state;
+INPUT.oq = v => { UI.q.oq = v; render(); };
+ACT.oview = v => { UI.q.oview = v; render(); };
+ACT.olate = () => { UI.q.olate = !UI.q.olate; render(); };
+
+function orderCard(o) {
+  const r = o.rider && Sim.rider(o.rider), el = o.state === 'done' ? o.mins : Sim.S.t - o.t0, late = Sim.isLate(o);
+  return `<article class="ocard" data-k="${o.id}" ${o.state !== 'done' ? 'data-drag' : ''} data-id="${o.id}"><button class="cover" data-act="order:${o.id}" aria-label="Buka ${o.id}, ${esc(o.name)}"></button>
+    <div class="row sp"><span class="mono">${o.id}</span>${o.state === 'ready' ? `<span class="chip s">${r ? 'Rider menuju hab' : 'Siap, tunggu rider'}</span>` : ''}<time class="mono">${jam(o.state === 'done' ? o.doneAt : o.t0)}</time></div>
+    <div class="row">${avatar(o.name)}<div class="grow"><b>${esc(o.name)}</b><span>${area(o.area)} · ${o.hub}</span></div></div>
+    <div class="row sp"><span class="mut row">${ico('pesanan')}${o.items} barang</span><b>${rm(o.total, 2)}</b></div>
+    <div class="bat">${meter(el / Sim.S.promise, late ? 'bad' : el / Sim.S.promise > .8 ? 'c3' : '')}<span>${o.state === 'way' ? 'ETA ' + seg(Sim.eta(o)) : seg(el)}</span></div>
+    ${r ? `<div class="row rd-r">${avatar(r.name)}<span class="grow">${esc(r.name)}</span>${late ? '<span class="chip late s">Lewat</span>' : ''}</div>` : ''}</article>`;
+}
+
+page('pesanan', {
+  title: 'Pesanan',
+  enter() {
+    const el = $('#main'); let d = null, telan = false;
+    const lajur = (x, y) => document.elementFromPoint(x, y)?.closest('.bcol');
+    const tanda = c => document.querySelectorAll('.bcol').forEach(x => x.classList.toggle('over', x === c));
+    // Satu cara untuk tetikus dan sentuh: tetikus terus seret; jari tekan lama dahulu supaya tatal masih jalan.
+    const angkat = () => {
+      const c = d.card, b = c.getBoundingClientRect();
+      UI.drag = true; d.ghost = c.cloneNode(true); d.ghost.classList.add('ghost'); d.ghost.style.width = b.width + 'px';
+      d.dx = d.x - b.left; d.dy = d.y - b.top; c.classList.add('drag'); document.body.append(d.ghost); letak(d.x, d.y); navigator.vibrate?.(15);
+    };
+    const letak = (x, y) => { d.ghost.style.transform = `translate(${x - d.dx}px,${y - d.dy}px) rotate(2deg)`; };
+    const gerak = e => {
+      if (!d || e.pointerId !== d.p) return;
+      const jauh = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+      if (!d.ghost) { if (e.pointerType === 'mouse') { if (jauh > 6) angkat(); else return; } else { if (jauh > 10) tamat(); return; } }
+      letak(e.clientX, e.clientY); tanda(lajur(e.clientX, e.clientY));
+      const papan = $('.board'); // telefon: seret ke tepi untuk capai lajur lain
+      if (papan && e.clientX > innerWidth - 36) papan.scrollLeft += 18; else if (papan && e.clientX < 36) papan.scrollLeft -= 18;
+      if (e.clientY > innerHeight - 90) scrollBy(0, 14); else if (e.clientY < 90) scrollBy(0, -14);
+    };
+    const tamat = e => {
+      if (!d) return;
+      const { id, ghost, card, masa } = d; d = null; clearTimeout(masa);
+      if (!ghost) return;
+      ghost.remove(); card.classList.remove('drag'); tanda(null); UI.drag = false; telan = true; setTimeout(() => telan = false, 50);
+      const c = e?.type === 'pointerup' && lajur(e.clientX, e.clientY), o = c && Sim.order(id);
+      if (o) jatuh(o, c.dataset.col);
+      render();
+    };
+    const jatuh = (o, to) => {
+      const from = colOf(o), seq = COLS4.map(x => x[0]); if (from === to) return;
+      if (seq.indexOf(to) !== seq.indexOf(from) + 1) toast('Gerakkan pesanan satu langkah ke hadapan pada satu masa.');
+      else if (to === 'packing') Sim.accept(o);
+      else if (to === 'way') toast(o.rider ? 'Rider sudah dipilih dan sedang balik ke hab.' : Sim.assign(o) ? `${Sim.rider(o.rider).name} ambil ${o.id}` : 'Tiada rider bebas di hab ini sekarang.');
+      else if (Sim.deliver(o)) toast(`${o.id} ditanda sampai`);
+    };
+    const ev = {
+      pointerdown: e => {
+        const card = e.target.closest('.ocard[data-drag]'); if (!card || e.button || d) return;
+        d = { card, id: card.dataset.id, x: e.clientX, y: e.clientY, p: e.pointerId };
+        if (e.pointerType !== 'mouse') d.masa = setTimeout(angkat, 300);
+      },
+      touchmove: e => { if (d?.ghost) e.preventDefault(); },
+      contextmenu: e => { if (e.target.closest('.ocard')) e.preventDefault(); },
+      dragstart: e => e.preventDefault(),
+    };
+    for (const k in ev) el.addEventListener(k, ev[k], { passive: false });
+    const klik = e => { if (telan) { e.stopPropagation(); e.preventDefault(); } };
+    addEventListener('pointermove', gerak); addEventListener('pointerup', tamat); addEventListener('pointercancel', tamat); addEventListener('click', klik, true);
+    this.tutup = () => { tamat(); for (const k in ev) el.removeEventListener(k, ev[k]); removeEventListener('pointermove', gerak); removeEventListener('pointerup', tamat); removeEventListener('pointercancel', tamat); removeEventListener('click', klik, true); };
+  },
+  leave() { this.tutup(); UI.drag = false; },
+  render() {
+    const q = (UI.q.oq || '').trim().toLowerCase(), all = Sim.inHub([...Sim.S.orders].reverse(), UI.hub).concat(Sim.inHub(Sim.S.done, UI.hub));
+    const list = all.filter(o => (!UI.q.olate || Sim.isLate(o)) && (!q || [o.id, o.name, area(o.area)].some(s => s.toLowerCase().includes(q)))), table = UI.q.oview === 'jadual';
+    const wait = all.filter(o => o.state === 'ready' && !o.rider).length;
+    return `<header class="pg-h"><div><h1>Pesanan</h1><p>${SENTUH ? 'Tekan lama lalu seret' : 'Seret'} kad untuk gerakkan pesanan · ${wait ? `<b>${wait}</b> menunggu rider` : 'tiada yang menunggu rider'}</p></div>
+      <div class="tools">${searchBox('oq', UI.q.oq || '', 'Cari pesanan')}<button class="chip b" data-act="olate" aria-pressed="${!!UI.q.olate}">${ico('clock')}Lewat</button>${segmented('oview', [['papan', ico('board') + 'Papan'], ['jadual', ico('table') + 'Jadual']], table ? 'jadual' : 'papan', 'Paparan')}</div></header>
+    ${table ? `<section class="card tbl"><div class="scroll"><table><thead><tr><th>Pesanan</th><th>Pelanggan</th><th class="hm">Hab</th><th>Status</th><th class="hm">Rider</th><th class="r hm">Barang</th><th class="r">Jumlah</th><th class="r">Masa</th></tr></thead><tbody>
+      ${list.slice(0, 60).map(o => `<tr data-k="${o.id}"><td><button class="link mono" data-act="order:${o.id}">${o.id}</button></td><td><b>${esc(o.name)}</b><span>${area(o.area)}</span></td><td class="hm">${Sim.hub(o.hub).nama}</td><td>${chip(STATE[o.state])}${Sim.isLate(o) ? ' <span class="chip late s">Lewat</span>' : ''}</td><td class="hm">${o.rider ? esc(Sim.rider(o.rider).name) : '<span class="mut">Belum ada</span>'}</td><td class="r hm">${o.items}</td><td class="r">${rm(o.total, 2)}</td><td class="r">${o.state === 'done' ? seg(o.mins) : seg(Sim.S.t - o.t0)}</td></tr>`).join('') || `<tr><td colspan="8">${empty('Tiada pesanan sepadan', 'Cuba buang penapis atau carian.')}</td></tr>`}</tbody></table></div></section>`
+    : `<div class="board">${COLS4.map(([id, t, sub, c]) => { let l = list.filter(o => colOf(o) === id); const jam0 = o => o.state === 'ready' && !o.rider ? o.t0 : Infinity;
+      if (id === 'packing') l.sort((a, b) => jam0(a) - jam0(b) || 0); // yang paling lama menunggu rider di atas
+      return `<section class="bcol" data-col="${id}" data-k="${id}" aria-label="${t}, ${l.length}"><header><div><h2><i class="dot ${c}"></i>${t}</h2><p>${sub}</p></div><b>${l.length}</b></header><div class="bl">${(id === 'done' ? l.slice(0, 20) : l).map(orderCard).join('') || empty(UI.q.olate || q ? 'Tiada padanan' : 'Kosong buat masa ini')}</div></section>`; }).join('')}</div>`}`;
+  },
+});
+</script>
+<script>
+/* js/pages/rider.js */
+INPUT.rq = v => { UI.q.rq = v; render(); };
+ACT.rsort = v => { UI.q.rsort = v; render(); };
+ACT.rstate = v => { UI.q.rstate = v; render(); };
+const fleet = hub => ['deliver', 'pickup', 'return', 'hub', 'off'].map(s => ({ t: RSTATE[s][0], c: RSTATE[s][1], v: Sim.S.riders.filter(r => r.hub === hub && r.state === s).length }));
+
+page('rider', {
+  title: 'Rider',
+  render() {
+    const R = Sim.inHub(Sim.S.riders, UI.hub), on = R.filter(r => r.on), n = s => R.filter(r => r.state === s).length, q = (UI.q.rq || '').trim().toLowerCase(), st = UI.q.rstate || 'all', so = UI.q.rsort || 'drops';
+    const low = on.filter(r => r.bat < 20).length, avg = f => on.length ? on.reduce((s, r) => s + f(r), 0) / on.length : 0;
+    const list = R.filter(r => (st === 'all' || r.state === st) && (!q || r.name.toLowerCase().includes(q) || r.id.toLowerCase().includes(q))).sort((a, b) => so === 'nama' ? a.name.localeCompare(b.name) : b[so] - a[so] || a.id.localeCompare(b.id));
+    const job = r => { const o = r.order && Sim.order(r.order); return r.state === 'deliver' ? [ico('pesanan'), `${o.id} · ${area(o.area)} · ${seg(Sim.eta(o))}`] : r.state === 'pickup' ? [ico('route'), `Balik ambil ${o.id}`] : r.state === 'return' ? [ico('route'), `Balik ke ${Sim.hub(r.hub).nama}`] : r.state === 'hub' ? [ico('hab'), 'Bebas untuk pesanan seterusnya'] : [ico('power'), 'Tidak bertugas']; };
+    return `<header class="pg-h"><div><h1>Rider</h1><p><b>${on.length}</b> dalam syif · <b>${n('deliver')}</b> menghantar · <b>${n('hub')}</b> menunggu di hab</p></div>
+      <div class="tools">${searchBox('rq', UI.q.rq || '', 'Cari rider')}${segmented('rsort', [['drops', 'Hantaran'], ['rating', 'Rating'], ['bat', 'Bateri'], ['nama', 'Nama']], so, 'Susun ikut')}</div></header>
+    <div class="stats">${stat('rider', 'Dalam syif', on.length, `daripada ${R.length} rider`, 1)}${stat('check', 'Hantaran setiap rider', num(avg(r => r.drops), 1), 'purata hari ini')}${stat('star', 'Rating armada', num(avg(r => r.rating), 2), 'daripada pelanggan')}${stat('battery', 'Purata bateri', Math.round(avg(r => r.bat)) + '%', low ? `${low} di bawah 20%` : 'tiada di bawah 20%')}</div>
+    <div class="fchips" role="group" aria-label="Tapis status">${[['all', 'Semua', R.length], ...Object.keys(RSTATE).map(s => [s, RSTATE[s][0], n(s)])].map(([v, t, k]) => `<button class="chip b" data-act="rstate:${v}" aria-pressed="${st === v}">${v === 'all' ? '' : `<i class="dot ${RSTATE[v][1]}"></i>`}${t}<b>${k}</b></button>`).join('')}</div>
+    <div class="side"><div class="rgrid">${list.map(r => { const [i, t] = job(r); return `<article class="card rc" data-k="${r.id}"><div class="row">${avatar(r.name, RSTATE[r.state][1])}<div class="grow"><b>${esc(r.name)}</b><span>${Sim.hub(r.hub).nama} · ${r.kind}</span></div></div>
+      <div class="kv3"><div><b>${r.drops}</b><span>hantaran</span></div><div><b>${rm(r.earned)}</b><span>upah</span></div><div><b>${num(r.rating, 2)}</b><span>rating</span></div></div>
+      <div class="bat">${ico('battery')}${meter(r.bat / 100, r.bat < 20 ? 'bad' : '', `Bateri ${Math.round(r.bat)}%`)}<span>${Math.round(r.bat)}%</span></div>
+      <p class="job">${i}<span>${t}</span></p>
+      <div class="row btns"><button class="btn sm" data-act="shift:${r.id}">${r.ending ? 'Batal tamat' : r.on ? 'Tamat syif' : 'Mula syif'}</button><button class="btn sm ghost" data-act="rider:${r.id}" aria-label="Profil ${esc(r.name)}">Profil</button></div></article>`; }).join('') || `<div class="card">${empty('Tiada rider sepadan', 'Cuba status atau nama lain.')}</div>`}</div>
+      <section class="card fl">${head('Armada ikut hab', 'Siapa di mana sekarang')}${CONFIG.hab.filter(h => UI.hub === 'all' || h.id === UI.hub).map(h => { const f = fleet(h.id); return `<div class="frow"><p class="row sp"><b>${h.nama}</b><span class="mut">${f.reduce((s, x) => s + x.v, 0)} rider</span></p>${stack(f)}</div>`; }).join('')}${legend(Object.values(RSTATE).map(([t, c]) => [c, t]))}</section></div>`;
+  },
+});
+</script>
+<script>
+/* js/pages/hab.js */
+const LOW = 15;
+ACT.hopen = id => { const h = Sim.hub(id); h.open = !h.open; toast(h.open ? `Hab ${h.nama} menerima pesanan semula` : `Hab ${h.nama} ditutup. Pesanan baru dihantar ke hab lain.`); render(); };
+ACT.restock = (id, p) => { const h = Sim.hub(id), x = CONFIG.produk.find(k => k.id === p); h.stock[p] += 60; toast(`60 unit ${x.nama} ditambah di ${h.nama}`); render(); };
+
+page('hab', {
+  title: 'Hab',
+  render() {
+    const H = Sim.S.hubs.filter(h => UI.hub === 'all' || h.id === UI.hub), low = H.flatMap(h => CONFIG.produk.filter(p => h.stock[p.id] < LOW).map(p => ({ h, p, n: h.stock[p.id] }))).sort((a, b) => a.n - b.n);
+    const busy = H.map(h => Sim.S.orders.filter(o => o.hub === h.id && ['new', 'packing', 'ready'].includes(o.state)).length);
+    return `<header class="pg-h"><div><h1>Hab</h1><p><b>${H.filter(h => h.open).length}</b> daripada ${H.length} hab dibuka · <b>${busy.reduce((a, b) => a + b, 0)}</b> pesanan sedang disiapkan</p></div></header>
+    <div class="hgrid">${H.map((h, i) => { const d = Sim.today(h.id), r = Sim.S.riders.filter(x => x.hub === h.id), load = busy[i] / h.cap; return `<section class="card hc" data-k="${h.id}">
+      ${head(h.nama, `<span class="mono">${h.id}</span> · ${h.open ? 'Menerima pesanan' : 'Ditutup buat sementara'}`, toggle('hopen:' + h.id, h.open, `Hab ${h.nama} menerima pesanan`))}
+      <div class="kv3"><div><b>${num(d.n)}</b><span>pesanan</span></div><div><b>${num(d.avg, 1)}</b><span>min purata</span></div><div><b>${num(d.ontime, 1)}%</b><span>tepat masa</span></div></div>
+      <p class="row sp mut"><span>Beban pembungkusan</span><span>${busy[i]} / ${h.cap} pesanan</span></p>${meter(load, load > .85 ? 'bad' : load > .6 ? 'c3' : '', `Beban ${Math.round(load * 100)}%`)}
+      <p class="row sp mut"><span>Rider</span><span>${r.filter(x => x.state === 'hub').length} bebas · ${r.filter(x => x.on).length} dalam syif</span></p>${stack(fleet(h.id))}
+      <p class="row sp mut"><span>Jualan hari ini</span><b>${rm(d.rev)}</b></p></section>`; }).join('')}</div>
+    <div class="g2"><section class="card tbl">${head('Stok rendah', `Barang yang tinggal kurang daripada ${LOW} unit`, low.length ? `<span class="chip">${low.length} barang</span>` : '')}
+      ${low.length ? `<ul class="list">${low.slice(0, 10).map(x => `<li data-k="${x.h.id + x.p.id}"><span class="sq">${ico('box')}</span><div class="grow"><b>${x.p.nama}</b><span>${x.h.nama}</span></div><span class="t-warn">${x.n} tinggal</span><button class="btn sm" data-act="restock:${x.h.id}:${x.p.id}" aria-label="Tambah 60 unit ${x.p.nama} di ${x.h.nama}">Tambah 60</button></li>`).join('')}</ul>` : empty('Semua stok mencukupi', 'Barang yang hampir habis akan muncul di sini.')}</section>
+      <section class="card">${head('Pesanan hari ini ikut hab', 'Jumlah sejak tengah malam')}<ul class="hb">${H.map(h => { const v = Sim.today(h.id).n, mx = Math.max(...H.map(k => Sim.today(k.id).n), 1); return `<li><span>${h.nama}</span>${meter(v / mx, 'fat')}<b>${num(v)}</b></li>`; }).join('')}</ul></section></div>`;
+  },
+});
+</script>
+<script>
+/* js/pages/pelanggan.js */
+const SEG = { vip: 'VIP', kerap: 'Kerap', baharu: 'Baharu', biasa: 'Biasa', tidur: 'Tidak aktif' };
+const segOf = c => c.last > 30 ? 'tidur' : c.spend >= 700 ? 'vip' : c.orders >= 12 ? 'kerap' : c.orders <= 2 ? 'baharu' : 'biasa';
+const lastT = d => d === 0 ? 'Hari ini' : d === 1 ? 'Semalam' : `${d} hari lepas`;
+INPUT.cq = v => { UI.q.cq = v; UI.q.cn = 20; render(); };
+ACT.cseg = v => { UI.q.cseg = v; UI.q.cn = 20; render(); };
+ACT.csort = v => { UI.q.csort = v; render(); };
+ACT.cmore = () => { UI.q.cn = (UI.q.cn || 20) + 20; render(); };
+ACT.cust = id => Dialog.open(() => {
+  const c = Sim.S.customers.find(x => x.id === id), o = [...Sim.S.orders, ...Sim.S.done].filter(x => x.cust === id).sort((a, b) => b.t0 - a.t0), h = Sim.nearestHub(c.home);
+  return dlgHead(esc(c.name), `${c.id} · ${area(c.area)}`) + `<div class="dlg-b"><div class="row wrap"><span class="chip">${SEG[segOf(c)]}</span><span class="mut">Hab terdekat: ${h ? h.nama : 'tiada yang dibuka'}</span></div>
+    <div class="kv3"><div><b>${c.orders}</b><span>pesanan</span></div><div><b>${rm(c.spend, 2)}</b><span>jumlah belanja</span></div><div><b>${rm(c.orders ? c.spend / c.orders : 0, 2)}</b><span>purata troli</span></div></div>
+    <p class="mut row">${ico('clock')}Pesanan terakhir: ${lastT(c.last)}</p><h3>Pesanan hari ini</h3>${o.length ? o.map(x => `<button class="lrow" data-k="${x.id}" data-act="order:${x.id}"><div class="grow"><b>${x.id}</b><span>${jam(x.t0)} · ${x.items} barang · ${rm(x.total, 2)}</span></div>${chip(STATE[x.state])}</button>`).join('') : empty('Tiada pesanan sejak halaman dibuka')}</div>`;
+});
+
+page('pelanggan', {
+  title: 'Pelanggan',
+  render() {
+    const A = Sim.S.customers.filter(c => c.orders), q = (UI.q.cq || '').trim().toLowerCase(), sg = UI.q.cseg || 'all', so = UI.q.csort || 'spend', lim = UI.q.cn || 20;
+    const list = A.filter(c => (sg === 'all' || segOf(c) === sg) && (!q || c.name.toLowerCase().includes(q) || area(c.area).toLowerCase().includes(q))).sort((a, b) => so === 'last' ? a.last - b.last : b[so] - a[so]);
+    const tot = A.reduce((s, c) => s + c.spend, 0), n = A.reduce((s, c) => s + c.orders, 0);
+    return `<header class="pg-h"><div><h1>Pelanggan</h1><p><b>${num(A.length)}</b> pelanggan · <b>${A.filter(c => c.last === 0).length}</b> memesan hari ini</p></div>
+      <div class="tools">${searchBox('cq', UI.q.cq || '', 'Nama atau kawasan')}${segmented('csort', [['spend', 'Belanja'], ['orders', 'Pesanan'], ['last', 'Terkini']], so, 'Susun ikut')}</div></header>
+    <div class="stats">${stat('pelanggan', 'Pelanggan', num(A.length), 'pernah memesan', 1)}${stat('refresh', 'Memesan semula', Math.round(A.filter(c => c.orders > 1).length / A.length * 100) + '%', 'lebih daripada sekali')}${stat('money', 'Belanja setiap pelanggan', rm(tot / A.length), 'sepanjang masa')}${stat('cart', 'Purata troli', rm(tot / n, 2), 'setiap pesanan')}</div>
+    <div class="fchips" role="group" aria-label="Tapis kumpulan">${[['all', 'Semua'], ...Object.entries(SEG)].map(([v, t]) => `<button class="chip b" data-act="cseg:${v}" aria-pressed="${sg === v}">${t}<b>${v === 'all' ? A.length : A.filter(c => segOf(c) === v).length}</b></button>`).join('')}</div>
+    <section class="card tbl"><div class="scroll"><table><thead><tr><th>Pelanggan</th><th class="hm">Kawasan</th><th class="hm">Kumpulan</th><th class="r hm">Pesanan</th><th class="r">Belanja</th><th class="r">Terakhir</th></tr></thead><tbody>
+      ${list.slice(0, lim).map(c => `<tr data-k="${c.id}"><td><button class="link row" data-act="cust:${c.id}">${avatar(c.name)}<b>${esc(c.name)}</b></button></td><td class="hm">${area(c.area)}</td><td class="hm"><span class="chip s">${SEG[segOf(c)]}</span></td><td class="r hm">${c.orders}</td><td class="r">${rm(c.spend, 2)}</td><td class="r">${lastT(c.last)}</td></tr>`).join('') || `<tr><td colspan="6">${empty('Tiada pelanggan sepadan', 'Cuba nama atau kumpulan lain.')}</td></tr>`}</tbody></table></div>
+      ${list.length > lim ? `<button class="btn more" data-act="cmore">Tunjuk 20 lagi (${list.length - lim} berbaki)</button>` : ''}</section>`;
+  },
+});
+</script>
+<script>
+/* js/pages/analitik.js */
+ACT.arange = v => { UI.q.arange = +v; render(); };
+page('analitik', {
+  title: 'Analitik',
+  render() {
+    const D = UI.q.arange || 30, a = Sim.range(UI.hub, D), b = Sim.range(UI.hub, D, D), pc = (x, y) => (x / y - 1) * 100;
+    const every = D === 7 ? 1 : D === 30 ? 5 : 15, xs = a.days.map((d, i) => [i, tarikh(d.date)]).filter(([i]) => (a.days.length - 1 - i) % every === 0);
+    const b2 = []; for (let i = 4; i < 32; i += 2) b2.push({ i, v: a.bins[i] + a.bins[i + 1] }); const tot = a.bins.reduce((s, v) => s + v, 0), P = Sim.S.promise;
+    const mx = Math.max(...Sim.HOURLY) * Math.max(...Sim.DAYF), wk = a.n / D / Sim.HOURLY.reduce((s, v) => s + v, 0);
+    return `<header class="pg-h"><div><h1>Analitik</h1><p>${tarikh(a.days[0].date)} hingga ${tarikh(a.days[a.days.length - 1].date)}, berbanding ${D} hari sebelumnya</p></div><div class="tools">${segmented('arange', [[7, '7 hari'], [30, '30 hari'], [90, '90 hari']], D, 'Tempoh')}</div></header>
+    <div class="stats">${stat('pesanan', 'Pesanan', num(a.n), delta(pc(a.n, b.n)), 1)}${stat('money', 'Jualan', rm(a.rev), delta(pc(a.rev, b.rev)))}${stat('clock', 'Purata hantar', num(a.mins, 1) + ' min', delta(a.mins - b.mins, false, ' min'))}${stat('target', 'Tepat masa', num(a.ontime, 1) + '%', delta(a.ontime - b.ontime, true, ' mata'))}</div>
+    <div class="g21"><section class="card">${head('Pesanan setiap hari', 'Tempoh ini berbanding tempoh sebelumnya', legend([['c4', 'Tempoh ini'], ['cl', 'Sebelumnya']]))}
+      ${lines(a.days.map(d => d.n), b.days.map(d => d.n), { label: `Pesanan setiap hari, purata ${num(a.n / D)}`, xs, tips: a.days.map((d, i) => `${HARI[d.date.getDay()]}, ${tarikh(d.date)}\n${num(d.n)} pesanan · ${rm(d.rev)}\nSebelumnya ${num(b.days[i].n)}`) })}</section>
+      <section class="card">${head('Berapa lama penghantaran', 'Bahagian pesanan ikut minit')}
+      ${columns(b2.map(x => ({ v: x.v / tot * 100, c: x.i >= P ? 'c3' : '', x: x.i % 4 ? '' : x.i, tip: `${x.i}–${x.i + 2} min: ${num(x.v / tot * 100, 1)}%` })), { fmt: v => v + '%', label: `Taburan masa hantar, ${num(a.ontime, 1)}% dalam ${P} minit`, ref: P > 4 && P < 32 ? { at: (P - 4) / 28, t: `Janji ${P} min` } : null })}</section></div>
+    <div class="g12"><section class="card">${head('Tepat masa ikut hab', `Sampai dalam ${P} minit`)}<ul class="hb">${Object.entries(a.hubs).map(([id, h]) => { const v = h.ok / h.n * 100; return `<li><span>${Sim.hub(id).nama}</span>${meter(v / 100, 'fat', `${num(v, 1)}%`)}<b>${num(v, 1)}%</b></li>`; }).join('')}</ul></section>
+      <section class="card">${head('Bila orang memesan', 'Purata pesanan setiap jam')}<div class="heat" role="img" aria-label="Paling sibuk ${HARI[Sim.DAYF.indexOf(Math.max(...Sim.DAYF))]} sekitar ${Sim.HOURLY.indexOf(Math.max(...Sim.HOURLY))}:00">${[1, 2, 3, 4, 5, 6, 0].map(d => `<div class="hr"><span>${HARI[d]}</span>${Sim.HOURLY.map((v, h) => { const n = v * Sim.DAYF[d]; return `<i style="--v:${(n / mx).toFixed(2)}" data-tip="${HARI[d]} ${String(h).padStart(2, '0')}:00\n${num(n * wk)} pesanan"></i>`; }).join('')}</div>`).join('')}<div class="hr hx"><span></span>${Sim.HOURLY.map((_, h) => `<b>${h % 3 ? '' : String(h).padStart(2, '0')}</b>`).join('')}</div></div>
+      <p class="hkey"><span>Kurang</span>${[.05, .25, .5, .75, 1].map(v => `<i style="--v:${v}"></i>`).join('')}<span>Lebih</span></p></section></div>`;
+  },
+});
+</script>
+<script>
+/* js/pages/bayaran.js */
+ACT.ptab = v => { UI.q.ptab = v; render(); };
+ACT.payask = id => {
+  const L = Sim.S.payouts.filter(p => p.status === 'menunggu' && (id === 'all' ? UI.hub === 'all' || Sim.rider(p.rider).hub === UI.hub : p.id === id)), sum = L.reduce((s, p) => s + p.total, 0); if (!L.length) return;
+  const ids = L.map(p => p.id);
+  ACT.paygo = () => { Sim.S.payouts.forEach(p => { if (ids.includes(p.id)) p.status = 'dibayar'; }); Dialog.close(); toast(`${ids.length} bayaran diluluskan, ${rm(sum, 2)}`); render(); };
+  Dialog.open(() => dlgHead('Luluskan bayaran?') + `<div class="dlg-b"><p>${L.length === 1 ? `<b>${esc(Sim.rider(L[0].rider).name)}</b> akan dibayar` : `<b>${L.length} rider</b> akan dibayar sejumlah`} <b>${rm(sum, 2)}</b>.</p><p class="mut">Ini data demo. Tiada wang sebenar dipindahkan.</p></div><footer class="dlg-f"><button class="btn" data-act="close">Batal</button><button class="btn hot" data-act="paygo" autofocus>Luluskan ${rm(sum, 2)}</button></footer>`, 'modal');
+};
+page('bayaran', {
+  title: 'Bayaran',
+  render() {
+    const A = Sim.S.payouts.filter(p => UI.hub === 'all' || Sim.rider(p.rider).hub === UI.hub), w = A.filter(p => p.status === 'menunggu'), sum = l => l.reduce((s, p) => s + p.total, 0), tab = UI.q.ptab || 'menunggu', list = A.filter(p => tab === 'semua' || p.status === tab).sort((a, b) => b.total - a.total), wk = Sim.S.payWeeks;
+    return `<header class="pg-h"><div><h1>Bayaran</h1><p>Upah rider ${tarikh(Sim.S.payWeek.from)} hingga ${tarikh(Sim.S.payWeek.to)} · <b>${w.length}</b> menunggu kelulusan</p></div><div class="tools">${w.length ? `<button class="btn hot" data-act="payask:all">Luluskan semua (${w.length})</button>` : ''}</div></header>
+    <div class="stats">${stat('bayaran', 'Menunggu', rm(sum(w)), `${w.length} rider`, 1)}${stat('check', 'Sudah dibayar', rm(sum(A) - sum(w)), `${A.length - w.length} rider`)}${stat('rider', 'Purata setiap rider', rm(sum(A) / A.length, 2), `${num(A.reduce((s, p) => s + p.drops, 0) / A.length)} hantaran seminggu`)}${stat('star', 'Bonus dan tip', rm(A.reduce((s, p) => s + p.bonus + p.tips, 0)), 'termasuk dalam jumlah')}</div>
+    <div class="side"><section class="card tbl"><header class="card-h"><div><h2>Senarai bayaran</h2><p>${rm(CONFIG.upahHantar, 2)} setiap hantaran, campur bonus dan tip</p></div>${segmented('ptab', [['menunggu', 'Menunggu'], ['dibayar', 'Dibayar'], ['semua', 'Semua']], tab, 'Status bayaran')}</header>
+      <div class="scroll"><table><thead><tr><th>Rider</th><th class="r hm">Hantaran</th><th class="r hm">Asas</th><th class="r hm">Bonus</th><th class="r hm">Tip</th><th class="r">Jumlah</th><th class="r">Tindakan</th></tr></thead><tbody>
+      ${list.map(p => { const r = Sim.rider(p.rider); return `<tr data-k="${p.id}"><td><button class="link row" data-act="rider:${r.id}">${avatar(r.name)}<b>${esc(r.name)}</b></button></td><td class="r hm">${p.drops}</td><td class="r hm">${num(p.base, 2)}</td><td class="r hm">${num(p.bonus, 2)}</td><td class="r hm">${num(p.tips, 2)}</td><td class="r"><b>${rm(p.total, 2)}</b></td><td class="r">${p.status === 'dibayar' ? `<span class="chip s ok">${ico('check')}Dibayar</span>` : `<button class="btn sm" data-act="payask:${p.id}" aria-label="Luluskan ${esc(r.name)}">Luluskan</button>`}</td></tr>`; }).join('') || `<tr><td colspan="7">${empty('Tiada bayaran di sini', tab === 'menunggu' ? 'Semua bayaran minggu ini sudah diluluskan.' : '')}</td></tr>`}</tbody></table></div></section>
+      <section class="card fl">${head('8 minggu lepas', 'Jumlah upah semua hab')}${columns(wk.map((x, i) => ({ v: x.total, x: i % 2 ? '' : tarikh(x.date), c: i === 7 ? '' : 'dim', tip: `Minggu ${tarikh(x.date)}\n${rm(x.total)}` })), { label: `Upah mingguan, terkini ${rm(wk[7].total)}`, cls: 'wk' })}</section></div>`;
+  },
+});
+</script>
+<script>
+/* js/pages/tetapan.js */
+INPUT['s.user'] = v => { if (v.trim()) { UI.user = v.trim().slice(0, 30); saveSettings(); renderShell(); } };
+INPUT['s.promise'] = v => { UI.promise = +v; saveSettings(); render(); };
+ACT.sspeed = v => { UI.speed = +v; saveSettings(); render(); };
+ACT.stheme = v => { setTheme(v); saveSettings(); render(); };
+ACT.salert = k => { UI.alerts[k] = !UI.alerts[k]; saveSettings(); render(); };
+ACT.sreset = () => Dialog.open(() => dlgHead('Set semula tetapan?') + `<div class="dlg-b"><p>Nama, tema, janji masa dan pemberitahuan kembali kepada asal. Data demo juga bermula semula.</p></div><footer class="dlg-f"><button class="btn" data-act="close" autofocus>Batal</button><button class="btn danger" data-act="sresetgo">Set semula</button></footer>`, 'modal');
+ACT.sresetgo = () => { try { localStorage.removeItem(KEY); } catch (e) { /* tiada storan */ } location.reload(); };
+const setRow = (t, s, c) => `<div class="srow"><div><b>${t}</b><span>${s}</span></div>${c}</div>`;
+
+page('tetapan', {
+  title: 'Tetapan',
+  render() {
+    const d = Sim.today('all');
+    return `<header class="pg-h"><div><h1>Tetapan</h1><p>Disimpan dalam pelayar ini secara automatik</p></div></header><div class="sets">
+      <section class="card">${head('Akaun')}${setRow('Nama anda', 'Dipaparkan pada ucapan di Pusat Kawalan', `<input class="inp" data-in="s.user" value="${esc(UI.user)}" maxlength="30" aria-label="Nama anda">`)}</section>
+      <section class="card">${head('Operasi')}
+        ${setRow('Janji masa penghantaran', `Dengan ${UI.promise} minit, ${num(d.ontime, 1)}% pesanan hari ini tepat masa`, `<div class="rng"><input type="range" min="10" max="45" step="1" value="${UI.promise}" data-in="s.promise" aria-label="Janji masa penghantaran dalam minit"><b>${UI.promise} min</b></div>`)}
+        ${setRow('Auto-hantar', 'Pilih rider paling hampir sebaik pesanan siap', toggle('auto', UI.auto, 'Auto-hantar rider'))}</section>
+      <section class="card">${head('Paparan')}${setRow('Tema', 'Gelap atau terang', segmented('stheme', [['dark', ico('moon') + 'Gelap'], ['light', ico('sun') + 'Terang']], UI.theme, 'Tema'))}
+        ${setRow('Kelajuan simulasi', 'Berapa kali lebih laju daripada masa sebenar', segmented('sspeed', [[1, '1×'], [20, '20×'], [60, '60×']], UI.speed, 'Kelajuan simulasi'))}</section>
+      <section class="card">${head('Pemberitahuan')}${setRow('Pesanan lewat', 'Apabila pesanan melebihi janji masa', toggle('salert:lewat', UI.alerts.lewat, 'Pemberitahuan pesanan lewat'))}${setRow('Bateri rendah', 'Apabila bateri rider di bawah 20%', toggle('salert:bateri', UI.alerts.bateri, 'Pemberitahuan bateri rendah'))}</section>
+      <section class="card">${head('Data demo')}${setRow('Set semula', 'Buang tetapan dan mulakan semula data demo', '<button class="btn danger" data-act="sreset">Set semula</button>')}</section></div>`;
+  },
+});
+</script>
+<script>boot();</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
+<span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
+<p class="ti-p">Fail: <b>penuh-gerak.html</b> · satu fail (HTML + CSS + JS) · <b>163 KB</b> · <b>4</b> @keyframes · Three.js + fon dari php-kit/gerak/ (tiada CDN) · jenama &amp; data rekaan</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l"><li>Peta bandar 3D langsung (Three.js, satu kanvas dikongsi)</li><li>Angka bergolek</li><li>Morph DOM tanpa hilang fokus</li><li>Denyut hab &amp; cahaya rider</li><li>Tema gelap/terang</li></ul></div>
+<div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l"><li>Enjin simulasi: pesanan, rider, hab, stok, bateri</li><li>9 halaman #hash</li><li>Papan seret &amp; lepas (tetikus + sentuh)</li><li>Carian Ctrl+K</li><li>Carta SVG/CSS sendiri</li><li>Versi PHP+MySQL 3 peranan</li></ul></div>
+<div class="ti-c"><b>📊 Prestasi</b><p class="ti-perf"><i style="background:#dc2626"></i>Berat</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">3D, banyak lapisan &amp; kesan kursor; elak untuk laman korporat biasa.</p>
+<b style="margin-top:14px">🧱 Teknologi</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 Teknik CSS dikesan dalam kod</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">clip-path</span><span class="">mask</span><span class="">scroll-snap</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsif)</span><span class="">&lt;dialog&gt;</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 API / teknik JS dikesan</b><div class="ti-ch"><span class="">IntersectionObserver</span><span class="">requestAnimationFrame</span><span class="">setTimeout</span><span class="">localStorage</span><span class="">Drag &amp; Drop API</span><span class="">dialog.showModal()</span><span class="">matchMedia</span><span class="">pointer/mouse events</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 Kalau nak buat guna Tailwind atau Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Komponen</th><th>Tailwind CSS (kelas)</th><th>Bootstrap 5 (kelas)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>chart</td><td><code>SVG / canvas (tiada kelas khas)</code></td><td><code>SVG / canvas (tiada kelas khas)</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>modal</td><td><code>fixed inset-0 grid place-items-center</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Animasi @keyframes khas tiada dalam Bootstrap — tulis CSS sendiri. Dalam Tailwind, daftar di <code style="color:#a5f3fc">theme.extend.keyframes</code> atau guna <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Salin seksyen untuk guna dalam projek sendiri</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Tekan "Mod salin": setiap seksyen ditanda dan dapat butang <b style="display:inline;color:#e2e8f0">📋 Salin HTML+CSS</b>: HTML seksyen itu bersama CSS yang <i>hanya</i> dipakai olehnya (termasuk @media &amp; @keyframes berkaitan). Butang <b style="display:inline;color:#e2e8f0">⚙️ JS</b> pula menyalin JS yang berkaitan seksyen itu sahaja (dipilih automatik, dengan amaran jika ia perlukan elemen lain).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Hidupkan mod salin</a><a class="o" href="#" data-tcp="css">Salin semua CSS</a><a class="o" href="#" data-tcp="js">Salin semua JS</a></div></div>
+<div class="ti-c" style="border-color:#16a34a"><b>🏗️ Versi PHP + MySQL sebenar</b><p style="font-size:13.5px;color:#cbd5e1">Halaman ini demo (data dalam pelayar). Versi <b>PHP 8.2 + MySQL</b> ada log masuk 3 peranan (admin, staf hab, rider), data kekal, halaman rider dan import peta OpenStreetMap. ZIP yang sama juga mengandungi demo ini.</p><div class="ti-a" style="margin-top:8px"><a href="../php-kit/gerak-php-kit.zip" download>⬇ Muat turun sistem PHP (gerak-php-kit.zip)</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/php-kit/gerak/README.md" target="_blank" rel="noopener">Panduan pasang ↗</a></div></div>
+<div class="ti-a"><a href="../templat.html">← Semua templat</a><a class="o" href="../efek.html">Katalog efek</a><a class="o" href="../pustaka.html">Pustaka animasi</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/penuh-gerak.html" target="_blank" rel="noopener">Lihat kod sumber ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="penuh-gerak">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

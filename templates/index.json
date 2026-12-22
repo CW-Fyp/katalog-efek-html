@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 204,
+ "jumlah": 205,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -991,6 +991,29 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-crmringkas.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-crmringkas.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-crmringkas.jpg"
+  },
+  {
+   "fail": "penuh-gerak",
+   "nama": "Gerak — Pusat Kawalan Penghantaran 3D",
+   "kategori": "Laman Penuh (Hidup)",
+   "gaya": "Gelap + hijau limau, peta bandar 3D",
+   "penerangan": "Papan pemuka operasi penghantaran dengan peta bandar 3D langsung: 44 rider bergerak, papan pesanan seret & lepas, hab dan stok, pelanggan, analitik, bayaran upah. Simulasi hidup, tema gelap/terang. Versi PHP+MySQL (admin, staf hab, rider) boleh dimuat turun.",
+   "ciri": [
+    "Peta 3D langsung",
+    "Papan seret & lepas",
+    "Auto-hantar rider",
+    "Versi PHP + MySQL"
+   ],
+   "warna": [
+    "#c8f549",
+    "#08090b",
+    "#a78bfa",
+    "#ff8a3d"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/penuh-gerak.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/penuh-gerak.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/penuh-gerak.jpg",
+   "kit_php": "php-kit/gerak/"
   },
   {
    "fail": "penuh-sekolah",

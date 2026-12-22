@@ -159,4 +159,5 @@ M2 = {
 'penuh-makmalstok': ('Sederhana', ['Multi-halaman #hash', 'FEFO', 'Kelulusan bahan berbahaya'], ['Kelompok luput', 'Stok rendah', 'Lupus'], ['navbar', 'form', 'table', 'badge']),
 'penuh-armadaku': ('Sederhana', ['Multi-halaman #hash', 'Semak lesen & servis', 'Odometer'], ['10,000 km', 'Kos per km', 'Tugasan'], ['navbar', 'form', 'table', 'chart']),
 'penuh-crmringkas': ('Sederhana', ['Multi-halaman #hash', 'Saluran jualan', 'Susulan lewat'], ['Ramalan wajaran', 'Kadar menang', 'Sebab kalah'], ['navbar', 'table', 'chart', 'form']),
+'penuh-gerak': ('Berat', ['Peta bandar 3D langsung (Three.js, satu kanvas dikongsi)', 'Angka bergolek', 'Morph DOM tanpa hilang fokus', 'Denyut hab & cahaya rider', 'Tema gelap/terang'], ['Enjin simulasi: pesanan, rider, hab, stok, bateri', '9 halaman #hash', 'Papan seret & lepas (tetikus + sentuh)', 'Carian Ctrl+K', 'Carta SVG/CSS sendiri', 'Versi PHP+MySQL 3 peranan'], ['navbar', 'card', 'table', 'chart', 'form', 'modal']),
 }

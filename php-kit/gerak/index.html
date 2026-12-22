@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pusat Kawalan · Gerak</title>
+<meta name="description" content="Papan pemuka operasi penghantaran dengan peta bandar 3D secara langsung.">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Terus ke kandungan</a>
+<aside class="rail" id="rail"></aside>
+<div class="wrap">
+  <header class="top" id="top"></header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<nav class="tabs" id="tabs" aria-label="Menu utama"></nav>
+<dialog id="dlg"></dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript>Halaman ini perlukan JavaScript.</noscript>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/map3d.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<!-- Setiap halaman satu fail. Tambah halaman baru: cipta js/pages/nama.js, kemudian tambah satu baris di sini. -->
+<script src="js/pages/pusat.js"></script>
+<script src="js/pages/peta.js"></script>
+<script src="js/pages/pesanan.js"></script>
+<script src="js/pages/rider.js"></script>
+<script src="js/pages/hab.js"></script>
+<script src="js/pages/pelanggan.js"></script>
+<script src="js/pages/analitik.js"></script>
+<script src="js/pages/bayaran.js"></script>
+<script src="js/pages/tetapan.js"></script>
+<script>boot();</script>
+</body>
+</html>

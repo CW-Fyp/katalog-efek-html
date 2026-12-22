@@ -1,0 +1,5 @@
+Options -Indexes
+# fail nota dan ujian tidak perlu dibuka dari web
+<FilesMatch "\.(md|py)$">
+  Require all denied
+</FilesMatch>
