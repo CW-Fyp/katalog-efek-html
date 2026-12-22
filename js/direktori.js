@@ -1,9 +1,9 @@
 /* Enjin direktori kongsi. Data: window.DIR = {cats:[[kunci,label]], items:[[kat,nama,url,huraian,harga,tag,nota]]}
-   harga: P percuma/sumber terbuka · N percuma tanpa kunci · K percuma, perlu kunci/akaun · F percuma + berbayar · B berbayar · S semak sendiri */
+   harga: P percuma/sumber terbuka · N percuma tanpa kunci · K percuma, perlu kunci/akaun · F sebahagian percuma · B berbayar · S semak sendiri */
 (function () {
   var D = window.DIR, root = document.getElementById('dir');
   if (!D || !root) return;
-  var H = { P: 'Percuma', N: 'Tanpa kunci', K: 'Perlu kunci', F: 'Percuma + Pro', B: 'Berbayar', S: 'Semak harga' };
+  var H = { P: 'Percuma', N: 'Tanpa kunci', K: 'Perlu kunci', F: 'Sebahagian percuma', B: 'Berbayar', S: 'Semak harga' };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var cat = 'semua', q = '', free = false, t;
   var CN = {}; D.cats.forEach(function (c) { CN[c[0]] = c[1]; });

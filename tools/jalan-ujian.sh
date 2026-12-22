@@ -21,7 +21,8 @@ direktori
 rtm
 pustaka2
 lazy
-flow2"; else SUITE="hash
+flow2
+tip_ux"; else SUITE="hash
 all
 nf
 js2
@@ -39,6 +40,7 @@ menu
 direktori
 corak_skrol
 butiran_ui
+tip_ux
 skrin_memuat
 dash_baru
 sistem_php

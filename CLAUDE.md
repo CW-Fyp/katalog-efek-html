@@ -2,7 +2,7 @@
 
 ## Ringkasan
 Laman statik berbilang page (GitHub Pages + PWA) sebagai katalog peribadi untuk bina website:
-- **Efek & Animasi** — 224 efek dalam 20 kategori, demo hidup, tapis ikut beban / GPU / kategori.
+- **Efek & Animasi** — 235 efek dalam 21 kategori, demo hidup, tapis ikut beban / GPU / kategori.
 - **Reka Bentuk** — 20 gaya visual (pratonton hidup), 16 palet warna, 11 pasangan font, 12 corak susun atur, 8 prinsip.
 - **Teknologi** — 62 teknologi (HTML, CSS, Tailwind, Bootstrap, JS, React, PHP, Python, Java…), tapis ikut jenis & cPanel, perbandingan "butang sama 6 cara", 8 stack disyorkan.
 - **Pustaka Animasi** — 602 demo hidup (termasuk 65 motion graphic dalam `js/pustaka-motion.js`) (keyframes, easing, butang, kad, loader, teks, 188 latar & corak dalam 10 kumpulan termasuk 10 aurora, 11 motif Nusantara (dengan nota) & motif Islamik, 44 mikro-interaksi) + Penjana corak (warna/saiz) + 210 baris rujukan (sifat CSS ikut kos, Tailwind, Bootstrap, JS API, GSAP, Motion, AOS). Tapis ikut kos C/P/L/H + carian.
@@ -398,3 +398,16 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Fail yang dipadam dari repo turut dibuang dari laman; fail lain dalam folder laman tidak disentuh. `<base>` 404 ditukar kepada `/`.
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
+
+## v9.44 — 10 Tip UX, menu Tips, susunan menu baharu, 8 penomboran, direktori
+- **`tip-ux.html`** (Belajar) dan **`efek.html`** berkongsi enjin `js/tip-ux.js` + `css/tip-ux.css`. `<div class="tux tux-l" data-tux="pulse" data-kata="sebelum|selepas">` = dua kotak + Cuba/Ulang; `class="demo tux tux-1"` = versi Selepas sahaja. `--k` melambatkan demo (3 di Belajar, 1 di Katalog); tip 7 dan 10 sengaja ikut masa sebenar.
+- Entri Katalog: `#e-pulse`, `#e-expand`, `#e-crossfade`, `#e-stage` (Komponen UI), `#e-band` (Scroll), `#e-mask` (menggantikan "Wipe (inset) reveal" lama), dan kategori baharu `#ux` Prinsip UX (`#e-freq`, `#e-fitts`, `#e-hick`, `#e-doherty`). Kod dalam `<pre class="code">` dijalankan satu per satu oleh ujian.
+- **`tips.html`**: 79 tip, 10 topik. Tambah tip = salin satu `<article class="tp-k">`; kemas kini angka dalam tajuk, meta dan `index.html`. Pautan "Sumber" hanya untuk dakwaan yang disemak (Laws of UX, NN/g, web.dev, W3C).
+- **Menu (`MENU` dalam `js/site.js`)**: Mula · Belajar (9 kumpulan) · Katalog (5) · Templat · Tips. Bentuk kumpulan: `[ikon, nama, penerangan, [[href, ikon, nama, penerangan], …]]`. Setiap halaman SEKALI sahaja (kecuali tip-ux); `tip_ux.py` gagal jika ada halaman yang tiada dalam menu atau berulang. "Utama" kini ialah logo. Komputer: kumpulan di kiri, isi di kanan. Telefon: helaian dengan kumpulan boleh dilipat, satu terbuka pada satu masa.
+- Pepijat lama dibaiki: React, Tailwind dan Framer Motion terselit dalam entri lain, jadi tidak pernah muncul dalam menu.
+- `komponen-salin.html`: kategori Penomboran halaman (8 gaya, 29 komponen). Entri asas lama digantikan.
+- Direktori UI: beUI, Liquid Glass UI, EvilCharts, Arc UI, Kobra ditambah; Transitions.dev, BoardUI, Bencho, HorizonX dikemas kini (laman rasmi disemak 22 Dis 2026). Label `F` kini "Sebahagian percuma" di semua direktori.
+- Pengajaran: (1) `place-items` pada blok biasa kini dipatuhi Chrome (`justify-self` dalam blok) → anak mengecil, set `place-items: normal`; (2) jangan cari `</section>` pertama dalam `efek.html`, sesetengah demo ada `<section>` sendiri.
+
+## Build Wide — reka semula laman utama (sedang berjalan, belum di-push)
+Pusingan 1: 5 gaya, pengguna memilih **B Laluan** (22 Dis 2026). Pusingan 2: 3 variasi B, pengguna memilih **B3 Dam petak** (biru #0a3a9b + kuning #ffc928, warna mungkin ditukar kemudian). Pusingan 3: hero B3, menunggu kelulusan. Pusingan 1–3 contoh sahaja; push hanya selepas pusingan 4 + ujian penuh. Peraturan UX: butang Mula besar dekat ibu jari; 3 pilihan utama, lain di bawah "Lagi" (jangan buang apa-apa); carian/penapis tanpa animasi; respons < 400 ms; ikon salin → ✓ + denyut sekali; kad membesar dari kad yang sama; kad lain malap bila satu dipilih; mask reveal di hero sahaja, sekali; hormati prefers-reduced-motion.
