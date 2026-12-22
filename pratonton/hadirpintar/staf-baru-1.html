@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staf baharu · HadirPintar</title>
+<meta name="theme-color" content="#e11d48"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%E2%8F%B0%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#e11d48;--cg:#be123c}</style></head>
+<body class="app">
+<input type="checkbox" id="menu-t" hidden>
+<header class="bar-mobil"><label for="menu-t" class="hamb" aria-label="Menu">☰</label><b>⏰ HadirPintar</b></header>
+<aside class="sisi"><a class="jenama" href="index.html"><span>⏰</span><div>HadirPintar<small>Kehadiran, cuti &amp; slip gaji</small></div></a>
+<nav><a href="index.html" class=""><span>🏠</span>Hari ini</a><a href="hadir.html" class=""><span>🗓️</span>Rekod kehadiran</a><a href="cuti.html" class=""><span>🏖️</span>Cuti</a><a href="staf.html" class="aktif"><span>👥</span>Staf</a><a href="cuti-umum.html" class=""><span>🎌</span>Cuti umum</a><a href="laporan.html" class=""><span>📊</span>Laporan bulanan</a><p class="kump">Awam</p><a href="kiosk.html" class=""><span>👆</span>Kiosk punch</a><p class="kump">Pentadbiran</p><a href="pengguna.html" class=""><span>👥</span>Pengguna</a><a href="audit.html" class=""><span>📜</span>Log aktiviti</a></nav>
+<div class="pgn"><a href="akaun.html"><b>Danish Hakim</b><small>admin</small></a><form method="post" action="#"><input type="hidden" name="csrf" value=""><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<label for="menu-t" class="tabir"></label>
+<main class="isi">
+<div class="tajuk-h"><h1>Staf baharu</h1></div>
+<form method="post" class="kad borang" style="max-width:600px"><input type="hidden" name="csrf" value=""><input type="hidden" name="id" value="0"><div class="grid2"><label class="med" for="f_nama"><span>Nama <i>*</i></span><input id="f_nama" type="text" name="nama" value="" required></label><label class="med" for="f_jawatan"><span>Jawatan</span><input id="f_jawatan" type="text" name="jawatan" value=""></label><label class="med" for="f_gaji"><span>Gaji asas sebulan (RM)</span><input id="f_gaji" type="number" name="gaji" value="0" min="0" step="0.01"></label><label class="med" for="f_cuti_tahunan"><span>Cuti tahunan (hari)</span><input id="f_cuti_tahunan" type="number" name="cuti_tahunan" value="14" min="0"></label><label class="med" for="f_pin"><span>PIN (4–8 digit)</span><input id="f_pin" type="password" name="pin" value="" maxlength="8"></label><label class="med" for="f_aktif"><span>Aktif</span><select id="f_aktif" name="aktif"><option value="1" selected>Ya</option><option value="0">Tidak</option></select></label></div><button class="btn">Simpan</button> <a class="btn sekunder" href="staf.html">Batal</a></form></main>
+<footer class="kaki">HadirPintar · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="hadirpintar"></script>
+</body></html>

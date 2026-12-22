@@ -1,0 +1,113 @@
+{
+ "crmringkas": {
+  "awam": "",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 16
+ },
+ "galeri-upload": {
+  "awam": "",
+  "log": "",
+  "mula": "index.html",
+  "n": 1
+ },
+ "gerak": {
+  "n": 9
+ },
+ "hadirpintar": {
+  "awam": "awam-kiosk.html",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 31
+ },
+ "homestay": {
+  "awam": "awam-index.html",
+  "log": "awam-login.html",
+  "mula": "admin-index.html",
+  "n": 85
+ },
+ "invoisku": {
+  "awam": "",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 19
+ },
+ "klinikq": {
+  "awam": "awam-ambil.html",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 17
+ },
+ "korporat": {
+  "awam": "",
+  "log": "",
+  "mula": "index.html",
+  "n": 15
+ },
+ "kurierku": {
+  "awam": "awam-jejak.html",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 20
+ },
+ "lengkung": {
+  "awam": "",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 61
+ },
+ "posku": {
+  "awam": "",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 19
+ },
+ "projekflow": {
+  "awam": "",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 19
+ },
+ "restoran": {
+  "awam": "awam-index.html",
+  "log": "",
+  "mula": "admin-index.html",
+  "n": 7
+ },
+ "ruai": {
+  "awam": "",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 61
+ },
+ "rumahsewa": {
+  "awam": "",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 43
+ },
+ "starter": {
+  "awam": "awam-login.html",
+  "log": "awam-login.html",
+  "mula": "rekod.html",
+  "n": 8
+ },
+ "stokku": {
+  "awam": "",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 20
+ },
+ "telegram-borang": {
+  "awam": "",
+  "log": "",
+  "mula": "index.html",
+  "n": 1
+ },
+ "tiketacara": {
+  "awam": "awam-acara.html",
+  "log": "awam-login.html",
+  "mula": "index.html",
+  "n": 26
+ }
+}

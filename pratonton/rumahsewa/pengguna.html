@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pengguna · RumahSewa</title>
+<meta name="theme-color" content="#0f766e"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8F%98%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#0f766e;--cg:#115e59}</style></head>
+<body class="app">
+<input type="checkbox" id="menu-t" hidden>
+<header class="bar-mobil"><label for="menu-t" class="hamb" aria-label="Menu">☰</label><b>🏘️ RumahSewa</b></header>
+<aside class="sisi"><a class="jenama" href="index.html"><span>🏘️</span><div>RumahSewa<small>Rumah, penyewa &amp; tunggakan</small></div></a>
+<nav><a href="index.html" class=""><span>🏠</span>Ringkasan</a><a href="rumah.html" class=""><span>🏘️</span>Rumah</a><a href="penyewa.html" class=""><span>👥</span>Penyewa</a><a href="bayaran.html" class=""><span>💳</span>Bayaran</a><a href="tunggak.html" class=""><span>⏰</span>Tunggakan</a><a href="aduan.html" class=""><span>🔧</span>Aduan</a><a href="laporan.html" class=""><span>📊</span>Laporan</a><p class="kump">Pentadbiran</p><a href="pengguna.html" class="aktif"><span>👥</span>Pengguna</a><a href="audit.html" class=""><span>📜</span>Log aktiviti</a></nav>
+<div class="pgn"><a href="akaun.html"><b>Danish Hakim</b><small>admin</small></a><form method="post" action="#"><input type="hidden" name="csrf" value=""><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<label for="menu-t" class="tabir"></label>
+<main class="isi">
+<div class="tajuk-h"><h1>Pengguna</h1><p>Siapa boleh log masuk. Admin boleh urus pengguna dan padam rekod; staf untuk kerja harian.</p></div>
+<form method="post" class="kad borang"><h3>Tambah pengguna</h3><input type="hidden" name="csrf" value=""><input type="hidden" name="act" value="tambah"><div class="grid2"><label class="med" for="f_nama"><span>Nama <i>*</i></span><input id="f_nama" type="text" name="nama" value="" required></label><label class="med" for="f_email"><span>E-mel <i>*</i></span><input id="f_email" type="email" name="email" value="" required></label><label class="med" for="f_pass"><span>Kata laluan (10+ aksara) <i>*</i></span><input id="f_pass" type="password" name="pass" value="" required></label><label class="med" for="f_role"><span>Peranan</span><select id="f_role" name="role"><option value="staf" selected>Staf</option><option value="admin">Admin</option></select></label></div><button class="btn">Tambah</button></form><div class="kad"><div class="tw"><table class="tb"><thead><tr><th>Nama</th><th>E-mel</th><th>Peranan</th><th>Status</th><th></th></tr></thead><tbody><tr><td data-l="Nama">Danish Hakim</td><td data-l="E-mel">admin@contoh.test</td><td data-l="Peranan"><span class="lencana info">admin</span></td><td data-l="Status"><span class="lencana ok">Aktif</span></td><td class="aks"><small class="senyap">(anda)</small></td></tr></tbody></table></div></div></main>
+<footer class="kaki">RumahSewa · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="rumahsewa"></script>
+</body></html>

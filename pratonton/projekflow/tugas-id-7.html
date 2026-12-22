@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ubah tugas · ProjekFlow</title>
+<meta name="theme-color" content="#4f46e5"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%97%82%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#4f46e5;--cg:#4338ca}</style></head>
+<body class="app">
+<input type="checkbox" id="menu-t" hidden>
+<header class="bar-mobil"><label for="menu-t" class="hamb" aria-label="Menu">☰</label><b>🗂️ ProjekFlow</b></header>
+<aside class="sisi"><a class="jenama" href="index.html"><span>🗂️</span><div>ProjekFlow<small>Papan tugas, kebergantungan &amp; carta Gantt</small></div></a>
+<nav><a href="index.html" class=""><span>🗂️</span>Projek</a><a href="beban.html" class=""><span>⚖️</span>Beban kerja</a><a href="ahli.html" class=""><span>👥</span>Ahli pasukan</a><p class="kump">Pentadbiran</p><a href="pengguna.html" class=""><span>👥</span>Pengguna</a><a href="audit.html" class=""><span>📜</span>Log aktiviti</a></nav>
+<div class="pgn"><a href="akaun.html"><b>Danish Hakim</b><small>admin</small></a><form method="post" action="#"><input type="hidden" name="csrf" value=""><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<label for="menu-t" class="tabir"></label>
+<main class="isi">
+<div class="tajuk-h"><h1>Ubah tugas</h1><p>Pelancaran Laman Web Baharu</p></div>
+<form method="post" class="kad borang" style="max-width:640px"><input type="hidden" name="csrf" value=""><div class="grid2"><label class="med" for="f_tajuk"><span>Tajuk <i>*</i></span><input id="f_tajuk" type="text" name="tajuk" value="Lancar" required></label><label class="med" for="f_tempoh"><span>Tempoh (hari) <i>*</i></span><input id="f_tempoh" type="number" name="tempoh" value="1" required min="1" max="365"></label><label class="med" for="f_ahli_id"><span>Pemilik</span><select id="f_ahli_id" name="ahli_id"><option value="">— belum ditetapkan —</option><option value="1" selected>Aiman</option><option value="2">Balqis</option><option value="3">Chong</option></select></label><label class="med" for="f_keutamaan"><span>Keutamaan</span><select id="f_keutamaan" name="keutamaan"><option value="Rendah">Rendah</option><option value="Sederhana">Sederhana</option><option value="Tinggi" selected>Tinggi</option></select></label></div><fieldset><legend>Bergantung pada (mesti siap dahulu)</legend><label style="display:block"><input type="checkbox" name="dep[]" value="4"> Bangunkan borang tempahan</label><label style="display:block"><input type="checkbox" name="dep[]" value="3"> Bangunkan halaman utama</label><label style="display:block"><input type="checkbox" name="dep[]" value="1"> Kajian keperluan</label><label style="display:block"><input type="checkbox" name="dep[]" value="5"> Penulisan kandungan</label><label style="display:block"><input type="checkbox" name="dep[]" value="2"> Reka bentuk UI</label><label style="display:block"><input type="checkbox" name="dep[]" value="6" checked> Ujian &amp; pembetulan</label></fieldset><div class="baris"><button class="btn">Simpan</button> <a class="btn sekunder" href="projek-id-1.html">Batal</a></div></form><div class="baris"><form method="post" class="inl" data-sahkan="Padam tugas ini?"><input type="hidden" name="csrf" value=""><input type="hidden" name="act" value="padam"><button class="btn bahaya">Padam tugas</button></form></div></main>
+<footer class="kaki">ProjekFlow · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="projekflow"></script>
+</body></html>

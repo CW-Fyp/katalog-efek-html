@@ -1,6 +1,6 @@
 # Sistem PHP penuh (PHP 8.2 + SQLite)
 
-Sepuluh sistem yang boleh terus digunakan, bukan demo. Setiap satu ialah ZIP berdiri sendiri (`dist/<nama>-php.zip`): muat naik ke cPanel, ekstrak, buka `pasang.php`, cipta admin, log masuk.
+Dua belas sistem yang boleh terus digunakan, bukan demo. Setiap satu ialah ZIP berdiri sendiri (`dist/<nama>-php.zip`): muat naik ke cPanel, ekstrak, buka `pasang.php`, cipta admin, log masuk.
 
 | Sistem | Fungsi | Peraturan utama (disemak di pelayan) |
 |---|---|---|
@@ -14,6 +14,8 @@ Sepuluh sistem yang boleh terus digunakan, bukan demo. Setiap satu ialah ZIP ber
 | HadirPintar | Kehadiran PIN, cuti, slip gaji | Kunci PIN; baki cuti & pertindihan; pembetulan wajib sebab |
 | ProjekFlow | Tugas, kebergantungan, Gantt | Tiada kitaran; tak boleh mula sebelum dep siap; laluan kritikal |
 | CRMRingkas | Pelanggan, saluran jualan, susulan | Menang perlu aktiviti & nilai; Kalah perlu sebab; pendua ditolak |
+| Ruai | Studio: projek, temu janji, mesej pasukan, invois | Projek berinvois tak boleh dipadam; nombor invois berjujukan; hanya admin batal bayaran |
+| Lengkung | Perancang harian setiap pengguna | Acara tak bertindih; data setiap pengguna berasingan |
 
 ## Seni bina
 `_core/` dikongsi (auth, CSRF, pengguna, log audit, UI responsif, cetak) + folder setiap sistem (`app.php`, `schema.sql`, `seed.php`, `fungsi.php`, halaman). `python3 tools/php_sistem.py [nama]` menggabung, memeriksa sintaks (`php -l`) dan mencipta ZIP. `python3 tools/tests/php_sistem_test.py [nama]` memasang ke pelayan PHP sementara dan menguji dengan Playwright (rangkak semua halaman pada 1366px & 390px + aliran perniagaan).

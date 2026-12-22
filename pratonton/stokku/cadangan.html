@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadangan beli semula · StokKu</title>
+<meta name="theme-color" content="#d97706"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%93%A6%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#d97706;--cg:#b45309}</style></head>
+<body class="app">
+<input type="checkbox" id="menu-t" hidden>
+<header class="bar-mobil"><label for="menu-t" class="hamb" aria-label="Menu">☰</label><b>📦 StokKu</b></header>
+<aside class="sisi"><a class="jenama" href="index.html"><span>📦</span><div>StokKu<small>Inventori, pembekal &amp; pesanan belian</small></div></a>
+<nav><a href="index.html" class=""><span>🏠</span>Ringkasan</a><a href="barang.html" class=""><span>📦</span>Barang</a><a href="gerakan.html" class=""><span>🔁</span>Stok masuk/keluar</a><a href="cadangan.html" class="aktif"><span>💡</span>Cadangan beli semula</a><a href="po.html" class=""><span>📑</span>Pesanan belian</a><a href="pembekal.html" class=""><span>🚚</span>Pembekal</a><a href="laporan.html" class=""><span>📊</span>Laporan</a><p class="kump">Pentadbiran</p><a href="pengguna.html" class=""><span>👥</span>Pengguna</a><a href="audit.html" class=""><span>📜</span>Log aktiviti</a></nav>
+<div class="pgn"><a href="akaun.html"><b>Danish Hakim</b><small>admin</small></a><form method="post" action="#"><input type="hidden" name="csrf" value=""><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<label for="menu-t" class="tabir"></label>
+<main class="isi">
+<div class="tajuk-h"><h1>Cadangan beli semula</h1><p>Barang di bawah stok minimum (termasuk PO yang belum diterima), dikumpul ikut pembekal.</p></div>
+<div class="kad"><div class="baris" style="justify-content:space-between"><h3 style="margin:0">Kilang Plastik Utara</h3><form method="post" style="margin:0"><input type="hidden" name="csrf" value=""><input type="hidden" name="pembekal_id" value="2"><button class="btn">Cipta draf PO</button></form></div><div class="tw"><table class="tb"><thead><tr><th>Barang</th><th>Stok</th><th>Dalam PO</th><th>Min</th><th>Cadangan beli</th></tr></thead><tbody><tr><td data-l="Barang">Kotak 12x8x4</td><td data-l="Stok">70</td><td data-l="Dalam PO">0</td><td data-l="Min">100</td><td data-l="Cadangan beli"><b>330</b> pcs</td></tr></tbody></table></div></div><div class="kad"><div class="baris" style="justify-content:space-between"><h3 style="margin:0">Borong Maju Sdn Bhd</h3><form method="post" style="margin:0"><input type="hidden" name="csrf" value=""><input type="hidden" name="pembekal_id" value="1"><button class="btn">Cipta draf PO</button></form></div><div class="tw"><table class="tb"><thead><tr><th>Barang</th><th>Stok</th><th>Dalam PO</th><th>Min</th><th>Cadangan beli</th></tr></thead><tbody><tr><td data-l="Barang">Beras 10kg</td><td data-l="Stok">4</td><td data-l="Dalam PO">0</td><td data-l="Min">5</td><td data-l="Cadangan beli"><b>16</b> guni</td></tr></tbody></table></div></div></main>
+<footer class="kaki">StokKu · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="stokku"></script>
+</body></html>

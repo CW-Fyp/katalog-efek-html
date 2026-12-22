@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Admin · Teratak</title>
+  <meta name="theme-color" content="#06231b">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="admin-login">
+  <div class="al-glow"></div>
+  <main class="al-card">
+    <div class="al-brand">
+      <img src="icons/logo.svg" alt="" width="48" height="48">
+      <div><strong>Teratak<em>.my</em></strong><span>Portal Pentadbir</span></div>
+    </div>
+    <h1>Log masuk admin</h1>
+    <p class="al-sub">Kawasan terhad. Hanya untuk tuan rumah dan pentadbir sistem.</p>
+        <form method="post" class="stack"><input type="hidden" name="csrf" value="">      <label>E-mel admin<input type="email" name="email" required autofocus value="" placeholder="admin@homestay.com"></label>
+      <label>Kata laluan
+        <span class="pw"><input type="password" name="password" required placeholder="••••••••"><button type="button" class="pw-toggle" aria-label="Tunjuk kata laluan">👁</button></span>
+      </label>
+      <button class="btn btn-gold btn-block btn-lg" type="submit">🔐 Masuk ke Dashboard</button>
+    </form>
+    <div class="demo-box dark">
+      <strong>Akaun demo admin</strong>
+      <span>admin@homestay.com · admin123</span>
+      <button type="button" class="link-btn" data-fill="admin@homestay.com|admin123">Isi automatik</button>
+    </div>
+    <a class="al-back" href="awam-index.html">← Kembali ke laman utama</a>
+  </main>
+  <script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="homestay"></script>
+</body>
+</html>

@@ -55,6 +55,7 @@ def main():
         for k, v, ln in refs:
             if re.match(r'^(https?:|mailto:|tel:|data:|javascript:|blob:|//|whatsapp:|#$)', v) or '${' in v or '{{' in v: continue
             path, _, an = v.partition('#'); path = path.split('?')[0]
+            if path == '/katalog-efek-html/': continue   # <base> dalam 404.html
             if not path:
                 if an and an not in ids and f in idx: iss.append(f'{f}:{ln}: anchor #{an} tiada dalam halaman ini')
                 continue

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head><meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urus Rekod (CRUD) — Katalog Web</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="w nav-in">
+    <a class="brand" href="index.html">🐘 SistemPHP Starter</a>
+    <nav class="links">
+              <a href="index.html">Dashboard</a>
+        <a href="rekod.html">Urus Rekod (CRUD)</a>
+        <a href="#" data-tiada target="_blank" rel="noopener">API JSON</a>
+        <span class="user-pill">Danish Hakim</span>
+        <a class="btn sm" href="#" data-tiada>Keluar</a>
+          </nav>
+  </div>
+</header>
+<main class="w">
+<h1 style="margin-bottom:14px">Urus Rekod (Contoh CRUD Selamat)</h1>
+
+<section class="card">
+  <h2 style="margin-bottom:10px">Sunting Rekod #2</h2>
+  <form method="post" class="fg">
+    <input type="hidden" name="csrf" value="">
+    <input type="hidden" name="aksi" value="kemaskini">
+    <input type="hidden" name="id" value="2">
+    <label>Tajuk<input name="tajuk" required value="Borang tempahan" placeholder="cth: Bina borang sebut harga cPanel"></label>
+    <label>Kategori
+      <select name="kategori">
+                  <option value="Umum" >Umum</option>
+                  <option value="Laman Web" >Laman Web</option>
+                  <option value="PHP &amp; MySQL" >PHP &amp; MySQL</option>
+                  <option value="Sokongan" >Sokongan</option>
+              </select>
+    </label>
+    <label>Status
+      <select name="status">
+                  <option value="Baru" >Baru</option>
+                  <option value="Dalam Proses" selected>Dalam Proses</option>
+                  <option value="Selesai" >Selesai</option>
+              </select>
+    </label>
+    <label>Nota<textarea name="nota" rows="2" placeholder="Catatan ringkas...">Tunggu nombor telefon</textarea></label>
+    <div style="display:flex;gap:8px">
+      <button type="submit" class="btn p">Simpan Perubahan</button>
+      <a class="btn" href="rekod.html">Batal</a>    </div>
+  </form>
+</section>
+
+<section class="card">
+  <form method="get" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+    <input type="search" name="q" value="" placeholder="Cari tajuk atau kategori..." style="flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px">
+    <button type="submit" class="btn">Cari</button>
+      </form>
+  <div class="tw">
+    <table>
+      <thead><tr><th>ID</th><th>Tajuk</th><th>Kategori</th><th>Status</th><th>Tindakan</th></tr></thead>
+      <tbody>
+                  <tr>
+            <td>#3</td>
+            <td><strong>Gambar produk</strong><div style="font-size:12.5px;color:var(--mut)">20 keping</div></td>
+            <td>Kandungan</td>
+            <td>Baru</td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap">
+              <a class="btn sm" href="rekod-edit-3.html">Sunting</a>
+              <form method="post" onsubmit="return confirm('Padam rekod ini?')">
+                <input type="hidden" name="csrf" value="">
+                <input type="hidden" name="aksi" value="padam">
+                <input type="hidden" name="id" value="3">
+                <button type="submit" class="btn bad sm">Padam</button>
+              </form>
+            </td>
+          </tr>
+                  <tr>
+            <td>#2</td>
+            <td><strong>Borang tempahan</strong><div style="font-size:12.5px;color:var(--mut)">Tunggu nombor telefon</div></td>
+            <td>Pembangunan</td>
+            <td>Dalam Proses</td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap">
+              <a class="btn sm" href="rekod-edit-2.html">Sunting</a>
+              <form method="post" onsubmit="return confirm('Padam rekod ini?')">
+                <input type="hidden" name="csrf" value="">
+                <input type="hidden" name="aksi" value="padam">
+                <input type="hidden" name="id" value="2">
+                <button type="submit" class="btn bad sm">Padam</button>
+              </form>
+            </td>
+          </tr>
+                  <tr>
+            <td>#1</td>
+            <td><strong>Laman utama kedai</strong><div style="font-size:12.5px;color:var(--mut)">Sudah diluluskan</div></td>
+            <td>Reka bentuk</td>
+            <td>Selesai</td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap">
+              <a class="btn sm" href="rekod-edit-1.html">Sunting</a>
+              <form method="post" onsubmit="return confirm('Padam rekod ini?')">
+                <input type="hidden" name="csrf" value="">
+                <input type="hidden" name="aksi" value="padam">
+                <input type="hidden" name="id" value="1">
+                <button type="submit" class="btn bad sm">Padam</button>
+              </form>
+            </td>
+          </tr>
+                      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="w">Starter Kit PHP 8.2 + MySQL (PDO · CSRF · Session · REST API) · Sesuai untuk Laragon, XAMPP &amp; cPanel</div>
+</footer>
+<script src="../pratonton.js" data-k="starter"></script>
+</body>
+</html>

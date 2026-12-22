@@ -1,0 +1,12 @@
+<?php require __DIR__ . '/inc/boot.php'; require __DIR__ . '/fungsi.php';
+$uid = (int)$ME['id'];
+$orang = rows('SELECT u.id,u.nama,COALESCE(p.kerja,\'\') kerja,(SELECT teks FROM mesej WHERE (dari=u.id AND kepada=:a) OR (dari=:b AND kepada=u.id) ORDER BY id DESC LIMIT 1) akhir,(SELECT COUNT(*) FROM mesej WHERE dari=u.id AND kepada=:c AND dibaca=0) baru FROM users u LEFT JOIN profil p ON p.user_id=u.id WHERE u.id<>:d AND u.aktif=1 ORDER BY baru DESC,(akhir IS NULL),u.nama', ['a' => $uid, 'b' => $uid, 'c' => $uid, 'd' => $uid]);
+$id = (int)get('dengan'); $kini = null; foreach ($orang as $o) { if ($o['id'] == $id) { $kini = $o; } } $kini ??= $orang[0] ?? null;
+if ($kini) { q('UPDATE mesej SET dibaca=1 WHERE dari=? AND kepada=? AND dibaca=0', [$kini['id'], $uid]); }
+head('Mesej');
+if (!$kini) { echo '<section class="kad"><h2>Belum ada rakan sepasukan</h2><p class="mut">Tambah pengguna dahulu, kemudian anda boleh berbual di sini.</p>' . (adalah_admin() ? '<p><a class="btn" href="pengguna.php">Tambah pengguna</a></p>' : '') . '</section>'; foot(); exit; } ?>
+<div class="ms"><section class="kad"><?php foreach ($orang as $o): ?><a class="br<?= $o['baru'] && $o['id'] != $kini['id'] ? ' baru' : '' ?>" href="mesej.php?dengan=<?= $o['id'] ?>"<?= $o['id'] == $kini['id'] ? ' aria-current="true"' : '' ?>><span class="av"><?= e(singkatan($o['nama'])) ?></span><span><b><?= e($o['nama']) ?></b><small><?= e($o['akhir'] ?? 'Mula berbual') ?></small></span></a><?php endforeach; ?></section>
+<section class="kad sb"><header><span class="av"><?= e(singkatan($kini['nama'])) ?></span><div><b><?= e($kini['nama']) ?></b><p class="mut"><?= e($kini['kerja']) ?></p></div></header><ol id="sembang"><?php foreach (array_reverse(rows('SELECT * FROM mesej WHERE (dari=? AND kepada=?) OR (dari=? AND kepada=?) ORDER BY id DESC LIMIT 200', [$uid, $kini['id'], $kini['id'], $uid])) as $m): ?><li class="<?= $m['dari'] == $uid ? 's' : '' ?>"><?= e($m['teks']) ?><small><?= tkh_masa($m['masa']) ?></small></li><?php endforeach; ?></ol>
+<form method="post" action="simpan.php"><?= csrf_field() ?><input type="hidden" name="act" value="mesej"><input type="hidden" name="id" value="<?= $kini['id'] ?>"><input name="teks" placeholder="Tulis kepada <?= e($kini['nama']) ?>" aria-label="Mesej" autocomplete="off" maxlength="2000" required><button class="ib" style="background:var(--c);color:#fff" aria-label="Hantar"><?= ik('hantar') ?></button></form></section></div>
+<script>var s=document.getElementById('sembang');s.scrollTop=s.scrollHeight</script>
+<?php foot();

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambil nombor giliran · KlinikQ</title>
+<meta name="theme-color" content="#0d9488"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A9%BA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#0d9488;--cg:#0f766e}</style></head>
+<body class="awam">
+<header class="atas-awam"><a class="jenama" href="awam-ambil.html"><span>🩺</span>KlinikQ</a>
+<nav><a href="awam-ambil.html" class="aktif">Ambil nombor</a><a href="awam-status.html" class="">Semak giliran</a><a href="awam-paparan.html" class="">Papan paparan</a><a class="btn kecil" href="awam-login.html">Log masuk staf</a></nav></header>
+<main class="isi awam-isi">
+<div class="tajuk-h"><h1>Ambil nombor giliran</h1><p>Tiada maklumat perubatan dikumpul. Nama dan telefon adalah pilihan.</p></div>
+<form method="post" class="kad borang" style="max-width:520px"><input type="hidden" name="csrf" value=""><label class="med" for="f_doktor_id"><span>Pilih doktor <i>*</i></span><select id="f_doktor_id" name="doktor_id" required><option value="1">Dr. Aminah (Bilik 1) — 0 menunggu</option><option value="2">Dr. Ben Tan (Bilik 2) — 0 menunggu</option></select></label><label class="med" for="f_nama"><span>Nama (pilihan)</span><input id="f_nama" type="text" name="nama" value="" maxlength="60"></label><label class="med" for="f_tel"><span>Telefon (pilihan, untuk semak giliran)</span><input id="f_tel" type="tel" name="tel" value="" maxlength="20"></label><button class="btn besar">Ambil nombor</button></form></main>
+<footer class="kaki">KlinikQ · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="klinikq"></script>
+</body></html>

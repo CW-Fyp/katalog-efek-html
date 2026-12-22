@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beli tiket · TiketAcara</title>
+<meta name="theme-color" content="#7c3aed"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8E%9F%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#7c3aed;--cg:#5b21b6}</style></head>
+<body class="app">
+<input type="checkbox" id="menu-t" hidden>
+<header class="bar-mobil"><label for="menu-t" class="hamb" aria-label="Menu">☰</label><b>🎟️ TiketAcara</b></header>
+<aside class="sisi"><a class="jenama" href="index.html"><span>🎟️</span><div>TiketAcara<small>Jual tiket, imbas di pintu</small></div></a>
+<nav><a href="index.html" class=""><span>🏠</span>Ringkasan</a><a href="acara-urus.html" class=""><span>🎭</span>Acara</a><a href="promo.html" class=""><span>🏷️</span>Kod promosi</a><a href="jualan.html" class=""><span>🎫</span>Tiket terjual</a><a href="imbas.html" class=""><span>📲</span>Imbas pintu</a><a href="laporan.html" class=""><span>📊</span>Laporan</a><p class="kump">Awam</p><a href="acara.html" class=""><span>🛒</span>Halaman jualan</a><p class="kump">Pentadbiran</p><a href="pengguna.html" class=""><span>👥</span>Pengguna</a><a href="audit.html" class=""><span>📜</span>Log aktiviti</a></nav>
+<div class="pgn"><a href="akaun.html"><b>Danish Hakim</b><small>admin</small></a><form method="post" action="#"><input type="hidden" name="csrf" value=""><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<label for="menu-t" class="tabir"></label>
+<main class="isi">
+<div class="tajuk-h"><h1>Beli tiket</h1><p>Konsert Akustik Malam Sabtu · 12/01/2027 · Dewan Seri Mutiara</p></div>
+<form method="post" class="kad borang" style="max-width:560px"><p><b>RM 45.00</b> setiap tiket · 57 tiket tinggal</p><input type="hidden" name="csrf" value=""><label class="med" for="f_pembeli"><span>Nama <i>*</i></span><input id="f_pembeli" type="text" name="pembeli" value="" required></label><label class="med" for="f_tel"><span>Nombor telefon <i>*</i></span><input id="f_tel" type="tel" name="tel" value="" required><small>Untuk mencari tiket anda semula.</small></label><label class="med" for="f_bil"><span>Bilangan tiket (maks 6) <i>*</i></span><input id="f_bil" type="number" name="bil" value="1" required min="1" max="6"></label><label class="med" for="f_promo"><span>Kod promosi (jika ada)</span><input id="f_promo" type="text" name="promo" value=""></label><button class="btn besar">Sahkan pembelian</button><p class="senyap" style="font-size:.8rem">Versi ini tidak memproses bayaran dalam talian. Sambungkan HitPay/Billplz sebelum menjual tiket berbayar (lihat README).</p></form></main>
+<footer class="kaki">TiketAcara · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="tiketacara"></script>
+</body></html>

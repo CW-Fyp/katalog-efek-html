@@ -11,3 +11,8 @@ document.addEventListener('submit', function (e) {
 document.querySelectorAll('.tb').forEach(function (t) { t.classList.add('resp'); });
 var r = document.querySelector('[data-segar]'); if (r) setTimeout(function () { location.reload(); }, (+r.getAttribute('data-segar') || 15) * 1000);
 document.querySelectorAll('[data-cetak]').forEach(function (b) { b.addEventListener('click', function () { window.print(); }); });
+
+// Borang dalam <dialog>: dibuka dari pelayan (?borang=...), dijadikan modal di sini.
+var dl = document.querySelector('dialog[data-auto]');
+if (dl) { dl.close(); dl.showModal(); dl.addEventListener('cancel', function (e) { e.preventDefault(); location.href = dl.getAttribute('data-tutup'); }); }
+var mu = document.querySelector('details.saya'); if (mu) document.addEventListener('click', function (e) { if (!mu.contains(e.target)) mu.open = false; });

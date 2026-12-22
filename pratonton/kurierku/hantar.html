@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bungkusan baharu · KurierKu</title>
+<meta name="theme-color" content="#ea580c"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%93%A6%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#ea580c;--cg:#c2410c}</style></head>
+<body class="app">
+<input type="checkbox" id="menu-t" hidden>
+<header class="bar-mobil"><label for="menu-t" class="hamb" aria-label="Menu">☰</label><b>📦 KurierKu</b></header>
+<aside class="sisi"><a class="jenama" href="index.html"><span>📦</span><div>KurierKu<small>Hantar, jejak, kutip COD</small></div></a>
+<nav><a href="index.html" class=""><span>🏠</span>Ringkasan</a><a href="hantar.html" class="aktif"><span>➕</span>Bungkusan baharu</a><a href="dispatch.html" class=""><span>🚚</span>Dispatch</a><a href="rider.html" class=""><span>🛵</span>Rider</a><a href="cod.html" class=""><span>💵</span>Setoran COD</a><a href="laporan.html" class=""><span>📊</span>Laporan</a><p class="kump">Awam</p><a href="jejak.html" class=""><span>🔎</span>Halaman jejak</a><p class="kump">Pentadbiran</p><a href="pengguna.html" class=""><span>👥</span>Pengguna</a><a href="audit.html" class=""><span>📜</span>Log aktiviti</a></nav>
+<div class="pgn"><a href="akaun.html"><b>Danish Hakim</b><small>admin</small></a><form method="post" action="#"><input type="hidden" name="csrf" value=""><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<label for="menu-t" class="tabir"></label>
+<main class="isi">
+<div class="tajuk-h"><h1>Bungkusan baharu</h1><p>Yuran dikira automatik: berat + COD.</p></div>
+<form method="post" class="kad borang"><input type="hidden" name="csrf" value=""><div class="grid2"><label class="med" for="f_pengirim"><span>Pengirim <i>*</i></span><input id="f_pengirim" type="text" name="pengirim" value="" required></label><label class="med" for="f_penerima"><span>Penerima <i>*</i></span><input id="f_penerima" type="text" name="penerima" value="" required></label><label class="med" for="f_tel"><span>Telefon penerima</span><input id="f_tel" type="tel" name="tel" value=""></label><label class="med" for="f_alamat"><span>Alamat penerima <i>*</i></span><textarea id="f_alamat" name="alamat" rows="2" required></textarea></label><label class="med" for="f_berat"><span>Berat (kg) <i>*</i></span><input id="f_berat" type="number" name="berat" value="1" required min="0.1" max="70" step="0.1"></label><label class="med" for="f_cod"><span>COD (RM, 0 jika tiada)</span><input id="f_cod" type="number" name="cod" value="0" min="0" step="0.01"></label></div><p class="kpi-ik" style="width:auto;height:auto;padding:12px;display:block" id="yuran">Yuran: —</p><button class="btn">Cipta & jana AWB</button></form>
+<script>(function(){var b=document.getElementById("f_berat"),c=document.getElementById("f_cod"),o=document.getElementById("yuran");function f(){var k=+b.value||0,d=+c.value||0,y=k<=1?6:k<=5?10:k<=10?16:16+Math.ceil(k-10)*2;y+=d>0?Math.max(1,d*.01):0;o.innerHTML="Yuran: <b>RM "+y.toFixed(2)+"</b> (disahkan semula di pelayan)"}b.oninput=c.oninput=f;f()})()</script></main>
+<footer class="kaki">KurierKu · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="kurierku"></script>
+</body></html>

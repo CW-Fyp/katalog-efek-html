@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doktor &amp; bilik · KlinikQ</title>
+<meta name="theme-color" content="#0d9488"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A9%BA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#0d9488;--cg:#0f766e}</style></head>
+<body class="app">
+<input type="checkbox" id="menu-t" hidden>
+<header class="bar-mobil"><label for="menu-t" class="hamb" aria-label="Menu">☰</label><b>🩺 KlinikQ</b></header>
+<aside class="sisi"><a class="jenama" href="index.html"><span>🩺</span><div>KlinikQ<small>Giliran &amp; temujanji klinik (tiada rekod perubatan)</small></div></a>
+<nav><a href="panggil.html" class=""><span>📣</span>Panggil pesakit</a><a href="index.html" class=""><span>🏠</span>Ringkasan</a><a href="temujanji.html" class=""><span>📅</span>Temujanji</a><a href="doktor.html" class="aktif"><span>👨‍⚕️</span>Doktor &amp; bilik</a><a href="laporan.html" class=""><span>📊</span>Laporan</a><p class="kump">Awam</p><a href="ambil.html" class=""><span>🎫</span>Kiosk ambil nombor</a><a href="paparan.html" class=""><span>📺</span>Papan paparan</a><p class="kump">Pentadbiran</p><a href="pengguna.html" class=""><span>👥</span>Pengguna</a><a href="audit.html" class=""><span>📜</span>Log aktiviti</a></nav>
+<div class="pgn"><a href="akaun.html"><b>Danish Hakim</b><small>admin</small></a><form method="post" action="#"><input type="hidden" name="csrf" value=""><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<label for="menu-t" class="tabir"></label>
+<main class="isi">
+<div class="tajuk-h"><h1>Doktor &amp; bilik</h1><p>Awalan ialah huruf nombor giliran (cth A001).</p></div>
+<form method="post" class="kad borang"><h3>Tambah Doktor &amp; bilik</h3><input type="hidden" name="csrf" value=""><input type="hidden" name="act" value="simpan"><input type="hidden" name="id" value="0"><div class="grid2"><label class="med" for="f_nama"><span>Nama doktor <i>*</i></span><input id="f_nama" type="text" name="nama" value="" required></label><label class="med" for="f_bilik"><span>Bilik</span><input id="f_bilik" type="text" name="bilik" value=""></label><label class="med" for="f_awalan"><span>Awalan nombor <i>*</i></span><input id="f_awalan" type="text" name="awalan" value="" required maxlength="2"></label><label class="med" for="f_aktif"><span>Aktif</span><select id="f_aktif" name="aktif"><option value="1">Ya</option><option value="0">Tidak</option></select></label></div><div class="baris"><button class="btn">Simpan</button> <a class="btn sekunder" href="doktor.html">Batal</a></div></form><div class="kad"><div class="tw"><table class="tb"><thead><tr><th>Doktor</th><th>Bilik</th><th>Awalan</th><th>Status</th><th></th></tr></thead><tbody><tr><td data-l="Doktor"><b>Dr. Aminah</b></td><td data-l="Bilik">Bilik 1</td><td data-l="Awalan">A</td><td data-l="Status"><span class="lencana ok">Aktif</span></td><td class="aks"><a class="btn kecil sekunder" href="doktor-edit-1.html">Ubah</a> <form method="post" class="inl" data-sahkan="Padam rekod ini?"><input type="hidden" name="csrf" value=""><input type="hidden" name="act" value="padam"><input type="hidden" name="id" value="1"><button class="btn kecil bahaya">Padam</button></form></td></tr><tr><td data-l="Doktor"><b>Dr. Ben Tan</b></td><td data-l="Bilik">Bilik 2</td><td data-l="Awalan">B</td><td data-l="Status"><span class="lencana ok">Aktif</span></td><td class="aks"><a class="btn kecil sekunder" href="doktor-edit-2.html">Ubah</a> <form method="post" class="inl" data-sahkan="Padam rekod ini?"><input type="hidden" name="csrf" value=""><input type="hidden" name="act" value="padam"><input type="hidden" name="id" value="2"><button class="btn kecil bahaya">Padam</button></form></td></tr></tbody></table></div></div></main>
+<footer class="kaki">KlinikQ · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="klinikq"></script>
+</body></html>

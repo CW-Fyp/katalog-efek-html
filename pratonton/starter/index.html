@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head><meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Katalog Web</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="w nav-in">
+    <a class="brand" href="index.html">🐘 SistemPHP Starter</a>
+    <nav class="links">
+              <a href="index.html">Dashboard</a>
+        <a href="rekod.html">Urus Rekod (CRUD)</a>
+        <a href="#" data-tiada target="_blank" rel="noopener">API JSON</a>
+        <span class="user-pill">Danish Hakim</span>
+        <a class="btn sm" href="#" data-tiada>Keluar</a>
+          </nav>
+  </div>
+</header>
+<main class="w">
+<h1 style="margin-bottom:14px">Selamat kembali, Danish Hakim</h1>
+
+<section class="kpis">
+  <div class="kpi"><small>Jumlah Rekod</small><b>3</b></div>
+  <div class="kpi"><small>Rekod Selesai</small><b>1</b></div>
+  <div class="kpi"><small>Pengguna Berdaftar</small><b>1</b></div>
+</section>
+
+<section class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+    <h2>5 Rekod Terkini</h2>
+    <a class="btn p sm" href="rekod.html">+ Urus / Tambah Rekod</a>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>ID</th><th>Tajuk</th><th>Kategori</th><th>Status</th><th>Pencipta</th></tr></thead>
+      <tbody>
+                  <tr>
+            <td>#3</td>
+            <td><strong>Gambar produk</strong></td>
+            <td>Kandungan</td>
+            <td>Baru</td>
+            <td>Danish Hakim</td>
+          </tr>
+                  <tr>
+            <td>#2</td>
+            <td><strong>Borang tempahan</strong></td>
+            <td>Pembangunan</td>
+            <td>Dalam Proses</td>
+            <td>Danish Hakim</td>
+          </tr>
+                  <tr>
+            <td>#1</td>
+            <td><strong>Laman utama kedai</strong></td>
+            <td>Reka bentuk</td>
+            <td>Selesai</td>
+            <td>Danish Hakim</td>
+          </tr>
+                      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="w">Starter Kit PHP 8.2 + MySQL (PDO · CSRF · Session · REST API) · Sesuai untuk Laragon, XAMPP &amp; cPanel</div>
+</footer>
+<script src="../pratonton.js" data-k="starter"></script>
+</body>
+</html>

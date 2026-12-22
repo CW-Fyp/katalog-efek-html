@@ -1,0 +1,14 @@
+<?php /* Pengepala Lengkung: bar sisi melengkung. Tambah halaman: satu baris dalam app.php ('nav'). */
+require_once ROOT . '/fungsi.php'; $cur = basename($_SERVER['SCRIPT_NAME']); $blm = count(array_filter(notis(), fn($n) => $n['baru'])); $gelap = tema() === 'gelap';
+?><!doctype html>
+<html lang="ms"<?= $gelap ? ' data-tema="gelap"' : '' ?>><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?= e($GLOBALS['_title']) ?> · <?= e($APP['nama']) ?></title>
+<meta name="theme-color" content="<?= e($APP['warna']) ?>"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<?= rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">' . $APP['ikon'] . '</text></svg>') ?>">
+<link rel="stylesheet" href="<?= e(asset('app.css')) ?>"><link rel="stylesheet" href="<?= e(asset('tema.css')) ?>"></head>
+<body class="app">
+<aside class="lk"><svg viewBox="0 0 104 800" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h16c0 150 68 180 68 330v140c0 150-68 180-68 330H0z"/></svg><nav aria-label="Utama"><?php foreach ($APP['nav'] as $n): ?><a href="<?= e($n[0]) ?>" aria-label="<?= e($n[1]) ?>"<?= $cur === $n[0] ? ' aria-current="page"' : '' ?>><?= ik($n[2]) ?><span><?= e($n[1]) ?></span><?= $n[0] === 'notis.php' && $blm ? '<em class="bil">' . $blm . '</em>' : '' ?></a><?php endforeach; ?></nav></aside>
+<main class="isi"><header class="atas"><span class="jen"><?= e($APP['nama']) ?></span><form class="cr" action="index.php" role="search"><?= ik('cari') ?><input type="search" name="q" value="<?= $cur === 'index.php' ? e(get('q')) : '' ?>" placeholder="Cari tugasan atau nota" aria-label="Cari"></form>
+<form method="post" action="simpan.php"><?= csrf_field() ?><input type="hidden" name="act" value="tema"><input type="hidden" name="balik" value="<?= e($cur) ?>"><button class="ib" aria-label="Tukar tema"><?= ik('bulan') ?></button></form><a class="btn" href="index.php?borang=tugas">+ Tugasan</a><details class="saya"><summary class="av" aria-label="Menu akaun"><?= e(singkatan($ME['nama'] ?? '?')) ?></summary><div><b><?= e($ME['nama'] ?? '') ?></b><a href="akaun.php">Kata laluan</a><?php if (adalah_admin()): ?><a href="pengguna.php">Pengguna</a><a href="audit.php">Log aktiviti</a><?php endif; ?><form method="post" action="logout.php"><?= csrf_field() ?><button>Log keluar</button></form></div></details></header>
+<?php if (!empty($_SESSION['flash'])): ?><div class="mesej-w"><?php foreach ($_SESSION['flash'] as [$t, $m]): ?><div class="mesej <?= e($t) ?>" role="status"><?= e($m) ?></div><?php endforeach; unset($_SESSION['flash']); ?></div><?php endif; ?>
+<?php if (empty($GLOBALS['_tanpa_tajuk'])): ?><div class="tajuk-h kepala"><div><h1><?= e($GLOBALS['_title']) ?></h1><?php if ($GLOBALS['_sub'] !== ''): ?><p><?= e($GLOBALS['_sub']) ?></p><?php endif; ?></div><?= $GLOBALS['_aksi'] ?? '' ?></div><?php endif; ?>

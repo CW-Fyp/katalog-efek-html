@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temujanji · KlinikQ</title>
+<meta name="theme-color" content="#0d9488"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A9%BA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#0d9488;--cg:#0f766e}</style></head>
+<body class="app">
+<input type="checkbox" id="menu-t" hidden>
+<header class="bar-mobil"><label for="menu-t" class="hamb" aria-label="Menu">☰</label><b>🩺 KlinikQ</b></header>
+<aside class="sisi"><a class="jenama" href="index.html"><span>🩺</span><div>KlinikQ<small>Giliran &amp; temujanji klinik (tiada rekod perubatan)</small></div></a>
+<nav><a href="panggil.html" class=""><span>📣</span>Panggil pesakit</a><a href="index.html" class=""><span>🏠</span>Ringkasan</a><a href="temujanji.html" class="aktif"><span>📅</span>Temujanji</a><a href="doktor.html" class=""><span>👨‍⚕️</span>Doktor &amp; bilik</a><a href="laporan.html" class=""><span>📊</span>Laporan</a><p class="kump">Awam</p><a href="ambil.html" class=""><span>🎫</span>Kiosk ambil nombor</a><a href="paparan.html" class=""><span>📺</span>Papan paparan</a><p class="kump">Pentadbiran</p><a href="pengguna.html" class=""><span>👥</span>Pengguna</a><a href="audit.html" class=""><span>📜</span>Log aktiviti</a></nav>
+<div class="pgn"><a href="akaun.html"><b>Danish Hakim</b><small>admin</small></a><form method="post" action="#"><input type="hidden" name="csrf" value=""><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<label for="menu-t" class="tabir"></label>
+<main class="isi">
+<div class="tajuk-h"><h1>Temujanji</h1><p>Slot 30 minit. Tiada dua tempahan pada slot sama bagi doktor yang sama.</p></div>
+<form method="post" class="kad borang"><input type="hidden" name="csrf" value=""><input type="hidden" name="act" value="baru"><div class="grid3"><label class="med" for="f_doktor_id"><span>Doktor <i>*</i></span><select id="f_doktor_id" name="doktor_id" required><option value="1">Dr. Aminah</option><option value="2">Dr. Ben Tan</option></select></label><label class="med" for="f_tarikh"><span>Tarikh <i>*</i></span><input id="f_tarikh" type="date" name="tarikh" value="2026-12-22" required></label><label class="med" for="f_masa"><span>Masa</span><select id="f_masa" name="masa"><option value="09:00" selected>09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option></select></label><label class="med" for="f_nama"><span>Nama pesakit <i>*</i></span><input id="f_nama" type="text" name="nama" value="" required></label><label class="med" for="f_tel"><span>Telefon <i>*</i></span><input id="f_tel" type="tel" name="tel" value="" required></label></div><button class="btn">Tempah</button></form><form class="baris noprint" method="get"><label class="med" for="f_t"><span>Lihat tarikh</span><input id="f_t" type="date" name="t" value="2026-12-22"></label><button class="btn sekunder">Papar</button></form><div class="kad"><p class="kosong">Tiada temujanji.</p></div></main>
+<footer class="kaki">KlinikQ · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="klinikq"></script>
+</body></html>

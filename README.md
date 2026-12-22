@@ -65,6 +65,7 @@ pustaka.html      Pustaka animasi (js/pustaka-data.js, js/pustaka.js, css/pustak
 templates/        207 templat, satu fail setiap satu (+ 26 fail templates/sql/*.sql)
 banding.html      Satu komponen 3 cara (js/banding-data.js, css/tw-banding.css)
 GUNA-TEMPLAT.md   Peraturan guna templat untuk projek sebenar (sebiji macam asal, maklumat sahaja berubah)
+sistem-php.html   Tonton + muat turun 14 sistem PHP penuh dan 5 kit (data: js/sistem-php-data.js, halaman: pratonton/)
 php-kit/          6 Kit PHP: starter, telegram-borang, galeri-upload, korporat, restoran, homestay + waktu-solat + ZIP
 tools/sync_catalog.py  Skrip penyegerakan automatik (tpl_info, tpl_perf, index.json, kiraan, carian & SEO)
 vendor/bootstrap/ Bootstrap 5.3.3 (MIT) untuk pratonton offline

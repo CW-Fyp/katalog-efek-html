@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head><meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Akaun — Katalog Web</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="w nav-in">
+    <a class="brand" href="awam-index.html">🐘 SistemPHP Starter</a>
+    <nav class="links">
+              <a href="awam-login.html">Log Masuk</a>
+        <a class="btn p sm" href="awam-register.html">Daftar Akaun</a>
+          </nav>
+  </div>
+</header>
+<main class="w">
+<section class="card" style="max-width:480px;margin:20px auto">
+  <h1 style="margin-bottom:6px">Daftar Akaun Baharu</h1>
+  <p style="color:var(--mut);font-size:14px;margin-bottom:16px">Kata laluan di-hash secara selamat menggunakan <code>password_hash()</code>.</p>
+    <form method="post" class="fg">
+    <input type="hidden" name="csrf" value="">
+    <label>Nama Penuh<input name="nama" required autocomplete="name" placeholder="cth: Aina Rahim"></label>
+    <label>E-mel<input type="email" name="emel" required autocomplete="email" placeholder="aina@contoh.my"></label>
+    <label>Kata Laluan (min. 8 aksara)<input type="password" name="kata_laluan" required minlength="8" autocomplete="new-password"></label>
+    <button type="submit" class="btn p">Cipta Akaun</button>
+  </form>
+</section>
+</main>
+<footer class="foot">
+  <div class="w">Starter Kit PHP 8.2 + MySQL (PDO · CSRF · Session · REST API) · Sesuai untuk Laragon, XAMPP &amp; cPanel</div>
+</footer>
+<script src="../pratonton.js" data-k="starter"></script>
+</body>
+</html>

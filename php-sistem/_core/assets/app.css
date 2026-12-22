@@ -85,9 +85,15 @@ body.log{display:grid;place-items:center;min-height:100vh;background:linear-grad
 .cetak-kertas{background:#fff;color:#000;max-width:780px;margin:0 auto;padding:36px;border:1px solid var(--ln);border-radius:6px}
 @media print{body.app{display:block}.sisi,.bar-mobil,.tabir,.kaki,.btn,button,.tajuk-h,.mesej-w,.atas-awam,.noprint,form.borang,input.cari{display:none!important}.isi{padding:0;max-width:none}.kad,.cetak-kertas{box-shadow:none;border:0;padding:0}body{background:#fff;color:#000}@page{margin:14mm}.tb td,.tb th{border-color:#bbb}}
 @media(max-width:640px){
- .tb.resp thead{display:none}.tb.resp tr{display:block;border-bottom:2px solid var(--ln);padding:6px 0}.tb.resp td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 12px}.tb.resp td::before{content:attr(data-l);font-weight:700;color:var(--tx2)}
+ .tb.resp thead{display:none}.tb.resp tr{display:block;border-bottom:2px solid var(--ln);padding:6px 0}.tb.resp td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 12px}.tb.resp td.aks{white-space:normal;flex-wrap:wrap;justify-content:flex-start}.tb.resp td:not(.aks){overflow-wrap:anywhere}.tb.resp td::before{content:attr(data-l);font-weight:700;color:var(--tx2)}
  h1{font-size:1.35rem}.kpi b{font-size:1.25rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* garis masa jejak */
 .garis{border-left:3px solid var(--ln);margin-left:8px;padding-left:18px;display:grid;gap:14px}.gm{position:relative}.gm i{position:absolute;left:-27px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--c);border:3px solid var(--kad)}.gm i.bd{background:var(--bd)}
+
+/* dialog & ikon garis */
+.dlg{margin:auto;border:0;border-radius:20px;padding:22px;width:min(460px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:var(--kad);color:var(--tx);box-shadow:0 30px 60px -20px #0009}.dlg::backdrop{background:#0008}.dlg h2{font-size:1.15rem}.dlg form:first-child{display:grid;gap:12px}
+.dlg-b{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.dlg-b>form{margin-right:auto}
+.ik{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.pgn .btn.sekunder{color:#fff;border-color:#ffffff66}

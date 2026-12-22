@@ -47,7 +47,7 @@ for p in sorted(glob.glob('*.html')):
     block='<!--seo-->'+''.join(tags)+'<!--/seo-->\n'
     s=s.replace('</head>',block+'</head>',1)
     open(p,'w',encoding='utf-8').write(s)
-    urls.append((page,'1.0' if p=='index.html' else '0.7'))
+    if p!='404.html': urls.append((page,'1.0' if p=='index.html' else '0.7'))
     if len(desc)>170 or len(desc)<40: report.append((p,'description '+str(len(desc))))
     if not re.search(r'<h1',s): report.append((p,'tiada h1'))
 with open('sitemap.xml','w') as f:

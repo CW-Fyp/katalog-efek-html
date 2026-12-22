@@ -241,3 +241,48 @@ def crmringkas(P, U, d, errs):
     P.goto(U + 'peluang.php'); k = P.locator('.kk', has_text='Sistem POS'); k.locator('[name=sebab]').fill('Harga mahal'); k.locator('button:has-text("Kalah")').click(); P.goto(U + 'peluang.php'); ok(errs, 'Harga mahal' in teks(P), 'kalah dengan sebab')
     P.goto(U + 'laporan.php'); t = teks(P); ok(errs, 'Kadar menang' in t and 'Harga mahal' in t, 'laporan')
     r = P.request.get(U + 'laporan.php?csv=1'); ok(errs, 'Projek Uji' in r.text(), 'csv')
+def _dlg(P, **kv):
+    """Isi borang dalam <dialog> dan hantar tanpa semakan pelayar (supaya peraturan pelayan diuji)."""
+    for k, v in kv.items():
+        e = P.locator(f'dialog [name={k}]'); e.select_option(str(v)) if e.evaluate('e=>e.tagName') == 'SELECT' else e.fill(str(v))
+    P.evaluate("document.querySelector('#dlg-f').noValidate=true"); P.click('dialog .dlg-b button[form]')
+def _staf(P, U, errs, sebagai):
+    """Cipta staf dan jalankan sebagai(P2) dalam sesi lain."""
+    P.goto(U + 'pengguna.php'); isi(P, nama='Staf Uji', email='staf@contoh.my', **{'pass': 'KataLaluan456'}); P.click('form.borang button'); ok(errs, 'Pengguna ditambah' in teks(P), 'tambah staf')
+    c = P.context.browser.new_context(viewport={'width': 1366, 'height': 800}); Q = c.new_page(); Q.goto(U + 'login.php'); Q.fill('[name=email]', 'staf@contoh.my'); Q.fill('[name=pass]', 'KataLaluan456'); Q.click('form button'); sebagai(Q); c.close()
+def ruai(P, U, d, errs):
+    import datetime as dt
+    H = dt.date.today(); X = '<img src=x onerror=window.__x=1>'; T = lambda: teks(P); csrf = lambda Q: Q.evaluate("document.querySelector('[name=csrf]').value")
+    P.goto(U + 'index.php?borang=projek'); _dlg(P, nama=''); ok(errs, 'Nama projek diperlukan' in T(), 'projek tanpa nama')
+    _dlg(P, nama='aplikasi gim'); ok(errs, 'sudah digunakan' in T(), 'nama projek pendua'); ok(errs, P.input_value('dialog [name=nama]') == 'aplikasi gim', 'input tidak dikekalkan selepas ralat')
+    _dlg(P, nama=X, akhir='2020-01-01'); ok(errs, 'telah berlalu' in T(), 'tarikh lampau'); _dlg(P, akhir=str(H + dt.timedelta(9))); ok(errs, 'Projek disimpan' in T() and 'projek.php?id=5' in P.url, 'cipta projek ' + P.url)
+    for t in ('Satu', 'Dua'): P.fill('[name=teks]', t); P.click('form button.btn:text-is("Tambah")')
+    P.locator('.cek', has_text='Satu').click(); ok(errs, '50%' in T(), 'kemajuan projek')
+    P.goto(U + 'index.php?borang=temu'); _dlg(P, nama='Uji', tarikh=str(H), masa='11:00'); ok(errs, 'Sudah ada temu janji' in T(), 'temu janji bertindih'); _dlg(P, masa='12:15'); ok(errs, '12:15' in T(), 'temu janji disimpan')
+    P.goto(U + 'invois.php?borang=invois'); pil(P, 'projek_id', X); _dlg(P, butiran='Uji', jumlah='0'); ok(errs, 'lebih daripada 0' in T(), 'invois sifar'); _dlg(P, butiran='=1+1', jumlah='99.50', tarikh=str(H)); no = re.search(r'INV-\d{4}-\d{4} dicipta', T()); ok(errs, no and 'RM 4,399.50' in T(), 'invois: ' + T()[:200])
+    P.locator('tr', has_text='99.50').locator('button').click(); ok(errs, 'ditanda dibayar' in T(), 'bayar'); ok(errs, "'=1+1" in P.request.get(U + 'invois.php?csv=1').text(), 'csv invois/formula')
+    P.goto(U + 'projek.php?id=5&borang=projek&rid=5'); P.once('dialog', lambda x: x.accept()); P.click('dialog .bahaya'); ok(errs, 'ada invois' in T(), 'projek berinvois dipadam')
+    P.goto(U + 'mesej.php?dengan=3'); P.fill('[name=teks]', X); P.click('[aria-label=Hantar]'); ok(errs, X in P.inner_text('#sembang li:last-child'), 'mesej'); P.goto(U); ok(errs, P.evaluate('window.__x') is None, 'XSS')
+    def staf(Q):
+        Q.goto(U); ok(errs, 'Semakan prototaip' not in teks(Q), 'staf nampak temu janji orang lain'); Q.goto(U + 'index.php?borang=temu&rid=1'); ok(errs, Q.input_value('dialog [name=nama]') == '', 'staf boleh buka temu janji orang lain')
+        r = Q.request.post(U + 'simpan.php', form={'csrf': csrf(Q), 'act': 'bayar', 'id': '1'}); ok(errs, 'Hanya admin' in r.text(), 'staf boleh batal bayaran')
+        r = Q.request.post(U + 'simpan.php', form={'csrf': csrf(Q), 'act': 'studio', 'nama_studio': 'Godam'}); ok(errs, r.status == 403, 'staf boleh ubah studio')
+        r = Q.request.post(U + 'simpan.php', form={'act': 'tugas_padam', 'id': '1'}); ok(errs, r.status == 419, 'POST tanpa CSRF diterima')
+        Q.goto(U + 'mesej.php?dengan=1'); Q.fill('[name=teks]', 'Hai admin'); Q.click('[aria-label=Hantar]')
+    _staf(P, U, errs, staf); P.goto(U); ok(errs, P.locator('.atas .bil').inner_text() == '1', 'kiraan mesej belum dibaca')
+def lengkung(P, U, d, errs):
+    import datetime as dt
+    H = str(dt.date.today()); X = '<img src=x onerror=window.__x=1>'; T = lambda: teks(P); csrf = lambda Q: Q.evaluate("document.querySelector('[name=csrf]').value")
+    P.goto(U + 'index.php?borang=tugas'); _dlg(P, nama=X, maju='150'); ok(errs, '0 hingga 100' in T(), 'kemajuan 150'); _dlg(P, maju='50'); ok(errs, 'Tugasan disimpan' in T() and X in T(), 'tugasan')
+    r = P.locator('.tr', has_text='img src'); r.locator('button').click(); ok(errs, '100%' in P.locator('.tr', has_text='img src').inner_text(), 'tanda siap'); P.locator('.tr', has_text='img src').locator('button').click(); ok(errs, '50%' in P.locator('.tr', has_text='img src').inner_text(), 'kemajuan asal tidak dipulihkan')
+    P.goto(U + 'kalendar.php?borang=acara'); _dlg(P, nama='Uji', tarikh=H, masa='10:15'); ok(errs, 'Bertindih dengan "Mesyuarat pasukan"' in T(), 'acara bertindih'); _dlg(P, masa='23:30'); ok(errs, 'tengah malam' in T(), 'acara melepasi tengah malam'); _dlg(P, masa='10:30'); ok(errs, '10:30 – 11:30' in T() and 'kalendar.php' in P.url, 'acara bersebelahan')
+    n = int(P.inner_text('.lk .bil')); P.goto(U + 'notis.php'); P.click('text=Tanda semua dibaca'); ok(errs, n > 3 and P.locator('.lk .bil').count() == 0, 'baca semua')
+    P.goto(U + 'nota.php?borang=nota'); _dlg(P, nama='Nota 50%', isi='isi khas'); P.goto(U + 'index.php?q=khas'); ok(errs, 'Nota 50%' in T(), 'carian'); P.goto(U + 'index.php?q=%25'); ok(errs, 'Nota (1)' in T() and 'Tugasan (0)' in T(), 'aksara % dalam carian tidak dilepas')
+    ok(errs, 'Kaji tiga pesaing' in P.request.get(U + 'analitik.php?csv=1').text(), 'csv'); P.goto(U); P.click('[aria-label="Tukar tema"]'); P.goto(U + 'nota.php'); ok(errs, P.evaluate('document.documentElement.dataset.tema') == 'gelap', 'tema'); ok(errs, P.evaluate('window.__x') is None, 'XSS')
+    def staf(Q):
+        Q.goto(U); ok(errs, 'Kaji tiga' not in teks(Q) and 'Mesyuarat' not in teks(Q), 'data pengguna lain kelihatan'); c = csrf(Q)
+        for b in ('tugas', 'acara', 'nota'): Q.goto(U + f'index.php?borang={b}&rid=1'); ok(errs, Q.input_value('dialog [name=nama]') == '', f'{b} orang lain boleh dibuka'); Q.request.post(U + 'simpan.php', form={'csrf': c, 'act': b + '_padam', 'id': '1'})
+        Q.request.post(U + 'simpan.php', form={'csrf': c, 'act': 'siap', 'id': '1'})
+        Q.request.post(U + 'simpan.php', form={'csrf': c, 'act': 'nota', 'id': '1', 'nama': 'Godam', 'isi': ''})
+        r = Q.request.post(U + 'simpan.php', form={'csrf': c, 'act': 'siap', 'id': '1', 'balik': '//jahat.test/x.php'}, max_redirects=0); ok(errs, r.headers.get('location') == 'index.php', 'open redirect')
+    _staf(P, U, errs, staf); P.goto(U + 'kalendar.php'); ok(errs, 'Mesyuarat pasukan' in T() and '80%' in T(), 'pengguna lain boleh ubah/padam'); P.goto(U + 'nota.php'); ok(errs, 'Idea kotak raya' in T() and 'Godam' not in T(), 'nota orang lain diubah')

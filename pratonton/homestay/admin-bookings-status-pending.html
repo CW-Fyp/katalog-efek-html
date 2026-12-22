@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urus Tempahan · Admin Teratak</title>
+  <meta name="theme-color" content="#06231b">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="admin">
+<aside class="sidebar" id="sidebar">
+  <a class="sb-brand" href="admin-index.html">
+    <img src="icons/logo.svg" alt="" width="36" height="36">
+    <div><strong>Teratak<em>.my</em></strong><span>Admin</span></div>
+  </a>
+  <nav class="sb-nav">
+          <a href="admin-index.html" class="">
+        <span>📊</span>Dashboard              </a>
+          <a href="admin-bookings.html" class="active">
+        <span>📅</span>Tempahan        <b class="sb-count">73</b>      </a>
+          <a href="admin-homestays.html" class="">
+        <span>🏡</span>Homestay              </a>
+          <a href="admin-users.html" class="">
+        <span>👥</span>Pengguna              </a>
+          <a href="admin-reviews.html" class="">
+        <span>⭐</span>Ulasan              </a>
+      </nav>
+  <div class="sb-foot">
+    <a href="index.html" target="_blank">🌐 Lihat laman awam</a>
+    <div class="sb-user">
+      <span class="avatar">AT</span>
+      <div><strong>Admin Teratak</strong><small>admin@homestay.com</small></div>
+    </div>
+    <a href="#" data-tiada class="sb-logout">⎋ Log keluar</a>
+  </div>
+</aside>
+<div class="admin-main">
+  <header class="topbar">
+    <button class="sb-toggle" id="sbToggle" aria-label="Menu">☰</button>
+    <div>
+      <h1>Urus Tempahan</h1>
+      <small>Selasa, 22 Disember 2026</small>
+    </div>
+    <a class="btn btn-sm btn-gold" href="admin-bookings-status-pending.html">🔔 73 menunggu</a>
+  </header>
+    <div class="admin-content">
+<div class="tabs">
+  <a href="#" data-tiada class="">Semua <b>517</b></a>
+      <a href="#" data-tiada class="active">Menunggu <b>73</b></a>
+      <a href="#" data-tiada class="">Disahkan <b>388</b></a>
+      <a href="#" data-tiada class="">Dibatalkan <b>56</b></a>
+  </div>
+
+<form class="toolbar" method="get">
+  <input type="hidden" name="status" value="pending">
+  <input type="search" name="q" value="" placeholder="Cari pelanggan, e-mel, homestay atau no. tempahan...">
+  <select name="when" onchange="this.form.submit()">
+    <option value="">Semua tarikh</option>
+    <option value="upcoming" >Akan datang</option>
+    <option value="past" >Sudah lepas</option>
+  </select>
+  <button class="btn btn-sm">Cari</button>
+</form>
+
+<div class="apanel flush">
+  <div class="table-wrap">
+  <table class="atable">
+    <thead><tr><th>Tempahan</th><th>Pelanggan</th><th>Homestay</th><th>Tarikh</th><th>Jumlah</th><th>Status</th><th>Tindakan</th></tr></thead>
+    <tbody>
+          <tr>
+        <td><strong>#TRT00515</strong><small>15/10/26 21:18</small></td>
+        <td><div class="who"><span class="avatar sm">SN</span><div><strong>Siti Nurhaliza Kamal</strong><small>siti@gmail.com · 0145678123</small></div></div></td>
+        <td><strong>Chalet Tasik Kenyir</strong></td>
+        <td>01 Dec → 04 Dec 2026<small>3 malam · 6 tetamu</small></td>
+        <td><strong>RM 750</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="515"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="515"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00512</strong><small>15/10/26 18:01</small></td>
+        <td><div class="who"><span class="avatar sm">SN</span><div><strong>Siti Nurhaliza Kamal</strong><small>siti@gmail.com · 0145678123</small></div></div></td>
+        <td><strong>Kampung Kraftangan Homestay</strong></td>
+        <td>22 Nov → 25 Nov 2026<small>3 malam · 8 tetamu</small></td>
+        <td><strong>RM 360</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="512"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="512"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00511</strong><small>15/10/26 17:36</small></td>
+        <td><div class="who"><span class="avatar sm">IH</span><div><strong>Irfan Haziq Baharom</strong><small>irfan@gmail.com · 0134567803</small></div></div></td>
+        <td><strong>KLCC Skyline Suite</strong><small class="note">📝 Mohon sediakan katil bayi.</small></td>
+        <td>18 Nov → 22 Nov 2026<small>4 malam · 3 tetamu</small></td>
+        <td><strong>RM 1,400</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="511"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="511"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00503</strong><small>15/10/26 17:10</small></td>
+        <td><div class="who"><span class="avatar sm">PD</span><div><strong>Pengguna Demo</strong><small>user@homestay.com · 0111111111</small></div></div></td>
+        <td><strong>Casa Laut Biru</strong><small class="note">📝 Mohon sediakan katil bayi.</small></td>
+        <td>22 Nov → 26 Nov 2026<small>4 malam · 1 tetamu</small></td>
+        <td><strong>RM 1,680</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="503"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="503"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00510</strong><small>15/10/26 16:25</small></td>
+        <td><div class="who"><span class="avatar sm">KA</span><div><strong>Khairul Anuar Salleh</strong><small>khairul@gmail.com · 0135678901</small></div></div></td>
+        <td><strong>Teratak Air Terjun</strong></td>
+        <td>14 Nov → 18 Nov 2026<small>4 malam · 1 tetamu</small></td>
+        <td><strong>RM 920</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="510"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="510"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00505</strong><small>15/10/26 16:02</small></td>
+        <td><div class="who"><span class="avatar sm">SA</span><div><strong>Syafiq Aiman Roslan</strong><small>syafiq@gmail.com · 0180123456</small></div></div></td>
+        <td><strong>Chalet Pantai Cherating</strong><small class="note">📝 Sambutan hari jadi isteri, terima kasih!</small></td>
+        <td>11 Dec → 12 Dec 2026<small>1 malam · 6 tetamu</small></td>
+        <td><strong>RM 200</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="505"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="505"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00481</strong><small>14/10/26 22:38</small></td>
+        <td><div class="who"><span class="avatar sm">ZA</span><div><strong>Zulaikha Ahmad</strong><small>zulaikha@gmail.com · 0157890123</small></div></div></td>
+        <td><strong>Rumah Limas Johor</strong></td>
+        <td>30 Nov → 01 Dec 2026<small>1 malam · 6 tetamu</small></td>
+        <td><strong>RM 140</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="481"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="481"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00483</strong><small>14/10/26 22:08</small></td>
+        <td><div class="who"><span class="avatar sm">RA</span><div><strong>Rajesh a/l Kumar</strong><small>rajesh@gmail.com · 0146789012</small></div></div></td>
+        <td><strong>Ipoh Old Town Residence</strong></td>
+        <td>26 Dec → 27 Dec 2026<small>1 malam · 6 tetamu</small></td>
+        <td><strong>RM 170</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="483"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="483"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00473</strong><small>14/10/26 21:04</small></td>
+        <td><div class="who"><span class="avatar sm">ZA</span><div><strong>Zulaikha Ahmad</strong><small>zulaikha@gmail.com · 0157890123</small></div></div></td>
+        <td><strong>Rumah Tok Wan Heritage</strong><small class="note">📝 Bawa 2 orang warga emas.</small></td>
+        <td>18 Nov → 21 Nov 2026<small>3 malam · 1 tetamu</small></td>
+        <td><strong>RM 390</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="473"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="473"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00480</strong><small>14/10/26 20:30</small></td>
+        <td><div class="who"><span class="avatar sm">MH</span><div><strong>Muhammad Hafiz Ismail</strong><small>hafiz@gmail.com · 0156781234</small></div></div></td>
+        <td><strong>Villa Damai Tioman</strong><small class="note">📝 Akan tiba lewat malam, sekitar jam 10.</small></td>
+        <td>17 Nov → 20 Nov 2026<small>3 malam · 8 tetamu</small></td>
+        <td><strong>RM 1,560</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="480"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="480"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00499</strong><small>14/10/26 18:53</small></td>
+        <td><div class="who"><span class="avatar sm">NH</span><div><strong>Nabilah Huda Rosli</strong><small>nabilah@gmail.com · 0123456702</small></div></div></td>
+        <td><strong>Melaka Peranakan Mansion</strong><small class="note">📝 Akan tiba lewat malam, sekitar jam 10.</small></td>
+        <td>25 Dec → 27 Dec 2026<small>2 malam · 4 tetamu</small></td>
+        <td><strong>RM 900</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="499"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="499"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00486</strong><small>14/10/26 16:41</small></td>
+        <td><div class="who"><span class="avatar sm">SN</span><div><strong>Siti Nurhaliza Kamal</strong><small>siti@gmail.com · 0145678123</small></div></div></td>
+        <td><strong>Kampung Kraftangan Homestay</strong></td>
+        <td>28 Dec → 01 Jan 2027<small>4 malam · 6 tetamu</small></td>
+        <td><strong>RM 480</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="486"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="486"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00484</strong><small>14/10/26 15:10</small></td>
+        <td><div class="who"><span class="avatar sm">PA</span><div><strong>Priya a/p Subramaniam</strong><small>priya@gmail.com · 0178123456</small></div></div></td>
+        <td><strong>Rumah Panjang Batang Ai</strong><small class="note">📝 Akan tiba lewat malam, sekitar jam 10.</small></td>
+        <td>24 Dec → 28 Dec 2026<small>4 malam · 11 tetamu</small></td>
+        <td><strong>RM 640</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="484"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="484"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00493</strong><small>14/10/26 14:51</small></td>
+        <td><div class="who"><span class="avatar sm">AS</span><div><strong>Aina Sofea Ramli</strong><small>aina@gmail.com · 0191234560</small></div></div></td>
+        <td><strong>Perlis Harumanis Farmstay</strong></td>
+        <td>23 Nov → 26 Nov 2026<small>3 malam · 3 tetamu</small></td>
+        <td><strong>RM 330</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="493"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="493"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+          <tr>
+        <td><strong>#TRT00477</strong><small>14/10/26 14:22</small></td>
+        <td><div class="who"><span class="avatar sm">NH</span><div><strong>Nabilah Huda Rosli</strong><small>nabilah@gmail.com · 0123456702</small></div></div></td>
+        <td><strong>The Straits Loft</strong><small class="note">📝 Rombongan keluarga dari Johor.</small></td>
+        <td>10 Dec → 13 Dec 2026<small>3 malam · 4 tetamu</small></td>
+        <td><strong>RM 570</strong></td>
+        <td><span class="badge badge-pending">Menunggu</span></td>
+        <td class="actions">
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="477"><input type="hidden" name="status" value="confirmed">
+              <button class="act act-ok" title="Sahkan">✓ Sahkan</button></form>
+                      <form method="post"><input type="hidden" name="csrf" value=""><input type="hidden" name="booking_id" value="477"><input type="hidden" name="status" value="cancelled">
+              <button class="act act-no" title="Batal">✕ Batal</button></form>
+                  </td>
+      </tr>
+            </tbody>
+  </table>
+  </div>
+</div>
+
+<nav class="pager">
+  <span>73 tempahan · halaman 1 / 5</span>
+  <div>
+              <a href="#" data-tiada class="active">1</a>
+          <a href="#" data-tiada class="">2</a>
+          <a href="#" data-tiada class="">3</a>
+        <a href="#" data-tiada>Seterusnya →</a>  </div>
+</nav>
+  </div>
+</div>
+<script>window.APP_BASE = '/homestaybookingsystem/';</script>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="homestay"></script>
+</body>
+</html>

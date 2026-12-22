@@ -1,7 +1,7 @@
 # Suntik / kemas kini blok "Apa yang digunakan dalam templat ini" di bawah setiap templat.
 # Jalankan dari akar repo:  python3 tools/tpl_info.py
 # Blok dibalut penanda <!--TPL-INFO--> ... <!--/TPL-INFO--> supaya boleh dijana semula.
-import os, re, html
+import json, os, re, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TDIR = os.path.join(ROOT, 'templates')
@@ -214,13 +214,11 @@ SECJS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'secjs.js'
 def esc(s): return html.escape(s, quote=True)
 
 def sistem_html(name):
-    if name == 'penuh-gerak':
-        return ('<div class="ti-c" style="border-color:#16a34a"><b>🏗️ Versi PHP + MySQL sebenar</b><p style="font-size:13.5px;color:#cbd5e1">Halaman ini demo (data dalam pelayar). Versi <b>PHP 8.2 + MySQL</b> ada log masuk 3 peranan (admin, staf hab, rider), data kekal, halaman rider dan import peta OpenStreetMap. ZIP yang sama juga mengandungi demo ini.</p>'
-                '<div class="ti-a" style="margin-top:8px"><a href="../php-kit/gerak-php-kit.zip" download>⬇ Muat turun sistem PHP (gerak-php-kit.zip)</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/php-kit/gerak/README.md" target="_blank" rel="noopener">Panduan pasang ↗</a></div></div>')
-    k = SISTEM.get(name)
-    if not k: return ''
-    return (f'<div class="ti-c" style="border-color:#16a34a"><b>🏗️ Sistem PHP sebenar (bukan demo)</b><p style="font-size:13.5px;color:#cbd5e1">Templat ini hanya demo (data dalam pelayar). Versi <b>PHP 8.2 + SQLite</b> yang boleh terus digunakan ada di sini: log masuk selamat, peraturan perniagaan di pelayan, log aktiviti, siap pasang di cPanel dalam 3 langkah.</p>'
-            f'<div class="ti-a" style="margin-top:8px"><a href="../php-sistem/dist/{k}-php.zip" download>⬇ Muat turun sistem PHP ({k}-php.zip)</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/php-sistem/{k}/README.md" target="_blank" rel="noopener">Panduan pasang ↗</a></div></div>')
+    x = PHP_V.get(name)
+    if not x: return ''
+    kit = x['jenis'] == 'kit'; db = 'MySQL' if x['db'] == 'MySQL' else 'SQLite' if x['db'] == 'SQLite' else 'tanpa pangkalan data'
+    return (f'<div class="ti-c" style="border-color:#16a34a"><b>{"🧰 Kit PHP" if kit else "🐘 Sistem PHP penuh"} (bukan demo)</b><p style="font-size:13.5px;color:#cbd5e1">Halaman ini demo HTML: data dalam pelayar sahaja. {"Kit" if kit else "Sistem"} <b>PHP 8.2 ({db})</b> yang sebenar ada di sini. {"Berfungsi, dan sedia untuk anda sambung." if kit else "Log masuk, data kekal dan peraturan disemak di pelayan."}</p>'
+            f'<div class="ti-a" style="margin-top:8px"><a href="../sistem-php.html#{x["k"]}">▶ Tonton versi PHP</a><a href="../{x["zip"]}" download>⬇ Muat turun ZIP</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/{x["panduan"]}" target="_blank" rel="noopener">Panduan pasang ↗</a></div></div>')
 
 def block(name, src):
     perf, fx, js, comps = M[name]
@@ -256,7 +254,8 @@ def block(name, src):
 <!--/TPL-INFO-->'''
 
 # Demo (localStorage) -> sistem PHP 8.2 + SQLite sebenar dalam php-sistem/ (ZIP siap muat naik ke cPanel)
-SISTEM = {'penuh-' + k: k for k in ('rumahsewa', 'kurierku', 'tiketacara', 'posku', 'stokku', 'invoisku', 'klinikq', 'hadirpintar', 'projekflow', 'crmringkas')}
+# Dijana oleh tools/php_pratonton.py
+PHP_V = {x['templat']: x for x in json.loads(open(os.path.join(os.path.dirname(TDIR), 'js/sistem-php-data.js'), encoding='utf-8').read().split('=', 1)[1].rstrip().rstrip(';')) if x['templat']}
 
 KIT = {'restoran': 'php-kit/restoran', 'korporat': 'php-kit/korporat', 'homestay': 'php-kit/homestay', 'penuh-gerak': 'php-kit/gerak'}
 
@@ -272,7 +271,7 @@ def main():
               f'(struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). '
               f'Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/{name}.html '
               f'Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md'
-              + (f' Versi PHP+MySQL: {kit}/' if kit else '') + (f' Sistem PHP 8.2+SQLite sebenar: php-sistem/{SISTEM[name]}/ (ZIP: php-sistem/dist/{SISTEM[name]}-php.zip).' if name in SISTEM else '') + ' -->')
+              + (f' Versi PHP+MySQL: {kit}/' if kit else '') + (f' Sistem PHP 8.2+SQLite sebenar: php-sistem/{PHP_V[name]["k"]}/ (ZIP: {PHP_V[name]["zip"]}).' if PHP_V.get(name, {}).get('db') == 'SQLite' else '') + ' -->')
         s = s.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + ai + '\n', 1)
         src = s
         i = s.rindex('</body>')

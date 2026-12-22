@@ -161,3 +161,27 @@ function crud(array $c): void {
     }) . '</div>';
     foot();
 }
+
+/* ---- borang dalam <dialog>: dibuka oleh pautan ?borang=..., jadi tiada JS khas setiap borang ---- */
+function gagal(string $m, string $u): void { $l = $_POST; unset($l['csrf'], $l['pass'], $l['pass2']); $_SESSION['lama'] = $l; back($m, 'err', $u); }   // simpan input supaya pengguna tak taip semula
+function lama(string $k, $d = '') { static $l = null; if ($l === null) { $l = $_SESSION['lama'] ?? []; unset($_SESSION['lama']); } return is_string($l[$k] ?? null) ? $l[$k] : $d; }
+function pautan(array $ganti): string { return '?' . http_build_query(array_filter(array_merge($_GET, $ganti), fn($v) => $v !== null && $v !== '')); }
+function balik_ke(): string { $b = post('balik'); return preg_match('/^[a-z_]+\.php(\?[a-z0-9_=&%.-]*)?$/i', $b) ? $b : 'index.php'; }
+function dialog_borang(string $tajuk, string $aksi, array $sorok, string $medan, ?array $padam = null): string {
+    $tutup = basename($_SERVER['SCRIPT_NAME']) . pautan(['borang' => null, 'rid' => null]);
+    $s = fn(array $h) => csrf_field() . implode('', array_map(fn($k, $v) => '<input type="hidden" name="' . e($k) . '" value="' . e((string)$v) . '">', array_keys($h), $h));
+    return '<dialog class="dlg" data-auto open aria-label="' . e($tajuk) . '" data-tutup="' . e($tutup) . '"><form method="post" action="' . e($aksi) . '" id="dlg-f"><h2>' . e($tajuk) . '</h2>' . $s($sorok + ['balik' => $tutup]) . $medan . '</form><div class="dlg-b">'
+        . ($padam ? '<form method="post" action="' . e($aksi) . '" data-sahkan="Padam rekod ini?">' . $s($padam + ['balik' => $tutup]) . '<button class="btn bahaya">Padam</button></form>' : '')
+        . '<a class="btn sekunder" href="' . e($tutup) . '">Batal</a><button class="btn" form="dlg-f">Simpan</button></div></dialog>';
+}
+const BULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+const HARI_PENDEK = ['Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab', 'Ahd'];
+function nama_bulan(string $ym): string { return BULAN[(int)substr($ym, 5, 2) - 1] . ' ' . substr($ym, 0, 4); }
+function geser_bulan(string $ym, int $n): string { return (new DateTimeImmutable($ym . '-01'))->modify(($n >= 0 ? '+' : '') . $n . ' months')->format('Y-m'); }
+function petak_bulan(string $ym): array { $d = new DateTimeImmutable($ym . '-01'); $o = array_fill(0, (int)$d->format('N') - 1, null); for ($i = 1; $i <= (int)$d->format('t'); $i++) { $o[] = $ym . '-' . sprintf('%02d', $i); } return $o; }
+function sah_masa(string $m): bool { return (bool)preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $m); }
+function singkatan(string $n): string { return mb_strtoupper(implode('', array_map(fn($x) => mb_substr($x, 0, 1), array_slice(preg_split('/\s+/', trim($n)), 0, 2)))); }
+function ik(string $n): string {
+    static $p = ['beg' => 'M4 8h16v11H4zM9 8V5h6v3M4 13h16', 'mesej' => 'M4 5h16v11H9l-5 4z', 'invois' => 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', 'tetap' => 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1', 'tambah' => 'M12 5v14M5 12h14', 'kiri' => 'M15 5l-7 7 7 7', 'kanan' => 'M9 5l7 7-7 7', 'kal' => 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', 'padam' => 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13', 'edit' => 'M4 20l1-5L16 4l4 4L9 19z', 'hantar' => 'M4 12l16-8-6 16-3-7z', 'grid' => 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', 'carta' => 'M12 3v9h9A9 9 0 1 1 12 3zM15 3a7 7 0 0 1 6 6h-6z', 'loceng' => 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', 'nota' => 'M6 3h9l4 4v14H6zM9 11h6M9 15h6', 'cari' => 'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 16l4 4', 'bulan' => 'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z', 'turun' => 'M12 4v11M7 11l5 5 5-5M5 20h14', 'cek' => 'M5 12l5 5 9-10'];
+    return '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="' . ($p[$n] ?? '') . '"/></svg>';
+}

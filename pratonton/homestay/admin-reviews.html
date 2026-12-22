@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ulasan Tetamu · Admin Teratak</title>
+  <meta name="theme-color" content="#06231b">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="admin">
+<aside class="sidebar" id="sidebar">
+  <a class="sb-brand" href="admin-index.html">
+    <img src="icons/logo.svg" alt="" width="36" height="36">
+    <div><strong>Teratak<em>.my</em></strong><span>Admin</span></div>
+  </a>
+  <nav class="sb-nav">
+          <a href="admin-index.html" class="">
+        <span>📊</span>Dashboard              </a>
+          <a href="admin-bookings.html" class="">
+        <span>📅</span>Tempahan        <b class="sb-count">73</b>      </a>
+          <a href="admin-homestays.html" class="">
+        <span>🏡</span>Homestay              </a>
+          <a href="admin-users.html" class="">
+        <span>👥</span>Pengguna              </a>
+          <a href="admin-reviews.html" class="active">
+        <span>⭐</span>Ulasan              </a>
+      </nav>
+  <div class="sb-foot">
+    <a href="index.html" target="_blank">🌐 Lihat laman awam</a>
+    <div class="sb-user">
+      <span class="avatar">AT</span>
+      <div><strong>Admin Teratak</strong><small>admin@homestay.com</small></div>
+    </div>
+    <a href="#" data-tiada class="sb-logout">⎋ Log keluar</a>
+  </div>
+</aside>
+<div class="admin-main">
+  <header class="topbar">
+    <button class="sb-toggle" id="sbToggle" aria-label="Menu">☰</button>
+    <div>
+      <h1>Ulasan Tetamu</h1>
+      <small>Selasa, 22 Disember 2026</small>
+    </div>
+    <a class="btn btn-sm btn-gold" href="admin-bookings-status-pending.html">🔔 73 menunggu</a>
+  </header>
+    <div class="admin-content">
+<div class="apanel dist">
+      <a href="#" data-tiada class="dist-row ">
+      <span>5 ★</span><i class="bar"><b style="width:62%"></b></i><small>94</small>
+    </a>
+      <a href="#" data-tiada class="dist-row ">
+      <span>4 ★</span><i class="bar"><b style="width:32%"></b></i><small>49</small>
+    </a>
+      <a href="#" data-tiada class="dist-row ">
+      <span>3 ★</span><i class="bar"><b style="width:6%"></b></i><small>9</small>
+    </a>
+      <a href="#" data-tiada class="dist-row ">
+      <span>2 ★</span><i class="bar"><b style="width:0%"></b></i><small>0</small>
+    </a>
+      <a href="#" data-tiada class="dist-row ">
+      <span>1 ★</span><i class="bar"><b style="width:0%"></b></i><small>0</small>
+    </a>
+  </div>
+<div class="rgrid">
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">ZA</span><div><strong>Zulaikha Ahmad</strong><small>Perlis Harumanis Farmstay</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Overall bagus, WiFi kadang-kadang perlahan.</p>
+      <footer>
+        <small class="muted">15 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="151"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">AS</span><div><strong>Aina Sofea Ramli</strong><small>Melaka Peranakan Mansion</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Lokasi strategik, dekat dengan semua tempat makan sedap.</p>
+      <footer>
+        <small class="muted">15 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="152"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">PD</span><div><strong>Pengguna Demo</strong><small>Rumah Minang Seri Menanti</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pengalaman paling best tahun ni. Highly recommended untuk family!</p>
+      <footer>
+        <small class="muted">15 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="150"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">AH</span><div><strong>Amirul Hakim Zainal</strong><small>Kuching Riverside Studio</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Overall bagus, WiFi kadang-kadang perlahan.</p>
+      <footer>
+        <small class="muted">14 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="146"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">KA</span><div><strong>Khairul Anuar Salleh</strong><small>Villa Tepi Sawah</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Suasana tenang, sesuai untuk rehatkan minda.</p>
+      <footer>
+        <small class="muted">14 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="143"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">RA</span><div><strong>Rajesh a/l Kumar</strong><small>Rumah Tok Wan Heritage</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pengalaman paling best tahun ni. Highly recommended untuk family!</p>
+      <footer>
+        <small class="muted">14 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="139"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">AS</span><div><strong>Aina Sofea Ramli</strong><small>KLCC Skyline Suite</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Tuan rumah responsif, harga berbaloi.</p>
+      <footer>
+        <small class="muted">14 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="131"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">TW</span><div><strong>Tan Wei Ming</strong><small>Desaru Coast Villa</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pengalaman paling best tahun ni. Highly recommended untuk family!</p>
+      <footer>
+        <small class="muted">13 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="136"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">SN</span><div><strong>Siti Nurhaliza Kamal</strong><small>Villa Damai Tioman</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Lokasi strategik, dekat dengan semua tempat makan sedap.</p>
+      <footer>
+        <small class="muted">11 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="149"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">NH</span><div><strong>Nabilah Huda Rosli</strong><small>Rumah Kebun Sungai Lembing</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pengalaman paling best tahun ni. Highly recommended untuk family!</p>
+      <footer>
+        <small class="muted">10 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="148"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">PA</span><div><strong>Priya a/p Subramaniam</strong><small>Villa Kayu Putrajaya</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Tuan rumah responsif, harga berbaloi.</p>
+      <footer>
+        <small class="muted">09 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="132"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">RA</span><div><strong>Rajesh a/l Kumar</strong><small>D&#039;Kinabalu Highland Lodge</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Terbaik! Sama macam dalam gambar, malah lagi cantik.</p>
+      <footer>
+        <small class="muted">09 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="140"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">JL</span><div><strong>Jason Lee Chong</strong><small>Kuching Riverside Studio</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Terbaik! Sama macam dalam gambar, malah lagi cantik.</p>
+      <footer>
+        <small class="muted">07 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="135"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">LM</span><div><strong>Lim Mei Ling</strong><small>Perlis Harumanis Farmstay</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Lokasi strategik, dekat dengan semua tempat makan sedap.</p>
+      <footer>
+        <small class="muted">06 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="147"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">SA</span><div><strong>Syafiq Aiman Roslan</strong><small>Casa Laut Biru</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Terbaik! Sama macam dalam gambar, malah lagi cantik.</p>
+      <footer>
+        <small class="muted">04 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="145"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">HM</span><div><strong>Hidayah Mokhtar</strong><small>Chalet Pantai Cherating</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pemandangan memang cantik gila, anak-anak seronok sangat.</p>
+      <footer>
+        <small class="muted">03 Oct 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="137"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">KA</span><div><strong>Khairul Anuar Salleh</strong><small>Rumah Panjang Batang Ai</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pengalaman paling best tahun ni. Highly recommended untuk family!</p>
+      <footer>
+        <small class="muted">28 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="126"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">AS</span><div><strong>Aina Sofea Ramli</strong><small>Rumah Minang Seri Menanti</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Rumah selesa dan bersih, cuma parkir agak terhad.</p>
+      <footer>
+        <small class="muted">28 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="144"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">HM</span><div><strong>Hidayah Mokhtar</strong><small>Rumah Kebun Sungai Lembing</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Lokasi strategik, dekat dengan semua tempat makan sedap.</p>
+      <footer>
+        <small class="muted">27 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="127"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">FN</span><div><strong>Farah Nadia Osman</strong><small>Semporna Water Villa</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Suasana tenang, sesuai untuk rehatkan minda.</p>
+      <footer>
+        <small class="muted">26 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="142"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">PD</span><div><strong>Pengguna Demo</strong><small>The Straits Loft</small></div></div>
+        <span class="stars" aria-label="3.0 bintang">★★★☆☆</span>      </header>
+      <p>Lokasi agak jauh dari jalan utama, tapi tempatnya cantik.</p>
+      <footer>
+        <small class="muted">26 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="134"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">SN</span><div><strong>Siti Nurhaliza Kamal</strong><small>Rumah Limas Johor</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Rumah selesa dan bersih, cuma parkir agak terhad.</p>
+      <footer>
+        <small class="muted">25 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="141"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">KA</span><div><strong>Khairul Anuar Salleh</strong><small>Villa Tepi Sawah</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Overall bagus, WiFi kadang-kadang perlahan.</p>
+      <footer>
+        <small class="muted">25 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="138"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">KA</span><div><strong>Khairul Anuar Salleh</strong><small>Kampung Kraftangan Homestay</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pengalaman paling best tahun ni. Highly recommended untuk family!</p>
+      <footer>
+        <small class="muted">21 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="125"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">IH</span><div><strong>Irfan Haziq Baharom</strong><small>Rumah Panjang Batang Ai</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!</p>
+      <footer>
+        <small class="muted">21 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="122"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">FN</span><div><strong>Farah Nadia Osman</strong><small>Penang Shophouse Suite</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pemandangan memang cantik gila, anak-anak seronok sangat.</p>
+      <footer>
+        <small class="muted">17 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="129"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">AH</span><div><strong>Amirul Hakim Zainal</strong><small>Fraser&#039;s Hill Cottage</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Kemudahan lengkap, check-in mudah. 10/10.</p>
+      <footer>
+        <small class="muted">16 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="133"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">DW</span><div><strong>Daniel Wong</strong><small>Homestay Seri Kampung</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Suasana tenang, sesuai untuk rehatkan minda.</p>
+      <footer>
+        <small class="muted">15 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="130"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">HM</span><div><strong>Hidayah Mokhtar</strong><small>Melaka Peranakan Mansion</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pengalaman paling best tahun ni. Highly recommended untuk family!</p>
+      <footer>
+        <small class="muted">15 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="120"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">JL</span><div><strong>Jason Lee Chong</strong><small>Chalet Pantai Cherating</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pengalaman paling best tahun ni. Highly recommended untuk family!</p>
+      <footer>
+        <small class="muted">13 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="116"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">PD</span><div><strong>Pengguna Demo</strong><small>Rumah Kebun Sungai Lembing</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Overall bagus, WiFi kadang-kadang perlahan.</p>
+      <footer>
+        <small class="muted">12 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="128"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">AH</span><div><strong>Amirul Hakim Zainal</strong><small>Villa Damai Tioman</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Kemudahan lengkap, check-in mudah. 10/10.</p>
+      <footer>
+        <small class="muted">11 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="114"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">DW</span><div><strong>Daniel Wong</strong><small>Fraser&#039;s Hill Cottage</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!</p>
+      <footer>
+        <small class="muted">10 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="104"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">DW</span><div><strong>Daniel Wong</strong><small>Rumah Tok Wan Heritage</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Lokasi strategik, dekat dengan semua tempat makan sedap.</p>
+      <footer>
+        <small class="muted">09 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="113"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">NA</span><div><strong>Nur Aisyah binti Hassan</strong><small>Port Dickson Beach House</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Overall bagus, WiFi kadang-kadang perlahan.</p>
+      <footer>
+        <small class="muted">08 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="105"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">HM</span><div><strong>Hidayah Mokhtar</strong><small>Casa Laut Biru</small></div></div>
+        <span class="stars" aria-label="3.0 bintang">★★★☆☆</span>      </header>
+      <p>Okay untuk harga ini, tapi boleh diperbaiki dari segi kebersihan bilik air.</p>
+      <footer>
+        <small class="muted">08 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="100"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">HM</span><div><strong>Hidayah Mokhtar</strong><small>Melaka Peranakan Mansion</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Lokasi strategik, dekat dengan semua tempat makan sedap.</p>
+      <footer>
+        <small class="muted">06 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="117"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">TW</span><div><strong>Tan Wei Ming</strong><small>Bagan Lalang Beach Chalet</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Tuan rumah responsif, harga berbaloi.</p>
+      <footer>
+        <small class="muted">04 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="115"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">PA</span><div><strong>Priya a/p Subramaniam</strong><small>Rumah Minang Seri Menanti</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Terbaik! Sama macam dalam gambar, malah lagi cantik.</p>
+      <footer>
+        <small class="muted">03 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="103"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">NA</span><div><strong>Nur Aisyah binti Hassan</strong><small>Labuan Ocean Breeze</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Rumah selesa dan bersih, cuma parkir agak terhad.</p>
+      <footer>
+        <small class="muted">02 Sep 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="94"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">MH</span><div><strong>Muhammad Hafiz Ismail</strong><small>Bagan Lalang Beach Chalet</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!</p>
+      <footer>
+        <small class="muted">31 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="123"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">TW</span><div><strong>Tan Wei Ming</strong><small>Rumah Tok Wan Heritage</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pengalaman paling best tahun ni. Highly recommended untuk family!</p>
+      <footer>
+        <small class="muted">29 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="111"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">LM</span><div><strong>Lim Mei Ling</strong><small>Homestay Seri Kampung</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!</p>
+      <footer>
+        <small class="muted">29 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="118"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">KA</span><div><strong>Khairul Anuar Salleh</strong><small>Chalet Pantai Cherating</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Overall bagus, WiFi kadang-kadang perlahan.</p>
+      <footer>
+        <small class="muted">29 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="98"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">AH</span><div><strong>Amirul Hakim Zainal</strong><small>Kampung Kraftangan Homestay</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Lokasi strategik, dekat dengan semua tempat makan sedap.</p>
+      <footer>
+        <small class="muted">28 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="124"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">MH</span><div><strong>Muhammad Hafiz Ismail</strong><small>Rumah Kebun Sungai Lembing</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Tuan rumah responsif, harga berbaloi.</p>
+      <footer>
+        <small class="muted">27 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="106"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">SN</span><div><strong>Siti Nurhaliza Kamal</strong><small>Pinewood Retreat</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Tuan rumah responsif, harga berbaloi.</p>
+      <footer>
+        <small class="muted">25 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="121"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">MH</span><div><strong>Muhammad Hafiz Ismail</strong><small>KLCC Skyline Suite</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Sangat bersih dan selesa, tuan rumah sangat peramah. Pasti datang lagi!</p>
+      <footer>
+        <small class="muted">25 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="110"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">TW</span><div><strong>Tan Wei Ming</strong><small>Rumah Limas Johor</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Lokasi strategik, dekat dengan semua tempat makan sedap.</p>
+      <footer>
+        <small class="muted">25 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="112"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">LM</span><div><strong>Lim Mei Ling</strong><small>Rumah Minang Seri Menanti</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Overall bagus, WiFi kadang-kadang perlahan.</p>
+      <footer>
+        <small class="muted">24 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="88"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">ZA</span><div><strong>Zulaikha Ahmad</strong><small>Desaru Coast Villa</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Tuan rumah responsif, harga berbaloi.</p>
+      <footer>
+        <small class="muted">24 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="95"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">LM</span><div><strong>Lim Mei Ling</strong><small>The Straits Loft</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Overall bagus, WiFi kadang-kadang perlahan.</p>
+      <footer>
+        <small class="muted">23 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="96"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">PD</span><div><strong>Pengguna Demo</strong><small>D&#039;Kinabalu Highland Lodge</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Kemudahan lengkap, check-in mudah. 10/10.</p>
+      <footer>
+        <small class="muted">20 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="83"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">PD</span><div><strong>Pengguna Demo</strong><small>Penang Shophouse Suite</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Overall bagus, WiFi kadang-kadang perlahan.</p>
+      <footer>
+        <small class="muted">20 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="119"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">SN</span><div><strong>Siti Nurhaliza Kamal</strong><small>Teratak Air Terjun</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Kemudahan lengkap, check-in mudah. 10/10.</p>
+      <footer>
+        <small class="muted">19 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="102"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">NI</span><div><strong>Nurul Izzah Yusof</strong><small>Rumah Kebun Sungai Lembing</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Pengalaman paling best tahun ni. Highly recommended untuk family!</p>
+      <footer>
+        <small class="muted">19 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="108"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">SN</span><div><strong>Siti Nurhaliza Kamal</strong><small>Rumah Tok Wan Heritage</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Rumah selesa dan bersih, cuma parkir agak terhad.</p>
+      <footer>
+        <small class="muted">14 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="97"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">DW</span><div><strong>Daniel Wong</strong><small>Casa Laut Biru</small></div></div>
+        <span class="stars" aria-label="4.0 bintang">★★★★☆</span>      </header>
+      <p>Suasana tenang, sesuai untuk rehatkan minda.</p>
+      <footer>
+        <small class="muted">14 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="76"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">PD</span><div><strong>Pengguna Demo</strong><small>Teratak Bukit Indah</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Lokasi strategik, dekat dengan semua tempat makan sedap.</p>
+      <footer>
+        <small class="muted">13 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="91"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+      <article class="apanel rcard">
+      <header>
+        <div class="who"><span class="avatar sm">NA</span><div><strong>Nur Aisyah binti Hassan</strong><small>Rumah Limas Johor</small></div></div>
+        <span class="stars" aria-label="5.0 bintang">★★★★★</span>      </header>
+      <p>Kemudahan lengkap, check-in mudah. 10/10.</p>
+      <footer>
+        <small class="muted">11 Aug 2026</small>
+        <form method="post" onsubmit="return confirm('Padam ulasan ini?')"><input type="hidden" name="csrf" value=""><input type="hidden" name="delete_id" value="109"><button class="act act-no">🗑 Padam</button></form>
+      </footer>
+    </article>
+  </div>
+  </div>
+</div>
+<script>window.APP_BASE = '/homestaybookingsystem/';</script>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="homestay"></script>
+</body>
+</html>

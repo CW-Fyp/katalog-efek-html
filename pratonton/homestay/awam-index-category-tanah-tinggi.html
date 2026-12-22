@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head><meta name="robots" content="noindex">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Homestay pilihan seluruh Malaysia · Teratak</title>
+  <meta name="description" content="Tempah homestay terbaik di seluruh Malaysia: kampung, pantai, tanah tinggi dan villa mewah.">
+  <meta name="theme-color" content="#0b3b2e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Teratak">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home">
+<header class="nav nav-transparent" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="awam-index.html">
+      <img src="icons/logo.svg" alt="" width="34" height="34">
+      <span>Teratak<em>.my</em></span>
+    </a>
+    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" id="navToggle"><span></span><span></span><span></span></button>
+    <nav class="links" id="navLinks">
+      <a href="awam-index.html" class="active">Utama</a>
+      <a href="awam-index.html#senarai">Homestay</a>
+      <a href="awam-index.html#destinasi">Destinasi</a>
+              <a href="awam-login.html" class="">Log Masuk</a>
+        <a href="awam-register.html" class="btn btn-gold btn-sm">Daftar Percuma</a>
+            <button class="btn btn-ghost btn-sm install-btn" id="installBtn" hidden>⬇ Pasang App</button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=2000&q=80&auto=format&fit=crop')"></div>
+  <div class="hero-shade"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow reveal">✦ Lebih 32 homestay terpilih di 16 negeri</span>
+    <h1 class="reveal">Rasai <em>Malaysia</em><br>dari pintu rumah yang istimewa.</h1>
+    <p class="lead reveal">Rumah kampung warisan, chalet tepi laut dan villa di puncak bukit. Tempah dalam beberapa saat, terus dengan tuan rumah.</p>
+
+    <form class="searchbar reveal" action="#" method="get">
+      <label>
+        <span>Destinasi</span>
+        <input type="text" name="q" placeholder="Langkawi, Cameron, Melaka..." value="" list="destList">
+      </label>
+      <label>
+        <span>Negeri</span>
+        <select name="state">
+          <option value="">Semua negeri</option>
+          <option >Pahang</option><option >Perak</option><option >Terengganu</option><option >Johor</option><option >Melaka</option><option >Negeri Sembilan</option><option >Sabah</option><option >Sarawak</option><option >Selangor</option><option >Kedah</option><option >Kelantan</option><option >Kuala Lumpur</option><option >Labuan</option><option >Perlis</option><option >Pulau Pinang</option><option >Putrajaya</option>        </select>
+      </label>
+      <label>
+        <span>Tetamu</span>
+        <select name="guests">
+          <option value="">Berapa orang?</option>
+          <option value="2" >2+ orang</option><option value="4" >4+ orang</option><option value="6" >6+ orang</option><option value="8" >8+ orang</option><option value="10" >10+ orang</option><option value="12" >12+ orang</option>        </select>
+      </label>
+      <button class="btn btn-gold btn-lg" type="submit">🔍 Cari</button>
+      <datalist id="destList"><option value="Pahang"><option value="Perak"><option value="Terengganu"><option value="Johor"><option value="Melaka"><option value="Negeri Sembilan"><option value="Sabah"><option value="Sarawak"><option value="Selangor"><option value="Kedah"><option value="Kelantan"><option value="Kuala Lumpur"><option value="Labuan"><option value="Perlis"><option value="Pulau Pinang"><option value="Putrajaya"></datalist>
+    </form>
+
+    <div class="hero-stats reveal">
+      <div><b data-count="32">0</b><span>Homestay</span></div>
+      <div><b data-count="388">0</b><span>Penginapan berjaya</span></div>
+      <div><b>4.6★</b><span>Purata ulasan</span></div>
+    </div>
+  </div>
+  <a href="#kategori" class="scroll-cue" aria-label="Skrol ke bawah"><span></span></a>
+</section>
+
+<section class="section" id="kategori">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dark">Pilih gaya percutian</span>
+      <h2>Setiap jiwa ada <em>teratak</em>nya</h2>
+    </div>
+    <div class="cats">
+              <a class="cat reveal " href="awam-index-category-kampung.html#senarai">
+          <span class="cat-icon">🛖</span>
+          <strong>Kampung</strong>
+          <small>8 pilihan</small>
+        </a>
+              <a class="cat reveal " href="awam-index-category-bandar.html#senarai">
+          <span class="cat-icon">🌆</span>
+          <strong>Bandar</strong>
+          <small>6 pilihan</small>
+        </a>
+              <a class="cat reveal " href="awam-index-category-pantai.html#senarai">
+          <span class="cat-icon">🏖️</span>
+          <strong>Pantai</strong>
+          <small>6 pilihan</small>
+        </a>
+              <a class="cat reveal " href="awam-index-category-villa.html#senarai">
+          <span class="cat-icon">🏰</span>
+          <strong>Villa</strong>
+          <small>5 pilihan</small>
+        </a>
+              <a class="cat reveal active" href="awam-index-category-tanah-tinggi.html#senarai">
+          <span class="cat-icon">⛰️</span>
+          <strong>Tanah Tinggi</strong>
+          <small>4 pilihan</small>
+        </a>
+              <a class="cat reveal " href="awam-index-category-chalet.html#senarai">
+          <span class="cat-icon">🌲</span>
+          <strong>Chalet</strong>
+          <small>3 pilihan</small>
+        </a>
+          </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Koleksi eksklusif</span>
+      <h2>Pilihan <em>editor</em> musim ini</h2>
+      <p>Diinap, dinilai dan disayangi. Enam kediaman yang membuatkan tetamu kembali lagi.</p>
+    </div>
+    <div class="featured">
+              <a class="feat reveal feat-xl" href="awam-homestay-id-10.html">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Villa Damai Tioman">
+          <div class="feat-info">
+            <span class="tag tag-gold">★ 5.0 · Villa</span>
+            <h3>Villa Damai Tioman</h3>
+            <p>📍 Pulau Tioman, Pahang · dari RM 520/malam</p>
+          </div>
+        </a>
+              <a class="feat reveal " href="awam-homestay-id-17.html">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Semporna Water Villa">
+          <div class="feat-info">
+            <span class="tag tag-gold">★ 4.6 · Pantai</span>
+            <h3>Semporna Water Villa</h3>
+            <p>📍 Semporna, Sabah · dari RM 480/malam</p>
+          </div>
+        </a>
+              <a class="feat reveal " href="awam-homestay-id-15.html">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="KLCC Skyline Suite">
+          <div class="feat-info">
+            <span class="tag tag-gold">★ 4.5 · Bandar</span>
+            <h3>KLCC Skyline Suite</h3>
+            <p>📍 Kuala Lumpur, Kuala Lumpur · dari RM 350/malam</p>
+          </div>
+        </a>
+              <a class="feat reveal " href="awam-homestay-id-3.html">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Villa Tepi Sawah">
+          <div class="feat-info">
+            <span class="tag tag-gold">★ 4.3 · Villa</span>
+            <h3>Villa Tepi Sawah</h3>
+            <p>📍 Langkawi, Kedah · dari RM 380/malam</p>
+          </div>
+        </a>
+              <a class="feat reveal " href="awam-homestay-id-5.html">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Casa Laut Biru">
+          <div class="feat-info">
+            <span class="tag tag-gold">★ 4.3 · Pantai</span>
+            <h3>Casa Laut Biru</h3>
+            <p>📍 Pulau Perhentian, Terengganu · dari RM 420/malam</p>
+          </div>
+        </a>
+              <a class="feat reveal " href="awam-homestay-id-26.html">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Desaru Coast Villa">
+          <div class="feat-info">
+            <span class="tag tag-gold">★ 4.0 · Villa</span>
+            <h3>Desaru Coast Villa</h3>
+            <p>📍 Desaru, Johor · dari RM 460/malam</p>
+          </div>
+        </a>
+          </div>
+  </div>
+</section>
+
+<section class="section" id="senarai">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dark">Hasil carian</span>
+      <h2>4 tempat menanti <em>anda</em></h2>
+    </div>
+
+    <form class="filters reveal" method="get" action="#">
+      <input type="search" name="q" placeholder="Cari nama atau lokasi..." value="">
+      <select name="state"><option value="">Semua negeri</option><option >Pahang</option><option >Perak</option><option >Terengganu</option><option >Johor</option><option >Melaka</option><option >Negeri Sembilan</option><option >Sabah</option><option >Sarawak</option><option >Selangor</option><option >Kedah</option><option >Kelantan</option><option >Kuala Lumpur</option><option >Labuan</option><option >Perlis</option><option >Pulau Pinang</option><option >Putrajaya</option></select>
+      <select name="category"><option value="">Semua kategori</option><option >Kampung</option><option >Bandar</option><option >Pantai</option><option >Villa</option><option selected>Tanah Tinggi</option><option >Chalet</option></select>
+      <select name="max_price">
+        <option value="">Semua harga</option>
+        <option value="150" >Bawah RM150</option><option value="200" >Bawah RM200</option><option value="300" >Bawah RM300</option><option value="400" >Bawah RM400</option>      </select>
+      <select name="sort">
+                  <option value="popular" selected>Paling popular</option>
+                  <option value="rating" >Rating tertinggi</option>
+                  <option value="price_low" >Harga: rendah ke tinggi</option>
+                  <option value="price_high" >Harga: tinggi ke rendah</option>
+                  <option value="newest" >Terbaru</option>
+              </select>
+      <input type="hidden" name="guests" value="">
+      <button class="btn" type="submit">Tapis</button>
+      <a class="btn btn-ghost-dark" href="awam-index.html#senarai">Set semula</a>    </form>
+
+    <div class="grid">
+        <article class="card reveal ">
+    <a class="card-media" href="homestay-id-6.html">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pinewood Retreat" onerror="this.closest('.card-media').classList.add('noimg')">
+      <span class="tag">Tanah Tinggi</span>
+          </a>
+    <div class="card-body">
+      <div class="card-top">
+        <span class="loc">📍 Bukit Tinggi, Pahang</span>
+        <span class="rating">★ 4.2 <small>(5)</small></span>      </div>
+      <h3><a href="homestay-id-6.html">Pinewood Retreat</a></h3>
+      <p class="meta">3 bilik · 8 tetamu</p>
+      <div class="card-foot">
+        <span class="price">RM 260<small> / malam</small></span>
+        <a class="btn btn-sm" href="homestay-id-6.html">Tempah</a>
+      </div>
+    </div>
+  </article>
+  <article class="card reveal ">
+    <a class="card-media" href="homestay-id-8.html">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="D&#039;Kinabalu Highland Lodge" onerror="this.closest('.card-media').classList.add('noimg')">
+      <span class="tag">Tanah Tinggi</span>
+          </a>
+    <div class="card-body">
+      <div class="card-top">
+        <span class="loc">📍 Kundasang, Sabah</span>
+        <span class="rating">★ 5.0 <small>(4)</small></span>      </div>
+      <h3><a href="homestay-id-8.html">D&#039;Kinabalu Highland Lodge</a></h3>
+      <p class="meta">3 bilik · 8 tetamu</p>
+      <div class="card-foot">
+        <span class="price">RM 280<small> / malam</small></span>
+        <a class="btn btn-sm" href="homestay-id-8.html">Tempah</a>
+      </div>
+    </div>
+  </article>
+  <article class="card reveal ">
+    <a class="card-media" href="homestay-id-21.html">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Fraser&#039;s Hill Cottage" onerror="this.closest('.card-media').classList.add('noimg')">
+      <span class="tag">Tanah Tinggi</span>
+          </a>
+    <div class="card-body">
+      <div class="card-top">
+        <span class="loc">📍 Bukit Fraser, Pahang</span>
+        <span class="rating">★ 4.8 <small>(4)</small></span>      </div>
+      <h3><a href="homestay-id-21.html">Fraser&#039;s Hill Cottage</a></h3>
+      <p class="meta">3 bilik · 6 tetamu</p>
+      <div class="card-foot">
+        <span class="price">RM 300<small> / malam</small></span>
+        <a class="btn btn-sm" href="homestay-id-21.html">Tempah</a>
+      </div>
+    </div>
+  </article>
+  <article class="card reveal ">
+    <a class="card-media" href="homestay-id-2.html">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Teratak Bukit Indah" onerror="this.closest('.card-media').classList.add('noimg')">
+      <span class="tag">Tanah Tinggi</span>
+          </a>
+    <div class="card-body">
+      <div class="card-top">
+        <span class="loc">📍 Cameron Highlands, Pahang</span>
+        <span class="rating">★ 4.5 <small>(4)</small></span>      </div>
+      <h3><a href="homestay-id-2.html">Teratak Bukit Indah</a></h3>
+      <p class="meta">2 bilik · 6 tetamu</p>
+      <div class="card-foot">
+        <span class="price">RM 220<small> / malam</small></span>
+        <a class="btn btn-sm" href="homestay-id-2.html">Tempah</a>
+      </div>
+    </div>
+  </article>
+    </div>
+      </div>
+</section>
+
+<section class="section section-cream" id="destinasi">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dark">Jelajah negeri</span>
+      <h2>Dari <em>Perlis</em> ke <em>Sabah</em></h2>
+    </div>
+    <div class="dests">
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Pahang</strong><small>7 homestay · dari RM 130</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Perak</strong><small>3 homestay · dari RM 120</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Terengganu</strong><small>3 homestay · dari RM 150</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Johor</strong><small>2 homestay · dari RM 140</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Melaka</strong><small>2 homestay · dari RM 190</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Negeri Sembilan</strong><small>2 homestay · dari RM 150</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Sabah</strong><small>2 homestay · dari RM 280</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Sarawak</strong><small>2 homestay · dari RM 160</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Selangor</strong><small>2 homestay · dari RM 210</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Kedah</strong><small>1 homestay · dari RM 380</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Kelantan</strong><small>1 homestay · dari RM 130</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Kuala Lumpur</strong><small>1 homestay · dari RM 350</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1544984243-ec57ea16fe25?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Labuan</strong><small>1 homestay · dari RM 230</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Perlis</strong><small>1 homestay · dari RM 110</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Pulau Pinang</strong><small>1 homestay · dari RM 240</small></div>
+        </a>
+              <a class="dest reveal" href="#" data-tiada>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div><strong>Putrajaya</strong><small>1 homestay · dari RM 400</small></div>
+        </a>
+          </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dark">Kata tetamu</span>
+      <h2>Kenangan yang <em>dibawa pulang</em></h2>
+    </div>
+    <div class="testis">
+              <figure class="testi reveal">
+          <span class="stars" aria-label="5.0 bintang">★★★★★</span>          <blockquote>“Lokasi strategik, dekat dengan semua tempat makan sedap.”</blockquote>
+          <figcaption>
+            <span class="avatar">AS</span>
+            <span><strong>Aina Sofea Ramli</strong><small>Menginap di Melaka Peranakan Mansion</small></span>
+          </figcaption>
+        </figure>
+              <figure class="testi reveal">
+          <span class="stars" aria-label="5.0 bintang">★★★★★</span>          <blockquote>“Pengalaman paling best tahun ni. Highly recommended untuk family!”</blockquote>
+          <figcaption>
+            <span class="avatar">PD</span>
+            <span><strong>Pengguna Demo</strong><small>Menginap di Rumah Minang Seri Menanti</small></span>
+          </figcaption>
+        </figure>
+              <figure class="testi reveal">
+          <span class="stars" aria-label="5.0 bintang">★★★★★</span>          <blockquote>“Pengalaman paling best tahun ni. Highly recommended untuk family!”</blockquote>
+          <figcaption>
+            <span class="avatar">RA</span>
+            <span><strong>Rajesh a/l Kumar</strong><small>Menginap di Rumah Tok Wan Heritage</small></span>
+          </figcaption>
+        </figure>
+              <figure class="testi reveal">
+          <span class="stars" aria-label="5.0 bintang">★★★★★</span>          <blockquote>“Pengalaman paling best tahun ni. Highly recommended untuk family!”</blockquote>
+          <figcaption>
+            <span class="avatar">TW</span>
+            <span><strong>Tan Wei Ming</strong><small>Menginap di Desaru Coast Villa</small></span>
+          </figcaption>
+        </figure>
+              <figure class="testi reveal">
+          <span class="stars" aria-label="5.0 bintang">★★★★★</span>          <blockquote>“Lokasi strategik, dekat dengan semua tempat makan sedap.”</blockquote>
+          <figcaption>
+            <span class="avatar">SN</span>
+            <span><strong>Siti Nurhaliza Kamal</strong><small>Menginap di Villa Damai Tioman</small></span>
+          </figcaption>
+        </figure>
+              <figure class="testi reveal">
+          <span class="stars" aria-label="5.0 bintang">★★★★★</span>          <blockquote>“Pengalaman paling best tahun ni. Highly recommended untuk family!”</blockquote>
+          <figcaption>
+            <span class="avatar">NH</span>
+            <span><strong>Nabilah Huda Rosli</strong><small>Menginap di Rumah Kebun Sungai Lembing</small></span>
+          </figcaption>
+        </figure>
+          </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="why">
+      <div class="why-item reveal"><span>🔒</span><h4>Tempahan selamat</h4><p>Tiada pertindihan tarikh. Sistem menyemak kekosongan secara masa nyata.</p></div>
+      <div class="why-item reveal"><span>⚡</span><h4>Sah dalam masa singkat</h4><p>Tuan rumah mengesahkan tempahan anda terus melalui panel admin.</p></div>
+      <div class="why-item reveal"><span>💬</span><h4>Mak Teh sedia membantu</h4><p>Pembantu chat yang kenal setiap homestay, 24 jam sehari.</p></div>
+      <div class="why-item reveal"><span>📱</span><h4>Pasang sebagai app</h4><p>Simpan di skrin utama telefon dan buka walaupun talian lemah.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container cta-inner reveal">
+    <div>
+      <h2>Bawa <em>Teratak</em> dalam poket anda</h2>
+      <p>Pasang app kami untuk akses pantas, notifikasi tempahan dan mod luar talian.</p>
+    </div>
+    <div class="cta-actions">
+      <button class="btn btn-gold btn-lg" data-install>📲 Pasang App Percuma</button>
+      <a class="btn btn-ghost btn-lg" href="awam-register.html">Daftar Akaun</a>    </div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand brand-light" href="awam-index.html">
+        <img src="icons/logo.svg" alt="" width="34" height="34">
+        <span>Teratak<em>.my</em></span>
+      </a>
+      <p class="footer-about">Menghubungkan anda dengan homestay paling istimewa di 14 negeri, dari rumah kampung warisan hingga villa tepi laut.</p>
+    </div>
+    <div>
+      <h4>Terokai</h4>
+      <a href="awam-index-category-pantai.html#senarai">Homestay Pantai</a>
+      <a href="awam-index-category-tanah-tinggi.html#senarai">Tanah Tinggi</a>
+      <a href="awam-index-category-kampung.html#senarai">Rumah Kampung</a>
+      <a href="awam-index-category-villa.html#senarai">Villa Mewah</a>
+    </div>
+    <div>
+      <h4>Akaun</h4>
+      <a href="awam-login.html">Log Masuk Pengguna</a>
+      <a href="awam-register.html">Daftar Akaun</a>
+      <a href="awam-my-bookings.html">Tempahan Saya</a>
+      <a href="awam-admin-login.html">Portal Admin</a>
+    </div>
+    <div>
+      <h4>Hubungi</h4>
+      <p>📞 +60 12-345 6789</p>
+      <p>✉️ hello@teratak.my</p>
+      <p>🕘 Setiap hari, 8 pagi – 11 malam</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 Teratak.my · Homestay Booking System</span>
+    <span>Dibina dengan ❤️ di Malaysia</span>
+  </div>
+</footer>
+
+<!-- Chatbot -->
+<div class="chatbot" id="chatbot">
+  <button class="chat-fab" id="chatFab" aria-label="Buka pembantu chat">
+    <svg class="chat-fab-icon" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#06231b" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.4 1.2 4.6 3.2 6.1L4.5 21l4-2.1c1.1.3 2.3.5 3.5.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3Zm-4.5 9.7a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm4.5 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm4.5 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></svg>
+    <span class="chat-fab-ping"></span>
+  </button>
+  <section class="chat-window" id="chatWindow" aria-label="Chat dengan Mak Teh" hidden>
+    <header class="chat-head">
+      <div class="chat-avatar">MT</div>
+      <div>
+        <strong>Mak Teh</strong>
+        <small><span class="dot"></span> Pembantu maya · dalam talian</small>
+      </div>
+      <button class="chat-close" id="chatClose" aria-label="Tutup chat">✕</button>
+    </header>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form class="chat-input" id="chatForm" autocomplete="off">
+      <input type="text" id="chatText" placeholder="Tanya apa sahaja..." maxlength="300" aria-label="Mesej">
+      <button type="submit" aria-label="Hantar">➤</button>
+    </form>
+  </section>
+</div>
+
+<script>window.APP_BASE = '/homestaybookingsystem/';</script>
+<script src="assets/app.js" defer></script>
+<script src="assets/chatbot.js" defer></script>
+<script src="../pratonton.js" data-k="homestay"></script>
+</body>
+</html>

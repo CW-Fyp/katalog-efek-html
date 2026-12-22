@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punch kehadiran · HadirPintar</title>
+<meta name="theme-color" content="#e11d48"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%E2%8F%B0%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#e11d48;--cg:#be123c}</style></head>
+<body class="awam">
+<header class="atas-awam"><a class="jenama" href="awam-kiosk.html"><span>⏰</span>HadirPintar</a>
+<nav><a href="awam-kiosk.html" class="aktif">Punch masuk/keluar</a><a class="btn kecil" href="awam-login.html">Log masuk staf</a></nav></header>
+<main class="isi awam-isi">
+<div class="tajuk-h"><h1>Punch kehadiran</h1><p>Masukkan ID staf dan PIN anda. Tekan pertama = masuk, kedua = keluar.</p></div>
+<div class="kad" style="max-width:460px;text-align:center"><div style="font-size:3rem;font-weight:900" id="jam">21:15</div><div class="senyap">22/12/2026</div></div><form method="post" class="kad borang" style="max-width:460px" autocomplete="off"><input type="hidden" name="csrf" value=""><label class="med" for="f_id"><span>ID staf <i>*</i></span><input id="f_id" type="number" name="id" value="" required min="1"></label><label class="med" for="f_pin"><span>PIN <i>*</i></span><input id="f_pin" type="password" name="pin" value="" required maxlength="8" pattern="[0-9]{4,8}"></label><button class="btn besar" style="width:100%">Punch</button></form><script>setInterval(function(){var d=new Date();document.getElementById("jam").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)},10000)</script></main>
+<footer class="kaki">HadirPintar · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="hadirpintar"></script>
+</body></html>

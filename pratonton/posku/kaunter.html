@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaunter · PosKu</title>
+<meta name="theme-color" content="#059669"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%A7%BE%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#059669;--cg:#047857}</style></head>
+<body class="app">
+<input type="checkbox" id="menu-t" hidden>
+<header class="bar-mobil"><label for="menu-t" class="hamb" aria-label="Menu">☰</label><b>🧾 PosKu</b></header>
+<aside class="sisi"><a class="jenama" href="index.html"><span>🧾</span><div>PosKu<small>Kaunter jualan kedai kecil</small></div></a>
+<nav><a href="kaunter.html" class="aktif"><span>🛒</span>Kaunter</a><a href="index.html" class=""><span>🏠</span>Ringkasan</a><a href="produk.html" class=""><span>📦</span>Produk &amp; stok</a><a href="jualan.html" class=""><span>🧾</span>Sejarah jualan</a><a href="tutup.html" class=""><span>🔒</span>Tutup hari</a><a href="laporan.html" class=""><span>📊</span>Laporan</a><p class="kump">Pentadbiran</p><a href="pengguna.html" class=""><span>👥</span>Pengguna</a><a href="audit.html" class=""><span>📜</span>Log aktiviti</a></nav>
+<div class="pgn"><a href="akaun.html"><b>Danish Hakim</b><small>admin</small></a><form method="post" action="#"><input type="hidden" name="csrf" value=""><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<label for="menu-t" class="tabir"></label>
+<main class="isi">
+<div class="tajuk-h"><h1>Kaunter</h1><p>Ketik produk untuk tambah. Imbas kod bar ke dalam kotak carian dan tekan Enter.</p></div>
+<div class="kaunter">
+  <div>
+    <input id="cari" class="cari" type="search" placeholder="Cari nama atau imbas kod bar…" autofocus>
+    <div id="grid" class="pgrid"></div>
+  </div>
+  <div class="kad" id="troli">
+    <h3>Troli</h3><div id="item"><p class="kosong">Belum ada item.</p></div>
+    <label class="med"><span>Diskaun (RM)</span><input id="dis" type="number" min="0" step="0.01" value="0"></label>
+    <div class="jumlah"><span>Jumlah</span><b id="jum">RM 0.00</b></div>
+    <div class="baris"><label><input type="radio" name="kd" value="Tunai" checked> Tunai</label><label><input type="radio" name="kd" value="QR"> QR</label><label><input type="radio" name="kd" value="Kad"> Kad</label></div>
+    <label class="med" id="wt"><span>Wang diterima (RM)</span><input id="trm" type="number" min="0" step="0.01"></label>
+    <div id="baki" class="senyap"></div><div id="mesej"></div>
+    <button class="btn besar" id="bayar" style="width:100%">Bayar</button> <button class="btn sekunder" id="kosongkan" style="width:100%;margin-top:6px">Kosongkan</button>
+  </div>
+</div>
+<style>.kaunter{display:grid;grid-template-columns:1fr 340px;gap:16px}.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}.pk{border:1px solid var(--garis);border-radius:12px;padding:12px;background:var(--kad);text-align:left;cursor:pointer;font:inherit;color:inherit}.pk:hover{border-color:var(--c)}.pk[disabled]{opacity:.4;cursor:not-allowed}.pk span,.pk small{display:block}.pk b{display:block;font-size:1.05rem;margin-top:4px}.pk small{color:var(--senyap)}.jumlah{display:flex;justify-content:space-between;font-size:1.5rem;margin:10px 0}.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--garis)}.it button{width:28px;height:28px;border-radius:8px;border:1px solid var(--garis);background:none;cursor:pointer;color:inherit}@media(max-width:860px){.kaunter{grid-template-columns:1fr}}</style>
+<script>
+const P=[{"id":1,"kod":"9001","nama":"Air Mineral 500ml","harga":1.5,"stok":120},{"id":7,"kod":"9007","nama":"Biskut Cream Cracker","harga":2.8,"stok":40},{"id":4,"kod":"9004","nama":"Mi Segera Maggi","harga":1.6,"stok":80},{"id":3,"kod":"9003","nama":"Milo Tin 240ml","harga":3,"stok":48},{"id":2,"kod":"9002","nama":"Roti Gardenia","harga":3.2,"stok":30},{"id":6,"kod":"9006","nama":"Susu Segar 1L","harga":7.9,"stok":4},{"id":8,"kod":"9008","nama":"Teh Tarik Sachet","harga":0.9,"stok":0},{"id":5,"kod":"9005","nama":"Telur Gred A (10)","harga":5.5,"stok":25}], CSRF="7286f81ba1f70d7a6d13fb8019ab0758";
+let C={}; const $=s=>document.querySelector(s), rm=n=>'RM '+(+n).toFixed(2);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function grid(){const t=$('#cari').value.toLowerCase();$('#grid').innerHTML=P.filter(p=>!t||p.nama.toLowerCase().includes(t)||p.kod.toLowerCase()===t).map(p=>`<button class="pk" data-id="${p.id}" ${p.stok<=0?'disabled':''}><small>${esc(p.kod)}</small><span>${esc(p.nama)}</span><b>${rm(p.harga)}</b><small>Stok ${p.stok}</small></button>`).join('')||'<p class="kosong">Tiada produk.</p>'}
+function jum(){let j=0;for(const id in C){const p=P.find(x=>x.id==id);j+=p.harga*C[id]}return Math.max(0,j-(+$('#dis').value||0))}
+function lukis(){const k=Object.keys(C);$('#item').innerHTML=k.length?k.map(id=>{const p=P.find(x=>x.id==id);return `<div class="it"><span>${esc(p.nama)}<br><small>${rm(p.harga)}</small></span><span><button data-m="${id}">−</button> <b>${C[id]}</b> <button data-t="${id}">+</button></span></div>`}).join(''):'<p class="kosong">Belum ada item.</p>';$('#jum').textContent=rm(jum());ubah()}
+function ubah(){const tn=document.querySelector('[name=kd]:checked').value==='Tunai';$('#wt').style.display=tn?'':'none';const b=(+$('#trm').value||0)-jum();$('#baki').textContent=tn&&$('#trm').value?(b>=0?'Baki: '+rm(b):'Kurang '+rm(-b)):''}
+function tambah(id){const p=P.find(x=>x.id==id);if((C[id]||0)+1>p.stok){$('#mesej').innerHTML='<div class="mesej err">Stok '+esc(p.nama)+' hanya '+p.stok+'.</div>';return}C[id]=(C[id]||0)+1;$('#mesej').innerHTML='';lukis()}
+$('#grid').onclick=e=>{const b=e.target.closest('.pk');if(b&&!b.disabled)tambah(b.dataset.id)};
+$('#item').onclick=e=>{const m=e.target.dataset.m,t=e.target.dataset.t;if(m){if(--C[m]<=0)delete C[m];lukis()}if(t)tambah(t)};
+$('#cari').oninput=grid;$('#cari').onkeydown=e=>{if(e.key==='Enter'){const p=P.find(x=>x.kod.toLowerCase()===e.target.value.trim().toLowerCase());if(p){tambah(p.id);e.target.value='';grid()}e.preventDefault()}};
+$('#dis').oninput=lukis;$('#trm').oninput=ubah;document.querySelectorAll('[name=kd]').forEach(r=>r.onchange=ubah);$('#kosongkan').onclick=()=>{C={};lukis()};
+$('#bayar').onclick=async()=>{const t=Object.keys(C).map(id=>({id:+id,qty:C[id]}));if(!t.length){$('#mesej').innerHTML='<div class="mesej err">Troli kosong.</div>';return}
+ const f=new URLSearchParams({csrf:CSRF,troli:JSON.stringify(t),kaedah:document.querySelector('[name=kd]:checked').value,diterima:$('#trm').value||0,diskaun:$('#dis').value||0});$('#bayar').disabled=true;
+ try{const r=await fetch('kaunter.php',{method:'POST',body:f});const j=await r.json();if(j.ok){location.href='resit.php?id='+j.id+'&baru=1'}else{$('#mesej').innerHTML='<div class="mesej err">'+esc(j.err||'Ralat')+'</div>'}}catch(x){$('#mesej').innerHTML='<div class="mesej err">Sambungan terputus. Cuba lagi.</div>'}$('#bayar').disabled=false};
+grid();lukis();
+</script>
+</main>
+<footer class="kaki">PosKu · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="posku"></script>
+</body></html>

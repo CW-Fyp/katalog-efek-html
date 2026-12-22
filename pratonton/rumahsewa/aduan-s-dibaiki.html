@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aduan &amp; penyelenggaraan · RumahSewa</title>
+<meta name="theme-color" content="#0f766e"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8F%98%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="assets/app.css">
+<style>:root{--c:#0f766e;--cg:#115e59}</style></head>
+<body class="app">
+<input type="checkbox" id="menu-t" hidden>
+<header class="bar-mobil"><label for="menu-t" class="hamb" aria-label="Menu">☰</label><b>🏘️ RumahSewa</b></header>
+<aside class="sisi"><a class="jenama" href="index.html"><span>🏘️</span><div>RumahSewa<small>Rumah, penyewa &amp; tunggakan</small></div></a>
+<nav><a href="index.html" class=""><span>🏠</span>Ringkasan</a><a href="rumah.html" class=""><span>🏘️</span>Rumah</a><a href="penyewa.html" class=""><span>👥</span>Penyewa</a><a href="bayaran.html" class=""><span>💳</span>Bayaran</a><a href="tunggak.html" class=""><span>⏰</span>Tunggakan</a><a href="aduan.html" class="aktif"><span>🔧</span>Aduan</a><a href="laporan.html" class=""><span>📊</span>Laporan</a><p class="kump">Pentadbiran</p><a href="pengguna.html" class=""><span>👥</span>Pengguna</a><a href="audit.html" class=""><span>📜</span>Log aktiviti</a></nav>
+<div class="pgn"><a href="akaun.html"><b>Danish Hakim</b><small>admin</small></a><form method="post" action="#"><input type="hidden" name="csrf" value=""><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<label for="menu-t" class="tabir"></label>
+<main class="isi">
+<div class="tajuk-h"><h1>Aduan &amp; penyelenggaraan</h1><p>Baru → Dibaiki → Selesai (masukkan kos apabila selesai).</p></div>
+<form method="post" class="kad borang"><h3>Aduan baharu</h3><input type="hidden" name="csrf" value=""><input type="hidden" name="act" value="tambah"><div class="grid2"><label class="med" for="f_rumah_id"><span>Rumah <i>*</i></span><select id="f_rumah_id" name="rumah_id" required><option value="1">12 Jalan Melur, Taman Indah</option><option value="3">7 Lorong Kenanga, Bandar Baru</option><option value="2">B-3-5 Apartment Seri</option><option value="5">Bilik 3, Rumah Kongsi Cempaka</option><option value="4">Unit 2 Kedai Jalan Mawar</option></select></label><label class="med" for="f_tajuk"><span>Tajuk <i>*</i></span><input id="f_tajuk" type="text" name="tajuk" value="" required></label><label class="med lebar" for="f_butiran"><span>Butiran</span><textarea id="f_butiran" name="butiran" rows="3"></textarea></label></div><button class="btn">Hantar</button></form><p class="baris noprint"><a class="btn kecil sekunder" href="aduan.html">Semua</a><a class="btn kecil sekunder" href="aduan-s-baru.html">Baru</a><a class="btn kecil " href="aduan-s-dibaiki.html">Dibaiki</a><a class="btn kecil sekunder" href="aduan-s-selesai.html">Selesai</a></p><div class="kad"><div class="tw"><table class="tb"><thead><tr><th>Aduan</th><th>Status</th><th>Kos</th><th></th></tr></thead><tbody><tr><td data-l="Aduan"><b>Penghawa dingin tidak sejuk</b><br><small class="senyap">B-3-5 Apartment Seri · 18/12/2026</small><br>Bilik utama</td><td data-l="Status"><span class="lencana info">Dibaiki</span></td><td data-l="Kos">—</td><td class="aks"><form method="post" class="inl"><input type="hidden" name="csrf" value=""><input type="hidden" name="act" value="selesai"><input type="hidden" name="id" value="2"><input type="number" name="kos" class="mini" placeholder="Kos RM" min="0" step="0.01" required> <button class="btn kecil ok">Selesai</button></form></td></tr></tbody></table></div></div></main>
+<footer class="kaki">RumahSewa · 1.0 · Dibina daripada Katalog Web (kod terbuka). Sandarkan folder <code>data/</code> secara berkala.</footer>
+<script src="assets/app.js" defer></script>
+<script src="../pratonton.js" data-k="rumahsewa"></script>
+</body></html>

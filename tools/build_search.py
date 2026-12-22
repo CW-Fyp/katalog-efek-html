@@ -7,6 +7,7 @@ out = []
 def clean(t): return re.sub(r'\s+', ' ', t or '').strip()
 for f in sorted(glob.glob(os.path.join(R, '*.html'))):
     name = os.path.basename(f)
+    if name == '404.html': continue
     soup = BeautifulSoup(open(f, encoding='utf-8').read(), 'html.parser')
     for t in soup(['script', 'style', 'noscript']): t.decompose()
     title = clean((soup.title.string or '').split('—')[0]) if soup.title else name

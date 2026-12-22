@@ -382,3 +382,12 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - `efek.html`: + Infinite scroll, + Scrollytelling (226 efek). Templat: `dash-ruai`, `dash-lengkung` (207 templat).
 - Ujian baharu dalam `jalan-ujian.sh`: `corak_skrol`, `butiran_ui`, `skrin_memuat`, `dash_baru`.
 - Pengajaran: (1) `overflow:hidden` pada induk mematikan `animation-timeline: view()` anak → guna `overflow: clip`; (2) IntersectionObserver dalam iframe asal sama mengira `rootMargin` ikut skrin induk → beri `root: document`; (3) id `#sl` sudah digunakan CSS laman; (4) `.sec code` memberi latar terang pada kod dalam `<pre>` gelap → `all: unset`.
+
+## v9.42 — Tonton sistem PHP, Ruai & Lengkung versi PHP, 404
+- **`sistem-php.html`**: 14 sistem PHP penuh + 5 kit. Butang Tonton membuka `pratonton/<k>/`; pautan terus `sistem-php.html#<k>`. Lencana dan tapisan "Ada PHP" dalam `templat.html`, dan blok TPL-INFO, membaca `js/sistem-php-data.js` yang sama.
+- **`pratonton/` dijana, jangan edit.** `python3 tools/php_pratonton.py [k]` memasang sistem sebenar pada `php -S`, log masuk, merangkak dan menyimpan HTML yang dijana PHP (token CSRF dibuang, borang dimatikan oleh `pratonton/pratonton.js`). Jalankan semula selepas ubah `php-sistem/` atau `php-kit/`; kit MySQL perlu `mysqld` tempatan (root tanpa kata laluan). Kemudian `sync_catalog.py`.
+- **`php-sistem/ruai`, `php-sistem/lengkung`**: rupa sendiri melalui `inc/header.php` (menimpa `_core`) + `assets/tema.css`. Semua POST ke `simpan.php`; borang ialah `dialog_borang()` yang dibuka dengan `?borang=…&rid=…`. `gagal()`/`lama()` mengekalkan input selepas ralat. Lengkung: setiap pertanyaan WAJIB ditapis `user_id`.
+- `404.html` guna `<base href="/katalog-efek-html/">`; dikecualikan daripada sitemap dan carian.
+- `corak-skrol/zoom.html` ada sandaran JS untuk pelayar tanpa `animation-timeline`.
+- **Pepijat dibaiki:** `dashboard-lanjutan` (body flex) menyebabkan blok TPL-INFO duduk di sebelah dan menutup templat. Kini `.dl-app`; ujian `susun_info` memeriksa semua templat pada 1440 & 390.
+- Ujian baharu: `sistem_php`, `susun_info`, aliran `ruai`/`lengkung` dalam `php_flows.py`.

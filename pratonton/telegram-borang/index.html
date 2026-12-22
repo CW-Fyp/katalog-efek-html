@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head><meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borang Pertanyaan — Kedai &amp; Servis Contoh Sdn Bhd</title>
+<style>
+  :root{--teal:#0f766e;--teal-d:#0b5a54;--bg:#f5f7f6;--card:#fff;--line:#d6e4e2;--ink:#1e293b;--muted:#64748b}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:24px 14px}
+  .box{max-width:620px;margin:0 auto;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 28px rgba(15,118,110,.08)}
+  h1{margin:0 0 6px;font-size:22px;color:var(--teal-d)}
+  .sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+  .msg{padding:12px 14px;border-radius:12px;margin-bottom:16px;font-size:14px;font-weight:600}
+  .msg.ok{background:#dcfce7;border:1.5px solid #22c55e;color:#14532d}
+  .msg.err{background:#fee2e2;border:1.5px solid #ef4444;color:#991b1b}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fld{margin-bottom:12px}
+  label{display:block;font-size:13.5px;font-weight:700;margin-bottom:5px;color:#0f172a}
+  input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  textarea{min-height:110px;resize:vertical}
+  .hp{position:absolute;left:-9999px;opacity:0;pointer-events:none}
+  .btn{width:100%;padding:12px 18px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:700 15px inherit;cursor:pointer}
+  .btn:hover{background:var(--teal-d)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .meta{margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="box">
+  <h1>Kedai &amp; Servis Contoh Sdn Bhd</h1>
+  <p class="sub">Isi borang pertanyaan atau tempahan di bawah. Rekod disimpan ke CSV sandaran dan dihantar terus ke Telegram pentadbir.</p>
+
+  
+  <form method="post" action="#" novalidate>
+    <input type="hidden" name="csrf" value="">
+    <!-- Medan honeypot anti-bot: manusia tidak akan mengisinya -->
+    <div class="hp" aria-hidden="true">
+      <label for="laman_web">Biarkan kosong</label>
+      <input type="text" id="laman_web" name="laman_web" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="grid">
+      <div class="fld">
+        <label for="nama">Nama Penuh *</label>
+        <input id="nama" name="nama" type="text" required maxlength="100" value="" placeholder="cth: Ahmad Faisal">
+      </div>
+      <div class="fld">
+        <label for="telefon">No. Telefon / WhatsApp *</label>
+        <input id="telefon" name="telefon" type="tel" required maxlength="25" value="" placeholder="cth: 012-3456789">
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="fld">
+        <label for="emel">Alamat E-mel *</label>
+        <input id="emel" name="emel" type="email" required maxlength="140" value="" placeholder="cth: ahmad@contoh.my">
+      </div>
+      <div class="fld">
+        <label for="perkhidmatan">Jenis Pertanyaan / Servis *</label>
+        <select id="perkhidmatan" name="perkhidmatan" required>
+                                  <option value="Pertanyaan Am" >Pertanyaan Am</option>
+                                  <option value="Tempahan Servis / Janji Temu" >Tempahan Servis / Janji Temu</option>
+                                  <option value="Sebut Harga Projek" >Sebut Harga Projek</option>
+                                  <option value="Sokongan Pelanggan" >Sokongan Pelanggan</option>
+                  </select>
+      </div>
+    </div>
+
+    <div class="fld">
+      <label for="tarikh">Tarikh Pilihan (Pilihan)</label>
+      <input id="tarikh" name="tarikh" type="date" value="">
+    </div>
+
+    <div class="fld">
+      <label for="mesej">Mesej / Butiran Tempahan *</label>
+      <textarea id="mesej" name="mesej" required maxlength="1500" placeholder="Nyatakan keperluan, lokasi atau soalan anda..."></textarea>
+    </div>
+
+    <button class="btn" type="submit" >
+      Hantar Pertanyaan    </button>
+
+    <div class="meta">
+      <span>🛡️ Dilindungi CSRF &amp; had kadar sesi</span>
+      <span>Baki penghantaran sesi ini: <b>5 / 5</b></span>
+    </div>
+  </form>
+</main>
+<script src="../pratonton.js" data-k="telegram-borang"></script>
+</body>
+</html>
