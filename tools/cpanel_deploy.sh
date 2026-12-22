@@ -7,7 +7,7 @@
 set -euo pipefail
 main() {
   local web=${1:?beri folder laman awam} repo kerja baru senarai lama
-  repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); kerja=$(dirname "$repo")
+  repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); kerja=$repo/.git/deploy; mkdir -p "$kerja"   # rekod skrip disimpan dalam .git klon
   [ -d "$web" ] || { echo "$(date '+%F %T') GAGAL: folder $web tiada. Cipta subdomain dahulu."; exit 1; }
   exec 9>"$kerja/kunci"; flock -n 9 || exit 0
   cd "$repo"; git fetch -q --depth 1 origin main; git reset -q --hard FETCH_HEAD
@@ -20,6 +20,7 @@ main() {
   grep -qx index.html "$senarai.baru" || { echo "$(date '+%F %T') GAGAL: index.html tiada dalam repo"; exit 1; }
   tar -cf - -T "$senarai.baru" | tar -xf - -C "$web"
   sed -i 's#<base href="/katalog-efek-html/">#<base href="/">#' "$web/404.html"
+  grep -qs '^Options -Indexes' "$web/.htaccess" || printf '\nOptions -Indexes\n' >> "$web/.htaccess"
   grep -qs 'ErrorDocument 404' "$web/.htaccess" || printf '\nErrorDocument 404 /404.html\n' >> "$web/.htaccess"
 
   # Buang fail yang pernah kita salin tetapi sudah dipadam dari repo

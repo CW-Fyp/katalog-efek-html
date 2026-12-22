@@ -8,11 +8,11 @@ src, web, k = T + '/src', T + '/web', T + '/kerja'; os.makedirs(src)
 sh(f'git ls-files -co --exclude-standard | tar -cf - -T - 2>/dev/null | tar -xf - -C {src}', R); sh('git init -qb main && git add -A && git commit -qm a', src)
 def jalan(): return sh(f'[ -d {k}/repo/.git ] || git clone -q --depth 1 file://{src} {k}/repo; bash {k}/repo/tools/cpanel_deploy.sh {web}')
 r = jalan(); ok(r.returncode == 1 and 'tiada' in r.stdout, 'folder tiada tidak dikesan')
-os.makedirs(web + '/.well-known'); open(web + '/.well-known/x', 'w').write('1'); open(web + '/.htaccess', 'w').write('# php handler cpanel\n')
+os.makedirs(web + '/.well-known'); open(web + '/.well-known/x', 'w').write('1'); open(web + '/php.ini', 'w').write('asal'); open(web + '/.htaccess', 'w').write('# php handler cpanel\n')
 r = jalan(); ok('siap' in r.stdout and r.returncode == 0, 'pasang: ' + r.stdout + r.stderr)
 F = [os.path.relpath(os.path.join(d, f), web) for d, _, fs in os.walk(web) for f in fs]
 ok(not [f for f in F if re.search(r'\.(php|sh|py)$|^tools/|^\.git/|CLAUDE', f)], 'fail terlarang disalin'); ok(len(F) > 1000, f'{len(F)} fail')
-h = open(web + '/.htaccess').read(); ok('handler' in h and h.count('ErrorDocument') == 1, '.htaccess'); ok('<base href="/">' in open(web + '/404.html').read(), 'base 404')
+h = open(web + '/.htaccess').read(); ok('handler' in h and h.count('ErrorDocument') == 1 and h.count('Options -Indexes') == 1 and open(web + '/php.ini').read() == 'asal', '.htaccess'); ok('<base href="/">' in open(web + '/404.html').read(), 'base 404')
 putus = set()
 for f in F:
     if not f.endswith('.html'): continue

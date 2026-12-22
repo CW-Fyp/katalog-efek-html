@@ -393,7 +393,7 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Ujian baharu: `sistem_php`, `susun_info`, aliran `ruai`/`lengkung` dalam `php_flows.py`.
 
 ## v9.43 — Auto-kemas kini ke cPanel
-`tools/cpanel_deploy.sh <folder laman>` dijalankan oleh Cron Jobs cPanel setiap 5 minit (klon di `~/katalog_deploy/repo`, log `~/katalog_deploy/deploy.log`). Push ke `main` → laman cPanel ikut dalam ~5 minit; GitHub Pages juga masih hidup.
+`tools/cpanel_deploy.sh <folder laman>` dijalankan oleh Cron Jobs cPanel setiap 3 minit (klon di `~/repositories/katalog-efek-html`, log dan rekod dalam `.git/deploy/` klon itu). Push ke `main` → laman cPanel ikut dalam ~3 minit; GitHub Pages juga masih hidup.
 - Hanya fail statik + ZIP disalin. Kod PHP dalam `php-kit/` dan `php-sistem/` SENGAJA ditinggalkan (kit galeri tiada log masuk; pemasang Gerak terbuka). Jika halaman baharu memaut ke fail dalam folder itu, tambah dalam skrip; `tools/tests/cpanel_deploy_test.py` menangkap pautan putus.
 - Fail yang dipadam dari repo turut dibuang dari laman; fail lain dalam folder laman tidak disentuh. `<base>` 404 ditukar kepada `/`.
 - Jangan tulis domain sebenar dalam repo awam ini.
