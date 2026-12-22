@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px;
+    padding: 24px; overflow: hidden; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  body { background: radial-gradient(#231a4d, #0a0818); color: #fff; }
+  .orbit { position: relative; width: 260px; height: 260px; transform: rotateX(62deg); transform-style: preserve-3d; }
+  .orbit > * { position: absolute; inset: 0; margin: auto; border-radius: 50%; }
+  .laluan { border: 1.5px solid #ffffff2e; animation: pusing linear infinite; transform-style: preserve-3d; }
+  .laluan:nth-child(1) { width: 120px; height: 120px; animation-duration: 2.2s; --w: #5eead4; }
+  .laluan:nth-child(2) { width: 190px; height: 190px; animation-duration: 3.6s; --w: #f9a8d4; }
+  .laluan:nth-child(3) { width: 260px; height: 260px; animation-duration: 5.4s; --w: #fde047; }
+  .laluan i { position: absolute; top: -8px; left: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; background: var(--w); }
+  @keyframes pusing { to { transform: rotate(360deg); } }
+  .matahari { width: 62px; height: 62px; background: radial-gradient(circle at 35% 30%, #fed7aa, #f97316 60%); transform: rotateX(-62deg); transition: transform .5s; }
+  .siap .matahari { transform: rotateX(-62deg) scale(1.35); }
+  b { font-size: 38px; font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .laluan { animation: none; } }
+</style>
+</head>
+<body>
+<div class="orbit" aria-hidden="true"><div class="laluan"><i></i></div><div class="laluan"><i></i></div><div class="laluan"><i></i></div><div class="matahari"></div></div>
+<b id="n" role="progressbar" aria-label="Memuat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</b>
+<p id="t" role="status">Menyelaraskan peranti…</p>
+<script>
+const $ = id => document.getElementById(id);
+function kemas(n) { $('n').textContent = n + '%'; $('n').setAttribute('aria-valuenow', n); }
+function siap() { document.body.classList.add('siap'); $('t').textContent = 'Semua peranti selaras'; }
+
+// Simulasi. Untuk kegunaan sebenar, panggil kemas(peratus) dari kemajuan muat naik/turun
+// dan siap() apabila data tiba. Jangan lambatkan pengguna semata-mata untuk animasi.
+let p = 0;
+const jam = setInterval(() => {
+  p = Math.min(100, p + 1 + Math.random() * 4);
+  kemas(Math.round(p));
+  if (p === 100) { clearInterval(jam); siap(); document.documentElement.dataset.siap = ''; }
+}, 110);
+</script>
+</body>
+</html>

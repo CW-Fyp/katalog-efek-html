@@ -286,6 +286,11 @@ canvas{display:block;width:100%;height:100%}
 .sc9 .inner p{margin-bottom:6px}
 .sc10 .sbox p{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
 .sc10 .sbox p.in{opacity:1;transform:none}
+.sc11 .ld{text-align:center;color:var(--mut);font-size:12px}
+.sc12 .sbox{padding-top:0}.sc12 .bb{position:sticky;top:0;height:76px;display:flex;gap:10px;align-items:flex-end;justify-content:center;background:#e6f6f4;border-radius:0 0 12px 12px;padding:10px;z-index:1}
+.sc12 .bb i{width:34px;height:52px;border-radius:8px;background:#b9d8d4;transform:scaleY(.45);transform-origin:bottom;transition:transform .4s,background .4s}
+.sc12 [data-n="1"] i:nth-child(1),.sc12 [data-n="2"] i:nth-child(2),.sc12 [data-n="3"] i:nth-child(3){transform:none;background:var(--acc2)}
+.sc12 .sbox p{margin:14px 0 60px;opacity:.5;transition:opacity .3s}.sc12 .sbox p.on{opacity:1}
 
 /* ---------- 10. KOMPONEN UI ---------- */
 .u1{place-items:start stretch;padding:10px}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll snap: panel terkunci</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.6 system-ui, sans-serif; color: #1c1b1f; background: #f6f4f1; }
+  html { scroll-snap-type: y mandatory; }
+  /* Setiap panel setinggi skrin dan berhenti tepat di atas. */
+  section { height: 100vh; height: 100svh; scroll-snap-align: start; scroll-snap-stop: always;
+    display: flex; flex-direction: column; justify-content: center; padding: 32px; color: #fff; }
+  section:nth-child(1) { background: #0f766e; }
+  section:nth-child(2) { background: #c2410c; }
+  section:nth-child(3) { background: #334155; }
+  section:nth-child(4) { background: #7c2d5a; }
+  b { font-size: 96px; line-height: 1; opacity: .35; }
+  h1, h2 { font-size: 34px; line-height: 1.2; }
+</style>
+</head>
+<body>
+<section><b>1</b><h1>Pantai</h1><p>Bangun awal, tengok matahari naik.</p></section>
+<section><b>2</b><h2>Bukit</h2><p>Dua jam mendaki, angin di puncak.</p></section>
+<section><b>3</b><h2>Bandar</h2><p>Kedai lama, lorong mural, kopi.</p></section>
+<section><b>4</b><h2>Sungai</h2><p>Akhir hari di tepi air.</p></section>
+</body>
+</html>

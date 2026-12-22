@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 205,
+ "jumlah": 207,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -1256,6 +1256,50 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dashboard-cerah.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dashboard-cerah.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dashboard-cerah.jpg"
+  },
+  {
+   "fail": "dash-ruai",
+   "nama": "Ruai — Profil & projek studio",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Biru kabus, rel terapung",
+   "penerangan": "Papan pemuka pekerja bebas: profil, kad projek pastel dengan tugasan, kalendar temu janji, mesej dan invois. Semua boleh ditambah dan diubah, disimpan dalam pelayar.",
+   "ciri": [
+    "Rel ikon terapung",
+    "Projek + tugasan",
+    "Kalendar temu janji",
+    "Mesej & invois"
+   ],
+   "warna": [
+    "#dfe6ee",
+    "#17202b",
+    "#fdebc8",
+    "#cfe6fb"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dash-ruai.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dash-ruai.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dash-ruai.jpg"
+  },
+  {
+   "fail": "dash-lengkung",
+   "nama": "Lengkung — Perancang harian",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Bar sisi melengkung, beri",
+   "penerangan": "Perancang harian dengan bar sisi melengkung: tugasan, acara tanpa bertindih, notifikasi daripada data sebenar, analitik, nota dan tema gelap.",
+   "ciri": [
+    "Bar sisi melengkung",
+    "Semak acara bertindih",
+    "Analitik 7 hari",
+    "Tema gelap"
+   ],
+   "warna": [
+    "#ffffff",
+    "#9b1c51",
+    "#f8f4f6",
+    "#e08a1e"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dash-lengkung.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dash-lengkung.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dash-lengkung.jpg"
   },
   {
    "fail": "dashboard-gelap",

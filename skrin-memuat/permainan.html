@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permainan kecil semasa menunggu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px;
+    padding: 24px; overflow: hidden; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  body { background: #fff6e3; color: #4a2c12; grid-template-columns: minmax(0, 460px); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .atas { width: 100%; display: flex; justify-content: space-between; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bar { width: 100%; height: 8px; border-radius: 4px; background: #f0dcb4; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #ea7a1a; transform-origin: left; transform: scaleX(0); transition: transform .2s; }
+  .padang { position: relative; width: 100%; height: 190px; border-bottom: 4px solid #4a2c12; overflow: hidden; }
+  .padang span { position: absolute; left: 0; bottom: 0; line-height: 1; will-change: transform; }
+  #kucing { font-size: 44px; } #kotak { font-size: 32px; }
+  button { padding: 12px 22px; border: 0; border-radius: 12px; background: #0f766e; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="atas"><span id="n">Memuat 0%</span><span id="s">Mata 0</span></div>
+<div class="bar" id="c" role="progressbar" aria-label="Memuat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="isi"></i></div>
+<div class="padang" aria-hidden="true"><span id="kucing">🐈</span><span id="kotak">📦</span></div>
+<p id="t" role="status">Ketik atau tekan Space untuk lompat</p>
+<button id="buka" hidden>Buka sekarang</button>
+<script>
+const $ = id => document.getElementById(id);
+let y = 0, vy = 0, x = 400, laju = 210, mata = 0, lalu = 0;
+const lompat = () => { if (y === 0) vy = 560; };
+addEventListener('pointerdown', e => { if (e.target.id !== 'buka') lompat(); });
+addEventListener('keydown', e => { if (e.code === 'Space' && e.target.id !== 'buka') { e.preventDefault(); lompat(); } });
+requestAnimationFrame(function main(t) {
+  const dt = Math.min(.04, (t - lalu) / 1000); lalu = t;
+  vy -= 1500 * dt; y = Math.max(0, y + vy * dt); if (y === 0) vy = 0;
+  x -= laju * dt;
+  if (x < -40) { x = document.querySelector('.padang').clientWidth + Math.random() * 160; mata++; laju = Math.min(420, laju + 12); }
+  if (x > 34 && x < 74 && y < 24) { mata = 0; laju = 210; x = -41; mata = -1; }   // langgar: mula semula, tiada "tamat permainan"
+  $('kucing').style.transform = `translate(44px, ${-y}px) scaleX(-1)`;            // kucing emoji menghadap kiri
+  $('kotak').style.transform = `translateX(${x}px)`;
+  $('s').textContent = 'Mata ' + Math.max(0, mata);
+  requestAnimationFrame(main);
+});
+function kemas(n) { $('n').textContent = `Memuat ${n}%`; $('isi').style.transform = `scaleX(${n / 100})`; $('c').setAttribute('aria-valuenow', n); }
+// Siap: jangan tutup permainan secara paksa. Biar pengguna pilih bila mahu masuk.
+function siap() { $('n').textContent = 'Siap ✓'; $('t').textContent = 'Habiskan dulu, atau masuk sekarang'; $('buka').hidden = false; }
+$('buka').onclick = () => { $('t').textContent = 'Di sini aplikasi anda dibuka.'; $('buka').hidden = true; };
+
+// Simulasi. Untuk kegunaan sebenar, panggil kemas(peratus) dari kemajuan muat naik/turun
+// dan siap() apabila data tiba. Jangan lambatkan pengguna semata-mata untuk animasi.
+let p = 0;
+const jam = setInterval(() => {
+  p = Math.min(100, p + 1 + Math.random() * 1.4);
+  kemas(Math.round(p));
+  if (p === 100) { clearInterval(jam); siap(); document.documentElement.dataset.siap = ''; }
+}, 110);
+</script>
+</body>
+</html>

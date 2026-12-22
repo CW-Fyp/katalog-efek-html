@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky: tajuk melekat</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.6 system-ui, sans-serif; color: #1c1b1f; background: #f6f4f1; }
+ 
+  h1 { padding: 28px 20px 16px; }
+  /* Tajuk melekat selagi <section> miliknya masih di skrin,
+     kemudian ditolak oleh tajuk seterusnya. */
+  h2 { position: sticky; top: 0; z-index: 1; padding: 12px 20px; font-size: 18px; background: #0f766e; color: #fff; }
+  h2 span { margin-right: 10px; font-size: 13px; opacity: .7; }
+  ul { list-style: none; padding: 0; background: #fff; }
+  li { display: flex; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #e7e2db; }
+</style>
+</head>
+<body>
+<h1>Menu kafe</h1>
+<section>
+  <h2><span>01</span>Kopi</h2>
+  <ul>
+    <li>Kopi O<b>RM 3.50</b></li>
+    <li>Kopi susu<b>RM 4.00</b></li>
+    <li>Latte<b>RM 9.00</b></li>
+    <li>Mocha<b>RM 10.50</b></li>
+  </ul>
+</section>
+<section>
+  <h2><span>02</span>Teh</h2>
+  <ul>
+    <li>Teh tarik<b>RM 3.80</b></li>
+    <li>Teh O limau<b>RM 3.50</b></li>
+    <li>Matcha latte<b>RM 11.00</b></li>
+    <li>Teh pudina<b>RM 5.00</b></li>
+  </ul>
+</section>
+<section>
+  <h2><span>03</span>Roti</h2>
+  <ul>
+    <li>Roti kaya<b>RM 4.20</b></li>
+    <li>Roti telur<b>RM 5.00</b></li>
+    <li>Roti bakar keju<b>RM 6.50</b></li>
+    <li>Croissant<b>RM 7.50</b></li>
+  </ul>
+</section>
+<section>
+  <h2><span>04</span>Nasi</h2>
+  <ul>
+    <li>Nasi lemak<b>RM 8.00</b></li>
+    <li>Nasi goreng<b>RM 9.50</b></li>
+    <li>Nasi ayam<b>RM 10.00</b></li>
+    <li>Bubur ayam<b>RM 7.00</b></li>
+  </ul>
+</section>
+<section>
+  <h2><span>05</span>Manis</h2>
+  <ul>
+    <li>Kek pisang<b>RM 6.00</b></li>
+    <li>Puding karamel<b>RM 5.50</b></li>
+    <li>Cendol<b>RM 6.50</b></li>
+    <li>Tart telur<b>RM 4.50</b></li>
+  </ul>
+</section>
+</body>
+</html>

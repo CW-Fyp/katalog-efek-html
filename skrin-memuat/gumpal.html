@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gumpalan berubah bentuk</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px;
+    padding: 24px; overflow: hidden; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  body { background: #0c0b10; color: #fff; }
+  .gumpal { width: 190px; height: 190px; background: conic-gradient(#14b8a6, #f97316, #db2777, #6366f1, #14b8a6); animation: bentuk 5s ease-in-out infinite, pusing 9s linear infinite; transition: scale .6s; }
+  @keyframes bentuk {
+    0%, 100% { border-radius: 60% 40% 35% 65% / 55% 40% 60% 45%; }
+    33% { border-radius: 40% 60% 65% 35% / 40% 65% 35% 60%; }
+    66% { border-radius: 55% 45% 45% 55% / 65% 35% 65% 35%; }
+  }
+  @keyframes pusing { to { rotate: 360deg; } }
+  .siap .gumpal { scale: .55; animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .gumpal { animation: none; border-radius: 50%; } }
+</style>
+</head>
+<body>
+<div class="gumpal" aria-hidden="true"></div>
+<p id="t" role="status">Menjana gambar…</p>
+<script>
+function siap() { document.body.classList.add('siap'); document.getElementById('t').textContent = 'Gambar anda siap'; }
+
+// Simulasi: ganti dengan fetch('/api/...').then(siap)
+setTimeout(() => { siap(); document.documentElement.dataset.siap = ''; }, 4200);
+</script>
+</body>
+</html>

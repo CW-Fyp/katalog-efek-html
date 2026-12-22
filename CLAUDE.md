@@ -372,3 +372,13 @@ ZIP pengguna `gerak-dashboard` dimasukkan sebagai templat ke-205 `penuh-gerak` +
 - Three.js (565 KB) dan fon tidak dibenam: templat merujuk `../php-kit/gerak/`. Aplikasi dibalut `.gerak-app` kerana body asal ialah flex dan bertindih dengan blok TPL-INFO.
 - Diubah daripada ZIP asal: nama lalai → "Admin"; folder `gambar/` dibuang; nama kawasan OpenStreetMap ditapis (`nama_tempat()` dalam `api.php`) sebab dipapar terus dalam HTML.
 - Ujian: `node php-kit/gerak/ujian/sim.test.js` (dalam `jalan-ujian.sh`), `ujian/e2e.py` (70), `ujian/e2e_server.py` (67, perlu MySQL; MEMADAM jadual DB ujian). Nota lanjut: `php-kit/gerak/README.md`.
+
+## v9.41 — Lima video rujukan → 4 halaman + 2 templat + 2 efek
+Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendiri (video asal TIDAK dimuat naik).
+- `corak-skrol.html` + `corak-skrol/*.html` (9 corak skrol). Halaman ialah iframe yang diskrol automatik oleh `js/corak-skrol-page.js`; fail yang sama untuk pratonton, "Penuh" dan "Salin".
+- `skrin-memuat.html` + `skrin-memuat/*.html` (10 skrin memuat). Kontrak setiap fail: `kemas(peratus)` dan `siap()`; `html[data-siap]` menandakan tamat (dipakai ujian).
+- `butiran-ui.html` (`js/butiran-ui.js`): 9 butiran, togol Biasa/Kemas (kelas `.kemas`).
+- `sedia-lancar.html` (`js/sedia-lancar.js`): senarai semak 20 perkara, localStorage `sedia-lancar`.
+- `efek.html`: + Infinite scroll, + Scrollytelling (226 efek). Templat: `dash-ruai`, `dash-lengkung` (207 templat).
+- Ujian baharu dalam `jalan-ujian.sh`: `corak_skrol`, `butiran_ui`, `skrin_memuat`, `dash_baru`.
+- Pengajaran: (1) `overflow:hidden` pada induk mematikan `animation-timeline: view()` anak → guna `overflow: clip`; (2) IntersectionObserver dalam iframe asal sama mengira `rootMargin` ikut skrin induk → beri `root: document`; (3) id `#sl` sudah digunakan CSS laman; (4) `.sec code` memberi latar terang pada kod dalam `<pre>` gelap → `all: unset`.

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizontal scroll: menegak jadi mendatar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.6 system-ui, sans-serif; color: #1c1b1f; background: #f6f4f1; }
+  .teks { max-width: 620px; margin: auto; padding: 40px 22px; }
+  .teks.akhir { min-height: 60vh; }
+  /* Bahagian ini tinggi (jarak skrol), isinya melekat setinggi skrin. */
+  #trek { height: 320vh; }
+  .lekat { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 24px; background: #12312e; }
+  #baris { display: flex; gap: 18px; width: max-content; padding: 0 24px; will-change: transform; }
+  .kad { width: min(72vw, 340px); height: 300px; padding: 24px; border-radius: 20px; background: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+  .kad b { font-size: 44px; color: #0f766e; line-height: 1; }
+  .garis { height: 5px; margin: 0 24px; border-radius: 3px; background: #ffffff2e; }
+  .garis i { display: block; height: 100%; border-radius: 3px; background: #f97316; transform-origin: left; transform: scaleX(0); }
+</style>
+</head>
+<body>
+<div class="teks"><h1>Perjalanan kami</h1><p>Teruskan skrol ke bawah. Garis masa akan bergerak ke tepi.</p></div>
+<section id="trek">
+  <div class="lekat">
+    <div id="baris">
+      <article class="kad"><b>2019</b><h2>Gerai pertama</h2><p>Satu meja, dua kerusi.</p></article>
+      <article class="kad"><b>2021</b><h2>Kedai sendiri</h2><p>Sewa kecil di hujung jalan.</p></article>
+      <article class="kad"><b>2023</b><h2>Pasukan sepuluh</h2><p>Hantaran mula setiap hari.</p></article>
+      <article class="kad"><b>2025</b><h2>Cawangan kedua</h2><p>Dapur pusat dibuka.</p></article>
+      <article class="kad"><b>2026</b><h2>Dalam talian</h2><p>Pesan dari mana-mana.</p></article>
+    </div>
+    <div class="garis"><i id="maju"></i></div>
+  </div>
+</section>
+<div class="teks akhir"><h2>Terima kasih</h2><p>Skrol kembali menegak seperti biasa.</p></div>
+<script>
+const trek = document.getElementById('trek'), baris = document.getElementById('baris'), maju = document.getElementById('maju');
+function kira() {
+  const p = Math.min(1, Math.max(0, -trek.getBoundingClientRect().top / (trek.offsetHeight - innerHeight)));  // 0 hingga 1
+  baris.style.transform = `translateX(${-p * (baris.scrollWidth - innerWidth)}px)`;
+  maju.style.transform = `scaleX(${p})`;
+}
+addEventListener('scroll', () => requestAnimationFrame(kira), { passive: true });
+addEventListener('resize', kira);
+kira();
+</script>
+</body>
+</html>

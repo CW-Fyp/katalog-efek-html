@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll triggered: muncul bila masuk skrin</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.6 system-ui, sans-serif; color: #1c1b1f; background: #f6f4f1; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 760px; margin: auto; padding: 28px 20px 80px; }
+  h1, .lebar { grid-column: 1 / -1; }
+  .kad { min-height: 150px; padding: 18px; border-radius: 16px; background: #fff; border: 1px solid #e7e2db; }
+  .kad i { font-style: normal; font-size: 30px; }
+  /* Sembunyi hanya jika JS hidup (kelas .js), supaya kandungan tidak hilang tanpa JS. */
+  .js .kad { opacity: 0; transform: translateY(40px); transition: opacity .6s, transform .6s; }
+  .js .kad.nampak { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .kad { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kenapa pilih kami</h1>
+  <div class="kad lebar"><i>🚚</i><h2>Hantar pantas</h2><p>Sampai hari yang sama.</p></div>
+  <div class="kad"><i>🌱</i><h2>Segar</h2><p>Dituai pagi tadi.</p></div>
+  <div class="kad"><i>💳</i><h2>Bayar mudah</h2><p>Kad, QR atau tunai.</p></div>
+  <div class="kad lebar"><i>🎁</i><h2>Bungkus hadiah</h2><p>Percuma untuk semua.</p></div>
+  <div class="kad"><i>📍</i><h2>Jejak pesanan</h2><p>Tahu di mana barang anda.</p></div>
+  <div class="kad"><i>💬</i><h2>Bantuan</h2><p>Jawapan dalam lima minit.</p></div>
+  <div class="kad lebar"><i>↩️</i><h2>Pulang mudah</h2><p>Tujuh hari, tanpa soal.</p></div>
+  <div class="kad"><i>⭐</i><h2>Dipercayai</h2><p>Pelanggan datang semula.</p></div>
+  <div class="kad"><i>🔔</i><h2>Peringatan</h2><p>Kami ingatkan bila stok ada.</p></div>
+</main>
+<script>
+document.documentElement.classList.add('js');
+const io = new IntersectionObserver(entri => entri.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('nampak');
+  io.unobserve(e.target);            // sekali sahaja, kemudian berhenti memerhati
+}), { threshold: 0.2 });
+document.querySelectorAll('.kad').forEach(k => io.observe(k));
+</script>
+</body>
+</html>

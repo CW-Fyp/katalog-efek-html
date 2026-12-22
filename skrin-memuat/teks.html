@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teks berselerak</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px;
+    padding: 24px; overflow: hidden; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  body { background: #08100c; color: #d7ffe9; justify-items: start; text-align: left; font-family: ui-monospace, Menlo, Consolas, monospace; place-content: center start; }
+  h1 { font-size: clamp(28px, 9vw, 52px); line-height: 1.2; min-height: 2.4em; white-space: pre-line; }
+  h1 span { color: #2f8f63; }
+  p::after { content: "_"; animation: kelip 1s steps(2) infinite; }
+  @keyframes kelip { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<h1 id="h" aria-label="Selamat kembali, Aina."></h1>
+<p id="t" role="status">&gt; membuka sesi</p>
+<script>
+const TEKS = 'SELAMAT\nKEMBALI, AINA.', ABJAD = 'ABCDEFGHKMNPRSTXYZ0123456789#%&*<>/';
+const h = document.getElementById('h'), diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lukis(tetap) {                    // huruf sebelum "tetap" sudah betul, selebihnya rawak
+  h.textContent = TEKS.slice(0, tetap);
+  const s = document.createElement('span');
+  s.textContent = [...TEKS.slice(tetap)].map(c => /\s/.test(c) ? c : ABJAD[Math.random() * ABJAD.length | 0]).join('');
+  h.append(s);
+}
+function kemas(n) { lukis(diam ? 0 : Math.floor(TEKS.length * n / 100)); }
+function siap() { h.textContent = TEKS; document.getElementById('t').textContent = '> sesi dibuka'; }
+
+// Simulasi. Untuk kegunaan sebenar, panggil kemas(peratus) dari kemajuan muat naik/turun
+// dan siap() apabila data tiba. Jangan lambatkan pengguna semata-mata untuk animasi.
+let p = 0;
+const jam = setInterval(() => {
+  p = Math.min(100, p + 1 + Math.random() * 4);
+  kemas(Math.round(p));
+  if (p === 100) { clearInterval(jam); siap(); document.documentElement.dataset.siap = ''; }
+}, 110);
+</script>
+</body>
+</html>

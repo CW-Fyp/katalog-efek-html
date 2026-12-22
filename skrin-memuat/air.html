@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isian air</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px;
+    padding: 24px; overflow: hidden; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  body { background: #0b3142; color: #fff; }
+  .bola { position: relative; width: 200px; height: 200px; border-radius: 50%; border: 5px solid #d3f0fb; overflow: hidden; display: grid; place-items: center; isolation: isolate; }
+  .bola b { font-size: 44px; font-variant-numeric: tabular-nums; text-shadow: 0 2px 8px #0b314288; }
+  #air { position: absolute; inset: 0; z-index: -1; transform: translateY(100%); transition: transform .3s; }
+  /* Ombak dua kali lebar bekas, digerakkan separuh: gelung tanpa sambungan. */
+  #air svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 18px; animation: ombak 1.6s linear infinite; }
+  #air::after { content: ""; position: absolute; inset: 0; background: #29a9e1; }
+  @keyframes ombak { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { #air svg { animation: none; } }
+</style>
+</head>
+<body>
+<div class="bola" id="c" role="progressbar" aria-label="Memuat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div id="air"><svg viewBox="0 0 400 18" preserveAspectRatio="none"><path fill="#29a9e1" d="M0 9q50-18 100 0t100 0 100 0 100 0v9H0z"/></svg></div>
+  <b id="n">0%</b>
+</div>
+<p id="t" role="status">Mengisi ruang kerja…</p>
+<script>
+const $ = id => document.getElementById(id);
+function kemas(n) { $('air').style.transform = `translateY(${100 - n}%)`; $('n').textContent = n + '%'; $('c').setAttribute('aria-valuenow', n); }
+function siap() { $('t').textContent = 'Penuh. Jom mula!'; }
+
+// Simulasi. Untuk kegunaan sebenar, panggil kemas(peratus) dari kemajuan muat naik/turun
+// dan siap() apabila data tiba. Jangan lambatkan pengguna semata-mata untuk animasi.
+let p = 0;
+const jam = setInterval(() => {
+  p = Math.min(100, p + 1 + Math.random() * 5);
+  kemas(Math.round(p));
+  if (p === 100) { clearInterval(jam); siap(); document.documentElement.dataset.siap = ''; }
+}, 110);
+</script>
+</body>
+</html>

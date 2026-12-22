@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinite scroll: muat bila hampir hujung</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.6 system-ui, sans-serif; color: #1c1b1f; background: #f6f4f1; }
+  main { max-width: 560px; margin: auto; padding: 28px 20px 40px; }
+  li { display: flex; gap: 14px; align-items: center; padding: 14px; margin-top: 10px; border-radius: 14px; background: #fff; border: 1px solid #e7e2db; }
+  ul { list-style: none; padding: 0; }
+  li i { flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 24px; background: #e6f6f4; }
+  small { display: block; color: #6f6a64; }
+  #status { padding: 22px; text-align: center; color: #6f6a64; }
+  button { display: block; margin: auto; padding: 12px 22px; border: 0; border-radius: 12px; background: #0f766e; color: #fff; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Resipi terkini</h1>
+  <ul id="senarai"></ul>
+  <p id="status" role="status"></p>
+  <button id="lagi" hidden>Muat lagi</button>
+</main>
+<script>
+const senarai = document.getElementById('senarai'), status = document.getElementById('status'), lagi = document.getElementById('lagi');
+const RESIPI = [['🍛', 'Kari ayam'], ['🍜', 'Laksa'], ['🥗', 'Kerabu mangga'], ['🍲', 'Sup tulang'], ['🍢', 'Satay'], ['🥞', 'Apam balik'], ['🍤', 'Udang sambal'], ['🍮', 'Seri muka']];
+let halaman = 0, sibuk = false;
+
+// Contoh data. Ganti dengan: fetch('/api/resipi?halaman=' + n).then(r => r.json())
+const ambil = n => new Promise(ok => setTimeout(() => ok(RESIPI.map(([ikon, nama], i) => ({ ikon, nama, no: (n - 1) * 8 + i + 1 }))), 500));
+
+async function muat() {
+  if (sibuk) return;
+  sibuk = true; status.textContent = 'Memuat…';
+  for (const r of await ambil(++halaman)) {
+    const li = document.createElement('li');
+    li.innerHTML = '<i></i><div><b></b><small></small></div>';
+    li.querySelector('i').textContent = r.ikon;            // textContent, bukan innerHTML: selamat daripada XSS
+    li.querySelector('b').textContent = r.nama;
+    li.querySelector('small').textContent = 'Resipi #' + r.no;
+    senarai.append(li);
+  }
+  sibuk = false; status.textContent = '';
+  // Selepas 3 halaman minta klik, supaya pengguna boleh sampai ke footer.
+  if (halaman >= 3) { io.disconnect(); lagi.hidden = false; }
+  else { io.unobserve(status); io.observe(status); }       // semak semula jika skrin masih belum penuh
+}
+const io = new IntersectionObserver(e => e[0].isIntersecting && muat(), { root: document, rootMargin: '200px' });
+io.observe(status);
+lagi.onclick = muat;
+</script>
+</body>
+</html>

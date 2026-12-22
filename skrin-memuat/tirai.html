@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tirai dibuka</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px;
+    padding: 24px; overflow: hidden; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  body { background: #f6f4f1; color: #1c1b1f; place-content: start center; grid-template-columns: minmax(0, 460px); text-align: left; }
+  .kpi, .carta { width: 100%; }
+  .kpi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kpi div { padding: 14px; border-radius: 14px; background: #fff; } .kpi b { display: block; font-size: 24px; }
+  .carta { display: flex; align-items: flex-end; gap: 10px; height: 170px; padding: 16px; border-radius: 14px; background: #fff; }
+  .carta i { flex: 1; height: var(--t); border-radius: 6px 6px 0 0; background: #0f766e; transform: scaleY(0); transform-origin: bottom; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .siap .carta i { transform: none; } .carta i:nth-child(n + 3) { transition-delay: .1s; } .carta i:nth-child(n + 5) { transition-delay: .2s; }
+  /* Tiga lapisan naik satu demi satu. Kandungan sudah sedia di bawahnya. */
+  .tirai { position: fixed; inset: 0; transition: transform .8s cubic-bezier(.75, 0, .2, 1); }
+  .tirai:nth-of-type(1) { background: #f2b705; z-index: 1; transition-delay: .24s; }
+  .tirai:nth-of-type(2) { background: #f97316; z-index: 2; transition-delay: .12s; }
+  .tirai:nth-of-type(3) { background: #0f766e; z-index: 3; display: grid; place-items: center; color: #fff; font-size: 26px; font-weight: 800; padding: 24px; text-align: center; }
+  .siap .tirai { transform: translateY(-101%); }
+  @media (prefers-reduced-motion: reduce) { .tirai, .carta i { transition: none; } }
+</style>
+</head>
+<body>
+<section class="tirai" aria-hidden="true"></section>
+<section class="tirai" aria-hidden="true"></section>
+<section class="tirai" role="status">Menyediakan papan pemuka…</section>
+<h1>Selamat pagi</h1>
+<div class="kpi"><div>Jualan<b>RM 4,210</b></div><div>Pesanan<b>128</b></div><div>Pelanggan baharu<b>36</b></div><div>Tepat masa<b>97%</b></div></div>
+<div class="carta" role="img" aria-label="Jualan enam hari, meningkat"><i style="--t:38%"></i><i style="--t:52%"></i><i style="--t:46%"></i><i style="--t:70%"></i><i style="--t:64%"></i><i style="--t:92%"></i></div>
+<script>
+function siap() { document.body.classList.add('siap'); }
+
+// Simulasi: ganti dengan fetch('/api/...').then(siap)
+setTimeout(() => { siap(); document.documentElement.dataset.siap = ''; }, 1800);
+</script>
+</body>
+</html>

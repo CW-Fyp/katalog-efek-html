@@ -37,6 +37,10 @@ flow
 flow2
 menu
 direktori
+corak_skrol
+butiran_ui
+skrin_memuat
+dash_baru
 rtm
 pustaka2
 en $HALAMAN

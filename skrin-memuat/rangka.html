@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rangka (skeleton)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px;
+    padding: 24px; overflow: hidden; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  body { background: #f3f1ed; color: #1c1b1f; place-content: start center; grid-template-columns: minmax(0, 420px); text-align: left; }
+  .kad { width: 100%; padding: 16px; border-radius: 18px; background: #fff; display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; }
+  .kad i { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; }
+  .kad div { grid-column: 1 / -1; height: 110px; margin-top: 10px; border-radius: 12px; }
+  .kad b, .kad small { min-height: 1.2em; }
+  /* Rangka: bentuk sama dengan kandungan sebenar supaya tiada lompatan. */
+  .muat i, .muat div, .muat b, .muat small { background: linear-gradient(100deg, #e6e2db 40%, #f5f3ef 50%, #e6e2db 60%) 0 0 / 300% 100%; animation: kilau 1.4s linear infinite; border-radius: 8px; }
+  .muat i { border-radius: 50%; } .muat b { width: 45%; } .muat small { width: 70%; }
+  @keyframes kilau { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .kad * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="kad muat"><i></i><b></b><small></small><div></div></div>
+<div class="kad muat"><i></i><b></b><small></small><div></div></div>
+<div class="kad muat"><i></i><b></b><small></small><div></div></div>
+<p id="status" role="status" style="position:absolute;opacity:0">Memuat</p>
+<script>
+const DATA = [['Aina', 'Menu baharu sudah keluar!', '#f97316, #fbbf24'], ['Ravi', 'Gambar dari bengkel semalam.', '#0f766e, #5eead4'], ['Mei', 'Kedai buka semula hari Isnin.', '#7c3aed, #f0abfc']];
+function siap() {
+  document.querySelectorAll('.kad').forEach((k, i) => {
+    const [nama, teks, warna] = DATA[i];
+    k.classList.remove('muat');
+    k.querySelector('b').textContent = nama;
+    k.querySelector('small').textContent = teks;
+    k.querySelector('i').style.background = k.querySelector('div').style.background = `linear-gradient(135deg, ${warna})`;
+  });
+  document.getElementById('status').textContent = 'Siap';
+}
+
+// Simulasi: ganti dengan fetch('/api/...').then(siap)
+setTimeout(() => { siap(); document.documentElement.dataset.siap = ''; }, 2600);
+</script>
+</body>
+</html>

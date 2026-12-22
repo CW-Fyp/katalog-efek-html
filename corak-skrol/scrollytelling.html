@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrollytelling: babak kekal, langkah bertukar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.6 system-ui, sans-serif; color: #1c1b1f; background: #f6f4f1; }
+  .teks { max-width: 620px; margin: auto; padding: 40px 22px; }
+  .cerita { max-width: 620px; margin: auto; }
+  /* Babak melekat di atas; hanya langkah di bawahnya yang bergerak. */
+  .babak { position: sticky; top: 0; height: 46vh; display: grid; place-items: center; background: #dff1ef; z-index: 1; }
+  .babak svg { height: 90%; }
+  #air { transform-box: fill-box; transform-origin: bottom; transform: scaleY(.12); transition: transform .8s; }
+  #hujan, #paip { opacity: 0; transition: opacity .5s; }
+  [data-langkah="1"] #hujan, [data-langkah="3"] #paip { opacity: 1; }
+  [data-langkah="1"] #air { transform: scaleY(.3); }
+  [data-langkah="2"] #air { transform: scaleY(.95); }
+  [data-langkah="3"] #air { transform: scaleY(.5); }
+  .langkah { min-height: 54vh; padding: 24px 22px; }
+  .langkah div { padding: 20px; border-radius: 16px; background: #fff; border: 2px solid #e7e2db; opacity: .45; transition: opacity .4s, border-color .4s; }
+  .langkah.aktif div { opacity: 1; border-color: #f97316; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="teks"><h1>Tong air hujan</h1><p>Bagaimana satu tong menyiram kebun seminggu.</p></div>
+<section class="cerita" id="cerita">
+  <div class="babak">
+    <svg viewBox="0 0 200 200" role="img" aria-label="Tong air yang berubah paras mengikut langkah">
+      <g id="hujan" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"><path d="M60 8v16M85 18v16M110 6v16M135 16v16"/></g>
+      <rect id="air" x="54" y="54" width="92" height="122" fill="#3b9fd6"/>
+      <rect x="50" y="50" width="100" height="130" rx="10" fill="none" stroke="#0f766e" stroke-width="8"/>
+      <g id="paip"><path d="M150 155h22v14" fill="none" stroke="#0f766e" stroke-width="8"/><circle cx="172" cy="184" r="6" fill="#3b9fd6"/></g>
+    </svg>
+  </div>
+  <div class="langkah" data-n="1"><div><h2>1. Hujan turun</h2><p>Air dari bumbung masuk melalui salur.</p></div></div>
+  <div class="langkah" data-n="2"><div><h2>2. Tong penuh</h2><p>Satu jam hujan lebat sudah memadai.</p></div></div>
+  <div class="langkah" data-n="3"><div><h2>3. Siram kebun</h2><p>Buka paip, dan paras turun perlahan.</p></div></div>
+</section>
+<div class="teks"><h2>Mudah, bukan?</h2><p>Tutup tong supaya nyamuk tidak bertelur.</p></div>
+<script>
+const cerita = document.getElementById('cerita'), langkah = document.querySelectorAll('.langkah');
+const io = new IntersectionObserver(entri => entri.forEach(e => {
+  if (!e.isIntersecting) return;
+  langkah.forEach(l => l.classList.toggle('aktif', l === e.target));
+  cerita.dataset.langkah = e.target.dataset.n;    // CSS menukar gambar berdasarkan atribut ini
+}), { root: document, rootMargin: '-65% 0px -34% 0px' });   // garis pencetus: 65% dari atas skrin
+langkah.forEach(l => io.observe(l));
+</script>
+</body>
+</html>

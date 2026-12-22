@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll driven: bar kemajuan ikut skrol</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.6 system-ui, sans-serif; color: #1c1b1f; background: #f6f4f1; }
+  article { max-width: 620px; margin: auto; padding: 40px 22px 80px; }
+  h1 { line-height: 1.2; } p { margin-top: 20px; font-size: 18px; }
+  blockquote { margin: 26px 0 0; padding: 16px 20px; border-left: 4px solid #f97316; background: #fff1e6; font-size: 20px; }
+  #bar { position: fixed; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, #0f766e, #f97316); transform-origin: left; transform: scaleX(0); }
+  /* Skrol ialah "jam" animasi: 0% di atas halaman, 100% di hujung. */
+  @supports (animation-timeline: scroll()) {
+    #bar { animation: isi linear both; animation-timeline: scroll(root); }
+    @keyframes isi { to { transform: scaleX(1); } }
+  }
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<article>
+  <h1>Berkebun di balkoni</h1>
+  <p>Kebun kecil tidak perlu tanah luas. Tiga pasu di balkoni sudah cukup untuk bermula.</p>
+  <p>Pilih sayur yang cepat hidup. Kangkung dan sawi boleh dituai dalam sebulan.</p>
+  <p>Siram waktu pagi. Air sempat diserap sebelum matahari tegak.</p>
+  <blockquote>Mula kecil, siram selalu.</blockquote>
+  <p>Tanah yang baik terasa gembur di tangan, bukan melekit seperti lumpur.</p>
+  <p>Letak pasu di tempat yang dapat cahaya sekurang-kurangnya empat jam sehari.</p>
+  <p>Serangga bukan semuanya musuh. Kumbang kura-kura memakan kutu daun.</p>
+  <p>Simpan sisa sayur untuk kompos. Dalam dua bulan ia jadi baja.</p>
+  <p>Catat tarikh tanam. Tahun depan anda akan berterima kasih pada diri sendiri.</p>
+</article>
+<script>
+// Sandaran untuk pelayar yang belum menyokong animation-timeline.
+if (!CSS.supports('animation-timeline: scroll()')) {
+  const bar = document.getElementById('bar');
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight)})`;
+  }, { passive: true });
+}
+</script>
+</body>
+</html>

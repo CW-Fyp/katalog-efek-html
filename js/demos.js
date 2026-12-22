@@ -41,6 +41,14 @@ $$('[data-sc]').forEach(b => on(b, 'click', () => { const s = $('#sc1'); s.scrol
 (() => { const box = $('#iobox'); const o = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { root: box, threshold: .4 });
   $$('p', box).forEach(p => o.observe(p)); })();
 
+(() => { const box = $('#infb'), il = $('.il', box), ld = $('.ld', box); let n = 0, sibuk = false;
+  const o = new IntersectionObserver(e => { if (!e[0].isIntersecting || sibuk) return; sibuk = true; setTimeout(() => {
+    for (let i = 0; i < 5; i++) il.insertAdjacentHTML('beforeend', `<p>Item ${++n}</p>`); sibuk = false;
+    if (n >= 30) { ld.textContent = 'Tamat ✓'; o.disconnect(); } else { o.unobserve(ld); o.observe(ld); } }, n ? 450 : 0); }, { root: box, rootMargin: '20px' });
+  o.observe(ld); })();
+(() => { const box = $('#cerb'), ps = $$('p', box);
+  on(box, 'scroll', () => { let a = ps[0]; ps.forEach(p => { if (p.offsetTop - box.scrollTop < box.clientHeight * .75) a = p; }); if (box.scrollTop + box.clientHeight >= box.scrollHeight - 2) a = ps[2]; box.dataset.n = a.dataset.n; ps.forEach(p => p.classList.toggle('on', p === a)); }, { passive: true }); ps[0].classList.add('on'); })();
+
 /* ---------- KOMPONEN UI ---------- */
 $$('details.acd').forEach(d => on(d.querySelector('summary'), 'click', e => {
   e.preventDefault();

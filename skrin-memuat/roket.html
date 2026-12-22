@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelancaran roket</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px;
+    padding: 24px; overflow: hidden; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  body { background: linear-gradient(#0a0a22, #3b1a6e); color: #fff; }
+  .langit { position: fixed; inset: 0; }
+  .langit i { position: absolute; top: -20px; width: 2px; height: 14px; border-radius: 2px; background: #ffffff88; animation: jatuh linear infinite; }
+  @keyframes jatuh { to { transform: translateY(110vh); } }
+  #roket { position: relative; width: 92px; transition: transform 1s cubic-bezier(.6, -.3, .8, .4); animation: getar .12s infinite alternate; }
+  @keyframes getar { to { translate: 1.5px 1px; } }
+  #api { transform-origin: 50px 118px; animation: api .15s infinite alternate; }
+  @keyframes api { to { transform: scaleY(1.35); } }
+  .siap #roket { transform: translateY(-120vh); }
+  b { position: relative; font-size: 40px; font-variant-numeric: tabular-nums; } p { position: relative; }
+  @media (prefers-reduced-motion: reduce) { .langit i, #roket, #api { animation: none; } }
+</style>
+</head>
+<body>
+<div class="langit" id="langit" aria-hidden="true"></div>
+<svg id="roket" viewBox="0 0 100 170" aria-hidden="true">
+  <path id="api" d="M36 118q14 50 28 0z" fill="#fbbf24"/>
+  <path d="M28 82 8 116l22-4zM72 82l20 34-22-4z" fill="#f43f5e"/>
+  <path d="M50 4c26 24 28 76 20 114H30C22 80 24 28 50 4z" fill="#f8fafc"/>
+  <circle cx="50" cy="56" r="12" fill="#0ea5e9" stroke="#94a3b8" stroke-width="5"/>
+</svg>
+<b id="n" role="progressbar" aria-label="Memuat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</b>
+<p id="t" role="status">Mengisi bahan api…</p>
+<script>
+const $ = id => document.getElementById(id);
+for (let i = 0; i < 24; i++) {
+  const s = document.createElement('i');
+  s.style.cssText = `left:${Math.random() * 100}%;animation-duration:${.8 + Math.random() * 1.6}s;animation-delay:${-Math.random() * 2}s`;
+  $('langit').append(s);
+}
+function kemas(n) { $('n').textContent = n + '%'; $('n').setAttribute('aria-valuenow', n); if (n > 60) $('t').textContent = 'Menyemak enjin…'; }
+function siap() { document.body.classList.add('siap'); $('n').textContent = 'Lepas landas!'; $('t').textContent = 'Projek anda sudah dalam talian'; }
+
+// Simulasi. Untuk kegunaan sebenar, panggil kemas(peratus) dari kemajuan muat naik/turun
+// dan siap() apabila data tiba. Jangan lambatkan pengguna semata-mata untuk animasi.
+let p = 0;
+const jam = setInterval(() => {
+  p = Math.min(100, p + 1 + Math.random() * 5);
+  kemas(Math.round(p));
+  if (p === 100) { clearInterval(jam); siap(); document.documentElement.dataset.siap = ''; }
+}, 110);
+</script>
+</body>
+</html>
