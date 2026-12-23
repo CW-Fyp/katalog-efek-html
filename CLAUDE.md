@@ -399,6 +399,15 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
 
+## v9.46 — Laman utama "Dam petak" (Build Wide siap) + SEO/SMO
+- **Laman utama** (`index.html`, `css/utama.css`, `js/utama.js`, fon `assets/font/grandstander.woff2`, lesen OFL): dua warna sahaja, biru `#0a3a9b` + kuning `#ffc928` (tukar `--a`, `--b` di atas `utama.css`). Papan 15 petak: petak ialah pautan biasa, JS membesarkannya di tempat sendiri (`data-k` = bentuk mula clip-path komputer/telefon, `data-d` huraian, `data-b` teks butang). Petak terakhir diingati (localStorage `utama-petak`). Dipilih melalui 3 pusingan: B Laluan → B3 Dam petak → hero diluluskan.
+- Telefon/tablet ≤900px: bar ibu jari `.ibu` ("Mula di petak 1" + "Menu"); "Menu" menunjukkan `.bnav` biasa (`html.menu-on`).
+- 3 pilihan utama, kemudian "Lagi" = semua 100 halaman lain ikut kumpulan menu. **Halaman baharu: tambah satu `<a class="hc">` dalam kumpulan yang betul dan betulkan kiraan pada `<summary>`** (ujian `seo` dan `utama` akan gagal jika lupa).
+- Carian laman utama guna `window.cariHalaman(q)` dalam `js/search.js` (enjin sama dengan kotak Cari).
+- **SEO/SMO**: `tools/build_seo.py` menjana semula semua tag daripada `<title>` + huraian; tajuk ≤60 aksara, huraian 70–170, kedua-duanya unik. `tools/build_og.py` menjana gambar kongsi setiap halaman (`img/og/<halaman>.png`). Baris "Kongsi halaman ini" dijana `js/site.js`. Canonical = GitHub Pages. Templat sengaja tiada canonical/OG dan tiada dalam sitemap, sebab orang memuat turunnya (canonical kita akan merosakkan SEO mereka) dan jenamanya rekaan.
+- Halaman baharu: tulis `<title>` + huraian → `build_search.py` → `build_og.py nama` → `build_seo.py`.
+- sw v54. Ujian baharu: `tools/tests/utama.py`, `tools/tests/seo.py`.
+
 ## v9.45 — Pelawat lama dapat CSS baru
 Hosting menghantar CSS dengan max-age 7 hari. `sw.js` menyalin CSS lama dari cache pelayar ke versi baru, jadi menu v9.44 bercelaru untuk pelawat lama. Kini pemasangan guna `cache:'reload'` dan kemas kini belakang guna `cache:'no-cache'`. sw v53. Ujian: `tools/tests/sw_segar.py`.
 
@@ -412,5 +421,3 @@ Hosting menghantar CSS dengan max-age 7 hari. `sw.js` menyalin CSS lama dari cac
 - Direktori UI: beUI, Liquid Glass UI, EvilCharts, Arc UI, Kobra ditambah; Transitions.dev, BoardUI, Bencho, HorizonX dikemas kini (laman rasmi disemak 22 Dis 2026). Label `F` kini "Sebahagian percuma" di semua direktori.
 - Pengajaran: (1) `place-items` pada blok biasa kini dipatuhi Chrome (`justify-self` dalam blok) → anak mengecil, set `place-items: normal`; (2) jangan cari `</section>` pertama dalam `efek.html`, sesetengah demo ada `<section>` sendiri.
 
-## Build Wide — reka semula laman utama (sedang berjalan, belum di-push)
-Pusingan 1: 5 gaya, pengguna memilih **B Laluan** (22 Dis 2026). Pusingan 2: 3 variasi B, pengguna memilih **B3 Dam petak** (biru #0a3a9b + kuning #ffc928, warna mungkin ditukar kemudian). Pusingan 3: hero B3, menunggu kelulusan. Pusingan 1–3 contoh sahaja; push hanya selepas pusingan 4 + ujian penuh. Peraturan UX: butang Mula besar dekat ibu jari; 3 pilihan utama, lain di bawah "Lagi" (jangan buang apa-apa); carian/penapis tanpa animasi; respons < 400 ms; ikon salin → ✓ + denyut sekali; kad membesar dari kad yang sama; kad lain malap bila satu dipilih; mask reveal di hero sahaja, sekali; hormati prefers-reduced-motion.

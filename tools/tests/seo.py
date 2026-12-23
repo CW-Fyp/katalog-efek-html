@@ -1,0 +1,18 @@
+"""SEO & SMO: setiap halaman ada tajuk/huraian unik, canonical, gambar kongsi yang wujud, JSON-LD sah, dan pautan dari laman utama."""
+import glob, html, json, os, re, sys
+from PIL import Image
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); os.chdir(R); B = 'https://cw-fyp.github.io/katalog-efek-html/'
+bad = []; T, D = {}, {}; ok = lambda c, m: c or bad.append(m)
+utama = set(re.findall(r'href="([\w-]+\.html)', open('index.html', encoding='utf8').read())); peta = open('sitemap.xml').read()
+for f in sorted(glob.glob('*.html')):
+    s = open(f, encoding='utf8').read(); h = s[:s.index('</head>')]
+    if f == '404.html': ok('noindex' in h, '404 mesti noindex'); continue
+    u = B + ('' if f == 'index.html' else f); m = lambda k: [html.unescape(x) for x in re.findall(r'<meta (?:property|name)="%s" content="([^"]*)"' % k, h)]
+    for k in ('description', 'og:title', 'og:description', 'og:image', 'og:url', 'og:type', 'twitter:card', 'twitter:image', 'robots'): ok(len(m(k)) == 1, f'{f} {k} x{len(m(k))}')
+    t = re.search(r'<title>(.*?)</title>', h, re.S)[1]; d = m('description')[0]
+    ok(t not in T, f'{f} tajuk sama {T.get(t)}'); ok(d not in D, f'{f} huraian sama {D.get(d)}'); T[t] = D[d] = f
+    ok(f'<link rel="canonical" href="{u}">' in h and h.count('rel="canonical"') == 1 and m('og:url') == [u], f + ' canonical'); ok(f'<loc>{u}</loc>' in peta, f + ' tiada dalam sitemap')
+    g = m('og:image')[0].replace(B, ''); ok(os.path.isfile(g) and Image.open(g).size == (1200, 630) and os.path.getsize(g) < 300_000, f'{f} gambar kongsi {g}')
+    for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S): json.loads(j)
+    ok(f == 'index.html' or f in utama, f + ' tiada pautan dari laman utama')
+print(f' GAGAL {bad}' if bad else f'SEO OK: {len(T)} halaman'); sys.exit(bool(bad))

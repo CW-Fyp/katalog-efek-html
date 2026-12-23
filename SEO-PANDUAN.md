@@ -16,11 +16,15 @@ GitHub Pages projek berada di sub-laluan (`/katalog-efek-html/`). Crawler hanya 
 https://www.bing.com/webmasters → *Import from Google Search Console* (paling mudah selepas langkah 1).
 
 ## 4. Semak imej kongsi
-Selepas push, tampal URL halaman ke pemeriksa pratonton (cth Facebook Sharing Debugger) untuk memaksa muat semula pratonton. Setiap bahagian ada imej sendiri (`img/og/*.jpg`, dijana `python3 tools/build_og.py`).
+Setiap halaman ada gambar kongsi sendiri: `img/og/<halaman>.png` (1200x630, dijana `python3 tools/build_og.py`). WhatsApp dan Facebook menyimpan pratonton lama. Tampal URL ke https://developers.facebook.com/tools/debug/ dan tekan *Scrape Again* untuk memaksa muat semula.
 
 ## 5. Selepas tambah halaman
 ```
 python3 tools/build_search.py
+python3 tools/build_og.py nama-halaman   # tanpa .html; semua halaman jika kosong
 python3 tools/build_seo.py
 ```
 Indeksasi mengambil masa beberapa hari hingga minggu; ini normal.
+
+## 6. Satu alamat rasmi
+Canonical semua halaman menunjuk ke GitHub Pages. Salinan di domain lain tidak dikira pendua, tetapi Google akan memaparkan alamat GitHub Pages. Untuk menukar alamat rasmi, ubah `BASE` dalam `tools/build_seo.py` dan jalankan semula.

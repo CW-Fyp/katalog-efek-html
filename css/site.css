@@ -214,3 +214,8 @@ u.ck{text-decoration:none;display:inline-block;margin-left:6px;width:18px;height
 .ltlink{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin:24px 0 8px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#fff7ed,#f0fdfa);border:1px solid #fed7aa}
 .ltlink span{flex:1;min-width:180px;color:#475569;font-size:14px}.ltlink a{padding:8px 14px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;text-decoration:none}
 @media print{.ltlink{display:none}}
+
+/* kongsi halaman */
+.kongsi{display:flex;justify-content:flex-start;text-align:left;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px;font:600 15px system-ui}.kongsi b{flex-basis:100%}
+.kongsi :is(a,button.copy){display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #0f766e;border-radius:12px;background:#fff;color:#0b5a54;font:700 15px system-ui;text-decoration:none;cursor:pointer}.kongsi a:hover{background:#e6f6f4}
+@media print{.kongsi{display:none}}

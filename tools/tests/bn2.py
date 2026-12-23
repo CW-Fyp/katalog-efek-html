@@ -6,7 +6,9 @@ async def main():
     async with async_playwright() as p:
         br=await p.chromium.launch();pg=await br.new_page(viewport={'width':390,'height':844})
         for u in ['templat','mula','belajar-js','efek','index']:
-            await pg.goto(B+u+'.html');await pg.wait_for_timeout(500);a=await lit(pg)
+            await pg.goto(B+u+'.html');await pg.wait_for_timeout(500)
+            if u=='index': await pg.click('#mnu')  # laman utama: bar di belakang butang Menu
+            a=await lit(pg)
             await pg.click('.bnav .bi[data-t=Belajar]');await pg.wait_for_timeout(450);b=await lit(pg)
             await pg.click('.bs-x');await pg.wait_for_timeout(450);c=await lit(pg)
             await pg.click('.bnav .bi[data-t=Katalog]');await pg.wait_for_timeout(450);d=await lit(pg)

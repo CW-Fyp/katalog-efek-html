@@ -63,7 +63,7 @@ with sync_playwright() as p:
     P.click('.tdd button.top:has-text("Belajar")'); ok(P.locator('.tdd.open .dg:visible').count() == 1, 'satu kumpulan sahaja'); P.click('.tdd.open .dk:has-text("ralat")'); ok(P.is_visible('.tdd.open a[href="kamus-ralat.html"]'), 'tukar kumpulan')
     P.fill('.tdd.open .dd-q', 'react'); ok(P.locator('.tdd.open a.mi:visible').count() >= 1, 'carian menu'); P.fill('.tdd.open .dd-q', 'zzzz'); ok(P.is_visible('.tdd.open .dd-0'), 'menu kosong'); P.keyboard.press('Escape'); ok(P.locator('.tdd.open').count() == 0, 'Esc'); tamat(P)
     for w in (390, 320):
-        P = buka('index.html', w)
+        P = buka('index.html', w); P.click('#mnu')
         for m in ('Belajar', 'Katalog', 'Tips'):
             P.click(f'.bnav [data-t={m}]'); P.wait_for_timeout(400); ok(P.locator('.bsheet .bs-d').count() >= 1, 'helaian ' + m)
             if m == 'Belajar':

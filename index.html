@@ -3,195 +3,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Katalog Web — Efek, Reka Bentuk, Teknologi &amp; Templat</title>
-<meta name="description" content="Katalog peribadi untuk bina website: efek & animasi, pustaka animasi, gaya reka bentuk, teknologi web dan templat siap guna.">
-<meta property="og:type" content="website"><meta property="og:title" content="Katalog Web: belajar &amp; bina"><meta property="og:description" content="Katalog efek, 207 templat, dan pelajaran web, PHP, struktur projek, UI/UX, API, SQL, SEO dan IoT. Percuma untuk semua."><meta property="og:locale" content="ms_MY"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og.jpg">
-<meta name="theme-color" content="#0f766e">
+<title>Belajar buat website percuma dalam Bahasa Melayu — Katalog Web</title>
+<meta name="description" content="Belajar HTML, CSS, JavaScript dan PHP dari kosong, salin 235 efek siap kod, dan ambil 207 templat website. Percuma, dalam Bahasa Melayu, tanpa daftar.">
+<meta name="theme-color" content="#ffc928">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Katalog Web">
+<link rel="preload" href="assets/font/grandstander.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
-<style>
-.hero{padding:56px 0 30px;text-align:center}
-.hero .tag{display:inline-block;font-size:12px;font-weight:600;background:#e8e3ff;color:#4b2fd0;padding:5px 12px;border-radius:999px}
-.hero h1{font-size:clamp(34px,7vw,64px);letter-spacing:-.035em;line-height:1.02;margin:16px auto 12px;max-width:820px}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#0f766e,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#6f6a64;max-width:620px;margin:0 auto;font-size:16px}
-.hub{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
-.hub .wide{grid-column:1/-1}
-.hc{position:relative;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #e7e2db;border-radius:22px;padding:24px;text-decoration:none;color:inherit;overflow:hidden;transition:transform .3s cubic-bezier(.2,.9,.2,1),box-shadow .3s,border-color .3s}
-.hc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(40,20,60,.1);border-color:transparent}
-.hc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:6px}
-.hc h2{font-size:22px;letter-spacing:-.015em}
-.hc p{color:#5a554e;font-size:14px}
-.hc .n{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px}
-.hc .n span{font-size:12px;font-weight:600;background:#f3f0ea;border-radius:999px;padding:4px 10px}
-.hc .go{position:absolute;top:22px;right:22px;font-size:20px;transition:transform .3s}
-.hc:hover .go{transform:translateX(4px)}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
-.how div{background:#fff;border:1px dashed #d9d2c7;border-radius:16px;padding:16px;font-size:14px;color:#45413c}
-.how b{display:block;font-size:15px;color:#1c1b1f;margin-bottom:4px}
-.how i{font-style:normal;font-size:22px;display:block;margin-bottom:6px}
-.spot{background:linear-gradient(135deg,#0f172a,#134e4a);color:#fff;border-radius:24px;padding:22px;margin:0 0 22px}
-.spot-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.spot-hd h2{font-size:21px;margin:0;color:#fff}
-.spot-hd p{font-size:13.5px;color:#cbd5e1;margin:2px 0 0}
-.spot-all{background:#f97316;color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:12px;white-space:nowrap}.spot-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spot-lnk{color:#cbd5e1;font-size:13px;font-weight:600}.spot-g:not(.all) .spot-x{display:none}
-.spot-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.spot-c{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:15px;padding:13px 14px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:4px;transition:transform .2s,background .2s}
-.spot-c:hover{transform:translateY(-3px);background:rgba(255,255,255,.15)}
-.spot-c b{font-size:14.5px}.spot-c span{font-size:12.5px;color:#cbd5e1}
-.hub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px;align-items:center}
-.hub-tabs button{border:1.5px solid #e7e2db;background:#fff;color:#1c1b1f;border-radius:999px;padding:7px 14px;font:700 13px system-ui;cursor:pointer}
-.hub-tabs button.on{background:#0f766e;color:#fff;border-color:#0f766e}
-.hub .hc.h-off{display:none}
-@media (max-width:760px){.hub,.how,.spot-g{grid-template-columns:1fr}.hero{padding-top:36px}}
-</style>
-<!--seo--><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/"><meta property="og:site_name" content="Katalog Web"><meta name="twitter:title" content="Katalog Web — Efek, Reka Bentuk, Teknologi &amp; Templat"><meta name="twitter:description" content="Katalog peribadi untuk bina website: efek &amp; animasi, pustaka animasi, gaya reka bentuk, teknologi web dan templat siap guna."><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Katalog Web — Efek, Reka Bentuk, Teknologi & Templat", "description": "Katalog peribadi untuk bina website: efek & animasi, pustaka animasi, gaya reka bentuk, teknologi web dan templat siap guna.", "url": "https://cw-fyp.github.io/katalog-efek-html/", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web"}}</script><!--/seo-->
+<link rel="stylesheet" href="css/utama.css">
+<!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/"><meta property="og:type" content="website"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/"><meta property="og:title" content="Belajar buat website percuma dalam Bahasa Melayu"><meta property="og:description" content="Belajar HTML, CSS, JavaScript dan PHP dari kosong, salin 235 efek siap kod, dan ambil 207 templat website. Percuma, dalam Bahasa Melayu, tanpa daftar."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/index.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar buat website percuma dalam Bahasa Melayu"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Belajar buat website percuma dalam Bahasa Melayu"><meta name="twitter:description" content="Belajar HTML, CSS, JavaScript dan PHP dari kosong, salin 235 efek siap kod, dan ambil 207 templat website. Percuma, dalam Bahasa Melayu, tanpa daftar."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/index.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Katalog Web", "description": "Belajar HTML, CSS, JavaScript dan PHP dari kosong, salin 235 efek siap kod, dan ambil 207 templat website. Percuma, dalam Bahasa Melayu, tanpa daftar.", "url": "https://cw-fyp.github.io/katalog-efek-html/", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/index.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}}</script><!--/seo-->
 </head>
-<body>
-<div class="wrap">
-  <section class="hero">
-    <span class="tag">Katalog peribadi · HTML/CSS/JS biasa · Boleh install sebagai app</span>
-    <h1>Semua bahan untuk bina website <em>yang lebih hebat</em></h1>
-    <p>Ambil efek di sini, gaya reka bentuk di sana, gabungkan dengan templat. Setiap item ada demo hidup, contoh kod dan nota prestasi supaya laman awak cantik tapi kekal ringan.</p>
-  </section>
-
-  <div class="split" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 20px">
-    <a href="mula.html" style="background:#eaf6ee;border-radius:16px;padding:16px 18px;text-decoration:none;color:#1c1b1f"><b style="font-size:17px">📘 Belajar</b><p style="margin:6px 0 0;font-size:14px;color:#45413c">Faham apa sesuatu itu: penerangan, contoh, kesan dan kuiz. Termasuk fungsi bahasa, rujukan, ralat (error) dan alat.</p></a>
-    <a href="efek.html" style="background:#efeaff;border-radius:16px;padding:16px 18px;text-decoration:none;color:#1c1b1f"><b style="font-size:17px">🧭 Katalog</b><p style="margin:6px 0 0;font-size:14px;color:#45413c">Cari idea dan salin: efek, pustaka, gaya reka bentuk, komponen, templat dan idea projek.</p></a>
+<body class="utama">
+<main>
+<section class="wira" aria-label="Papan permainan 15 petak">
+  <div class="ki">
+    <h1>15 petak ke laman sendiri</h1>
+    <p>Naik satu petak setiap kali. Percuma, dalam Bahasa Melayu, tanpa daftar.</p>
+    <button type="button" class="go" data-go>Mula di petak 1</button>
+    <div class="cr" role="search"><input type="search" id="cari" placeholder="Cuba: butang, kedai, navbar" aria-label="Cari dalam semua halaman" autocomplete="off"><div class="hs" id="hasil" aria-live="polite" hidden></div></div>
+    <div class="pt"><h2>Dah pandai? Naik tangga</h2><button type="button" data-petak="7"><svg viewBox="0 0 30 32" aria-hidden="true"><path d="M8 2v28M22 2v28M8 9h14M8 16h14M8 23h14"></path></svg>Tahu HTML: terus ke petak 7</button><button type="button" data-petak="12"><svg viewBox="0 0 30 32" aria-hidden="true"><path d="M8 2v28M22 2v28M8 9h14M8 16h14M8 23h14"></path></svg>Tahu JavaScript: petak 12</button></div>
   </div>
-  <style>@media (max-width:760px){.split{grid-template-columns:1fr!important}}</style>
+  <div class="dm" id="papan" role="group" aria-label="Papan 15 petak">
+      <a class="q sini" href="belajar.html" style="--c:1;--r:3;--mc:1;--mr:1;" data-k="--c:1;--r:2;--mr:1;--k:50.000% 50.000% 0.000% 0.000%;--mk:0.000% 66.667% 50.000% 0.000%;" data-d="Laman ialah rumah, domain ialah alamatnya. Ditonton, bukan dihafal." data-b="Belajar web"><b>1</b><span>Apa itu website</span><svg class="bidak" viewBox="0 0 60 84" aria-hidden="true"><path d="M30 2a17 17 0 0 1 9 31c1 14 6 26 13 36 3 5 1 13-6 13H14c-7 0-9-8-6-13 7-10 12-22 13-36A17 17 0 0 1 30 2z" fill="#fff"></path><circle cx="24" cy="17" r="2.6" fill="#0a3a9b"></circle><circle cx="36" cy="17" r="2.6" fill="#0a3a9b"></circle><path d="M24 23c3 4 9 4 12 0" fill="none" stroke="#0a3a9b" stroke-width="2.6" stroke-linecap="round"></path></svg></a>
+      <a class="q gelap" href="belajar-anim.html" style="--c:2;--r:3;--mc:2;--mr:1;" data-k="--c:2;--r:2;--mr:1;--k:50.000% 50.000% 0.000% 0.000%;--mk:0.000% 33.333% 50.000% 33.333%;" data-d="Kartun pendek tentang apa yang berlaku bila awak buka laman." data-b="Tonton cerita"><b>2</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="4"></rect><path d="M17 15l8 5-8 5z"></path></svg><span>Cerita bergerak</span></a>
+      <a class="q" href="latihan.html#s-2" style="--c:3;--r:3;--mc:3;--mr:1;" data-k="--c:3;--r:2;--mr:1;--k:50.000% 50.000% 0.000% 0.000%;--mk:0.000% 0.000% 50.000% 66.667%;" data-d="Tulis satu baris HTML dan nampak hasilnya terus." data-b="Tulis HTML"><b>3</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 11l-9 9 9 9M26 11l9 9-9 9"></path></svg><span>Tag pertama</span></a>
+      <a class="q gelap" href="latihan.html#s-3" style="--c:4;--r:3;--mc:1;--mr:2;" data-k="--c:4;--r:2;--mr:2;--k:50.000% 50.000% 0.000% 0.000%;--mk:0.000% 66.667% 50.000% 0.000%;" data-d="Tukar warna, besarkan tulisan. Inilah CSS." data-b="Cuba CSS"><b>4</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="16" r="10"></circle><circle cx="26" cy="25" r="10"></circle></svg><span>Warna &amp; saiz</span></a>
+      <a class="q" href="makmal-kod.html" style="--c:5;--r:3;--mc:2;--mr:2;" data-k="--c:4;--r:2;--mr:2;--k:50.000% 0.000% 0.000% 50.000%;--mk:0.000% 33.333% 50.000% 33.333%;" data-d="Misi kecil yang disemak sendiri, dapat lencana." data-b="Mula misi"><b>5</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="5"></rect><path d="M13 20l5 5 9-10"></path></svg><span>10 misi kod</span></a>
+      <a class="q gelap" href="belajar-html-css.html#s-3" style="--c:5;--r:2;--mc:3;--mr:2;" data-k="--c:4;--r:2;--mr:2;--k:0.000% 0.000% 50.000% 50.000%;--mk:0.000% 0.000% 50.000% 66.667%;" data-d="Kenapa benda duduk di situ: padding dan margin." data-b="Susun kotak"><b>6</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="4"></rect><rect x="13" y="14" width="14" height="12" rx="2"></rect></svg><span>Kotak &amp; jarak</span></a>
+      <a class="q sempit" href="komponen-salin.html" style="--c:4;--r:2;--mc:1;--mr:3;" data-k="--c:4;--r:2;--mr:3;--k:0.000% 50.000% 50.000% 0.000%;--mk:0.000% 66.667% 50.000% 0.000%;" data-d="Butang yang menjawab bila ditekan." data-b="Pilih butang"><b>7</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="8" width="34" height="16" rx="8"></rect><path d="M20 19l12 8-6 1-3 6z"></path></svg><span>Butang hidup</span></a>
+      <a class="q gelap hala" href="belajar-js.html" style="--c:3;--r:2;--mc:2;--mr:3;" data-k="--c:3;--r:2;--mr:3;--k:0.000% 50.000% 50.000% 0.000%;--mk:0.000% 33.333% 50.000% 33.333%;" data-d="Buat laman bertindak balas pada pelawat." data-b="Cuba JavaScript"><b>8</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><path d="M23 4L9 23h10l-2 13 14-19H21z"></path></svg><span>JavaScript</span></a>
+      <a class="q" href="belajar-ralat.html" style="--c:2;--r:2;--mc:3;--mr:3;" data-k="--c:2;--r:2;--mr:3;--k:0.000% 50.000% 50.000% 0.000%;--mk:0.000% 0.000% 50.000% 66.667%;" data-d="Ralat ialah petunjuk. Belajar membacanya." data-b="Baca ralat"><b>9</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6l16 28H4z"></path><path d="M20 16v8M20 29v.5"></path></svg><span>Ralat? Baca ini</span></a>
+      <a class="q gelap" href="efek.html" style="--c:1;--r:2;--mc:1;--mr:4;" data-k="--c:1;--r:2;--mr:4;--k:0.000% 50.000% 50.000% 0.000%;--mk:0.000% 66.667% 50.000% 0.000%;" data-d="235 efek, lengkap dengan kod untuk disalin." data-b="Lihat efek"><b>10</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><rect x="13" y="13" width="22" height="22" rx="4"></rect><path d="M7 27V9a4 4 0 0 1 4-4h16"></path></svg><span>Salin efek</span></a>
+      <a class="q" href="corak-susun-atur.html" style="--c:1;--r:1;--mc:2;--mr:4;" data-k="--c:1;--r:1;--mr:4;--k:0.000% 50.000% 50.000% 0.000%;--mk:0.000% 33.333% 50.000% 33.333%;" data-d="Buat laman yang elok pada skrin kecil." data-b="Cuba di telefon"><b>11</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="4" width="20" height="32" rx="4"></rect><path d="M18 31h4"></path></svg><span>Laman telefon</span></a>
+      <a class="q gelap" href="templat.html" style="--c:2;--r:1;--mc:3;--mr:4;" data-k="--c:2;--r:1;--mr:4;--k:0.000% 50.000% 50.000% 0.000%;--mk:0.000% 0.000% 50.000% 66.667%;" data-d="207 laman dan sistem. Tukar nama dan warna." data-b="Pilih templat"><b>12</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="4"></rect><path d="M4 14h32M16 14v20"></path></svg><span>Ambil templat</span></a>
+      <a class="q" href="belajar-php-sistem.html" style="--c:3;--r:1;--mc:1;--mr:5;" data-k="--c:3;--r:1;--mr:4;--k:0.000% 50.000% 50.000% 0.000%;--mk:50.000% 66.667% 0.000% 0.000%;" data-d="Terima mesej dan simpan dengan selamat." data-b="Bina borang"><b>13</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="6" width="30" height="10" rx="3"></rect><path d="M5 24h30M5 32h18"></path></svg><span>Borang &amp; data</span></a>
+      <a class="q gelap" href="belajar-hosting.html" style="--c:4;--r:1;--mc:2;--mr:5;" data-k="--c:4;--r:1;--mr:4;--k:0.000% 50.000% 50.000% 0.000%;--mk:50.000% 33.333% 0.000% 33.333%;" data-d="Letak laman di internet, langkah demi langkah." data-b="Cara hosting"><b>14</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 31a8 8 0 0 1-1-16 10 10 0 0 1 19 2 7 7 0 0 1-1 14M20 34V20M14 26l6-6 6 6"></path></svg><span>Hosting</span></a>
+      <a class="q tamat" href="sedia-lancar.html" style="--c:5;--r:1;--mc:3;--mr:5;" data-k="--c:4;--r:1;--mr:4;--k:0.000% 0.000% 50.000% 50.000%;--mk:50.000% 0.000% 0.000% 66.667%;" data-d="Semak 20 perkara, kemudian kongsi dengan dunia." data-b="Semak &amp; lancar"><b>15</b><svg class="ik" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 36V5M10 7h21l-6 7 6 7H10"></path></svg><span>Laman awak!</span></a>
+      <svg class="tg" viewBox="0 0 774 618" preserveAspectRatio="none" aria-hidden="true"><path d="M605 530L605 280M575 530L575 280M605 488L575 488M605 447L575 447M605 405L575 405M605 363L575 363M605 322L575 322" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"></path><path d="M605 530L605 280M575 530L575 280M605 488L575 488M605 447L575 447M605 405L575 405M605 363L575 363M605 322L575 322" fill="none" stroke="#0a3a9b" stroke-width="6" stroke-linecap="round"></path><path d="M371 347L286 113M343 357L258 123M357 308L329 318M343 269L315 279M329 230L300 240M315 191L286 201M300 152L272 162" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"></path><path d="M371 347L286 113M343 357L258 123M357 308L329 318M343 269L315 279M329 230L300 240M315 191L286 201M300 152L272 162" fill="none" stroke="#0a3a9b" stroke-width="6" stroke-linecap="round"></path></svg>
+  </div>
+</section>
 
-  <section class="spot" aria-label="Sorotan Laman Web Penuh Hidup">
-    <div class="spot-hd">
-      <div><h2>🌟 15 Laman Web Penuh (Hidup) — Bukan Sekadar Landing Page</h2><p>Setiap templat ialah website berbilang halaman lengkap dengan akaun pengguna, troli/tempahan, portal admin CRUD &amp; data tersimpan dalam satu fail HTML.</p></div>
-      <div class="spot-btns"><button type="button" class="spot-all" id="spotMore" aria-expanded="false">Tunjuk semua 15 ▾</button><a class="spot-lnk" href="templat.html?cat=penuh">Buka dalam Templat →</a></div>
+<section class="jln" aria-labelledby="t-jln">
+  <h2 id="t-jln">Nak buat apa hari ini?</h2>
+  <div class="tiga">
+    <div class="ut ut-a"><h3><a href="mula.html">Belajar</a></h3><p>Faham apa sesuatu itu: penerangan, contoh, kesan dan kuiz. Termasuk fungsi bahasa, rujukan, ralat (error) dan alat.</p><p>Laluan belajar untuk pemula: animasi, permainan, misi kod, lencana, Mod Kanak-kanak dan Mod Kelas.</p><small>Pemula · Guru &amp; ibu bapa · Percuma</small><svg class="naik" viewBox="0 0 300 150" aria-hidden="true"><path d="M0 150v-30h75V90h75V60h75V30h75v120z" fill="#fff"></path><path d="M75 120h75V90h75V60h75" fill="none"></path><g transform="translate(16 62) scale(.68)"><path d="M30 2a17 17 0 0 1 9 31c1 14 6 26 13 36 3 5 1 13-6 13H14c-7 0-9-8-6-13 7-10 12-22 13-36A17 17 0 0 1 30 2z" fill="#ffc928"></path><circle cx="24" cy="17" r="2.6" fill="#0a3a9b"></circle><circle cx="36" cy="17" r="2.6" fill="#0a3a9b"></circle><path d="M24 23c3 4 9 4 12 0" fill="none" stroke="#0a3a9b" stroke-width="2.6" stroke-linecap="round"></path></g><path d="M262 30V-4M262 -2h24l-7 8 7 8h-24" fill="none" stroke="#ffc928" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></svg></div>
+    <div class="ut ut-b"><h3><a href="efek.html">Ambil efek</a></h3><p>Cari idea dan salin: efek, pustaka, gaya reka bentuk, komponen, templat dan idea projek.</p><p>Transition, keyframes, 3D, scroll, SVG, kursor, borang, navigasi, Canvas/WebGL. Ditapis ikut beban dan penggunaan GPU.</p><small><span id="n-efek">235 efek</span> · 21 kategori · Demo hidup</small><div class="cb"><span class="cb-b">Tekan saya</span><button type="button" class="sl" data-salin="button{transition:transform .16s}button:active{transform:scale(.96)}"><svg viewBox="0 0 28 28" aria-hidden="true"><g class="s1"><rect x="9" y="9" width="15" height="15" rx="3"></rect><path d="M5 18V7a3 3 0 0 1 3-3h10"></path></g><path class="s2" pathLength="1" d="M5 15l6 6L23 8"></path></svg><span>Salin kod butang ini</span></button></div></div>
+    <div class="ut ut-c"><h3><a href="templat.html">Guna templat</a></h3><p>207 templat dalam 20 kategori: laman kedai, korporat dan sistem yang boleh terus dibuka, ditukar warna dan disimpan.</p><p>Ada pratonton telefon, wizard cadangan, kegemaran dan kit PHP 8.2.</p><small>207 templat · 15 Laman Penuh · 26 skema SQL · Wizard + Pratonton</small><span class="gm"><img src="templates/thumbs/penuh-restoran.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa templat restoran"></span></div>
+  </div>
+  <details class="lagi" id="lagi"><summary>Lagi: 100 halaman latihan, rujukan, alat dan tip</summary>
+    <div class="tb" role="group" aria-label="Tapis bahagian utama"><button type="button" class="on" aria-pressed="true" data-ht="all">Semua bahagian</button><button type="button" aria-pressed="false" data-ht="katalog">Katalog, Efek &amp; Templat</button><button type="button" aria-pressed="false" data-ht="belajar">Belajar, Rujukan &amp; Makmal</button></div>
+    <div id="hubGrid">
+      <section class="kum" data-jenis="belajar"><h3>Mula &amp; asas</h3><p>Baru pertama kali? Sini dulu</p><div class="kl">
+        <a class="hc" href="belajar-roadmap.html"><b>Peta jalan belajar</b><span>Nak mula dari mana, ikut urutan</span></a>
+        <a class="hc" href="belajar-anim.html"><b>Belajar Melalui Animasi</b><span>Restoran web (HTTP/API), buku alamat internet, UI/UX, SEO dan kedai kecil dalam talian. Cerita bergerak dan permainan mini, sesuai untuk kanak-kanak.</span><small>5 animasi · Permainan mini · Untuk semua umur</small></a>
+        <a class="hc" href="belajar-asas-komputer.html"><b>Asas komputer &amp; internet</b><span>Bit, byte, CPU, DNS</span></a>
+        <a class="hc" href="belajar.html"><b>Belajar Web (mendalam)</b><span>Apa itu website, internet, domain &amp; DNS, hosting, HTTP/HTTPS, backend &amp; pangkalan data, keselamatan, deploy dan memilih hosting. Diagram animasi interaktif, kuiz dan glosari.</span><small>12 bahagian · Diagram animasi · Kuiz</small></a>
+        <a class="hc" href="kamus.html"><b>Kamus istilah</b><span>269 istilah, apa maksudnya</span></a>
+        <a class="hc" href="sumber-percuma.html"><b>Sumber percuma</b><span>Kursus tanpa bayar</span></a>
+        <a class="hc" href="belajar-ai.html"><b>AI untuk pemula</b><span>Guna AI dengan bijak</span></a>
+      </div></section>
+      <section class="kum" data-jenis="belajar"><h3>Bina rupa laman</h3><p>HTML, CSS, JavaScript, UI/UX</p><div class="kl">
+        <a class="hc" href="belajar-html-css.html"><b>HTML &amp; CSS</b><span>Padding, margin, kira piksel</span></a>
+        <a class="hc" href="belajar-js.html"><b>JavaScript</b><span>Buat laman bergerak</span></a>
+        <a class="hc" href="belajar-uiux.html"><b>UI/UX dengan Mendalam</b><span>Semakan kontras WCAG, tipografi, ruang, hierarki, kebolehcapaian dan cara menguji reka bentuk.</span><small>Alat interaktif · Kuiz</small></a>
+        <a class="hc" href="tip-ux.html"><b>10 Tip UX &amp; UI</b><span>Demo sebelum dan selepas: denyut, kad membesar, tirai, butang ibu jari, dan kuiz pendek.</span><small>Belajar · Kuiz</small></a>
+        <a class="hc" href="belajar-motion.html"><b>Belajar Motion &amp; Animasi</b><span>12 prinsip animasi dengan demo, makmal easing (seret lengkung), spring, koreografi stagger, bila tidak patut animasi dan peta alat motion.</span><small>12 prinsip · Makmal easing &amp; spring · Peta alat</small></a>
+        <a class="hc" href="belajar-bar.html"><b>Jenis-jenis bar</b><span>Navbar, sidebar, hamburger</span></a>
+        <a class="hc" href="belajar-aksesibiliti.html"><b>Aksesibiliti</b><span>Kontras dan papan kekunci</span></a>
+        <a class="hc" href="panduan.html"><b>Panduan UI/UX, WCAG, Motion &amp; Tipografi</b><span>Apa yang perlu tahu: hukum UX, 10 heuristik, asas UI, tipografi &amp; font disyorkan, warna &amp; penyemak kontras, motion design, WCAG 2.2, borang, mudah alih, Core Web Vitals dan senarai semak sebelum lancar.</span><small>Penyemak kontras · Penjana skala tulisan · Senarai semak 38 perkara</small></a>
+        <a class="hc" href="makmal-warna.html"><b>Makmal Warna</b><span>Kontras WCAG, penjana palet 50-950, simulator buta warna dan 148 warna HTML.</span><small>Alat · Reka bentuk</small></a>
+        <a class="hc" href="belajar-react.html"><b>Belajar React</b><span>Komponen, props dan state dengan demo.</span></a>
+        <a class="hc" href="belajar-tailwind.html"><b>Belajar Tailwind CSS</b><span>Kelas utiliti dan penterjemah ke CSS.</span></a>
+        <a class="hc" href="belajar-framer-motion.html"><b>Belajar Framer Motion</b><span>Spring, stagger dan animasi keluar.</span></a>
+        <a class="hc" href="belajar-framework.html"><b>Framework &amp; pustaka</b><span>React, Laravel, Tailwind</span></a>
+      </div></section>
+      <section class="kum" data-jenis="belajar"><h3>Bina sistem</h3><p>PHP, pangkalan data, log masuk</p><div class="kl">
+        <a class="hc" href="belajar-struktur-projek.html"><b>Struktur Folder &amp; Seni Bina</b><span>Penjelajah folder interaktif untuk laman statik HTML, sistem PHP modular cPanel dan REST API — fungsi fail, contoh kod dan risiko keselamatan.</span><small>3 seni bina · Penjelajah folder · Kuiz</small></a>
+        <a class="hc" href="belajar-php-sistem.html"><b>Bina Sistem PHP 8.2 &amp; MySQL</b><span>Simulasi aliran Request–Response, 5 rukun keselamatan (PDO, password_hash, CSRF, XSS, PRG), penyelesaian ralat cPanel dan Starter Kit siap muat turun.</span><small>PHP 8.2 · Starter Kit ZIP · Kuiz</small></a>
+        <a class="hc" href="belajar-sql.html"><b>Belajar Pangkalan Data &amp; SQL</b><span>Jadual, SELECT, JOIN langkah demi langkah, indeks, transaksi dan normalisasi. Ada enjin SQL mini yang boleh dicuba terus dalam halaman.</span><small>8 bahagian · Cuba SQL · Demo indeks</small></a>
+        <a class="hc" href="belajar-erd.html"><b>Sistem Lanjutan: ERD, FPX, RBAC &amp; Laravel</b><span>8 modul mendalam baharu: Reka Bentuk ERD, Gerbang Bayaran Malaysia (FPX/Webhook), Auth &amp; RBAC, Upload Selamat, Ujian UAT, Prestasi &amp; Cache, Cron Job dan PHP ke Laravel.</span><small>8 modul baharu · Simulator + Kuiz</small></a>
+        <a class="hc" href="belajar-api.html"><b>API Praktikal</b><span>Panggil API awam sebenar, lihat permintaan/respons dan fahami kod status HTTP.</span><small>fetch() · Kod status</small></a>
+        <a class="hc" href="belajar-auth-rbac.html"><b>Log masuk &amp; peranan</b><span>Auth, RBAC, sesi, JWT, OAuth</span></a>
+        <a class="hc" href="belajar-upload-selamat.html"><b>Muat naik fail selamat</b><span>Halang skrip dalam fail</span></a>
+        <a class="hc" href="belajar-bayaran-my.html"><b>Bayaran MY &amp; Webhook</b><span>FPX, DuitNow &amp; HMAC</span></a>
+        <a class="hc" href="belajar-cron-backup.html"><b>Cron, backup &amp; log</b><span>Automasi cPanel berkala</span></a>
+        <a class="hc" href="belajar-demo-ke-sebenar.html"><b>Dari Demo ke Sistem Sebenar</b><span>Peta fungsi demo ke PHP + MySQL, cincang kata laluan, kunci unik dan senarai semak sebelum siar.</span></a>
+        <a class="hc" href="belajar-php-laravel.html"><b>PHP ke Laravel</b><span>Padanan PDO ke Eloquent</span></a>
+      </div></section>
+      <section class="kum" data-jenis="belajar"><h3>Terbit &amp; jaga</h3><p>Hosting, Git, keselamatan, ujian</p><div class="kl">
+        <a class="hc" href="belajar-hosting.html"><b>Hosting &amp; deploy</b><span>Laman sampai ke internet</span></a>
+        <a class="hc" href="belajar-git.html"><b>Git &amp; GitHub</b><span>Simpan sejarah kod</span></a>
+        <a class="hc" href="belajar-terminal.html"><b>Terminal asas</b><span>Perintah paling berguna</span></a>
+        <a class="hc" href="belajar-keselamatan.html"><b>Keselamatan web</b><span>HTTPS, kata laluan, XSS</span></a>
+        <a class="hc" href="belajar-prestasi-cache.html"><b>Prestasi &amp; cache</b><span>Laman laju: WebP, indeks, cache</span></a>
+        <a class="hc" href="belajar-pwa.html"><b>PWA &amp; Luar Talian</b><span>Penjana manifest dan simulator strategi cache service worker.</span></a>
+        <a class="hc" href="belajar-ujian-uat.html"><b>Ujian &amp; UAT</b><span>Kes ujian dan serahan projek</span></a>
+        <a class="hc" href="belajar-ujian-automatik.html"><b>Ujian Automatik: Playwright &amp; Actions</b><span>Tulis ujian pelayar, elak ujian rapuh, jalankan setiap push.</span></a>
+      </div></section>
+      <section class="kum" data-jenis="belajar"><h3>Latihan kod</h3><p>Tulis sendiri, disemak automatik</p><div class="kl">
+        <a class="hc" href="makmal-kod.html"><b>Makmal Kod</b><span>Tulis HTML &amp; CSS dan lihat hasil serta-merta. Sepuluh misi (HTML, CSS dan JavaScript) dengan semakan automatik dan lencana.</span><small>10 misi · Pratonton hidup</small></a>
+        <a class="hc" href="latihan.html"><b>Latihan kod</b><span>33 latihan, disemak automatik</span></a>
+        <a class="hc" href="makmal-debug.html"><b>Makmal Debug (Cari Bug)</b><span>Latihan nyahpepijat interaktif: kesan baris kod yang mengandungi SQL Injection, XSS, ralat PHP 8, CSRF hilang, Flexbox limpah dan kebocoran kata laluan.</span><small>6 kes sebenar · Lencana</small></a>
+      </div></section>
+      <section class="kum" data-jenis="belajar"><h3>Bahasa &amp; logik</h3><p>Python, C, Dart, algoritma</p><div class="kl">
+        <a class="hc" href="belajar-bahasa.html"><b>Bahasa pengaturcaraan</b><span>C, C++, C#, Java, PHP...</span></a>
+        <a class="hc" href="belajar-algoritma.html"><b>Logik &amp; algoritma</b><span>Bubble sort bergerak</span></a>
+        <a class="hc" href="belajar-python.html"><b>Python</b><span>AI, data &amp; automasi</span></a>
+        <a class="hc" href="belajar-c.html"><b>C, C++ &amp; C#</b><span>Satu program, tiga bahasa</span></a>
+        <a class="hc" href="belajar-dart.html"><b>Dart &amp; Flutter</b><span>Asas Dart 3, null safety dan simulator skrin telefon Flutter.</span><small>Simulator · Pemula</small></a>
+        <a class="hc" href="belajar-regex.html"><b>Regex</b><span>Cari corak teks, ada penguji</span></a>
+        <a class="hc" href="belajar-iot.html"><b>Belajar IoT &amp; Web</b><span>Sensor, ESP32, MQTT, API, dashboard, kehadiran dengan RFID/QR/CCTV AI, privasi dan keselamatan. Ada simulasi sensor ke dashboard dan pengesanan orang.</span><small>11 bahagian · Simulasi interaktif · CCTV AI</small></a>
+      </div></section>
+      <section class="kum" data-jenis="belajar"><h3>Rujukan fungsi</h3><p>Lupa cara tulis? Cari di sini</p><div class="kl">
+        <a class="hc" href="fungsi-html.html"><b>Tag HTML &amp; sifat CSS</b><span>54 tag/atribut HTML dan 62 sifat CSS, masing-masing dengan demo hidup dan kod.</span><small>Belajar · Demo hidup</small></a>
+        <a class="hc" href="fungsi-css.html"><b>Sifat CSS</b><span>62 sifat, demo hidup</span></a>
+        <a class="hc" href="rujukan-css.html"><b>Rujukan fungsi CSS</b><span>16 fungsi CSS (clamp, grid, transform, filter dan lain-lain), kod dengan demo yang dijalankan sebenar.</span></a>
+        <a class="hc" href="fungsi-js.html"><b>Fungsi JavaScript</b><span>51 fungsi, hasil sebenar</span></a>
+        <a class="hc" href="rujukan-js.html"><b>Rujukan fungsi JavaScript</b><span>Fungsi web yang paling banyak digunakan, boleh dicuba terus di halaman.</span></a>
+        <a class="hc" href="fungsi-php.html"><b>Fungsi PHP</b><span>40 fungsi, hasil sebenar</span></a>
+        <a class="hc" href="fungsi-sql.html"><b>Fungsi SQL</b><span>36 klausa, hasil sebenar</span></a>
+        <a class="hc" href="fungsi-python.html"><b>Fungsi Python, JS, PHP, SQL, C</b><span>220 contoh dengan hasil sebenar: Python 57, JavaScript 51, PHP 40, SQL 36 dan C/C++/C# 36. Cari dan tapis ikut kumpulan.</span><small>Belajar · Hasil sebenar</small></a>
+        <a class="hc" href="rujukan-python-php.html"><b>Python &amp; PHP dalam web</b><span>Apa yang kod pelayan lakukan: contoh dijalankan, Flask dan borang PHP yang selamat.</span></a>
+        <a class="hc" href="fungsi-c.html"><b>Fungsi C, C++ &amp; C#</b><span>36 contoh, GCC sebenar</span></a>
+        <a class="hc" href="fungsi-dart.html"><b>Fungsi Dart &amp; Flutter</b><span>42 fungsi dan widget: butang, susun atur, borang, navigasi dan API.</span><small>42 item · Rujukan</small></a>
+        <a class="hc" href="fungsi-game-csharp.html"><b>Fungsi C# Game Dev</b><span>32 fungsi Unity/Godot dan makmal Game Feel (shake, hitstop, partikel).</span><small>Makmal · Game</small></a>
+        <a class="hc" href="rujukan-game.html"><b>Kod game: C++, C# &amp; JS</b><span>Gelung game, pertembungan dan cara C/C++/C# sampai ke web. Ada game mini untuk dimain.</span></a>
+      </div></section>
+      <section class="kum" data-jenis="belajar"><h3>Bila ada ralat</h3><p>Maksud mesej dan cara baiki</p><div class="kl">
+        <a class="hc" href="belajar-ralat.html"><b>Belajar Ralat (Error)</b><span>Jenis ralat, cara baca mesej, nyahpepijat, kamus 145 mesej, kod HTTP &amp; Internal Server Error dan ralat logik.</span><small>Belajar · Mesej sebenar</small></a>
+        <a class="hc" href="kamus-ralat.html"><b>Kamus ralat</b><span>145 mesej, punca, penyelesaian</span></a>
+        <a class="hc" href="ralat-http.html"><b>Ralat HTTP &amp; 500</b><span>Semua kod status + senarai semak</span></a>
+        <a class="hc" href="belajar-ralat-logik.html"><b>Ralat logik</b><span>12 punca dengan demo</span></a>
+      </div></section>
+      <section class="kum" data-jenis="belajar"><h3>Kerjaya &amp; bisnes</h3><p>Pengajian, cikgu, SEO, jualan</p><div class="kl">
+        <a class="hc" href="laluan-pengajian-kerjaya.html"><b>Diploma, Degree, Master &amp; Majoring</b><span>Peta peralihan SPM hingga kerja, 6 pengkhususan CS/IT dan penasihat senarai semak.</span><small>Peta · Pemula</small></a>
+        <a class="hc" href="kit-cikgu.html"><b>Kit Cikgu &amp; Laluan Kerjaya</b><span>5 laluan kerjaya, rancangan mengajar, penjana tugasan dan rubrik 100 markah.</span><small>Guru · Penjana</small></a>
+        <a class="hc" href="belajar-seo.html"><b>SEO &amp; Pemasaran SME</b><span>Pratonton hasil Google, niat carian, senarai semak dan pemasaran murah untuk kedai kecil.</span><small>SEO · SME</small></a>
+        <a class="hc" href="belajar-bisnes.html"><b>Perniagaan Asas</b><span>Kalkulator harga, margin dan titik pulang modal, dengan peraturan wang ringkas.</span><small>Kalkulator · Pemula</small></a>
+        <a class="hc" href="bina-produk-ai.html"><b>Bina Produk dengan AI</b><span>Prompt Claude/Gemini, 12 produk boleh jual dan kalkulator hasil.</span><small>Kalkulator · Bisnes</small></a>
+      </div></section>
+      <section class="kum" data-jenis="katalog"><h3>Efek &amp; animasi</h3><p>Benda yang bergerak</p><div class="kl">
+        <a class="hc" href="pustaka.html"><b>Pustaka Animasi</b><span>Ratusan animasi siap salin: masuk/keluar, perhatian, easing, butang, kad, loader, teks, 188 latar &amp; corak (termasuk 10 aurora &amp; motif nusantara), 44 mikro-interaksi, 65 motion graphic, penjana corak, serta rujukan Tailwind, Bootstrap, JS API, GSAP, Motion dan AOS.</span><small>602 demo hidup · 188 latar &amp; corak + penjana · 44 mikro-interaksi · Tapis kos C/P/L/H</small></a>
+        <a class="hc" href="corak-skrol.html"><b>Corak skrol</b><span>9 cara skrol berjalan sebelah-menyebelah, dengan kod siap salin.</span></a>
+        <a class="hc" href="skrin-memuat.html"><b>10 skrin memuat</b><span>Rangka, cincin, permainan kecil, roket dan lain-lain.</span></a>
+        <a class="hc" href="makmal-3d.html"><b>Makmal 3D &amp; Shader</b><span>83 demo hidup: shader GLSL (gradien, fraktal, raymarching 3D, retro) dan canvas (zarah, fizik, wireframe 3D, audio). Klik untuk lihat dan salin kod.</span><small>83 demo · 48 shader + 35 canvas · Salin kod</small></a>
+      </div></section>
+      <section class="kum" data-jenis="katalog"><h3>Komponen &amp; susun atur</h3><p>Butang, borang, kad, layout</p><div class="kl">
+        <a class="hc" href="efek-ui.html"><b>Komponen UI interaktif</b><span>Toast, dialog, akordion, suis, tab, cincin progres, tooltip dan banyak lagi dengan kod.</span></a>
+        <a class="hc" href="komponen-salin.html"><b>Komponen UI untuk disalin</b><span>29 komponen dengan pratonton hidup dan kod.</span></a>
+        <a class="hc" href="corak-susun-atur.html"><b>Corak susun atur &amp; token</b><span>Layout siap guna dan studio token CSS.</span></a>
+        <a class="hc" href="layout-unik.html"><b>Layout web unik</b><span>24 layout kreatif dengan demo hidup.</span></a>
+        <a class="hc" href="dashboard-ui-lanjutan.html"><b>Dashboard UI gelap</b><span>Komponen neon, versi React dan HTML/CSS.</span></a>
+        <a class="hc" href="banding.html"><b>Satu Komponen, 3 Cara</b><span>14 komponen (butang, kad, navbar, borang, modal, tab, accordion, jadual, harga…) dibina dengan CSS biasa, Tailwind dan Bootstrap. Demo hidup sebelah-menyebelah, kod siap salin dan perbandingan saiz.</span><small>14 komponen · CSS · Tailwind · Bootstrap · Demo hidup</small></a>
+        <a class="hc" href="react-tailwind-motion.html"><b>Coretan React/Tailwind/Motion</b><span>Kod React dengan pratonton hidup.</span></a>
+        <a class="hc" href="idea-ralat.html"><b>Idea paparan ralat</b><span>404, 500, offline, borang, toast, cuba lagi, bayaran gagal. Contoh interaktif untuk dijadikan idea.</span><small>Katalog</small></a>
+      </div></section>
+      <section class="kum" data-jenis="katalog"><h3>Templat &amp; sistem siap</h3><p>Ambil dan terus guna</p><div class="kl">
+        <a class="hc" href="templat.html"><b>Templat Siap Guna</b><span>207 templat dalam 20 kategori: termasuk 15 Laman Web Penuh (Hidup), korporat, kerajaan (contoh), pelancaran, sistem (26 skema SQL termasuk POS, HR, CRM, LMS, klinik, sewa, e-tiket, baiki gajet, tempah bilik, kantin, e-undi, dobi, armada, projek &amp; veterinar), dokumentasi API, PDPA, kontrak A4, pembina ERD, SEO preview, DevKit, e-dagang, katering, kereta sewa, pindah rumah dan banyak lagi. Dilengkapi Wizard Cadangan, Pratonton Responsif 390px/1280px, Penukar Warna langsung, Kegemaran ★ dan 6 kit PHP 8.2.</span><small>207 templat · 15 Laman Penuh · 26 skema SQL · Wizard + Pratonton</small></a>
+        <a class="hc" href="pakej-industri.html"><b>Pakej Siap Lancar (Ikut Industri)</b><span>Himpunan bundle lengkap untuk Kedai Makan, Klinik, Homestay, Kedai Online, Persatuan, Agensi dan Projek FYP — templat, SQL, poster, WhatsApp dan Kit PHP.</span><small>7 industri · Bundle pantas</small></a>
+        <a class="hc" href="sistem-php.html"><b>Sistem PHP penuh</b><span>Tonton rupa sebenar 14 sistem dan 5 kit, kemudian muat turun ZIP.</span></a>
+        <a class="hc" href="alat-crud-php.html"><b>Penjana CRUD PHP daripada SQL</b><span>Tampal arahan CREATE TABLE MySQL dan jana rangka kod senarai.php &amp; borang.php yang selamat (PDO prepared statements, CSRF dan htmlspecialchars).</span><small>SQL → PHP 8.2 · Salin kod</small></a>
+      </div></section>
+      <section class="kum" data-jenis="katalog"><h3>Gaya &amp; idea</h3><p>Cari ilham sebelum bina</p><div class="kl">
+        <a class="hc" href="reka-bentuk.html"><b>Reka Bentuk</b><span>Gaya visual (glassmorphism, neo-brutalism, bento…), palet warna siap salin, pasangan font dan corak susun atur.</span><small>Gaya · Palet · Font · Corak layout</small></a>
+        <a class="hc" href="idea-projek.html"><b>83 idea projek</b><span>Web, sistem, IoT, grafik, game, AI, alat dan PWA. Menarik, berguna dan sesuai untuk belajar.</span></a>
+        <a class="hc" href="teknologi.html"><b>Teknologi</b><span>Apa yang HTML, CSS, Tailwind, Bootstrap, JavaScript, React, PHP, Python, Java dan lain-lain boleh buat, dan mana sesuai untuk cPanel.</span><small>Frontend · Backend · Database · Tools</small></a>
+      </div></section>
+      <section class="kum" data-jenis="katalog"><h3>Laman luar percuma</h3><p>Pautan ke pustaka dan alat lain</p><div class="kl">
+        <a class="hc" href="direktori-ui.html"><b>Pustaka komponen UI</b><span>Aceternity, Bencho, BoardUI, shadcn dan banyak lagi, ditapis ikut kos.</span></a>
+        <a class="hc" href="direktori-ai.html"><b>Alat AI untuk membangun</b><span>Pembantu kod, penjana UI, MCP dan pendaftaran agen/skill.</span></a>
+        <a class="hc" href="direktori-aset.html"><b>Ikon, font &amp; aset percuma</b><span>Bahan visual dengan nota lesen.</span></a>
+        <a class="hc" href="direktori-js.html"><b>Pustaka JavaScript &amp; Java</b><span>Ikut tugas, dari ringan hingga rangka kerja.</span></a>
+        <a class="hc" href="direktori-api.html"><b>API percuma</b><span>Data Malaysia, waktu solat, cuaca, peta dan lain-lain.</span></a>
+      </div></section>
+      <section class="kum" data-jenis="katalog"><h3>Tip reka bentuk</h3><p>Buat laman lebih kemas</p><div class="kl">
+        <a class="hc" href="tips.html"><b>Semua tip</b><span>79 tip pendek yang boleh dicari: butang, teks, borang, laju, aksesibiliti dan keselamatan.</span><small>Rujukan pantas</small></a>
+        <a class="hc" href="butiran-ui.html"><b>9 butiran UI</b><span>Togol biasa lawan kemas, dengan CSS setiap satu.</span></a>
+        <a class="hc" href="belajar-laman-bagus.html"><b>Pelajaran daripada laman bagus</b><span>10 prinsip reka bentuk dengan togol kurang baik/lebih baik.</span></a>
+        <a class="hc" href="prinsip-animasi.html"><b>20 prinsip animasi</b><span>Dari squash and stretch hingga Fitts dan Doherty.</span></a>
+        <a class="hc" href="sedia-lancar.html"><b>Sedia lancar</b><span>Senarai semak 20 perkara sebelum laman diterbitkan.</span></a>
+      </div></section>
     </div>
-    <div class="spot-g">
-      <a class="spot-c" href="templates/penuh-pelancongan.html" target="_blank" rel="noopener"><b>✈️ JelajahNusa — Pelancongan</b><span>Peta SVG, 4 mata wang, pembina itinerari PDF, e-baucar QR &amp; Admin.</span></a>
-      <a class="spot-c" href="templates/penuh-kerja.html" target="_blank" rel="noopener"><b>💼 KerjayaMY — Portal Kerja + ATS</b><span>Padanan kemahiran automatik, pembina resume PDF &amp; pipeline calon.</span></a>
-      <a class="spot-c" href="templates/penuh-acara.html" target="_blank" rel="noopener"><b>🎟️ TiketKita — Konsert &amp; Kerusi</b><span>Pelan kerusi interaktif VIP/Gold, E-Tiket QR &amp; kaunter Check-In.</span></a>
-      <a class="spot-c" href="templates/penuh-projek.html" target="_blank" rel="noopener"><b>⚡ KerjaRuang — Agensi &amp; Kanban</b><span>Kalkulator sebut harga, Kanban, pemasa kerja langsung &amp; invois FPX.</span></a>
-      <a class="spot-c" href="templates/penuh-komuniti.html" target="_blank" rel="noopener"><b>💬 ForumBina — Komuniti Q&amp;A</b><span>Undi naik, reputasi, tanda jawapan terbaik &amp; tema 3-keadaan.</span></a>
-      <a class="spot-c" href="templates/penuh-kedai.html" target="_blank" rel="noopener"><b>🛍️ Pasara.my — E-Dagang Penuh</b><span>Troli, baucer JIMAT10, jejak pesanan, Admin CRUD &amp; Chatbot.</span></a>
-      <a class="spot-c spot-x" href="templates/penuh-restoran.html" target="_blank" rel="noopener"><b>🍜 SeleraNusa — Restoran + KDS</b><span>Menu 14 hidangan, tempah meja ikut kapasiti slot &amp; paparan dapur langsung.</span></a>
-      <a class="spot-c spot-x" href="templates/penuh-klinik.html" target="_blank" rel="noopener"><b>🩺 MediSentosa — Klinik</b><span>Papan giliran langsung, tempah slot kosong, portal pesakit &amp; doktor.</span></a>
-      <a class="spot-c spot-x" href="templates/penuh-akademi.html" target="_blank" rel="noopener"><b>🎓 AkademiBina — Kursus Online</b><span>Bilik belajar, kuiz automatik, sijil PDF &amp; Q&amp;A.</span></a>
-      <a class="spot-c spot-x" href="templates/penuh-hartanah.html" target="_blank" rel="noopener"><b>🏡 Kediaman.my — Hartanah</b><span>Carian pintar, pelan lantai SVG, kalkulator pinjaman &amp; banding.</span></a>
-      <a class="spot-c spot-x" href="templates/penuh-sekolah.html" target="_blank" rel="noopener"><b>🏫 SK Taman Harmoni — Sekolah</b><span>Semak keputusan ikut IC, kalendar, pendaftaran 3 langkah.</span></a>
-      <a class="spot-c spot-x" href="templates/penuh-bengkel.html" target="_blank" rel="noopener"><b>🔧 AutoPro — Bengkel</b><span>Anggaran kos + SST, tempah slot &amp; jejak kenderaan ikut plat.</span></a>
-      <a class="spot-c spot-x" href="templates/penuh-salun.html" target="_blank" rel="noopener"><b>💇 Ayu Salun — Tempahan</b><span>Servis → stylist → slot, slider sebelum/selepas &amp; mata ganjaran.</span></a>
-      <a class="spot-c spot-x" href="templates/penuh-gim.html" target="_blank" rel="noopener"><b>🏋️ FitZone — Gim &amp; Kelas</b><span>Baki tempat kelas langsung, BMI/TDEE &amp; kad ahli.</span></a>
-      <a class="spot-c spot-x" href="templates/penuh-tuisyen.html" target="_blank" rel="noopener"><b>📚 Cemerlang — Tuisyen</b><span>Kuiz percubaan, daftar pelajar, yuran + resit &amp; kehadiran.</span></a>
-    </div>
-  </section>
+  </details>
+</section>
 
-  <div class="hub-tabs" role="group" aria-label="Tapis bahagian utama">
-    <button type="button" class="on" data-ht="all">Semua bahagian</button>
-    <button type="button" data-ht="katalog">🧭 Katalog, Efek &amp; Templat</button>
-    <button type="button" data-ht="belajar">📘 Belajar, Rujukan &amp; Makmal</button>
+<section class="ph" aria-labelledby="t-ph">
+  <div class="ph-h"><h2 id="t-ph">15 laman web penuh yang hidup</h2><p>Bukan sekadar landing page. Setiap templat ialah website berbilang halaman lengkap dengan akaun pengguna, troli/tempahan, portal admin CRUD &amp; data tersimpan dalam satu fail HTML.</p></div>
+  <div class="lpg" id="lpg">
+      <a class="lp" href="templates/penuh-pelancongan.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-pelancongan.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman JelajahNusa"><b>JelajahNusa</b><i>Pelancongan</i><span>Peta SVG, 4 mata wang, pembina itinerari PDF, e-baucar QR &amp; Admin.</span></a>
+      <a class="lp" href="templates/penuh-kerja.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-kerja.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman KerjayaMY"><b>KerjayaMY</b><i>Portal Kerja + ATS</i><span>Padanan kemahiran automatik, pembina resume PDF &amp; pipeline calon.</span></a>
+      <a class="lp" href="templates/penuh-acara.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-acara.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman TiketKita"><b>TiketKita</b><i>Konsert &amp; Kerusi</i><span>Pelan kerusi interaktif VIP/Gold, E-Tiket QR &amp; kaunter Check-In.</span></a>
+      <a class="lp lp-x" href="templates/penuh-projek.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-projek.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman KerjaRuang"><b>KerjaRuang</b><i>Agensi &amp; Kanban</i><span>Kalkulator sebut harga, Kanban, pemasa kerja langsung &amp; invois FPX.</span></a>
+      <a class="lp lp-x" href="templates/penuh-komuniti.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-komuniti.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman ForumBina"><b>ForumBina</b><i>Komuniti Q&amp;A</i><span>Undi naik, reputasi, tanda jawapan terbaik &amp; tema 3-keadaan.</span></a>
+      <a class="lp lp-x" href="templates/penuh-kedai.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-kedai.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman Pasara.my"><b>Pasara.my</b><i>E-Dagang Penuh</i><span>Troli, baucer JIMAT10, jejak pesanan, Admin CRUD &amp; Chatbot.</span></a>
+      <a class="lp lp-x" href="templates/penuh-restoran.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-restoran.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman SeleraNusa"><b>SeleraNusa</b><i>Restoran + KDS</i><span>Menu 14 hidangan, tempah meja ikut kapasiti slot &amp; paparan dapur langsung.</span></a>
+      <a class="lp lp-x" href="templates/penuh-klinik.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-klinik.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman MediSentosa"><b>MediSentosa</b><i>Klinik</i><span>Papan giliran langsung, tempah slot kosong, portal pesakit &amp; doktor.</span></a>
+      <a class="lp lp-x" href="templates/penuh-akademi.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-akademi.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman AkademiBina"><b>AkademiBina</b><i>Kursus Online</i><span>Bilik belajar, kuiz automatik, sijil PDF &amp; Q&amp;A.</span></a>
+      <a class="lp lp-x" href="templates/penuh-hartanah.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-hartanah.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman Kediaman.my"><b>Kediaman.my</b><i>Hartanah</i><span>Carian pintar, pelan lantai SVG, kalkulator pinjaman &amp; banding.</span></a>
+      <a class="lp lp-x" href="templates/penuh-sekolah.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-sekolah.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman SK Taman Harmoni"><b>SK Taman Harmoni</b><i>Sekolah</i><span>Semak keputusan ikut IC, kalendar, pendaftaran 3 langkah.</span></a>
+      <a class="lp lp-x" href="templates/penuh-bengkel.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-bengkel.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman AutoPro"><b>AutoPro</b><i>Bengkel</i><span>Anggaran kos + SST, tempah slot &amp; jejak kenderaan ikut plat.</span></a>
+      <a class="lp lp-x" href="templates/penuh-salun.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-salun.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman Ayu Salun"><b>Ayu Salun</b><i>Tempahan</i><span>Servis → stylist → slot, slider sebelum/selepas &amp; mata ganjaran.</span></a>
+      <a class="lp lp-x" href="templates/penuh-gim.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-gim.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman FitZone"><b>FitZone</b><i>Gim &amp; Kelas</i><span>Baki tempat kelas langsung, BMI/TDEE &amp; kad ahli.</span></a>
+      <a class="lp lp-x" href="templates/penuh-tuisyen.html" target="_blank" rel="noopener"><img src="templates/thumbs/penuh-tuisyen.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Rupa laman Cemerlang"><b>Cemerlang</b><i>Tuisyen</i><span>Kuiz percubaan, daftar pelajar, yuran + resit &amp; kehadiran.</span></a>
   </div>
+  <div class="ph-b"><button type="button" class="spot-all" id="spotMore" aria-expanded="false" aria-controls="lpg">Tunjuk 12 lagi</button><a href="templat.html?cat=penuh">Buka dalam Templat</a></div>
+</section>
 
-  <div class="hub" id="hubGrid">
-    <a class="hc" href="efek.html"><span class="go">→</span><span class="ic" style="background:#efeaff">✨</span><h2>Efek &amp; Animasi</h2><p>Transition, keyframes, 3D, scroll, SVG, kursor, borang, navigasi, Canvas/WebGL. Ditapis ikut beban dan penggunaan GPU.</p><div class="n"><span id="n-efek">235 efek</span><span>21 kategori</span><span>Demo hidup</span></div></a>
-    <a class="hc" href="pustaka.html"><span class="go">→</span><span class="ic" style="background:#e6f0ff">📚</span><h2>Pustaka Animasi</h2><p>Ratusan animasi siap salin: masuk/keluar, perhatian, easing, butang, kad, loader, teks, 188 latar &amp; corak (termasuk 10 aurora &amp; motif nusantara), 44 mikro-interaksi, 65 motion graphic, penjana corak, serta rujukan Tailwind, Bootstrap, JS API, GSAP, Motion dan AOS.</p><div class="n"><span>602 demo hidup</span><span>188 latar &amp; corak + penjana</span><span>44 mikro-interaksi</span><span>Tapis kos C/P/L/H</span></div></a>
-    <a class="hc" href="rujukan-css.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">🎨</span><h2>Rujukan fungsi CSS</h2><p>16 fungsi CSS (clamp, grid, transform, filter dan lain-lain), kod dengan demo yang dijalankan sebenar.</p></a>
-    <a class="hc" href="rujukan-js.html"><span class="go">→</span><span class="ic" style="background:#fff1e6">⚡</span><h2>Rujukan fungsi JavaScript</h2><p>Fungsi web yang paling banyak digunakan, boleh dicuba terus di halaman.</p></a>
-    <a class="hc" href="rujukan-python-php.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">🐍</span><h2>Python &amp; PHP dalam web</h2><p>Apa yang kod pelayan lakukan: contoh dijalankan, Flask dan borang PHP yang selamat.</p></a>
-    <a class="hc" href="rujukan-game.html"><span class="go">→</span><span class="ic" style="background:#fff1e6">🎮</span><h2>Kod game: C++, C# &amp; JS</h2><p>Gelung game, pertembungan dan cara C/C++/C# sampai ke web. Ada game mini untuk dimain.</p></a>
-    <a class="hc" href="efek-ui.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">🧩</span><h2>Komponen UI interaktif</h2><p>Toast, dialog, akordion, suis, tab, cincin progres, tooltip dan banyak lagi dengan kod.</p></a>
-    <a class="hc" href="fungsi-python.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">📘</span><h2>Fungsi Python, JS, PHP, SQL, C</h2><p>220 contoh dengan hasil sebenar: Python 57, JavaScript 51, PHP 40, SQL 36 dan C/C++/C# 36. Cari dan tapis ikut kumpulan.</p><div class="n"><span>Belajar</span><span>Hasil sebenar</span></div></a>
-    <a class="hc" href="fungsi-html.html"><span class="go">→</span><span class="ic" style="background:#fff1e6">🧱</span><h2>Tag HTML &amp; sifat CSS</h2><p>54 tag/atribut HTML dan 62 sifat CSS, masing-masing dengan demo hidup dan kod.</p><div class="n"><span>Belajar</span><span>Demo hidup</span></div></a>
-    <a class="hc" href="belajar-ralat.html"><span class="go">→</span><span class="ic" style="background:#fdeaea">🐞</span><h2>Belajar Ralat (Error)</h2><p>Jenis ralat, cara baca mesej, nyahpepijat, kamus 145 mesej, kod HTTP &amp; Internal Server Error dan ralat logik.</p><div class="n"><span>Belajar</span><span>Mesej sebenar</span></div></a>
-    <a class="hc" href="idea-ralat.html"><span class="go">→</span><span class="ic" style="background:#fff1e6">🧯</span><h2>Idea paparan ralat</h2><p>404, 500, offline, borang, toast, cuba lagi, bayaran gagal. Contoh interaktif untuk dijadikan idea.</p><div class="n"><span>Katalog</span></div></a>
-    <a class="hc" href="idea-projek.html"><span class="go">→</span><span class="ic" style="background:#fff1e6">💡</span><h2>83 idea projek</h2><p>Web, sistem, IoT, grafik, game, AI, alat dan PWA. Menarik, berguna dan sesuai untuk belajar.</p></a>
-    <a class="hc" href="reka-bentuk.html"><span class="go">→</span><span class="ic" style="background:#ffe8ee">🎨</span><h2>Reka Bentuk</h2><p>Gaya visual (glassmorphism, neo-brutalism, bento…), palet warna siap salin, pasangan font dan corak susun atur.</p><div class="n"><span>Gaya</span><span>Palet</span><span>Font</span><span>Corak layout</span></div></a>
-    <a class="hc" href="teknologi.html"><span class="go">→</span><span class="ic" style="background:#e3f7f3">🧰</span><h2>Teknologi</h2><p>Apa yang HTML, CSS, Tailwind, Bootstrap, JavaScript, React, PHP, Python, Java dan lain-lain boleh buat, dan mana sesuai untuk cPanel.</p><div class="n"><span>Frontend</span><span>Backend</span><span>Database</span><span>Tools</span></div></a>
-    <a class="hc wide" href="panduan.html"><span class="go">→</span><span class="ic" style="background:#dcfce7">🧭</span><h2>Panduan UI/UX, WCAG, Motion &amp; Tipografi</h2><p>Apa yang perlu tahu: hukum UX, 10 heuristik, asas UI, tipografi &amp; font disyorkan, warna &amp; penyemak kontras, motion design, WCAG 2.2, borang, mudah alih, Core Web Vitals dan senarai semak sebelum lancar.</p><div class="n"><span>Penyemak kontras</span><span>Penjana skala tulisan</span><span>Senarai semak 38 perkara</span></div></a>
-    <a class="hc wide" href="banding.html"><span class="go">→</span><span class="ic" style="background:#e0f2fe">⚖️</span><h2>Satu Komponen, 3 Cara</h2><p>14 komponen (butang, kad, navbar, borang, modal, tab, accordion, jadual, harga…) dibina dengan CSS biasa, Tailwind dan Bootstrap. Demo hidup sebelah-menyebelah, kod siap salin dan perbandingan saiz.</p><div class="n"><span>14 komponen</span><span>CSS · Tailwind · Bootstrap</span><span>Demo hidup</span></div></a>
-    <a class="hc" href="makmal-3d.html"><span class="go">→</span><span class="ic" style="background:#efe9ff">🧊</span><h2>Makmal 3D &amp; Shader</h2><p>83 demo hidup: shader GLSL (gradien, fraktal, raymarching 3D, retro) dan canvas (zarah, fizik, wireframe 3D, audio). Klik untuk lihat dan salin kod.</p><div class="n"><span>83 demo</span><span>48 shader + 35 canvas</span><span>Salin kod</span></div></a>
-    <a class="hc" href="belajar.html"><span class="go">→</span><span class="ic" style="background:#e3f6ec">🌐</span><h2>Belajar Web (mendalam)</h2><p>Apa itu website, internet, domain &amp; DNS, hosting, HTTP/HTTPS, backend &amp; pangkalan data, keselamatan, deploy dan memilih hosting. Diagram animasi interaktif, kuiz dan glosari.</p><div class="n"><span>12 bahagian</span><span>Diagram animasi</span><span>Kuiz</span></div></a>
-    <a class="hc" href="belajar-motion.html"><span class="go">→</span><span class="ic" style="background:#ffe9e0">🎞️</span><h2>Belajar Motion &amp; Animasi</h2><p>12 prinsip animasi dengan demo, makmal easing (seret lengkung), spring, koreografi stagger, bila tidak patut animasi dan peta alat motion.</p><div class="n"><span>12 prinsip</span><span>Makmal easing &amp; spring</span><span>Peta alat</span></div></a>
-    <a class="hc" href="mula.html"><span class="go">→</span><span class="ic" style="background:#e7f7ee">👋</span><h2>Mula di Sini</h2><p>Laluan belajar untuk pemula: animasi, permainan, misi kod, lencana, Mod Kanak-kanak dan Mod Kelas.</p><div class="n"><span>Pemula</span><span>Guru &amp; ibu bapa</span><span>Percuma</span></div></a>
-    <a class="hc" href="makmal-kod.html"><span class="go">→</span><span class="ic" style="background:#e6efff">💻</span><h2>Makmal Kod</h2><p>Tulis HTML &amp; CSS dan lihat hasil serta-merta. Sepuluh misi (HTML, CSS dan JavaScript) dengan semakan automatik dan lencana.</p><div class="n"><span>10 misi</span><span>Pratonton hidup</span></div></a>
-    <a class="hc" href="belajar-uiux.html"><span class="go">→</span><span class="ic" style="background:#fdeaf3">🎨</span><h2>UI/UX dengan Mendalam</h2><p>Semakan kontras WCAG, tipografi, ruang, hierarki, kebolehcapaian dan cara menguji reka bentuk.</p><div class="n"><span>Alat interaktif</span><span>Kuiz</span></div></a>
-    <a class="hc" href="belajar-api.html"><span class="go">→</span><span class="ic" style="background:#e0f4f7">🔌</span><h2>API Praktikal</h2><p>Panggil API awam sebenar, lihat permintaan/respons dan fahami kod status HTTP.</p><div class="n"><span>fetch()</span><span>Kod status</span></div></a>
-    <a class="hc" href="belajar-seo.html"><span class="go">→</span><span class="ic" style="background:#fff3d6">🔍</span><h2>SEO &amp; Pemasaran SME</h2><p>Pratonton hasil Google, niat carian, senarai semak dan pemasaran murah untuk kedai kecil.</p><div class="n"><span>SEO</span><span>SME</span></div></a>
-    <a class="hc" href="belajar-bisnes.html"><span class="go">→</span><span class="ic" style="background:#e9f7d9">💰</span><h2>Perniagaan Asas</h2><p>Kalkulator harga, margin dan titik pulang modal, dengan peraturan wang ringkas.</p><div class="n"><span>Kalkulator</span><span>Pemula</span></div></a>
-    <a class="hc" href="laluan-pengajian-kerjaya.html"><span class="go">→</span><span class="ic" style="background:#e6f0ff">🧭</span><h2>Diploma, Degree, Master &amp; Majoring</h2><p>Peta peralihan SPM hingga kerja, 6 pengkhususan CS/IT dan penasihat senarai semak.</p><div class="n"><span>Peta</span><span>Pemula</span></div></a>
-    <a class="hc" href="kit-cikgu.html"><span class="go">→</span><span class="ic" style="background:#fdeccf">🎓</span><h2>Kit Cikgu &amp; Laluan Kerjaya</h2><p>5 laluan kerjaya, rancangan mengajar, penjana tugasan dan rubrik 100 markah.</p><div class="n"><span>Guru</span><span>Penjana</span></div></a>
-    <a class="hc" href="belajar-dart.html"><span class="go">→</span><span class="ic" style="background:#dff6f3">🎯</span><h2>Dart &amp; Flutter</h2><p>Asas Dart 3, null safety dan simulator skrin telefon Flutter.</p><div class="n"><span>Simulator</span><span>Pemula</span></div></a>
-    <a class="hc" href="fungsi-dart.html"><span class="go">→</span><span class="ic" style="background:#e8eaff">🧩</span><h2>Fungsi Dart &amp; Flutter</h2><p>42 fungsi dan widget: butang, susun atur, borang, navigasi dan API.</p><div class="n"><span>42 item</span><span>Rujukan</span></div></a>
-    <a class="hc" href="fungsi-game-csharp.html"><span class="go">→</span><span class="ic" style="background:#fde3ec">🎮</span><h2>Fungsi C# Game Dev</h2><p>32 fungsi Unity/Godot dan makmal Game Feel (shake, hitstop, partikel).</p><div class="n"><span>Makmal</span><span>Game</span></div></a>
-    <a class="hc" href="makmal-warna.html"><span class="go">→</span><span class="ic" style="background:#fff0d6">🎨</span><h2>Makmal Warna</h2><p>Kontras WCAG, penjana palet 50-950, simulator buta warna dan 148 warna HTML.</p><div class="n"><span>Alat</span><span>Reka bentuk</span></div></a>
-    <a class="hc" href="bina-produk-ai.html"><span class="go">→</span><span class="ic" style="background:#e9f7d9">🚀</span><h2>Bina Produk dengan AI</h2><p>Prompt Claude/Gemini, 12 produk boleh jual dan kalkulator hasil.</p><div class="n"><span>Kalkulator</span><span>Bisnes</span></div></a>
-    <a class="hc" href="belajar-anim.html"><span class="go">→</span><span class="ic" style="background:#fde8f3">🎬</span><h2>Belajar Melalui Animasi</h2><p>Restoran web (HTTP/API), buku alamat internet, UI/UX, SEO dan kedai kecil dalam talian. Cerita bergerak dan permainan mini, sesuai untuk kanak-kanak.</p><div class="n"><span>5 animasi</span><span>Permainan mini</span><span>Untuk semua umur</span></div></a>
-    <a class="hc" href="belajar-sql.html"><span class="go">→</span><span class="ic" style="background:#ece8ff">🗄️</span><h2>Belajar Pangkalan Data &amp; SQL</h2><p>Jadual, SELECT, JOIN langkah demi langkah, indeks, transaksi dan normalisasi. Ada enjin SQL mini yang boleh dicuba terus dalam halaman.</p><div class="n"><span>8 bahagian</span><span>Cuba SQL</span><span>Demo indeks</span></div></a>
-    <a class="hc" href="belajar-iot.html"><span class="go">→</span><span class="ic" style="background:#e0f4f7">📡</span><h2>Belajar IoT &amp; Web</h2><p>Sensor, ESP32, MQTT, API, dashboard, kehadiran dengan RFID/QR/CCTV AI, privasi dan keselamatan. Ada simulasi sensor ke dashboard dan pengesanan orang.</p><div class="n"><span>11 bahagian</span><span>Simulasi interaktif</span><span>CCTV AI</span></div></a>
-    <a class="hc" href="belajar-struktur-projek.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">🗂️</span><h2>Struktur Folder &amp; Seni Bina</h2><p>Penjelajah folder interaktif untuk laman statik HTML, sistem PHP modular cPanel dan REST API — fungsi fail, contoh kod dan risiko keselamatan.</p><div class="n"><span>3 seni bina</span><span>Penjelajah folder</span><span>Kuiz</span></div></a>
-    <a class="hc" href="belajar-php-sistem.html"><span class="go">→</span><span class="ic" style="background:#eef2ff">🐘</span><h2>Bina Sistem PHP 8.2 &amp; MySQL</h2><p>Simulasi aliran Request–Response, 5 rukun keselamatan (PDO, password_hash, CSRF, XSS, PRG), penyelesaian ralat cPanel dan Starter Kit siap muat turun.</p><div class="n"><span>PHP 8.2</span><span>Starter Kit ZIP</span><span>Kuiz</span></div></a>
-    <a class="hc" href="belajar-demo-ke-sebenar.html"><span class="go">→</span><span class="ic" style="background:#ecfeff">🚀</span><h2>Dari Demo ke Sistem Sebenar</h2><p>Peta fungsi demo ke PHP + MySQL, cincang kata laluan, kunci unik dan senarai semak sebelum siar.</p></a>
-    <a class="hc" href="belajar-pwa.html"><span class="go">→</span><span class="ic" style="background:#f0fdf4">📲</span><h2>PWA &amp; Luar Talian</h2><p>Penjana manifest dan simulator strategi cache service worker.</p></a>
-    <a class="hc" href="belajar-ujian-automatik.html"><span class="go">→</span><span class="ic" style="background:#fdf4ff">🧪</span><h2>Ujian Automatik: Playwright &amp; Actions</h2><p>Tulis ujian pelayar, elak ujian rapuh, jalankan setiap push.</p></a>
-    <a class="hc" href="direktori-ui.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">🧩</span><h2>Pustaka komponen UI</h2><p>Aceternity, Bencho, BoardUI, shadcn dan banyak lagi, ditapis ikut kos.</p></a>
-    <a class="hc" href="direktori-ai.html"><span class="go">→</span><span class="ic" style="background:#eef2ff">🤖</span><h2>Alat AI untuk membangun</h2><p>Pembantu kod, penjana UI, MCP dan pendaftaran agen/skill.</p></a>
-    <a class="hc" href="direktori-aset.html"><span class="go">→</span><span class="ic" style="background:#fef3e2">🎨</span><h2>Ikon, font & aset percuma</h2><p>Bahan visual dengan nota lesen.</p></a>
-    <a class="hc" href="direktori-js.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">📚</span><h2>Pustaka JavaScript & Java</h2><p>Ikut tugas, dari ringan hingga rangka kerja.</p></a>
-    <a class="hc" href="direktori-api.html"><span class="go">→</span><span class="ic" style="background:#eef2ff">🔌</span><h2>API percuma</h2><p>Data Malaysia, waktu solat, cuaca, peta dan lain-lain.</p></a>
-    <a class="hc" href="komponen-salin.html"><span class="go">→</span><span class="ic" style="background:#fef3e2">📋</span><h2>Komponen UI untuk disalin</h2><p>29 komponen dengan pratonton hidup dan kod.</p></a>
-    <a class="hc" href="corak-susun-atur.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">📐</span><h2>Corak susun atur & token</h2><p>Layout siap guna dan studio token CSS.</p></a>
-    <a class="hc" href="corak-skrol.html"><span class="go">→</span><span class="ic" style="background:#fef3e2">📜</span><h2>Corak skrol</h2><p>9 cara skrol berjalan sebelah-menyebelah, dengan kod siap salin.</p></a>
-    <a class="hc" href="sistem-php.html"><span class="go">→</span><span class="ic" style="background:#d9f2e3">🐘</span><h2>Sistem PHP penuh</h2><p>Tonton rupa sebenar 14 sistem dan 5 kit, kemudian muat turun ZIP.</p></a>
-    <a class="hc" href="skrin-memuat.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">⏳</span><h2>10 skrin memuat</h2><p>Rangka, cincin, permainan kecil, roket dan lain-lain.</p></a>
-    <a class="hc" href="butiran-ui.html"><span class="go">→</span><span class="ic" style="background:#fdeaea">🔍</span><h2>9 butiran UI</h2><p>Togol biasa lawan kemas, dengan CSS setiap satu.</p></a>
-    <a class="hc" href="sedia-lancar.html"><span class="go">→</span><span class="ic" style="background:#eef2ff">🚀</span><h2>Sedia lancar</h2><p>Senarai semak 20 perkara sebelum laman diterbitkan.</p></a>
-    <a class="hc" href="tip-ux.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">👆</span><h2>10 Tip UX &amp; UI</h2><p>Demo sebelum dan selepas: denyut, kad membesar, tirai, butang ibu jari, dan kuiz pendek.</p><div class="n"><span>Belajar</span><span>Kuiz</span></div></a>
-    <a class="hc" href="tips.html"><span class="go">→</span><span class="ic" style="background:#fff1e6">💡</span><h2>Semua tip</h2><p>79 tip pendek yang boleh dicari: butang, teks, borang, laju, aksesibiliti dan keselamatan.</p><div class="n"><span>Rujukan pantas</span></div></a>
-    <a class="hc" href="belajar-laman-bagus.html"><span class="go">→</span><span class="ic" style="background:#fdeaea">✨</span><h2>Pelajaran daripada laman bagus</h2><p>10 prinsip reka bentuk dengan togol kurang baik/lebih baik.</p></a>
-    <a class="hc" href="layout-unik.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">🧭</span><h2>Layout web unik</h2><p>24 layout kreatif dengan demo hidup.</p></a>
-    <a class="hc" href="prinsip-animasi.html"><span class="go">→</span><span class="ic" style="background:#fef3e2">🎞️</span><h2>20 prinsip animasi</h2><p>Dari squash and stretch hingga Fitts dan Doherty.</p></a>
-    <a class="hc" href="dashboard-ui-lanjutan.html"><span class="go">→</span><span class="ic" style="background:#eef2ff">📊</span><h2>Dashboard UI gelap</h2><p>Komponen neon, versi React dan HTML/CSS.</p></a>
-    <a class="hc" href="belajar-react.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">⚛️</span><h2>Belajar React</h2><p>Komponen, props dan state dengan demo.</p></a>
-    <a class="hc" href="belajar-tailwind.html"><span class="go">→</span><span class="ic" style="background:#eef2ff">🌬️</span><h2>Belajar Tailwind CSS</h2><p>Kelas utiliti dan penterjemah ke CSS.</p></a>
-    <a class="hc" href="belajar-framer-motion.html"><span class="go">→</span><span class="ic" style="background:#fef3e2">🎬</span><h2>Belajar Framer Motion</h2><p>Spring, stagger dan animasi keluar.</p></a>
-    <a class="hc" href="react-tailwind-motion.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">⚛️</span><h2>Coretan React/Tailwind/Motion</h2><p>Kod React dengan pratonton hidup.</p></a>
-    <a class="hc" href="pakej-industri.html"><span class="go">→</span><span class="ic" style="background:#fef3e2">📦</span><h2>Pakej Siap Lancar (Ikut Industri)</h2><p>Himpunan bundle lengkap untuk Kedai Makan, Klinik, Homestay, Kedai Online, Persatuan, Agensi dan Projek FYP — templat, SQL, poster, WhatsApp dan Kit PHP.</p><div class="n"><span>7 industri</span><span>Bundle pantas</span></div></a>
-    <a class="hc" href="makmal-debug.html"><span class="go">→</span><span class="ic" style="background:#fdeaea">🔎</span><h2>Makmal Debug (Cari Bug)</h2><p>Latihan nyahpepijat interaktif: kesan baris kod yang mengandungi SQL Injection, XSS, ralat PHP 8, CSRF hilang, Flexbox limpah dan kebocoran kata laluan.</p><div class="n"><span>6 kes sebenar</span><span>Lencana</span></div></a>
-    <a class="hc" href="alat-crud-php.html"><span class="go">→</span><span class="ic" style="background:#e6f6f4">⚙️</span><h2>Penjana CRUD PHP daripada SQL</h2><p>Tampal arahan CREATE TABLE MySQL dan jana rangka kod senarai.php &amp; borang.php yang selamat (PDO prepared statements, CSRF dan htmlspecialchars).</p><div class="n"><span>SQL → PHP 8.2</span><span>Salin kod</span></div></a>
-    <a class="hc" href="belajar-erd.html"><span class="go">→</span><span class="ic" style="background:#ece8ff">📐</span><h2>Sistem Lanjutan: ERD, FPX, RBAC &amp; Laravel</h2><p>8 modul mendalam baharu: Reka Bentuk ERD, Gerbang Bayaran Malaysia (FPX/Webhook), Auth &amp; RBAC, Upload Selamat, Ujian UAT, Prestasi &amp; Cache, Cron Job dan PHP ke Laravel.</p><div class="n"><span>8 modul baharu</span><span>Simulator + Kuiz</span></div></a>
-    <a class="hc wide" href="templat.html"><span class="go">→</span><span class="ic" style="background:#fff3d6">🧩</span><h2>Templat Siap Guna</h2><p>207 templat dalam 20 kategori: termasuk 15 Laman Web Penuh (Hidup), korporat, kerajaan (contoh), pelancaran, sistem (26 skema SQL termasuk POS, HR, CRM, LMS, klinik, sewa, e-tiket, baiki gajet, tempah bilik, kantin, e-undi, dobi, armada, projek &amp; veterinar), dokumentasi API, PDPA, kontrak A4, pembina ERD, SEO preview, DevKit, e-dagang, katering, kereta sewa, pindah rumah dan banyak lagi. Dilengkapi Wizard Cadangan, Pratonton Responsif 390px/1280px, Penukar Warna langsung, Kegemaran ★ dan 6 kit PHP 8.2.</p><div class="n"><span>207 templat</span><span>15 Laman Penuh</span><span>26 skema SQL</span><span>Wizard + Pratonton</span></div></a>
-  </div>
-
-  <div class="how">
-    <div><i>🔍</i><b>1. Cari</b>Tapis efek ikut ringan/berat, pilih gaya reka bentuk, atau lihat templat ikut kategori.</div>
-    <div><i>📋</i><b>2. Salin</b>Setiap item ada contoh kod dan butang salin. Templat boleh dibuka dan disimpan terus (View source / Save as).</div>
-    <div><i>🧪</i><b>3. Gabung</b>Campur templat dengan efek dan palet pilihan. Semak label GPU supaya laman kekal laju di telefon.</div>
-  </div>
-
-  <footer>Katalog Web · Tiada library · Boleh dibuka tanpa internet selepas kali pertama</footer>
-</div>
+<section class="cr3" aria-labelledby="t-cr">
+  <div><h2 id="t-cr">Semua bahan untuk bina website yang lebih hebat</h2><p>Ambil efek di sini, gaya reka bentuk di sana, gabungkan dengan templat. Setiap item ada demo hidup, contoh kod dan nota prestasi supaya laman awak cantik tapi kekal ringan.</p></div>
+  <ol><li><b>Cari</b>Tapis efek ikut ringan/berat, pilih gaya reka bentuk, atau lihat templat ikut kategori.</li><li><b>Salin</b>Setiap item ada contoh kod dan butang salin. Templat boleh dibuka dan disimpan terus (View source / Save as).</li><li><b>Gabung</b>Campur templat dengan efek dan palet pilihan. Semak label GPU supaya laman kekal laju di telefon.</li></ol>
+</section>
+</main>
+<footer class="kk"><b>Katalog Web</b><p>Katalog peribadi · HTML/CSS/JS biasa · Tiada library · Boleh install sebagai app · Boleh dibuka tanpa internet selepas kali pertama</p></footer>
+<div class="ibu"><button type="button" class="go" data-go>Mula di petak 1</button><button type="button" class="mnu" id="mnu" aria-expanded="false">Menu</button></div>
 <script src="js/site.js"></script>
-<script>
-(()=>{
-  const sb=document.getElementById('spotMore'),sg=document.querySelector('.spot-g');
-  if(sb)sb.addEventListener('click',()=>{const on=sg.classList.toggle('all');sb.textContent=on?'Tunjuk kurang ▴':'Tunjuk semua 15 ▾';sb.setAttribute('aria-expanded',on)});
-  const katSet=new Set(['efek.html','corak-skrol.html','skrin-memuat.html','butiran-ui.html','sedia-lancar.html','pustaka.html','efek-ui.html','idea-ralat.html','idea-projek.html','reka-bentuk.html','teknologi.html','banding.html','makmal-3d.html','pakej-industri.html','direktori-ui.html','react-tailwind-motion.html','layout-unik.html','prinsip-animasi.html','dashboard-ui-lanjutan.html','direktori-ai.html','direktori-aset.html','direktori-js.html','direktori-api.html','komponen-salin.html','corak-susun-atur.html','belajar-laman-bagus.html','alat-crud-php.html','templat.html']);
-  const cards=[...document.querySelectorAll('#hubGrid > a.hc')];
-  document.querySelectorAll('[data-ht]').forEach(btn=>btn.addEventListener('click',()=>{
-    const mode=btn.dataset.ht;
-    document.querySelectorAll('[data-ht]').forEach(b=>b.classList.toggle('on',b===btn));
-    cards.forEach(c=>{
-      const isK=katSet.has(c.getAttribute('href'));
-      const show=mode==='all'||(mode==='katalog'?isK:!isK);
-      c.classList.toggle('h-off',!show);
-    });
-  }));
-})();
-</script>
+<script src="js/utama.js"></script>
 </body>
 </html>
