@@ -8,7 +8,7 @@
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var f = e.target; io.unobserve(f); var x = all[+f.getAttribute('data-x')]; f.srcdoc = doc(x.D, x.i); } }); }, { rootMargin: '200px' }) : null;
   function load(k) {
     if (k >= SETS.length) { var n = document.getElementById('vn'); if (n) n.textContent = total; var bs = document.querySelectorAll('#tot b'); if (bs.length >= 3) { [0, 2].forEach(function (q) { bs[q].textContent = (parseInt(bs[q].textContent, 10) || 0) + total; }); } var q = document.getElementById('q'); if (q) q.dispatchEvent(new Event('input')); return; }
-    var sc = document.createElement('script'); sc.src = 'js/' + SETS[k][0];
+    var sc = document.createElement('script'); sc.src = 'js/' + SETS[k][0] + (window.VF || '');
     sc.onload = function () {
       var D = window.KOMP; window.KOMP = null; if (!D) return load(k + 1);
       var h = '<h3 class="sub">' + esc(SETS[k][2]) + ' <small>' + D.items.length + '</small></h3><div class="tiles vt" data-set="' + k + '">';

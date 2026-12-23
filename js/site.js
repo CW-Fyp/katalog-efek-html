@@ -1,4 +1,5 @@
 /* ===== Skrip kongsi: nav, butang salin, service worker ===== */
+window.VF = ((document.currentScript || {}).src || '').match(/\?v=.*|$/)[0]; /* ?v=NN sama untuk skrip yang dimuat kemudian (tools/versi.py) */
 (function () {
   /* Menu: tajuk besar → kumpulan [ikon, nama, penerangan, halaman]. Tambah halaman baharu di sini sahaja, sekali sahaja
      (tip-ux sengaja ada dalam Belajar dan Tips). Logo menuju ke laman utama. */
@@ -189,7 +190,7 @@
     /* sembunyi bila skrol ke bawah jauh, muncul bila skrol ke atas */
     let ly = scrollY; addEventListener('scroll', () => { const y = scrollY; if (sh.classList.contains('open')) return; bn.classList.toggle('hide', y > ly + 6 && y > 300); if (y < ly - 4 || y < 300) bn.classList.remove('hide'); ly = y; }, { passive: true });
   })();
-  window.openSearch = () => { window.__openSearchPending = true; const sc = document.createElement('script'); sc.src = 'js/search.js'; document.body.appendChild(sc); };
+  window.openSearch = () => { window.__openSearchPending = true; const sc = document.createElement('script'); sc.src = 'js/search.js' + VF; document.body.appendChild(sc); };
   /* buka / tutup dropdown (klik, bukan hover, supaya berfungsi di telefon) */
   const closeAll = () => { nav.querySelectorAll('.tdd.open').forEach(d => { d.classList.remove('open'); d.querySelector('button').setAttribute('aria-expanded', 'false'); }); };
   nav.addEventListener('click', e => {
@@ -263,7 +264,7 @@
     (document.querySelector('.topnav .tn-in') || document.querySelector('body > footer, body > .wrap > footer') || [...document.querySelectorAll('body > .wrap, body > main')].pop() || document.body).append(kg);
   }
 
-  if (here !== 'index.html') { const ij = document.createElement('script'); ij.src = 'js/interaktif.js'; document.body.appendChild(ij); }
+  if (here !== 'index.html') { const ij = document.createElement('script'); ij.src = 'js/interaktif.js' + VF; document.body.appendChild(ij); }
 
   /* ===== Bahasa BM / EN ===== */
   const lb = document.createElement('button');
@@ -273,7 +274,7 @@
   lb.setAttribute('aria-label', 'Tukar bahasa / Switch language');
   /* kamus EN besar (~1 MB): dimuat hanya bila bahasa EN dipilih */
   let i18nLoading = false;
-  const loadI18n = () => { if (window.I18N || i18nLoading) return; i18nLoading = true; const sc = document.createElement('script'); sc.src = 'js/i18n.js'; sc.defer = true; document.body.appendChild(sc); };
+  const loadI18n = () => { if (window.I18N || i18nLoading) return; i18nLoading = true; const sc = document.createElement('script'); sc.src = 'js/i18n.js' + VF; sc.defer = true; document.body.appendChild(sc); };
   lb.onclick = () => { try { localStorage.setItem('lang', lang() === 'en' ? 'ms' : 'en'); } catch (e) {} lb.textContent = lang() === 'en' ? 'BM' : 'EN'; if (window.I18N) I18N.apply(); else if (lang() === 'en') loadI18n(); };
   const tl = nav.querySelector('.tools'); tl.append(lb);
   if (window.TEMA) { /* butang cerah / gelap (js/tema.js) */
@@ -328,7 +329,7 @@
   var bel = (window.__belajarPages || null);
   var nav = document.querySelector('.sitenav .tdd.on > .top');
   if (!nav || nav.textContent.indexOf('Belajar') !== 0 || here === 'kamus.html') return;
-  var b = function (s, c) { var x = document.createElement('script'); x.src = s; x.defer = true; if (c) x.onload = c; document.head.appendChild(x); };
+  var b = function (s, c) { var x = document.createElement('script'); x.src = s + VF; x.defer = true; if (c) x.onload = c; document.head.appendChild(x); };
   b('js/glosari-data.js', function () { b('js/glosari.js'); });
 })();
 

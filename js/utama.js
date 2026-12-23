@@ -30,7 +30,7 @@
   /* Carian: enjin sama dengan js/search.js, dimuat bila kotak disentuh */
   const inp = $('#cari'), hs = $('#hasil'), esc = s => s.replace(/[&<>"]/g, c => '&#' + c.charCodeAt() + ';');
   let sedia = null;
-  const muat = () => sedia = sedia || new Promise((ok, no) => { if (window.cariHalaman) return ok(); const s = document.createElement('script'); s.src = 'js/search.js'; s.onload = ok; s.onerror = () => { sedia = null; no(); }; document.body.append(s); }).then(() => window.cariHalaman(''));
+  const muat = () => sedia = sedia || new Promise((ok, no) => { if (window.cariHalaman) return ok(); const s = document.createElement('script'); s.src = 'js/search.js' + (window.VF || ''); s.onload = ok; s.onerror = () => { sedia = null; no(); }; document.body.append(s); }).then(() => window.cariHalaman(''));
   const cari = () => {
     const q = inp.value.trim(); hs.hidden = !q; if (!q) return;
     if (!hs.firstChild) hs.innerHTML = '<p>Mencari…</p>';

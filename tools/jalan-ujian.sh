@@ -8,6 +8,7 @@ cd "$R"
 # Mod pantas: ./tools/jalan-ujian.sh --pantas  (~3-4 min; hanya suite utama, TANPA en/penuh/clk). Sebelum push tetap jalankan penuh.
 PANTAS=0; [ "$1" = "--pantas" ] && PANTAS=1
 echo "== semak.py"; python3 tools/semak.py | tail -1
+echo "== versi"; python3 tools/versi.py --semak || { echo "GAGAL: versi"; GAGAL=1; }
 if command -v php >/dev/null; then
   echo "== csrf"; php tools/tests/csrf.php php-kit/homestay/config.php
   php tools/tests/csrf.php php-kit/homestay/config.php bad | grep -q "CSRF" && echo "POST tanpa token disekat: ok" || { echo "GAGAL: CSRF tidak menyekat"; GAGAL=1; }
