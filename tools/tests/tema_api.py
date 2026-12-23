@@ -45,5 +45,5 @@ with sync_playwright() as p:
     P = buka('belajar-api-baik.html'); P.click('#ak-1 .ak-h'); P.wait_for_timeout(300); ok(P.locator('#ak-1 .ak-s').is_visible() and 'POST /produk' in P.inner_text('#ak-1 .ak-q'), 'status < 400 ms'); P.context.close()
     # Katalog
     P = buka('komponen-salin.html?k=api'); K = P.locator('.kcard'); ok(K.count() == 8 and P.locator('.kcard iframe').count() == 0, f'8 snippet {K.count()}'); ok(K.nth(7).locator('header a').get_attribute('href') == 'belajar-api-baik.html#s-8', 'pautan balik')
-    K.nth(1).locator('.kcp').click(); P.wait_for_timeout(200); ok(P.evaluate('navigator.clipboard.readText()').startswith('<?php'), 'salin katalog'); K.nth(1).locator('[data-t=o]').click(); ok('201' in K.nth(1).locator('code').inner_text(), 'tab hasil'); P.click('[data-c=semua]'); ok(K.count() == 37, f'semua {K.count()}'); P.context.close()
+    K.nth(1).locator('.kcp').click(); P.wait_for_timeout(200); ok(P.evaluate('navigator.clipboard.readText()').startswith('<?php'), 'salin katalog'); K.nth(1).locator('[data-t=o]').click(); ok('201' in K.nth(1).locator('code').inner_text(), 'tab hasil'); P.click('[data-c=semua]'); ok(K.count() == 73, f'semua {K.count()}'); P.context.close()
 print(f' GAGAL {bad}' if bad else f'Tema, interaktif & 8 API: {n} semakan OK'); sys.exit(bool(bad))

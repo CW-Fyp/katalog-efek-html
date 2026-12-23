@@ -399,6 +399,14 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
 
+## v9.51 — 6 menu bawah, 10 suis, 20 interaksi AI, templat Tekad & Arus
+- **Komponen baharu** dalam `js/komponen-data.js` antara `/*MB*/` dan `/*TMB*/`: kategori `bawah` (6 menu bawah telefon) dan `suis` (10 suis). Pautan terus `komponen-salin.html?k=suis`. Halaman Belajar memaparkannya dengan `<div class="kgrid" data-komp="suis">` + `js/komp-demo.js`, jadi kod ada satu sumber sahaja.
+- **20 mikro-interaksi AI:** kategori `ai` antara `/*AI*/` dan `/*TAI*/`, halaman `belajar-interaksi-ai.html`. Semuanya simulasi. Pengajaran: iframe `sandbox="allow-scripts"` menyekat penghantaran `<form>` dan `navigator.clipboard`, jadi guna klik/Enter biasa dan sandaran `execCommand`; nilai input ditetapkan dalam JS supaya ikut diterjemah.
+- **`belajar-suis.html`** baharu (menu, laman utama, laluan); `belajar-bar.html` ada bahagian 6.
+- **Bar bawah laman ini** guna gaya "Warna penuh": ikon garisan SVG, `.bn-p` = jubin mangga yang meluncur (`--k`), termasuk dari halaman sebelumnya (`sessionStorage.bn-k`).
+- **`dash-tekad`** (papan tugasan): semua perpindahan status melalui `alih()` supaya butang dan seret ikut peraturan yang sama; peranan ketua = Danish Hakim. **`dash-arus`** (analitik): ganti `bina()` dengan data sebenar. Digit bergolek `no()`/`golek()`; eksport melalui geser atau Enter; mod bentang ←/→/Esc. Ujian: `dash_tekad_arus`, `suis_bar`.
+- `i18n.js` kini menterjemah atribut (placeholder, aria-label) pada elemen yang ditambah kemudian. sw v61.
+
 ## v9.50 — Mod English ringan ikut halaman, sistem PHP dwibahasa, chatbot lebih faham
 - **`js/en/<halaman>.js` DIJANA** oleh `python3 tools/i18n_halaman.py` (enjin `js/i18n.js` + kunci yang dipakai halaman itu sahaja): 30–140 KB menggantikan 1.6 MB. Sumber tetap `js/i18n.js`; itulah yang disunting. **Jalankan semula selepas ubah halaman, `js/` atau `js/i18n.js`** (`--semak` dalam ujian `en_halaman`).
 - Teks yang dibina semasa jalan dan tidak ditemui oleh penjana disenaraikan dalam `tools/i18n_paksa.json`; kemas kini dengan `python3 tools/imbas_en.py --paksa`. Kalau masih ada teks BM tertinggal di pelayar, `js/i18n.js` penuh dimuat sekali sebagai sandaran (`window.I18N_KURANG` merekod teksnya).

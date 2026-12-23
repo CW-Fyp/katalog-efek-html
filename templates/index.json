@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 207,
+ "jumlah": 209,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -1256,6 +1256,50 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dashboard-cerah.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dashboard-cerah.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dashboard-cerah.jpg"
+  },
+  {
+   "fail": "dash-tekad",
+   "nama": "Tekad — Papan tugasan pasukan",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Hitam putih, kad lembut",
+   "penerangan": "Papan tugasan gelap: terima atau tolak tugas, gelongsor kemajuan, hantar untuk semakan, ketua luluskan. Papan seret, senarai, kalendar, tapisan, komen dan analitik.",
+   "ciri": [
+    "Seret antara lajur",
+    "Terima, semak, luluskan",
+    "Papan, senarai, kalendar",
+    "Peranan ketua"
+   ],
+   "warna": [
+    "#070908",
+    "#1c201e",
+    "#ffffff",
+    "#98a19b"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dash-tekad.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dash-tekad.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dash-tekad.jpg"
+  },
+  {
+   "fail": "dash-arus",
+   "nama": "Arus — Analitik laman web",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Hitam + hijau laut",
+   "penerangan": "Papan pemuka trafik: tukar laman dan jumlahnya bergolek, banding tempoh, lihat setiap hari dengan gelongsor, geser untuk eksport CSV, dan mod bentang untuk mesyuarat.",
+   "ciri": [
+    "Digit bergolek",
+    "Banding tempoh",
+    "Geser untuk eksport",
+    "Mod bentang"
+   ],
+   "warna": [
+    "#050607",
+    "#38d6c4",
+    "#ffb454",
+    "#a78bfa"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dash-arus.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dash-arus.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dash-arus.jpg"
   },
   {
    "fail": "dash-ruai",

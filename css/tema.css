@@ -20,7 +20,7 @@ html.gelap :is(.pulau,.demo,.wc-prev,.mock,.lbd,.tile .stg,.stage,.arena,.pv,.fx
 /* item halaman semasa: mesti menang atas warna .mi biasa dan hover */
 :root :is(.sitenav,.bsheet) .mi[aria-current],:root :is(.sitenav,.bsheet) .mi[aria-current]:hover{background:var(--jA);color:#fff}:root :is(.sitenav,.bsheet) .mi[aria-current] small{color:#fff;opacity:1}
 :root .bs-p{color:var(--jT)}:root .bs-x{background:var(--jP);color:var(--jT);text-align:center}:root .bs-d summary::after{border-color:var(--jT)}:root .bs-d[open] summary::after{border-color:#fff}:root .bsheet .bs-b{background:#06180b99}
-:root .bnav{background:var(--jA);box-shadow:none}:root .bnav .bi{color:#fff;font:700 12.5px var(--jF)}:root .bnav :is(.bi.on,.bi.sel){background:var(--jB);color:var(--jTb)}
+:root .bnav{background:var(--jA);box-shadow:none}:root .bnav .bi{color:#fff;font:700 12.5px var(--jF)}:root .bn-p{background:var(--jB)}:root .bnav :is(.bi.on,.bi.sel){background:var(--jB);color:var(--jTb);transition:color .2s,background 0s .3s}:root .bnav.mula .bi.on{background:none}
 :root .scrollbar-fx{background:var(--jA)}
 :root .srch{background:#06180b99}:root .srch .bx{color:var(--jT)}:root .srch :is(input,b,small,.ft,.rs a,.rs span){color:var(--jT)}:root .srch .rs :is(a:hover,a.sel){background:var(--jP)}:root .srch mark{background:var(--jB);color:var(--jTb)}
 
