@@ -42,9 +42,9 @@
 
     $('#uatStats').innerHTML =
       '<div class="uat-st"><b>' + total + '</b><small>Jumlah Kes</small></div>' +
-      '<div class="uat-st"><b style="color:#15803d">' + pass + '</b><small>✅ Lulus</small></div>' +
-      '<div class="uat-st"><b style="color:#b91c1c">' + fail + '</b><small>❌ Gagal</small></div>' +
-      '<div class="uat-st"><b style="color:#64748b">' + pend + '</b><small>⏳ Belum</small></div>' +
+      '<div class="uat-st"><b style="color:var(--k15803d-t)">' + pass + '</b><small>✅ Lulus</small></div>' +
+      '<div class="uat-st"><b style="color:var(--kb91c1c-t)">' + fail + '</b><small>❌ Gagal</small></div>' +
+      '<div class="uat-st"><b style="color:var(--k64748b-t)">' + pend + '</b><small>⏳ Belum</small></div>' +
       '<div class="uat-st"><b>' + pct + '%</b><small>Kadar Lulus</small></div>';
 
     $('#uatProg').style.width = pct + '%';

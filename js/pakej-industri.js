@@ -111,7 +111,7 @@
           var dl = it[1].endsWith('.zip') || it[1].endsWith('.sql') ? ' download' : ' target="_blank" rel="noopener"';
           return '<a class="pk-item" href="'+it[1]+'"'+dl+'><b>'+it[0]+'</b><span>'+it[2]+'</span></a>';
         }).join('') + '</div><div class="pk-foot">'+b.note+'</div></article>';
-    }).join('') || '<p style="color:#6f6a64">Tiada pakej sepadan.</p>';
+    }).join('') || '<p style="color:var(--k6f6a64-t)">Tiada pakej sepadan.</p>';
   }
 
   $('#pkCats').addEventListener('click', function(e){

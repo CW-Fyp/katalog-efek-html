@@ -8,9 +8,9 @@ R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); os.chdir(R)
 L = sys.argv[1:] or [f[:-5] for f in sorted(glob.glob('*.html')) if f != '404.html']
 ik = re.findall(r'<svg class="ik".*?</svg>', open('index.html', encoding='utf-8').read(), re.S)
 bidak = re.search(r'<svg class="bidak".*?</svg>', open('index.html', encoding='utf-8').read(), re.S)[0]
-CSS = '''@font-face{font-family:G;src:url(assets/font/grandstander.woff2);font-weight:100 900}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#ffc928;color:#0a3a9b;font:600 30px/1.3 G;display:grid;grid-template-columns:1fr 372px;overflow:hidden}
+CSS = '''@font-face{font-family:G;src:url(assets/font/grandstander.woff2);font-weight:100 900}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#ffd257;color:#14532d;font:600 30px/1.3 G;display:grid;grid-template-columns:1fr 372px;overflow:hidden}
 div{padding:56px 40px 52px 60px;display:flex;flex-direction:column}h1{font-size:86px;font-weight:800;line-height:1;letter-spacing:-.03em;text-wrap:balance}p{margin-top:auto;font-size:31px}p b{font-weight:800;font-size:38px;display:block}
-ol{list-style:none;padding:0;display:grid;grid:repeat(3,1fr)/repeat(2,1fr);border-left:14px solid #0a3a9b;background:#fff}li{display:grid;place-items:center}li:nth-child(4n+1),li:nth-child(4n){background:#dfe8f8}li.s{background:#0a3a9b}.ik{width:84px;fill:none;stroke:#0a3a9b;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.bidak{width:104px}'''
+ol{list-style:none;padding:0;display:grid;grid:repeat(3,1fr)/repeat(2,1fr);border-left:14px solid #14532d;background:#fff}li{display:grid;place-items:center}li:nth-child(4n+1),li:nth-child(4n){background:#dcecd9}li.s{background:#14532d}.ik{width:84px;fill:none;stroke:#14532d;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.bidak{width:104px}'''
 os.makedirs('img/og', exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(); P = b.new_page(viewport={'width': 1200, 'height': 630}); tmp = '_og.html'

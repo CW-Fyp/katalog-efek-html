@@ -18,6 +18,8 @@ PENUH3="rempuh pintas siaga teduh prognosys tuai tadika gridguard risiko rasapul
 if [ $PANTAS = 1 ]; then SUITE="hash
 sw_segar
 utama
+tema_api
+kontras
 seo
 menu
 direktori
@@ -28,6 +30,8 @@ flow2
 tip_ux"; else SUITE="hash
 sw_segar
 utama
+tema_api
+kontras
 seo
 all
 nf
@@ -59,13 +63,14 @@ penuh3 $PENUH3
 clk $PENUH"; fi
 echo "== gerak"; node php-kit/gerak/ujian/sim.test.js | tail -1; node php-kit/gerak/ujian/sim.test.js >/dev/null 2>&1 || { echo "GAGAL: gerak"; GAGAL=1; }
 echo "== cpanel_deploy"; python3 tools/tests/cpanel_deploy_test.py || { echo "GAGAL: cpanel_deploy"; GAGAL=1; }
+echo "== api_php"; python3 tools/api_php.py --semak || { echo "GAGAL: api_php"; GAGAL=1; }
 echo "== php_sistem"; python3 tools/tests/php_sistem_test.py > "$T/php.txt" 2>&1; cat "$T/php.txt" | cut -c1-200 | tail -15
 grep -qE "GAGAL|Traceback" "$T/php.txt" && { echo "GAGAL: php_sistem"; GAGAL=1; }
 IFS='
 '; for s in $SUITE; do
   n=${s%% *}; a=${s#"$n"}; echo "== $n"; IFS=" "
   python3 tools/tests/$n.py $a > "$T/out.txt" 2>&1; tail -4 "$T/out.txt" | cut -c1-200
-  grep -qE "Traceback|EXC |pageerror| ov [1-9]|overflow [1-9]| bad \[\(| GAGAL " "$T/out.txt" && { echo "GAGAL: $n"; GAGAL=1; }
+  grep -qE "Traceback|EXC |^BAD [1-9]|pageerror| ov [1-9]|overflow [1-9]| bad \[\(| GAGAL " "$T/out.txt" && { echo "GAGAL: $n"; GAGAL=1; }
 done
 kill "$(cat "$T/pid")" 2>/dev/null
 [ $GAGAL = 0 ] && echo "SEMUA UJIAN LULUS" || echo "ADA UJIAN GAGAL (lihat di atas)"

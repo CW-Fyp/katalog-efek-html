@@ -80,7 +80,7 @@
 
     var stageHtml='', dartCode='';
     if(w==='elevated'){
-      stageHtml='<button type="button" class="fl-btn" id="flAct" style="background:'+hex+';color:#fff">'+emoji+' '+esc(label)+'</button>';
+      stageHtml='<button type="button" class="fl-btn" id="flAct" style="background:'+hex+';color:var(--kfff-t)">'+emoji+' '+esc(label)+'</button>';
       dartCode="ElevatedButton.icon(\n  onPressed: () {\n    setState(() => kiraan++);\n  },\n  icon: const Icon("+iname+"),\n  label: const Text('"+label.replace(/'/g,"\\'")+"'),\n  style: ElevatedButton.styleFrom(\n    backgroundColor: "+cname+",\n    foregroundColor: Colors.white,\n  ),\n)";
     }else if(w==='outlined'){
       stageHtml='<button type="button" class="fl-btn fl-out" id="flAct" style="color:'+hex+'">'+emoji+' '+esc(label)+'</button>';
@@ -89,13 +89,13 @@
       stageHtml='<button type="button" class="fl-btn fl-txt" id="flAct" style="color:'+hex+'">'+emoji+' '+esc(label)+'</button>';
       dartCode="TextButton.icon(\n  onPressed: () => setState(() => kiraan++),\n  icon: const Icon("+iname+"),\n  label: const Text('"+label.replace(/'/g,"\\'")+"'),\n  style: TextButton.styleFrom(foregroundColor: "+cname+"),\n)";
     }else if(w==='card'){
-      stageHtml='<div class="fl-card"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">'+emoji+'</span><div><strong style="display:block;font-size:14px">'+esc(label)+'</strong><small style="color:#475569">Klik untuk lihat butiran</small></div></div><div style="margin-top:10px;display:flex;justify-content:flex-end"><button type="button" class="fl-btn fl-txt" id="flAct" style="color:'+hex+';padding:6px 10px">Buka →</button></div></div>';
+      stageHtml='<div class="fl-card"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">'+emoji+'</span><div><strong style="display:block;font-size:14px">'+esc(label)+'</strong><small style="color:var(--k475569-t)">Klik untuk lihat butiran</small></div></div><div style="margin-top:10px;display:flex;justify-content:flex-end"><button type="button" class="fl-btn fl-txt" id="flAct" style="color:'+hex+';padding:6px 10px">Buka →</button></div></div>';
       dartCode="Card(\n  elevation: 2,\n  child: ListTile(\n    leading: Icon("+iname+", color: "+cname+"),\n    title: const Text('"+label.replace(/'/g,"\\'")+"'),\n    subtitle: const Text('Klik untuk lihat butiran'),\n    trailing: const Icon(Icons.chevron_right),\n    onTap: () => setState(() => kiraan++),\n  ),\n)";
     }else{
-      stageHtml='<div style="width:100%;display:grid;gap:8px"><input class="fl-input" id="flTxtIn" placeholder="Taip nama anda..." aria-label="Input contoh"><button type="button" class="fl-btn" id="flAct" style="background:'+hex+';color:#fff;justify-content:center">'+emoji+' '+esc(label)+'</button></div>';
+      stageHtml='<div style="width:100%;display:grid;gap:8px"><input class="fl-input" id="flTxtIn" placeholder="Taip nama anda..." aria-label="Input contoh"><button type="button" class="fl-btn" id="flAct" style="background:'+hex+';color:var(--kfff-t);justify-content:center">'+emoji+' '+esc(label)+'</button></div>';
       dartCode="Column(\n  children: [\n    TextField(\n      controller: _ctrl,\n      decoration: const InputDecoration(\n        labelText: 'Nama anda',\n        border: OutlineInputBorder(),\n      ),\n    ),\n    const SizedBox(height: 12),\n    ElevatedButton.icon(\n      onPressed: () => hantar(_ctrl.text),\n      icon: const Icon("+iname+"),\n      label: const Text('"+label.replace(/'/g,"\\'")+"'),\n    ),\n  ],\n)";
     }
-    var countInfo='<div style="font-size:12.5px;color:#475569">State semasa: <strong>kiraan = '+clicks+'</strong></div>';
+    var countInfo='<div style="font-size:12.5px;color:var(--k475569-t)">State semasa: <strong>kiraan = '+clicks+'</strong></div>';
     var toast=msg?'<div class="fl-toast" role="status">'+esc(msg)+'</div>':'';
     $('#flStage').innerHTML=stageHtml+countInfo+toast;
     $('#flCode').textContent=dartCode;

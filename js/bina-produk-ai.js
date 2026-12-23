@@ -78,7 +78,7 @@
         '<h4>'+esc(b[0])+'</h4>'+
         '<div class="biz-meta"><span class="pill">'+esc(b[1])+'</span><span class="pill o">'+esc(b[2])+'</span></div>'+
         '<p>'+esc(b[4])+'</p>'+
-        '<small style="color:#475569"><strong>Saluran Bayaran:</strong> '+esc(b[3])+'</small>'+
+        '<small style="color:var(--k475569-t)"><strong>Saluran Bayaran:</strong> '+esc(b[3])+'</small>'+
       '</article>';
     }).join('');
   }

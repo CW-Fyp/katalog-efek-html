@@ -69,7 +69,7 @@
   function renderTrack(k){
     var t=TRACKS[k]||TRACKS.web;
     $('#careerBody').innerHTML=
-      '<h3 style="margin:0 0 6px;color:#0b5a54">'+t.title+'</h3>'+
+      '<h3 style="margin:0 0 6px;color:var(--k0b5a54-t)">'+t.title+'</h3>'+
       '<p style="margin:0 0 10px;font-size:14.5px">'+esc(t.summary)+'</p>'+
       '<p style="font-size:13.5px;margin:4px 0"><strong>Bahasa &amp; Alat Teras:</strong> '+esc(t.lang)+'</p>'+
       '<p style="font-size:13.5px;margin:4px 0 12px"><strong>Sasaran Portfolio:</strong> '+esc(t.portfolio)+'</p>'+
@@ -132,7 +132,7 @@
     var fLbl=$('#rField').options[$('#rField').selectedIndex].text;
     var lLbl=$('#rLvl').options[$('#rLvl').selectedIndex].text;
     $('#rOut').innerHTML=
-      '<h3 style="margin:0 0 6px;color:#0b5a54">Lembaran Tugasan: '+esc(r.tajuk)+'</h3>'+
+      '<h3 style="margin:0 0 6px;color:var(--k0b5a54-t)">Lembaran Tugasan: '+esc(r.tajuk)+'</h3>'+
       '<p style="margin:0 0 8px"><span class="pill">'+esc(fLbl)+'</span> <span class="pill o">'+esc(lLbl)+'</span></p>'+
       '<p style="font-size:14px"><strong>Objektif Tugasan:</strong> '+esc(r.obj)+'</p>'+
       '<p style="font-size:14px;margin:8px 0 4px"><strong>Soalan Semakan Viva (Pastikan Kefahaman Sebenar):</strong></p>'+

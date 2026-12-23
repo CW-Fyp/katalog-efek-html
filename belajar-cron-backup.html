@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automasi Pelayan cPanel (Cron Job, Backup &amp; Log) — Katalog Web</title>
 <meta name="description" content="Penjana ekspresi Cron Job interaktif dengan terjemahan Bahasa Melayu dan arahan cPanel, panduan backup MySQL automatik serta cara membaca error_log PHP.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
@@ -16,14 +17,15 @@
 <link rel="stylesheet" href="css/belajar-pages.css">
 <style>
 .cr-fields{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
-.cr-f{background:#f4faf9;border:1.5px solid #cfe7e4;border-radius:12px;padding:8px;text-align:center}
-.cr-f label{display:block;font-size:12px;font-weight:700;color:#0b5a54;margin:0 0 4px}
-.cr-f input{width:100%;box-sizing:border-box;text-align:center;font:700 16px ui-monospace,Menlo,Consolas,monospace;padding:6px;border:1.5px solid #94a3b8;border-radius:8px}
-.cr-f small{display:block;font-size:11px;color:#64748b;margin-top:4px}
-.cr-expr{font:800 22px ui-monospace,Menlo,Consolas,monospace;color:#0f766e;background:#e6f6f4;border-radius:12px;padding:10px 14px;text-align:center;letter-spacing:2px;margin:8px 0}
-.cr-bm{background:#fff7ed;border-left:4px solid #f97316;border-radius:0 12px 12px 0;padding:10px 14px;font-size:14px;font-weight:600;margin:8px 0}
+.cr-f{background:var(--kf4faf9-b);border:1.5px solid var(--kcfe7e4-g);border-radius:12px;padding:8px;text-align:center}
+.cr-f label{display:block;font-size:12px;font-weight:700;color:var(--k0b5a54-t);margin:0 0 4px}
+.cr-f input{width:100%;box-sizing:border-box;text-align:center;font:700 16px ui-monospace,Menlo,Consolas,monospace;padding:6px;border:1.5px solid var(--k94a3b8-g);border-radius:8px}
+.cr-f small{display:block;font-size:11px;color:var(--k64748b-t);margin-top:4px}
+.cr-expr{font:800 22px ui-monospace,Menlo,Consolas,monospace;color:var(--k0f766e-t);background:var(--ke6f6f4-b);border-radius:12px;padding:10px 14px;text-align:center;letter-spacing:2px;margin:8px 0}
+.cr-bm{background:var(--kfff7ed-b);border-left:4px solid var(--kf97316-g);border-radius:0 12px 12px 0;padding:10px 14px;font-size:14px;font-weight:600;margin:8px 0}
 @media (max-width:640px){.cr-fields{grid-template-columns:repeat(2,1fr)}}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-cron-backup.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-cron-backup.html"><meta property="og:title" content="Automasi Pelayan cPanel (Cron Job, Backup &amp; Log)"><meta property="og:description" content="Penjana ekspresi Cron Job interaktif dengan terjemahan Bahasa Melayu dan arahan cPanel, panduan backup MySQL automatik serta cara membaca error_log PHP."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-cron-backup.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Automasi Pelayan cPanel (Cron Job, Backup &amp; Log)"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Automasi Pelayan cPanel (Cron Job, Backup &amp; Log)"><meta name="twitter:description" content="Penjana ekspresi Cron Job interaktif dengan terjemahan Bahasa Melayu dan arahan cPanel, panduan backup MySQL automatik serta cara membaca error_log PHP."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-cron-backup.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Automasi Pelayan cPanel (Cron Job, Backup & Log)", "description": "Penjana ekspresi Cron Job interaktif dengan terjemahan Bahasa Melayu dan arahan cPanel, panduan backup MySQL automatik serta cara membaca error_log PHP.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-cron-backup.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-cron-backup.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Automasi Pelayan cPanel (Cron Job, Backup & Log)", "item": "https://cw-fyp.github.io/katalog-efek-html/belajar-cron-backup.html"}]}</script><!--/seo-->
 </head>
 <body>
@@ -53,8 +55,8 @@
       </div>
       <div class="cr-expr" id="crExpr">0 2 * * *</div>
       <div class="cr-bm" id="crBm"></div>
-      <label><b>Nama pengguna cPanel:</b><input id="crUser" value="syarikat" style="padding:6px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:13.5px ui-monospace,Menlo,Consolas,monospace"></label>
-      <label><b>Laluan skrip PHP:</b><input id="crScript" value="cron/peringatan.php" style="padding:6px 10px;border:1.5px solid #cbd5e1;border-radius:8px;flex:1;min-width:160px;font:13.5px ui-monospace,Menlo,Consolas,monospace"></label>
+      <label><b>Nama pengguna cPanel:</b><input id="crUser" value="syarikat" style="padding:6px 10px;border:1.5px solid var(--kcbd5e1-g);border-radius:8px;font:13.5px ui-monospace,Menlo,Consolas,monospace"></label>
+      <label><b>Laluan skrip PHP:</b><input id="crScript" value="cron/peringatan.php" style="padding:6px 10px;border:1.5px solid var(--kcbd5e1-g);border-radius:8px;flex:1;min-width:160px;font:13.5px ui-monospace,Menlo,Consolas,monospace"></label>
       <pre class="cd" id="crCmd"></pre>
       <button type="button" class="btn" id="crCopy">📋 Salin Arahan cPanel</button>
     </div>

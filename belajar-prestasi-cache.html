@@ -5,25 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prestasi Web, Indeks SQL &amp; Caching — Katalog Web</title>
 <meta name="description" content="Prestasi web, indeks SQL dan caching: simulator 4MB JPEG vs 80KB WebP, Core Web Vitals, EXPLAIN MySQL, Cache-Control dan kuiz.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
 <link rel="stylesheet" href="css/belajar-core.css">
 <link rel="stylesheet" href="css/belajar-pages.css">
 <style>
-.pr-track{background:#e2e8f0;border-radius:10px;height:28px;overflow:hidden;position:relative;margin:6px 0 12px}
-.pr-fill{height:100%;display:flex;align-items:center;padding:0 10px;font:700 12.5px system-ui;color:#fff;white-space:nowrap;transition:width .35s}
-.pr-bad{background:#dc2626}
-.pr-good{background:#0f766e}
+.pr-track{background:var(--ke2e8f0-b);border-radius:10px;height:28px;overflow:hidden;position:relative;margin:6px 0 12px}
+.pr-fill{height:100%;display:flex;align-items:center;padding:0 10px;font:700 12.5px system-ui;color:var(--kfff-t);white-space:nowrap;transition:width .35s}
+.pr-bad{background:var(--kdc2626-b)}
+.pr-good{background:var(--k0f766e-b)}
 .pr-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
-.pr-card{background:#f4faf9;border:1.5px solid #cfe7e4;border-radius:12px;padding:10px 12px}
-.pr-card b{display:block;font-size:19px;color:#0b5a54}
-.pr-card small{font-size:12.5px;color:#475569}
+.pr-card{background:var(--kf4faf9-b);border:1.5px solid var(--kcfe7e4-g);border-radius:12px;padding:10px 12px}
+.pr-card b{display:block;font-size:19px;color:var(--k0b5a54-t)}
+.pr-card small{font-size:12.5px;color:var(--k475569-t)}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-prestasi-cache.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-prestasi-cache.html"><meta property="og:title" content="Prestasi Web, Indeks SQL &amp; Caching"><meta property="og:description" content="Prestasi web, indeks SQL dan caching: simulator 4MB JPEG vs 80KB WebP, Core Web Vitals, EXPLAIN MySQL, Cache-Control dan kuiz."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-prestasi-cache.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Prestasi Web, Indeks SQL &amp; Caching"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Prestasi Web, Indeks SQL &amp; Caching"><meta name="twitter:description" content="Prestasi web, indeks SQL dan caching: simulator 4MB JPEG vs 80KB WebP, Core Web Vitals, EXPLAIN MySQL, Cache-Control dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-prestasi-cache.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Prestasi Web, Indeks SQL & Caching", "description": "Prestasi web, indeks SQL dan caching: simulator 4MB JPEG vs 80KB WebP, Core Web Vitals, EXPLAIN MySQL, Cache-Control dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-prestasi-cache.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-prestasi-cache.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Prestasi Web, Indeks SQL & Caching", "item": "https://cw-fyp.github.io/katalog-efek-html/belajar-prestasi-cache.html"}]}</script><!--/seo-->
 </head>
 <body>
@@ -45,9 +47,9 @@
       <label><b>Bilangan imej:</b><input type="range" id="prCount" min="1" max="12" value="4"><span id="prCountVal" style="font-weight:700;min-width:65px">4 gambar</span></label>
 
       <div style="margin-top:12px">
-        <div style="font-size:13.5px;font-weight:700;color:#991b1b" id="prBadLbl"></div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--k991b1b-t)" id="prBadLbl"></div>
         <div class="pr-track"><div class="pr-fill pr-bad" id="prBadBar"></div></div>
-        <div style="font-size:13.5px;font-weight:700;color:#0b5a54" id="prGoodLbl"></div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--k0b5a54-t)" id="prGoodLbl"></div>
         <div class="pr-track"><div class="pr-fill pr-good" id="prGoodBar"></div></div>
       </div>
 

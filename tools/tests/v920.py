@@ -1,7 +1,7 @@
 import sys,glob,os
 from playwright.sync_api import sync_playwright
 NEW="sis-lms-kursus sis-rekod-pesakit sis-sewa-hartanah sis-acara-tiket dok-api-docs biz-linkbio biz-katering shop-farmasi port-fyp-showcase util-status-changelog util-borang-wizard konten-pusat-bantuan".split()
-B="http://localhost:8770/"
+B="http://localhost:8770/katalog-efek-html/"
 bad=0
 with sync_playwright() as p:
     br=p.chromium.launch()

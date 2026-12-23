@@ -1,6 +1,6 @@
 (function(){var $=function(s){return document.querySelector(s)};
 var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-function kad(p){return '<div style="border:2px solid #cfe7e4;border-radius:14px;padding:12px 16px;max-width:240px;background:#fff">'+(p.baharu?'<span style="background:#fff0d6;color:#7a4a00;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700">Baharu</span>':'')+'<h3 style="margin:6px 0 2px">'+e(p.nama)+'</h3><b>RM '+e(p.harga)+'</b></div>'}
+function kad(p){return '<div class="pulau" style="border:2px solid #cfe7e4;border-radius:14px;padding:12px 16px;max-width:240px;background:#fff">'+(p.baharu?'<span style="background:#fff0d6;color:#7a4a00;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700">Baharu</span>':'')+'<h3 style="margin:6px 0 2px">'+e(p.nama)+'</h3><b>RM '+e(p.harga)+'</b></div>'}
 function r1(){var p={nama:$('#p-n').value,harga:$('#p-h').value,baharu:$('#p-b').checked};$('#p-o').textContent='<Kad nama="'+p.nama+'" harga={'+(p.harga||0)+'} baharu={'+p.baharu+'} />';$('#p-v').innerHTML=kad(p)}
 ['#p-n','#p-h','#p-b'].forEach(function(s){$(s).addEventListener('input',r1)});r1();
 var S={kira:0,tugas:[{id:1,t:'Belajar JSX'},{id:2,t:'Cuba useState'}],id:3};

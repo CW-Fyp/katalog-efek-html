@@ -1,21 +1,27 @@
 /* Renderer kongsi untuk komponen-salin.html dan corak-susun-atur.html. Data: window.KOMP = {kat, base, items:[{n,k,d,h,c,j,t}]} */
 (function () {
-  var D = window.KOMP, root = document.getElementById('dir');
+  var D = window.KOMP, A = window.API_PHP, root = document.getElementById('dir');
   if (!D || !root) return;
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var cat = 'semua', q = '', t;
+  if (A) { D.kat.push(['api', 'API PHP']); A.item.forEach(function (x, n) { D.items.push({ n: x.n, d: x.d, k: 'api', r: x.kod, m: A.mula, o: x.hasil, l: 'belajar-api-baik.html#s-' + (n + 1) }); }); }
+  var cat = (location.search.match(/[?&]k=(\w+)/) || [])[1], q = '', t; if (!D.kat.some(function (c) { return c[0] === cat; })) cat = 'semua';
   var cnt = {}; D.items.forEach(function (i) { cnt[i.k] = (cnt[i.k] || 0) + 1; });
   root.innerHTML = '<div class="dir-tools"><input type="search" id="dq" placeholder="Cari komponen…" aria-label="Cari" autocomplete="off"><div class="dir-chips" id="dc"></div><div class="dir-meta"><span id="dn"></span></div></div><div class="kgrid" id="dg"></div>';
-  var chips = '<button class="chip on" data-c="semua">Semua <small>' + D.items.length + '</small></button>';
-  D.kat.forEach(function (c) { chips += '<button class="chip" data-c="' + c[0] + '">' + esc(c[1]) + ' <small>' + (cnt[c[0]] || 0) + '</small></button>'; });
+  var chips = '<button class="chip' + (cat === 'semua' ? ' on' : '') + '" data-c="semua">Semua <small>' + D.items.length + '</small></button>';
+  D.kat.forEach(function (c) { chips += '<button class="chip' + (cat === c[0] ? ' on' : '') + '" data-c="' + c[0] + '">' + esc(c[1]) + ' <small>' + (cnt[c[0]] || 0) + '</small></button>'; });
   document.getElementById('dc').innerHTML = chips;
   var doc = function (i) { return '<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + D.base + (i.c || '') + '</style></head><body>' + i.h + (i.j ? '<script>' + i.j.replace(/<\/script/gi, '<\\/script') + '<\/script>' : '') + '</body></html>'; };
   var full = function (i) { return '<!DOCTYPE html>\n<html lang="ms">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' + i.n + '</title>\n<style>\n' + D.base.replace(/\}/g, '}\n') + pretty(i.c || '', 'c') + '</style>\n</head>\n<body>\n' + i.h.replace(/></g, '>\n<') + '\n' + (i.j ? '<script>\n' + pretty(i.j, 'j') + '\n<\/script>\n' : '') + '</body>\n</html>\n'; };
   var brk = function (s, ch) { var o = '', q = '', n = 0; for (var x = 0; x < s.length; x++) { var c = s[x]; if (q) { if (c === q && s[x - 1] !== '\\') q = ''; } else if (c === '"' || c === "'") q = c; else if (c === '(') n++; else if (c === ')') n--; o += c; if (!q && !n && c === ch) o += '\n'; } return o; };
-  var pretty = function (s, k) { return k === 'r' ? s : k === 'h' ? s.replace(/></g, '>\n<') : k === 'c' ? brk(brk(s.replace(/\{/g, '{\n'), ';').replace(/\}/g, '\n}'), '}').replace(/\n\n/g, '\n') : brk(brk(s, ';'), '{'); };
+  var pretty = function (s, k) { return 'rmo'.indexOf(k) > -1 ? s : k === 'h' ? s.replace(/></g, '>\n<') : k === 'c' ? brk(brk(s.replace(/\{/g, '{\n'), ';').replace(/\}/g, '\n}'), '}').replace(/\n\n/g, '\n') : brk(brk(s, ';'), '{'); };
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' }) : null;
   function load(f) { if (f.getAttribute('data-ok')) return; f.setAttribute('data-ok', 1); f.srcdoc = doc(D.items[+f.getAttribute('data-i')]); }
+  /* snippet PHP: tiada pratonton (kod pelayan), ada hasil sebenar dan pautan ke halaman Belajar */
+  function kadPhp(i, k) {
+    return '<article class="kcard" data-i="' + k + '"><header><h3>' + esc(i.n) + '</h3><p>' + esc(i.d) + ' <a href="' + i.l + '">Lihat demo dalam Belajar</a></p></header><div class="ktabs" role="tablist">' + [['r', 'PHP'], ['m', 'mula.php'], ['o', 'Hasil']].map(function (x, n) { return '<button role="tab" aria-selected="' + (n === 0) + '" data-t="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<span class="sp"></span><button class="kcp" data-a="tab">Salin</button></div><pre class="kcode" tabindex="0"><code>' + esc(i.r) + '</code></pre></article>';
+  }
   function card(i, k) {
+    if (i.l) return kadPhp(i, k);
     var tabs = [['h', 'HTML', i.h], ['c', 'CSS', i.c]]; if (i.j) tabs.push(['j', 'JS', i.j]); if (i.r) tabs.push(['r', 'React + Tailwind', i.r]);
     return '<article class="kcard" data-i="' + k + '"><header><h3>' + esc(i.n) + '</h3><p>' + esc(i.d) + '</p></header>' +
       '<div class="kview"><div class="kbtns" role="group" aria-label="Lebar pratonton"><button data-w="360" aria-pressed="false" title="Lebar telefon">📱</button><button data-w="100%" aria-pressed="true" title="Lebar penuh">🖥</button></div>' +

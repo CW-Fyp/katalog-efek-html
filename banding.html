@@ -5,47 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Satu komponen, 3 cara: CSS, Tailwind &amp; Bootstrap — Katalog Web</title>
 <meta name="description" content="Komponen web yang sama dibina 3 cara: CSS biasa, Tailwind CSS dan Bootstrap 5. Demo hidup, kod siap salin dan perbandingan saiz.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <style>
 .sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 8px}
-.sum3 div{background:#fff;border:1px solid #e7e2db;border-radius:16px;padding:16px}
+.sum3 div{background:var(--kfff-b);border:1px solid var(--ke7e2db-g);border-radius:16px;padding:16px}
 .sum3 b{display:flex;gap:8px;align-items:center;font-size:16px;margin-bottom:6px}
-.sum3 i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:14px}
-.sum3 p{font-size:13.5px;color:#45413c;margin:0}
+.sum3 i{font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--kfff-t);font-size:14px}
+.sum3 p{font-size:13.5px;color:var(--k45413c-t);margin:0}
 .sum3>div{min-width:0}.sum3 pre{word-break:break-all;overflow-x:auto}
-.sum3 ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:#45413c}
-.cmp-c{background:#fff;border:1px solid #e7e2db;border-radius:18px;margin:18px 0;overflow:hidden}
+.sum3 ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--k45413c-t)}
+.cmp-c{background:var(--kfff-b);border:1px solid var(--ke7e2db-g);border-radius:18px;margin:18px 0;overflow:hidden}
 .cmp-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 18px 10px}
 .cmp-h h2{font-size:20px;margin:0}
-.cmp-h p{font-size:13.5px;color:#5c5750;margin:4px 0 0;max-width:640px}
-.ftabs{display:inline-flex;background:#f3f0ea;border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
-.ftabs button{border:0;background:none;padding:8px 12px;border-radius:9px;font:600 13px system-ui;cursor:pointer;color:#5c5750}
-.ftabs button.on{background:#fff;color:#1c1b1f;box-shadow:0 1px 3px #0002}
-.cmp-b{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee}
+.cmp-h p{font-size:13.5px;color:var(--k5c5750-t);margin:4px 0 0;max-width:640px}
+.ftabs{display:inline-flex;background:var(--kf3f0ea-b);border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
+.ftabs button{border:0;background:none;padding:8px 12px;border-radius:9px;font:600 13px system-ui;cursor:pointer;color:var(--k5c5750-t)}
+.ftabs button.on{background:var(--kfff-b);color:var(--k1c1b1f-t);box-shadow:0 1px 3px #0002}
+.cmp-b{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--keee-g)}
 .cmp-b.side{grid-template-columns:1fr}
-.pv{border-right:1px solid #eee;background:repeating-conic-gradient(#faf8f5 0 25%,#fff 0 50%) 0 0/20px 20px;min-width:0}
+.pv{border-right:1px solid var(--keee-g);background:repeating-conic-gradient(var(--kfaf8f5-b) 0 25%,var(--kfff-b) 0 50%) 0 0/20px 20px;min-width:0}
 .pv iframe{display:block;width:100%;border:0;background:transparent}
 .cd{min-width:0;display:flex;flex-direction:column}
-.cd .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;font-size:12px}
-.cd .meta span{background:#f3f0ea;border-radius:999px;padding:3px 9px}
+.cd .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--keee-g);font-size:12px}
+.cd .meta span{background:var(--kf3f0ea-b);border-radius:999px;padding:3px 9px}
 .cd .meta .copy{margin-left:auto}
-.cd pre{margin:0;padding:12px 14px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:340px;flex:1;background:#1c1b1f;color:#e9e6f5}
+.cd pre{margin:0;padding:12px 14px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:340px;flex:1;background:var(--k1c1b1f-b);color:var(--ke9e6f5-t)}
 .side3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.side3>div{border-right:1px solid #eee;min-width:0}.side3>div:last-child{border-right:0}
-.side3 h4{margin:0;padding:8px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6f6a64;border-bottom:1px solid #eee;background:#fff}
-.note{font-size:13px;background:#fff8e6;border:1px solid #f5dfa8;border-radius:12px;padding:10px 14px;color:#6b4e0e;margin-top:10px}
-.stat{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px;background:#fff;border-radius:12px;overflow:hidden}
-.stat th,.stat td{padding:9px 12px;border-bottom:1px solid #eee;text-align:left}
-.stat th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6f6a64;background:#faf8f5}
+.side3>div{border-right:1px solid var(--keee-g);min-width:0}.side3>div:last-child{border-right:0}
+.side3 h4{margin:0;padding:8px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--k6f6a64-t);border-bottom:1px solid var(--keee-g);background:var(--kfff-b)}
+.note{font-size:13px;background:var(--kfff8e6-b);border:1px solid var(--kf5dfa8-g);border-radius:12px;padding:10px 14px;color:var(--k6b4e0e-t);margin-top:10px}
+.stat{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px;background:var(--kfff-b);border-radius:12px;overflow:hidden}
+.stat th,.stat td{padding:9px 12px;border-bottom:1px solid var(--keee-g);text-align:left}
+.stat th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--k6f6a64-t);background:var(--kfaf8f5-b)}
 .stat td.n{text-align:right;font-variant-numeric:tabular-nums}
 .tsc{overflow-x:auto}
-@media (max-width:860px){.sum3{grid-template-columns:1fr}.cmp-b{grid-template-columns:1fr}.pv{border-right:0;border-bottom:1px solid #eee}.side3{grid-template-columns:1fr}.side3>div{border-right:0;border-bottom:1px solid #eee}}
+@media (max-width:860px){.sum3{grid-template-columns:1fr}.cmp-b{grid-template-columns:1fr}.pv{border-right:0;border-bottom:1px solid var(--keee-g)}.side3{grid-template-columns:1fr}.side3>div{border-right:0;border-bottom:1px solid var(--keee-g)}}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/banding.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/banding.html"><meta property="og:title" content="Satu komponen, 3 cara: CSS, Tailwind &amp; Bootstrap"><meta property="og:description" content="Komponen web yang sama dibina 3 cara: CSS biasa, Tailwind CSS dan Bootstrap 5. Demo hidup, kod siap salin dan perbandingan saiz."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/banding.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Satu komponen, 3 cara: CSS, Tailwind &amp; Bootstrap"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Satu komponen, 3 cara: CSS, Tailwind &amp; Bootstrap"><meta name="twitter:description" content="Komponen web yang sama dibina 3 cara: CSS biasa, Tailwind CSS dan Bootstrap 5. Demo hidup, kod siap salin dan perbandingan saiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/banding.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Satu komponen, 3 cara: CSS, Tailwind & Bootstrap", "description": "Komponen web yang sama dibina 3 cara: CSS biasa, Tailwind CSS dan Bootstrap 5. Demo hidup, kod siap salin dan perbandingan saiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/banding.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/banding.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Satu komponen, 3 cara: CSS, Tailwind & Bootstrap", "item": "https://cw-fyp.github.io/katalog-efek-html/banding.html"}]}</script><!--/seo-->
 </head>
 <body>
@@ -53,8 +55,8 @@
 <header class="pg-head"><h1>Satu komponen, 3 cara</h1><p>Komponen yang sama dibina dengan <b>CSS biasa</b>, <b>Tailwind CSS</b> dan <b>Bootstrap 5</b>. Tekan tab untuk tukar cara, atau "Sebelah-menyebelah" untuk lihat ketiga-tiga serentak. Setiap demo hidup boleh diklik, dan kodnya siap disalin.</p></header>
 
 <div class="sum3">
-  <div><b><i style="background:#e8590c">C</i>CSS biasa</b><p>Tulis kelas sendiri dalam fail .css. Tiada fail luaran, paling ringan, kawalan penuh.</p><ul><li>Sesuai: laman kecil, templat cPanel, belajar asas</li><li>Kurang: perlu reka nama kelas &amp; susun fail sendiri</li></ul></div>
-  <div><b><i style="background:#0ea5e9">T</i>Tailwind CSS</b><p>Kelas utiliti kecil terus dalam HTML. Fail CSS akhir hanya ada kelas yang digunakan (dibina dengan CLI).</p><ul><li>Sesuai: projek besar, React/Vue, reka bentuk unik</li><li>Kurang: HTML panjang, perlu langkah build</li></ul></div>
+  <div><b><i style="background:#b8420a">C</i>CSS biasa</b><p>Tulis kelas sendiri dalam fail .css. Tiada fail luaran, paling ringan, kawalan penuh.</p><ul><li>Sesuai: laman kecil, templat cPanel, belajar asas</li><li>Kurang: perlu reka nama kelas &amp; susun fail sendiri</li></ul></div>
+  <div><b><i style="background:#0369a1">T</i>Tailwind CSS</b><p>Kelas utiliti kecil terus dalam HTML. Fail CSS akhir hanya ada kelas yang digunakan (dibina dengan CLI).</p><ul><li>Sesuai: projek besar, React/Vue, reka bentuk unik</li><li>Kurang: HTML panjang, perlu langkah build</li></ul></div>
   <div><b><i style="background:#7952b3">B</i>Bootstrap 5</b><p>Komponen siap (navbar, modal, tab) dengan JS terbina. Muat dari CDN, terus guna.</p><ul><li>Sesuai: sistem admin, prototaip cepat, pasukan</li><li>Kurang: semua laman nampak serupa, fail lebih besar</li></ul></div>
 </div>
 <div class="note">ℹ️ Semua pratonton berfungsi tanpa internet: Bootstrap 5.3.3 asli disimpan dalam <code>vendor/bootstrap/</code> (lesen MIT), dan Tailwind dibina terlebih dahulu ke <code>css/tw-banding.css</code> seperti projek sebenar yang guna Tailwind CLI. Dalam projek awak sendiri, guna pautan CDN di bahagian bawah page ini.</div>
@@ -62,14 +64,14 @@
 <div class="bar" style="margin-top:16px"><div class="grp"><span class="lbl">Paparan</span><button class="chip on" id="vTab">Tab</button><button class="chip" id="vSide">Sebelah-menyebelah</button></div><input type="search" id="q" placeholder="Cari komponen: modal, tab, jadual…" aria-label="Cari"><span class="cnt" id="cnt"></span></div>
 <div id="list"></div>
 
-<section style="margin-top:30px"><h2 style="font-size:22px">📏 Perbandingan saiz kod</h2><p style="font-size:14px;color:#5c5750">Bilangan aksara HTML (+ CSS/JS sendiri) untuk setiap komponen. Fail luaran tidak dikira dalam baris komponen.</p>
+<section style="margin-top:30px"><h2 style="font-size:22px">📏 Perbandingan saiz kod</h2><p style="font-size:14px;color:var(--k5c5750-t)">Bilangan aksara HTML (+ CSS/JS sendiri) untuk setiap komponen. Fail luaran tidak dikira dalam baris komponen.</p>
 <div class="tsc"><table class="stat" id="stat"></table></div>
-<p style="font-size:13px;color:#6f6a64;margin-top:10px">Fail luaran (anggaran, dimampatkan gzip): Bootstrap 5.3 CSS ≈ 30 KB + JS bundle ≈ 23 KB. Tailwind: hanya kelas digunakan, contoh page ini ≈ <span id="twkb">?</span> KB sebelum gzip (preflight termasuk). CSS biasa: hanya apa yang ditulis.</p></section>
+<p style="font-size:13px;color:var(--k6f6a64-t);margin-top:10px">Fail luaran (anggaran, dimampatkan gzip): Bootstrap 5.3 CSS ≈ 30 KB + JS bundle ≈ 23 KB. Tailwind: hanya kelas digunakan, contoh page ini ≈ <span id="twkb">?</span> KB sebelum gzip (preflight termasuk). CSS biasa: hanya apa yang ditulis.</p></section>
 
 <section style="margin-top:30px"><h2 style="font-size:22px">🧭 Cara mula guna dalam projek</h2>
 <div class="sum3">
-<div><b><i style="background:#e8590c">C</i>CSS biasa</b><pre style="white-space:pre-wrap;font:12px ui-monospace,monospace;background:#1c1b1f;color:#e9e6f5;padding:10px;border-radius:10px">&lt;link rel="stylesheet" href="css/gaya.css"&gt;</pre></div>
-<div><b><i style="background:#0ea5e9">T</i>Tailwind</b><pre style="white-space:pre-wrap;font:12px ui-monospace,monospace;background:#1c1b1f;color:#e9e6f5;padding:10px;border-radius:10px">&lt;!-- prototaip cepat (CDN, bukan untuk produksi) --&gt;
+<div><b><i style="background:#b8420a">C</i>CSS biasa</b><pre style="white-space:pre-wrap;font:12px ui-monospace,monospace;background:#1c1b1f;color:#e9e6f5;padding:10px;border-radius:10px">&lt;link rel="stylesheet" href="css/gaya.css"&gt;</pre></div>
+<div><b><i style="background:#0369a1">T</i>Tailwind</b><pre style="white-space:pre-wrap;font:12px ui-monospace,monospace;background:#1c1b1f;color:#e9e6f5;padding:10px;border-radius:10px">&lt;!-- prototaip cepat (CDN, bukan untuk produksi) --&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
 
 # produksi: bina CSS sekali
@@ -88,7 +90,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const BS_CSS=new URL('vendor/bootstrap/bootstrap.min.css',location.href).href,BS_JS=new URL('vendor/bootstrap/bootstrap.bundle.min.js',location.href).href;
 const twHref=new URL('css/tw-banding.css',location.href).href;
 const FW={css:'CSS biasa',tw:'Tailwind',bs:'Bootstrap'};
-const base='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{background:transparent}body{margin:0;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111827}</style>';
+const base='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{background:transparent}body{margin:0;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--k111827-t)}</style>';
 const doc=(c,f)=>{const v=c[f];
   if(f==='css')return `<!doctype html><html><head>${base}<style>${v.style}</style></head><body>${v.html}${v.js?`<script>${v.js}<\/script>`:''}</body></html>`;
   if(f==='tw')return `<!doctype html><html><head>${base}<link rel="stylesheet" href="${twHref}"></head><body>${v.html}${v.js?`<script>${v.js}<\/script>`:''}</body></html>`;

@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit Cikgu, Laluan Kerjaya &amp; Efek Moden 2026 — Katalog Web</title>
 <meta name="description" content="Kit khas cikgu dan mentor: 5 laluan kerjaya (Web, Flutter, Game C#, SWE, AI), 4 rancangan mengajar, penjana rubrik 100 markah dan 20 efek moden.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
@@ -17,16 +18,16 @@
 <style>
 :root{--in-oklab: }
 @supports (background: linear-gradient(in oklab, white, black)){:root{--in-oklab: in oklab}}
-.t-tablist{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid #e7e2db;padding-bottom:2px;margin:10px 0;scrollbar-width:thin}
-.t-tablist button{flex:none;position:relative;border:0;background:none;padding:10px 14px;font:700 13.5px system-ui;color:#475569;cursor:pointer;white-space:nowrap}
-.t-tablist button[aria-selected="true"]{color:#0f766e}
-.t-tablist button[aria-selected="true"]::after{content:"";position:absolute;inset:auto 0 -2px;border-block-end:3px solid #0f766e}
-.t-panel-in{background:#fff;border:1px solid #cfe7e4;border-radius:16px;padding:16px;margin-top:10px}
+.t-tablist{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--ke7e2db-g);padding-bottom:2px;margin:10px 0;scrollbar-width:thin}
+.t-tablist button{flex:none;position:relative;border:0;background:none;padding:10px 14px;font:700 13.5px system-ui;color:var(--k475569-t);cursor:pointer;white-space:nowrap}
+.t-tablist button[aria-selected="true"]{color:var(--k0f766e-t)}
+.t-tablist button[aria-selected="true"]::after{content:"";position:absolute;inset:auto 0 -2px;border-block-end:3px solid var(--k0f766e-g)}
+.t-panel-in{background:var(--kfff-b);border:1px solid var(--kcfe7e4-g);border-radius:16px;padding:16px;margin-top:10px}
 .track-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
-.tr-step{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:11px;font-size:13.5px}
-.tr-step b{display:block;color:#0b5a54;margin-bottom:4px}
-.acc-wrap details{background:#fff;border:1px solid #cfe7e4;border-radius:14px;margin:8px 0;padding:0 14px}
-.acc-wrap summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 0;font-weight:700;cursor:pointer;color:#0b5a54}
+.tr-step{background:var(--kf8fafc-b);border:1px solid var(--ke2e8f0-g);border-radius:12px;padding:11px;font-size:13.5px}
+.tr-step b{display:block;color:var(--k0b5a54-t);margin-bottom:4px}
+.acc-wrap details{background:var(--kfff-b);border:1px solid var(--kcfe7e4-g);border-radius:14px;margin:8px 0;padding:0 14px}
+.acc-wrap summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 0;font-weight:700;cursor:pointer;color:var(--k0b5a54-t)}
 .acc-wrap summary::-webkit-details-marker{display:none}
 .acc-wrap summary::before{content:"▸";display:inline-block;transition:rotate .2s;rotate:0deg;font-size:14px;flex-shrink:0}
 .acc-wrap details[open]>summary::before{rotate:90deg}
@@ -36,16 +37,17 @@
 .acc-body{padding:0 0 14px;font-size:14px}
 .demo3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
 .fx-box{border-radius:16px;padding:16px;min-height:135px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.fx-liquid{background:linear-gradient(135deg var(--in-oklab),#0f766e,#2563eb,#f97316);color:#fff}
+.fx-liquid{background:linear-gradient(135deg var(--in-oklab),var(--k0f766e-b),var(--k2563eb-b),var(--kf97316-b));color:var(--k1c1b1f-s)}
 .fx-liquid-in{background:rgba(255,255,255,.18);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);border:1px solid rgba(255,255,255,.45);border-radius:12px;padding:10px;font-size:13px}
-.fx-bento{background:#fff;border:2px solid #cbd5e1;transition:transform .2s,border-color .2s,box-shadow .2s}
-.fx-bento:hover{transform:translateY(-4px);border-color:#0f766e;box-shadow:0 12px 26px rgba(15,118,110,.15)}
-.fx-mix{background:color-mix(in oklab,#0f766e 14%,white);border:2px solid color-mix(in oklab,#0f766e 45%,white);color:#0b3b36}
+.fx-bento{background:var(--kfff-b);border:2px solid var(--kcbd5e1-g);transition:transform .2s,border-color .2s,box-shadow .2s}
+.fx-bento:hover{transform:translateY(-4px);border-color:var(--k0f766e-g);box-shadow:0 12px 26px rgba(15,118,110,.15)}
+.fx-mix{background:color-mix(in oklab,var(--k0f766e-b) 14%,white);border:2px solid color-mix(in oklab,var(--k0f766e-g) 45%,white);color:var(--k0b3b36-t)}
 .gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
-.gl-c{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:13.5px}
-.gl-c h4{margin:0 0 4px;font-size:14.5px;color:#0b5a54;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.gl-c{background:var(--kfff-b);border:1px solid var(--ke2e8f0-g);border-radius:12px;padding:12px;font-size:13.5px}
+.gl-c h4{margin:0 0 4px;font-size:14.5px;color:var(--k0b5a54-t);display:flex;justify-content:space-between;gap:6px;align-items:center}
 @media print{.kbar,.bar,.no-print{display:none!important}}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/kit-cikgu.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/kit-cikgu.html"><meta property="og:title" content="Kit Cikgu, Laluan Kerjaya &amp; Efek Moden 2026"><meta property="og:description" content="Kit khas cikgu dan mentor: 5 laluan kerjaya (Web, Flutter, Game C#, SWE, AI), 4 rancangan mengajar, penjana rubrik 100 markah dan 20 efek moden."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/kit-cikgu.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kit Cikgu, Laluan Kerjaya &amp; Efek Moden 2026"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kit Cikgu, Laluan Kerjaya &amp; Efek Moden 2026"><meta name="twitter:description" content="Kit khas cikgu dan mentor: 5 laluan kerjaya (Web, Flutter, Game C#, SWE, AI), 4 rancangan mengajar, penjana rubrik 100 markah dan 20 efek moden."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/kit-cikgu.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Kit Cikgu, Laluan Kerjaya & Efek Moden 2026", "description": "Kit khas cikgu dan mentor: 5 laluan kerjaya (Web, Flutter, Game C#, SWE, AI), 4 rancangan mengajar, penjana rubrik 100 markah dan 20 efek moden.", "url": "https://cw-fyp.github.io/katalog-efek-html/kit-cikgu.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/kit-cikgu.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Kit Cikgu, Laluan Kerjaya & Efek Moden 2026", "item": "https://cw-fyp.github.io/katalog-efek-html/kit-cikgu.html"}]}</script><!--/seo-->
 </head>
 <body>
@@ -136,7 +138,7 @@
   <div class="dm">
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end" class="no-print">
       <label style="margin:0;display:grid;gap:4px"><b>Bidang:</b>
-        <select id="rField" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:14px system-ui">
+        <select id="rField" style="padding:8px 10px;border:1px solid var(--kcbd5e1-g);border-radius:10px;font:14px system-ui">
           <option value="web">Pembangunan Web (HTML/CSS/JS)</option>
           <option value="sys">Sistem Web &amp; Pangkalan Data (PHP/SQL)</option>
           <option value="dart">Aplikasi Mudah Alih (Dart &amp; Flutter)</option>
@@ -145,7 +147,7 @@
         </select>
       </label>
       <label style="margin:0;display:grid;gap:4px"><b>Tahap Pelajar:</b>
-        <select id="rLvl" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:14px system-ui">
+        <select id="rLvl" style="padding:8px 10px;border:1px solid var(--kcbd5e1-g);border-radius:10px;font:14px system-ui">
           <option value="pemula">Pemula (Sekolah / Asas)</option>
           <option value="sederhana">Pertengahan (Diploma / Bootcamp)</option>
           <option value="fyp">Lanjutan (Projek Tahun Akhir / FYP)</option>
@@ -168,8 +170,8 @@
       <div class="fx-liquid-in">Lapisan lutsinar <code>backdrop-filter</code> di atas gradien <code>in oklab</code> yang tidak kusam di tengah.</div>
     </div>
     <div class="fx-box fx-bento">
-      <strong style="color:#0b5a54">Demo 2: Kad Bento Interaktif</strong>
-      <p style="font-size:13px;color:#475569;margin:6px 0">Arahkan kursor (hover) ke kad ini: gerakan naik 4px + bayang lembut tanpa menyentuh susun atur sekeliling.</p>
+      <strong style="color:var(--k0b5a54-t)">Demo 2: Kad Bento Interaktif</strong>
+      <p style="font-size:13px;color:var(--k475569-t);margin:6px 0">Arahkan kursor (hover) ke kad ini: gerakan naik 4px + bayang lembut tanpa menyentuh susun atur sekeliling.</p>
       <span class="pill">GPU Compositor</span>
     </div>
     <div class="fx-box fx-mix">

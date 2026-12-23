@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pengujian Sistem, UAT &amp; Serahan FYP/Klien — Katalog Web</title>
 <meta name="description" content="Pembina senarai kes ujian (Test Case) interaktif dengan kiraan peratus lulus, templat borang UAT dan senarai semak serahan sistem untuk FYP serta klien SME.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
@@ -16,18 +17,19 @@
 <link rel="stylesheet" href="css/belajar-pages.css">
 <style>
 .uat-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}
-.uat-st{background:#f4faf9;border:1.5px solid #cfe7e4;border-radius:12px;padding:10px;text-align:center}
-.uat-st b{display:block;font-size:20px;color:#0b5a54}
-.uat-st small{font-size:12px;color:#475569}
-.uat-bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-bottom:12px}
-.uat-bar span{display:block;height:100%;background:#0f766e;transition:width .25s}
+.uat-st{background:var(--kf4faf9-b);border:1.5px solid var(--kcfe7e4-g);border-radius:12px;padding:10px;text-align:center}
+.uat-st b{display:block;font-size:20px;color:var(--k0b5a54-t)}
+.uat-st small{font-size:12px;color:var(--k475569-t)}
+.uat-bar{height:12px;background:var(--ke2e8f0-b);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.uat-bar span{display:block;height:100%;background:var(--k0f766e-b);transition:width .25s}
 .uat-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
-.uat-inp{padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:13.5px inherit}
-.uat-btn{border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 8px;font:700 12px inherit;cursor:pointer;margin:2px}
-.uat-btn.st-lulus{background:#dcfce7;border-color:#22c55e;color:#14532d}
-.uat-btn.st-gagal{background:#fee2e2;border-color:#ef4444;color:#991b1b}
-.uat-btn.st-belum{background:#f1f5f9;border-color:#94a3b8;color:#334155}
+.uat-inp{padding:7px 10px;border:1.5px solid var(--kcbd5e1-g);border-radius:8px;font:13.5px inherit}
+.uat-btn{border:1.5px solid var(--kcbd5e1-g);background:var(--kfff-b);border-radius:8px;padding:4px 8px;font:700 12px inherit;cursor:pointer;margin:2px}
+.uat-btn.st-lulus{background:var(--kdcfce7-b);border-color:var(--k22c55e-g);color:var(--k14532d-t)}
+.uat-btn.st-gagal{background:var(--kfee2e2-b);border-color:var(--kef4444-g);color:var(--k991b1b-t)}
+.uat-btn.st-belum{background:var(--kf1f5f9-b);border-color:var(--k94a3b8-g);color:var(--k334155-t)}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-ujian-uat.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-ujian-uat.html"><meta property="og:title" content="Pengujian Sistem, UAT &amp; Serahan FYP/Klien"><meta property="og:description" content="Pembina senarai kes ujian (Test Case) interaktif dengan kiraan peratus lulus, templat borang UAT dan senarai semak serahan sistem untuk FYP serta klien SME."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-ujian-uat.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pengujian Sistem, UAT &amp; Serahan FYP/Klien"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pengujian Sistem, UAT &amp; Serahan FYP/Klien"><meta name="twitter:description" content="Pembina senarai kes ujian (Test Case) interaktif dengan kiraan peratus lulus, templat borang UAT dan senarai semak serahan sistem untuk FYP serta klien SME."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-ujian-uat.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Pengujian Sistem, UAT & Serahan FYP/Klien", "description": "Pembina senarai kes ujian (Test Case) interaktif dengan kiraan peratus lulus, templat borang UAT dan senarai semak serahan sistem untuk FYP serta klien SME.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-ujian-uat.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-ujian-uat.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Pengujian Sistem, UAT & Serahan FYP/Klien", "item": "https://cw-fyp.github.io/katalog-efek-html/belajar-ujian-uat.html"}]}</script><!--/seo-->
 </head>
 <body>

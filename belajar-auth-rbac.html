@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autentikasi Moden &amp; Kawalan Peranan (RBAC) — Katalog Web</title>
 <meta name="description" content="Perbandingan Sesi PHP vs JWT vs OAuth, aliran lupa kata laluan bertoken tamat tempoh, penguji matriks kebenaran RBAC interaktif dan pencegahan IDOR.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
@@ -16,18 +17,19 @@
 <link rel="stylesheet" href="css/belajar-pages.css">
 <style>
 .rb-box{padding:12px 14px;border-radius:12px;margin:10px 0;font-size:14px}
-.rb-allow{background:#dcfce7;border:1.5px solid #22c55e;color:#14532d}
-.rb-deny{background:#fee2e2;border:1.5px solid #ef4444;color:#991b1b}
-.rb-warn{background:#ffedd5;border:1.5px solid #f97316;color:#9a3412}
+.rb-allow{background:var(--kdcfce7-b);border:1.5px solid var(--k22c55e-g);color:var(--k14532d-t)}
+.rb-deny{background:var(--kfee2e2-b);border:1.5px solid var(--kef4444-g);color:var(--k991b1b-t)}
+.rb-warn{background:var(--kffedd5-b);border:1.5px solid var(--kf97316-g);color:var(--k9a3412-t)}
 .rb-cell{cursor:pointer;text-align:center;font-weight:700;user-select:none}
-.rb-cell:hover{background:#e6f6f4!important}
-.rb-cell.act-now{outline:2.5px solid #f97316;outline-offset:-2px}
+.rb-cell:hover{background:var(--ke6f6f4-b)!important}
+.rb-cell.act-now{outline:2.5px solid var(--kf97316-g);outline-offset:-2px}
 .rst-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
-.rst-st{background:#fff;border:1.5px solid #e7e2db;border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;font-size:13px}
-.rst-st.on{border-color:#0f766e;background:#e6f6f4;font-weight:700}
+.rst-st{background:var(--kfff-b);border:1.5px solid var(--ke7e2db-g);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;font-size:13px}
+.rst-st.on{border-color:var(--k0f766e-g);background:var(--ke6f6f4-b);font-weight:700}
 .rst-st b{display:block;margin-top:3px}
 @media (max-width:760px){.rst-row{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-auth-rbac.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-auth-rbac.html"><meta property="og:title" content="Autentikasi Moden &amp; Kawalan Peranan (RBAC)"><meta property="og:description" content="Perbandingan Sesi PHP vs JWT vs OAuth, aliran lupa kata laluan bertoken tamat tempoh, penguji matriks kebenaran RBAC interaktif dan pencegahan IDOR."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-auth-rbac.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Autentikasi Moden &amp; Kawalan Peranan (RBAC)"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Autentikasi Moden &amp; Kawalan Peranan (RBAC)"><meta name="twitter:description" content="Perbandingan Sesi PHP vs JWT vs OAuth, aliran lupa kata laluan bertoken tamat tempoh, penguji matriks kebenaran RBAC interaktif dan pencegahan IDOR."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-auth-rbac.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Autentikasi Moden & Kawalan Peranan (RBAC)", "description": "Perbandingan Sesi PHP vs JWT vs OAuth, aliran lupa kata laluan bertoken tamat tempoh, penguji matriks kebenaran RBAC interaktif dan pencegahan IDOR.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-auth-rbac.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-auth-rbac.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Autentikasi Moden & Kawalan Peranan (RBAC)", "item": "https://cw-fyp.github.io/katalog-efek-html/belajar-auth-rbac.html"}]}</script><!--/seo-->
 </head>
 <body>

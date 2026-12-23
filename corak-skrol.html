@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Corak skrol: 9 cara dalam satu halaman — Katalog Web</title>
 <meta name="description" content="Sembilan corak skrol berjalan sebelah-menyebelah: sticky, snap, triggered, infinite, driven, zoom, parallax, horizontal dan scrollytelling, dengan kod siap salin.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
@@ -16,17 +17,18 @@
 <link rel="stylesheet" href="css/belajar-pages.css">
 <style>
 .cs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.cs-k{background:var(--card);border:2px solid #cfe7e4;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cs-k{background:var(--card);border:2px solid var(--kcfe7e4-g);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .cs-k header{padding:12px 14px 10px;text-align:center}.cs-k h3{margin:0;font-size:17px}.cs-k header p{margin:2px 0 0;font-size:13px;color:var(--mut)}
-.cs-v{position:relative;overflow:hidden;border-block:1px solid var(--line);background:#f6f4f1}
+.cs-v{position:relative;overflow:hidden;border-block:1px solid var(--line);background:var(--kf6f4f1-b)}
 .cs-v iframe{position:absolute;top:0;left:0;width:390px;height:560px;border:0;transform-origin:0 0;pointer-events:none}
 .cs-k.cuba{border-color:var(--acc2)}.cs-k.cuba iframe{pointer-events:auto}
 .cs-b{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 4px}
 .cs-b>*,#cs-main{font:600 13px/1.2 system-ui,sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
-.cs-b [aria-pressed=true]{background:var(--acc2);border-color:var(--acc2);color:#fff}#cs-main{background:var(--acc);color:#fff;border-color:var(--acc)}
-.cs-t{padding:6px 14px 14px;font-size:14px}.cs-t p{margin-top:6px}.cs-e{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#e6f6f4;color:#0f766e}
+.cs-b [aria-pressed=true]{background:var(--jB);border-color:var(--jB);color:var(--jTb)}#cs-main{background:var(--jA);color:var(--kfff-t);border-color:var(--acc)}
+.cs-t{padding:6px 14px 14px;font-size:14px}.cs-t p{margin-top:6px}.cs-e{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ke6f6f4-b);color:var(--k0f766e-t)}
 @media(max-width:900px){.cs-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cs-g{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/corak-skrol.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/corak-skrol.html"><meta property="og:title" content="Corak skrol: 9 cara dalam satu halaman"><meta property="og:description" content="Sembilan corak skrol berjalan sebelah-menyebelah: sticky, snap, triggered, infinite, driven, zoom, parallax, horizontal dan scrollytelling, dengan kod siap salin."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/corak-skrol.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Corak skrol: 9 cara dalam satu halaman"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Corak skrol: 9 cara dalam satu halaman"><meta name="twitter:description" content="Sembilan corak skrol berjalan sebelah-menyebelah: sticky, snap, triggered, infinite, driven, zoom, parallax, horizontal dan scrollytelling, dengan kod siap salin."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/corak-skrol.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Corak skrol: 9 cara dalam satu halaman", "description": "Sembilan corak skrol berjalan sebelah-menyebelah: sticky, snap, triggered, infinite, driven, zoom, parallax, horizontal dan scrollytelling, dengan kod siap salin.", "url": "https://cw-fyp.github.io/katalog-efek-html/corak-skrol.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/corak-skrol.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Corak skrol: 9 cara dalam satu halaman", "item": "https://cw-fyp.github.io/katalog-efek-html/corak-skrol.html"}]}</script><!--/seo-->
 </head>
 <body>

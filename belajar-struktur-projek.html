@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Struktur folder website &amp; seni bina sistem — Katalog Web</title>
 <meta name="description" content="Peta struktur folder website dan seni bina sistem: laman statik HTML, PHP modular cPanel, REST API, fungsi setiap fail, risiko keselamatan dan kuiz.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
@@ -16,16 +17,17 @@
 <link rel="stylesheet" href="css/belajar-pages.css">
 <style>
 .sp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.sp-tab{padding:8px 14px;border-radius:999px;border:1px solid #d7e5e2;background:#fff;cursor:pointer;font-weight:700;font-size:13.5px}
-.sp-tab.on{background:#0f766e;border-color:#0f766e;color:#fff}
+.sp-tab{padding:8px 14px;border-radius:999px;border:1px solid var(--kd7e5e2-g);background:var(--kfff-b);cursor:pointer;font-weight:700;font-size:13.5px}
+.sp-tab.on{background:var(--k0f766e-b);border-color:var(--k0f766e-g);color:var(--kfff-t)}
 .sp-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px}.sp-tree,.sp-det{min-width:0}.sp-det pre,.sp-det code{overflow-x:auto;max-width:100%}.sp-btn{overflow-wrap:anywhere}
-.sp-tree,.sp-det{background:#fff;border:1px solid #e7e2db;border-radius:14px;padding:14px}
+.sp-tree,.sp-det{background:var(--kfff-b);border:1px solid var(--ke7e2db-g);border-radius:14px;padding:14px}
 .sp-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 9px;border-radius:8px;border:0;background:transparent;cursor:pointer;font-family:ui-monospace,monospace;font-size:13px}
-.sp-btn:hover,.sp-btn.on{background:#e6f6f4;color:#0f766e;font-weight:700}
+.sp-btn:hover,.sp-btn.on{background:var(--ke6f6f4-b);color:var(--k0f766e-t);font-weight:700}
 .sp-ind{padding-left:20px}
-.sp-risk{background:#fef2f2;border-left:4px solid #dc2626;padding:10px 12px;border-radius:0 8px 8px 0;font-size:13.5px;color:#7f1d1d;margin:10px 0}
+.sp-risk{background:var(--kfef2f2-b);border-left:4px solid var(--kdc2626-g);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--k7f1d1d-t);margin:10px 0}
 @media (max-width:760px){.sp-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-struktur-projek.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-struktur-projek.html"><meta property="og:title" content="Struktur folder website &amp; seni bina sistem"><meta property="og:description" content="Peta struktur folder website dan seni bina sistem: laman statik HTML, PHP modular cPanel, REST API, fungsi setiap fail, risiko keselamatan dan kuiz."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-struktur-projek.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Struktur folder website &amp; seni bina sistem"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Struktur folder website &amp; seni bina sistem"><meta name="twitter:description" content="Peta struktur folder website dan seni bina sistem: laman statik HTML, PHP modular cPanel, REST API, fungsi setiap fail, risiko keselamatan dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-struktur-projek.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Struktur folder website & seni bina sistem", "description": "Peta struktur folder website dan seni bina sistem: laman statik HTML, PHP modular cPanel, REST API, fungsi setiap fail, risiko keselamatan dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-struktur-projek.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-struktur-projek.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Struktur folder website & seni bina sistem", "item": "https://cw-fyp.github.io/katalog-efek-html/belajar-struktur-projek.html"}]}</script><!--/seo-->
 </head>
 <body>

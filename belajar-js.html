@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Belajar JavaScript dari asas (Bahasa Melayu) — Katalog Web</title>
 <meta name="description" content="Belajar JavaScript dari asas dalam Bahasa Melayu: pemboleh ubah, syarat, fungsi, DOM, peristiwa dan gelung dengan demo hidup.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
 <link rel="stylesheet" href="css/belajar-core.css">
 <link rel="stylesheet" href="css/belajar-pages.css">
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-js.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-js.html"><meta property="og:title" content="Belajar JavaScript dari asas (Bahasa Melayu)"><meta property="og:description" content="Belajar JavaScript dari asas dalam Bahasa Melayu: pemboleh ubah, syarat, fungsi, DOM, peristiwa dan gelung dengan demo hidup."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-js.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Belajar JavaScript dari asas (Bahasa Melayu)"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Belajar JavaScript dari asas (Bahasa Melayu)"><meta name="twitter:description" content="Belajar JavaScript dari asas dalam Bahasa Melayu: pemboleh ubah, syarat, fungsi, DOM, peristiwa dan gelung dengan demo hidup."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-js.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Belajar JavaScript dari asas (Bahasa Melayu)", "description": "Belajar JavaScript dari asas dalam Bahasa Melayu: pemboleh ubah, syarat, fungsi, DOM, peristiwa dan gelung dengan demo hidup.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-js.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-js.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Belajar JavaScript dari asas (Bahasa Melayu)", "item": "https://cw-fyp.github.io/katalog-efek-html/belajar-js.html"}]}</script><!--/seo-->
 </head>
 <body>
@@ -39,7 +41,7 @@ butang.addEventListener("click", () =&gt; {
   <span class="k">else if</span> (umur &lt; 13) <span class="k">return</span> "RM5";
   <span class="k">else</span> <span class="k">return</span> "RM10";
 }</pre><div class="out" id="uo2"></div></div></section>
-<section class="sec" id="s-4"><h2><span class="n">4</span>DOM dan peristiwa</h2><p class="lead">DOM ialah "peta" laman yang JS boleh ubah. Peristiwa (event) ialah sesuatu yang berlaku, seperti klik.</p><div class="dm"><h4>📝 Senarai tugasan mini</h4><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ti" placeholder="Tulis tugasan" style="flex:1;min-width:150px;padding:9px;border:2px solid #cfe7e4;border-radius:10px"><button class="demob" id="ta">Tambah</button></div><ul id="tl" style="padding-left:20px"></ul>
+<section class="sec" id="s-4"><h2><span class="n">4</span>DOM dan peristiwa</h2><p class="lead">DOM ialah "peta" laman yang JS boleh ubah. Peristiwa (event) ialah sesuatu yang berlaku, seperti klik.</p><div class="dm"><h4>📝 Senarai tugasan mini</h4><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="ti" placeholder="Tulis tugasan" style="flex:1;min-width:150px;padding:9px;border:2px solid var(--kcfe7e4-g);border-radius:10px"><button class="demob" id="ta">Tambah</button></div><ul id="tl" style="padding-left:20px"></ul>
 <pre class="cd"><span class="k">const</span> li = document.createElement("li");   <span class="c">// cipta elemen</span>
 li.textContent = input.value;                 <span class="c">// letak teks</span>
 senarai.appendChild(li);                      <span class="c">// masukkan ke halaman</span></pre></div></section>

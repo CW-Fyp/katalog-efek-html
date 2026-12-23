@@ -5,73 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panduan UI/UX, WCAG, Motion &amp; Tipografi — Katalog Web</title>
 <meta name="description" content="Panduan bina website cantik dan mudah guna: hukum UX, WCAG 2.2, tipografi, warna, ruang, borang, mudah alih, prestasi dan senarai semak.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <style>
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
-.toc a{font:600 13px system-ui;background:#fff;border:1px solid #e7e2db;border-radius:999px;padding:6px 12px;text-decoration:none;color:#1c1b1f}
-.toc a:hover{border-color:#0f766e;color:#0f766e}
+.toc a{font:600 13px system-ui;background:var(--kfff-b);border:1px solid var(--ke7e2db-g);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--k1c1b1f-t)}
+.toc a:hover{border-color:var(--k0f766e-g);color:var(--k0f766e-t)}
 .gs{margin-top:38px;scroll-margin-top:80px}
 .gs>h2{font-size:24px;display:flex;gap:10px;align-items:center;margin-bottom:6px}
-.gs>h2 i{font-style:normal;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#efeaff}
-.gs>p.lead{color:#5c5750;max-width:820px;margin-bottom:14px}
+.gs>h2 i{font-style:normal;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--kefeaff-b)}
+.gs>p.lead{color:var(--k5c5750-t);max-width:820px;margin-bottom:14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.cd{background:#fff;border:1px solid #e7e2db;border-radius:16px;padding:16px}
+.cd{background:var(--kfff-b);border:1px solid var(--ke7e2db-g);border-radius:16px;padding:16px}
 .cd h3{font-size:16px;margin-bottom:4px}
-.cd p{font-size:13.8px;color:#45413c;margin:0}
+.cd p{font-size:13.8px;color:var(--k45413c-t);margin:0}
 .cd{min-width:0}.cd code{white-space:normal;word-break:break-word}
-.cd .ex{display:block;margin-top:8px;font-size:12.8px;color:#0f766e;background:#f6f3ff;border-radius:10px;padding:7px 10px}
-.cd .bad{color:#b42318;background:#fff1f0}
+.cd .ex{display:block;margin-top:8px;font-size:12.8px;color:var(--k0f766e-t);background:var(--kf6f3ff-b);border-radius:10px;padding:7px 10px}
+.cd .bad{color:var(--kb42318-t);background:var(--kfff1f0-b)}
 .do{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .do>div{border-radius:16px;padding:14px 16px;font-size:14px}
-.do .y{background:#ecfdf3;border:1px solid #abefc6}.do .n{background:#fef3f2;border:1px solid #fecdca}
+.do .y{background:var(--kecfdf3-b);border:1px solid var(--kabefc6-g)}.do .n{background:var(--kfef3f2-b);border:1px solid var(--kfecdca-g)}
 .do b{display:block;margin-bottom:6px}.do ul{margin:0;padding-left:18px}.do li{margin:3px 0}
-table.tb{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px;margin-top:10px}
-.tb th,.tb td{padding:10px 12px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
-.tb th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6f6a64;background:#faf8f5}
-.tb code,.cd code,p code,li code{font:12.5px ui-monospace,Menlo,monospace;background:#f3f0ea;border-radius:6px;padding:1px 5px}
+table.tb{width:100%;border-collapse:collapse;background:var(--kfff-b);border-radius:14px;overflow:hidden;font-size:14px;margin-top:10px}
+.tb th,.tb td{padding:10px 12px;border-bottom:1px solid var(--keee-g);text-align:left;vertical-align:top}
+.tb th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--k6f6a64-t);background:var(--kfaf8f5-b)}
+.tb code,.cd code,p code,li code{font:12.5px ui-monospace,Menlo,monospace;background:var(--kf3f0ea-b);border-radius:6px;padding:1px 5px}
 .tsc{overflow-x:auto}
-.tool{background:#fff;border:1px solid #e7e2db;border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.tool{background:var(--kfff-b);border:1px solid var(--ke7e2db-g);border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
 .tool label{display:grid;gap:4px;font:600 13px system-ui;margin-bottom:10px}
-.tool input[type=color]{width:64px;height:38px;border:1px solid #e7e2db;border-radius:10px;padding:2px;background:#fff}
-.tool input[type=text],.tool input[type=number],.tool select{padding:9px 10px;border:1px solid #e7e2db;border-radius:10px;font:14px system-ui;width:100%}
-.cr-pv{border-radius:14px;padding:18px;display:grid;gap:6px;border:1px solid #e7e2db}
+.tool input[type=color]{width:64px;height:38px;border:1px solid var(--ke7e2db-g);border-radius:10px;padding:2px;background:var(--kfff-b)}
+.tool input[type=text],.tool input[type=number],.tool select{padding:9px 10px;border:1px solid var(--ke7e2db-g);border-radius:10px;font:14px system-ui;width:100%}
+.cr-pv{border-radius:14px;padding:18px;display:grid;gap:6px;border:1px solid var(--ke7e2db-g)}
 .cr-pv .big{font-size:26px;font-weight:800}
 .ratio{font:800 40px system-ui;letter-spacing:-.02em}
 .pass{display:flex;flex-wrap:wrap;gap:6px}
 .pass span{font:700 12px system-ui;padding:4px 10px;border-radius:99px}
-.pass .ok{background:#dcfce7;color:#166534}.pass .no{background:#fee2e2;color:#991b1b}
+.pass .ok{background:var(--kdcfce7-b);color:var(--k166534-t)}.pass .no{background:var(--kfee2e2-b);color:var(--k991b1b-t)}
 .tool>div{min-width:0}.ts-out{overflow:hidden}
-.ts-out div{display:flex;gap:12px;align-items:baseline;border-bottom:1px dashed #eee;padding:4px 0;overflow:hidden;white-space:nowrap}
-.ts-out small{width:110px;flex:none;color:#6f6a64;font:12px ui-monospace,monospace}
-pre.code{background:#1c1b1f;color:#e9e6f5;border-radius:12px;padding:12px 14px;font:12.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin-top:8px}
-.ck{background:#fff;border:1px solid #e7e2db;border-radius:16px;padding:6px 16px 12px;margin-top:10px}
+.ts-out div{display:flex;gap:12px;align-items:baseline;border-bottom:1px dashed var(--keee-g);padding:4px 0;overflow:hidden;white-space:nowrap}
+.ts-out small{width:110px;flex:none;color:var(--k6f6a64-t);font:12px ui-monospace,monospace}
+pre.code{background:var(--k1c1b1f-b);color:var(--ke9e6f5-t);border-radius:12px;padding:12px 14px;font:12.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin-top:8px}
+.ck{background:var(--kfff-b);border:1px solid var(--ke7e2db-g);border-radius:16px;padding:6px 16px 12px;margin-top:10px}
 .ck h3{font-size:15px;margin:12px 0 6px;display:flex;justify-content:space-between}
-.ck label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px;border-bottom:1px solid #f3f0ea;cursor:pointer}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px;border-bottom:1px solid var(--kf3f0ea-g);cursor:pointer}
 .ck label:last-child{border-bottom:0}
-.ck input{margin-top:3px;width:17px;height:17px;accent-color:#16a34a;flex:none}
-.ck label:has(input:checked) span{color:#8a847b;text-decoration:line-through}
-.ck em{font-style:normal;font:700 11px system-ui;padding:1px 7px;border-radius:99px;background:#efeaff;color:#5b3fd6;margin-left:6px;white-space:nowrap}
-.pbar{height:10px;border-radius:99px;background:#efeae2;overflow:hidden;margin:8px 0}
-.pbar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);width:0;transition:width .4s}
+.ck input{margin-top:3px;width:17px;height:17px;accent-color:var(--k16a34a-g);flex:none}
+.ck label:has(input:checked) span{color:var(--k8a847b-t);text-decoration:line-through}
+.ck em{font-style:normal;font:700 11px system-ui;padding:1px 7px;border-radius:99px;background:var(--kefeaff-b);color:var(--k5b3fd6-t);margin-left:6px;white-space:nowrap}
+.pbar{height:10px;border-radius:99px;background:var(--kefeae2-b);overflow:hidden;margin:8px 0}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--k16a34a-b),var(--k22c55e-b));width:0;transition:width .4s}
 .fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.fonts div{background:#fff;border:1px solid #e7e2db;border-radius:14px;padding:12px 14px}
+.fonts div{background:var(--kfff-b);border:1px solid var(--ke7e2db-g);border-radius:14px;padding:12px 14px}
 .fonts b{font-size:22px;display:block;line-height:1.2}
-.fonts small{color:#6f6a64;font-size:12.5px}
+.fonts small{color:var(--k6f6a64-t);font-size:12.5px}
 .motion-demo{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
-.motion-demo div{background:#fff;border:1px solid #e7e2db;border-radius:14px;padding:12px;font-size:13px}
-.motion-demo .tr{height:34px;background:#f3f0ea;border-radius:9px;position:relative;margin:8px 0}
-.motion-demo .tr i{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:7px;background:#0f766e}
+.motion-demo div{background:var(--kfff-b);border:1px solid var(--ke7e2db-g);border-radius:14px;padding:12px;font-size:13px}
+.motion-demo .tr{height:34px;background:var(--kf3f0ea-b);border-radius:9px;position:relative;margin:8px 0}
+.motion-demo .tr i{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:7px;background:var(--k0f766e-b)}
 .motion-demo div:hover .tr i,.motion-demo div.go .tr i{transform:translateX(calc(100% * 5))}
-.note{font-size:13.5px;background:#fff8e6;border:1px solid #f5dfa8;border-radius:12px;padding:10px 14px;color:#6b4e0e;margin-top:12px}
-.src{columns:2;font-size:14px}.src a{color:#0f766e}
+.note{font-size:13.5px;background:var(--kfff8e6-b);border:1px solid var(--kf5dfa8-g);border-radius:12px;padding:10px 14px;color:var(--k6b4e0e-t);margin-top:12px}
+.src{columns:2;font-size:14px}.src a{color:var(--k0f766e-t)}
 @media (max-width:760px){.do,.tool{grid-template-columns:1fr}.src{columns:1}}
 @media (prefers-reduced-motion:reduce){.motion-demo .tr i{transition:none!important}}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/panduan.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/panduan.html"><meta property="og:title" content="Panduan UI/UX, WCAG, Motion &amp; Tipografi"><meta property="og:description" content="Panduan bina website cantik dan mudah guna: hukum UX, WCAG 2.2, tipografi, warna, ruang, borang, mudah alih, prestasi dan senarai semak."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/panduan.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Panduan UI/UX, WCAG, Motion &amp; Tipografi"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Panduan UI/UX, WCAG, Motion &amp; Tipografi"><meta name="twitter:description" content="Panduan bina website cantik dan mudah guna: hukum UX, WCAG 2.2, tipografi, warna, ruang, borang, mudah alih, prestasi dan senarai semak."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/panduan.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Panduan UI/UX, WCAG, Motion & Tipografi", "description": "Panduan bina website cantik dan mudah guna: hukum UX, WCAG 2.2, tipografi, warna, ruang, borang, mudah alih, prestasi dan senarai semak.", "url": "https://cw-fyp.github.io/katalog-efek-html/panduan.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/panduan.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Panduan UI/UX, WCAG, Motion & Tipografi", "item": "https://cw-fyp.github.io/katalog-efek-html/panduan.html"}]}</script><!--/seo-->
 </head>
 <body>
@@ -188,7 +190,7 @@ pre.code{background:#1c1b1f;color:#e9e6f5;border-radius:12px;padding:12px 14px;f
 <h3 style="margin:18px 0 6px">🧪 Penyemak kontras (WCAG)</h3>
 <div class="tool"><div><label>Warna teks<span style="display:flex;gap:8px"><input type="color" id="crFg" value="#6b7280"><input type="text" id="crFgT" value="#6b7280" aria-label="Kod warna teks"></span></label><label>Warna latar<span style="display:flex;gap:8px"><input type="color" id="crBg" value="#ffffff"><input type="text" id="crBgT" value="#ffffff" aria-label="Kod warna latar"></span></label>
 <div class="ratio" id="crR">0:1</div><div class="pass" id="crP"></div>
-<p style="font-size:13px;color:#6f6a64;margin-top:10px">AA: teks biasa ≥ 4.5:1, teks besar (≥ 24px, atau ≥ 18.66px tebal) ≥ 3:1, ikon &amp; sempadan komponen ≥ 3:1. AAA: teks biasa ≥ 7:1.</p></div>
+<p style="font-size:13px;color:var(--k6f6a64-t);margin-top:10px">AA: teks biasa ≥ 4.5:1, teks besar (≥ 24px, atau ≥ 18.66px tebal) ≥ 3:1, ikon &amp; sempadan komponen ≥ 3:1. AAA: teks biasa ≥ 7:1.</p></div>
 <div class="cr-pv" id="crPv"><span class="big">Tajuk contoh 24px</span><span>Teks biasa 16px: Daftar sekarang untuk diskaun 20%.</span><small>Teks kecil 13px: Terma &amp; syarat dikenakan.</small><span><button style="font:600 14px system-ui;border:2px solid currentColor;background:none;color:inherit;border-radius:10px;padding:8px 14px">Butang bergaris</button></span></div></div>
 </section>
 

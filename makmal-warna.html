@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Makmal Warna HTML (148 Warna), Kontras WCAG &amp; Palet — Katalog Web</title>
 <meta name="description" content="148 warna rasmi HTML/CSS (HEX, OKLCH), penyemak kontras WCAG 2.2 AA/AAA, penjana palet harmoni, skala 50-950 OKLAB dan simulator buta warna.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
@@ -20,16 +21,16 @@
 .wc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 @media(max-width:740px){.wc-grid{grid-template-columns:minmax(0,1fr)}}
 .wc-pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
-.wc-pick input[type=color]{width:46px;height:38px;border:1px solid #cbd5e1;border-radius:8px;padding:2px;background:#fff;cursor:pointer}
-.wc-pick input[type=text]{width:105px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font:600 13.5px ui-monospace,monospace}
-.wc-prev{border-radius:14px;padding:18px;border:2px solid #cbd5e1;forced-color-adjust:none}
+.wc-pick input[type=color]{width:46px;height:38px;border:1px solid var(--kcbd5e1-g);border-radius:8px;padding:2px;background:var(--kfff-b);cursor:pointer}
+.wc-pick input[type=text]{width:105px;padding:7px 9px;border:1px solid var(--kcbd5e1-g);border-radius:8px;font:600 13.5px ui-monospace,monospace}
+.wc-prev{border-radius:14px;padding:18px;border:2px solid var(--kcbd5e1-g);forced-color-adjust:none}
 .wc-prev h3{margin:0 0 6px;font-size:22px}
 .wc-prev p{margin:0 0 12px;font-size:15px}
 .wc-prev-btn{display:inline-block;padding:8px 14px;border-radius:10px;font-weight:700;font-size:13.5px;border:2px solid currentColor}
 .wc-badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-top:10px}
-.wc-b{border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;border:1px solid #cbd5e1;background:#fff}
-.wc-b.ok{background:#ecfdf5;border-color:#10b981;color:#065f46}
-.wc-b.no{background:#fef2f2;border-color:#ef4444;color:#991b1b}
+.wc-b{border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;border:1px solid var(--kcbd5e1-g);background:var(--kfff-b)}
+.wc-b.ok{background:var(--kecfdf5-b);border-color:var(--k10b981-g);color:var(--k065f46-t)}
+.wc-b.no{background:var(--kfef2f2-b);border-color:var(--kef4444-g);color:var(--k991b1b-t)}
 .sw-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:8px;margin:10px 0}
 .sw{border-radius:12px;padding:10px 8px;text-align:center;font:700 11.5px ui-monospace,monospace;cursor:pointer;border:1px solid rgba(15,23,42,.15);forced-color-adjust:none;transition:transform .12s}
 .sw:hover{transform:translateY(-2px)}
@@ -37,19 +38,20 @@
 .grad-cmp{display:grid;gap:8px;margin:10px 0}
 .grad-bar{height:38px;border-radius:10px;border:1px solid rgba(15,23,42,.15);forced-color-adjust:none}
 .cb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:10px}
-.cb-card{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px}
-.cb-card b{display:block;font-size:13px;margin-bottom:6px;color:#0f172a}
+.cb-card{background:var(--kfff-b);border:1px solid var(--kcbd5e1-g);border-radius:12px;padding:10px}
+.cb-card b{display:block;font-size:13px;margin-bottom:6px;color:var(--k0f172a-t)}
 .cb-strip{display:flex;height:36px;border-radius:8px;overflow:hidden;border:1px solid rgba(15,23,42,.12);forced-color-adjust:none}
 .cb-strip span{flex:1}
 .html-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px}
-.hc{border-radius:12px;border:1px solid #e2e8f0;background:#fff;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;transition:transform .12s,border-color .12s}
-.hc:hover{transform:translateY(-2px);border-color:#0f766e}
+.hc{border-radius:12px;border:1px solid var(--ke2e8f0-g);background:var(--kfff-b);overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;transition:transform .12s,border-color .12s}
+.hc:hover{transform:translateY(-2px);border-color:var(--k0f766e-g)}
 .hc-top{height:52px;padding:6px 8px;display:flex;justify-content:space-between;align-items:flex-end;font:700 11px ui-monospace,monospace;forced-color-adjust:none}
-.hc-bot{padding:7px 9px;font-size:12px;color:#1e293b}
+.hc-bot{padding:7px 9px;font-size:12px;color:var(--k1e293b-t)}
 .hc-bot b{display:block;font-size:12.5px;word-break:break-word}
-.hc-bot small{color:#64748b;font:600 11px ui-monospace,monospace}
-.wc-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:700;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hc-bot small{color:var(--k64748b-t);font:600 11px ui-monospace,monospace}
+.wc-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--k0f172a-b);color:var(--kfff-t);padding:8px 16px;border-radius:99px;font-size:13px;font-weight:700;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/makmal-warna.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/makmal-warna.html"><meta property="og:title" content="Makmal Warna HTML (148 Warna), Kontras WCAG &amp; Palet"><meta property="og:description" content="148 warna rasmi HTML/CSS (HEX, OKLCH), penyemak kontras WCAG 2.2 AA/AAA, penjana palet harmoni, skala 50-950 OKLAB dan simulator buta warna."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/makmal-warna.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Makmal Warna HTML (148 Warna), Kontras WCAG &amp; Palet"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Makmal Warna HTML (148 Warna), Kontras WCAG &amp; Palet"><meta name="twitter:description" content="148 warna rasmi HTML/CSS (HEX, OKLCH), penyemak kontras WCAG 2.2 AA/AAA, penjana palet harmoni, skala 50-950 OKLAB dan simulator buta warna."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/makmal-warna.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Makmal Warna HTML (148 Warna), Kontras WCAG & Palet", "description": "148 warna rasmi HTML/CSS (HEX, OKLCH), penyemak kontras WCAG 2.2 AA/AAA, penjana palet harmoni, skala 50-950 OKLAB dan simulator buta warna.", "url": "https://cw-fyp.github.io/katalog-efek-html/makmal-warna.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/makmal-warna.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Makmal Warna HTML (148 Warna), Kontras WCAG & Palet", "item": "https://cw-fyp.github.io/katalog-efek-html/makmal-warna.html"}]}</script><!--/seo-->
 </head>
 <body>

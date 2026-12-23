@@ -123,7 +123,7 @@
     });
     $('#harmRow').innerHTML=harm.map(function(h,i){
       var cr=hexToRgb(h), ink=bestInk(cr);
-      return '<button type="button" class="sw" data-hex="'+h+'" style="background:'+h+';color:'+ink+'">'+h.toUpperCase()+'<small>'+(i===0?'Utama':'Harmoni '+(i+1))+'</small></button>';
+      return '<button type="button" class="sw" data-hex="'+h+'" style="background:'+h+';color:'+(+cw>+cb?'#fff':'#000')+'">'+h.toUpperCase()+'<small>'+(i===0?'Utama':'Harmoni '+(i+1))+'</small></button>';
     }).join('');
 
     /* Skala 50..950 */
@@ -136,7 +136,7 @@
     $('#scaleRow').innerHTML=steps.map(function(st){
       var m=mixRgb(rgb,st[2],st[1]), mh=rgbToHex(m[0],m[1],m[2]), ink=bestInk(m);
       scaleHex.push([st[0],mh]);
-      return '<button type="button" class="sw" data-hex="'+mh+'" style="background:'+mh+';color:'+ink+'">'+st[0]+'<small>'+mh+'</small></button>';
+      return '<button type="button" class="sw" data-hex="'+mh+'" style="background:'+mh+';color:'+(+cw>+cb?'#fff':'#000')+'">'+st[0]+'<small>'+mh+'</small></button>';
     }).join('');
 
     /* Bandingan gradien sRGB vs OKLAB */
@@ -227,7 +227,7 @@
       var rgb=hexToRgb(c[1]), ink=bestInk(rgb);
       var cw=contrast(rgb,[255,255,255]).toFixed(1), cb=contrast(rgb,[0,0,0]).toFixed(1);
       return '<button type="button" class="hc" data-hex="'+c[1]+'" data-name="'+c[0]+'">'+
-        '<div class="hc-top" style="background:'+c[1]+';color:'+ink+'"><span>'+c[1]+'</span><span>W:'+cw+' B:'+cb+'</span></div>'+
+        '<div class="hc-top" style="background:'+c[1]+';color:'+(+cw>+cb?'#fff':'#000')+'"><span>'+c[1]+'</span><span>W:'+cw+' B:'+cb+'</span></div>'+
         '<div class="hc-bot"><b>'+c[0]+'</b><small>'+rgbToOklch(rgb)+'</small></div>'+
       '</button>';
     }).join('');

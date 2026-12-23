@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reka Bentuk Pangkalan Data &amp; ERD — Katalog Web</title>
 <meta name="description" content="Reka bentuk pangkalan data dan ERD praktikal: pola 1-ke-Banyak, Banyak-ke-Banyak, Invois, Soft Delete, Audit Log dan kuiz.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
@@ -16,17 +17,18 @@
 <link rel="stylesheet" href="css/belajar-pages.css">
 <style>
 .erd-grid{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin:12px 0}
-.erd-tbl{flex:1 1 210px;background:#fff;border:2px solid #0f766e;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px #0f766e14}
-.erd-tbl h5{margin:0;padding:8px 12px;background:#0f766e;color:#fff;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.erd-tbl{flex:1 1 210px;background:var(--kfff-b);border:2px solid var(--k0f766e-g);border-radius:14px;overflow:hidden;box-shadow:0 4px 12px #0f766e14}
+.erd-tbl h5{margin:0;padding:8px 12px;background:var(--k0f766e-b);color:var(--kfff-t);font-size:14px;display:flex;justify-content:space-between;align-items:center}
 .erd-tbl ul{list-style:none;margin:0;padding:8px 12px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
-.erd-tbl li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #e7e2db}
+.erd-tbl li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--ke7e2db-g)}
 .erd-tbl li:last-child{border-bottom:0}
 .erd-k{font:700 11px system-ui;padding:1px 6px;border-radius:6px;margin-right:4px}
-.erd-pk{background:#fef3c7;color:#92400e}
-.erd-fk{background:#ffedd5;color:#9a3412}
-.erd-rel{display:flex;align-items:center;justify-content:center;font:800 13px system-ui;color:#f97316;padding:4px 8px;background:#fff7ed;border:1.5px dashed #f97316;border-radius:10px;align-self:center}
+.erd-pk{background:var(--kfef3c7-b);color:var(--k92400e-t)}
+.erd-fk{background:var(--kffedd5-b);color:var(--k9a3412-t)}
+.erd-rel{display:flex;align-items:center;justify-content:center;font:800 13px system-ui;color:var(--kf97316-t);padding:4px 8px;background:var(--kfff7ed-b);border:1.5px dashed var(--kf97316-g);border-radius:10px;align-self:center}
 .erd-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-erd.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-erd.html"><meta property="og:title" content="Reka Bentuk Pangkalan Data &amp; ERD"><meta property="og:description" content="Reka bentuk pangkalan data dan ERD praktikal: pola 1-ke-Banyak, Banyak-ke-Banyak, Invois, Soft Delete, Audit Log dan kuiz."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-erd.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Reka Bentuk Pangkalan Data &amp; ERD"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Reka Bentuk Pangkalan Data &amp; ERD"><meta name="twitter:description" content="Reka bentuk pangkalan data dan ERD praktikal: pola 1-ke-Banyak, Banyak-ke-Banyak, Invois, Soft Delete, Audit Log dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-erd.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Reka Bentuk Pangkalan Data & ERD", "description": "Reka bentuk pangkalan data dan ERD praktikal: pola 1-ke-Banyak, Banyak-ke-Banyak, Invois, Soft Delete, Audit Log dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-erd.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-erd.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Reka Bentuk Pangkalan Data & ERD", "item": "https://cw-fyp.github.io/katalog-efek-html/belajar-erd.html"}]}</script><!--/seo-->
 </head>
 <body>
@@ -49,7 +51,7 @@
       <div class="erd-grid" id="erdDiagram"></div>
       <div class="tip" id="erdNote"></div>
       <div class="erd-bar">
-        <strong style="font-size:13.5px;color:#0b5a54">SQL <code>CREATE TABLE</code> (MySQL 8 / MariaDB):</strong>
+        <strong style="font-size:13.5px;color:var(--k0b5a54-t)">SQL <code>CREATE TABLE</code> (MySQL 8 / MariaDB):</strong>
         <button type="button" class="btn" id="erdCopy">📋 Salin SQL</button>
       </div>
       <pre class="cd" id="erdSql"></pre>

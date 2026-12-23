@@ -16,7 +16,7 @@
     kad.innerHTML = `<span class="no">Petak ${i + 1}</span><h2></h2><p></p><a class="pg"></a><button type="button" class="tp">Tutup</button>`;
     $('h2', kad).textContent = $('span', q).textContent; $('p', kad).textContent = q.dataset.d;
     const a = $('.pg', kad); a.textContent = q.dataset.b; a.href = q.getAttribute('href');
-    const b = bidak.cloneNode(true); $('path', b).setAttribute('fill', '#0a3a9b'); $$('circle', b).forEach(c => c.setAttribute('fill', '#fff')); $('path:last-child', b).setAttribute('stroke', '#fff'); kad.append(b);
+    const b = bidak.cloneNode(true); $('path', b).setAttribute('fill', 'var(--jT)'); $$('circle', b).forEach(c => c.setAttribute('fill', '#fff')); $('path:last-child', b).setAttribute('stroke', '#fff'); kad.append(b);
     papan.append(kad); papan.classList.add('buka'); a.focus({ preventScroll: true });
     const k = kad.getBoundingClientRect(), bawah = innerWidth > 900 ? innerHeight : innerHeight - 100;
     if (k.top < 70 || k.bottom > bawah) kad.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });

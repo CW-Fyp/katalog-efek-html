@@ -5,25 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muat Naik Fail &amp; Keselamatan Storan PHP — Katalog Web</title>
 <meta name="description" content="Lindungi pelayan PHP daripada serangan web shell melalui muat naik fail: simulator penyemak fail, finfo_file() MIME sebenar, nama rawak, dan uploads/.htaccess.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
 <link rel="stylesheet" href="css/belajar-core.css">
 <link rel="stylesheet" href="css/belajar-pages.css">
 <style>
-.up-inp{padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font:13.5px ui-monospace,Menlo,Consolas,monospace;flex:1;min-width:160px}
+.up-inp{padding:7px 10px;border:1.5px solid var(--kcbd5e1-g);border-radius:8px;font:13.5px ui-monospace,Menlo,Consolas,monospace;flex:1;min-width:160px}
 .up-chk{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
-.up-chk li{min-width:0;overflow-wrap:anywhere;padding:8px 12px;border-radius:10px;font-size:13.5px;border:1.5px solid #e7e2db;background:#f8fafc}
-.up-chk li.ok{background:#dcfce7;border-color:#22c55e;color:#14532d}
-.up-chk li.no{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.up-chk li{min-width:0;overflow-wrap:anywhere;padding:8px 12px;border-radius:10px;font-size:13.5px;border:1.5px solid var(--ke7e2db-g);background:var(--kf8fafc-b)}
+.up-chk li.ok{background:var(--kdcfce7-b);border-color:var(--k22c55e-g);color:var(--k14532d-t)}
+.up-chk li.no{background:var(--kfee2e2-b);border-color:var(--kef4444-g);color:var(--k991b1b-t)}
 .up-verdict{overflow-wrap:anywhere;padding:12px 14px;border-radius:12px;font-weight:700;font-size:14px;margin-top:8px}
-.up-verdict.ok{background:#0f766e;color:#fff}
-.up-verdict.no{background:#b91c1c;color:#fff}
+.up-verdict.ok{background:var(--k0f766e-b);color:var(--kfff-t)}
+.up-verdict.no{background:var(--kb91c1c-b);color:var(--k1c1b1f-s)}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-upload-selamat.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-upload-selamat.html"><meta property="og:title" content="Muat Naik Fail &amp; Keselamatan Storan PHP"><meta property="og:description" content="Lindungi pelayan PHP daripada serangan web shell melalui muat naik fail: simulator penyemak fail, finfo_file() MIME sebenar, nama rawak, dan uploads/.htaccess."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-upload-selamat.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Muat Naik Fail &amp; Keselamatan Storan PHP"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Muat Naik Fail &amp; Keselamatan Storan PHP"><meta name="twitter:description" content="Lindungi pelayan PHP daripada serangan web shell melalui muat naik fail: simulator penyemak fail, finfo_file() MIME sebenar, nama rawak, dan uploads/.htaccess."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-upload-selamat.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Muat Naik Fail & Keselamatan Storan PHP", "description": "Lindungi pelayan PHP daripada serangan web shell melalui muat naik fail: simulator penyemak fail, finfo_file() MIME sebenar, nama rawak, dan uploads/.htaccess.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-upload-selamat.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-upload-selamat.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Muat Naik Fail & Keselamatan Storan PHP", "item": "https://cw-fyp.github.io/katalog-efek-html/belajar-upload-selamat.html"}]}</script><!--/seo-->
 </head>
 <body>

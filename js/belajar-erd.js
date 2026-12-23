@@ -65,7 +65,7 @@
         var tag = '';
         if (c[0].indexOf('PK') !== -1) tag += '<span class="erd-k erd-pk">PK</span>';
         if (c[0].indexOf('FK') !== -1) tag += '<span class="erd-k erd-fk">FK</span>';
-        return '<li><span>' + tag + c[1] + '</span><span style="color:#64748b">' + c[2] + '</span></li>';
+        return '<li><span>' + tag + c[1] + '</span><span style="color:var(--k64748b-t)">' + c[2] + '</span></li>';
       }).join('');
       return '<div class="erd-tbl"><h5><span>' + t.name + '</span><small style="opacity:.85">' + t.badge + '</small></h5><ul>' + rows + '</ul></div>';
     }).join('');

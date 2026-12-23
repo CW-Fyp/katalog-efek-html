@@ -5,66 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>207 templat website HTML percuma siap guna — Katalog Web</title>
 <meta name="description" content="207 templat siap guna: website, korporat, sistem (POS, HR, CRM, LMS, klinik, sewa, tiket), dokumentasi API, dokumen cetak, poster, slaid dan e-mel.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <style>
 .tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:18px}
-.tp{background:#fff;border:1px solid #e7e2db;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.9,.2,1),box-shadow .3s}
+.tp{background:var(--kfff-b);border:1px solid var(--ke7e2db-g);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.9,.2,1),box-shadow .3s}
 .tp:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(40,20,60,.1)}
-.tp .sh{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#eee}
+.tp .sh{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--keee-b)}
 .tp .sh img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
 .tp:hover .sh img{transform:scale(1.04)}
-.tp .sh .pf{position:absolute;right:10px;top:10px;font-size:11px;font-weight:700;color:#fff;padding:3px 9px 3px 20px;border-radius:999px;background:#1c1b1f}.tp .sh .pf::before{content:"";position:absolute;left:8px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--pc)}.pf-Ringan{--pc:#22c55e}.pf-Sederhana{--pc:#f97316}.pf-Berat{--pc:#ef4444}.tp .act .sqlk{background:#eef2ff;color:#3730a3}.chip.pfc{border-style:dashed}.tp .sh .new{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;background:#1c1b1f;color:#fff;padding:3px 9px;border-radius:999px}
+.tp .sh .pf{position:absolute;right:10px;top:10px;font-size:11px;font-weight:700;color:var(--kfff-t);padding:3px 9px 3px 20px;border-radius:999px;background:var(--k1c1b1f-b)}.tp .sh .pf::before{content:"";position:absolute;left:8px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--pc)}.pf-Ringan{--pc:#22c55e}.pf-Sederhana{--pc:#f97316}.pf-Berat{--pc:#ef4444}.tp .act .sqlk{background:var(--keef2ff-b);color:var(--k3730a3-t)}.chip.pfc{border-style:dashed}.tp .sh .new{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;background:var(--k1c1b1f-b);color:var(--kfff-t);padding:3px 9px;border-radius:999px}
 .tp .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .tp h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.tp h3 small{font-size:11.5px;font-weight:600;color:#6f6a64;white-space:nowrap}
-.tp p{font-size:13.5px;color:#45413c}
+.tp h3 small{font-size:11.5px;font-weight:600;color:var(--k6f6a64-t);white-space:nowrap}
+.tp p{font-size:13.5px;color:var(--k45413c-t)}
 .tp .ft{display:flex;flex-wrap:wrap;gap:5px}
-.tp .ft span{font-size:11.5px;background:#f3f0ea;border-radius:999px;padding:3px 9px}
+.tp .ft span{font-size:11.5px;background:var(--kf3f0ea-b);border-radius:999px;padding:3px 9px}
 .tp .sw{display:flex;gap:4px}.tp .sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
 .tp .act{display:flex;gap:6px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
-.tp .act a,.tp .act button{flex:1;text-align:center;font:600 12.5px system-ui;padding:8px 6px;border-radius:10px;border:1px solid #e7e2db;text-decoration:none;color:#1c1b1f;background:#fff;cursor:pointer}
-.tp .act a.p{background:#1c1b1f;color:#fff;border-color:#1c1b1f}
-.tp .act .pvb{background:#e6f6f4;border-color:#b8e5df;color:#0f766e}
-.tp .sh .fav{position:absolute;left:10px;bottom:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(28,27,31,.82);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;z-index:2}
-.tp .sh .fav.on{background:#f59e0b;color:#1c1b1f}
-.wiz{background:#fff;border:1.5px solid #cfe7e4;border-radius:18px;padding:12px 16px;margin-top:16px}
-.wiz summary{font-weight:800;font-size:14.5px;color:#0f766e;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tp .act a,.tp .act button{flex:1;text-align:center;font:600 12.5px system-ui;padding:8px 6px;border-radius:10px;border:1px solid var(--ke7e2db-g);text-decoration:none;color:var(--k1c1b1f-t);background:var(--kfff-b);cursor:pointer}
+.tp .act a.p{background:var(--k1c1b1f-b);color:var(--kfff-t);border-color:var(--k1c1b1f-g)}
+.tp .act .pvb{background:var(--ke6f6f4-b);border-color:var(--kb8e5df-g);color:var(--k0f766e-t)}
+.tp .sh .fav{position:absolute;left:10px;bottom:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(28,27,31,.82);color:var(--kfff-t);font-size:16px;cursor:pointer;display:grid;place-items:center;z-index:2}
+.tp .sh .fav.on{background:var(--kf59e0b-b);color:var(--k1c1b1f-s)}
+.wiz{background:var(--kfff-b);border:1.5px solid var(--kcfe7e4-g);border-radius:18px;padding:12px 16px;margin-top:16px}
+.wiz summary{font-weight:800;font-size:14.5px;color:var(--k0f766e-t);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .wiz summary::-webkit-details-marker{display:none}
 .wiz-g{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:10px;margin-top:12px;align-items:end}
-.wiz-g label{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:#5a554e}
-.wiz-g select{padding:8px 10px;border:1px solid #e7e2db;border-radius:10px;background:#faf9f6;font:500 13px system-ui}
+.wiz-g label{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:var(--k5a554e-t)}
+.wiz-g select{padding:8px 10px;border:1px solid var(--ke7e2db-g);border-radius:10px;background:var(--kfaf9f6-b);font:500 13px system-ui}
 .wiz-res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.wiz-it{background:#f6f4ef;border:1px solid #e7e2db;border-radius:12px;padding:10px 12px;text-decoration:none;color:#1c1b1f;font-size:13px;display:block}
-.wiz-it:hover{border-color:#0f766e;background:#e6f6f4}
-#pvDlg{margin:auto;border:0;border-radius:18px;padding:0;width:min(1340px,96vw);height:min(88vh,860px);box-shadow:0 26px 70px rgba(0,0,0,.38);background:#1c1b1f;color:#fff;overflow:hidden}
+.wiz-it{background:var(--kf6f4ef-b);border:1px solid var(--ke7e2db-g);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--k1c1b1f-t);font-size:13px;display:block}
+.wiz-it:hover{border-color:var(--k0f766e-g);background:var(--ke6f6f4-b)}
+#pvDlg{margin:auto;border:0;border-radius:18px;padding:0;width:min(1340px,96vw);height:min(88vh,860px);box-shadow:0 26px 70px rgba(0,0,0,.38);background:var(--k1c1b1f-b);color:var(--kfff-t);overflow:hidden}
 #pvDlg[open]{display:flex;flex-direction:column}
 #pvDlg:modal{overscroll-behavior:contain}
 #pvDlg::backdrop{background:rgba(15,23,42,.72);overflow:hidden;overscroll-behavior:contain}
-.pv-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#111827;border-bottom:1px solid #334155;font-size:13px}
-.pv-bar button,.pv-bar a{padding:6px 11px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f1f5f9;font:600 12.5px system-ui;cursor:pointer;text-decoration:none}
-.pv-bar button.on{background:#0f766e;border-color:#0f766e}
-.pv-stage{flex:1;background:#0b1120;display:flex;justify-content:center;align-items:stretch;padding:12px;overflow:auto}
-#pvFrame{width:100%;height:100%;border:0;border-radius:12px;background:#fff;transition:width .25s}
+.pv-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--k111827-b);border-bottom:1px solid var(--k334155-g);font-size:13px}
+.pv-bar button,.pv-bar a{padding:6px 11px;border-radius:8px;border:1px solid var(--k334155-g);background:var(--k1e293b-b);color:var(--kf1f5f9-t);font:600 12.5px system-ui;cursor:pointer;text-decoration:none}
+.pv-bar button.on{background:var(--k0f766e-b);border-color:var(--k0f766e-g)}
+.pv-stage{flex:1;background:var(--k0b1120-b);display:flex;justify-content:center;align-items:stretch;padding:12px;overflow:auto}
+#pvFrame{width:100%;height:100%;border:0;border-radius:12px;background:var(--kfff-b);transition:width .25s}
 .tips2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:34px}
-.tips2 div{background:#fff;border:1px dashed #d9d2c7;border-radius:14px;padding:14px;font-size:13.5px;color:#45413c}
-.tips2 b{display:block;color:#1c1b1f;margin-bottom:3px}
+.tips2 div{background:var(--kfff-b);border:1px dashed var(--kd9d2c7-g);border-radius:14px;padding:14px;font-size:13.5px;color:var(--k45413c-t)}
+.tips2 b{display:block;color:var(--k1c1b1f-t);margin-bottom:3px}
 @media (max-width:860px){.wiz-g,.wiz-res{grid-template-columns:1fr}}
 @media (max-width:760px){.tips2{grid-template-columns:1fr}}
-.phb{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-bottom:6px;background:#d9f2e3;color:#14532d}.phb.kit{background:#fdebc8;color:#6b3f00}
-.phl{display:grid;margin:8px 0}.phl>div{display:flex;gap:6px;align-items:center;padding:5px 0;border-top:1px solid #0000001a}.phl span{flex:1;min-width:0}.phl a{font-size:13px;font-weight:600;padding:7px 10px;border-radius:8px;border:1px solid #0000002b;text-decoration:none;white-space:nowrap}
+.phb{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-bottom:6px;background:var(--kd9f2e3-b);color:var(--k14532d-t)}.phb.kit{background:var(--kfdebc8-b);color:var(--k6b3f00-t)}
+.phl{display:grid;margin:8px 0}.phl>div{display:flex;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--k0000001a-g)}.phl span{flex:1;min-width:0}.phl a{font-size:13px;font-weight:600;padding:7px 10px;border-radius:8px;border:1px solid var(--k0000002b-g);text-decoration:none;white-space:nowrap}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/templat.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/templat.html"><meta property="og:title" content="207 templat website HTML percuma siap guna"><meta property="og:description" content="207 templat siap guna: website, korporat, sistem (POS, HR, CRM, LMS, klinik, sewa, tiket), dokumentasi API, dokumen cetak, poster, slaid dan e-mel."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/templat.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="207 templat website HTML percuma siap guna"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="207 templat website HTML percuma siap guna"><meta name="twitter:description" content="207 templat siap guna: website, korporat, sistem (POS, HR, CRM, LMS, klinik, sewa, tiket), dokumentasi API, dokumen cetak, poster, slaid dan e-mel."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/templat.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "207 templat website HTML percuma siap guna", "description": "207 templat siap guna: website, korporat, sistem (POS, HR, CRM, LMS, klinik, sewa, tiket), dokumentasi API, dokumen cetak, poster, slaid dan e-mel.", "url": "https://cw-fyp.github.io/katalog-efek-html/templat.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/templat.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "207 templat website HTML percuma siap guna", "item": "https://cw-fyp.github.io/katalog-efek-html/templat.html"}]}</script><!--/seo-->
 </head>
 <body>
 <div class="wrap">
 <header class="pg-head"><h1>Templat Siap Guna</h1><p>207 templat dalam 20 kategori — termasuk <b>15 Laman Web Penuh (Hidup)</b>, sistem (26 skema SQL), dokumentasi API, dokumen cetak, poster, slaid, e-mel dan alat pembangun. Setiap satu ialah <b>satu fail HTML</b> (tiada library) yang boleh dipratonton responsif (390px/768px/1280px), ditukar warna <code>:root</code> terus dan dimuat turun. Semua jenama dan data adalah rekaan. Lihat juga <a href="pakej-industri.html"><b>Pakej Siap Lancar ikut industri</b></a>.</p></header>
 <details class="wiz" id="wizBox">
-  <summary><span>🧭 Keliru nak pilih daripada 207 templat? Buka Wizard Cadangan (3 Soalan)</span><small style="color:#6f6a64;font-weight:600">Klik buka/tutup ▾</small></summary>
+  <summary><span>🧭 Keliru nak pilih daripada 207 templat? Buka Wizard Cadangan (3 Soalan)</span><small style="color:var(--k6f6a64-t);font-weight:600">Klik buka/tutup ▾</small></summary>
   <div class="wiz-g">
     <label>1. Tujuan projek
       <select id="wGoal">
@@ -330,9 +332,9 @@ const FKEY='tpl-fav-v1';
 let favs=(()=>{try{return new Set(JSON.parse(localStorage.getItem(FKEY)||'[]'))}catch{return new Set()}})();
 const saveFav=()=>{try{localStorage.setItem(FKEY,JSON.stringify([...favs]))}catch{};document.getElementById('favN').textContent=favs.size};
 g.innerHTML=T.map(([f,n,c,s,d,ft,sw,nw])=>`<article class="tp" data-f="${f}" data-c="${c}" data-p="${PF[f]||''}" data-bh="${BH.has(f)?1:0}" data-ph="${PHP[f]?1:0}" data-k="${(n+' '+s+' '+d+' '+ft.join(' ')+' '+C[c]).toLowerCase()}">
-<div class="sh"><a href="templates/${f}.html" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="templates/thumbs/${f}.jpg" alt="Pratonton ${n}" loading="lazy" width="640" height="400"></a>${BH.has(f)?'<span class="new" style="background:#f59e0b;color:#1c1b1f">✨ Baharu</span>':nw?'<span class="new">Baru</span>':''}${PF[f]?`<span class="pf pf-${PF[f]}" title="Beban prestasi: ${PF[f]}">${PF[f]}</span>`:''}<button type="button" class="fav${favs.has(f)?' on':''}" data-fav="${f}" aria-label="Simpan ${n} ke kegemaran" title="Tanda kegemaran">${favs.has(f)?'★':'☆'}</button></div>
+<div class="sh"><a href="templates/${f}.html" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="templates/thumbs/${f}.jpg" alt="Pratonton ${n}" loading="lazy" width="640" height="400"></a>${BH.has(f)?'<span class="new" style="background:var(--kf59e0b-b);color:var(--k1c1b1f-s)">✨ Baharu</span>':nw?'<span class="new">Baru</span>':''}${PF[f]?`<span class="pf pf-${PF[f]}" title="Beban prestasi: ${PF[f]}">${PF[f]}</span>`:''}<button type="button" class="fav${favs.has(f)?' on':''}" data-fav="${f}" aria-label="Simpan ${n} ke kegemaran" title="Tanda kegemaran">${favs.has(f)?'★':'☆'}</button></div>
 <div class="bd">${PHP[f]?`<span class="phb ${PHP[f].jenis}">${PHP[f].jenis==='kit'?'🧰 Ada kit PHP':'🐘 Ada sistem PHP penuh'}</span>`:''}<h3>${n}<small>${C[c]}</small></h3><p>${d}</p><div class="ft">${ft.map(x=>`<span>${x}</span>`).join('')}</div>
-<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#6f6a64">${s}<span class="sw">${sw.map(x=>`<i style="background:${x}"></i>`).join('')}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--k6f6a64-t)">${s}<span class="sw">${sw.map(x=>`<i style="background:${x}"></i>`).join('')}</span></div>
 <div class="act"><a class="p" href="templates/${f}.html" target="_blank" rel="noopener">Buka ↗</a><button type="button" class="pvb" data-pv="${f}" data-n="${n.replace(/"/g,'&quot;')}">Pratonton</button><a href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/${f}.html" target="_blank" rel="noopener">Kod</a>${PHP[f]?`<a href="sistem-php.html#${PHP[f].k}" title="Tonton versi PHP sebenar">▶ PHP</a>`:''}${SQ.includes(f)?`<a class="sqlk" href="templates/sql/${f}.sql" download title="Muat turun skema SQL">SQL</a>`:''}</div></div></article>`).join('');
 let cat='all',pfv='',onlyFav=false,onlyBh=false,onlyPh=false;document.getElementById('phN').textContent=T.filter(t=>PHP[t[0]]).length;document.getElementById('bhN').textContent=BH.size;
 document.getElementById('favN').textContent=favs.size;
@@ -363,7 +365,7 @@ const runWiz=()=>{
     return true;
   });
   if(picks.length<3)picks=T.filter(([f,,c])=>cats.includes(c));
-  document.getElementById('wRes').innerHTML=picks.slice(0,3).map(([f,n,c,,d])=>`<a class="wiz-it" href="templates/${f}.html" target="_blank" rel="noopener"><b>${n}</b><div style="font-size:12px;color:#6f6a64;margin-top:3px">${C[c]}${SQ.includes(f)?' · Ada SQL':''}</div><p style="font-size:12.5px;margin-top:4px;color:#45413c">${d.slice(0,95)}…</p></a>`).join('')||'<p style="font-size:13px;color:#6f6a64">Cuba ubah pilihan di atas.</p>';
+  document.getElementById('wRes').innerHTML=picks.slice(0,3).map(([f,n,c,,d])=>`<a class="wiz-it" href="templates/${f}.html" target="_blank" rel="noopener"><b>${n}</b><div style="font-size:12px;color:var(--k6f6a64-t);margin-top:3px">${C[c]}${SQ.includes(f)?' · Ada SQL':''}</div><p style="font-size:12.5px;margin-top:4px;color:var(--k45413c-t)">${d.slice(0,95)}…</p></a>`).join('')||'<p style="font-size:13px;color:var(--k6f6a64-t)">Cuba ubah pilihan di atas.</p>';
 };
 document.getElementById('wGo').addEventListener('click',runWiz);runWiz();
 

@@ -76,13 +76,13 @@
   function renderStage(k){
     var s=STAGES[k]||STAGES.spm;
     $('#stageBody').innerHTML=
-      '<h3 style="margin:0 0 6px;color:#0b5a54">'+s.title+'</h3>'+
+      '<h3 style="margin:0 0 6px;color:var(--k0b5a54-t)">'+s.title+'</h3>'+
       '<p style="margin:0 0 12px;font-size:14.5px">'+esc(s.lead)+'</p>'+
       '<div class="lp-g2">'+
         '<div class="lp-box"><h4>✅ Wajib Kukuhkan &amp; Fokus</h4><ul>'+s.must.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
         '<div class="lp-box"><h4>⚠️ Kesilapan Biasa yang Perlu Dielak</h4><ul>'+s.trap.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
       '</div>'+
-      '<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><strong style="font-size:13px;color:#0b5a54">Mula di Katalog Web:</strong> '+
+      '<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><strong style="font-size:13px;color:var(--k0b5a54-t)">Mula di Katalog Web:</strong> '+
       s.links.map(function(l){return '<a class="pill" href="'+l[0]+'">'+esc(l[1])+' →</a>'}).join('')+'</div>';
 
     document.querySelectorAll('#stageTabs button').forEach(function(b){
@@ -158,7 +158,7 @@
   function renderMajor(k){
     var m=MAJORS[k]||MAJORS.ai;
     $('#majorDetail').innerHTML=
-      '<h3 style="margin:0 0 6px;color:#0b5a54">'+m.title+'</h3>'+
+      '<h3 style="margin:0 0 6px;color:var(--k0b5a54-t)">'+m.title+'</h3>'+
       '<p style="margin:0 0 10px;font-size:14.5px">'+esc(m.what)+'</p>'+
       '<div class="lp-g2">'+
         '<div class="lp-box"><h4>📚 Teras Subjek &amp; Fokus Belajar</h4><ul>'+m.subjects.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div>'+
@@ -168,7 +168,7 @@
           '<p style="margin-top:6px"><strong>Idea Projek Portfolio Kuat:</strong> '+esc(m.proj)+'</p>'+
         '</div>'+
       '</div>'+
-      '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><strong style="font-size:13px;color:#0b5a54">Halaman Berkaitan:</strong> '+
+      '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><strong style="font-size:13px;color:var(--k0b5a54-t)">Halaman Berkaitan:</strong> '+
       m.links.map(function(l){return '<a class="pill" href="'+l[0]+'">'+esc(l[1])+' →</a>'}).join('')+'</div>';
 
     document.querySelectorAll('#majorBtns button').forEach(function(b){
@@ -193,7 +193,7 @@
   function showAiStep(i){
     var s=AI_STEPS[i]||AI_STEPS[0];
     $('#aiStepInfo').innerHTML=
-      '<h4 style="margin:0 0 4px;color:#0b5a54">'+esc(s.t)+'</h4>'+
+      '<h4 style="margin:0 0 4px;color:var(--k0b5a54-t)">'+esc(s.t)+'</h4>'+
       '<p style="margin:0 0 8px;font-size:14px">'+esc(s.d)+'</p>'+
       '<pre class="cd">'+esc(s.code)+'</pre>'+
       '<p class="note" style="font-size:13px">💡 '+esc(s.note)+'</p>';

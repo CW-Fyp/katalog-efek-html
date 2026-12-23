@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bina &amp; jual produk digital dengan AI — Katalog Web</title>
 <meta name="description" content="Panduan bina dan pasarkan produk digital dengan Claude, Gemini dan OpenBot: 12 prompt siap salin, 12 model produk dan kalkulator hasil.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
@@ -16,32 +17,33 @@
 <link rel="stylesheet" href="css/belajar-pages.css">
 <style>
 .ai-g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
-.ai-card{background:#fff;border:2px solid #cfe7e4;border-radius:16px;padding:14px}
-.ai-card h4{margin:0 0 6px;color:#0b5a54;font-size:15.5px}
+.ai-card{background:var(--kfff-b);border:2px solid var(--kcfe7e4-g);border-radius:16px;padding:14px}
+.ai-card h4{margin:0 0 6px;color:var(--k0b5a54-t);font-size:15.5px}
 .ai-card ul{padding-left:18px;font-size:13.5px;margin:6px 0}
 .ai-card li{margin:4px 0}
-.pr-card{background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:14px;margin:10px 0}
+.pr-card{background:var(--kfff-b);border:1px solid var(--kcbd5e1-g);border-radius:14px;padding:14px;margin:10px 0}
 .pr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.pr-top b{color:#0b5a54;font-size:15px}
+.pr-top b{color:var(--k0b5a54-t);font-size:15px}
 .biz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:12px;margin-top:10px}
 .pr-card,.biz-c,.ai-card,.wf-s{min-width:0;max-width:100%}
 .pr-card pre.cd{max-width:100%;overflow-x:auto;overflow-wrap:anywhere}
-.biz-c{background:#fff;border:1px solid #cfe7e4;border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
-.biz-c h4{margin:0;color:#0b5a54;font-size:15px}
+.biz-c{background:var(--kfff-b);border:1px solid var(--kcfe7e4-g);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.biz-c h4{margin:0;color:var(--k0b5a54-t);font-size:15px}
 .biz-meta{display:flex;gap:6px;flex-wrap:wrap}
 .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 @media(max-width:740px){.calc-grid{grid-template-columns:minmax(0,1fr)}}
 .calc-f{display:grid;gap:10px;min-width:0}
 .calc-f label{display:grid;gap:4px;font-size:13.5px;font-weight:600;margin:0;min-width:0}
-.calc-f input,.calc-f select{padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font:14px system-ui;background:#fff;width:100%;min-width:0;max-width:100%}
+.calc-f input,.calc-f select{padding:8px 10px;border:1px solid var(--kcbd5e1-g);border-radius:10px;font:14px system-ui;background:var(--kfff-b);width:100%;min-width:0;max-width:100%}
 .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
-.kpi{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:10px;text-align:center}
-.kpi b{display:block;font-size:19px;color:#0f766e}
-.kpi small{font-size:12px;color:#475569}
+.kpi{background:var(--kf0fdfa-b);border:1px solid var(--k99f6e4-g);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:19px;color:var(--k0f766e-t)}
+.kpi small{font-size:12px;color:var(--k475569-t)}
 .wf-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
-.wf-s{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;font-size:13px}
-.wf-s b{display:block;color:#0f766e;margin-bottom:3px}
+.wf-s{background:var(--kfff-b);border:1px solid var(--kcbd5e1-g);border-radius:12px;padding:10px;font-size:13px}
+.wf-s b{display:block;color:var(--k0f766e-t);margin-bottom:3px}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/bina-produk-ai.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/bina-produk-ai.html"><meta property="og:title" content="Bina &amp; jual produk digital dengan AI"><meta property="og:description" content="Panduan bina dan pasarkan produk digital dengan Claude, Gemini dan OpenBot: 12 prompt siap salin, 12 model produk dan kalkulator hasil."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/bina-produk-ai.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Bina &amp; jual produk digital dengan AI"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bina &amp; jual produk digital dengan AI"><meta name="twitter:description" content="Panduan bina dan pasarkan produk digital dengan Claude, Gemini dan OpenBot: 12 prompt siap salin, 12 model produk dan kalkulator hasil."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/bina-produk-ai.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Bina & jual produk digital dengan AI", "description": "Panduan bina dan pasarkan produk digital dengan Claude, Gemini dan OpenBot: 12 prompt siap salin, 12 model produk dan kalkulator hasil.", "url": "https://cw-fyp.github.io/katalog-efek-html/bina-produk-ai.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/bina-produk-ai.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Bina & jual produk digital dengan AI", "item": "https://cw-fyp.github.io/katalog-efek-html/bina-produk-ai.html"}]}</script><!--/seo-->
 </head>
 <body>

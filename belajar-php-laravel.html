@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jambatan PHP Biasa ke Laravel — Katalog Web</title>
 <meta name="description" content="Jambatan PHP 8.2 biasa ke Laravel: perbandingan sebelah-menyebelah .env, PDO vs Eloquent ORM, routing, Blade, CSRF dan kuiz.">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#f3f8ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="js/tema.js"></script><link rel="stylesheet" href="css/tema-token.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/belajar-anim.css">
@@ -16,11 +17,12 @@
 <link rel="stylesheet" href="css/belajar-pages.css">
 <style>
 .lv-cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:10px 0}.lv-col{min-width:0}.lv-col pre.cd{overflow-x:auto}
-.lv-col{background:#f8fbfa;border:1.5px solid #cfe7e4;border-radius:14px;padding:12px}
+.lv-col{background:var(--kf8fbfa-b);border:1.5px solid var(--kcfe7e4-g);border-radius:14px;padding:12px}
 .lv-col h5{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
 .lv-col pre.cd{margin:0}
 @media (max-width:780px){.lv-cmp{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="css/tema.css">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/belajar-php-laravel.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/belajar-php-laravel.html"><meta property="og:title" content="Jambatan PHP Biasa ke Laravel"><meta property="og:description" content="Jambatan PHP 8.2 biasa ke Laravel: perbandingan sebelah-menyebelah .env, PDO vs Eloquent ORM, routing, Blade, CSRF dan kuiz."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-php-laravel.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jambatan PHP Biasa ke Laravel"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jambatan PHP Biasa ke Laravel"><meta name="twitter:description" content="Jambatan PHP 8.2 biasa ke Laravel: perbandingan sebelah-menyebelah .env, PDO vs Eloquent ORM, routing, Blade, CSRF dan kuiz."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-php-laravel.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Jambatan PHP Biasa ke Laravel", "description": "Jambatan PHP 8.2 biasa ke Laravel: perbandingan sebelah-menyebelah .env, PDO vs Eloquent ORM, routing, Blade, CSRF dan kuiz.", "url": "https://cw-fyp.github.io/katalog-efek-html/belajar-php-laravel.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/belajar-php-laravel.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "learningResourceType": "Tutorial", "educationalLevel": "Beginner", "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Jambatan PHP Biasa ke Laravel", "item": "https://cw-fyp.github.io/katalog-efek-html/belajar-php-laravel.html"}]}</script><!--/seo-->
 </head>
 <body>

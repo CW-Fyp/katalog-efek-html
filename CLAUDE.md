@@ -232,7 +232,7 @@ Tiada library, tiada build step. Bahasa Melayu.
 - Ciri: sekolah (semak keputusan ikut IC, kalendar, pendaftaran 3 langkah), bengkel (anggaran + SST, slot, jejak plat), salun (tempah 4 langkah, slider sebelum/selepas, mata ganjaran), gim (baki tempat langsung, BMI/TDEE, kad ahli), tuisyen (kuiz, yuran + resit, kehadiran).
 - Demo: admin@contoh.my / admin123, aina@contoh.my / demo123 (kata laluan dalam localStorage demo sahaja — kit PHP guna password_hash).
 - Pepijat dibetulkan semasa ujian: tukar tarikh memadam borang (kini nilai medan dikekalkan semasa render semula).
-- Keputusan pengguna: terjemahan EN DIHENTIKAN setakat v9.22 (sambung bila pengguna minta); kerja baharu BM sahaja. Tiada ZIP dihantar — push terus ke GitHub (ZIP AI lain hanya rujukan).
+- Keputusan pengguna: terjemahan EN pernah dihentikan pada v9.22; DISAMBUNG semula v9.47, jadi halaman baharu perlu EN juga. Tiada ZIP dihantar — push terus ke GitHub (ZIP AI lain hanya rujukan).
 
 ## v9.24 (15 Dis 2026) — pembetulan audit (ponytail-audit)
 - **CSRF kit homestay**: `php-kit/homestay/config.php` kini ada `csrf_token()/csrf_field()/csrf_check()`; `csrf_check()` dipanggil di hujung config.php (disertakan semua halaman) → semua POST disemak; 11 borang POST ada `<?= csrf_field() ?>`. `homestay-php-kit.zip` dijana semula (kekal pautan muat turun): `cd /tmp/x && cp -r php-kit/homestay . && zip -qr homestay-php-kit.zip README.md homestay` (README.md di akar zip diambil dari zip lama).
@@ -398,6 +398,15 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Fail yang dipadam dari repo turut dibuang dari laman; fail lain dalam folder laman tidak disentuh. `<base>` 404 ditukar kepada `/`.
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
+
+## v9.47 — Hijau + mangga di semua halaman, mod gelap, interaktif, EN penuh, 8 Peraturan API
+- **Warna (pilihan C pengguna):** hijau hutan `#14532d` + kuning mangga `#ffd257`, latar `#f3f8ee`. Papan petak hanya di laman utama; halaman dalaman guna warna yang sama. Semua warna datang dari dua tempat: `css/tema.css` (`--jA` hijau, `--jB` mangga, `--jT` teks, `--jW` kad, `--jP` lembut, `--jG` latar; plus menu, tajuk, kad) dan `css/tema-token.css` (DIJANA oleh `tools/tema.py`).
+- **Token `--k<HEX>-<t|b|g|s>`** = warna asal + peranan (teks/latar/garis/tetap). Tambah CSS baharu dengan #hex? Jalankan `python3 tools/tema.py --tukar`. Tukar jenama: ubah `HIJAU`, `KUNING`, `TEPAT` dalam skrip itu + baris atas `css/tema.css` + `tools/build_og.py`.
+- **Mod gelap:** `js/tema.js` (dalam `<head>`, sebelum lukis) letak kelas `gelap` pada `<html>`; ikut peranti, butang bulan/matahari menyimpan `localStorage.tema`. Kotak demo kekal cerah (senarai `PULAU` dalam `tools/tema.py`, sama dengan `:is()` dalam `css/tema.css`). JANGAN guna `prefers-color-scheme` dalam CSS halaman: itu punca lama "latar gelap, tulisan tak bertukar".
+- **Interaktif:** `js/interaktif.js` (dimuat site.js): jejak bacaan + "Saya faham" (`localStorage.faham`), "Beri saya satu…" (pilih rawak), "Teka dulu" (kamus, tips), besarkan efek dalam kad.
+- **EN:** sambung semula atas permintaan pengguna (nota "EN DIHENTIKAN" lama terbatal). `js/i18n.js` kini kenal corak `#` (nombor), `{}` dan `{=}`, ayat bercantum dan teks terpotong. Cari baki: `python3 tools/imbas_en.py > baki.json`. Yang kekal BM: komen kod, data contoh dalam demo, 207 templat, tajuk tab browser.
+- **`belajar-api-baik.html`** (8 Peraturan API): kartun pelayan restoran, 8 demo simulasi, salah/betul, kuiz. Kod PHP: sumber tunggal `tools/api-php/*.php` → `python3 tools/api_php.py` menjalankannya pada pelayan PHP sebenar, menyemak ~40 kes (termasuk 12 bayaran serentak, suntikan SQL, 429, 401/403) dan menjana `js/api-php-data.js`, yang dipakai halaman Belajar DAN Katalog (`komponen-salin.html?k=api`), jadi tiada salinan kedua. Disahkan juga pada PHP 8.2.33.
+- Ujian baharu: `kontras.py` (semua halaman x cerah/gelap x desktop/telefon, WCAG 4.5:1), `tema_api.py`, `api_php.py --semak`. Dibetulkan: `v920.py` menguji alamat salah (semua 404) dan "BAD n" tidak dikira gagal.
 
 ## v9.46 — Laman utama "Dam petak" (Build Wide siap) + SEO/SMO
 - **Laman utama** (`index.html`, `css/utama.css`, `js/utama.js`, fon `assets/font/grandstander.woff2`, lesen OFL): dua warna sahaja, biru `#0a3a9b` + kuning `#ffc928` (tukar `--a`, `--b` di atas `utama.css`). Papan 15 petak: petak ialah pautan biasa, JS membesarkannya di tempat sendiri (`data-k` = bentuk mula clip-path komputer/telefon, `data-d` huraian, `data-b` teks butang). Petak terakhir diingati (localStorage `utama-petak`). Dipilih melalui 3 pusingan: B Laluan → B3 Dam petak → hero diluluskan.
