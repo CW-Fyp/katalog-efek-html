@@ -5,11 +5,13 @@ R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); B = 'h
 def ok(c, m): c or bad.append(m)
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for w in (1440, 1024, 820, 390, 320):
+    for w in (1920, 1440, 1200, 1024, 820, 390, 320):
         c = b.new_context(viewport={'width': w, 'height': 800}, service_workers='block', reduced_motion='reduce' if w == 1024 else 'no-preference'); c.grant_permissions(['clipboard-read', 'clipboard-write'])
         P = c.new_page(); P.on('pageerror', lambda e: bad.append(f'{w} {e}')); P.on('console', lambda m: m.type == 'error' and bad.append(f'{w} {m.text}')); P.goto(B + 'index.html'); P.wait_for_timeout(800); J = P.evaluate; m = lambda x: f'{w} {x}'
         muat = lambda x: ok(J('document.documentElement.scrollWidth<=innerWidth'), m('limpahan ' + x))
         muat('awal'); ok(P.locator('.q').count() == 15, m('15 petak')); ok(J("[...document.querySelectorAll('.q>span')].every(e=>e.scrollWidth<=e.clientWidth+1)"), m('nama petak terpotong'))
+        if w > 700: ok(J('''(()=>{const s=document.querySelector('.tg'),b=s.getBoundingClientRect(),P=[...s.querySelectorAll('path')].flatMap(p=>{const n=p.getTotalLength(),m=p.getScreenCTM();return Array.from({length:80},(_,i)=>p.getPointAtLength(n*i/79).matrixTransform(m))});
+          return ![...document.querySelectorAll('.q>span')].some(e=>{const r=document.createRange();r.selectNodeContents(e);return [...r.getClientRects()].some(t=>P.some(p=>p.x>t.left-3&&p.x<t.right+3&&p.y>t.top&&p.y<t.bottom))})})()'''), m('tangga menutup nama petak'))
         if w == 1024: ok(J("getComputedStyle(document.querySelector('.dm')).animationName") == 'none', m('gerakan tidak dikurangkan'))
         go = P.locator('[data-go]:visible'); ok(go.count() == 1, m('satu butang Mula')); bx = go.bounding_box(); ok(bx['height'] >= 64 and bx['y'] + bx['height'] <= 800, m('Mula tak nampak di skrin pertama'))
         go.click(); P.wait_for_timeout(700); ok(P.inner_text('.kd h2') == 'Apa itu website', m('petak 1')); ok(P.locator('.dm.buka').count() == 1, m('petak lain tidak malap'))

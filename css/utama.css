@@ -32,7 +32,7 @@
 .q>b{position:absolute;left:14px;top:12px;font-size:30px;font-weight:800;line-height:1}
 .q>span{position:absolute;left:14px;right:8px;bottom:14px;font-size:19px;font-weight:700;line-height:1.1}
 .ik{position:absolute;left:14px;top:54px;width:50px;height:50px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-.sempit>span{right:62px}.hala>b{left:auto;right:14px}.hala .ik{left:auto;right:14px}
+@media(min-width:701px){.sempit>span,.q:nth-child(12)>span{right:auto;width:min-content}}/* ruang untuk tangga */.hala>b{left:auto;right:14px}.hala .ik{left:auto;right:14px}
 .q.sini{background:var(--a);color:#fff}.q.sini.tamat{background:var(--b);color:var(--a)}.q.sini .ik{display:none}.utama .q.sini:focus-visible{outline-color:var(--b)}
 .q .bidak{position:absolute;left:14px;top:52px;width:58px}.hala .bidak{left:auto;right:14px}
 .tamat .bidak path:first-child{fill:var(--a)}.tamat .bidak circle{fill:#fff}.tamat .bidak path:last-child{stroke:#fff}

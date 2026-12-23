@@ -406,7 +406,7 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Carian laman utama guna `window.cariHalaman(q)` dalam `js/search.js` (enjin sama dengan kotak Cari).
 - **SEO/SMO**: `tools/build_seo.py` menjana semula semua tag daripada `<title>` + huraian; tajuk ≤60 aksara, huraian 70–170, kedua-duanya unik. `tools/build_og.py` menjana gambar kongsi setiap halaman (`img/og/<halaman>.png`). Baris "Kongsi halaman ini" dijana `js/site.js`. Canonical = GitHub Pages. Templat sengaja tiada canonical/OG dan tiada dalam sitemap, sebab orang memuat turunnya (canonical kita akan merosakkan SEO mereka) dan jenamanya rekaan.
 - Halaman baharu: tulis `<title>` + huraian → `build_search.py` → `build_og.py nama` → `build_seo.py`.
-- sw v54. Ujian baharu: `tools/tests/utama.py`, `tools/tests/seo.py`.
+- sw v55. Ujian baharu: `tools/tests/utama.py`, `tools/tests/seo.py`.
 
 ## v9.45 — Pelawat lama dapat CSS baru
 Hosting menghantar CSS dengan max-age 7 hari. `sw.js` menyalin CSS lama dari cache pelayar ke versi baru, jadi menu v9.44 bercelaru untuk pelawat lama. Kini pemasangan guna `cache:'reload'` dan kemas kini belakang guna `cache:'no-cache'`. sw v53. Ujian: `tools/tests/sw_segar.py`.
