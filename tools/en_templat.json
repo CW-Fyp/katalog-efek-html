@@ -58605,6 +58605,55 @@
 "· # Sep – # Okt #",
 "· # Sep – # Sep #",
 "· 24 Nov – 23 Dis 2026"
+],
+"slaid-kad-buka": [
+"Bantuan",
+"Butang (pilihan)",
+"Cara membentang",
+"Contoh dimuat semula",
+"Disimpan dalam pelayar ini",
+"Gambar ini tidak boleh dibuka. Cuba JPG atau PNG.",
+"Gambar melintang # × # paling cantik. Ia kekal dalam peranti anda.",
+"Gambar melintang 1920 × 1080 paling cantik. Ia kekal dalam peranti anda.",
+"Gelapkan skrin supaya orang pandang anda",
+"Ini slaid pertama",
+"Ini slaid terakhir",
+"Isi",
+"Label kecil",
+"Layar — Pembentangan kad terbuka",
+"Lewatkan ›",
+"Main sendiri",
+"Mesti ada sekurang-kurangnya satu slaid.",
+"Muat turun fail",
+"Muat turun fail = satu fail HTML lengkap dengan gambar. Boleh dibuka tanpa internet.",
+"Nama pembentangan",
+"Nota dan jam dalam tetingkap lain",
+"Nota untuk anda sahaja",
+"Padam slaid",
+"Paling banyak 40 slaid.",
+"Pautan butang",
+"Pelayar menyekat tetingkap. Benarkan pop-up untuk laman ini.",
+"Pilih fail gambar.",
+"Pilih gambar",
+"Set semula contoh",
+"Simpan",
+"Simpan PDF",
+"Simpanan pelayar penuh. Tekan Muat turun fail supaya kerja tidak hilang.",
+"Skrin penuh",
+"Slaid",
+"Slaid sebelum",
+"Slaid seterusnya",
+"Slaid seterusnya. Alat kawalan slaid (clicker) juga berfungsi.",
+"Tajuk",
+"Tambah slaid",
+"Telefon ini tidak menyokong skrin penuh.",
+"Terus ke nombor slaid",
+"Tetingkap nota",
+"Tutup",
+"Ubah",
+"Ubah slaid # daripada #",
+"Ubah teks dan gambar",
+"‹ Awalkan"
 ]
 },
 "js": {
@@ -58860,6 +58909,124 @@
 [
 "'💰 Harga bermula **'+rm(harga[0])+'** hingga **'+rm(harga[harga.length-1])+'** semalam. Beritahu bajet anda, contohnya *\"bawah RM200\"*.'",
 "'💰 Prices run from **'+rm(harga[0])+'** to **'+rm(harga[harga.length-1])+'** a night. Tell me your budget, for example *\"under RM200\"*.'"
+]
+],
+"slaid-kad-buka": [
+[
+"'Pembentangan'",
+"'Presentation'"
+],
+[
+"|| 'pembentangan'",
+"|| 'presentation'"
+],
+[
+"l: 'Label', t: 'Tajuk baharu', p: 'Tulis satu idea sahaja di sini.'",
+"l: 'Label', t: 'New title', p: 'Write just one idea here.'"
+],
+[
+"Slaid ${n + 1} daripada ${N()}</p><h1>",
+"Slide ${n + 1} of ${N()}</p><h1>"
+],
+[
+"'Tiada nota untuk slaid ini.'",
+"'No notes for this slide.'"
+],
+[
+"<p class=\"k\">Seterusnya</p>",
+"<p class=\"k\">Next</p>"
+],
+[
+"'Tamat'",
+"'The end'"
+],
+[
+"d.title = 'Nota'",
+"d.title = 'Notes'"
+],
+[
+"‹ Undur</button>",
+"‹ Back</button>"
+],
+[
+"Maju ›</button>",
+"Next ›</button>"
+],
+[
+"\"Jelajah Malaysia\"",
+"\"Discover Malaysia\""
+],
+[
+"\"Gunung Kinabalu\"",
+"\"Mount Kinabalu\""
+],
+[
+"\"Puncak setinggi 4,095 meter. Pendaki biasanya bertolak sebelum subuh untuk melihat matahari terbit.\"",
+"\"A peak 4,095 metres high. Climbers usually set off before dawn to see the sunrise.\""
+],
+[
+"\"Tanya: siapa pernah mendaki? Tunggu jawapan sebelum teruskan.\"",
+"\"Ask: who has climbed it? Wait for an answer before moving on.\""
+],
+[
+"\"Pulau Perhentian\"",
+"\"Perhentian Islands\""
+],
+[
+"\"Air jernih, terumbu karang dan penyu. Musim terbaik ialah Mac hingga Oktober.\"",
+"\"Clear water, coral reefs and turtles. The best season is March to October.\""
+],
+[
+"\"Sebut tentang musim tengkujuh, sebab ramai yang tersalah pilih tarikh.\"",
+"\"Mention the monsoon season, because many people pick the wrong dates.\""
+],
+[
+"\"Ladang teh berombak di kawasan sejuk. Sesuai untuk keluarga yang mahu lari daripada panas.\"",
+"\"Rolling tea farms in the cool hills. Good for families who want to escape the heat.\""
+],
+[
+"\"Kaitkan dengan bajet keluarga.\"",
+"\"Link it to a family budget.\""
+],
+[
+"\"Gua Mulu\"",
+"\"Mulu Caves\""
+],
+[
+"\"Ruang gua yang sangat besar, dan jutaan kelawar yang keluar mencari makan ketika senja.\"",
+"\"Enormous cave chambers, and millions of bats that fly out to feed at dusk.\""
+],
+[
+"\"Berhenti seketika. Biar orang tengok gambar.\"",
+"\"Pause for a moment. Let people look at the picture.\""
+],
+[
+"\"Sawah Sekinchan\"",
+"\"Sekinchan Paddy Fields\""
+],
+[
+"\"Hijau semasa padi muda, emas sebelum dituai. Datang pada waktu petang.\"",
+"\"Green when the rice is young, gold before the harvest. Come in the late afternoon.\""
+],
+[
+"\"Tunjuk dua musim yang berbeza.\"",
+"\"Show the two different seasons.\""
+],
+[
+"\"Kota Malam\"",
+"\"City at Night\""
+],
+[
+"\"Makan lewat, jalan kaki dan lihat lampu bandar. Tamatkan perjalanan di sini.\"",
+"\"Eat late, walk around and see the city lights. End the trip here.\""
+],
+[
+"\"Tutup dengan ajakan: pilih satu tempat dan tetapkan tarikh hari ini.\"",
+"\"Close with an invitation: choose one place and set a date today.\""
+],
+[
+"\"Mula merancang\"",
+"\"Start planning\""
 ]
 ]
 },
@@ -60428,6 +60595,55 @@
 "· # Dis – # Nov #": "· # Dec – # Nov #",
 "# Dis – # Dis #": "# Dec – # Dec #",
 "· # Dis – # Dis #": "· # Dec – # Dec #"
+},
+"slaid-kad-buka": {
+"Layar — Pembentangan kad terbuka": "Layar — Opening cards presentation",
+"Ubah": "Edit",
+"Tetingkap nota": "Notes window",
+"Main sendiri": "Auto play",
+"Skrin penuh": "Full screen",
+"Bantuan": "Help",
+"Slaid": "Slides",
+"Slaid sebelum": "Previous slide",
+"Slaid seterusnya": "Next slide",
+"Ini slaid terakhir": "This is the last slide",
+"Ini slaid pertama": "This is the first slide",
+"Ubah slaid # daripada #": "Edit slide # of #",
+"Tutup": "Close",
+"Nama pembentangan": "Presentation name",
+"Pilih gambar": "Choose image",
+"Gambar melintang # × # paling cantik. Ia kekal dalam peranti anda.": "Landscape images at # × # look best. They stay on your device.",
+"Gambar melintang 1920 × 1080 paling cantik. Ia kekal dalam peranti anda.": "Landscape images at 1920 × 1080 look best. They stay on your device.",
+"Label kecil": "Small label",
+"Tajuk": "Title",
+"Isi": "Text",
+"Butang (pilihan)": "Button (optional)",
+"Pautan butang": "Button link",
+"Nota untuk anda sahaja": "Notes for your eyes only",
+"Simpan": "Save",
+"Tambah slaid": "Add slide",
+"‹ Awalkan": "‹ Move earlier",
+"Lewatkan ›": "Move later ›",
+"Padam slaid": "Delete slide",
+"Muat turun fail": "Download file",
+"Simpan PDF": "Save PDF",
+"Set semula contoh": "Reset sample",
+"Muat turun fail = satu fail HTML lengkap dengan gambar. Boleh dibuka tanpa internet.": "Download file = one complete HTML file with the images inside. It opens without internet.",
+"Disimpan dalam pelayar ini": "Saved in this browser",
+"Contoh dimuat semula": "Sample reloaded",
+"Pilih fail gambar.": "Choose an image file.",
+"Gambar ini tidak boleh dibuka. Cuba JPG atau PNG.": "This image can't be opened. Try JPG or PNG.",
+"Paling banyak 40 slaid.": "40 slides at most.",
+"Mesti ada sekurang-kurangnya satu slaid.": "There must be at least one slide.",
+"Simpanan pelayar penuh. Tekan Muat turun fail supaya kerja tidak hilang.": "Browser storage is full. Press Download file so you don't lose your work.",
+"Pelayar menyekat tetingkap. Benarkan pop-up untuk laman ini.": "The browser blocked the window. Allow pop-ups for this page.",
+"Telefon ini tidak menyokong skrin penuh.": "This phone doesn't support full screen.",
+"Cara membentang": "How to present",
+"Slaid seterusnya. Alat kawalan slaid (clicker) juga berfungsi.": "Next slide. A slide clicker works too.",
+"Terus ke nombor slaid": "Go straight to a slide number",
+"Nota dan jam dalam tetingkap lain": "Notes and a timer in another window",
+"Gelapkan skrin supaya orang pandang anda": "Black out the screen so people look at you",
+"Ubah teks dan gambar": "Edit text and images"
 }
 },
 "kit": {

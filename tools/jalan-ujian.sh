@@ -60,6 +60,7 @@ tip_ux
 skrin_memuat
 dash_baru
 dash_tekad_arus
+slaid_kad
 suis_bar
 sistem_php
 susun_info

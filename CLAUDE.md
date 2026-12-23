@@ -399,6 +399,10 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
 
+## v9.52 — Templat "Layar" (pembentangan kad terbuka)
+- **`slaid-kad-buka`**: kad membesar dari tempatnya memenuhi skrin (`ke()`; undur = sebaliknya). Data slaid dalam `<script id="data">`; suntingan disimpan `localStorage['layar-'+pathname]`. Gambar contoh dilukis kod (`LUKIS`: gunung, laut, teh, gua, sawah, bandar); gambar pengguna dikecilkan ke 1920px.
+- "Muat turun fail" = `ASAL` (salinan dokumen sebelum skrip berjalan, tanpa blok TPL-INFO) + data baharu, jadi fail itu berfungsi tanpa internet. Nota penceramah = `window.open` yang ditulis terus (berfungsi juga dari `file://`). Teks English data contoh melalui `js` dalam `en_templat.json`. Ujian: `slaid_kad`. sw v62.
+
 ## v9.51 — 6 menu bawah, 10 suis, 20 interaksi AI, templat Tekad & Arus
 - **Komponen baharu** dalam `js/komponen-data.js` antara `/*MB*/` dan `/*TMB*/`: kategori `bawah` (6 menu bawah telefon) dan `suis` (10 suis). Pautan terus `komponen-salin.html?k=suis`. Halaman Belajar memaparkannya dengan `<div class="kgrid" data-komp="suis">` + `js/komp-demo.js`, jadi kod ada satu sumber sahaja.
 - **20 mikro-interaksi AI:** kategori `ai` antara `/*AI*/` dan `/*TAI*/`, halaman `belajar-interaksi-ai.html`. Semuanya simulasi. Pengajaran: iframe `sandbox="allow-scripts"` menyekat penghantaran `<form>` dan `navigator.clipboard`, jadi guna klik/Enter biasa dan sandaran `execCommand`; nilai input ditetapkan dalam JS supaya ikut diterjemah.

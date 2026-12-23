@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 209,
+ "jumlah": 210,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -2998,6 +2998,28 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/poster-petikan.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/poster-petikan.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/poster-petikan.jpg"
+  },
+  {
+   "fail": "slaid-kad-buka",
+   "nama": "Layar — Pembentangan kad terbuka",
+   "kategori": "Pembentangan",
+   "gaya": "Gambar penuh skrin + kuning",
+   "penerangan": "Kad gambar terbuka memenuhi skrin setiap kali anda maju. Ubah teks dan gambar terus dalam pelayar, ada nota penceramah dengan jam, sokong clicker, PDF dan muat turun satu fail tanpa internet.",
+   "ciri": [
+    "Kad terbuka penuh skrin",
+    "Guna gambar sendiri",
+    "Nota penceramah + jam",
+    "Satu fail, tanpa internet"
+   ],
+   "warna": [
+    "#0b0f12",
+    "#ffc94d",
+    "#54476f",
+    "#27b3bd"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/slaid-kad-buka.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/slaid-kad-buka.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/slaid-kad-buka.jpg"
   },
   {
    "fail": "slaid-pitch",
