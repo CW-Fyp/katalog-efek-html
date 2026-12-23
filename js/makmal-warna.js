@@ -123,7 +123,7 @@
     });
     $('#harmRow').innerHTML=harm.map(function(h,i){
       var cr=hexToRgb(h), ink=bestInk(cr);
-      return '<button type="button" class="sw" data-hex="'+h+'" style="background:'+h+';color:'+(+cw>+cb?'#fff':'#000')+'">'+h.toUpperCase()+'<small>'+(i===0?'Utama':'Harmoni '+(i+1))+'</small></button>';
+      return '<button type="button" class="sw" data-hex="'+h+'" style="background:'+h+';color:'+ink+'">'+h.toUpperCase()+'<small>'+(i===0?'Warna utama':'Harmoni '+(i+1))+'</small></button>';
     }).join('');
 
     /* Skala 50..950 */
@@ -136,7 +136,7 @@
     $('#scaleRow').innerHTML=steps.map(function(st){
       var m=mixRgb(rgb,st[2],st[1]), mh=rgbToHex(m[0],m[1],m[2]), ink=bestInk(m);
       scaleHex.push([st[0],mh]);
-      return '<button type="button" class="sw" data-hex="'+mh+'" style="background:'+mh+';color:'+(+cw>+cb?'#fff':'#000')+'">'+st[0]+'<small>'+mh+'</small></button>';
+      return '<button type="button" class="sw" data-hex="'+mh+'" style="background:'+mh+';color:'+ink+'">'+st[0]+'<small>'+mh+'</small></button>';
     }).join('');
 
     /* Bandingan gradien sRGB vs OKLAB */

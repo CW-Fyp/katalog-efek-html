@@ -1002,7 +1002,67 @@ function dates(m){/* pulangkan [masuk, keluar] atau null */
   if(has(m,['malam ini','hari ini','tonight','today']))return [today,addD(today,1)];
   return null;
 }
-function reply(raw){const m=raw.toLowerCase().trim(),short=m.split(/\s+/).length<=4,u=me(),fn=u?', '+first(u.n):'';
+/* faham(): samakan sinonim, singkatan dan English kepada kata kunci bot, kemudian betulkan ejaan yang tersilap satu huruf */
+const SAMA=[[/(^|[^\p{L}\d])(?:(?:next|coming) weekend)(?![\p{L}\d])/gu,'hujung minggu depan'],
+  [/(^|[^\p{L}\d])(?:this weekend)(?![\p{L}\d])/gu,'hujung minggu ini'],
+  [/(^|[^\p{L}\d])(?:day after tomorrow)(?![\p{L}\d])/gu,'lusa'],
+  [/(^|[^\p{L}\d])(?:tonight)(?![\p{L}\d])/gu,'malam ini'],
+  [/(^|[^\p{L}\d])(?:today)(?![\p{L}\d])/gu,'hari ini'],
+  [/(^|[^\p{L}\d])(?:nights?)(?![\p{L}\d])/gu,'malam'],
+  [/(^|[^\p{L}\d])(?:(?:by |near )?the (?:beach|sea)|beach ?(?:side|front)|sea ?(?:side|front)|beach(?:es)?)(?![\p{L}\d])/gu,'tepi pantai'],
+  [/(^|[^\p{L}\d])(?:swimming pools?|pools?)(?![\p{L}\d])/gu,'kolam'],
+  [/(^|[^\p{L}\d])(?:under|below|less than|cheaper than|up to|not more than|around|sekitar|dalam lingkungan|bwh|bwah)(?![\p{L}\d])/gu,'bawah'],
+  [/(^|[^\p{L}\d])(?:persons?|people|guests?|adults?|peoples|org|pax)(?![\p{L}\d])/gu,'orang'],
+  [/(^|[^\p{L}\d])(?:for(?= \d)|utk(?= )|untk)(?![\p{L}\d])/gu,'untuk'],
+  [/(^|[^\p{L}\d])(?:cheapest|lowest price|termurah|plg murah)(?![\p{L}\d])/gu,'paling murah'],
+  [/(^|[^\p{L}\d])(?:cheap(?:er)?|affordable|budget friendly|low cost|murahh+)(?![\p{L}\d])/gu,'murah'],
+  [/(^|[^\p{L}\d])(?:most expensive|priciest)(?![\p{L}\d])/gu,'paling mahal'],
+  [/(^|[^\p{L}\d])(?:expensive)(?![\p{L}\d])/gu,'mahal'],
+  [/(^|[^\p{L}\d])(?:most popular|top rated|best rated|plg popular)(?![\p{L}\d])/gu,'paling popular'],
+  [/(^|[^\p{L}\d])(?:luxur(?:y|ious)|fancy)(?![\p{L}\d])/gu,'mewah'],
+  [/(^|[^\p{L}\d])(?:pets?|cats?|dogs?|kuching saya|meow)(?![\p{L}\d])/gu,'kucing'],
+  [/(^|[^\p{L}\d])(?:villages?|kg)(?![\p{L}\d])/gu,'kampung'],
+  [/(^|[^\p{L}\d])(?:traditional)(?![\p{L}\d])/gu,'tradisional'],
+  [/(^|[^\p{L}\d])(?:mountains?|hills?|highlands?|cool weather|cold place|tempat sejuk)(?![\p{L}\d])/gu,'tanah tinggi'],
+  [/(^|[^\p{L}\d])(?:forest|jungle)(?![\p{L}\d])/gu,'hutan'],
+  [/(^|[^\p{L}\d])(?:river)(?![\p{L}\d])/gu,'sungai'],
+  [/(^|[^\p{L}\d])(?:lake)(?![\p{L}\d])/gu,'tasik'],
+  [/(^|[^\p{L}\d])(?:kids?|child(?:ren)?|baby|babies|toddlers?)(?![\p{L}\d])/gu,'kanak-kanak'],
+  [/(^|[^\p{L}\d])(?:washing machine|laundry)(?![\p{L}\d])/gu,'mesin basuh'],
+  [/(^|[^\p{L}\d])(?:prayer room|mosque|tempat solat)(?![\p{L}\d])/gu,'surau'],
+  [/(^|[^\p{L}\d])(?:air ?con(?:ditioning|ditioner|d)?|ekon|ekond)(?![\p{L}\d])/gu,'aircond'],
+  [/(^|[^\p{L}\d])(?:kitchen|cook)(?![\p{L}\d])/gu,'dapur'],
+  [/(^|[^\p{L}\d])(?:wi ?-?fi|internet)(?![\p{L}\d])/gu,'wifi'],
+  [/(^|[^\p{L}\d])(?:how (?:do|can|to) ?(?:i |we )?(?:book|reserve|make a (?:booking|reservation))|(?:mcm ?mana|macam ?mana|mcmne|camne|cmne|cane|cara|bagaimana) (?:nak |utk |untuk )?(?:tempah|book|buat tempahan|booking))(?![\p{L}\d])/gu,'cara tempah'],
+  [/(^|[^\p{L}\d])(?:how (?:do|can|to) ?(?:i |we )?pay|pay|payments?|byr|bayaran|byar)(?![\p{L}\d])/gu,'bayar'],
+  [/(^|[^\p{L}\d])(?:cancel(?:lation|led|ling)?|refunds?|btl|cancle|cansel)(?![\p{L}\d])/gu,'batal'],
+  [/(^|[^\p{L}\d])(?:my (?:bookings?|reservations?)|tempahan sy)(?![\p{L}\d])/gu,'tempahan saya'],
+  [/(^|[^\p{L}\d])(?:sign ?up|register|create an account|buat akaun|cipta akaun)(?![\p{L}\d])/gu,'daftar akaun'],
+  [/(^|[^\p{L}\d])(?:phone(?: number)?|call you|no tel(?:efon)?|contact|reach you|talk to (?:someone|a person|human))(?![\p{L}\d])/gu,'hubungi'],
+  [/(^|[^\p{L}\d])(?:what time|pkl brp|pukul brape|jam brp)(?![\p{L}\d])/gu,'pukul berapa'],
+  [/(^|[^\p{L}\d])(?:good (?:morning))(?![\p{L}\d])/gu,'selamat pagi'],
+  [/(^|[^\p{L}\d])(?:good (?:evening|night))(?![\p{L}\d])/gu,'selamat malam'],
+  [/(^|[^\p{L}\d])(?:thank(?:s| you)(?: so much| a lot)?|tima kasih|tenkiu|tq+)(?![\p{L}\d])/gu,'terima kasih'],
+  [/(^|[^\p{L}\d])(?:how much(?: is it| does it cost)?|what(?: is|'s) the price|prices?|brp harga|harga brp|berapa hrg|brape)(?![\p{L}\d])/gu,'berapa harga'],
+  [/(^|[^\p{L}\d])(?:rules?|smok(?:e|ing)|part(?:y|ies)|merokok)(?![\p{L}\d])/gu,'peraturan'],
+  [/(^|[^\p{L}\d])(?:which (?:states?|places?|locations?)|where (?:do you have|are your).*|negeri mana(?: ada)?|kat mana (?:ada|je)|lokasi mana)(?![\p{L}\d])/gu,'senarai negeri'],
+  [/(^|[^\p{L}\d])(?:discounts?|promo(?:tion)?s?|vouchers?|offers?|diskaun|tawaran)(?![\p{L}\d])/gu,'promosi'],
+  [/(^|[^\p{L}\d])(?:breakfast)(?![\p{L}\d])/gu,'sarapan'],
+  [/(^|[^\p{L}\d])(?:nk)(?![\p{L}\d])/gu,'nak'],
+  [/(^|[^\p{L}\d])(?:x ?de|takde|takda|xda|tak ada)(?![\p{L}\d])/gu,'tiada'],
+  [/(^|[^\p{L}\d])(?:tmpt)(?![\p{L}\d])/gu,'tempat'],
+  [/(^|[^\p{L}\d])(?:umah)(?![\p{L}\d])/gu,'rumah'],
+  [/(^|[^\p{L}\d])(?:leh|bole)(?![\p{L}\d])/gu,'boleh'],
+  [/(^|[^\p{L}\d])(?:mggu)(?![\p{L}\d])/gu,'minggu'],
+  [/(^|[^\p{L}\d])(?:bln)(?![\p{L}\d])/gu,'bulan'],
+  [/(^|[^\p{L}\d])(?:brp|berape)(?![\p{L}\d])/gu,'berapa'],
+  [/(^|[^\p{L}\d])(?:sbln)(?![\p{L}\d])/gu,'sebulan']];
+const KOSA=new Set((Object.values(KCAT).concat(Object.values(KAM)).flat().join(' ')+' '+Object.keys(MON).join(' ')+' homestay tempah tempahan bayar batal hubungi telefon daftar akaun popular murah mahal bawah orang malam minggu hujung depan esok lusa kosong harga berapa senarai negeri peraturan promosi kolam pantai cari tetamu terima kasih langkawi cameron melaka johor pahang perak kelantan terengganu selangor sabah sarawak kedah penang pinang perlis').split(' ').filter(w=>w.length>4));
+function jarak(a,b){/* beza ejaan antara dua perkataan */const n=b.length,d=[...Array(n+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=n;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[n]}
+const eja=w=>{if(w.length<5||KOSA.has(w)||/\d/.test(w))return w;let c=w,k=w.length>7?2:1;for(const v of KOSA)if(v[0]===w[0]&&Math.abs(v.length-w.length)<=k){const j=jarak(w,v);if(j<=k){if(j<k||c===w)c=v;k=j;if(!j)break}}return c};
+const faham=t=>SAMA.reduce((s,[r,b])=>s.replace(r,(_,a)=>a+b),t.toLowerCase().trim()).replace(/[\p{L}-]+/gu,eja);
+let ingat='';/* carian terakhir, untuk soalan sambungan seperti "kalau bawah RM200?" */
+function reply(raw){const m0=raw.toLowerCase().trim();let m=faham(raw);if(ingat&&/^(kalau|yang|dan|how about|what about|and|ok kalau)(?![\p{L}])|(^|\s)(pula|plak|instead)$/u.test(m0))m+=' '+ingat;const short=m.split(/\s+/).length<=4,u=me(),fn=u?', '+first(u.n):'';
   if(short&&has(m,['assalamualaikum','salam']))return say(`Waalaikumussalam${fn}! 👋 Saya **Mak Teh**, pembantu maya Teratak.\n\nSaya boleh carikan homestay ikut lokasi, bajet, tarikh, bilangan tetamu atau kemudahan. Nak bercuti ke mana?`);
   if(short&&has(m,['hai','hi','hello','helo','hey','selamat pagi','selamat petang','selamat malam']))return say(`Hai${fn}! 👋 Saya **Mak Teh**, pembantu maya Teratak.\n\nSaya boleh carikan homestay ikut lokasi, bajet, tarikh, bilangan tetamu atau kemudahan. Nak bercuti ke mana?`);
   if(has(m,['terima kasih','thanks','tq','thank you']))return say('Sama-sama! 🌺 Semoga percutian anda indah. Kalau ada soalan lagi, Mak Teh ada di sini.',[],['Cari homestay lain','Tempahan saya']);
@@ -1018,8 +1078,13 @@ function reply(raw){const m=raw.toLowerCase().trim(),short=m.split(/\s+/).length
   if(has(m,['tempahan saya','my booking','status tempahan','booking saya'])){if(!u)return say('Sila **log masuk** dahulu, kemudian Mak Teh boleh tunjukkan tempahan anda 🔐',[],['Cara tempah']);
     const r=DB.B.filter(b=>b.u===u.id&&b.co>=today&&b.s!=='cancelled').sort((a,b)=>a.ci.localeCompare(b.ci)).slice(0,5);
     return r.length?say('Ini tempahan akan datang anda:\n'+r.map(b=>`• **${hById(b.h)?.n||'-'}**: ${tgl(b.ci)} → ${tgl(b.co)} (${ST[b.s]})`).join('\n')+'\n\nButiran penuh di **Tempahan Saya**.',[],['Boleh batal?']):say('Anda tiada tempahan akan datang buat masa ini. Jom rancang percutian! 🧳',[],['Paling popular','Bawah RM200'])}
+  const semua=hAct(),harga=semua.map(h=>h.p).sort((a,b)=>a-b),tapis=/\d|pantai|kampung|villa|bandar|chalet|tanah tinggi/.test(m);
+  if(has(m,['peraturan']))return say('📋 Peraturan am: jaga kebersihan, tiada merokok di dalam rumah, dan majlis besar perlu kebenaran tuan rumah. Peraturan khusus ditulis pada halaman setiap homestay.',[],['Boleh bawa kucing?','Hubungi kami']);
+  if(has(m,['promosi']))return say('Tiada kod promosi buat masa ini. Untuk jimat, cuba cari ikut bajet.',[],['Paling murah','Bawah RM200']);
+  if(has(m,['senarai negeri']))return say('Kami ada homestay di '+[...new Set(semua.map(h=>h.st))].sort().join(', ')+'. Nak lihat yang mana?',[],['Paling popular','Homestay tepi pantai']);
+  if(has(m,['berapa harga'])&&!tapis&&!semua.some(h=>m0.includes(h.n.toLowerCase())||m.includes(h.st.toLowerCase())))return say('💰 Harga bermula **'+rm(harga[0])+'** hingga **'+rm(harga[harga.length-1])+'** semalam. Beritahu bajet anda, contohnya *"bawah RM200"*.',[],['Paling murah','Bawah RM200','Bawah RM300']);
   /* nama homestay tertentu */
-  const named=hAct().filter(h=>m.includes(h.n.toLowerCase()));
+  const named=hAct().filter(h=>m0.includes(h.n.toLowerCase()));
   if(named.length){const h=named[0];return say(`**${h.n}** 📍 ${h.loc}\n${h.d}\n\n🛏️ ${h.r} bilik · 👥 ${h.g} tetamu · ${rm(h.p)}/malam${h.rc?` · ★ ${h.rt.toFixed(1)} (${h.rc} ulasan)`:''}\n✅ ${h.am.join(', ')}`,[h],['Cara tempah','Homestay serupa di '+h.st])}
   /* carian dengan penapis */
   let l=hAct(),why=[];
@@ -1036,6 +1101,7 @@ function reply(raw){const m=raw.toLowerCase().trim(),short=m.split(/\s+/).length
   else if(has(m,['popular','terbaik','best','rating','paling popular']))l.sort((a,b)=>b.rc-a.rc||b.rt-a.rt),why.push('paling popular');
   else l.sort((a,b)=>b.rt-a.rt);
   if(!why.length)return say('Hmm, Mak Teh belum faham soalan itu 🤔. Cuba tanya lokasi (cth *"Cameron"*), gaya (*"tepi pantai"*), bajet (*"bawah RM200"*), tarikh (*"20-22 dis"*), tetamu (*"8 orang"*) atau kemudahan (*"ada kolam"*).');
+  ingat=m;
   if(!l.length)return say('Maaf, tiada homestay '+why.join(', ')+'. Cuba longgarkan sedikit syarat atau tukar tarikh?',[],['Paling popular','Bawah RM300','Kosong hujung minggu depan']);
   say(`Jumpa **${l.length}** homestay ${why.join(', ')} ✨. Tekan kad untuk lihat butiran${dt?' dan tempah':''}:`,l);
 }

@@ -99,9 +99,11 @@ def atribut(tag):
     return t
 
 SKRIP = r"""<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
-(function(){var D=__D__,B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+(function(){var D=__D__,B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>__F__&&k.indexOf('#')<0__G__}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+var X=__X__.map(function(x){return[new RegExp('^'+x[0].replace(/[.*+?^$()|[\]\\\/]/g,'\\$&').replace(/\{\}/g,'(.*?)')+'$'),x[1]]});
+function K(s,d){var i,m,n;if(s.length<300)for(i=0;i<X.length;i++)if(m=s.match(X[i][0]))return n=1,X[i][1].replace(/\{(=?)(\d?)\}/g,function(_,e,k){var g=m[k?+k+1:n++];return e&&t(g,(d||0)+1)||g}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|month|person|night|guest|ticket|review|homestay|room)s\b/g,'$1ONE $2').replace(/ONE /g,'1 ')}
 function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
-function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*|[A-Z]{4,}\d+)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*|[A-Z]{4,}\d+)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;if(o===undefined&&X.length&&(d||0)<4)o=K(s,d);
  if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
  if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
  if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
@@ -196,7 +198,7 @@ def jana(f):
     for a, b in (('send(b.textContent)', 'send(__bm(b))'), ('cat=b.textContent', 'cat=__bm(b)'), ('t.e.textContent !== s', '__bm(t.e) !== s')): r = r.replace(a, b)
     r = re.sub(r'((?:src|href)=["\'])(img/|audio/|jejakqr)', r'\1../templates/\2', r).replace("register('jejakqr-sw.js", "register('../templates/jejakqr-sw.js")
     if C or '__bm(' in r:
-        k = SKRIP.replace('__D__', json.dumps(C, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+        k = re.sub(r'var X=__X__.*?(?=function c\(s\))', '', SKRIP, flags=re.S).replace('if(o===undefined&&X.length&&(d||0)<4)o=K(s,d);', '').replace('__F__', '3').replace('__G__', '').replace('__D__', json.dumps(C, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
         r = re.sub(r'<body\b[^>]*>', lambda m: m[0] + '\n' + k, r, count=1)
     p = R + '/templates-en/' + n + '.html'
     if SEMAK:
@@ -212,27 +214,44 @@ class Teks(HTMLParser):
     def handle_endtag(self, t): self.st -= t in ('script', 'style', 'code', 'textarea') and self.st > 0
     def handle_data(self, d): self.st or self.o.append(d)
 
+KIT = ['galeri-upload', 'gerak', 'homestay', 'korporat', 'restoran', 'starter', 'telegram-borang']   # php-kit yang ada bahasa/en.js
+def teks_php(folder):
+    """teks yang mungkin dipapar dalam kod PHP"""
+    out = set()
+    for L in json.loads(subprocess.run(['php', R + '/tools/php_teks.php'] + folder, capture_output=True, text=True, check=True).stdout or '{}').values():
+        for s in L:
+            for x in re.split(r'<[^<>]*>|<[^<>]*$|^[^<>]*>|\n', s) + re.findall(r'(?:placeholder|aria-label|title|alt|data-sahkan|data-l)="([^"<>]{3,})"', s): out.add(norm(html.unescape(x)))
+    return {x for x in out if re.search('[A-Za-z]{2}', x)}
+
 def pratonton():
-    """Pratonton sistem PHP: satu kamus kecil bagi setiap sistem (pratonton/en/<k>.js), dimuat oleh pratonton.js dalam mod EN sahaja"""
-    baki = {}
-    for k in sorted(os.listdir(R + '/pratonton')):
+    """Sistem PHP: satu fail bahasa bagi setiap sistem. pratonton/en/<k>.js (pratonton + ZIP php-sistem) dan php-kit/<k>/bahasa/en.js.
+    Mesej yang hanya wujud dalam PHP: "kit" dan "corak" ({} = data, {=} = data yang turut diterjemah) dalam en_templat.json"""
+    baki = {}; TEPAT.update(J['kit']); K.update({k.lower(): v for k, v in J['kit'].items()}); inti = set(sorted(os.listdir(R + '/php-sistem')))
+    for k in sorted(set(os.listdir(R + '/pratonton')) | set(KIT)):
         F = sorted(glob.glob(f'{R}/pratonton/{k}/*.html')); ps = set()
-        if not F or k == 'en': continue
+        if k == 'en' or not (F or k in KIT): continue
         KEKAL.clear(); KEKAL.update(J['kekal'].get('pratonton/' + k, [])); KHAS.clear(); KHAS.update(J['khas'].get('pratonton/' + k, {})); memo.clear()
         for f in F: h = Teks(); h.feed(open(f, encoding='utf-8').read()); ps |= {norm(x) for x in h.o}
-        for f in glob.glob(f'{R}/pratonton/{k}/assets/*.js'): ps |= petikan(open(f, encoding='utf-8').read())
+        for f in glob.glob(f'{R}/pratonton/{k}/assets/*.js') + (glob.glob(f'{R}/php-kit/{k}/js/**/*.js', recursive=True) if k == 'gerak' else []): ps |= petikan(open(f, encoding='utf-8').read())
+        if k == 'gerak': ps |= set(J['dinamik'].get('penuh-gerak', [])); KHAS.update(J['khas'].get('penuh-gerak', {}))
         ps |= {norm(x) for x in petikan(open(R + '/pratonton/pratonton.js', encoding='utf-8').read())}
+        folder = [R + '/php-sistem/_core', R + '/php-sistem/' + k] if k in inti else [R + '/php-kit/' + k]
+        ps |= teks_php(folder); kod = '\n'.join(open(f, encoding='utf-8').read() for d in folder for f in glob.glob(d + '/**/*.php', recursive=True) + glob.glob(d + '/**/*.js', recursive=True) if '/bahasa/' not in f)
         for x in list(ps):
             if T(x) is not None: continue
             a = next((x[:i] for i in range(len(x) - 1, 11, -1) if x[i] == ' ' and x[:i] in J['kamus']), None)   # awalan tetap + data ("... di sekitar Muar.")
             if a: ps.add(a)
             else: baki.setdefault(NO.sub('#', x), k)
-        js = SKRIP.replace('<script id="tpl-en">', '').replace('</script>', '').replace('__D__', json.dumps(kecil(ps), ensure_ascii=False, separators=(',', ':')))
+        ps |= {a for a in J['kit'] if a.replace('"', '\\"') in kod or a in kod}
+        cor = [[a, b] for a, b in J['corak'].items() if any(len(p) > 5 and p in kod.replace('\\"', '"') for p in [max((p.strip() for p in re.split(r'\{\}', a)), key=len)] + re.split(r'\{\}', a)) or a.startswith('📅 {} (')]
+        cor.sort(key=lambda x: -len(x[0]))
+        js = SKRIP.replace('<script id="tpl-en">', '').replace('</script>', '').replace('__X__', json.dumps(cor, ensure_ascii=False, separators=(',', ':'))).replace('__F__', '9').replace('__G__', "&&k.indexOf(' ')>0")
+        js = js.replace('__D__', json.dumps(kecil(ps), ensure_ascii=False, separators=(',', ':')))
         js = js.rstrip()[:-len('})()')] + ';w(document.documentElement);document.documentElement.lang="en"})();\n'
-        p = f'{R}/pratonton/en/{k}.js'
-        if SEMAK:
-            if not os.path.exists(p) or open(p, encoding='utf-8').read() != js: LAPUK.append('pratonton/' + k)
-        else: os.makedirs(R + '/pratonton/en', exist_ok=True); open(p, 'w', encoding='utf-8').write(js)
+        for p in ([f'{R}/pratonton/en/{k}.js'] if F else []) + ([f'{R}/php-kit/{k}/bahasa/en.js'] if k in KIT else []):
+            if SEMAK:
+                if not os.path.exists(p) or open(p, encoding='utf-8').read() != js: LAPUK.append(os.path.relpath(p, R))
+            else: os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(js)
     return baki
 
 if __name__ == '__main__':

@@ -28,3 +28,6 @@ Akaun admin tidak boleh masuk melalui log masuk pengguna, dan sebaliknya. Sesi k
 
 ## Tetapan
 Sambungan database dalam `config.php` (localhost, root, tiada kata laluan, port 3306). Jika MySQL guna port lain (cth 3307), tukar `DB_PORT`.
+
+## Bahasa
+BM dan English. Tekan **English** / **Bahasa Melayu** pada laman, atau buka dengan `?bahasa=en`. Untuk English sebagai bahasa asal, tambah `define('BAHASA_ASAL', 'en');` sebelum baris `require ... bahasa/bahasa.php`. Terjemahan: `bahasa/en.js`. Data yang disimpan tidak diubah.

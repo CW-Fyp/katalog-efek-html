@@ -42,6 +42,6 @@ $lulus = count(array_filter($C, fn($c) => $c[0] === true));
 $gagal = count(array_filter($C, fn($c) => $c[0] === false));
 ?>
 <!DOCTYPE html><html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Semak pemasangan — <?= e(SITE_NAME) ?></title><link rel="stylesheet" href="../css/style.css?v=1"></head>
-<body style="background:#f3ede3"><div class="adm"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>🩺 Semak pemasangan</h1><a href="index.php" style="color:#b5502b;font-weight:600">← Tempahan</a></div>
+<body style="background:#f3ede3"><div class="adm"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>🩺 Semak pemasangan</h1><?= pilih_bahasa() ?><a href="index.php" style="color:#b5502b;font-weight:600">← Tempahan</a></div>
 <p style="color:#7a6a58"><?= $lulus ?> lulus · <?= $gagal ?> perlu dibaiki · ujian tulis dibatalkan (tiada data disimpan)</p>
 <ul class="ck"><?php foreach ($C as [$ok, $t, $n]): ?><li><span><?= $ok === null ? '➖' : ($ok ? '✅' : '❌') ?></span><span><b><?= e($t) ?></b><small><?= e($n) ?></small></span></li><?php endforeach; ?></ul></div></body></html>

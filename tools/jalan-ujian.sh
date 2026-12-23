@@ -30,6 +30,8 @@ lazy
 flow2
 tip_ux"; else SUITE="menu_kontras
 en_cari
+en_halaman
+php_bahasa
 en_templat
 hash
 sw_segar

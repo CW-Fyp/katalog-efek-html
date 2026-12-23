@@ -2581,10 +2581,33 @@ footer{
     box.scrollTop = box.scrollHeight;
   }
 
+  // Samakan sinonim, singkatan dan English kepada kata kunci Kak Sara
+  const SAMA_KEDAI = [
+    [/\b(vouchers?|vochers?|coupons?|kupon|discounts?|diskaun|diskoun|promo(si|tion)?s?|offers?)\b/g, 'baucer'],
+    [/\b(deliver(y|ies)?|shipping|ship|postage|pos laju|postlaju|brp hari sampai|berapa hari sampai|bila sampai)\b/g, 'penghantaran'],
+    [/\b(returns?|refunds?|exchange|pulangkan|tukar barang)\b/g, 'pulang'],
+    [/\b(pay(ments?)?|how to pay|byr|bayaran)\b/g, 'bayar'],
+    [/\b(track(ing)?|orders?|parcel|order saya|psnan)\b/g, 'pesanan'],
+    [/\b(under|below|less than|cheaper than|up to|bajet|budget|kurang( dari(pada)?)?)\b/g, 'bawah'],
+    [/\b(cheap(est|er)?|termurah|affordable)\b/g, 'murah'],
+    [/\b(stock|sold out|left|in stock|stok ada)\b/g, 'stok'],
+    [/\b(thanks?( you)?|tq+|tima kasih)\b/g, 'terima kasih']
+  ];
+  const fahamKedai = t => SAMA_KEDAI.reduce((s, [r, b]) => s.replace(r, b), t.toLowerCase().trim());
+
   function kakSaraReply(rawText) {
     const text = rawText.trim();
-    const low = text.toLowerCase();
+    const low = fahamKedai(text);
 
+    if (/^(hai|hi|hello|helo|hey|salam|assalamualaikum)\b/.test(low) && low.length < 30) {
+      return 'Hai! 👋 Saya Kak Sara. Nak cari produk, semak pesanan atau tanya tentang baucer?';
+    }
+    if (/terima kasih/.test(low)) return 'Sama-sama! 🌺 Kalau ada soalan lagi, Kak Sara ada di sini.';
+    if (/penghantaran|hantar/.test(low)) {
+      return `Pesanan dihantar dalam 1 hingga 3 hari bekerja di Semenanjung, 3 hingga 7 hari ke Sabah dan Sarawak. Kos sebenar dikira di troli.<br><a class="chat-link" href="#troli">Lihat Troli &rarr;</a>`;
+    }
+    if (/pulang|tukar barang/.test(low)) return 'Barang boleh dipulangkan dalam 7 hari jika rosak atau tersilap hantar. Simpan bungkusan dan sertakan nombor pesanan.';
+    if (/bayar/.test(low)) return `Bayaran dipilih semasa checkout di halaman troli. Ini demo, jadi tiada wang sebenar ditolak.<br><a class="chat-link" href="#troli">Lihat Troli &rarr;</a>`;
     if (/baucer|promo|diskaun|kupon|kod/.test(low)) {
       return `Ini baucer aktif hari ini:<br>&bull; <strong>JIMAT10</strong> — Diskaun 10% semua produk<br>&bull; <strong>POSPERCUMA</strong> — Penghantaran percuma<br><a class="chat-link" href="#troli">Guna di Troli &rarr;</a>`;
     }

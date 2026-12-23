@@ -18,7 +18,7 @@ $fl = flash();
 <header class="nav">
   <div class="w nav-in">
     <a class="brand" href="index.php">🐘 SistemPHP Starter</a>
-    <nav class="links">
+    <nav class="links"><?= pilih_bahasa() ?>
       <?php if ($u): ?>
         <a href="index.php">Dashboard</a>
         <a href="rekod.php">Urus Rekod (CRUD)</a>

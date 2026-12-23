@@ -1,6 +1,7 @@
 <?php
 // Asas dikongsi: sambungan DB, skema, sesi, CSRF dan log masuk.
 declare(strict_types=1);
+require_once __DIR__ . '/../bahasa/bahasa.php';
 
 // Satu takrif memandu CREATE TABLE, bacaan dan simpanan. s=teks i=int f=pecahan b=ya/tidak j=JSON
 const SKEMA = [

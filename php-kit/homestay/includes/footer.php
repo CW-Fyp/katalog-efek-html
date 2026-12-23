@@ -59,8 +59,8 @@
   </section>
 </div>
 
-<script>window.APP_BASE = '<?= base_url() ?>';</script>
+<script>window.APP_BASE = '<?= base_url() ?>'; window.APP_CSRF = '<?= csrf_token() ?>';</script>
 <script src="<?= base_url('assets/app.js') ?>?v=2" defer></script>
-<script src="<?= base_url('assets/chatbot.js') ?>?v=4" defer></script>
+<script src="<?= base_url('assets/chatbot.js') ?>?v=5" defer></script>
 </body>
 </html>

@@ -13,6 +13,8 @@ def bina(k, tujuan=None):
         for f in fs:
             s = os.path.join(dp, f); t = os.path.join(d, os.path.relpath(s, os.path.join(R, k)))
             os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copy2(s, t)
+    os.makedirs(os.path.join(d, 'bahasa'), exist_ok=True); A = os.path.join(R, '..')   # BM/English: enjin kongsi + kamus sistem ini (tools/en_templat.py)
+    shutil.copy2(os.path.join(A, 'php-kit/_bahasa/bahasa.php'), os.path.join(d, 'bahasa')); shutil.copy2(os.path.join(A, f'pratonton/en/{k}.js'), os.path.join(d, 'bahasa/en.js'))
     bad = []
     for dp, _, fs in os.walk(d):
         for f in fs:

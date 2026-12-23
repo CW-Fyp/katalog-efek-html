@@ -23,5 +23,6 @@ require __DIR__ . '/header.php';
     <?php if ($ralat): ?><p class="err" role="alert"><?= htmlspecialchars($ralat) ?></p><?php endif; ?>
     <button class="btn hot">Log masuk</button>
   </form>
+  <p class="mut"><?= pilih_bahasa() ?></p>
 </main>
 <?php require __DIR__ . '/footer.php'; ?>

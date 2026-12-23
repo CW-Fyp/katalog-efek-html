@@ -32,6 +32,7 @@ $current = basename($_SERVER['PHP_SELF']);
       <a href="<?= base_url('index.php') ?>" class="<?= $current === 'index.php' ? 'active' : '' ?>">Utama</a>
       <a href="<?= base_url('index.php#senarai') ?>">Homestay</a>
       <a href="<?= base_url('index.php#destinasi') ?>">Destinasi</a>
+      <?= pilih_bahasa() ?>
       <?php if (is_logged_in()): ?>
         <a href="<?= base_url('my_bookings.php') ?>" class="<?= $current === 'my_bookings.php' ? 'active' : '' ?>">Tempahan Saya</a>
         <div class="user-chip">

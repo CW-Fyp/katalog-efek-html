@@ -399,6 +399,14 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
 
+## v9.50 — Mod English ringan ikut halaman, sistem PHP dwibahasa, chatbot lebih faham
+- **`js/en/<halaman>.js` DIJANA** oleh `python3 tools/i18n_halaman.py` (enjin `js/i18n.js` + kunci yang dipakai halaman itu sahaja): 30–140 KB menggantikan 1.6 MB. Sumber tetap `js/i18n.js`; itulah yang disunting. **Jalankan semula selepas ubah halaman, `js/` atau `js/i18n.js`** (`--semak` dalam ujian `en_halaman`).
+- Teks yang dibina semasa jalan dan tidak ditemui oleh penjana disenaraikan dalam `tools/i18n_paksa.json`; kemas kini dengan `python3 tools/imbas_en.py --paksa`. Kalau masih ada teks BM tertinggal di pelayar, `js/i18n.js` penuh dimuat sekali sebagai sandaran (`window.I18N_KURANG` merekod teksnya).
+- `imbas_en.py` kini merekod ayat PENUH melalui `window.I18N_LOG`. Dahulu ~560 ayat di halaman belajar terlepas kerana butang istilah "?" memotong ayat sebelum disemak.
+- **PHP dwibahasa:** `php-kit/_bahasa/bahasa.php` (enjin) + `bahasa/en.js` setiap sistem. Bahasa: `?bahasa=en|ms` → kuki → `BAHASA_ASAL` / config `'bahasa'`. Terjemahan paparan sahaja oleh pelayar; data tersimpan dan CSV tidak berubah. Teks baharu dalam PHP: `en_templat.json` (`kit` = ayat tepat, `corak` = ayat dengan `{}`), kemudian `en_templat.py` → `kit_zip.py` → `gerak_build.py` → `git checkout templates/penuh-gerak.html` → `php_sistem.py`. Ujian: `php_bahasa`.
+- **Chatbot** (homestay HTML + PHP, penuh-kedai): sinonim (`SAMA`), salah eja (jarak suntingan), soalan susulan (`ingat`), niat baharu. Tambah kata = tambah dalam `SAMA`.
+- Pepijat dibaiki: chatbot kit homestay PHP tidak pernah menjawab (CSRF; kini `X-CSRF`); `makmal-warna` harmoni dan skala kosong sejak v9.47 (`cw` tidak ditakrif). sw v60.
+
 ## v9.49 — Menu gelap, bar beban, English lengkap (PHP, gambar kecil, carian, chatbot)
 - **Menu:** item halaman semasa (`.mi[aria-current]`) pernah jadi hijau gelap atas hijau gelap kerana `:root .sitenav .mi{color}` dalam `tema.css` mengalahkan `site.css`. Bar bawah telefon ada masalah sama. Ujian: `menu_kontras`.
 - **Bar beban di kad kategori Efek** (`.nisbah`): dahulu `.meter`, bertembung dengan demo `.meter` dalam `demos.css` lalu kosong. Kini ada petunjuk warna + bilangan ringan/sederhana/berat.

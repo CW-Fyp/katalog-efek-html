@@ -17,6 +17,10 @@ Dua belas sistem yang boleh terus digunakan, bukan demo. Setiap satu ialah ZIP b
 | Ruai | Studio: projek, temu janji, mesej pasukan, invois | Projek berinvois tak boleh dipadam; nombor invois berjujukan; hanya admin batal bayaran |
 | Lengkung | Perancang harian setiap pengguna | Acara tak bertindih; data setiap pengguna berasingan |
 
+## Bahasa (BM + English)
+Setiap sistem ada kedua-dua bahasa. Tekan **English** / **Bahasa Melayu** di halaman log masuk atau menu. Untuk jadikan English bahasa asal, salin `config.sample.php` ke `config.php` dan buka komen `'bahasa' => 'en'`.
+Terjemahan ada dalam `bahasa/en.js`. Data yang anda simpan tidak diubah. Perkataan data yang sama dengan label antara muka (contoh kategori "Lain-lain") akan dipapar dalam English. Eksport CSV kekal BM.
+
 ## Seni bina
 `_core/` dikongsi (auth, CSRF, pengguna, log audit, UI responsif, cetak) + folder setiap sistem (`app.php`, `schema.sql`, `seed.php`, `fungsi.php`, halaman). `python3 tools/php_sistem.py [nama]` menggabung, memeriksa sintaks (`php -l`) dan mencipta ZIP. `python3 tools/tests/php_sistem_test.py [nama]` memasang ke pelayan PHP sementara dan menguji dengan Playwright (rangkak semua halaman pada 1366px & 390px + aliran perniagaan).
 

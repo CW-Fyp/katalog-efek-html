@@ -272,9 +272,9 @@ window.VF = ((document.currentScript || {}).src || '').match(/\?v=.*|$/)[0]; /* 
   const lang = () => { try { return localStorage.getItem('lang') || 'ms'; } catch (e) { return 'ms'; } };
   lb.textContent = lang() === 'en' ? 'BM' : 'EN';
   lb.setAttribute('aria-label', 'Tukar bahasa / Switch language');
-  /* kamus EN besar (~1 MB): dimuat hanya bila bahasa EN dipilih */
+  /* kamus EN: hanya bila bahasa EN dipilih, dan hanya untuk halaman ini (js/en/, tools/i18n_halaman.py); js/i18n.js penuh sebagai sandaran */
   let i18nLoading = false;
-  const loadI18n = () => { if (window.I18N || i18nLoading) return; i18nLoading = true; const sc = document.createElement('script'); sc.src = 'js/i18n.js' + VF; sc.defer = true; document.body.appendChild(sc); };
+  const loadI18n = () => { if (window.I18N || i18nLoading) return; i18nLoading = true; const ambil = (u, g) => { const sc = document.createElement('script'); sc.src = u + VF; sc.onerror = g; document.body.appendChild(sc); }; ambil('js/en/' + here.replace(/\.html$/, '') + '.js', () => ambil('js/i18n.js')); };
   lb.onclick = () => { try { localStorage.setItem('lang', lang() === 'en' ? 'ms' : 'en'); } catch (e) {} lb.textContent = lang() === 'en' ? 'BM' : 'EN'; if (window.I18N) I18N.apply(); else if (lang() === 'en') loadI18n(); };
   const tl = nav.querySelector('.tools'); tl.append(lb);
   if (window.TEMA) { /* butang cerah / gelap (js/tema.js) */

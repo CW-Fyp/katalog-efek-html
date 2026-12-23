@@ -22,3 +22,6 @@ Pengurusan studio kecil: projek, temu janji, mesej pasukan dan invois. Rupa sama
 
 ## Ubah suai
 Tetapan dalam `app.php`. Tambah halaman: letak fail `.php` (mula dengan `require __DIR__.'/inc/boot.php';`) dan satu baris dalam `app.php` → `nav`. Logik perniagaan dalam `fungsi.php`, rupa dalam `assets/tema.css`.
+
+## Bahasa
+BM dan English. Tekan **English** di halaman log masuk atau menu. English sebagai bahasa asal: `'bahasa' => 'en'` dalam `config.php`.

@@ -45,3 +45,6 @@ php-starter-kit/
 4. Kemas kini `$DB_NAME`, `$DB_USER`, `$DB_PASS` dalam `config/database.php`.
 5. Padam folder `database/` di pelayan selepas import selesai.
 6. Aktifkan **AutoSSL** supaya semua sesi berjalan di atas HTTPS.
+
+## Bahasa
+BM dan English. Tekan **English** / **Bahasa Melayu** pada laman, atau buka dengan `?bahasa=en`. Untuk English sebagai bahasa asal, tambah `define('BAHASA_ASAL', 'en');` sebelum baris `require ... bahasa/bahasa.php`. Terjemahan: `bahasa/en.js`. Data yang disimpan tidak diubah.

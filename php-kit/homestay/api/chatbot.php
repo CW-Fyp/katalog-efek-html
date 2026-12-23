@@ -8,6 +8,72 @@ $raw = trim((string)($input['message'] ?? ''));
 $msg = mb_strtolower(mb_substr($raw, 0, 300));
 $msg = preg_replace('/\s+/u', ' ', $msg);
 
+const SAMA = [   // sinonim, singkatan dan English -> kata kunci bot
+    '(?:next|coming) weekend' => 'hujung minggu depan',
+    'this weekend' => 'hujung minggu ini',
+    'day after tomorrow' => 'lusa',
+    'tonight' => 'malam ini',
+    'today' => 'hari ini',
+    'nights?' => 'malam',
+    '(?:by |near )?the (?:beach|sea)|beach ?(?:side|front)|sea ?(?:side|front)|beach(?:es)?' => 'tepi pantai',
+    'swimming pools?|pools?' => 'kolam',
+    'under|below|less than|cheaper than|up to|not more than|around|sekitar|dalam lingkungan|bwh|bwah' => 'bawah',
+    'persons?|people|guests?|adults?|peoples|org|pax' => 'orang',
+    'for(?= \d)|utk(?= )|untk' => 'untuk',
+    'cheapest|lowest price|termurah|plg murah' => 'paling murah',
+    'cheap(?:er)?|affordable|budget friendly|low cost|murahh+' => 'murah',
+    'most expensive|priciest' => 'paling mahal',
+    'expensive' => 'mahal',
+    'most popular|top rated|best rated|plg popular' => 'paling popular',
+    'luxur(?:y|ious)|fancy' => 'mewah',
+    'pets?|cats?|dogs?|kuching saya|meow' => 'kucing',
+    'villages?|kg' => 'kampung',
+    'traditional' => 'tradisional',
+    'mountains?|hills?|highlands?|cool weather|cold place|tempat sejuk' => 'tanah tinggi',
+    'forest|jungle' => 'hutan',
+    'river' => 'sungai',
+    'lake' => 'tasik',
+    'kids?|child(?:ren)?|baby|babies|toddlers?' => 'kanak-kanak',
+    'washing machine|laundry' => 'mesin basuh',
+    'prayer room|mosque|tempat solat' => 'surau',
+    'air ?con(?:ditioning|ditioner|d)?|ekon|ekond' => 'aircond',
+    'kitchen|cook' => 'dapur',
+    'wi ?-?fi|internet' => 'wifi',
+    'how (?:do|can|to) ?(?:i |we )?(?:book|reserve|make a (?:booking|reservation))|(?:mcm ?mana|macam ?mana|mcmne|camne|cmne|cane|cara|bagaimana) (?:nak |utk |untuk )?(?:tempah|book|buat tempahan|booking)' => 'cara tempah',
+    'how (?:do|can|to) ?(?:i |we )?pay|pay|payments?|byr|bayaran|byar' => 'bayar',
+    'cancel(?:lation|led|ling)?|refunds?|btl|cancle|cansel' => 'batal',
+    'my (?:bookings?|reservations?)|tempahan sy' => 'tempahan saya',
+    'sign ?up|register|create an account|buat akaun|cipta akaun' => 'daftar akaun',
+    'phone(?: number)?|call you|no tel(?:efon)?|contact|reach you|talk to (?:someone|a person|human)' => 'hubungi',
+    'what time|pkl brp|pukul brape|jam brp' => 'pukul berapa',
+    'good (?:morning)' => 'selamat pagi',
+    'good (?:evening|night)' => 'selamat malam',
+    'thank(?:s| you)(?: so much| a lot)?|tima kasih|tenkiu|tq+' => 'terima kasih',
+    'how much(?: is it| does it cost)?|what(?: is|\'s) the price|prices?|brp harga|harga brp|berapa hrg|brape' => 'berapa harga',
+    'rules?|smok(?:e|ing)|part(?:y|ies)|merokok' => 'peraturan',
+    'which (?:states?|places?|locations?)|where (?:do you have|are your).*|negeri mana(?: ada)?|kat mana (?:ada|je)|lokasi mana' => 'senarai negeri',
+    'discounts?|promo(?:tion)?s?|vouchers?|offers?|diskaun|tawaran' => 'promosi',
+    'breakfast' => 'sarapan',
+    'nk' => 'nak',
+    'x ?de|takde|takda|xda|tak ada' => 'tiada',
+    'tmpt' => 'tempat',
+    'umah' => 'rumah',
+    'leh|bole' => 'boleh',
+    'mggu' => 'minggu',
+    'bln' => 'bulan',
+    'brp|berape' => 'berapa',
+    'sbln' => 'sebulan',
+];
+/** Samakan sinonim, kemudian betulkan perkataan yang tersilap eja satu atau dua huruf. */
+function faham(string $s, array $kosa): string {
+    foreach (SAMA as $a => $b) $s = preg_replace('/(^|[^\p{L}\d])(?:' . str_replace('/', '\/', $a) . ')(?![\p{L}\d])/u', '${1}' . $b, $s) ?? $s;
+    return preg_replace_callback('/[a-z-]{5,}/', function ($m) use ($kosa) {
+        $w = $m[0]; if (isset($kosa[$w])) return $w;
+        $had = strlen($w) > 7 ? 2 : 1; $cocok = $w;
+        foreach ($kosa as $v => $_) if ($v[0] === $w[0] && abs(strlen($v) - strlen($w)) <= $had) { $j = levenshtein($w, $v); if ($j < $had || ($j === $had && $cocok === $w)) { $cocok = $v; $had = $j; } }
+        return $cocok;
+    }, $s);
+}
 function respond($reply, $cards = [], $chips = []) {
     echo json_encode(['reply' => $reply, 'cards' => $cards, 'chips' => array_values($chips)], JSON_UNESCAPED_UNICODE);
     exit;
@@ -30,6 +96,8 @@ function tarikh($d) {
     $bln = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
     return (int)$d->format('j') . ' ' . $bln[(int)$d->format('n') - 1];
 }
+$kosa = array_fill_keys(array_filter(explode(' ', 'pantai pulau snorkel gunung sejuk kampung tradisional warisan villa mewah bandar apartment chalet kabin hutan sungai tasik kolam berenang panggang jakuzi kucing anjing haiwan sarapan bayi pendiang surau masjid homestay tempah tempahan bayar batal hubungi telefon daftar akaun popular murah mahal bawah orang malam minggu hujung depan kosong harga berapa senarai negeri peraturan promosi tetamu terima kasih langkawi cameron melaka johor pahang perak kelantan terengganu selangor sabah sarawak kedah penang pinang perlis'), fn($w) => strlen($w) > 4), 1);
+$asal = $msg; $msg = faham($msg, $kosa);
 $DEFAULT_CHIPS = ['Homestay tepi pantai', 'Bawah RM200', 'Untuk 10 orang', 'Kosong hujung minggu ini', 'Cara tempah'];
 
 if ($msg === '') respond('Mak Teh tak dengar apa-apa tu. Cuba taip soalan anda ya 😊', [], $DEFAULT_CHIPS);
@@ -103,6 +171,17 @@ if (has($msg, ['tempahan saya', 'my booking', 'booking saya', 'status tempahan',
     if (!$rows) respond("Anda tiada tempahan akan datang buat masa ini. Jom rancang percutian! 🧳", [], ['Paling popular', 'Bawah RM200']);
     $lines = array_map(fn($b) => "• **{$b['name']}**: " . tarikh(new DateTime($b['check_in'])) . ' → ' . tarikh(new DateTime($b['check_out'])) . ' (' . status_label($b['status']) . ')', $rows);
     respond("Ini tempahan akan datang anda:\n" . implode("\n", $lines) . "\n\nButiran penuh di [Tempahan Saya](" . base_url('my_bookings.php') . ").", [], ['Boleh batal?']);
+}
+
+if (has($msg, ['peraturan'])) respond('📋 Peraturan am: jaga kebersihan, tiada merokok di dalam rumah, dan majlis besar perlu kebenaran tuan rumah. Peraturan khusus ditulis pada halaman setiap homestay.', [], ['Boleh bawa kucing?', 'Hubungi kami']);
+if (has($msg, ['promosi'])) respond('Tiada kod promosi buat masa ini. Untuk jimat, cuba cari ikut bajet.', [], ['Paling murah', 'Bawah RM200']);
+if (has($msg, ['senarai negeri'])) {
+    $n = $pdo->query('SELECT DISTINCT state FROM homestays WHERE is_active = 1 ORDER BY state')->fetchAll(PDO::FETCH_COLUMN);
+    respond('Kami ada homestay di ' . implode(', ', $n) . '. Nak lihat yang mana?', [], ['Paling popular', 'Homestay tepi pantai']);
+}
+if (preg_match('/^(?:\W*(?:berapa harga|homestay|semalam|satu malam|ya|ni|untuk|malam)\W*)+$/u', $msg) && has($msg, ['berapa harga'])) {
+    $h = $pdo->query('SELECT MIN(price_per_night) a, MAX(price_per_night) b FROM homestays WHERE is_active = 1')->fetch();
+    respond('💰 Harga bermula **' . rm($h['a']) . '** hingga **' . rm($h['b']) . '** semalam. Beritahu bajet anda, contohnya *"bawah RM200"*.', [], ['Paling murah', 'Bawah RM200', 'Bawah RM300']);
 }
 
 // ---------- Tarikh (cth "20 nov", "20-22/11", "esok", "hujung minggu ini") ----------
@@ -235,18 +314,18 @@ $best = null; $bestScore = 0;
 foreach ($all as $h) {
     $score = 0;
     foreach (array_unique(preg_split('/[\s\'’]+/u', mb_strtolower($h['name']))) as $w) {
-        if (mb_strlen($w) >= 4 && !in_array($w, $GENERIC, true) && has($msg, [$w])) $score++;
+        if (mb_strlen($w) >= 4 && !in_array($w, $GENERIC, true) && has($asal, [$w])) $score++;
     }
     if ($score > $bestScore) { $best = $h; $bestScore = $score; }
 }
 $anyFilter = $filters['place'] || $filters['cat'] || $filters['amen'] || $filters['guests'] || $filters['price'];
-if ($best && ($bestScore >= 2 || !$anyFilter || mb_strpos($msg, mb_strtolower($best['name'])) !== false)) {
+if ($best && ($bestScore >= 2 || !$anyFilter || mb_strpos($asal, mb_strtolower($best['name'])) !== false)) {
     $h = $best;
     $lines = ["**{$h['name']}**", "📍 {$h['location']} · {$h['category']}",
         "🛏️ {$h['rooms']} bilik · 👥 maks {$h['max_guests']} tetamu",
         "💰 " . rm($h['price_per_night']) . "/malam" . ($h['review_count'] ? " · ★ " . number_format($h['rating'], 1) . " ({$h['review_count']} ulasan)" : '')];
     $am = array_slice(array_filter(explode(',', (string)$h['amenities'])), 0, 6);
-    if ($am) $lines[] = '✨ ' . implode(', ', $am);
+    if ($am) $lines[] = '✨ ' . implode(' · ', $am);
     if ($checkIn) {
         $c = $pdo->prepare("SELECT COUNT(*) FROM bookings WHERE homestay_id = ? AND status <> 'cancelled' AND check_in < ? AND check_out > ?");
         $c->execute([$h['id'], $checkOut->format('Y-m-d'), $checkIn->format('Y-m-d')]);

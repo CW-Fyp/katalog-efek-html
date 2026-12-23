@@ -19,6 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html><html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Log masuk admin — <?= e(SITE_NAME) ?></title><link rel="stylesheet" href="../css/style.css?v=1"></head>
-<body style="background:#f3ede3"><div class="adm"><div class="card"><h1>🔒 Admin tempahan</h1><p style="color:#7a6a58;font-size:14px;margin-bottom:12px"><?= e(SITE_NAME) ?></p>
+<body style="background:#f3ede3"><div class="adm"><div class="card"><h1>🔒 Admin tempahan</h1><?= pilih_bahasa() ?><p style="color:#7a6a58;font-size:14px;margin-bottom:12px"><?= e(SITE_NAME) ?></p>
 <?php if ($err): ?><div class="msg err" role="alert"><?= e($err) ?></div><?php endif; ?>
 <form method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input name="u" placeholder="Nama pengguna" autocomplete="username" required aria-label="Nama pengguna"><input name="p" type="password" placeholder="Kata laluan" autocomplete="current-password" required aria-label="Kata laluan"><button>Log masuk</button></form></div></div></body></html>

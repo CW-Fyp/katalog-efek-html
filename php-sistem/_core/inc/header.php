@@ -11,7 +11,7 @@ $cur = basename($_SERVER['SCRIPT_NAME']);
 <body class="<?= $awam ? 'awam' : 'app' ?>">
 <?php if ($awam): ?>
 <header class="atas-awam"><a class="jenama" href="<?= e($APP['awam_utama'] ?? 'index.php') ?>"><span><?= $APP['ikon'] ?></span><?= e($APP['nama']) ?></a>
-<nav><?php foreach (($APP['nav_awam'] ?? []) as $n): ?><a href="<?= e($n[0]) ?>" class="<?= $cur === $n[0] ? 'aktif' : '' ?>"><?= e($n[1]) ?></a><?php endforeach; ?><a class="btn kecil" href="login.php">Log masuk staf</a></nav></header>
+<nav><?php foreach (($APP['nav_awam'] ?? []) as $n): ?><a href="<?= e($n[0]) ?>" class="<?= $cur === $n[0] ? 'aktif' : '' ?>"><?= e($n[1]) ?></a><?php endforeach; ?><?= pilih_bahasa() ?><a class="btn kecil" href="login.php">Log masuk staf</a></nav></header>
 <main class="isi awam-isi">
 <?php else: ?>
 <input type="checkbox" id="menu-t" hidden>
@@ -20,7 +20,7 @@ $cur = basename($_SERVER['SCRIPT_NAME']);
 <nav><?php foreach ($APP['nav'] as $n): if (!empty($n[3]) && !adalah_admin()) { continue; } if ($n[0] === '-') { echo '<p class="kump">' . e($n[1]) . '</p>'; continue; } ?>
 <a href="<?= e($n[0]) ?>" class="<?= $cur === $n[0] ? 'aktif' : '' ?>"><span><?= $n[2] ?></span><?= e($n[1]) ?></a><?php endforeach; ?>
 <?php if (adalah_admin()): ?><p class="kump">Pentadbiran</p><a href="pengguna.php" class="<?= $cur === 'pengguna.php' ? 'aktif' : '' ?>"><span>👥</span>Pengguna</a><a href="audit.php" class="<?= $cur === 'audit.php' ? 'aktif' : '' ?>"><span>📜</span>Log aktiviti</a><?php endif; ?></nav>
-<div class="pgn"><a href="akaun.php"><b><?= e($ME['nama'] ?? '') ?></b><small><?= e($ME['role'] ?? '') ?></small></a><form method="post" action="logout.php"><?= csrf_field() ?><button class="btn kecil sekunder">Keluar</button></form></div></aside>
+<p class="bhs"><?= pilih_bahasa() ?></p><div class="pgn"><a href="akaun.php"><b><?= e($ME['nama'] ?? '') ?></b><small><?= e($ME['role'] ?? '') ?></small></a><form method="post" action="logout.php"><?= csrf_field() ?><button class="btn kecil sekunder">Keluar</button></form></div></aside>
 <label for="menu-t" class="tabir"></label>
 <main class="isi">
 <?php endif; ?>

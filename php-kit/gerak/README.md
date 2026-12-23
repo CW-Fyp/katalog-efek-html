@@ -67,3 +67,6 @@ Peta bandar 3D langsung, 9 halaman admin + 1 halaman rider. HTML/CSS/JS biasa (t
 - Peraturan wujud dua kali (`js/sim.js` dan `lib/enjin.php`): ubah kedua-duanya.
 - Di peta sebenar laluan boleh jadi jauh: jika rider tak cukup (atau bateri rendah), pesanan menimbun pada waktu puncak.
 - Hanya admin boleh cipta pesanan. Tiada bayaran dalam talian.
+
+## Bahasa
+BM dan English. Tekan **English** / **Bahasa Melayu** pada laman, atau buka dengan `?bahasa=en`. Untuk English sebagai bahasa asal, tambah `define('BAHASA_ASAL', 'en');` sebelum baris `require ... bahasa/bahasa.php`. Terjemahan: `bahasa/en.js`. Data yang disimpan tidak diubah.

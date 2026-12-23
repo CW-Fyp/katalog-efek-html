@@ -20,4 +20,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="log"><main class="log-kad"><div class="log-h"><span><?= $APP['ikon'] ?></span><h1><?= e($APP['nama']) ?></h1><p><?= e($APP['tagline'] ?? '') ?></p></div>
 <form method="post" autocomplete="on"><?= csrf_field() ?><?php if ($ralat): ?><div class="mesej err"><?= e($ralat) ?></div><?php endif; ?>
 <?= medan('email', 'E-mel', 'email', post('email'), ['req' => 1]) ?><?= medan('pass', 'Kata laluan', 'password', '', ['req' => 1]) ?>
-<button class="btn besar">Log masuk</button><?php if (!empty($APP['awam_utama'])): ?><p class="senyap"><a href="<?= e($APP['awam_utama']) ?>">← Halaman awam</a></p><?php endif; ?></form></main></body></html>
+<button class="btn besar">Log masuk</button><?php if (!empty($APP['awam_utama'])): ?><p class="senyap"><a href="<?= e($APP['awam_utama']) ?>">← Halaman awam</a></p><?php endif; ?></form><p class="bhs"><?= pilih_bahasa() ?></p></main></body></html>

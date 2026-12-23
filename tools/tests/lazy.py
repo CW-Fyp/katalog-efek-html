@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch();c=b.new_context(viewport={'width':1200,'height':800},service_workers='block')
     P=c.new_page();errs=[];P.on('pageerror',lambda e:errs.append(str(e)))
-    reqs=[];P.on('request',lambda r:reqs.append(r.url) if 'i18n.js' in r.url else None)
+    reqs=[];P.on('request',lambda r:reqs.append(r.url) if 'i18n.js' in r.url or '/js/en/' in r.url else None)
     P.goto('http://localhost:8770/katalog-efek-html/panduan.html');P.wait_for_timeout(800)
     print('BM load i18n requested:',len(reqs))
     h1=P.inner_text('h1');print('BM h1:',h1)
@@ -14,3 +14,4 @@ with sync_playwright() as p:
     print('EN again h1:',P.inner_text('h1'),'reqs',len(reqs),errs)
     P.goto('http://localhost:8770/katalog-efek-html/kamus.html');P.wait_for_timeout(1200)
     print('persisted EN next page h1:',P.inner_text('h1'),'reqs',len(reqs))
+    kecil=[r for r in reqs if '/js/en/' in r]; print('BAD', int(len(kecil)!=len(reqs) or not any('en/panduan.js' in r for r in kecil) or not any('en/kamus.js' in r for r in kecil) or bool(errs)))

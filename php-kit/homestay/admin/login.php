@@ -53,6 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <button type="button" class="link-btn" data-fill="admin@homestay.com|admin123">Isi automatik</button>
     </div>
     <a class="al-back" href="<?= base_url('index.php') ?>">← Kembali ke laman utama</a>
+    <?= pilih_bahasa('al-back') ?>
   </main>
   <script src="<?= base_url('assets/app.js') ?>?v=2" defer></script>
 </body>

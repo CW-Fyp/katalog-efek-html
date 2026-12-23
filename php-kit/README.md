@@ -170,3 +170,6 @@ Projek penuh yang menjadi asal templat `templates/homestay.html`. Rupa sama; ver
 
 Butiran chatbot: `homestay/docs/PANDUAN-CHATBOT.md`. SQL kit: `homestay/database.sql`.
 Versi tanpa pelayan (semua fungsi, data dalam localStorage): `templates/homestay.html`.
+
+## Bahasa
+BM dan English. Tekan **English** / **Bahasa Melayu** pada laman, atau buka dengan `?bahasa=en`. Untuk English sebagai bahasa asal, tambah `define('BAHASA_ASAL', 'en');` sebelum baris `require ... bahasa/bahasa.php`. Terjemahan: `bahasa/en.js`. Data yang disimpan tidak diubah.

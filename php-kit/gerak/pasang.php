@@ -34,6 +34,7 @@ $in = fn(string $n, string $label, string $type = 'text', string $d = '', string
 ?>
 <main class="kotak card">
   <h1>Pasang Gerak</h1>
+  <p><?= pilih_bahasa() ?></p>
   <p class="mut">Buat pangkalan data kosong dahulu (cPanel: MySQL Databases), kemudian isi di sini.</p>
   <form method="post">
     <input type="hidden" name="csrf" value="<?= htmlspecialchars(csrf()) ?>">

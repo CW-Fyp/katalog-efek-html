@@ -17,7 +17,7 @@
   const fmt = (s) => esc(s)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/\[(.+?)\]\((\/homestaybookingsystem\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+    .replace(/\[(.+?)\]\((\/[^)\s/][^)\s]*)\)/g, '<a href="$2">$1</a>');
 
   const scroll = () => { body.scrollTop = body.scrollHeight; };
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-30))); } catch (e) {} };
@@ -65,11 +65,11 @@
     body.appendChild(typing); scroll();
     try {
       const [res] = await Promise.all([
-        fetch(base + 'api/chatbot.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text }) }).then((r) => r.json()),
+        fetch(base + 'api/chatbot.php', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': window.APP_CSRF || '' }, body: JSON.stringify({ message: text }) }).then((r) => r.json()),
         new Promise((r) => setTimeout(r, 650)),
       ]);
       typing.remove();
-      push({ who: 'bot', text: res.reply });
+      push({ who: 'bot', text: window.__en ? res.reply.split('\n').map(window.__en).join('\n') : res.reply });
       if (res.cards && res.cards.length) push({ who: 'cards', cards: res.cards });
       setChips(res.chips);
     } catch (e) {

@@ -4,6 +4,7 @@
  * Serasi PHP 8.1 hingga 8.5 (tiada sintaks khas versi baru).
  */
 declare(strict_types=1);
+require_once __DIR__ . '/../bahasa/bahasa.php';
 
 date_default_timezone_set('Asia/Kuala_Lumpur');
 

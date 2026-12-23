@@ -30,3 +30,6 @@ galeri-upload/
 php -S localhost:8081
 ```
 Buka `http://localhost:8081/index.php` dan uji cuba muat naik fail `.jpg` sah serta fail `.php` atau `.txt` yang ditukar nama kepada `.jpg` — semakan `finfo_file()` akan menolak fail palsu serta-merta.
+
+## Bahasa
+BM dan English. Tekan **English** / **Bahasa Melayu** pada laman, atau buka dengan `?bahasa=en`. Untuk English sebagai bahasa asal, tambah `define('BAHASA_ASAL', 'en');` sebelum baris `require ... bahasa/bahasa.php`. Terjemahan: `bahasa/en.js`. Data yang disimpan tidak diubah.

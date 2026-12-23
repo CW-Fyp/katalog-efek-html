@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/bahasa/bahasa.php';
 
 $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 session_set_cookie_params([
@@ -89,6 +90,7 @@ if (is_dir($uploadDir)) {
 <main class="wrap">
   <section class="panel">
     <h1>Galeri Imej Selamat (PHP 8.2)</h1>
+  <p><?= pilih_bahasa() ?></p>
     <p class="sub">Muat naik imej JPEG, PNG atau WebP (maksimum 2 MB). Setiap fail disahkan melalui <code>finfo_file()</code>, dinamakan semula secara rawak, dan disimpan dalam folder <code>uploads/</code> tanpa pelaksanaan PHP.</p>
 
     <?php if (is_array($flash)): ?>

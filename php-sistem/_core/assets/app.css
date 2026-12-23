@@ -97,3 +97,4 @@ body.log{display:grid;place-items:center;min-height:100vh;background:linear-grad
 .dlg-b{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}.dlg-b>form{margin-right:auto}
 .ik{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .pgn .btn.sekunder{color:#fff;border-color:#ffffff66}
+.bhs{margin:0;text-align:center;font-size:14px}.bhs a{display:inline-block;padding:8px 14px;color:inherit;text-decoration:underline;text-underline-offset:3px}.log-kad .bhs{margin-top:14px}@media print{.bhs{display:none}}

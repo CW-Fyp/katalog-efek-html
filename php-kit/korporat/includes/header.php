@@ -17,7 +17,7 @@ $here      = current_page();
 <link rel="stylesheet" href="css/style.css?v=1">
 </head>
 <body>
-<div class="top"><div class="w"><span>📞 <?= e(SITE_PHONE) ?> · ✉️ <?= e(SITE_EMAIL) ?></span><span class="r"><?= e(SITE_HOURS) ?></span></div></div>
+<div class="top"><div class="w"><span>📞 <?= e(SITE_PHONE) ?> · ✉️ <?= e(SITE_EMAIL) ?></span><span class="r"><?= e(SITE_HOURS) ?> · <?= pilih_bahasa() ?></span></div></div>
 <nav id="nav"><div class="w">
   <a class="logo" href="index.php"><i>T</i><?= e(SITE_NAME) ?></a>
   <input type="checkbox" id="menu-t" class="menu-t"><label for="menu-t" class="menu-b" aria-label="Menu">☰</label>

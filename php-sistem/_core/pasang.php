@@ -23,4 +23,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?= medan('nama', 'Nama anda', 'text', post('nama'), ['req' => 1]) ?><?= medan('email', 'E-mel (untuk log masuk)', 'email', post('email'), ['req' => 1]) ?>
 <?= medan('pass', 'Kata laluan (10+ aksara)', 'password', '', ['req' => 1, 'minlength' => 10]) ?><?= medan('pass2', 'Sahkan kata laluan', 'password', '', ['req' => 1]) ?>
 <?php if (is_file(ROOT . '/seed.php')): ?><label class="semak"><input type="checkbox" name="contoh" value="1" checked> Muatkan data contoh (boleh dipadam kemudian)</label><?php endif; ?>
-<button class="btn besar">Pasang</button></form></main></body></html>
+<button class="btn besar">Pasang</button></form><p class="bhs"><?= pilih_bahasa() ?></p></main></body></html>

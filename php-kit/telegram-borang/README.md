@@ -33,3 +33,6 @@ telegram-borang/
 php -S localhost:8080
 ```
 Kemudian buka `http://localhost:8080/index.php` dalam pelayar anda.
+
+## Bahasa
+BM dan English. Tekan **English** / **Bahasa Melayu** pada laman, atau buka dengan `?bahasa=en`. Untuk English sebagai bahasa asal, tambah `define('BAHASA_ASAL', 'en');` sebelum baris `require ... bahasa/bahasa.php`. Terjemahan: `bahasa/en.js`. Data yang disimpan tidak diubah.

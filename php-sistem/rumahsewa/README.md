@@ -16,3 +16,6 @@ Sistem tuan rumah yang siap pasang: rumah, penyewa, bayaran + resit, tunggakan d
 ## Ubah suai
 - Peratus denda & tempoh rahmat: `app.php`. Tambah halaman: letak fail `.php` (mula dengan `require __DIR__.'/inc/boot.php';`) dan satu baris dalam `app.php` → `nav`.
 - Perjanjian dalam `perjanjian.php` ialah templat contoh; semak dengan peguam.
+
+## Bahasa
+BM dan English. Tekan **English** di halaman log masuk atau menu. English sebagai bahasa asal: `'bahasa' => 'en'` dalam `config.php`.

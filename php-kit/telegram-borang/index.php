@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/bahasa/bahasa.php';
 
 $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 session_set_cookie_params([
@@ -72,6 +73,7 @@ $baki = max(0, $maxReq - count($hist));
 <body>
 <main class="box">
   <h1><?= e((string) ($config['nama_perniagaan'] ?? 'Borang Pertanyaan')) ?></h1>
+  <p><?= pilih_bahasa() ?></p>
   <p class="sub">Isi borang pertanyaan atau tempahan di bawah. Rekod disimpan ke CSV sandaran dan dihantar terus ke Telegram pentadbir.</p>
 
   <?php if (is_array($flash)): ?>

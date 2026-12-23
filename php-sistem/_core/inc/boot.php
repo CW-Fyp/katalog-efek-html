@@ -4,6 +4,8 @@ declare(strict_types=1);
 define('ROOT', dirname(__DIR__));
 $APP = require ROOT . '/app.php';
 $CFG = is_file(ROOT . '/config.php') ? (require ROOT . '/config.php') : [];
+if (!empty($CFG['bahasa'])) { define('BAHASA_ASAL', $CFG['bahasa']); }
+require ROOT . '/bahasa/bahasa.php';
 $DATA = $CFG['data_dir'] ?? (ROOT . '/data');
 error_reporting(E_ALL);
 ini_set('display_errors', !empty($CFG['debug']) ? '1' : '0');

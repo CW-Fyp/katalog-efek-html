@@ -21,3 +21,6 @@ Papan tugas dengan kebergantungan, carta Gantt dan laluan kritikal.
 
 ## Ubah suai
 Tetapan dalam `app.php`. Tambah halaman: letak fail `.php` (mula dengan `require __DIR__.'/inc/boot.php';`) dan satu baris dalam `app.php` → `nav`. Logik perniagaan dalam `fungsi.php`.
+
+## Bahasa
+BM dan English. Tekan **English** di halaman log masuk atau menu. English sebagai bahasa asal: `'bahasa' => 'en'` dalam `config.php`.

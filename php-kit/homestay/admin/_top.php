@@ -45,6 +45,7 @@ $menu = [
       <span class="avatar"><?= e(initials($_SESSION['admin']['name'])) ?></span>
       <div><strong><?= e($_SESSION['admin']['name']) ?></strong><small><?= e($_SESSION['admin']['email']) ?></small></div>
     </div>
+    <?= pilih_bahasa('sb-logout') ?>
     <a href="logout.php" class="sb-logout">⎋ Log keluar</a>
   </div>
 </aside>

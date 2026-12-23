@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/bahasa/bahasa.php';
 // Tetapan pangkalan data XAMPP (lalai: root tanpa kata laluan)
 define('DB_HOST', 'localhost');
 define('DB_PORT', 3306);          // tukar jika MySQL guna port lain (cth 3307)
@@ -81,7 +82,7 @@ const HOMESTAY_SELECT = "SELECT h.*, COALESCE(ROUND(AVG(r.rating),1),0) AS ratin
 function csrf_token() { return $_SESSION['csrf'] ??= bin2hex(random_bytes(32)); }
 function csrf_field() { return '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '">'; }
 function csrf_check() {
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals($_SESSION['csrf'] ?? '', (string)($_POST['csrf'] ?? ''))) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals($_SESSION['csrf'] ?? '', (string)($_POST['csrf'] ?? $_SERVER['HTTP_X_CSRF'] ?? ''))) {
         http_response_code(400);
         die('Permintaan tidak sah (token CSRF). Muat semula halaman dan cuba lagi.');
     }

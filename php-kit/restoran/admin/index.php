@@ -26,7 +26,7 @@ $jumlah = array_sum(array_map(fn($r) => $r['status'] !== 'batal' ? (int)$r['pax'
 ?>
 <!DOCTYPE html><html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Tempahan — Admin <?= e(SITE_NAME) ?></title><link rel="stylesheet" href="../css/style.css?v=1"></head>
 <body style="background:#f3ede3"><div class="adm">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>📋 Tempahan meja</h1><span><a href="semak.php" style="color:#7a6a58;margin-right:14px">🩺 Semak pemasangan</a><a href="logout.php" style="color:#b5502b;font-weight:600">Log keluar</a></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h1>📋 Tempahan meja</h1><?= pilih_bahasa() ?><span><a href="semak.php" style="color:#7a6a58;margin-right:14px">🩺 Semak pemasangan</a><a href="logout.php" style="color:#b5502b;font-weight:600">Log keluar</a></span></div>
 <?php if ($flash): ?><div class="msg ok" style="margin:10px 0"><?= e($flash) ?></div><?php endif; ?>
 <form class="bar" method="get"><label>Tarikh <input type="date" name="tarikh" value="<?= e($tarikh) ?>"></label><button>Tapis</button><a href="?tarikh=<?= date('Y-m-d') ?>">Hari ini</a> · <a href="?tarikh=<?= date('Y-m-d', strtotime('+1 day')) ?>">Esok</a></form>
 <div class="sum"><div><b><?= count($rows) ?></b>tempahan</div><div><b><?= $jumlah ?></b>tetamu dijangka</div><?php foreach (SLOT_MASA as $m): $n = array_sum(array_map(fn($r) => $r['masa'] === $m && $r['status'] !== 'batal' ? (int)$r['pax'] : 0, $rows)); ?><div><b><?= $n ?>/<?= KAPASITI ?></b>slot <?= e($m) ?></div><?php endforeach; ?></div>

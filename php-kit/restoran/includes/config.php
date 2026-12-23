@@ -4,6 +4,7 @@
  * Serasi PHP 8.1 – 8.5. Tukar nilai DB_* ikut akaun MySQL di cPanel (MySQL Databases).
  */
 declare(strict_types=1);
+require_once __DIR__ . '/../bahasa/bahasa.php';
 date_default_timezone_set('Asia/Kuala_Lumpur');
 
 const SITE_NAME  = 'Dapur Serai';
