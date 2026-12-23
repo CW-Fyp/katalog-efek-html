@@ -9,12 +9,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="js/tema.js?v=57"></script><link rel="stylesheet" href="css/tema-token.css?v=57">
-<link rel="stylesheet" href="css/main.css?v=57">
-<link rel="stylesheet" href="css/site.css?v=57">
-<link rel="stylesheet" href="css/belajar-anim.css?v=57">
-<link rel="stylesheet" href="css/belajar-core.css?v=57">
-<link rel="stylesheet" href="css/belajar-pages.css?v=57">
+<script src="js/tema.js?v=58"></script><link rel="stylesheet" href="css/tema-token.css?v=58">
+<link rel="stylesheet" href="css/main.css?v=58">
+<link rel="stylesheet" href="css/site.css?v=58">
+<link rel="stylesheet" href="css/belajar-anim.css?v=58">
+<link rel="stylesheet" href="css/belajar-core.css?v=58">
+<link rel="stylesheet" href="css/belajar-pages.css?v=58">
 <style>
 .cs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .cs-k{background:var(--card);border:2px solid var(--kcfe7e4-g);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -28,7 +28,7 @@
 .cs-t{padding:6px 14px 14px;font-size:14px}.cs-t p{margin-top:6px}.cs-e{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ke6f6f4-b);color:var(--k0f766e-t)}
 @media(max-width:900px){.cs-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cs-g{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="css/tema.css?v=57">
+<link rel="stylesheet" href="css/tema.css?v=58">
 <!--seo--><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://cw-fyp.github.io/katalog-efek-html/corak-skrol.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Katalog Web"><meta property="og:locale" content="ms_MY"><meta property="og:url" content="https://cw-fyp.github.io/katalog-efek-html/corak-skrol.html"><meta property="og:title" content="Corak skrol: 9 cara dalam satu halaman"><meta property="og:description" content="Sembilan corak skrol berjalan sebelah-menyebelah: sticky, snap, triggered, infinite, driven, zoom, parallax, horizontal dan scrollytelling, dengan kod siap salin."><meta property="og:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/corak-skrol.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Corak skrol: 9 cara dalam satu halaman"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Corak skrol: 9 cara dalam satu halaman"><meta name="twitter:description" content="Sembilan corak skrol berjalan sebelah-menyebelah: sticky, snap, triggered, infinite, driven, zoom, parallax, horizontal dan scrollytelling, dengan kod siap salin."><meta name="twitter:image" content="https://cw-fyp.github.io/katalog-efek-html/img/og/corak-skrol.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Corak skrol: 9 cara dalam satu halaman", "description": "Sembilan corak skrol berjalan sebelah-menyebelah: sticky, snap, triggered, infinite, driven, zoom, parallax, horizontal dan scrollytelling, dengan kod siap salin.", "url": "https://cw-fyp.github.io/katalog-efek-html/corak-skrol.html", "image": "https://cw-fyp.github.io/katalog-efek-html/img/og/corak-skrol.png", "inLanguage": "ms", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/", "logo": "https://cw-fyp.github.io/katalog-efek-html/icons/icon-512.png"}, "isPartOf": {"@type": "WebSite", "name": "Katalog Web", "url": "https://cw-fyp.github.io/katalog-efek-html/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Katalog Web", "item": "https://cw-fyp.github.io/katalog-efek-html/"}, {"@type": "ListItem", "position": 2, "name": "Corak skrol: 9 cara dalam satu halaman", "item": "https://cw-fyp.github.io/katalog-efek-html/corak-skrol.html"}]}</script><!--/seo-->
 </head>
 <body>
@@ -38,5 +38,5 @@
 <tr><td>Pengguna sentiasa tahu dia di bahagian mana</td><td>Sticky, Scroll driven</td></tr><tr><td>Tunjuk satu perkara pada satu masa</td><td>Scroll snap</td></tr><tr><td>Halaman rasa hidup tanpa banyak kerja</td><td>Scroll triggered</td></tr><tr><td>Senarai yang sangat panjang</td><td>Infinite scroll dengan butang "Muat lagi"</td></tr><tr><td>Kesan pertama yang kuat</td><td>Parallax, Zoom on scroll</td></tr><tr><td>Terangkan proses atau urutan</td><td>Scrollytelling, Horizontal scroll</td></tr></table></div></section>
 <section class="sec" id="s-3"><h2><span class="n">3</span>Empat peraturan</h2><ul><li>Gerakkan <code>transform</code> dan <code>opacity</code> sahaja. Mengubah <code>top</code> atau <code>height</code> semasa skrol membuat halaman tersekat.</li><li>Cuba CSS dahulu, kemudian IntersectionObserver. Pendengar <code>scroll</code> ialah pilihan terakhir, dengan <code>{ passive: true }</code>.</li><li>Hormati <code>prefers-reduced-motion</code>. Sesetengah orang pening dengan gerakan.</li><li>Satu atau dua corak setiap halaman sudah cukup.</li></ul><p class="lead">Lihat juga <a href="efek.html#scroll">Efek Scroll</a> untuk contoh kecil dengan satu baris kod. Idea menyusun sembilan corak dalam satu paparan datang daripada video @davidm_ai; reka bentuk dan kod di sini ditulis semula.</p></section>
 </div>
-<script src="js/site.js?v=57"></script><script src="js/belajar-core.js?v=57"></script><script src="js/corak-skrol-page.js?v=57"></script>
+<script src="js/site.js?v=58"></script><script src="js/belajar-core.js?v=58"></script><script src="js/corak-skrol-page.js?v=58"></script>
 </body></html>

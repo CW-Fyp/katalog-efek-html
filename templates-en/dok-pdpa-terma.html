@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "dok-pdpa-terma" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/dok-pdpa-terma.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDPA, Terms of Use &amp; Return Policy Generator (Malaysia)</title>
+<style>
+:root{
+  --bg:#f1f5f9;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:#cbd5e1;
+  --brand:#1e3a8a;
+  --brand-2:#1d4ed8;
+  --brand-soft:#eff6ff;
+  --warn-bg:#fffbeb;
+  --warn-bd:#f59e0b;
+  --warn-ink:#92400e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.58;overflow-x:clip;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+
+/* Top bar */
+.top{
+  background:var(--brand);color:#fff;padding:18px 0;
+  border-bottom:3px solid #172554;
+}
+.top-in{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:clamp(20px,3vw,26px);letter-spacing:-.02em}
+.top p{font-size:13.5px;color:#bfdbfe}
+
+/* Legal Disclaimer Banner */
+.disclaimer{
+  background:var(--warn-bg);border-bottom:2px solid var(--warn-bd);color:var(--warn-ink);
+  padding:12px 0;font-size:13.5px;
+}
+.disclaimer .wrap{display:flex;gap:10px;align-items:flex-start}
+.disclaimer strong{white-space:nowrap}
+
+/* Main Workspace */
+.grid{
+  display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);
+  gap:20px;padding:22px 0 40px;align-items:start;
+}
+.panel{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:18px;
+  padding:20px;display:grid;gap:15px;box-shadow:0 8px 24px rgba(15,23,42,.06);
+}
+.panel h2{font-size:16px;color:var(--brand);border-bottom:1px solid #e2e8f0;padding-bottom:8px}
+.f{display:grid;gap:5px}
+.f label{font-size:12.5px;font-weight:800;color:#334155}
+.f input,.f select,.f textarea{
+  width:100%;min-width:0;padding:9px 11px;border-radius:10px;
+  border:1.5px solid var(--line);background:#fff;font-size:14px;
+}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--brand-2)}
+.f textarea{resize:vertical;min-height:66px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.checks{display:grid;gap:7px}
+.chk{
+  display:flex;align-items:flex-start;gap:8px;font-size:13.5px;cursor:pointer;
+  padding:7px 9px;border:1px solid #e2e8f0;border-radius:9px;background:#f8fafc;
+}
+.chk input{margin-top:3px;accent-color:var(--brand-2)}
+
+/* Output Side */
+.out-head{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  border-bottom:1.5px solid #e2e8f0;padding-bottom:12px;
+}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{
+  padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);
+  background:#f8fafc;color:var(--muted);font-weight:800;font-size:13px;cursor:pointer;
+}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 13px;border-radius:10px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;
+}
+.btn-p{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.btn-p:hover{background:var(--brand)}
+
+.mode-bar{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.mode-bar button{
+  border:0;background:transparent;font-weight:800;cursor:pointer;padding:4px 8px;border-radius:7px;color:var(--muted);
+}
+.mode-bar button.on{background:var(--brand-soft);color:var(--brand-2)}
+
+.doc-preview{
+  background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:24px;
+  max-height:72vh;overflow-y:auto;font-size:14.5px;line-height:1.7;
+}
+.doc-preview h3{font-size:20px;color:var(--brand);margin-bottom:6px}
+.doc-preview h4{font-size:15.5px;color:#1e293b;margin:16px 0 6px}
+.doc-preview p{margin-bottom:10px;color:#334155}
+.doc-preview ul{padding-left:20px;margin-bottom:10px;color:#334155;display:grid;gap:4px}
+.doc-note{
+  background:var(--warn-bg);border-left:4px solid var(--warn-bd);color:var(--warn-ink);
+  padding:10px 12px;border-radius:8px;font-size:13px;margin:10px 0 14px;
+}
+
+.code-out{
+  width:100%;min-height:58vh;padding:14px;border-radius:12px;
+  border:1.5px solid #334155;background:#0f172a;color:#e2e8f0;
+  font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;
+}
+
+#toast{
+  position:fixed;left:50%;bottom:20px;transform:translate(-50%,110px);
+  background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;
+  font-size:14px;font-weight:700;z-index:60;transition:transform .25s ease;
+}
+#toast.on{transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .grid{grid-template-columns:1fr}
+  .doc-preview{max-height:none}
+}
+@media (max-width:560px){
+  .g2{grid-template-columns:1fr}
+  .panel{padding:15px}
+  .doc-preview{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={"\"Permohonan Pulangan — [No. Pesanan]\"":"\"Return Request — [No. Order]\"","#. CARA TUNTUTAN: E-mel ke":"#. HOW TO CLAIM: Email","#. Cara Membuat Tuntutan":"#. How to Make a Claim","#. HAD LIABILITI: Tertakluk kepada undang-undang Malaysia yang berkuat kuasa.":"#. LIMITATION OF LIABILITY: Tertakluk kepada undang-undang Malaysia yang berkuat kuasa.","#. HAK AKSES & PEMBETULAN (PDPA)":"#. RIGHT OF ACCESS & CORRECTION (PDPA)","#. HARTA INTELEK: Semua kandungan laman adalah hak milik":"#. INTELLECTUAL PROPERTY: Semua kandungan laman adalah hak milik","#. HUBUNGI":"#. CONTACT","#. Had Liabiliti":"#. Limitation of Liability","#. Hak Anda Di Bawah PDPA Malaysia":"#. Your Rights Under the Malaysian PDPA","#. Harta Intelek":"#. Intellectual Property","#. Keselamatan & Tempoh Penyimpanan":"#. Security & Retention Period","#. Maklumat Perhubungan":"#. Contact Details","#. PEMBAYARAN: Pesanan sah selepas bayaran diterima. Kami berhak membatalkan pesanan bermasalah dengan bayaran balik penuh.":"#. PAYMENT: Orders are valid after payment is received. We may cancel problem orders with a full refund.","#. PENDEDAHAN PIHAK KETIGA":"#. DISCLOSURE TO THIRD PARTIES","#. Pendedahan Kepada Pihak Ketiga":"#. Disclosure to Third Parties","#. Pengecualian":"#. Exceptions","#. Pesanan, Harga & Pembayaran":"#. Orders, Prices & Payment","#. Proses Bayaran Balik":"#. Refund Process","#. TEMPOH BAYARAN BALIK: Diproses dalam":"#. REFUND PERIOD: Processed within","#. TUJUAN PEMPROSESAN":"#. PURPOSE OF PROCESSING","#. Tujuan Pemprosesan Data":"#. Purpose of Data Processing","#. Undang-Undang Mentadbir":"#. Governing Law","#–# hari bekerja":"#–# working days","(\"kami\") komited melindungi data peribadi anda selaras dengan Akta Perlindungan Data Peribadi # (Akta # / PDPA Malaysia).":"(\"we\") is committed to protecting your personal data in line with the Personal Data Protection Act # (Act # / PDPA Malaysia).","(\"kami\") menghormati privasi anda dan komited melindungi data peribadi anda selaras dengan":"(\"we\") respects your privacy and is committed to protecting your personal data in line with",". Dasar ini menerangkan bagaimana kami mengumpul, menggunakan, menyimpan dan melindungi data anda apabila anda melayari":". This policy explains how we collect, use, store and protect your data when you browse",". Harga dipaparkan dalam Ringgit Malaysia (RM).":". Prices are shown in Malaysian Ringgit (RM).",". Kami berhak mengemas kini spesifikasi, harga atau ketersediaan tanpa notis awal bagi pesanan yang belum disahkan.":". We may update specifications, prices or availability without prior notice for unconfirmed orders.",". Sila rujuk penasihat undang-undang bertauliah jika perlu.":". Please see a qualified legal adviser if needed.",".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.","1. DATA YANG DIKUMPUL":"1. DATA COLLECTED","1. Jenis Data Peribadi Yang Dikumpul":"1. Types of Personal Data Collected","1. KELAYAKAN: Permohonan pulangan diterima dalam tempoh":"1. ELIGIBILITY: Return requests are accepted within","1. KELAYAKAN: Tiada pulangan bagi produk digital / tempahan khas kecuali fail rosak teknikal atau caj berganda.":"1. ELIGIBILITY: No returns for digital products / custom orders unless the file is technically broken or was charged twice.","1. Kelayakan Pulangan":"1. Return Eligibility","1. SKOP: Perkhidmatan merangkumi":"1. SCOPE: Perkhidmatan merangkumi","1. Skop Perkhidmatan":"1. Service Scope","<!-- Seksyen":"<!-- Sections","Akta Perlindungan Data Peribadi # (Akta # / PDPA Malaysia)":"Personal Data Protection Act # (Act # / PDPA Malaysia)","Alamat Pejabat":"Office Address","Alamat penghantaran dan bil":"Delivery and billing address","Anda berhak memohon akses, pembetulan data yang tidak tepat, mengehadkan pemprosesan atau menarik balik persetujuan pemasaran pada bila-bila masa dengan menghubungi Pegawai Privasi kami di":"You may request access, correction of inaccurate data, limits on processing or withdrawal of marketing consent at any time by contacting our Privacy Officer at","Barangan masih belum digunakan, dalam keadaan asal dan pembungkusan lengkap.":"Goods are unused, in original condition and complete packaging.","Bergantung kepada interaksi anda dengan perkhidmatan":"Depending on how you interact with the service","Bergantung kepada interaksi anda dengan perkhidmatan (E-dagang / Kedai Online), kami mungkin mengumpul":"Depending on how you interact with the service (E-commerce / Online Shop), we may collect","Bergantung kepada interaksi anda dengan perkhidmatan (Pendidikan / Kursus), kami mungkin mengumpul":"Depending on how you interact with the service (Education / Courses), we may collect","Bergantung kepada interaksi anda dengan perkhidmatan (Perkhidmatan / Agensi), kami mungkin mengumpul":"Depending on how you interact with the service (Services / Agency), we may collect","Bergantung kepada interaksi anda dengan perkhidmatan (Produk Digital / SaaS), kami mungkin mengumpul":"Depending on how you interact with the service (Digital Products / SaaS), we may collect","CSS templat disalin":"Template CSS copied","DASAR PRIVASI & NOTIS PDPA":"PRIVACY POLICY & PDPA NOTICE","Dasar Privasi & Notis Perlindungan Data Peribadi (PDPA)":"Privacy Policy & Personal Data Protection Notice (PDPA)","Data teknikal termasuk alamat IP, jenis pelayar dan kuki analitik":"Technical data including IP address, browser type and analytics cookies","Dengan melayari":"By browsing","Dengan mengakses atau menggunakan laman web":"By accessing or using the website","Dokumen ini dijana daripada templat rujukan umum dan":"This document is generated from a general reference template and","E-dagang / Kedai Online":"E-commerce / Online Shop","E-mel":"Email","E-mel: privasi@nusakarya.contoh":"Email: privasi@nusakarya.contoh","Fail":"File","Gagal salin":"Copy failed","HTML + CSS div.disclaimer disalin":"HTML + CSS div.disclaimer copied","HTML + CSS header.top disalin":"HTML + CSS header.top copied","HTML + CSS main.wrap disalin":"HTML + CSS main.wrap copied","HUBUNGI":"CONTACT","Hantar e-mel ke":"Send an email to","Hubungi kami di":"Contact us at","Item jualan penghabisan stok, produk kebersihan yang telah dibuka meterainya, serta perkhidmatan yang telah siap dilaksanakan tidak layak untuk pulangan melainkan ditetapkan sebaliknya di bawah undang-undang perlindungan pengguna Malaysia.":"Clearance items, hygiene products with broken seals, and completed services are not eligible for return unless otherwise required by Malaysian consumer protection law.","JS seksyen header.top disalin (# baris)":"JS for section header.top copied (# lines)","JS seksyen main.wrap disalin (# baris)":"JS for section main.wrap copied (# lines)","JS templat disalin":"Template JS copied","Kami berhak membatalkan pesanan sekiranya berlaku ralat harga teknikal atau disyaki aktiviti penipuan, dengan pemulangan penuh bayaran.":"We may cancel an order in case of a technical pricing error or suspected fraud, with a full refund.","Kami melaksanakan langkah keselamatan pentadbiran dan teknikal yang munasabah (termasuk penyulitan HTTPS) untuk mengelakkan akses tanpa kebenaran. Data hanya disimpan selama mana perlu bagi memenuhi tujuan asal atau kewajipan statutori.":"We take reasonable administrative and technical security measures (including HTTPS encryption) to prevent unauthorised access. Data is kept only as long as needed for its original purpose or statutory obligations.","Kami tidak menjual data anda. Data hanya dikongsi dengan kurier, gerbang pembayaran atau pihak berkuasa jika perlu.":"We do not sell your data. Data is only shared with couriers, payment gateways or authorities if needed.","Kami tidak menjual data peribadi anda. Data hanya boleh dikongsi secara terhad dengan penyedia perkhidmatan yang sah seperti kurier penghantaran, gerbang pembayaran berlesen, penyedia pengehosan dan pihak berkuasa sekiranya dikehendaki undang-undang.":"We do not sell your personal data. Data may only be shared in a limited way with legitimate service providers such as delivery couriers, licensed payment gateways, hosting providers and the authorities where required by law.","Keluar":"Out","Khidmat pelanggan dan sokongan teknikal.":"Customer service and technical support.","Kod HTML":"HTML code","Kod HTML disalin!":"HTML code copied!","Kod atau teks dokumen":"Code or document text","Kos penghantaran pulangan ditanggung pembeli kecuali jika barang rosak atau tersilap hantar oleh pihak kami.":"Return shipping is paid by the buyer unless the item is damaged or was sent wrongly by us.","Kuat kuasa":"Effective","Kuat kuasa: # Disember # · Nusa Karya Digital Sdn Bhd (# (rekaan))":"Effective: # December # · Nusa Karya Digital Sdn Bhd (# (fictional))","Laman":"Site","Laman ini menyediakan maklumat serta transaksi bagi kategori":"This site provides information and transactions for the category","Maklumat asas yang anda serahkan secara sukarela melalui borang laman web":"Basic information you submit voluntarily through website forms","Mematuhi keperluan perakaunan, cukai dan perundangan Malaysia yang berkuat kuasa.":"Complies with current Malaysian accounting, tax and legal requirements.","Memproses pesanan, tempahan, invois dan penyampaian perkhidmatan.":"Processing orders, bookings, invoices and service delivery.","Memproses pesanan, tempahan, invois dan penyampaian produk atau perkhidmatan.":"Processing orders, bookings, invoices and delivery of products or services.","Menambah baik pengalaman pengguna serta keselamatan laman web kami.":"Improving the user experience and security of our website.","Menjawab pertanyaan khidmat pelanggan dan memberi sokongan teknikal.":"Answering customer service enquiries and giving technical support.","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Nama Syarikat Anda":"Your Company Name","Nama penuh, alamat e-mel dan nombor telefon/WhatsApp":"Full name, email address and phone/WhatsApp number","Nusa Karya Digital Sdn Bhd (\"kami\") menghormati privasi anda dan komited melindungi data peribadi anda selaras dengan":"Nusa Karya Digital Sdn Bhd (\"we\") respects your privacy and is committed to protecting your personal data in line with","Nusa Karya Digital Sdn Bhd (# (rekaan))":"Nusa Karya Digital Sdn Bhd (# (fictional))","Oleh kerana sifat produk digital / tempahan khas yang tidak boleh dipulangkan selepas dihantar atau dimuat turun":"Because digital products / custom orders cannot be returned after being delivered or downloaded","PENAFIAN: Templat rujukan umum sahaja — bukan nasihat guaman.":"DISCLAIMER: General reference template only — not legal advice.","POLISI PULANGAN & BAYARAN BALIK":"RETURN & REFUND POLICY","Pematuhan cukai, perakaunan dan perundangan Malaysia.":"Compliance with Malaysian tax, accounting and law.","Penafian":"Disclaimer","Pendidikan / Kursus":"Education / Courses","Perkhidmatan / Agensi":"Services / Agencies","Pesanan hanya dianggap sah selepas bayaran penuh atau deposit yang dipersetujui diterima.":"Orders are only valid once full payment or the agreed deposit is received.","Polisi Pulangan":"Return Policy","Polisi Pulangan & Bayaran Balik":"Return & Refund Policy","Produk Digital / SaaS":"Digital Products / SaaS","Rekod pesanan serta status transaksi melalui gerbang pembayaran pihak ketiga (FPX/kad)":"Order records and transaction status through a third-party payment gateway (FPX/card)","Resit pembelian asal atau nombor pesanan disertakan.":"Original purchase receipt or order number included.","Salin CSS":"Copy CSS","Salin HTML":"Copy HTML","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Segala teks, grafik, logo, susun atur dan bahan digital di":"All text, graphics, logos, layouts and digital materials at","Segala teks, grafik, logo, susun atur dan bahan digital di https://nusakarya.contoh adalah hak milik Nusa Karya Digital Sdn Bhd atau pemberi lesen kami. Penyalinan semula bagi tujuan komersial tanpa kebenaran bertulis adalah dilarang.":"All text, graphics, logos, layouts and digital materials at https://nusakarya.contoh belong to Nusa Karya Digital Sdn Bhd or our licensors. Copying for commercial purposes without written permission is prohibited.","Seksyen":"Sections","Semua harga dipaparkan dalam Ringgit Malaysia (RM) melainkan dinyatakan sebaliknya.":"All prices are in Malaysian Ringgit (RM) unless stated otherwise.","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Setakat yang dibenarkan undang-undang Malaysia":"As far as Malaysian law allows","Setakat yang dibenarkan undang-undang Malaysia, Nusa Karya Digital Sdn Bhd tidak bertanggungjawab atas sebarang kerugian tidak langsung, kehilangan keuntungan atau gangguan perkhidmatan pihak ketiga di luar kawalan munasabah kami.":"As far as Malaysian law allows, Nusa Karya Digital Sdn Bhd is not liable for any indirect loss, loss of profit or third-party service disruption beyond our reasonable control.","Setelah tuntutan disemak dan diluluskan, bayaran balik akan dikreditkan ke akaun bank asal atau kaedah pembayaran asal anda dalam tempoh":"Once the claim is checked and approved, the refund will be credited to your original bank account or payment method within","TERMA & SYARAT PENGGUNAAN":"TERMS & CONDITIONS OF USE","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","Tarikh kuat kuasa":"Effective Date","Teks dokumen disalin!":"Document text copied!","Templat rujukan umum sahaja":"General reference template only","Terma & Syarat Penggunaan":"Terms & Conditions of Use","Terma ini ditadbir dan ditafsirkan mengikut undang-undang Malaysia. Sebarang pertanyaan boleh dihantar ke":"These terms are governed by and interpreted under the laws of Malaysia. Any questions can be sent to","Tetapan contoh dipulihkan":"Sample settings restored","Tiada":"None","adalah hak milik":"belong to","anda bersetuju mematuhi terma berikut":"you agree to follow these terms","atau pemberi lesen kami. Penyalinan semula bagi tujuan komersial tanpa kebenaran bertulis adalah dilarang.":"atau pemberi lesen kami. Copying for commercial purposes without written permission is prohibited.","baris)":"row)","bersama bukti gambar/video sekiranya barang rosak semasa diterima.":"with photo/video proof if the item arrives damaged.","bersama nombor pesanan dan bukti bergambar.":"with the order number and photo evidence.","bukan nasihat guaman":"not legal advice","dari":"from","dengan tajuk":"with the title","dimuat turun":"downloaded","disalin":"copied","flex gap-# + state JS sendiri":"flex gap-# + own JS state","hanya":"only","hari dari tarikh terima (keadaan asal + resit).":"days from the date received (original condition + receipt).","kami":"us","kami mungkin mengumpul":"we may collect","kecuali jika fail rosak secara teknikal atau berlaku caj berganda.":"unless the file is technically broken or a double charge occurred.","pulangan":"returns","seksyen":"sections","selepas kelulusan.":"after approval.","semua jualan adalah muktamad dan tiada pemulangan wang":"all sales are final with no refunds","templat":"templates","terma":"terms","tidak bertanggungjawab atas sebarang kerugian tidak langsung, kehilangan keuntungan atau gangguan perkhidmatan pihak ketiga di luar kawalan munasabah kami.":"is not liable for any indirect loss, loss of profit or third-party service disruption beyond our reasonable control.","untuk memohon akses, kemas kini atau pemadaman data pemasaran.":"to request access, updates or deletion of marketing data.","yang dikendalikan oleh Nusa Karya Digital Sdn Bhd, anda bersetuju untuk terikat dengan Terma & Syarat ini.":"operated by Nusa Karya Digital Sdn Bhd, you agree to be bound by these Terms & Conditions.","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <h1>Privacy Policy (PDPA), Terms &amp; Return Policy Generator</h1>
+      <p>Fill in your business details → generate ready-to-use text &amp; HTML in the context of the Personal Data Protection Act 2010 (Malaysia).</p>
+    </div>
+    <button type="button" class="btn" id="resetBtn" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff">Reload Example</button>
+  </div>
+</header>
+
+<div class="disclaimer" role="note">
+  <div class="wrap">
+    <strong>⚠ DISCLAIMER:</strong>
+    <span>General reference template only — <strong>not legal advice</strong>. Businesses that process sensitive data, finances or large-scale transactions are encouraged to review the final document with a qualified lawyer for full compliance with PDPA 2010 (Act 709) &amp; the Consumer Protection Act 1999.</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid">
+    <form class="panel" id="cfgForm" onsubmit="return false">
+      <h2>1. Company &amp; Website Details</h2>
+      <div class="f">
+        <label for="coName">Company / Business Name</label>
+        <input type="text" id="coName" value="Nusa Karya Digital Sdn Bhd">
+      </div>
+      <div class="g2">
+        <div class="f">
+          <label for="coSsm">No. SSM registration</label>
+          <input type="text" id="coSsm" value="202401009876 (rekaan)">
+        </div>
+        <div class="f">
+          <label for="coType">Business Type</label>
+          <select id="coType">
+            <option value="E-dagang / Kedai Online">E-commerce / Online Shop</option>
+            <option value="Perkhidmatan / Agensi">Services / Agencies</option>
+            <option value="Produk Digital / SaaS">Digital Products / SaaS</option>
+            <option value="Pendidikan / Kursus">Education / Courses</option>
+          </select>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="f">
+          <label for="coDomain">Domain / Site URL</label>
+          <input type="text" id="coDomain" value="https://nusakarya.contoh">
+        </div>
+        <div class="f">
+          <label for="coEmail">Official / Privacy Email</label>
+          <input type="email" id="coEmail" value="privasi@nusakarya.contoh">
+        </div>
+      </div>
+      <div class="f">
+        <label for="coAddr">Office Address &amp; Phone</label>
+        <textarea id="coAddr">No. 24-2, Jalan Solaris 3, 50480 Kuala Lumpur · Tel: 03-0000 4567</textarea>
+      </div>
+
+      <h2>2. Personal Data Collected</h2>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" class="data-chk" value="Nama penuh, alamat e-mel dan nombor telefon/WhatsApp" checked> Full name, email &amp; phone/WhatsApp no.</label>
+        <label class="chk"><input type="checkbox" class="data-chk" value="Alamat penghantaran dan bil" checked> Delivery &amp; billing address</label>
+        <label class="chk"><input type="checkbox" class="data-chk" value="Rekod pesanan serta status transaksi melalui gerbang pembayaran pihak ketiga (FPX/kad)" checked> FPX / card transaction records (processed by the payment gateway)</label>
+        <label class="chk"><input type="checkbox" class="data-chk" value="Data teknikal termasuk alamat IP, jenis pelayar dan kuki analitik" checked> Cookies, IP address &amp; site analytics</label>
+      </div>
+
+      <h2>3. Return &amp; Refund Policy</h2>
+      <div class="g2">
+        <div class="f">
+          <label for="retDays">Return Period</label>
+          <select id="retDays">
+            <option value="7">7 days from the date of receipt</option>
+            <option value="14" selected>14 days from the date of receipt</option>
+            <option value="30">30 days from the date of receipt</option>
+            <option value="0">No returns (digital products / custom orders)</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="refDays">Refund Processing Time</label>
+          <select id="refDays">
+            <option value="5–7 hari bekerja" selected>5–7 working days</option>
+            <option value="7–14 hari bekerja">7–14 working days</option>
+            <option value="3–5 hari bekerja">3–5 working days</option>
+          </select>
+        </div>
+      </div>
+      <div class="f">
+        <label for="effDate">Effective Date</label>
+        <input type="date" id="effDate">
+      </div>
+    </form>
+
+    <section class="panel" aria-live="polite">
+      <div class="out-head">
+        <div class="tabs" role="tablist" id="docTabs">
+          <button type="button" class="tab" role="tab" data-tab="pdpa" aria-selected="true">Privacy Policy (PDPA)</button>
+          <button type="button" class="tab" role="tab" data-tab="terma" aria-selected="false">Terms of Use</button>
+          <button type="button" class="tab" role="tab" data-tab="pulangan" aria-selected="false">Return Policy</button>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn btn-p" id="copyTxtBtn">Copy text</button>
+          <button type="button" class="btn" id="copyHtmlBtn">Copy HTML</button>
+          <button type="button" class="btn" id="dlHtmlBtn">Download .html</button>
+        </div>
+      </div>
+
+      <div class="mode-bar">
+        <span>Display:</span>
+        <button type="button" id="viewPreview" class="on">Document Preview</button>
+        <button type="button" id="viewHtml">HTML code</button>
+        <button type="button" id="viewText">Plain Text</button>
+      </div>
+
+      <article class="doc-preview" id="previewPane"></article>
+      <textarea class="code-out" id="codePane" readonly style="display:none" aria-label="Code or document text"></textarea>
+    </section>
+  </div>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  let activeTab = 'pdpa';
+  let viewMode = 'preview';
+  const $ = (id) => document.getElementById(id);
+
+  function toast(m){
+    const t = $('toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200);
+  }
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function copyStr(str, label){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(str).then(() => toast(label), () => fallbackCopy(str, label));
+    }else{
+      fallbackCopy(str, label);
+    }
+  }
+  function fallbackCopy(str, label){
+    const a = document.createElement('textarea'); a.value = str; a.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(a); a.select();
+    try{ document.execCommand('copy'); toast(label); }catch(_){ toast('Gagal salin'); }
+    a.remove();
+  }
+
+  function getData(){
+    const rawDate = $('effDate').value;
+    let niceDate = new Date().toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'});
+    if(rawDate){
+      const d = new Date(rawDate + 'T00:00:00');
+      if(!isNaN(d)) niceDate = d.toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'});
+    }
+    const collected = Array.from(document.querySelectorAll('.data-chk:checked')).map(c => c.value);
+    return {
+      co: $('coName').value.trim() || 'Nama Syarikat Anda',
+      ssm: $('coSsm').value.trim() || 'Tiada',
+      type: $('coType').value,
+      domain: $('coDomain').value.trim() || 'https://contoh.my',
+      email: $('coEmail').value.trim() || 'privasi@contoh.my',
+      addr: $('coAddr').value.trim() || 'Alamat Pejabat',
+      retDays: Number($('retDays').value),
+      refDays: $('refDays').value,
+      date: niceDate,
+      collected: collected.length ? collected : ['Maklumat asas yang anda serahkan secara sukarela melalui borang laman web']
+    };
+  }
+
+  function buildDoc(tab, d){
+    const disclaimerHtml = `<div class="doc-note"><strong>Disclaimer:</strong> This document is generated from a general reference template and is <strong>not legal advice</strong>. Please see a qualified legal adviser if needed.</div>`;
+    const disclaimerTxt = '[PENAFIAN: Templat rujukan umum sahaja — bukan nasihat guaman.]\n\n';
+
+    if(tab === 'pdpa'){
+      const html = `
+<h3>Dasar Privasi &amp; Notis Perlindungan Data Peribadi (PDPA)</h3>
+<p><small>Kuat kuasa: ${esc(d.date)} · ${esc(d.co)} (${esc(d.ssm)})</small></p>
+${disclaimerHtml}
+<p>${esc(d.co)} ("kami") menghormati privasi anda dan komited melindungi data peribadi anda selaras dengan <strong>Akta Perlindungan Data Peribadi 2010 (Akta 709 / PDPA Malaysia)</strong>. Dasar ini menerangkan bagaimana kami mengumpul, menggunakan, menyimpan dan melindungi data anda apabila anda melayari <strong>${esc(d.domain)}</strong>.</p>
+<h4>1. Jenis Data Peribadi Yang Dikumpul</h4>
+<p>Bergantung kepada interaksi anda dengan perkhidmatan (${esc(d.type)}), kami mungkin mengumpul:</p>
+<ul>${d.collected.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+<h4>2. Tujuan Pemprosesan Data</h4>
+<ul>
+  <li>Memproses pesanan, tempahan, invois dan penyampaian produk atau perkhidmatan.</li>
+  <li>Menjawab pertanyaan khidmat pelanggan dan memberi sokongan teknikal.</li>
+  <li>Mematuhi keperluan perakaunan, cukai dan perundangan Malaysia yang berkuat kuasa.</li>
+  <li>Menambah baik pengalaman pengguna serta keselamatan laman web kami.</li>
+</ul>
+<h4>3. Pendedahan Kepada Pihak Ketiga</h4>
+<p>Kami tidak menjual data peribadi anda. Data hanya boleh dikongsi secara terhad dengan penyedia perkhidmatan yang sah seperti kurier penghantaran, gerbang pembayaran berlesen, penyedia pengehosan dan pihak berkuasa sekiranya dikehendaki undang-undang.</p>
+<h4>4. Keselamatan &amp; Tempoh Penyimpanan</h4>
+<p>Kami melaksanakan langkah keselamatan pentadbiran dan teknikal yang munasabah (termasuk penyulitan HTTPS) untuk mengelakkan akses tanpa kebenaran. Data hanya disimpan selama mana perlu bagi memenuhi tujuan asal atau kewajipan statutori.</p>
+<h4>5. Hak Anda Di Bawah PDPA Malaysia</h4>
+<p>Anda berhak memohon akses, pembetulan data yang tidak tepat, mengehadkan pemprosesan atau menarik balik persetujuan pemasaran pada bila-bila masa dengan menghubungi Pegawai Privasi kami di <strong>${esc(d.email)}</strong>.</p>
+<h4>6. Maklumat Perhubungan</h4>
+<p>${esc(d.co)} (${esc(d.ssm)})<br>${esc(d.addr)}<br>E-mel: ${esc(d.email)}</p>`.trim();
+
+      const text = disclaimerTxt + [
+        `DASAR PRIVASI & NOTIS PDPA — ${d.co.toUpperCase()}`,
+        `Tarikh kuat kuasa: ${d.date} | SSM: ${d.ssm} | Laman: ${d.domain}`,
+        '',
+        `${d.co} ("kami") komited melindungi data peribadi anda selaras dengan Akta Perlindungan Data Peribadi 2010 (Akta 709 / PDPA Malaysia).`,
+        '',
+        '1. DATA YANG DIKUMPUL',
+        ...d.collected.map(x => '- ' + x),
+        '',
+        '2. TUJUAN PEMPROSESAN',
+        '- Memproses pesanan, tempahan, invois dan penyampaian perkhidmatan.',
+        '- Khidmat pelanggan dan sokongan teknikal.',
+        '- Pematuhan cukai, perakaunan dan perundangan Malaysia.',
+        '',
+        '3. PENDEDAHAN PIHAK KETIGA',
+        'Kami tidak menjual data anda. Data hanya dikongsi dengan kurier, gerbang pembayaran atau pihak berkuasa jika perlu.',
+        '',
+        '4. HAK AKSES & PEMBETULAN (PDPA)',
+        `Hubungi kami di ${d.email} untuk memohon akses, kemas kini atau pemadaman data pemasaran.`,
+        '',
+        `HUBUNGI: ${d.co} | ${d.addr} | ${d.email}`
+      ].join('\n');
+      return { html, text, file:'dasar-privasi-pdpa.html' };
+    }
+
+    if(tab === 'terma'){
+      const html = `
+<h3>Terma &amp; Syarat Penggunaan</h3>
+<p><small>Kuat kuasa: ${esc(d.date)} · ${esc(d.co)} (${esc(d.ssm)})</small></p>
+${disclaimerHtml}
+<p>By accessing or using the <strong>${esc(d.domain)}</strong> website operated by ${esc(d.co)}, you agree to be bound by these Terms &amp; Conditions.</p>
+<h4>1. Skop Perkhidmatan</h4>
+<p>This site provides information and transactions for the <strong>${esc(d.type)}</strong> category. We may update specifications, prices or availability without prior notice for unconfirmed orders.</p>
+<h4>2. Pesanan, Harga &amp; Pembayaran</h4>
+<ul>
+  <li>Semua harga dipaparkan dalam Ringgit Malaysia (RM) melainkan dinyatakan sebaliknya.</li>
+  <li>Pesanan hanya dianggap sah selepas bayaran penuh atau deposit yang dipersetujui diterima.</li>
+  <li>Kami berhak membatalkan pesanan sekiranya berlaku ralat harga teknikal atau disyaki aktiviti penipuan, dengan pemulangan penuh bayaran.</li>
+</ul>
+<h4>3. Harta Intelek</h4>
+<p>Segala teks, grafik, logo, susun atur dan bahan digital di ${esc(d.domain)} adalah hak milik ${esc(d.co)} atau pemberi lesen kami. Penyalinan semula bagi tujuan komersial tanpa kebenaran bertulis adalah dilarang.</p>
+<h4>4. Had Liabiliti</h4>
+<p>Setakat yang dibenarkan undang-undang Malaysia, ${esc(d.co)} tidak bertanggungjawab atas sebarang kerugian tidak langsung, kehilangan keuntungan atau gangguan perkhidmatan pihak ketiga di luar kawalan munasabah kami.</p>
+<h4>5. Undang-Undang Mentadbir</h4>
+<p>Terma ini ditadbir dan ditafsirkan mengikut undang-undang Malaysia. Sebarang pertanyaan boleh dihantar ke <strong>${esc(d.email)}</strong>.</p>`.trim();
+
+      const text = disclaimerTxt + [
+        `TERMA & SYARAT PENGGUNAAN — ${d.co.toUpperCase()}`,
+        `Tarikh kuat kuasa: ${d.date} | Laman: ${d.domain}`,
+        '',
+        `Dengan melayari ${d.domain}, anda bersetuju mematuhi terma berikut:`,
+        '1. SKOP: Perkhidmatan merangkumi ' + d.type + '. Harga dipaparkan dalam Ringgit Malaysia (RM).',
+        '2. PEMBAYARAN: Pesanan sah selepas bayaran diterima. Kami berhak membatalkan pesanan bermasalah dengan bayaran balik penuh.',
+        '3. HARTA INTELEK: Semua kandungan laman adalah hak milik ' + d.co + '.',
+        '4. HAD LIABILITI: Tertakluk kepada undang-undang Malaysia yang berkuat kuasa.',
+        `5. HUBUNGI: ${d.email} | ${d.addr}`
+      ].join('\n');
+      return { html, text, file:'terma-penggunaan.html' };
+    }
+
+    const retSection = d.retDays === 0
+      ? `<p>Oleh kerana sifat produk digital / tempahan khas yang tidak boleh dipulangkan selepas dihantar atau dimuat turun, <strong>semua jualan adalah muktamad dan tiada pemulangan wang</strong> kecuali jika fail rosak secara teknikal atau berlaku caj berganda.</p>`
+      : `<p>Customers can request a return or exchange within <strong>${d.retDays} days</strong> of receiving the goods, subject to the following conditions:</p>
+         <ul>
+           <li>Barangan masih belum digunakan, dalam keadaan asal dan pembungkusan lengkap.</li>
+           <li>Resit pembelian asal atau nombor pesanan disertakan.</li>
+           <li>Kos penghantaran pulangan ditanggung pembeli kecuali jika barang rosak atau tersilap hantar oleh pihak kami.</li>
+         </ul>`;
+
+    const html = `
+<h3>Polisi Pulangan &amp; Bayaran Balik</h3>
+<p><small>Kuat kuasa: ${esc(d.date)} · ${esc(d.co)} (${esc(d.ssm)})</small></p>
+${disclaimerHtml}
+<h4>1. Kelayakan Pulangan</h4>
+${retSection}
+<h4>2. Cara Membuat Tuntutan</h4>
+<p>Send an email to <strong>${esc(d.email)}</strong> with the subject <em>"Return Request — [Order No.]"</em> and photo/video proof if the item arrives damaged.</p>
+<h4>3. Proses Bayaran Balik</h4>
+<p>Setelah tuntutan disemak dan diluluskan, bayaran balik akan dikreditkan ke akaun bank asal atau kaedah pembayaran asal anda dalam tempoh <strong>${esc(d.refDays)}</strong>.</p>
+<h4>4. Pengecualian</h4>
+<p>Item jualan penghabisan stok, produk kebersihan yang telah dibuka meterainya, serta perkhidmatan yang telah siap dilaksanakan tidak layak untuk pulangan melainkan ditetapkan sebaliknya di bawah undang-undang perlindungan pengguna Malaysia.</p>`.trim();
+
+    const text = disclaimerTxt + [
+      `POLISI PULANGAN & BAYARAN BALIK — ${d.co.toUpperCase()}`,
+      `Tarikh kuat kuasa: ${d.date} | Laman: ${d.domain}`,
+      '',
+      d.retDays === 0
+        ? '1. KELAYAKAN: Tiada pulangan bagi produk digital / tempahan khas kecuali fail rosak teknikal atau caj berganda.'
+        : `1. KELAYAKAN: Permohonan pulangan diterima dalam tempoh ${d.retDays} hari dari tarikh terima (keadaan asal + resit).`,
+      `2. CARA TUNTUTAN: E-mel ke ${d.email} bersama nombor pesanan dan bukti bergambar.`,
+      `3. TEMPOH BAYARAN BALIK: Diproses dalam ${d.refDays} selepas kelulusan.`,
+      `4. HUBUNGI: ${d.co} | ${d.addr}`
+    ].join('\n');
+    return { html, text, file:'polisi-pulangan.html' };
+  }
+
+  let currentOut = { html:'', text:'', file:'dokumen.html' };
+
+  function render(){
+    const d = getData();
+    currentOut = buildDoc(activeTab, d);
+    $('previewPane').innerHTML = currentOut.html;
+    if(viewMode === 'preview'){
+      $('previewPane').style.display = 'block';
+      $('codePane').style.display = 'none';
+    }else{
+      $('previewPane').style.display = 'none';
+      $('codePane').style.display = 'block';
+      $('codePane').value = viewMode === 'html'
+        ? `<section class="dokumen-undang-undang">\n${currentOut.html}\n</section>`
+        : currentOut.text;
+    }
+  }
+
+  $('docTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tab]');
+    if(!b) return;
+    activeTab = b.dataset.tab;
+    document.querySelectorAll('#docTabs .tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    render();
+  });
+
+  function setMode(m){
+    viewMode = m;
+    $('viewPreview').classList.toggle('on', m === 'preview');
+    $('viewHtml').classList.toggle('on', m === 'html');
+    $('viewText').classList.toggle('on', m === 'text');
+    render();
+  }
+  $('viewPreview').addEventListener('click', () => setMode('preview'));
+  $('viewHtml').addEventListener('click', () => setMode('html'));
+  $('viewText').addEventListener('click', () => setMode('text'));
+
+  $('cfgForm').addEventListener('input', render);
+  $('cfgForm').addEventListener('change', render);
+
+  $('copyTxtBtn').addEventListener('click', () => copyStr(currentOut.text, 'Teks dokumen disalin!'));
+  $('copyHtmlBtn').addEventListener('click', () => copyStr(`<section>\n${currentOut.html}\n</section>`, 'Kod HTML disalin!'));
+  $('dlHtmlBtn').addEventListener('click', () => {
+    const full = `<!DOCTYPE html>\n<html lang="ms">\n<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${activeTab.toUpperCase()}</title><style>body{font-family:system-ui,sans-serif;max-width:780px;margin:32px auto;padding:0 18px;line-height:1.65;color:#0f172a}.doc-note{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 12px;margin:12px 0}</style></head>\n<body>\n${currentOut.html}\n</body>\n</html>`;
+    const blob = new Blob([full], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = currentOut.file;
+    a.click(); URL.revokeObjectURL(url);
+    toast('Fail ' + currentOut.file + ' dimuat turun');
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    $('coName').value = 'Nusa Karya Digital Sdn Bhd';
+    $('coSsm').value = '202401009876 (rekaan)';
+    $('coType').value = 'E-dagang / Kedai Online';
+    $('coDomain').value = 'https://nusakarya.contoh';
+    $('coEmail').value = 'privasi@nusakarya.contoh';
+    $('coAddr').value = 'No. 24-2, Jalan Solaris 3, 50480 Kuala Lumpur · Tel: 03-0000 4567';
+    $('retDays').value = '14';
+    $('refDays').value = '5–7 hari bekerja';
+    document.querySelectorAll('.data-chk').forEach(c => { c.checked = true; });
+    render();
+    toast('Tetapan contoh dipulihkan');
+  });
+
+  $('effDate').value = new Date().toLocaleDateString('en-CA');
+  render();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>dok-pdpa-terma.html</b> · one file (HTML + CSS + JS) · <b>25 KB</b> · <b>0</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Live document preview</li><li>3 policy tabs</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>Fill in business details → generate a PDPA Privacy Policy, Terms &amp; Refund Policy</li><li>Copy HTML or plain text + a not-legal-advice disclaimer</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#16a34a"></i>Light</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity only, suitable for old phones.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsive)</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">setTimeout</span><span class="">Clipboard API</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>tabs</td><td><code>flex gap-2 + state JS sendiri</code></td><td><code>.nav.nav-tabs + data-bs-toggle=&quot;tab&quot;</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>button</td><td><code>px-4 py-2 rounded-lg hover:-translate-y-0.5 transition</code></td><td><code>.btn .btn-primary</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/dok-pdpa-terma.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="dok-pdpa-terma">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

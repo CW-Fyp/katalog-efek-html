@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "penuh-kerja" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/penuh-kerja.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KerjayaMY — Job Portal, Resume Builder &amp; ATS Employer Portal</title>
+<style>
+:root{
+  --brand:#1e40af;
+  --brand-d:#1e3a8a;
+  --brand-s:#dbeafe;
+  --acc:#059669;
+  --acc-s:#d1fae5;
+  --bg:#f4f7fb;
+  --sf:#ffffff;
+  --ink:#0f172a;
+  --mu:#475569;
+  --ln:#dde5f0;
+  --wn:#b45309;
+  --wns:#fef3c7;
+  --bd:#dc2626;
+  --bds:#fee2e2;
+  --r:16px;
+  --sh:0 4px 20px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font:15px/1.6 "Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-width:0}
+a{color:var(--brand)}
+svg{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+
+.rolebar{background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 14px}
+.rolebar .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rbtns{display:flex;gap:6px;flex-wrap:wrap}
+.rbtns button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:4px 11px;font:600 12px inherit;cursor:pointer}
+.rbtns button.on{background:var(--acc);border-color:var(--acc)}
+
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.navin{max-width:1200px;margin:0 auto;padding:0 18px;min-height:64px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--acc));color:#fff;font-size:17px}
+nav.links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+nav.links a{text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 11px;border-radius:10px;white-space:nowrap}
+nav.links a:hover{background:var(--brand-s)}
+nav.links a.on{background:var(--brand);color:#fff}
+.badge-n{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;margin-left:4px}
+.burger{display:none;margin-left:auto;border:1px solid var(--ln);background:#fff;border-radius:10px;width:42px;height:40px;font-size:20px;cursor:pointer}
+@media(max-width:920px){
+  .burger{display:grid;place-items:center}
+  nav.links{display:none;position:absolute;left:0;right:0;top:64px;background:#fff;flex-direction:column;align-items:stretch;padding:12px 18px 18px;border-bottom:1px solid var(--ln);box-shadow:0 16px 32px rgba(0,0,0,.1)}
+  nav.links.open{display:flex}
+}
+
+main{min-height:66vh;padding:24px 0 56px}
+h1{font-size:clamp(26px,4.6vw,44px);line-height:1.12;letter-spacing:-.03em}
+h2{font-size:clamp(20px,3vw,27px);letter-spacing:-.02em;margin-bottom:6px}
+h3{font-size:17px}
+.sub{color:var(--mu);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:10px 16px;font:700 14px inherit;background:var(--brand);color:#fff;cursor:pointer;text-decoration:none;min-height:40px;transition:transform .15s,background .15s}
+.btn:hover{background:var(--brand-d);transform:translateY(-1px)}
+.btn.acc{background:var(--acc)}.btn.acc:hover{background:#047857}
+.btn.o{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}.btn.o:hover{background:var(--brand-s)}
+.btn.g{background:#e2e8f0;color:var(--ink)}
+.btn.d{background:var(--bd)}
+.btn.s{padding:6px 11px;min-height:33px;font-size:13px;border-radius:9px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--brand-s);color:var(--brand-d)}
+.pill.ok{background:var(--acc-s);color:#065f46}
+.pill.wn{background:var(--wns);color:var(--wn)}
+.pill.bd{background:var(--bds);color:var(--bd)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:18px;box-shadow:var(--sh);min-width:0}
+.card.ho{transition:transform .18s,box-shadow .18s,border-color .18s}.card.ho:hover{transform:translateY(-3px);border-color:#93c5fd;box-shadow:0 14px 32px rgba(30,64,175,.11)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.g2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g4{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.mt{margin-top:16px}.mb{margin-bottom:14px}.mu{color:var(--mu)}.sm{font-size:13px}
+
+/* Hero Kerjaya */
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#1d4ed8 100%);color:#fff;border-radius:24px;padding:clamp(24px,4.5vw,48px);margin-bottom:24px}
+.hero p{color:#bfdbfe;max-width:600px;margin:10px 0 18px}
+.jsearch{background:#fff;color:var(--ink);border-radius:16px;padding:12px;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;align-items:end;box-shadow:0 16px 34px rgba(0,0,0,.22)}
+.jsearch label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--mu)}
+.jsearch input,.jsearch select{padding:9px 10px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;min-height:40px;width:100%}
+@media(max-width:860px){.jsearch{grid-template-columns:1fr}}
+
+/* Kad jawatan */
+.co-logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;flex:none}
+.match-bar{height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:4px}
+.match-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--acc));border-radius:999px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:11.5px;background:#f1f5f9;color:#334155;padding:3px 9px;border-radius:8px;font-weight:600}
+.tags span.hit{background:var(--acc-s);color:#065f46}
+
+/* Chips */
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border:1.5px solid var(--ln);background:#fff;border-radius:999px;padding:6px 13px;font:700 13px inherit;cursor:pointer;min-height:36px}
+.chips button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* Borang & validasi */
+label.f{display:block;font-weight:700;font-size:13.5px;margin-bottom:11px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;padding:9px 12px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;background:#fff;min-height:40px}
+:is(input,select,textarea):user-invalid{border-color:var(--bd);background:#fff5f5}
+:is(input,select,textarea):user-valid{border-color:#16a34a}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 12px}
+
+/* Resume kertas A4 pratonton */
+.cv-sheet{background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:26px;box-shadow:0 14px 36px rgba(15,23,42,.08)}
+.cv-head{border-bottom:3px solid var(--brand);padding-bottom:14px;margin-bottom:16px}
+.cv-sec{margin-top:14px}
+.cv-sec h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);border-bottom:1px solid var(--ln);padding-bottom:4px;margin-bottom:8px}
+
+/* Garis masa status permohonan */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.step{padding:7px 8px;border-radius:10px;background:#f1f5f9;font-size:11.5px;font-weight:700;text-align:center;color:var(--mu)}
+.step.dn{background:var(--acc-s);color:#065f46}
+.step.cur{background:var(--brand);color:#fff}
+.step.rej{background:var(--bds);color:var(--bd)}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,1fr)}}
+
+/* Jadual responsif @container */
+.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:min(520px,78vh);container-type:inline-size;border:1px solid var(--ln);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+caption{text-align:left;padding:12px 14px;font-weight:800;font-size:14px;background:#f8fafc;border-bottom:1px solid var(--ln)}
+thead{position:sticky;inset-block-start:0;z-index:1}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:middle}
+thead th{background:#f1f5f9;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);white-space:nowrap}
+tbody th{position:sticky;inset-inline-start:0;background:#fff;font-weight:700}
+@container (width < 600px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{margin:10px;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+  tbody th{position:static;background:#f1f5f9;border-bottom:1px solid var(--ln)}
+  td{display:flex;justify-content:space-between;gap:12px;text-align:right;border-bottom:1px solid #eef2f7}
+  td::before{content:attr(data-label) ": ";font-weight:700;color:var(--mu);text-align:left}
+}
+
+/* Dialog asli */
+dialog{margin:auto;border:0;border-radius:18px;padding:22px;width:min(600px,94vw);max-height:90vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.35);background:#fff;color:var(--ink)}
+dialog[open]{display:block}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(15,23,42,.62);overflow:hidden;overscroll-behavior:contain}
+
+/* Chatbot Amir */
+.chat-fab{position:fixed;right:18px;bottom:18px;z-index:40;border:0;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--acc));color:#fff;padding:12px 18px;font:700 14px inherit;box-shadow:0 12px 30px rgba(30,64,175,.3);cursor:pointer}
+.chat-box{position:fixed;right:18px;bottom:74px;z-index:41;width:min(360px,calc(100vw - 24px));background:#fff;border:1px solid var(--ln);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.22);overflow:hidden;display:none;flex-direction:column}
+.chat-box.open{display:flex}
+.chat-hd{background:var(--brand);color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
+.chat-log{padding:12px;height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#f8fafc}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:13.5px}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--ln)}
+.msg.me{align-self:flex-end;background:var(--brand);color:#fff}
+.chat-in{display:flex;gap:6px;padding:10px;border-top:1px solid var(--ln)}
+.chat-in input{flex:1;padding:8px 11px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;min-width:0}
+
+.kpi b{display:block;font-size:28px;color:var(--brand)}
+.kpi span{font-size:13px;color:var(--mu);font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 18px;border-radius:12px;z-index:99;font-weight:700;font-size:13.5px}
+footer.ft{background:#0f172a;color:#cbd5e1;padding:28px 0;font-size:13.5px;margin-top:26px}
+footer.ft a{color:#6ee7b7}
+@media print{
+  .rolebar,header.top,.chat-fab,.chat-box,footer.ft,.np{display:none!important}
+  body{background:#fff}
+  .cv-sheet{border:0;box-shadow:none;padding:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={"# daripada # jawatan dipaparkan.":"# of # jobs shown.","#:# pagi (Google Meet)":"#:# am (Google Meet)","(Portal kerjaya rekaan untuk templat)":"(Fictional career portal for the template)",".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.","<!-- Seksyen":"<!-- Sections","Akaun Aktif":"Active Account","Akauntan Eksekutif (SME & e-Invois)":"Executive Accountant (SME & e-Invoice)","Aksesibiliti":"Accessibility","Analisis jualan harian, bina papan pemuka KPI dan optimumkan pertanyaan pangkalan data.":"Analyse daily sales, build KPI dashboards and optimise database queries.","Analitik":"Analytics","Anda Sudah Memohon":"You Have Already Applied","Awam":"Public","Bangunkan antaramuka papan pemuka pembayaran FPX yang pantas, kemas dan mesra mudah alih.":"Build a fast, tidy and mobile-friendly FPX payment dashboard interface.","Bantu pemilik perniagaan memahami sistem pembayaran digital melalui demo langsung.":"Help business owners understand digital payment systems through live demos.","Belum ada permohonan dihantar.":"No applications sent yet.","Berorientasikan sasaran":"Target-oriented","Berpengalaman menyediakan dokumentasi UAT & ujian mudah alih.":"Experienced in preparing UAT documentation & mobile testing.","Bidang":"Fields","Bina dan selenggara sistem web korporat serta portal pelanggan menggunakan PHP #, MySQL dan JavaScript moden.":"Build and maintain corporate web systems and customer portals using PHP #, MySQL and modern JavaScript.","Bina resume profesional dalam # minit, lihat peratusan padanan kemahiran pada setiap jawatan kosong, dan mohon dengan satu klik.":"Build a professional resume in # minutes, see the skill match percentage for every vacancy, and apply in one click.","Boleh bekerja dalam pasukan agile":"Can work in an agile team","Buka Dashboard":"Open Dashboard","Buka tab Pembina Resume, tambah kemahiran anda seperti PHP, SQL atau UI/UX, dan skor padanan di semua kad jawatan akan dikira semula automatik!":"Open tab Pembina Resume, tambah kemahiran anda seperti PHP, SQL atau UI/UX, dan skor padanan di semua kad jawatan akan dikira semula automatik!","CSS templat disalin":"Template CSS copied","Calon (Aiman)":"Candidate (Aiman)","Cari Jawatan":"Search Jobs","Cari Jawatan Lain":"Find Other Positions","Cari Kerja":"Find Jobs","Cari tajuk, syarikat, kemahiran…":"Search title, company, skill…","Carta corong permohonan":"Application funnel chart","Cepat dan kreatif":"Fast and creative","Cetak / Simpan PDF":"Print / Save PDF","Corong Pengambilan (Pipeline)":"Recruitment Funnel (Pipeline)","Cuba tanya kemahiran tertentu seperti":"Try asking about a skill such as","Cuba tanya kemahiran tertentu seperti \"PHP\", \"Jarak Jauh\", \"SQL\", atau \"resume\".":"Try asking about a skill such as \"PHP\", \"Remote\", \"SQL\" or \"resume\".","Data demo diset semula":"Demo data reset","Demo Produk":"Product Demo","Dibuang daripada simpanan":"Removed from saved","Dihantar":"Delivered","Dijadual Temu Duga":"Interview Scheduled","Diploma/Ijazah Kejuruteraan Elektronik atau berkaitan":"Diploma/Degree in Electronic Engineering or related","Direktori Syarikat Mengambil Pekerja":"Directory of Hiring Companies","Disenarai Pendek":"Shortlisted","Disiarkan":"Published","Disusun automatik ikut kemahiran dalam":"Sorted automatically by the skills in","Diterima":"Accepted","Ditolak":"Rejected","E-mel":"Email","Eksekutif Jualan SaaS B#B":"B#B SaaS Sales Executive","Eksekutif Pemasaran Digital & SEO":"Digital Marketing & SEO Executive","Eksport Calon CSV":"Export Candidates CSV","Emel":"Email","Fahami JavaScript ES#+ dan fetch API":"Understands JavaScript ES#+ and the fetch API","Fahami WCAG dan reka bentuk responsif":"Understands WCAG and responsive design","Fahami aliran asas web":"Understands basic web flows","Fahami asas Google Analytics":"Understands Google Analytics basics","Fahami pelaksanaan e-Invois Malaysia":"Understands how Malaysia's e-Invoice works","Fokus saya pada prestasi web dan UI responsif.":"My focus is on web performance and responsive UI.","Gagal salin":"Copy failed","Gaji":"Salary","Gaji Dijangka (MYR)":"Expected Salary (MYR)","Gaji Diminta":"Requested Salary","Gaji Maks (MYR)":"Max Salary (MYR)","Gaji Min (MYR)":"Min Salary (MYR)","Gaji diminta":"Requested Salary","Gaji min":"Min salary","Gaji tertinggi kini ialah Pentadbir Sistem & Keselamatan Web (RM#–RM#) dan Pembangun Frontend (RM#–RM#).":"The highest salaries now are Web Systems & Security Administrator (RM#–RM#) and Frontend Developer (RM#–RM#).","Graduan Sains Komputer dengan pengalaman # tahun membina sistem web responsif menggunakan HTML, CSS, JavaScript, PHP # dan MySQL.":"A Computer Science graduate with # years of experience building responsive web systems with HTML, CSS, JavaScript, PHP # and MySQL.","Hai! Saya Amir, penasihat kerjaya KerjayaMY. Beritahu kemahiran anda (cth: PHP, UI/UX, SQL, Jarak Jauh) untuk saya kira jawatan paling sepadan!":"Hi! I'm Amir, KerjayaMY's career advisor. Tell me your skills (e.g. PHP, UI/UX, SQL, Jarak Jauh) and I'll work out the best matching positions!","Hantar":"Send","Hantar Permohonan Sekarang":"Send Application Now","Hasilkan poster kempen, visual web dan animasi pendek untuk pelanggan korporat.":"Produce campaign posters, web visuals and short animations for corporate clients.","Hibrid":"Hybrid","Ijazah Perakaunan / ACCA sebahagian":"Accounting degree / part ACCA","Ijazah Sarjana Muda Sains Komputer (Kejuruteraan Perisian) · Universiti Contoh (CGPA #)":"Bachelor of Computer Science (Software Engineering) · Universiti Contoh (CGPA #)","Iklan jawatan ditutup":"Vacancy closed","Ilustrasi":"Illustration","JS templat disalin":"Template JS copied","Jadual":"Schedule","Jadual Temu Duga":"Interview schedule","Jadualkan Temu Duga":"Schedule Interview","Jarak Jauh":"Remote","Jawatan":"Position","Jawatan / kemahiran":"Position / skill","Jawatan Aktif":"Active Positions","Jawatan Kosong Aktif":"Active Vacancies","Jawatan Kosong Diterbitkan":"Vacancies Published","Jawatan Sasaran":"Target Position","Jawatan baharu disiarkan ke laman awam!":"New position posted to the public site!","Jawatan disimpan":"Position saved","Jejak Permohonan Kerja Saya":"Track My Job Applications","Jualan B#B":"B#B Sales","Julat Gaji":"Salary Range","Jumlah Permohonan":"Total Applications","Juruteknik IoT & Sistem Terbenam":"IoT & Embedded Systems Technician","Jurutera Perisian PHP Laravel":"PHP Laravel Software Engineer","Kata Laluan":"Password","Kejuruteraan":"Engineering","Kelayakan & Syarat":"Eligibility & Requirements","Keluar":"Out","Kemahiran (koma)":"Skills (commas)","Kemahiran (pisahkan dengan koma — mempengaruhi skor padanan!)":"Skills (separate with commas — affects the match score!)","Kemahiran Diperlukan":"Skills Needed","Kemahiran Excel lanjutan":"Advanced Excel skills","Kemahiran Teras":"Core Skills","Kembali ke senarai kerja":"Back to job list","Kembangkan sistem ERP berasaskan Laravel # dengan integrasi gerbang bayaran tempatan.":"Develop a Laravel #-based ERP system with local payment gateway integration.","Kerja":"Jobs","Kerja (#)":"Jobs (#)","Keselamatan":"Security","Kewangan":"Finance","Klik":"Click","Klik mana-mana syarikat untuk lihat jawatan kosong mereka.":"Click any company to see its vacancies.","Kod":"Code","Komunikasi":"Communication","Komunikasi jelas bersama pembangun":"Communicates clearly with developers","Kreatif menulis dalam BM & BI":"Writes creatively in Malay & English","Kukuh dalam SQL JOIN & agregasi":"Strong in SQL JOINs & aggregation","Latihan Industri · Agensi Awan MY (#) — Menyokong ujian UAT dan pembaikan pepijat frontend.":"Internship · Agensi Awan MY (#) — Menyokong ujian UAT dan pembaikan pepijat frontend.","Lihat & Mohon":"View & Apply","Lihat Semua Permohonan":"View All Applications","Log Keluar":"Log Out","Log Masuk":"Log In","Log Masuk KerjayaMY":"KerjayaMY Login","Log masuk sebagai":"Log in as","Lokasi":"Location","Mahir Eloquent ORM & Queue":"Skilled in Eloquent ORM & Queues","Mahir PDO MySQL dan keselamatan borang web":"Skilled in PDO MySQL and web form security","Majikan ATS":"ATS Employer","Maklumat log masuk tidak tepat":"Incorrect login details","Maklumat resume aktif":"Active resume details","Masuk":"Log in","Masuk sebagai Calon (Aiman)":"Enter as Candidate (Aiman)","Masuk sebagai Majikan ATS":"Enter as ATS Employer","Mempunyai kenderaan sendiri":"Has own transport","Mempunyai portfolio atau pengalaman relevan":"Has a relevant portfolio or experience","Minimum 1 tahun pengalaman atau portfolio projek kukuh":"Minimum 1 year of experience or a strong project portfolio","Mod":"Mode","Mod Demo Hidup":"Live Demo Mode","Mod Kerja":"Work Mode","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Mohon Jawatan Ini (1-Klik)":"Apply for This Position (1-Click)","Nama Calon":"Candidate's Name","Nama Penuh":"Full Name","Nota Ringkas kepada Majikan":"Short Note to Employer","Nyatakan pengalaman atau projek berkaitan…":"State related experience or projects…","PHP, UI/UX, Data, Akauntan…":"PHP, UI/UX, Data, Accountant…","Padanan Kemahiran Automatik Berdasarkan Resume Anda":"Automatic Skill Matching Based on Your Resume","Padanan Resume":"Resume Match","Padanan kemahiran resume anda":"Your resume's skill match","Paling Sepadan dengan Resume Anda":"Best Match for Your Resume","Pantau uptime pelayan, urus SSL, sandaran automatik dan audit keselamatan aplikasi web.":"Monitor server uptime, manage SSL, automatic backups and web app security audits.","Paparan Awam":"Public View","Pasang dan pantau sensor pertanian pintar ESP# ke papan pemuka web masa nyata.":"Install and monitor ESP# smart farming sensors on a real-time web dashboard.","Pejabat":"Office","Peka kepada tipografi":"Has an eye for typography","Peluang Jarak Jauh":"Remote Opportunity","Pemasaran":"Marketing","Pembangun Frontend (JavaScript / React)":"Frontend Developer (JavaScript / React)","Pembangun Web Full-Stack (PHP & JS)":"Full-Stack Web Developer (PHP & JS)","Pembangun Web Full-Stack (PHP & JavaScript)":"Full-Stack Web Developer (PHP & JavaScript)","Pembangun Web Junior · Studio Digital Contoh (#–#) — Membina # sistem tempahan cPanel dan portal pelanggan.":"Junior Web Developer · Studio Digital Contoh (#–#) — Built # cPanel booking systems and customer portals.","Pembina Resume":"Resume Builder","Pembina Resume Langsung":"Live Resume Builder","Penasihat Amir":"Advisor Amir","Penasihat Kerjaya Amir":"Career Advisor Amir","Pendidikan":"Education","Pengalaman":"Experience","Pengalaman Linux & Nginx/Apache":"Linux & Nginx/Apache experience","Pengalaman Python pandas diutamakan":"Python pandas experience preferred","Pengalaman mengoptimumkan Core Web Vitals":"Experience optimising Core Web Vitals","Pengalaman pelayan Linux/cPanel":"Linux/cPanel server experience","Penganalisis Data & SQL":"Data & SQL Analyst","Penguji Kualiti Perisian (QA / UAT)":"Software Quality Tester (QA / UAT)","Pentadbir Sistem & Keselamatan Web":"Web Systems & Security Administrator","Perakaunan":"Accounting","Pereka Grafik & Motion Sosial":"Graphic & Social Motion Designer","Pereka UI/UX Produk Digital":"Digital Product UI/UX Designer","Permohonan":"Applications","Permohonan Dihantar":"Application Sent","Permohonan Saya":"My Applications","Pipeline Calon":"Candidate Pipeline","Portal Majikan":"Employer Portal","Portal Majikan & Pipeline Calon (ATS)":"Employer Portal & Candidate Pipeline (ATS)","Portal Majikan (ATS)":"Employer Portal (ATS)","Portfolio grafik/video":"Graphic/video portfolio","Portfolio kajian kes UI/UX":"UI/UX case study portfolio","Prototaip":"Prototypes","Rancang skrip kes ujian, jalankan ujian regresi desktop/telefon dan lapor pepijat dengan jelas.":"Plan test case scripts, run desktop/phone regression tests and report bugs clearly.","Reka Bentuk":"Design","Reka bentuk pengalaman pengguna untuk aplikasi mudah alih dan laman web SME tempatan.":"User experience design for local SME mobile apps and websites.","Rekod kempen berbayar yang terbukti":"Proven record in paid campaigns","Resume & skor padanan kerja dikemas kini!":"Resume & job match score updated!","Ringkasan Diri":"Personal Summary","Ringkasan Profesional":"Professional Summary","Ringkasan Skop":"Scope Summary","Rujukan":"Reference","SVG / canvas (tiada kelas khas)":"SVG / canvas (no special class)","Salin CSS":"Copy CSS","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Sanggup turun tapak":"Willing to go on site","Saya ada # projek PHP # + MySQL dalam portfolio.":"I have # PHP # + MySQL projects in my portfolio.","Saya jumpa":"I found","Sedia belajar dalam pasukan":"Ready to learn in a team","Sedia tugas atas panggilan":"Ready for on-call duty","Sediakan penyata bulanan, pematuhan LHDN e-Invois dan laporan aliran tunai klien.":"Prepare monthly statements, LHDN e-Invoice compliance and client cash flow reports.","Seksyen":"Sections","Selamat datang":"Welcome","Selesa dengan Git & semakan kod":"Comfortable with Git & code review","Semua":"All","Semua # Jawatan":"All # Positions","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Semua syarikat, gaji & permohonan adalah contoh hidup yang disimpan dalam localStorage.":"All companies, salaries & applications are live samples saved in localStorage.","Senarai Jawatan Kosong":"Vacancy List","Senarai Permohonan Calon":"Candidate Application List","Set Semula Demo":"Reset Demo","Siar Jawatan Baharu":"Post New Vacancy","Siar Jawatan Kosong Baharu":"Post a New Vacancy","Simpan & Kemas Kini Padanan":"Save & Update Match","Simpan & Maklumkan Calon":"Save & Notify Candidate","Simpan jawatan":"Save position","Skop Tugas":"Job Scope","Status Semasa":"Current status","Sunting Profil Resume":"Edit Resume Profile","Syarikat":"Company","Syarikat Berdaftar":"Registered Companies","Tahu asas MQTT/HTTP API":"Knows MQTT/HTTP API basics","Tahu asas OWASP Top #":"Knows the basics of the OWASP Top #","Tahu guna DevTools pelayar":"Knows how to use browser DevTools","Tahu menulis ujian automatik":"Can write automated tests","Tajuk Jawatan":"Job Title","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","Tanya Amir":"Ask Amir","Tanya: PHP, jarak jauh, gaji…":"Ask: PHP, remote, salary…","Tarikh & Masa / Pautan":"Date & Time / Link","Tawaran":"Offers","Tawaran Dikeluarkan":"Offers Made","Teknologi":"Technology","Telefon":"Phone","Teliti & sistematik":"Careful & systematic","Teliti dengan angka":"Careful with numbers","Temu Duga":"Interview","Temu duga dijadualkan!":"Interview scheduled!","Temui kerjaya seterusnya & jejak setiap permohonan secara telus":"Find your next career & track every application openly","Terangkan tugas utama jawatan ini…":"Describe the main duties of this position…","Terbitkan Jawatan":"Publish Position","Terokai jawatan kosong":"Explore vacancies","Tiada jawatan padan. Cuba longgarkan tapisan gaji atau bidang.":"No matching positions. Try loosening the salary or field filters.","Tindakan":"Action","Tukar antara Calon & Majikan (ATS) untuk lihat status permohonan berubah serta-merta":"Switch between Candidate & Employer (ATS) to see application status change instantly","Tukar ke":"Switch to","Tutup":"Close","Tutup Iklan":"Close Advert","Ubah peringkat calon, jadualkan temu duga atau siar jawatan kosong baharu ke portal awam.":"Change candidate stages, schedule interviews or post new vacancies to the public portal.","Ujian":"Test","Urus Iklan Jawatan":"Manage Vacancies","Urus kempen media sosial, pengoptimuman enjin carian (SEO) dan kandungan promosi jenama.":"Manage social media campaigns, search engine optimisation (SEO) and brand promotion content.","Utama":"Home","Yakin membuat pembentangan":"Confident presenting","akan dilampirkan secara automatik.":"will be attached automatically.","anda":"you","anda (# kemahiran aktif).":"you (# active skills).","atau":"or","baris)":"row)","berjaya dihantar!":"sent successfully!","bulan":"month","cth: Pembangun Flutter / Mobile":"E.g.: Pembangun Flutter / Mobile","dan sedia menghadiri temu duga.":"and am ready to attend an interview.","dari":"from","daripada":"from an","di bar atas atau log masuk untuk menjejak status permohonan kerja anda.":"in the top bar or log in to track your job application status.","di bar atas dan ubah status calon — lihat perubahan terus di sini!":"in the top bar and change a candidate's status — see the change right here!","disalin":"copied","gaji":"salary","hanya":"only","iklan":"advert","jawatan":"position","jawatan aktif dibuka sekarang.":"active positions open now.","jawatan dipaparkan.":"positions shown.","kemahiran":"skills","kemahiran aktif).":"active skills).","kerja":"jobs","lokasi":"location","main":"play","masuk":"login","mod":"mode","nama":"name","nota":"notes","pendidikan":"education","pengalaman":"experience","permohonan":"applications","ringkas":"simple","seksyen":"sections","simpan":"save","syarat":"condition","syarikat":"company","tajuk":"title","templat":"templates","utama":"home","warna":"colour","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+<noscript>The full KerjayaMY site template needs JavaScript.</noscript>
+<div id="app"></div>
+<script>
+(()=>{
+'use strict';
+const DB_KEY='kerjayamy-full-v1', SESS_KEY='kerjayamy-sess-v1';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>'KM'+Math.random().toString(36).slice(2,7).toUpperCase();
+const today=()=>new Date().toLocaleDateString('en-CA');
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+const rm=n=>'RM '+Number(n||0).toLocaleString('en-MY');
+
+function seed(){
+  return {
+    users:[
+      {id:'u1',nama:'Aiman Hakimi',email:'aiman@contoh.my',pass:'demo123',role:'calon'},
+      {id:'u2',nama:'HR TechNusa',email:'majikan@contoh.my',pass:'admin123',role:'majikan'}
+    ],
+    resume:{
+      nama:'Aiman Hakimi',
+      jawatan:'Pembangun Web Full-Stack (PHP & JavaScript)',
+      email:'aiman@contoh.my',
+      tel:'012-778 4410',
+      lokasi:'Shah Alam, Selangor',
+      ringkas:'Graduan Sains Komputer dengan pengalaman 2 tahun membina sistem web responsif menggunakan HTML, CSS, JavaScript, PHP 8.2 dan MySQL.',
+      kemahiran:['HTML','CSS','JavaScript','PHP','MySQL','Git','REST API','UI/UX'],
+      pengalaman:'Pembangun Web Junior · Studio Digital Contoh (2024–2026) — Membina 8 sistem tempahan cPanel dan portal pelanggan.\nLatihan Industri · Agensi Awan MY (2023) — Menyokong ujian UAT dan pembaikan pepijat frontend.',
+      pendidikan:'Ijazah Sarjana Muda Sains Komputer (Kejuruteraan Perisian) · Universiti Contoh (CGPA 3.72)'
+    },
+    simpan:['j1','j4'],
+    kerja:[
+      {id:'j1',tajuk:'Pembangun Web Full-Stack (PHP & JS)',syarikat:'TechNusa Digital',warna:'#1e40af',lokasi:'Kuala Lumpur',mod:'Hibrid',kat:'Teknologi',gajiMin:4500,gajiMax:6800,tarikh:addDays(-1),kemahiran:['HTML','CSS','JavaScript','PHP','MySQL'],ringkas:'Bina dan selenggara sistem web korporat serta portal pelanggan menggunakan PHP 8.2, MySQL dan JavaScript moden.',syarat:['Minimum 1 tahun pengalaman atau portfolio projek kukuh','Mahir PDO MySQL dan keselamatan borang web','Boleh bekerja dalam pasukan agile']},
+      {id:'j2',tajuk:'Pereka UI/UX Produk Digital',syarikat:'KrafStudio MY',warna:'#7c3aed',lokasi:'Petaling Jaya',mod:'Jarak Jauh',kat:'Reka Bentuk',gajiMin:4000,gajiMax:6200,tarikh:addDays(-2),kemahiran:['Figma','UI/UX','CSS','Prototaip','Aksesibiliti'],ringkas:'Reka bentuk pengalaman pengguna untuk aplikasi mudah alih dan laman web SME tempatan.',syarat:['Portfolio kajian kes UI/UX','Fahami WCAG dan reka bentuk responsif','Komunikasi jelas bersama pembangun']},
+      {id:'j3',tajuk:'Penganalisis Data & SQL',syarikat:'DataWawasan Sdn Bhd',warna:'#0f766e',lokasi:'Cyberjaya',mod:'Hibrid',kat:'Data',gajiMin:4800,gajiMax:7200,tarikh:addDays(-2),kemahiran:['SQL','Python','Excel','Power BI','MySQL'],ringkas:'Analisis jualan harian, bina papan pemuka KPI dan optimumkan pertanyaan pangkalan data.',syarat:['Kukuh dalam SQL JOIN & agregasi','Pengalaman Python pandas diutamakan','Teliti dengan angka']},
+      {id:'j4',tajuk:'Pembangun Frontend (JavaScript / React)',syarikat:'BayarCepat FinTech',warna:'#059669',lokasi:'Kuala Lumpur',mod:'Jarak Jauh',kat:'Teknologi',gajiMin:5200,gajiMax:8000,tarikh:addDays(-3),kemahiran:['HTML','CSS','JavaScript','React','Git','REST API'],ringkas:'Bangunkan antaramuka papan pemuka pembayaran FPX yang pantas, kemas dan mesra mudah alih.',syarat:['Fahami JavaScript ES6+ dan fetch API','Pengalaman mengoptimumkan Core Web Vitals','Selesa dengan Git & semakan kod']},
+      {id:'j5',tajuk:'Eksekutif Pemasaran Digital & SEO',syarikat:'RasaNusa F&B',warna:'#ea580c',lokasi:'Johor Bahru',mod:'Pejabat',kat:'Pemasaran',gajiMin:3200,gajiMax:4800,tarikh:addDays(-4),kemahiran:['SEO','Google Ads','Copywriting','Analitik'],ringkas:'Urus kempen media sosial, pengoptimuman enjin carian (SEO) dan kandungan promosi jenama.',syarat:['Rekod kempen berbayar yang terbukti','Kreatif menulis dalam BM & BI','Fahami asas Google Analytics']},
+      {id:'j6',tajuk:'Jurutera Perisian PHP Laravel',syarikat:'AwanNiaga Solutions',warna:'#dc2626',lokasi:'Shah Alam',mod:'Hibrid',kat:'Teknologi',gajiMin:5000,gajiMax:7500,tarikh:addDays(-4),kemahiran:['PHP','Laravel','MySQL','REST API','Git'],ringkas:'Kembangkan sistem ERP berasaskan Laravel 11 dengan integrasi gerbang bayaran tempatan.',syarat:['Mahir Eloquent ORM & Queue','Tahu menulis ujian automatik','Pengalaman pelayan Linux/cPanel']},
+      {id:'j7',tajuk:'Juruteknik IoT & Sistem Terbenam',syarikat:'SmartTani AgroTech',warna:'#0284c7',lokasi:'Pulau Pinang',mod:'Pejabat',kat:'Kejuruteraan',gajiMin:3600,gajiMax:5200,tarikh:addDays(-5),kemahiran:['ESP32','MQTT','C++','REST API','Sensor'],ringkas:'Pasang dan pantau sensor pertanian pintar ESP32 ke papan pemuka web masa nyata.',syarat:['Diploma/Ijazah Kejuruteraan Elektronik atau berkaitan','Tahu asas MQTT/HTTP API','Sanggup turun tapak']},
+      {id:'j8',tajuk:'Akauntan Eksekutif (SME & e-Invois)',syarikat:'Amanah Kira Advisory',warna:'#b45309',lokasi:'Kuala Lumpur',mod:'Hibrid',kat:'Kewangan',gajiMin:4200,gajiMax:6000,tarikh:addDays(-6),kemahiran:['Perakaunan','e-Invois','Excel','SQL Accounting'],ringkas:'Sediakan penyata bulanan, pematuhan LHDN e-Invois dan laporan aliran tunai klien.',syarat:['Ijazah Perakaunan / ACCA sebahagian','Fahami pelaksanaan e-Invois Malaysia','Kemahiran Excel lanjutan']},
+      {id:'j9',tajuk:'Penguji Kualiti Perisian (QA / UAT)',syarikat:'TechNusa Digital',warna:'#1e40af',lokasi:'Kuala Lumpur',mod:'Jarak Jauh',kat:'Teknologi',gajiMin:3500,gajiMax:5000,tarikh:addDays(-7),kemahiran:['UAT','HTML','JavaScript','Test Case','Git'],ringkas:'Rancang skrip kes ujian, jalankan ujian regresi desktop/telefon dan lapor pepijat dengan jelas.',syarat:['Teliti & sistematik','Tahu guna DevTools pelayar','Fahami aliran asas web']},
+      {id:'j10',tajuk:'Pereka Grafik & Motion Sosial',syarikat:'KrafStudio MY',warna:'#7c3aed',lokasi:'Petaling Jaya',mod:'Hibrid',kat:'Reka Bentuk',gajiMin:3000,gajiMax:4500,tarikh:addDays(-8),kemahiran:['Ilustrasi','SVG','Motion','UI/UX'],ringkas:'Hasilkan poster kempen, visual web dan animasi pendek untuk pelanggan korporat.',syarat:['Portfolio grafik/video','Cepat dan kreatif','Peka kepada tipografi']},
+      {id:'j11',tajuk:'Pentadbir Sistem & Keselamatan Web',syarikat:'AwanNiaga Solutions',warna:'#0f172a',lokasi:'Cyberjaya',mod:'Pejabat',kat:'Teknologi',gajiMin:5500,gajiMax:8500,tarikh:addDays(-9),kemahiran:['Linux','cPanel','Keselamatan','MySQL','Backup'],ringkas:'Pantau uptime pelayan, urus SSL, sandaran automatik dan audit keselamatan aplikasi web.',syarat:['Pengalaman Linux & Nginx/Apache','Tahu asas OWASP Top 10','Sedia tugas atas panggilan']},
+      {id:'j12',tajuk:'Eksekutif Jualan SaaS B2B',syarikat:'BayarCepat FinTech',warna:'#059669',lokasi:'Kuala Lumpur',mod:'Hibrid',kat:'Pemasaran',gajiMin:3800,gajiMax:6500,tarikh:addDays(-10),kemahiran:['Jualan B2B','Demo Produk','CRM','Komunikasi'],ringkas:'Bantu pemilik perniagaan memahami sistem pembayaran digital melalui demo langsung.',syarat:['Yakin membuat pembentangan','Berorientasikan sasaran','Mempunyai kenderaan sendiri']}
+    ],
+    permohonan:[
+      {id:'AP-101',kerjaId:'j1',tajuk:'Pembangun Web Full-Stack (PHP & JS)',syarikat:'TechNusa Digital',calonNama:'Aiman Hakimi',calonEmail:'aiman@contoh.my',gajiPinta:5200,nota:'Saya ada 6 projek PHP 8.2 + MySQL dalam portfolio.',status:'Temu Duga',temuduga:addDays(4)+' · 10:30 pagi (Google Meet)',tarikh:addDays(-2)},
+      {id:'AP-102',kerjaId:'j4',tajuk:'Pembangun Frontend (JavaScript / React)',syarikat:'BayarCepat FinTech',calonNama:'Aiman Hakimi',calonEmail:'aiman@contoh.my',gajiPinta:5500,nota:'Fokus saya pada prestasi web dan UI responsif.',status:'Disenarai Pendek',temuduga:'',tarikh:addDays(-1)},
+      {id:'AP-103',kerjaId:'j9',tajuk:'Penguji Kualiti Perisian (QA / UAT)',syarikat:'TechNusa Digital',calonNama:'Nurul Imani',calonEmail:'nurul@contoh.my',gajiPinta:4000,nota:'Berpengalaman menyediakan dokumentasi UAT & ujian mudah alih.',status:'Diterima',temuduga:'',tarikh:today()}
+    ]
+  };
+}
+
+let db;
+try{db=JSON.parse(localStorage.getItem(DB_KEY))}catch{db=null}
+if(!db||!db.kerja){db=seed();save()}
+function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(db))}catch{}}
+function me(){const id=localStorage.getItem(SESS_KEY);return id?db.users.find(u=>u.id===id)||null:null}
+function setSess(id){try{if(id)localStorage.setItem(SESS_KEY,id);else localStorage.removeItem(SESS_KEY)}catch{}}
+
+let st={q:'',kat:'Semua',mod:'Semua',minGaji:0,navOpen:false,chatOpen:false,atsTab:'calon',msgs:[{who:'bot',txt:'Hai! Saya Amir, penasihat kerjaya KerjayaMY. Beritahu kemahiran anda (cth: PHP, UI/UX, SQL, Jarak Jauh) untuk saya kira jawatan paling sepadan!'}]};
+
+function matchScore(job){
+  const my=(db.resume.kemahiran||[]).map(x=>x.toLowerCase());
+  if(!job.kemahiran.length)return 50;
+  const hit=job.kemahiran.filter(k=>my.includes(k.toLowerCase())).length;
+  return Math.min(100,Math.round((hit/job.kemahiran.length)*100));
+}
+
+function toast(m){
+  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),2600);
+}
+
+function openModal(title,bodyHtml,onSub){
+  const d=document.createElement('dialog');
+  d.setAttribute('closedby','any');
+  d.setAttribute('aria-labelledby','kdlg-h');
+  d.innerHTML=`<div class="row sp mb"><h1 id="kdlg-h" style="font-size:20px;margin:0">${esc(title)}</h1><form method="dialog"><button class="btn s g" value="cancel" type="submit" aria-label="Tutup">✕</button></form></div>${bodyHtml}`;
+  document.body.appendChild(d);
+  if(!('closedBy' in HTMLDialogElement.prototype)){
+    const out=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
+    let dn=false;d.addEventListener('pointerdown',e=>{dn=out(e)});d.addEventListener('pointerup',e=>{if(dn&&out(e))d.close()});
+  }
+  d.addEventListener('close',()=>{d.returnValue='';d.remove()});
+  if(onSub){
+    const fm=d.querySelector('form[data-mf]');
+    if(fm)fm.addEventListener('submit',e=>{e.preventDefault();if(onSub(Object.fromEntries(new FormData(fm)))!==false)d.close()});
+  }
+  d.showModal();
+}
+
+function route(){
+  const h=(location.hash||'#utama').replace(/^#\/?/,'');
+  if(h.startsWith('kerja-'))return{page:'detail',id:h.slice(6)};
+  return{page:h||'utama',id:''};
+}
+
+function badgeSt(s){
+  const m={Diterima:'', 'Disenarai Pendek':'wn', 'Temu Duga':'ok', Tawaran:'ok', Ditolak:'bd'}[s]||'';
+  return `<span class="pill ${m}">${esc(s)}</span>`;
+}
+
+function render(){
+  const rt=route(), u=me();
+  const app=document.getElementById('app');
+  const myApps=u?db.permohonan.filter(a=>a.calonEmail===u.email).length:0;
+  let body='';
+  if(rt.page==='utama')body=viewHome();
+  else if(rt.page==='kerja')body=viewJobs();
+  else if(rt.page==='detail')body=viewDetail(rt.id);
+  else if(rt.page==='syarikat')body=viewCompanies();
+  else if(rt.page==='resume')body=viewResume();
+  else if(rt.page==='permohonan')body=viewApps(u);
+  else if(rt.page==='masuk')body=viewAuth(u);
+  else if(rt.page==='majikan')body=viewATS(u);
+  else body=viewHome();
+
+  app.innerHTML=`
+  <div class="rolebar">
+    <div class="in">
+      <span>💼 <b>Mod Demo Hidup</b> · Tukar antara Calon &amp; Majikan (ATS) untuk lihat status permohonan berubah serta-merta</span>
+      <div class="rbtns">
+        <button type="button" data-role="guest" class="${!u?'on':''}">Awam</button>
+        <button type="button" data-role="calon" class="${u&&u.role==='calon'?'on':''}">Calon (Aiman)</button>
+        <button type="button" data-role="majikan" class="${u&&u.role==='majikan'?'on':''}">Majikan ATS</button>
+      </div>
+    </div>
+  </div>
+  <header class="top">
+    <div class="navin">
+      <a class="logo" href="#utama"><b>K</b><span>KerjayaMY</span></a>
+      <button type="button" class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+      <nav class="links${st.navOpen?' open':''}">
+        <a href="#utama" class="${rt.page==='utama'?'on':''}">Utama</a>
+        <a href="#kerja" class="${rt.page==='kerja'||rt.page==='detail'?'on':''}">Kerja (${db.kerja.length})</a>
+        <a href="#syarikat" class="${rt.page==='syarikat'?'on':''}">Syarikat</a>
+        <a href="#resume" class="${rt.page==='resume'?'on':''}">Pembina Resume</a>
+        <a href="#permohonan" class="${rt.page==='permohonan'?'on':''}">Permohonan${myApps?`<span class="badge-n">${myApps}</span>`:''}</a>
+        ${u&&u.role==='majikan'?`<a href="#majikan" class="${rt.page==='majikan'?'on':''}">Portal Majikan</a>`:''}
+        <a href="#masuk" class="${rt.page==='masuk'?'on':''}">${u?esc(u.nama.split(' ')[0]):'Log Masuk'}</a>
+      </nav>
+    </div>
+  </header>
+  <main><div class="wrap">${body}</div></main>
+  <footer class="ft">
+    <div class="wrap row sp">
+      <div><b style="color:#fff">KerjayaMY</b> (Portal kerjaya rekaan untuk templat)<br>Semua syarikat, gaji &amp; permohonan adalah contoh hidup yang disimpan dalam localStorage.</div>
+      <div class="row"><a href="#kerja">Cari Kerja</a> · <a href="#resume">Resume</a> · <a href="#majikan">Majikan ATS</a> · <button type="button" class="btn s g" id="resetBtn">Set Semula Demo</button></div>
+    </div>
+  </footer>
+  <button type="button" class="chat-fab" id="chatFab">💬 Tanya Amir</button>
+  <aside class="chat-box${st.chatOpen?' open':''}" aria-label="Penasihat Kerjaya Amir">
+    <div class="chat-hd"><b>💼 Penasihat Amir</b><button type="button" class="btn s g" id="chatClose" aria-label="Tutup">✕</button></div>
+    <div class="chat-log" id="chatLog">${st.msgs.map(m=>`<div class="msg ${m.who}">${esc(m.txt)}</div>`).join('')}</div>
+    <form class="chat-in" id="chatForm"><input name="q" placeholder="Tanya: PHP, jarak jauh, gaji…" autocomplete="off" required><button class="btn s acc" type="submit">Hantar</button></form>
+  </aside>`;
+  bind(rt);
+}
+
+function jobCard(j){
+  const sc=matchScore(j);
+  const my=(db.resume.kemahiran||[]).map(x=>x.toLowerCase());
+  const saved=db.simpan.includes(j.id);
+  return `<article class="card ho" style="display:flex;flex-direction:column;gap:8px">
+    <div class="row sp" style="align-items:flex-start">
+      <div class="row" style="align-items:flex-start">
+        <div class="co-logo" style="background:${j.warna}">${esc(j.syarikat.slice(0,2).toUpperCase())}</div>
+        <div>
+          <h3 style="margin:0"><a href="#kerja-${j.id}" style="text-decoration:none;color:var(--ink)">${esc(j.tajuk)}</a></h3>
+          <div class="sm mu">${esc(j.syarikat)} · 📍 ${esc(j.lokasi)}</div>
+        </div>
+      </div>
+      <button type="button" class="btn s g" data-save="${j.id}" aria-label="Simpan jawatan" title="Simpan jawatan">${saved?'★':'☆'}</button>
+    </div>
+    <div class="row">
+      <span class="pill ok">${rm(j.gajiMin)} – ${rm(j.gajiMax)}</span>
+      <span class="pill">${esc(j.mod)}</span>
+      <span class="sm mu">${esc(j.kat)}</span>
+    </div>
+    <p class="sm mu">${esc(j.ringkas)}</p>
+    <div class="tags">${j.kemahiran.map(k=>`<span class="${my.includes(k.toLowerCase())?'hit':''}">${esc(k)}</span>`).join('')}</div>
+    <div style="margin-top:auto;padding-top:8px">
+      <div class="row sp sm"><span class="mu">Padanan kemahiran resume anda</span><b style="color:${sc>=60?'var(--acc)':'var(--brand)'}">${sc}%</b></div>
+      <div class="match-bar"><i style="width:${sc}%"></i></div>
+      <div class="row sp mt" style="margin-top:10px">
+        <span class="sm mu">Disiarkan ${esc(j.tarikh)}</span>
+        <a class="btn s" href="#kerja-${j.id}">Lihat &amp; Mohon</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function viewHome(){
+  const sorted=[...db.kerja].sort((a,b)=>matchScore(b)-matchScore(a));
+  return `
+  <section class="hero">
+    <span class="pill ok" style="background:rgba(5,150,105,.25);color:#a7f3d0">✨ Padanan Kemahiran Automatik Berdasarkan Resume Anda</span>
+    <h1 style="margin-top:12px">Temui kerjaya seterusnya &amp; jejak setiap permohonan secara telus</h1>
+    <p>Bina resume profesional dalam 2 minit, lihat peratusan padanan kemahiran pada setiap jawatan kosong, dan mohon dengan satu klik.</p>
+    <form class="jsearch" id="heroForm">
+      <label>Jawatan / kemahiran<input name="q" placeholder="PHP, UI/UX, Data, Akauntan…" value="${esc(st.q)}"></label>
+      <label>Bidang<select name="kat">${['Semua','Teknologi','Reka Bentuk','Data','Pemasaran','Kewangan','Kejuruteraan'].map(k=>`<option${st.kat===k?' selected':''}>${k}</option>`).join('')}</select></label>
+      <label>Mod Kerja<select name="mod">${['Semua','Jarak Jauh','Hibrid','Pejabat'].map(m=>`<option${st.mod===m?' selected':''}>${m}</option>`).join('')}</select></label>
+      <button class="btn acc" type="submit">Cari Jawatan</button>
+    </form>
+  </section>
+
+  <div class="g4 mb">
+    <div class="card kpi"><b>${db.kerja.length}</b><span>Jawatan Kosong Aktif</span></div>
+    <div class="card kpi"><b>${new Set(db.kerja.map(x=>x.syarikat)).size}</b><span>Syarikat Berdaftar</span></div>
+    <div class="card kpi"><b style="color:var(--acc)">${db.kerja.filter(x=>x.mod==='Jarak Jauh').length}</b><span>Peluang Jarak Jauh</span></div>
+    <div class="card kpi"><b>${db.permohonan.length}</b><span>Permohonan Dihantar</span></div>
+  </div>
+
+  <div class="row sp mb">
+    <div><h2>Paling Sepadan dengan Resume Anda</h2><p class="sub" style="margin:0">Disusun automatik ikut kemahiran dalam <a href="#resume">Pembina Resume</a> anda (${db.resume.kemahiran.length} kemahiran aktif).</p></div>
+    <a class="btn o" href="#kerja">Semua ${db.kerja.length} Jawatan →</a>
+  </div>
+  <div class="grid">${sorted.slice(0,6).map(jobCard).join('')}</div>`;
+}
+
+function viewJobs(){
+  const q=st.q.trim().toLowerCase();
+  const list=db.kerja.filter(j=>{
+    if(st.kat!=='Semua'&&j.kat!==st.kat)return false;
+    if(st.mod!=='Semua'&&j.mod!==st.mod)return false;
+    if(j.gajiMax<st.minGaji)return false;
+    if(q&&!(j.tajuk+' '+j.syarikat+' '+j.lokasi+' '+j.kemahiran.join(' ')+' '+j.ringkas).toLowerCase().includes(q))return false;
+    return true;
+  });
+  return `
+  <div class="row sp mb">
+    <div><h2>Senarai Jawatan Kosong</h2><p class="sub" style="margin:0">${list.length} daripada ${db.kerja.length} jawatan dipaparkan.</p></div>
+    <input type="search" id="jQ" placeholder="Cari tajuk, syarikat, kemahiran…" value="${esc(st.q)}" style="padding:9px 13px;border:1.5px solid var(--ln);border-radius:11px;min-width:240px;font:inherit">
+  </div>
+  <div class="chips">${['Semua','Teknologi','Reka Bentuk','Data','Pemasaran','Kewangan','Kejuruteraan'].map(k=>`<button type="button" data-kat="${k}" class="${st.kat===k?'on':''}">${k}</button>`).join('')}</div>
+  <div class="row mb">
+    <div class="chips" style="margin:0">${['Semua','Jarak Jauh','Hibrid','Pejabat'].map(m=>`<button type="button" data-mod="${m}" class="${st.mod===m?'on':''}">${m}</button>`).join('')}</div>
+    <label class="sm mu" style="margin-left:auto;display:flex;align-items:center;gap:8px">Gaji min: <b style="color:var(--ink)">${rm(st.minGaji)}</b><input type="range" id="gRange" min="0" max="7000" step="500" value="${st.minGaji}"></label>
+  </div>
+  <div class="grid">${list.length?list.map(jobCard).join(''):'<div class="card">Tiada jawatan padan. Cuba longgarkan tapisan gaji atau bidang.</div>'}</div>`;
+}
+
+function viewDetail(id){
+  const j=db.kerja.find(x=>x.id===id)||db.kerja[0];
+  const u=me(), sc=matchScore(j);
+  const already=u&&db.permohonan.find(a=>a.kerjaId===j.id&&a.calonEmail===u.email);
+  return `
+  <p class="mb"><a href="#kerja">← Kembali ke senarai kerja</a></p>
+  <div class="g2" style="grid-template-columns:1.45fr 1fr">
+    <div class="card">
+      <div class="row mb">
+        <div class="co-logo" style="background:${j.warna};width:56px;height:56px;font-size:20px">${esc(j.syarikat.slice(0,2).toUpperCase())}</div>
+        <div>
+          <h1 style="font-size:clamp(22px,3vw,29px);margin:0">${esc(j.tajuk)}</h1>
+          <div class="mu">${esc(j.syarikat)} · 📍 ${esc(j.lokasi)} · ${esc(j.mod)}</div>
+        </div>
+      </div>
+      <div class="row mb"><span class="pill ok" style="font-size:14px;padding:5px 12px">${rm(j.gajiMin)} – ${rm(j.gajiMax)} / bulan</span><span class="pill">Padanan Resume: ${sc}%</span></div>
+      <h3>Skop Tugas</h3>
+      <p class="mu" style="margin:6px 0 14px">${esc(j.ringkas)}</p>
+      <h3>Kelayakan &amp; Syarat</h3>
+      <ul style="padding-left:20px;display:grid;gap:6px;color:var(--mu);margin:6px 0 14px">${j.syarat.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      <h3>Kemahiran Diperlukan</h3>
+      <div class="tags">${j.kemahiran.map(k=>`<span class="${(db.resume.kemahiran||[]).map(x=>x.toLowerCase()).includes(k.toLowerCase())?'hit':''}">${esc(k)}</span>`).join('')}</div>
+    </div>
+    <div class="card" style="align-self:start;position:sticky;top:82px">
+      ${already?`
+        <span class="pill ok mb">✓ Anda Sudah Memohon</span>
+        <h3>Status Semasa: ${esc(already.status)}</h3>
+        <p class="sm mu" style="margin:6px 0">Rujukan: <b>${esc(already.id)}</b> · Dihantar ${esc(already.tarikh)}</p>
+        ${already.temuduga?`<div class="card mt" style="background:var(--acc-s);border-color:#6ee7b7"><b>📅 Jadual Temu Duga:</b><br>${esc(already.temuduga)}</div>`:''}
+        <a class="btn o mt" href="#permohonan" style="width:100%">Lihat Semua Permohonan</a>
+      `:`
+        <h3 class="mb">Mohon Jawatan Ini (1-Klik)</h3>
+        <p class="sm mu mb">Maklumat resume aktif (<b>${esc(db.resume.nama)}</b>) akan dilampirkan secara automatik.</p>
+        <form id="applyForm" data-jid="${j.id}">
+          <label class="f">Nama Calon<input name="nama" required value="${esc(u?u.nama:db.resume.nama)}"></label>
+          <label class="f">E-mel<input name="email" type="email" required value="${esc(u?u.email:db.resume.email)}"></label>
+          <label class="f">Gaji Dijangka (MYR)<input name="gaji" type="number" min="1500" step="100" value="${j.gajiMin}" required></label>
+          <label class="f">Nota Ringkas kepada Majikan<textarea name="nota" rows="3" required placeholder="Nyatakan pengalaman atau projek berkaitan…">Saya mempunyai pengalaman dalam ${j.kemahiran.slice(0,3).join(', ')} dan sedia menghadiri temu duga.</textarea></label>
+          <button class="btn acc" type="submit" style="width:100%">Hantar Permohonan Sekarang</button>
+        </form>
+      `}
+    </div>
+  </div>`;
+}
+
+function viewCompanies(){
+  const map={};
+  db.kerja.forEach(j=>{
+    if(!map[j.syarikat])map[j.syarikat]={nama:j.syarikat,warna:j.warna,lokasi:j.lokasi,jobs:[]};
+    map[j.syarikat].jobs.push(j);
+  });
+  return `<h2>🏢 Direktori Syarikat Mengambil Pekerja</h2><p class="sub">Klik mana-mana syarikat untuk lihat jawatan kosong mereka.</p>
+  <div class="grid">${Object.values(map).map(c=>`<div class="card ho">
+    <div class="row mb"><div class="co-logo" style="background:${c.warna}">${esc(c.nama.slice(0,2).toUpperCase())}</div><div><h3>${esc(c.nama)}</h3><span class="sm mu">📍 ${esc(c.lokasi)}</span></div></div>
+    <p class="sm mu mb">${c.jobs.length} jawatan aktif dibuka sekarang.</p>
+    <div style="display:grid;gap:6px">${c.jobs.map(j=>`<a href="#kerja-${j.id}" style="text-decoration:none;font-size:13.5px;font-weight:600">→ ${esc(j.tajuk)} <span class="mu">(${rm(j.gajiMin)}+)</span></a>`).join('')}</div>
+  </div>`).join('')}</div>`;
+}
+
+function viewResume(){
+  const r=db.resume;
+  return `
+  <div class="row sp mb np">
+    <div><h2>📄 Pembina Resume Langsung</h2><p class="sub" style="margin:0">The skills you save here directly calculate the <b>Match Score (%)</b> on every vacancy!</p></div>
+    <button type="button" class="btn acc" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+  </div>
+  <div class="g2">
+    <form class="card np" id="cvForm">
+      <h3 class="mb">Sunting Profil Resume</h3>
+      <div class="fg">
+        <label class="f">Nama Penuh<input name="nama" value="${esc(r.nama)}" required></label>
+        <label class="f">Jawatan Sasaran<input name="jawatan" value="${esc(r.jawatan)}" required></label>
+      </div>
+      <div class="fg">
+        <label class="f">E-mel<input name="email" type="email" value="${esc(r.email)}" required></label>
+        <label class="f">Telefon<input name="tel" value="${esc(r.tel)}"></label>
+      </div>
+      <label class="f">Lokasi<input name="lokasi" value="${esc(r.lokasi)}"></label>
+      <label class="f">Kemahiran (pisahkan dengan koma — mempengaruhi skor padanan!)<input name="kemahiran" value="${esc(r.kemahiran.join(', '))}"></label>
+      <label class="f">Ringkasan Diri<textarea name="ringkas" rows="3">${esc(r.ringkas)}</textarea></label>
+      <label class="f">Pengalaman Kerja (1 baris = 1 rekod)<textarea name="pengalaman" rows="4">${esc(r.pengalaman)}</textarea></label>
+      <label class="f">Pendidikan<input name="pendidikan" value="${esc(r.pendidikan)}"></label>
+      <button class="btn" type="submit">Simpan &amp; Kemas Kini Padanan</button>
+    </form>
+
+    <article class="cv-sheet" id="cvPreview">
+      <div class="cv-head">
+        <h2 style="margin:0;font-size:26px">${esc(r.nama)}</h2>
+        <div style="color:var(--brand);font-weight:700;font-size:15px">${esc(r.jawatan)}</div>
+        <div class="sm mu" style="margin-top:4px">${esc(r.email)} · ${esc(r.tel)} · ${esc(r.lokasi)}</div>
+      </div>
+      <div class="cv-sec"><h4>Ringkasan Profesional</h4><p class="sm">${esc(r.ringkas)}</p></div>
+      <div class="cv-sec"><h4>Kemahiran Teras</h4><div class="tags">${r.kemahiran.map(k=>`<span class="hit">${esc(k)}</span>`).join('')}</div></div>
+      <div class="cv-sec"><h4>Pengalaman</h4><ul style="padding-left:18px;font-size:13.5px;display:grid;gap:5px">${r.pengalaman.split('\n').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="cv-sec"><h4>Pendidikan</h4><p class="sm">${esc(r.pendidikan)}</p></div>
+    </article>
+  </div>`;
+}
+
+function viewApps(u){
+  if(!u)return `<div class="card"><h2>Permohonan Saya</h2><p class="sub">Klik <b>Calon (Aiman)</b> di bar atas atau log masuk untuk menjejak status permohonan kerja anda.</p><a class="btn" href="#masuk">Log Masuk</a></div>`;
+  const list=db.permohonan.filter(a=>a.calonEmail===u.email);
+  const stages=['Diterima','Disenarai Pendek','Temu Duga','Tawaran'];
+  return `
+  <div class="row sp mb"><div><h2>📬 Jejak Permohonan Kerja Saya</h2><p class="sub" style="margin:0">Tukar ke <b>Majikan ATS</b> di bar atas dan ubah status calon — lihat perubahan terus di sini!</p></div><a class="btn acc" href="#kerja">Cari Jawatan Lain</a></div>
+  ${list.length?`<div style="display:grid;gap:14px">${list.map(a=>{
+    const idx=stages.indexOf(a.status);
+    return `<article class="card">
+      <div class="row sp"><div><span class="sm mu">${esc(a.id)} · Dihantar ${esc(a.tarikh)}</span><h3>${esc(a.tajuk)}</h3><div class="sm mu">${esc(a.syarikat)} · Gaji diminta: <b>${rm(a.gajiPinta)}</b></div></div>${badgeSt(a.status)}</div>
+      ${a.temuduga?`<div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--acc-s);color:#065f46;font-size:13.5px"><b>📅 Jadual Temu Duga:</b> ${esc(a.temuduga)}</div>`:''}
+      <div class="steps">${stages.map((sg,i)=>`<div class="step ${a.status==='Ditolak'?'rej':i<idx?'dn':i===idx?'cur':''}">${sg}</div>`).join('')}</div>
+    </article>`;
+  }).join('')}</div>`:'<div class="card">Belum ada permohonan dihantar. <a href="#kerja">Terokai jawatan kosong →</a></div>'}`;
+}
+
+function viewAuth(u){
+  if(u)return `<div class="card" style="max-width:500px;margin:0 auto"><h2>Akaun Aktif</h2><p class="sub">Log masuk sebagai <b>${esc(u.nama)}</b> (${esc(u.email)} · ${u.role==='majikan'?'Majikan ATS':'Calon'})</p><div class="row"><a class="btn" href="${u.role==='majikan'?'#majikan':'#permohonan'}">Buka Dashboard</a><button type="button" class="btn o" id="logoutBtn">Log Keluar</button></div></div>`;
+  return `<form class="card" id="loginForm" style="max-width:460px;margin:0 auto">
+    <h2>Log Masuk KerjayaMY</h2>
+    <p class="sub">Calon: <code>aiman@contoh.my / demo123</code><br>Majikan ATS: <code>majikan@contoh.my / admin123</code></p>
+    <label class="f">E-mel<input name="email" type="email" required value="aiman@contoh.my"></label>
+    <label class="f">Kata Laluan<input name="pass" type="password" required value="demo123"></label>
+    <button class="btn" type="submit" style="width:100%">Masuk</button>
+  </form>`;
+}
+
+function viewATS(u){
+  if(!u||u.role!=='majikan')return `<div class="card"><h2>Portal Majikan (ATS)</h2><p class="sub">Switch to the <b>ATS Employer</b> role in the top bar to manage candidates and post new vacancies.</p><button type="button" class="btn acc" data-role="majikan">Masuk sebagai Majikan ATS</button></div>`;
+  const counts=['Diterima','Disenarai Pendek','Temu Duga','Tawaran'].map(s=>({s,n:db.permohonan.filter(a=>a.status===s).length}));
+  const mx=Math.max(2,...counts.map(x=>x.n));
+  return `
+  <div class="row sp mb">
+    <div><h2>🏢 Portal Majikan &amp; Pipeline Calon (ATS)</h2><p class="sub" style="margin:0">Ubah peringkat calon, jadualkan temu duga atau siar jawatan kosong baharu ke portal awam.</p></div>
+    <div class="row"><button type="button" class="btn acc s" id="postJobBtn">+ Siar Jawatan Baharu</button><button type="button" class="btn o s" id="expCsv">⬇️ Eksport Calon CSV</button></div>
+  </div>
+  <div class="g4 mb">
+    <div class="card kpi"><b>${db.kerja.length}</b><span>Jawatan Aktif</span></div>
+    <div class="card kpi"><b>${db.permohonan.length}</b><span>Jumlah Permohonan</span></div>
+    <div class="card kpi"><b style="color:var(--acc)">${db.permohonan.filter(a=>a.status==='Temu Duga').length}</b><span>Dijadual Temu Duga</span></div>
+    <div class="card kpi"><b>${db.permohonan.filter(a=>a.status==='Tawaran').length}</b><span>Tawaran Dikeluarkan</span></div>
+  </div>
+  <div class="card mb">
+    <h3 class="mb">Corong Pengambilan (Pipeline)</h3>
+    <svg viewBox="0 0 600 140" role="img" aria-label="Carta corong permohonan">
+      ${counts.map((c,i)=>{
+        const h=Math.max(10,Math.round((c.n/mx)*82));
+        const x=35+i*145;
+        return `<g><rect x="${x}" y="${105-h}" width="78" height="${h}" rx="8" fill="${i>=2?'#059669':'#1e40af'}"/><text x="${x+39}" y="${98-h}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${c.n}</text><text x="${x+39}" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">${c.s}</text></g>`;
+      }).join('')}
+    </svg>
+  </div>
+  <div class="chips">
+    <button type="button" data-atab="calon" class="${st.atsTab==='calon'?'on':''}">Pipeline Calon (${db.permohonan.length})</button>
+    <button type="button" data-atab="iklan" class="${st.atsTab==='iklan'?'on':''}">Urus Iklan Jawatan (${db.kerja.length})</button>
+  </div>
+  ${st.atsTab==='calon'?`
+  <div tabindex="0" role="region" aria-labelledby="cap-calon" class="table-wrapper">
+    <table>
+      <caption id="cap-calon">Senarai Permohonan Calon</caption>
+      <thead><tr><th>Calon</th><th>Jawatan</th><th>Gaji Diminta</th><th>Temu Duga</th><th>Status</th><th>Tindakan</th></tr></thead>
+      <tbody>
+        ${db.permohonan.map(a=>`<tr>
+          <th>${esc(a.calonNama)}<br><span class="sm mu">${esc(a.calonEmail)}</span></th>
+          <td data-label="Jawatan">${esc(a.tajuk)}</td>
+          <td data-label="Gaji">${rm(a.gajiPinta)}</td>
+          <td data-label="Temu Duga">${a.temuduga?esc(a.temuduga):'<span class="mu">—</span>'}</td>
+          <td data-label="Status">${badgeSt(a.status)}</td>
+          <td data-label="Tindakan"><div class="row">
+            <select data-ast="${a.id}" aria-label="Tukar status ${a.id}" style="padding:5px 8px;border:1px solid var(--ln);border-radius:8px;font:600 12.5px inherit">
+              ${['Diterima','Disenarai Pendek','Temu Duga','Tawaran','Ditolak'].map(x=>`<option${a.status===x?' selected':''}>${x}</option>`).join('')}
+            </select>
+            <button type="button" class="btn s o" data-iv="${a.id}">📅 Jadual</button>
+          </div></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`:`
+  <div tabindex="0" role="region" aria-labelledby="cap-iklan" class="table-wrapper">
+    <table>
+      <caption id="cap-iklan">Jawatan Kosong Diterbitkan</caption>
+      <thead><tr><th>Jawatan</th><th>Syarikat</th><th>Mod</th><th>Julat Gaji</th><th>Tindakan</th></tr></thead>
+      <tbody>
+        ${db.kerja.map(j=>`<tr>
+          <th>${esc(j.tajuk)}</th>
+          <td data-label="Syarikat">${esc(j.syarikat)}</td>
+          <td data-label="Mod"><span class="pill">${esc(j.mod)}</span></td>
+          <td data-label="Gaji">${rm(j.gajiMin)} – ${rm(j.gajiMax)}</td>
+          <td data-label="Tindakan"><button type="button" class="btn s d" data-del-job="${j.id}">Tutup Iklan</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`}`;
+}
+
+function amirReply(q){
+  const s=q.toLowerCase();
+  const hits=db.kerja.filter(j=>(j.tajuk+' '+j.mod+' '+j.kat+' '+j.kemahiran.join(' ')+' '+j.lokasi).toLowerCase().includes(s));
+  if(hits.length)return `Saya jumpa ${hits.length} jawatan sesuai: ${hits.slice(0,3).map(j=>`${j.tajuk} (${rm(j.gajiMin)}–${rm(j.gajiMax)})`).join(' · ')}.`;
+  if(s.includes('gaji'))return 'Gaji tertinggi kini ialah Pentadbir Sistem & Keselamatan Web (RM5,500–RM8,500) dan Pembangun Frontend (RM5,200–RM8,000).';
+  if(s.includes('resume'))return 'Buka tab Pembina Resume, tambah kemahiran anda seperti PHP, SQL atau UI/UX, dan skor padanan di semua kad jawatan akan dikira semula automatik!';
+  return 'Cuba tanya kemahiran tertentu seperti "PHP", "Jarak Jauh", "SQL", atau "resume".';
+}
+
+function bind(){
+  const app=document.getElementById('app');
+  app.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>{
+    const r=b.dataset.role;
+    setSess(r==='guest'?'':r==='calon'?'u1':'u2');
+    toast(r==='guest'?'Paparan Awam':r==='majikan'?'Masuk sebagai Majikan ATS':'Masuk sebagai Calon (Aiman)');
+    if(r==='majikan')location.hash='#majikan'; else render();
+  }));
+  const bg=app.querySelector('#burgerBtn');
+  if(bg)bg.addEventListener('click',()=>{st.navOpen=!st.navOpen;render()});
+  const rst=app.querySelector('#resetBtn');
+  if(rst)rst.addEventListener('click',()=>{localStorage.removeItem(DB_KEY);localStorage.removeItem(SESS_KEY);db=seed();save();toast('Data demo diset semula');location.hash='#utama';render()});
+
+  const hf=app.querySelector('#heroForm');
+  if(hf)hf.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(hf);st.q=fd.get('q');st.kat=fd.get('kat');st.mod=fd.get('mod');location.hash='#kerja'});
+
+  const jq=app.querySelector('#jQ');
+  if(jq)jq.addEventListener('input',()=>{st.q=jq.value;render();const el=document.getElementById('jQ');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}});
+  app.querySelectorAll('[data-kat]').forEach(b=>b.addEventListener('click',()=>{st.kat=b.dataset.kat;render()}));
+  app.querySelectorAll('[data-mod]').forEach(b=>b.addEventListener('click',()=>{st.mod=b.dataset.mod;render()}));
+  const gr=app.querySelector('#gRange');
+  if(gr)gr.addEventListener('input',()=>{st.minGaji=Number(gr.value);render()});
+  app.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.save;
+    if(db.simpan.includes(id))db.simpan=db.simpan.filter(x=>x!==id);else db.simpan.push(id);
+    save();toast(db.simpan.includes(id)?'Jawatan disimpan ★':'Dibuang daripada simpanan');render();
+  }));
+
+  const af=app.querySelector('#applyForm');
+  if(af)af.addEventListener('submit',e=>{
+    e.preventDefault();const fd=new FormData(af);
+    const j=db.kerja.find(x=>x.id===af.dataset.jid);
+    const em=String(fd.get('email')).trim().toLowerCase();
+    const rec={id:uid(),kerjaId:j.id,tajuk:j.tajuk,syarikat:j.syarikat,calonNama:String(fd.get('nama')).trim(),calonEmail:em,gajiPinta:Number(fd.get('gaji')),nota:String(fd.get('nota')).trim(),status:'Diterima',temuduga:'',tarikh:today()};
+    db.permohonan.unshift(rec);
+    if(!me()){let u=db.users.find(x=>x.email===em);if(!u){u={id:uid(),nama:rec.calonNama,email:em,pass:'demo123',role:'calon'};db.users.push(u)}setSess(u.id)}
+    save();toast('Permohonan '+rec.id+' berjaya dihantar!');location.hash='#permohonan';
+  });
+
+  const cvf=app.querySelector('#cvForm');
+  if(cvf){
+    const sync=()=>{
+      const fd=new FormData(cvf);
+      db.resume={nama:fd.get('nama'),jawatan:fd.get('jawatan'),email:fd.get('email'),tel:fd.get('tel'),lokasi:fd.get('lokasi'),ringkas:fd.get('ringkas'),pengalaman:fd.get('pengalaman'),pendidikan:fd.get('pendidikan'),kemahiran:String(fd.get('kemahiran')||'').split(',').map(x=>x.trim()).filter(Boolean)};
+      save();
+    };
+    cvf.addEventListener('submit',e=>{e.preventDefault();sync();toast('Resume & skor padanan kerja dikemas kini!');render()});
+  }
+
+  const lf=app.querySelector('#loginForm');
+  if(lf)lf.addEventListener('submit',e=>{
+    e.preventDefault();const fd=new FormData(lf);
+    const u=db.users.find(x=>x.email===String(fd.get('email')).trim().toLowerCase()&&x.pass===String(fd.get('pass')));
+    if(!u){toast('Maklumat log masuk tidak tepat');return}
+    setSess(u.id);toast('Selamat datang, '+u.nama);location.hash=u.role==='majikan'?'#majikan':'#permohonan';
+  });
+  const lo=app.querySelector('#logoutBtn');
+  if(lo)lo.addEventListener('click',()=>{setSess('');location.hash='#utama';render()});
+
+  /* ATS Majikan */
+  app.querySelectorAll('[data-atab]').forEach(b=>b.addEventListener('click',()=>{st.atsTab=b.dataset.atab;render()}));
+  app.querySelectorAll('[data-ast]').forEach(s=>s.addEventListener('change',()=>{
+    const a=db.permohonan.find(x=>x.id===s.dataset.ast);
+    if(a){a.status=s.value;save();toast('Status '+a.calonNama+' → '+a.status);render()}
+  }));
+  app.querySelectorAll('[data-iv]').forEach(b=>b.addEventListener('click',()=>{
+    const a=db.permohonan.find(x=>x.id===b.dataset.iv);if(!a)return;
+    openModal('Jadualkan Temu Duga · '+a.calonNama,`<form data-mf>
+      <label class="f">Tarikh &amp; Masa / Pautan<input name="iv" required value="${esc(a.temuduga||addDays(3)+' · 2:30 petang (Google Meet)')}"></label>
+      <div class="row" style="justify-content:flex-end"><button class="btn acc" type="submit">Simpan &amp; Maklumkan Calon</button></div>
+    </form>`,fd=>{a.temuduga=fd.iv.trim();a.status='Temu Duga';save();toast('Temu duga dijadualkan!');render()});
+  }));
+  const pj=app.querySelector('#postJobBtn');
+  if(pj)pj.addEventListener('click',()=>{
+    openModal('Siar Jawatan Kosong Baharu',`<form data-mf>
+      <label class="f">Tajuk Jawatan<input name="tajuk" required placeholder="cth: Pembangun Flutter / Mobile"></label>
+      <div class="fg">
+        <label class="f">Syarikat<input name="syarikat" required value="TechNusa Digital"></label>
+        <label class="f">Lokasi<input name="lokasi" required value="Kuala Lumpur"></label>
+      </div>
+      <div class="fg">
+        <label class="f">Bidang<select name="kat"><option>Teknologi</option><option>Reka Bentuk</option><option>Data</option><option>Pemasaran</option><option>Kewangan</option><option>Kejuruteraan</option></select></label>
+        <label class="f">Mod Kerja<select name="mod"><option>Hibrid</option><option>Jarak Jauh</option><option>Pejabat</option></select></label>
+      </div>
+      <div class="fg">
+        <label class="f">Gaji Min (MYR)<input name="gmin" type="number" value="4200" required></label>
+        <label class="f">Gaji Maks (MYR)<input name="gmax" type="number" value="6500" required></label>
+      </div>
+      <label class="f">Kemahiran (koma)<input name="kem" required value="JavaScript, HTML, CSS, Git"></label>
+      <label class="f">Ringkasan Skop<textarea name="ringkas" rows="2" required placeholder="Terangkan tugas utama jawatan ini…"></textarea></label>
+      <div class="row" style="justify-content:flex-end"><button class="btn acc" type="submit">Terbitkan Jawatan</button></div>
+    </form>`,fd=>{
+      db.kerja.unshift({id:uid(),tajuk:fd.tajuk.trim(),syarikat:fd.syarikat.trim(),warna:'#1e40af',lokasi:fd.lokasi.trim(),mod:fd.mod,kat:fd.kat,gajiMin:Number(fd.gmin),gajiMax:Number(fd.gmax),tarikh:today(),kemahiran:fd.kem.split(',').map(x=>x.trim()).filter(Boolean),ringkas:fd.ringkas.trim(),syarat:['Mempunyai portfolio atau pengalaman relevan','Sedia belajar dalam pasukan']});
+      save();toast('Jawatan baharu disiarkan ke laman awam!');render();
+    });
+  });
+  app.querySelectorAll('[data-del-job]').forEach(b=>b.addEventListener('click',()=>{
+    db.kerja=db.kerja.filter(j=>j.id!==b.dataset.delJob);save();toast('Iklan jawatan ditutup');render();
+  }));
+  const ex=app.querySelector('#expCsv');
+  if(ex)ex.addEventListener('click',()=>{
+    const rows=[['Kod','Calon','Emel','Jawatan','GajiDiminta','Status','TemuDuga'],...db.permohonan.map(a=>[a.id,a.calonNama,a.calonEmail,a.tajuk,a.gajiPinta,a.status,a.temuduga])];
+    const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='kerjayamy-calon.csv';a.click();
+  });
+
+  const fab=app.querySelector('#chatFab'), cc=app.querySelector('#chatClose'), cf=app.querySelector('#chatForm');
+  if(fab)fab.addEventListener('click',()=>{st.chatOpen=!st.chatOpen;render()});
+  if(cc)cc.addEventListener('click',()=>{st.chatOpen=false;render()});
+  if(cf)cf.addEventListener('submit',e=>{
+    e.preventDefault();const q=new FormData(cf).get('q').trim();if(!q)return;
+    st.msgs.push({who:'me',txt:q},{who:'bot',txt:amirReply(q)});
+    render();const log=document.getElementById('chatLog');if(log)log.scrollTop=log.scrollHeight;
+  });
+}
+
+window.addEventListener('hashchange',()=>{st.navOpen=false;render();window.scrollTo(0,0)});
+render();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>penuh-kerja.html</b> · one file (HTML + CSS + JS) · <b>52 KB</b> · <b>0</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Multi-page #hash</li><li>Skill match bar</li><li>ATS funnel chart</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>Automatic skill match score</li><li>Live resume builder + print PDF</li><li>1-click apply + status timeline</li><li>ATS Employer Portal + interview schedule</li><li>Chatbot Amir (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#d97706"></i>Medium</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">ada SVG/@property/banyak animasi serentak; dijeda bila luar skrin.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="w">backdrop-filter ⚠️</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media print</span><span class="">@media (responsive)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">setTimeout</span><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>chart</td><td><code>SVG / canvas (tiada kelas khas)</code></td><td><code>SVG / canvas (tiada kelas khas)</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/penuh-kerja.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="penuh-kerja">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

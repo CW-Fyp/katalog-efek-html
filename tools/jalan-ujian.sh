@@ -28,7 +28,8 @@ rtm
 pustaka2
 lazy
 flow2
-tip_ux"; else SUITE="hash
+tip_ux"; else SUITE="en_templat
+hash
 sw_segar
 utama
 tema_api

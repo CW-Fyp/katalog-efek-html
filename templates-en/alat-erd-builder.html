@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "alat-erd-builder" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/alat-erd-builder.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual ERD &amp; SQL Schema Builder (MySQL utf8mb4)</title>
+<style>
+:root{
+  --bg:#0b1120;
+  --panel:#111827;
+  --card:#1e293b;
+  --ink:#f1f5f9;
+  --muted:#94a3b8;
+  --line:#334155;
+  --cyan:#38bdf8;
+  --violet:#a78bfa;
+  --green:#34d399;
+  --amber:#fbbf24;
+  --red:#f87171;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:clip;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* Header */
+.top{
+  background:var(--panel);border-bottom:1px solid var(--line);
+  padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.top-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top-l h1{font-size:17px;letter-spacing:-.01em}
+.top-l small{color:var(--muted);font-size:12.5px}
+.top-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.btn{
+  padding:7px 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-weight:700;font-size:12.5px;cursor:pointer;
+}
+.btn:hover{border-color:var(--cyan)}
+.btn-p{background:var(--cyan);border-color:var(--cyan);color:#04202e}
+.btn-g{background:var(--green);border-color:var(--green);color:#022c22}
+.btn-d{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.4);color:#fca5a5}
+.sel-top{
+  padding:7px 10px;border-radius:9px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:700;
+}
+
+/* Main Layout */
+.app{
+  display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);
+  gap:14px;padding:14px;max-width:1440px;margin:0 auto;align-items:start;
+}
+.col{display:grid;gap:14px;min-width:0}
+.box{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:14px;display:grid;gap:12px;min-width:0;
+}
+.box-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.box-hd h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan)}
+
+/* Table selector tabs */
+.tbl-chips{display:flex;gap:6px;flex-wrap:wrap}
+.tbl-chip{
+  padding:6px 11px;border-radius:9px;border:1px solid var(--line);
+  background:var(--bg);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;
+}
+.tbl-chip.on{background:rgba(56,189,248,.16);border-color:var(--cyan);color:#fff}
+
+.row-inline{display:flex;gap:8px;align-items:center}
+.row-inline input{
+  flex:1;min-width:0;padding:8px 10px;border-radius:9px;
+  border:1px solid var(--line);background:var(--bg);font-size:13.5px;
+}
+.row-inline input:focus{outline:none;border-color:var(--cyan)}
+
+/* Column editor cards */
+.cols-list{display:grid;gap:9px;max-height:430px;overflow-y:auto;padding-right:2px}
+.col-item{
+  background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px;
+  display:grid;gap:8px;
+}
+.col-top{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+.col-top input,.col-top select,.fk-sel{
+  width:100%;min-width:0;padding:6px 8px;border-radius:7px;
+  border:1px solid var(--line);background:var(--panel);font-size:12.5px;
+}
+.flags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.flg{
+  display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+  padding:3px 7px;border-radius:6px;background:var(--panel);border:1px solid var(--line);cursor:pointer;
+}
+.flg input{accent-color:var(--cyan)}
+.flg.pk:has(input:checked){border-color:var(--amber);color:var(--amber)}
+.flg.uq:has(input:checked){border-color:var(--green);color:var(--green)}
+.flg.fk:has(input:checked){border-color:var(--violet);color:var(--violet)}
+
+/* SVG Canvas */
+.canvas-wrap{
+  background:
+    radial-gradient(circle at 1px 1px,rgba(148,163,184,.18) 1px,transparent 0);
+  background-size:22px 22px;
+  background-color:#070c18;
+  border:1px solid var(--line);border-radius:12px;
+  overflow:auto;position:relative;
+}
+svg#erdSvg{display:block;width:100%;min-width:680px;height:410px;touch-action:none;user-select:none}
+.svg-tbl{cursor:grab}
+.svg-tbl:active{cursor:grabbing}
+
+/* SQL Output */
+.sql-pre{
+  width:100%;min-height:240px;max-height:360px;overflow:auto;
+  background:#070c18;border:1px solid var(--line);border-radius:11px;padding:14px;
+  font:12.5px/1.6 "Cascadia Code",ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:#a7f3d0;white-space:pre;tab-size:2;
+}
+.sql-opts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+.sql-opts label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+
+#toast{
+  position:fixed;left:50%;bottom:20px;transform:translate(-50%,110px);
+  background:#1e293b;border:1px solid var(--cyan);color:#fff;
+  padding:10px 18px;border-radius:12px;font-size:13.5px;font-weight:700;
+  z-index:60;transition:transform .25s ease;
+}
+#toast.on{transform:translate(-50%,0)}
+
+@media (max-width:980px){
+  .app{grid-template-columns:1fr}
+  .cols-list{max-height:none}
+}
+@media (max-width:520px){
+  .col-top{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={"-- Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; CREATE DATABASE IF NOT EXISTS `pangkalan_data_anda` CHARACTER SET utf#mb# COLLATE utf#mb#_unicode_ci; USE `pangkalan_data_anda`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;":"-- MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; CREATE DATABASE IF NOT EXISTS `pangkalan_data_anda` CHARACTER SET utf#mb# COLLATE utf#mb#_unicode_ci; USE `pangkalan_data_anda`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;","-- Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;":"-- MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;","-- Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `jadual_#`; CREATE TABLE `jadual_#` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;":"-- MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `jadual_#`; CREATE TABLE `jadual_#` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;","-- Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;":"-- MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;","-- Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;":"-- MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;","-- Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `pengguna`; CREATE TABLE `pengguna` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `emel` VARCHAR(#) NOT NULL, `dicipta_pada` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (`id`), UNIQUE KEY `uq_pengguna_emel` (`emel`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `produk`; CREATE TABLE `produk` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(#) NOT NULL, `nama_produk` VARCHAR(#) NOT NULL, `harga` DECIMAL(#) NOT NULL, PRIMARY KEY (`id`), UNIQUE KEY `uq_produk_sku` (`sku`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `pesanan`; CREATE TABLE `pesanan` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pengguna_id` BIGINT UNSIGNED NOT NULL, `jumlah_rm` DECIMAL(#) NOT NULL, `status` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`), CONSTRAINT `fk_pesanan_pengguna_id` FOREIGN KEY (`pengguna_id`) REFERENCES `pengguna` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `item_pesanan`; CREATE TABLE `item_pesanan` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pesanan_id` BIGINT UNSIGNED NOT NULL, `produk_id` BIGINT UNSIGNED NOT NULL, `kuantiti` INT NOT NULL, PRIMARY KEY (`id`), CONSTRAINT `fk_item_pesanan_pesanan_id` FOREIGN KEY (`pesanan_id`) REFERENCES `pesanan` (`id`) ON DELETE CASCADE ON UPDATE CASCADE, CONSTRAINT `fk_item_pesanan_produk_id` FOREIGN KEY (`produk_id`) REFERENCES `produk` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;":"-- MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `pengguna`; CREATE TABLE `pengguna` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `emel` VARCHAR(#) NOT NULL, `dicipta_pada` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (`id`), UNIQUE KEY `uq_pengguna_emel` (`emel`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `produk`; CREATE TABLE `produk` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(#) NOT NULL, `nama_produk` VARCHAR(#) NOT NULL, `harga` DECIMAL(#) NOT NULL, PRIMARY KEY (`id`), UNIQUE KEY `uq_produk_sku` (`sku`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `pesanan`; CREATE TABLE `pesanan` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pengguna_id` BIGINT UNSIGNED NOT NULL, `jumlah_rm` DECIMAL(#) NOT NULL, `status` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`), CONSTRAINT `fk_pesanan_pengguna_id` FOREIGN KEY (`pengguna_id`) REFERENCES `pengguna` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `item_pesanan`; CREATE TABLE `item_pesanan` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pesanan_id` BIGINT UNSIGNED NOT NULL, `produk_id` BIGINT UNSIGNED NOT NULL, `kuantiti` INT NOT NULL, PRIMARY KEY (`id`), CONSTRAINT `fk_item_pesanan_pesanan_id` FOREIGN KEY (`pesanan_id`) REFERENCES `pesanan` (`id`) ON DELETE CASCADE ON UPDATE CASCADE, CONSTRAINT `fk_item_pesanan_produk_id` FOREIGN KEY (`produk_id`) REFERENCES `produk` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;","-- Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `pesakit`; CREATE TABLE `pesakit` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `no_kp` VARCHAR(#) NOT NULL, `nama` VARCHAR(#) NOT NULL, `telefon` VARCHAR(#), PRIMARY KEY (`id`), UNIQUE KEY `uq_pesakit_no_kp` (`no_kp`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `doktor`; CREATE TABLE `doktor` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama_doktor` VARCHAR(#) NOT NULL, `kepakaran` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `janji_temu`; CREATE TABLE `janji_temu` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pesakit_id` BIGINT UNSIGNED NOT NULL, `doktor_id` BIGINT UNSIGNED NOT NULL, `tarikh_masa` DATETIME NOT NULL, `nota` TEXT, PRIMARY KEY (`id`), CONSTRAINT `fk_janji_temu_pesakit_id` FOREIGN KEY (`pesakit_id`) REFERENCES `pesakit` (`id`) ON DELETE CASCADE ON UPDATE CASCADE, CONSTRAINT `fk_janji_temu_doktor_id` FOREIGN KEY (`doktor_id`) REFERENCES `doktor` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;":"-- MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `pesakit`; CREATE TABLE `pesakit` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `no_kp` VARCHAR(#) NOT NULL, `nama` VARCHAR(#) NOT NULL, `telefon` VARCHAR(#), PRIMARY KEY (`id`), UNIQUE KEY `uq_pesakit_no_kp` (`no_kp`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `doktor`; CREATE TABLE `doktor` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama_doktor` VARCHAR(#) NOT NULL, `kepakaran` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `janji_temu`; CREATE TABLE `janji_temu` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pesakit_id` BIGINT UNSIGNED NOT NULL, `doktor_id` BIGINT UNSIGNED NOT NULL, `tarikh_masa` DATETIME NOT NULL, `nota` TEXT, PRIMARY KEY (`id`), CONSTRAINT `fk_janji_temu_pesakit_id` FOREIGN KEY (`pesakit_id`) REFERENCES `pesakit` (`id`) ON DELETE CASCADE ON UPDATE CASCADE, CONSTRAINT `fk_janji_temu_doktor_id` FOREIGN KEY (`doktor_id`) REFERENCES `doktor` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #;",".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.","<!-- Seksyen":"<!-- Sections","CSS templat disalin":"Template CSS copied","Disalin!":"Copied!","Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB":"Character encoding: utf#mb#_unicode_ci · Engine: InnoDB","FK: Tiada":"FK: None","Fail skema-mysql-utf#mb#.sql dimuat turun":"skema-mysql-utf#mb#.sql file downloaded","Gagal salin":"Copy failed","HTML + CSS header.top disalin":"HTML + CSS header.top copied","HTML + CSS section.col disalin":"HTML + CSS section.col copied","JS seksyen header.top disalin (# baris)":"JS for section header.top copied (# lines)","JS seksyen section.col disalin (# baris)":"JS for section section.col copied (# lines)","JS templat disalin":"Template JS copied","Jadual baharu ditambah":"New schedule added","Jadual dipadam":"The table is deleted","Jenis data":"Data types","Keluar":"Out","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Nama jadual dipilih":"Table name selected","Nama lajur":"Column name","Padam lajur":"Delete column","Pilih templat skema":"Choose a schema template","Rajah Entity Relationship":"Entity Relationship Diagram","Rujukan Foreign Key":"Foreign Key Reference","Salin CSS":"Copy CSS","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Seksyen":"Sections","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Skema MySQL dijana oleh Pembina ERD Visual":"MySQL schema generated by Visual ERD Builder","Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; CREATE DATABASE IF NOT EXISTS `pangkalan_data_anda` CHARACTER SET utf#mb# COLLATE utf#mb#_unicode_ci; USE `pangkalan_data_anda`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #":"MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; CREATE DATABASE IF NOT EXISTS `pangkalan_data_anda` CHARACTER SET utf#mb# COLLATE utf#mb#_unicode_ci; USE `pangkalan_data_anda`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #","Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #":"MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #","Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `jadual_#`; CREATE TABLE `jadual_#` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #":"MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `jadual_#`; CREATE TABLE `jadual_#` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #","Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #":"MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #","Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #":"MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `jadual_utama`; CREATE TABLE `jadual_utama` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `lajur_#` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #","Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `pengguna`; CREATE TABLE `pengguna` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `emel` VARCHAR(#) NOT NULL, `dicipta_pada` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (`id`), UNIQUE KEY `uq_pengguna_emel` (`emel`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `produk`; CREATE TABLE `produk` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(#) NOT NULL, `nama_produk` VARCHAR(#) NOT NULL, `harga` DECIMAL(#) NOT NULL, PRIMARY KEY (`id`), UNIQUE KEY `uq_produk_sku` (`sku`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `pesanan`; CREATE TABLE `pesanan` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pengguna_id` BIGINT UNSIGNED NOT NULL, `jumlah_rm` DECIMAL(#) NOT NULL, `status` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`), CONSTRAINT `fk_pesanan_pengguna_id` FOREIGN KEY (`pengguna_id`) REFERENCES `pengguna` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `item_pesanan`; CREATE TABLE `item_pesanan` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pesanan_id` BIGINT UNSIGNED NOT NULL, `produk_id` BIGINT UNSIGNED NOT NULL, `kuantiti` INT NOT NULL, PRIMARY KEY (`id`), CONSTRAINT `fk_item_pesanan_pesanan_id` FOREIGN KEY (`pesanan_id`) REFERENCES `pesanan` (`id`) ON DELETE CASCADE ON UPDATE CASCADE, CONSTRAINT `fk_item_pesanan_produk_id` FOREIGN KEY (`produk_id`) REFERENCES `produk` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #":"MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `pengguna`; CREATE TABLE `pengguna` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama` VARCHAR(#) NOT NULL, `emel` VARCHAR(#) NOT NULL, `dicipta_pada` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (`id`), UNIQUE KEY `uq_pengguna_emel` (`emel`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `produk`; CREATE TABLE `produk` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `sku` VARCHAR(#) NOT NULL, `nama_produk` VARCHAR(#) NOT NULL, `harga` DECIMAL(#) NOT NULL, PRIMARY KEY (`id`), UNIQUE KEY `uq_produk_sku` (`sku`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `pesanan`; CREATE TABLE `pesanan` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pengguna_id` BIGINT UNSIGNED NOT NULL, `jumlah_rm` DECIMAL(#) NOT NULL, `status` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`), CONSTRAINT `fk_pesanan_pengguna_id` FOREIGN KEY (`pengguna_id`) REFERENCES `pengguna` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `item_pesanan`; CREATE TABLE `item_pesanan` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pesanan_id` BIGINT UNSIGNED NOT NULL, `produk_id` BIGINT UNSIGNED NOT NULL, `kuantiti` INT NOT NULL, PRIMARY KEY (`id`), CONSTRAINT `fk_item_pesanan_pesanan_id` FOREIGN KEY (`pesanan_id`) REFERENCES `pesanan` (`id`) ON DELETE CASCADE ON UPDATE CASCADE, CONSTRAINT `fk_item_pesanan_produk_id` FOREIGN KEY (`produk_id`) REFERENCES `produk` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #","Skema MySQL dijana oleh Pembina ERD Visual -- Enkod aksara: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `pesakit`; CREATE TABLE `pesakit` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `no_kp` VARCHAR(#) NOT NULL, `nama` VARCHAR(#) NOT NULL, `telefon` VARCHAR(#), PRIMARY KEY (`id`), UNIQUE KEY `uq_pesakit_no_kp` (`no_kp`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `doktor`; CREATE TABLE `doktor` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama_doktor` VARCHAR(#) NOT NULL, `kepakaran` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `janji_temu`; CREATE TABLE `janji_temu` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pesakit_id` BIGINT UNSIGNED NOT NULL, `doktor_id` BIGINT UNSIGNED NOT NULL, `tarikh_masa` DATETIME NOT NULL, `nota` TEXT, PRIMARY KEY (`id`), CONSTRAINT `fk_janji_temu_pesakit_id` FOREIGN KEY (`pesakit_id`) REFERENCES `pesakit` (`id`) ON DELETE CASCADE ON UPDATE CASCADE, CONSTRAINT `fk_janji_temu_doktor_id` FOREIGN KEY (`doktor_id`) REFERENCES `doktor` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #":"MySQL schema generated by Visual ERD Builder -- Character encoding: utf#mb#_unicode_ci · Enjin: InnoDB SET NAMES utf#mb#; SET FOREIGN_KEY_CHECKS = #; DROP TABLE IF EXISTS `pesakit`; CREATE TABLE `pesakit` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `no_kp` VARCHAR(#) NOT NULL, `nama` VARCHAR(#) NOT NULL, `telefon` VARCHAR(#), PRIMARY KEY (`id`), UNIQUE KEY `uq_pesakit_no_kp` (`no_kp`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `doktor`; CREATE TABLE `doktor` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `nama_doktor` VARCHAR(#) NOT NULL, `kepakaran` VARCHAR(#) NOT NULL, PRIMARY KEY (`id`) ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; DROP TABLE IF EXISTS `janji_temu`; CREATE TABLE `janji_temu` ( `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, `pesakit_id` BIGINT UNSIGNED NOT NULL, `doktor_id` BIGINT UNSIGNED NOT NULL, `tarikh_masa` DATETIME NOT NULL, `nota` TEXT, PRIMARY KEY (`id`), CONSTRAINT `fk_janji_temu_pesakit_id` FOREIGN KEY (`pesakit_id`) REFERENCES `pesakit` (`id`) ON DELETE CASCADE ON UPDATE CASCADE, CONSTRAINT `fk_janji_temu_doktor_id` FOREIGN KEY (`doktor_id`) REFERENCES `doktor` (`id`) ON DELETE CASCADE ON UPDATE CASCADE ) ENGINE=InnoDB DEFAULT CHARSET=utf#mb# COLLATE=utf#mb#_unicode_ci; SET FOREIGN_KEY_CHECKS = #","Skrip SQL disalin!":"SQL script copied!","Susunan rajah dikemas kini":"Diagram layout updated","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","baris)":"row)","dari":"from","dicipta":"created","dicipta_pada":"created_at","disalin":"copied","doktor":"doctor","doktor (#)":"doctor (#)","doktor_id":"doctor_id","emel":"email","hanya":"only","harga":"price","item_pesanan":"order_items","item_pesanan (#)":"order_items (#)","jadual":"Schedule","jadual_":"Schedule_","jadual_# (#)":"table_# (#)","jadual_utama":"main_table","jadual_utama (#)":"main_table (#)","janji_temu":"appointments","janji_temu (#)":"appointments (#)","jumlah_rm":"total_rm","kepakaran":"expertise","klinik":"clinic","kosong":"empty","kuantiti":"quantity","lajur_":"column_","nama":"name","nama_doktor":"doctor_name","nama_jadual":"table_name","nama_produk":"product_name","nota":"notes","pengguna":"users","pengguna (#)":"users (#)","pengguna_id":"user_id","pesakit":"patient","pesakit (#)":"patients (#)","pesakit_id":"patient_id","pesanan":"orders","pesanan (#)":"orders (#)","pesanan_id":"order_id","produk":"product","produk (#)":"products (#)","produk_id":"product_id","seksyen":"sections","tarikh_masa":"date_time","telefon":"phone","templat":"templates","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+
+<header class="top">
+  <div class="top-l">
+    <h1>🗂 Visual ERD &amp; SQL schema builder</h1>
+    <small>MySQL 8 · InnoDB · utf8mb4_unicode_ci · Drag table boxes in the SVG diagram</small>
+  </div>
+  <div class="top-r">
+    <select id="presetSel" class="sel-top" aria-label="Choose a schema template">
+      <option value="edagang">Preset: E-Commerce Shop</option>
+      <option value="klinik">Preset: Clinic System</option>
+      <option value="kosong">Preset: Empty (1 Tables)</option>
+    </select>
+    <button type="button" class="btn" id="autoLayoutBtn">Auto Arrange</button>
+    <button type="button" class="btn btn-p" id="copySqlBtn">Copy SQL</button>
+    <button type="button" class="btn btn-g" id="dlSqlBtn">Download .sql</button>
+  </div>
+</header>
+
+<main class="app">
+  <!-- Left Panel: Schema Editor -->
+  <section class="col">
+    <div class="box">
+      <div class="box-hd">
+        <h2>Database Tables</h2>
+        <button type="button" class="btn btn-p" id="addTableBtn">+ New Schedule</button>
+      </div>
+      <div class="tbl-chips" id="tblChips"></div>
+
+      <div class="row-inline">
+        <input type="text" id="tblNameInput" aria-label="Table name selected" placeholder="table_name">
+        <button type="button" class="btn btn-d" id="delTableBtn">Delete Table</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-hd">
+        <h2>Table Columns: <span id="activeTblLabel" style="color:#fff"></span></h2>
+        <button type="button" class="btn btn-p" id="addColBtn">+ Add Column</button>
+      </div>
+      <div class="cols-list" id="colsList"></div>
+    </div>
+  </section>
+
+  <!-- Right Panel: SVG ERD + SQL Output -->
+  <section class="col">
+    <div class="box">
+      <div class="box-hd">
+        <h2>Interactive ERD Diagram (SVG)</h2>
+        <div style="font-size:12px;color:var(--muted)">
+          <span style="color:var(--amber)">● PK</span> &nbsp;
+          <span style="color:var(--violet)">● FK</span> &nbsp;
+          <span style="color:var(--green)">● UQ</span> · Click or drag the schedule
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <svg id="erdSvg" viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" aria-label="Entity Relationship Diagram"></svg>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-hd">
+        <h2>Live MySQL (utf8mb4) SQL Script</h2>
+        <div class="sql-opts">
+          <label><input type="checkbox" id="optDrop" checked> Include DROP TABLE IF EXISTS</label>
+          <label><input type="checkbox" id="optDb"> Include CREATE DATABASE</label>
+        </div>
+      </div>
+      <pre class="sql-pre" id="sqlOut"></pre>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const TYPES = [
+    'BIGINT UNSIGNED','INT','VARCHAR(100)','VARCHAR(255)','TEXT',
+    'DECIMAL(10,2)','BOOLEAN','DATE','DATETIME','TIMESTAMP','JSON'
+  ];
+
+  const PRESETS = {
+    edagang: [
+      {
+        id:'t1', name:'pengguna', x:30, y:30,
+        cols:[
+          {name:'id', type:'BIGINT UNSIGNED', pk:true, ai:true, nn:true, uq:false, fk:''},
+          {name:'nama', type:'VARCHAR(100)', pk:false, ai:false, nn:true, uq:false, fk:''},
+          {name:'emel', type:'VARCHAR(255)', pk:false, ai:false, nn:true, uq:true, fk:''},
+          {name:'dicipta_pada', type:'TIMESTAMP', pk:false, ai:false, nn:true, uq:false, fk:''}
+        ]
+      },
+      {
+        id:'t2', name:'produk', x:30, y:225,
+        cols:[
+          {name:'id', type:'BIGINT UNSIGNED', pk:true, ai:true, nn:true, uq:false, fk:''},
+          {name:'sku', type:'VARCHAR(100)', pk:false, ai:false, nn:true, uq:true, fk:''},
+          {name:'nama_produk', type:'VARCHAR(255)', pk:false, ai:false, nn:true, uq:false, fk:''},
+          {name:'harga', type:'DECIMAL(10,2)', pk:false, ai:false, nn:true, uq:false, fk:''}
+        ]
+      },
+      {
+        id:'t3', name:'pesanan', x:330, y:30,
+        cols:[
+          {name:'id', type:'BIGINT UNSIGNED', pk:true, ai:true, nn:true, uq:false, fk:''},
+          {name:'pengguna_id', type:'BIGINT UNSIGNED', pk:false, ai:false, nn:true, uq:false, fk:'pengguna.id'},
+          {name:'jumlah_rm', type:'DECIMAL(10,2)', pk:false, ai:false, nn:true, uq:false, fk:''},
+          {name:'status', type:'VARCHAR(100)', pk:false, ai:false, nn:true, uq:false, fk:''}
+        ]
+      },
+      {
+        id:'t4', name:'item_pesanan', x:615, y:140,
+        cols:[
+          {name:'id', type:'BIGINT UNSIGNED', pk:true, ai:true, nn:true, uq:false, fk:''},
+          {name:'pesanan_id', type:'BIGINT UNSIGNED', pk:false, ai:false, nn:true, uq:false, fk:'pesanan.id'},
+          {name:'produk_id', type:'BIGINT UNSIGNED', pk:false, ai:false, nn:true, uq:false, fk:'produk.id'},
+          {name:'kuantiti', type:'INT', pk:false, ai:false, nn:true, uq:false, fk:''}
+        ]
+      }
+    ],
+    klinik: [
+      {
+        id:'k1', name:'pesakit', x:35, y:40,
+        cols:[
+          {name:'id', type:'BIGINT UNSIGNED', pk:true, ai:true, nn:true, uq:false, fk:''},
+          {name:'no_kp', type:'VARCHAR(100)', pk:false, ai:false, nn:true, uq:true, fk:''},
+          {name:'nama', type:'VARCHAR(255)', pk:false, ai:false, nn:true, uq:false, fk:''},
+          {name:'telefon', type:'VARCHAR(100)', pk:false, ai:false, nn:false, uq:false, fk:''}
+        ]
+      },
+      {
+        id:'k2', name:'doktor', x:35, y:235,
+        cols:[
+          {name:'id', type:'BIGINT UNSIGNED', pk:true, ai:true, nn:true, uq:false, fk:''},
+          {name:'nama_doktor', type:'VARCHAR(255)', pk:false, ai:false, nn:true, uq:false, fk:''},
+          {name:'kepakaran', type:'VARCHAR(100)', pk:false, ai:false, nn:true, uq:false, fk:''}
+        ]
+      },
+      {
+        id:'k3', name:'janji_temu', x:360, y:110,
+        cols:[
+          {name:'id', type:'BIGINT UNSIGNED', pk:true, ai:true, nn:true, uq:false, fk:''},
+          {name:'pesakit_id', type:'BIGINT UNSIGNED', pk:false, ai:false, nn:true, uq:false, fk:'pesakit.id'},
+          {name:'doktor_id', type:'BIGINT UNSIGNED', pk:false, ai:false, nn:true, uq:false, fk:'doktor.id'},
+          {name:'tarikh_masa', type:'DATETIME', pk:false, ai:false, nn:true, uq:false, fk:''},
+          {name:'nota', type:'TEXT', pk:false, ai:false, nn:false, uq:false, fk:''}
+        ]
+      }
+    ],
+    kosong: [
+      {
+        id:'b1', name:'jadual_utama', x:60, y:60,
+        cols:[
+          {name:'id', type:'BIGINT UNSIGNED', pk:true, ai:true, nn:true, uq:false, fk:''},
+          {name:'nama', type:'VARCHAR(100)', pk:false, ai:false, nn:true, uq:false, fk:''}
+        ]
+      }
+    ]
+  };
+
+  let tables = [];
+  let activeId = '';
+  let uid = 100;
+  let dragState = null;
+
+  const $ = (id) => document.getElementById(id);
+  const svg = $('erdSvg');
+
+  function toast(m){
+    const t = $('toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2100);
+  }
+  function cleanIdent(s){
+    return (s || 'tanpa_nama').trim().toLowerCase().replace(/[^a-z0-9_]/g,'_').replace(/^_+/,'') || 'jadual';
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function loadPreset(key){
+    tables = clone(PRESETS[key] || PRESETS.edagang);
+    activeId = tables[0].id;
+    renderAll();
+  }
+
+  function getActive(){
+    return tables.find(t => t.id === activeId) || tables[0];
+  }
+
+  function allFkTargets(excludeTableId){
+    const opts = [];
+    tables.forEach(t => {
+      if(t.id === excludeTableId) return;
+      t.cols.filter(c => c.pk || c.uq).forEach(c => {
+        opts.push(`${t.name}.${c.name}`);
+      });
+    });
+    return opts;
+  }
+
+  function renderEditor(){
+    const act = getActive();
+    $('tblChips').innerHTML = tables.map(t =>
+      `<button type="button" class="tbl-chip ${t.id === act.id ? 'on' : ''}" data-tid="${t.id}">${t.name} (${t.cols.length})</button>`
+    ).join('');
+    $('tblNameInput').value = act.name;
+    $('activeTblLabel').textContent = act.name;
+    $('delTableBtn').disabled = tables.length <= 1;
+
+    const fkTargets = allFkTargets(act.id);
+
+    $('colsList').innerHTML = act.cols.map((c, idx) => `
+      <div class="col-item" data-cidx="${idx}">
+        <div class="col-top">
+          <input type="text" class="c-name" value="${c.name}" aria-label="Nama lajur">
+          <select class="c-type" aria-label="Jenis data">
+            ${TYPES.map(tp => `<option value="${tp}" ${c.type === tp ? 'selected' : ''}>${tp}</option>`).join('')}
+          </select>
+          <button type="button" class="btn btn-d c-del" aria-label="Padam lajur" style="padding:5px 9px">✕</button>
+        </div>
+        <div class="flags">
+          <label class="flg pk"><input type="checkbox" class="c-pk" ${c.pk ? 'checked' : ''}> PK</label>
+          <label class="flg"><input type="checkbox" class="c-ai" ${c.ai ? 'checked' : ''}> AI</label>
+          <label class="flg"><input type="checkbox" class="c-nn" ${c.nn ? 'checked' : ''}> NOT NULL</label>
+          <label class="flg uq"><input type="checkbox" class="c-uq" ${c.uq ? 'checked' : ''}> UNIQUE</label>
+          <select class="fk-sel c-fk" aria-label="Rujukan Foreign Key" style="flex:1;min-width:120px">
+            <option value="">FK: Tiada</option>
+            ${fkTargets.map(tg => `<option value="${tg}" ${c.fk === tg ? 'selected' : ''}>FK → ${tg}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function boxMetrics(t){
+    const w = 220;
+    const headerH = 30;
+    const rowH = 24;
+    const h = headerH + t.cols.length * rowH + 10;
+    return { x:t.x, y:t.y, w, h, headerH, rowH };
+  }
+
+  function renderSvg(){
+    const ns = 'http://www.w3.org/2000/svg';
+    let maxX = 880, maxY = 410;
+    tables.forEach(t => {
+      const m = boxMetrics(t);
+      maxX = Math.max(maxX, m.x + m.w + 40);
+      maxY = Math.max(maxY, m.y + m.h + 40);
+    });
+    svg.setAttribute('viewBox', `0 0 ${maxX} ${maxY}`);
+
+    let linesHtml = '';
+    tables.forEach(t => {
+      const mSrc = boxMetrics(t);
+      t.cols.forEach((c, idx) => {
+        if(!c.fk) return;
+        const [refTbl, refCol] = c.fk.split('.');
+        const target = tables.find(x => x.name === refTbl);
+        if(!target) return;
+        const tColIdx = Math.max(0, target.cols.findIndex(x => x.name === refCol));
+        const mDst = boxMetrics(target);
+
+        const y1 = mSrc.y + mSrc.headerH + idx * mSrc.rowH + 16;
+        const y2 = mDst.y + mDst.headerH + tColIdx * mDst.rowH + 16;
+
+        const srcCenterX = mSrc.x + mSrc.w / 2;
+        const dstCenterX = mDst.x + mDst.w / 2;
+        let x1, x2, c1x, c2x;
+        if(srcCenterX >= dstCenterX){
+          x1 = mSrc.x; x2 = mDst.x + mDst.w;
+          const dx = Math.max(40, Math.abs(x1 - x2) * 0.45);
+          c1x = x1 - dx; c2x = x2 + dx;
+        }else{
+          x1 = mSrc.x + mSrc.w; x2 = mDst.x;
+          const dx = Math.max(40, Math.abs(x2 - x1) * 0.45);
+          c1x = x1 + dx; c2x = x2 - dx;
+        }
+        linesHtml += `
+          <path d="M ${x1} ${y1} C ${c1x} ${y1}, ${c2x} ${y2}, ${x2} ${y2}"
+            fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowFk)"/>
+          <circle cx="${x1}" cy="${y1}" r="3.5" fill="#a78bfa"/>
+        `;
+      });
+    });
+
+    const boxesHtml = tables.map(t => {
+      const m = boxMetrics(t);
+      const isAct = t.id === activeId;
+      const rows = t.cols.map((c, idx) => {
+        const ry = m.headerH + idx * m.rowH + 18;
+        const badge = c.pk ? 'PK' : c.fk ? 'FK' : c.uq ? 'UQ' : '';
+        const bCol = c.pk ? '#fbbf24' : c.fk ? '#a78bfa' : '#34d399';
+        const shortType = c.type.replace('BIGINT UNSIGNED','BIGINT+').replace('VARCHAR','STR');
+        return `
+          <text x="12" y="${ry}" fill="${c.pk ? '#fde68a' : '#e2e8f0'}" font-size="11.5" font-family="ui-monospace,Consolas,monospace">${c.name}</text>
+          ${badge ? `<text x="134" y="${ry}" fill="${bCol}" font-size="9.5" font-weight="800" font-family="system-ui,sans-serif">${badge}</text>` : ''}
+          <text x="${m.w - 10}" y="${ry}" text-anchor="end" fill="#94a3b8" font-size="10" font-family="ui-monospace,Consolas,monospace">${shortType}</text>
+        `;
+      }).join('');
+
+      return `
+        <g class="svg-tbl" data-drag-tid="${t.id}" transform="translate(${m.x},${m.y})">
+          <rect x="0" y="0" width="${m.w}" height="${m.h}" rx="10" fill="#111827"
+            stroke="${isAct ? '#38bdf8' : '#334155'}" stroke-width="${isAct ? '2.2' : '1.4'}"/>
+          <path d="M 0 10 Q 0 0 10 0 L ${m.w-10} 0 Q ${m.w} 0 ${m.w} 10 L ${m.w} ${m.headerH} L 0 ${m.headerH} Z"
+            fill="${isAct ? '#0c4a6e' : '#1e293b'}"/>
+          <text x="12" y="20" fill="#f8fafc" font-size="12.5" font-weight="800" font-family="ui-monospace,Consolas,monospace">${t.name}</text>
+          ${rows}
+        </g>
+      `;
+    }).join('');
+
+    svg.innerHTML = `
+      <defs>
+        <marker id="arrowFk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+        </marker>
+      </defs>
+      ${linesHtml}
+      ${boxesHtml}
+    `;
+  }
+
+  function renderSql(){
+    const drop = $('optDrop').checked;
+    const withDb = $('optDb').checked;
+    const lines = [
+      '-- Skema MySQL dijana oleh Pembina ERD Visual',
+      '-- Enkod aksara: utf8mb4_unicode_ci · Enjin: InnoDB',
+      'SET NAMES utf8mb4;',
+      'SET FOREIGN_KEY_CHECKS = 0;',
+      ''
+    ];
+    if(withDb){
+      lines.push('CREATE DATABASE IF NOT EXISTS `pangkalan_data_anda` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;');
+      lines.push('USE `pangkalan_data_anda`;');
+      lines.push('');
+    }
+
+    tables.forEach(t => {
+      const tName = cleanIdent(t.name);
+      if(drop) lines.push(`DROP TABLE IF EXISTS \`${tName}\`;`);
+      lines.push(`CREATE TABLE \`${tName}\` (`);
+      const defs = [];
+      const pks = [];
+      const uqs = [];
+      const fks = [];
+
+      t.cols.forEach(c => {
+        const cName = cleanIdent(c.name);
+        let d = `  \`${cName}\` ${c.type}`;
+        if(c.nn || c.pk) d += ' NOT NULL';
+        if(c.ai && (c.type.includes('INT'))) d += ' AUTO_INCREMENT';
+        if(c.type === 'TIMESTAMP' && cName.includes('dicipta')) d += ' DEFAULT CURRENT_TIMESTAMP';
+        defs.push(d);
+        if(c.pk) pks.push(`\`${cName}\``);
+        if(c.uq && !c.pk) uqs.push(`  UNIQUE KEY \`uq_${tName}_${cName}\` (\`${cName}\`)`);
+        if(c.fk){
+          const [rt, rc] = c.fk.split('.');
+          if(rt && rc){
+            fks.push(`  CONSTRAINT \`fk_${tName}_${cName}\` FOREIGN KEY (\`${cName}\`) REFERENCES \`${cleanIdent(rt)}\` (\`${cleanIdent(rc)}\`) ON DELETE CASCADE ON UPDATE CASCADE`);
+          }
+        }
+      });
+
+      if(pks.length) defs.push(`  PRIMARY KEY (${pks.join(', ')})`);
+      defs.push(...uqs, ...fks);
+      lines.push(defs.join(',\n'));
+      lines.push(`) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;`);
+      lines.push('');
+    });
+
+    lines.push('SET FOREIGN_KEY_CHECKS = 1;');
+    $('sqlOut').textContent = lines.join('\n');
+  }
+
+  function renderAll(){
+    renderEditor();
+    renderSvg();
+    renderSql();
+  }
+
+  // Events
+  $('tblChips').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tid]');
+    if(!b) return;
+    activeId = b.dataset.tid;
+    renderAll();
+  });
+
+  $('tblNameInput').addEventListener('input', (e) => {
+    const act = getActive();
+    const oldName = act.name;
+    const newName = cleanIdent(e.target.value);
+    act.name = newName;
+    // Update references pointing to oldName
+    tables.forEach(t => t.cols.forEach(c => {
+      if(c.fk && c.fk.startsWith(oldName + '.')){
+        c.fk = newName + c.fk.slice(oldName.length);
+      }
+    }));
+    $('activeTblLabel').textContent = newName;
+    renderSvg();
+    renderSql();
+    document.querySelectorAll('#tblChips .tbl-chip').forEach(ch => {
+      if(ch.dataset.tid === act.id) ch.textContent = `${act.name} (${act.cols.length})`;
+    });
+  });
+
+  $('addTableBtn').addEventListener('click', () => {
+    uid++;
+    const idx = tables.length;
+    const nt = {
+      id:'t' + uid,
+      name:'jadual_' + (idx + 1),
+      x: 40 + (idx % 3) * 280,
+      y: 40 + Math.floor(idx / 3) * 190,
+      cols:[
+        {name:'id', type:'BIGINT UNSIGNED', pk:true, ai:true, nn:true, uq:false, fk:''},
+        {name:'nama', type:'VARCHAR(100)', pk:false, ai:false, nn:true, uq:false, fk:''}
+      ]
+    };
+    tables.push(nt);
+    activeId = nt.id;
+    renderAll();
+    toast('Jadual baharu ditambah');
+  });
+
+  $('delTableBtn').addEventListener('click', () => {
+    if(tables.length <= 1) return;
+    const act = getActive();
+    tables = tables.filter(t => t.id !== act.id);
+    tables.forEach(t => t.cols.forEach(c => {
+      if(c.fk && c.fk.startsWith(act.name + '.')) c.fk = '';
+    }));
+    activeId = tables[0].id;
+    renderAll();
+    toast('Jadual dipadam');
+  });
+
+  $('addColBtn').addEventListener('click', () => {
+    const act = getActive();
+    act.cols.push({
+      name:'lajur_' + (act.cols.length + 1),
+      type:'VARCHAR(100)', pk:false, ai:false, nn:true, uq:false, fk:''
+    });
+    renderAll();
+  });
+
+  $('colsList').addEventListener('input', handleColChange);
+  $('colsList').addEventListener('change', handleColChange);
+  function handleColChange(e){
+    const item = e.target.closest('.col-item');
+    if(!item) return;
+    const act = getActive();
+    const c = act.cols[Number(item.dataset.cidx)];
+    if(!c) return;
+    if(e.target.classList.contains('c-name')) c.name = cleanIdent(e.target.value);
+    if(e.target.classList.contains('c-type')) c.type = e.target.value;
+    if(e.target.classList.contains('c-pk')){ c.pk = e.target.checked; if(c.pk) c.nn = true; }
+    if(e.target.classList.contains('c-ai')) c.ai = e.target.checked;
+    if(e.target.classList.contains('c-nn')) c.nn = e.target.checked;
+    if(e.target.classList.contains('c-uq')) c.uq = e.target.checked;
+    if(e.target.classList.contains('c-fk')) c.fk = e.target.value;
+    renderSvg();
+    renderSql();
+  }
+
+  $('colsList').addEventListener('click', (e) => {
+    if(!e.target.classList.contains('c-del')) return;
+    const item = e.target.closest('.col-item');
+    const act = getActive();
+    if(act.cols.length <= 1){ toast('Sekurang-kurangnya 1 lajur diperlukan'); return; }
+    act.cols.splice(Number(item.dataset.cidx), 1);
+    renderAll();
+  });
+
+  // Drag tables inside SVG
+  function svgCoords(evt){
+    const pt = svg.createSVGPoint();
+    pt.x = evt.clientX; pt.y = evt.clientY;
+    const ctm = svg.getScreenCTM();
+    return ctm ? pt.matrixTransform(ctm.inverse()) : {x:0, y:0};
+  }
+
+  svg.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('[data-drag-tid]');
+    if(!g) return;
+    const tid = g.dataset.dragTid;
+    if(tid !== activeId){
+      activeId = tid;
+      renderEditor();
+    }
+    const tbl = tables.find(t => t.id === tid);
+    const p = svgCoords(e);
+    dragState = { tbl, offX: p.x - tbl.x, offY: p.y - tbl.y };
+    svg.setPointerCapture(e.pointerId);
+    renderSvg();
+  });
+
+  svg.addEventListener('pointermove', (e) => {
+    if(!dragState) return;
+    const p = svgCoords(e);
+    dragState.tbl.x = Math.max(10, Math.round(p.x - dragState.offX));
+    dragState.tbl.y = Math.max(10, Math.round(p.y - dragState.offY));
+    renderSvg();
+  });
+
+  svg.addEventListener('pointerup', () => { dragState = null; });
+  svg.addEventListener('pointercancel', () => { dragState = null; });
+
+  $('autoLayoutBtn').addEventListener('click', () => {
+    tables.forEach((t, i) => {
+      t.x = 30 + (i % 3) * 285;
+      t.y = 30 + Math.floor(i / 3) * 195;
+    });
+    renderSvg();
+    toast('Susunan rajah dikemas kini');
+  });
+
+  $('presetSel').addEventListener('change', (e) => loadPreset(e.target.value));
+  $('optDrop').addEventListener('change', renderSql);
+  $('optDb').addEventListener('change', renderSql);
+
+  $('copySqlBtn').addEventListener('click', () => {
+    const sql = $('sqlOut').textContent;
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(sql).then(() => toast('Skrip SQL disalin!'));
+    }else{
+      const a = document.createElement('textarea'); a.value = sql; a.style.cssText='position:fixed;opacity:0';
+      document.body.appendChild(a); a.select(); try{document.execCommand('copy'); toast('Disalin!');}catch(_){} a.remove();
+    }
+  });
+
+  $('dlSqlBtn').addEventListener('click', () => {
+    const blob = new Blob([$('sqlOut').textContent], {type:'text/sql;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'skema-mysql-utf8mb4.sql';
+    a.click(); URL.revokeObjectURL(url);
+    toast('Fail skema-mysql-utf8mb4.sql dimuat turun');
+  });
+
+  loadPreset('edagang');
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>alat-erd-builder.html</b> · one file (HTML + CSS + JS) · <b>26 KB</b> · <b>0</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Live SVG ERD diagram</li><li>Generate SQL instantly</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>Add tables, columns &amp; foreign keys (FK)</li><li>Draws box diagrams + SVG relation lines</li><li>Generate, copy &amp; download MySQL CREATE TABLE (.sql)</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#16a34a"></i>Light</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity only, suitable for old phones.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">:has()</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsive)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">setTimeout</span><span class="">Clipboard API</span><span class="">pointer/mouse events</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>button</td><td><code>px-4 py-2 rounded-lg hover:-translate-y-0.5 transition</code></td><td><code>.btn .btn-primary</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/alat-erd-builder.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="alat-erd-builder">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

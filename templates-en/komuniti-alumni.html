@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "komuniti-alumni" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/komuniti-alumni.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alumni Wawasan — Graduate Directory, Careers &amp; Scholarship Fund</title>
+<style>
+:root{
+  --bg:#f5f7fb;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:#e2e8f0;
+  --royal:#1d4ed8;
+  --royal-dark:#1e3a8a;
+  --royal-soft:#eff6ff;
+  --gold:#d97706;
+  --gold-soft:#fef3c7;
+  --ok:#059669;
+  --shadow:0 12px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:clip;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+
+/* Nav */
+nav{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:18px}
+.shield{
+  width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--royal-dark),var(--royal));
+  color:#fde68a;display:grid;place-items:center;font-weight:900;font-family:Georgia,serif;
+}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;font-weight:600;color:var(--muted)}
+nav ul a{text-decoration:none;color:inherit}
+nav ul a:hover{color:var(--royal)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 16px;border-radius:11px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;
+}
+.btn-p{background:var(--royal);border-color:var(--royal);color:#fff}
+.btn-p:hover{background:var(--royal-dark);border-color:var(--royal-dark)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-sm{padding:7px 12px;font-size:13px}
+
+/* Hero + Scholarship Tracker */
+.hero{
+  background:radial-gradient(circle at 80% 20%,rgba(217,119,6,.2),transparent 45%),linear-gradient(155deg,#0f172a 0%,#1e3a8a 100%);
+  color:#fff;padding:46px 0;
+}
+.hero-g{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center}
+.tag{
+  display:inline-block;padding:5px 12px;border-radius:999px;
+  background:rgba(253,230,138,.16);border:1px solid rgba(253,230,138,.4);
+  color:#fde68a;font-size:12.5px;font-weight:700;
+}
+.hero h1{font-size:clamp(28px,4.8vw,44px);line-height:1.1;letter-spacing:-.025em;margin:13px 0}
+.hero p{color:#dbeafe;max-width:54ch;margin-bottom:20px}
+
+.fund-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;padding:22px;display:grid;gap:14px;
+}
+.fund-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fund-amt{font-size:28px;font-weight:900;color:#fde68a}
+.bar-track{height:14px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar-fill{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#f59e0b,#fde047);
+  transition:width .35s ease;
+}
+.pledge-row{display:flex;gap:8px;flex-wrap:wrap}
+.pledge-chip{
+  padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:13px;cursor:pointer;
+}
+.pledge-chip:hover,.pledge-chip.on{background:#f59e0b;border-color:#f59e0b;color:#0f172a}
+
+/* Sections */
+section{padding:48px 0}
+.sec-h{margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(23px,3.5vw,32px)}
+.sec-h p{color:var(--muted);max-width:58ch}
+
+/* Filter bar */
+.fbar{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:16px;
+  padding:14px;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;
+  margin-bottom:20px;align-items:center;
+}
+.fbar input,.fbar select{
+  width:100%;min-width:0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:14px;
+}
+.fbar label{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+
+/* Alumni Grid */
+.dir-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.al-card{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;
+  display:flex;flex-direction:column;gap:11px;box-shadow:0 4px 14px rgba(15,23,42,.04);
+}
+.al-top{display:flex;gap:12px;align-items:center}
+.avatar{
+  width:48px;height:48px;border-radius:14px;flex:none;
+  display:grid;place-items:center;font-weight:900;color:#fff;font-size:16px;
+}
+.al-top h3{font-size:16px;line-height:1.2}
+.al-top small{color:var(--muted);font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tg{
+  font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:var(--royal-soft);color:var(--royal-dark);
+}
+.tg.mentor{background:#ecfdf5;color:#047857}
+
+/* Jobs */
+.jobs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.job-card{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;
+  display:grid;gap:10px;
+}
+.job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.job-sal{font-weight:900;color:var(--royal);white-space:nowrap;font-size:15px}
+.job-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.job-ft{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+
+footer{background:#0f172a;color:#94a3b8;padding:28px 0;font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Native Dialog */
+dialog{
+  margin:auto;padding:0;border:0;border-radius:18px;
+  width:min(540px,calc(100vw - 26px));max-height:calc(100dvh - 28px);
+  background:#fff;color:var(--ink);box-shadow:0 24px 64px rgba(15,23,42,.35);overflow:auto;
+}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(15,23,42,.56);backdrop-filter:blur(3px);overflow:hidden}
+.dlg-hd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dlg-bd{padding:20px;display:grid;gap:12px}
+.dlg-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+.dlg-bd input,.dlg-bd textarea{
+  width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;
+}
+
+#toast{
+  position:fixed;left:50%;bottom:20px;transform:translate(-50%,110px);
+  background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;
+  font-size:14px;font-weight:700;z-index:60;transition:transform .25s ease;
+}
+#toast.on{transform:translate(-50%,0)}
+
+@media (max-width:940px){
+  .hero-g,.fbar,.jobs-grid{grid-template-columns:1fr}
+  .dir-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  nav ul{display:none}
+  .dir-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.","<!-- Seksyen":"<!-- Sections","Aina Sofea (Kohort #)":"Aina Sofea (Cohort #)","Akauntan Bertauliah (ACCA)":"Chartered Accountant (ACCA)","Akauntan Bertauliah (ACCA) · Prima Audit Partners":"Chartered Accountant (ACCA) · Prima Audit Partners","Aktif dalam kesihatan komuniti dan penyelidikan epidemiologi.":"Active in community health and epidemiology research.","Berpengalaman # tahun dalam kejuruteraan elektrik & tenaga boleh baharu. Sedia membimbing graduan ke arah status Jurutera Profesional (Ir.).":"# years of experience in electrical engineering & renewable energy. Ready to mentor graduates towards Professional Engineer (Ir.) status.","CSS templat disalin":"Template CSS copied","Cari graduan":"Find Graduates","Cari nama, syarikat atau jawatan...":"Search name, company or position...","Dikongsi oleh":"Shared by","E-mel rasmi anda":"Your official email","Eksekutif Akaun & e-Invois":"Accounts & e-Invoice Executive","Elaun RM # / bln":"Allowance RM # / mo","Fokus pada sistem reka bentuk mudah akses dan penyelidikan pengguna.":"Focuses on accessible design systems and user research.","Gagal salin":"Copy failed","Graduan cemerlang Sains Data #, meminati Python dan papan pemuka BI.":"An outstanding Data Science graduate of #, keen on Python and BI dashboards.","HTML + CSS footer disalin":"HTML + CSS footer copied","HTML + CSS header#biasiswa.hero disalin":"HTML + CSS header#biasiswa.hero copied","HTML + CSS nav disalin":"HTML + CSS nav copied","HTML + CSS section#direktori disalin":"HTML + CSS section#direktori copied","HTML + CSS section#kerjaya disalin":"HTML + CSS section#kerjaya copied","Hantar Mesej (Demo)":"Send Message (Demo)","Hantar Mesej Rangkaian":"Send a Networking Message","Hantar Permintaan Sesi Mentor":"Send Mentor Session Request","Hantar Permohonan (Demo)":"Submit Application (Demo)","Haziq Daniel (Kohort #)":"Haziq Daniel (Cohort #)","Hibrid":"Hybrid","Hubungi":"Contact","Ir. Syafiqah (Kohort #)":"Ir. Syafiqah (Cohort #)","JS seksyen header#biasiswa.hero disalin (# baris)":"JS for section header#biasiswa.hero copied (# lines)","JS seksyen nav disalin (# baris)":"JS for section nav copied (# lines)","JS seksyen section#direktori disalin (# baris)":"JS for section section#direktori copied (# lines)","JS seksyen section#kerjaya disalin (# baris)":"JS for section section#kerjaya copied (# lines)","JS templat disalin":"Template JS copied","Jurutera Perisian Full-Stack (Laravel / Vue)":"Full-Stack Software Engineer (Laravel / Vue)","Jurutera Perisian Kanan":"Senior Software Engineer","Jurutera Perisian Kanan · AwanPay Malaysia":"Senior Software Engineer · AwanPay Malaysia","Jurutera Projek Solar (Graduan Baharu)":"Solar Project Engineer (Fresh Graduate)","Jurutera R&D Semikonduktor":"Semiconductor R&D Engineer","Jurutera R&D Semikonduktor · MicroChip Penang":"Semiconductor R&D Engineer · MicroChip Penang","Kejuruteraan":"Engineering","Keluar":"Out","Kemajuan Tabung Biasiswa":"Scholarship Fund Progress","Keusahawanan":"Entrepreneurship","Kewangan":"Finance","Kohort":"Cohort","Latihan Industri":"Internship","Latihan Industri: UI/UX & Reka Bentuk Web":"Internship: UI/UX & Web Design","Lihat Profil & Hubungi":"View Profile & Contact","Lokasi":"Location","Lokasi: Bangsar South, KL":"Location: Bangsar South, KL","Lokasi: Bayan Lepas":"Location: Bayan Lepas","Lokasi: Cyberjaya":"Location: Cyberjaya","Lokasi: Georgetown, Pulau Pinang":"Location: Georgetown, Pulau Pinang","Lokasi: Johor Bahru":"Location: Johor Bahru","Lokasi: KLCC, Kuala Lumpur":"Location: KLCC, Kuala Lumpur","Lokasi: Petaling Jaya":"Location: Petaling Jaya","Lokasi: Putrajaya":"Location: Putrajaya","Lokasi: Shah Alam":"Location: Shah Alam","Membantu PKS dalam pematuhan e-Invois dan pengurusan aliran tunai.":"Helping SMEs with e-Invoice compliance and cash flow management.","Membina API pembayaran dan papan pemuka pedagang. Terbuka kepada graduan #–# tahun pengalaman.":"Building payment APIs and merchant dashboards. Open to graduates with #–# years of experience.","Membina sistem pembayaran FPX berprestasi tinggi menggunakan Go, TypeScript dan PostgreSQL.":"Building high-performance FPX payment systems with Go, TypeScript and PostgreSQL.","Mengembangkan rangkaian # cawangan kopi tempatan dan perniagaan F&B.":"Growing a network of # local coffee branches and an F&B business.","Mengurus akaun penuh pelanggan PKS dan persediaan pematuhan LHDN.":"Managing full accounts for SME clients and preparing for LHDN compliance.","Menunjukkan":"Showing","Menunjukkan # daripada # graduan":"Showing # of # graduates","Menyelia pemasangan solar komersial dan penyediaan lukisan teknikal.":"Supervising commercial solar installations and preparing technical drawings.","Menyelia portfolio ekuiti ASEAN dan pelaporan ESG korporat.":"Oversees an ASEAN equity portfolio and corporate ESG reporting.","Mesej dihantar kepada":"Message sent to","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Mohon Rujukan":"Request a Reference","Mohon Rujukan: Latihan Industri: UI/UX & Reka Bentuk Web":"Request a Reference: Internship: UI/UX & Web Design","Nama & Kohort anda":"Your name & cohort","Nama penuh & Tahun Graduasi":"Full name & Graduation Year","Navigasi utama":"Main Navigation","Pautan LinkedIn / Portfolio (pilihan)":"LinkedIn / Portfolio link (optional)","Pegawai Perubatan (Kesihatan Awam)":"Medical Officer (Public Health)","Pegawai Perubatan (Kesihatan Awam) · Hospital Putrajaya":"Medical Officer (Public Health) · Hospital Putrajaya","Penganalisis Data Junior":"Junior Data Analyst","Penganalisis Data Junior · DataLaju Analytics":"Junior Data Analyst · DataLaju Analytics","Penganalisis Pelaburan":"Investment Analyst","Penganalisis Pelaburan · Amanah Modal Berhad":"Investment Analyst · Amanah Modal Berhad","Pengasas Bersama":"Co-founder","Pengasas Bersama · KopiRakyat Roastery":"Co-founder · KopiRakyat Roastery","Pengurus Projek Tenaga Solar":"Solar Energy Project Manager","Pengurus Projek Tenaga Solar · SinarGrid Sdn Bhd":"Solar Energy Project Manager · SinarGrid Sdn Bhd","Pereka Produk (UI/UX)":"Product Designer (UI/UX)","Pereka Produk (UI/UX) · Studio Reka Digital":"Product Designer (UI/UX) · Studio Reka Digital","Permohonan anda akan dirujuk melalui":"Your application will be referred through","Permohonan anda akan dirujuk melalui Aina Sofea (Kohort #).":"Your application will be referred through Aina Sofea (Cohort #).","Permohonan rujukan berjaya dihantar!":"Reference request sent successfully!","Perubatan":"Medical","Pulau Pinang / Jarak Jauh":"Pulau Pinang / Remote","Pulau Pinang / Jarak Jauh · Elaun RM # / bln":"Pulau Pinang / Remote · Allowance RM # / mo","Rekod Ikrar Sumbangan RM":"Record a Donation Pledge of RM","Rekod Ikrar Sumbangan RM # (Demo)":"Record a Donation Pledge of RM # (Demo)","Salin CSS":"Copy CSS","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Seksyen":"Sections","Semua":"All","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Sepenuh Masa":"Full Time","Siti Hajar (Kohort #)":"Siti Hajar (Cohort #)","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","Tapis bidang":"Filter field","Tapis tahun graduasi":"Filter by graduation year","Teknologi Maklumat":"Information Technology","Tempoh #–# bulan. Bimbingan terus bersama pasukan produk dan peluang serapan tetap.":"Duration #–# months. Guided directly by the product team, with a chance of a permanent job.","Terima kasih! Ikrar RM":"Thank you! Ikrar RM","Terima kasih! Ikrar RM # direkodkan (mod demo).":"Thank you! Pledge of RM # recorded (demo mode).","Terlibat dalam ujian automasi cip dan kebolehpercayaan perkakasan.":"Involved in chip test automation and hardware reliability.","Tiada graduan sepadan dengan penapis dipilih.":"No graduates match the selected filters.","Tulis mesej ringkas...":"Write a short message...","Tutup":"Close","avatar":"avatars","baris)":"row)","dari":"from","daripada":"from an","di":"in","di KopiRakyat Roastery · Kohort # · Shah Alam":"at KopiRakyat Roastery · Cohort # · Shah Alam","direkodkan (mod demo).":"recorded (demo mode).","disalin":"copied","hanya":"only","seksyen":"sections","templat":"templates","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+
+<nav aria-label="Main Navigation">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">
+      <span class="shield" aria-hidden="true">AW</span>
+      <span>Alumni Wawasan<small>Kolej &amp; Universiti Wawasan Graduates Association</small></span>
+    </a>
+    <ul>
+      <li><a href="#direktori">Graduate Directory</a></li>
+      <li><a href="#kerjaya">Job Board</a></li>
+      <li><a href="#biasiswa">Scholarship Fund</a></li>
+    </ul>
+    <a class="btn btn-p btn-sm" href="#kerjaya">View Vacancies</a>
+  </div>
+</nav>
+
+<header class="hero" id="biasiswa">
+  <div class="wrap hero-g">
+    <div>
+      <span class="tag">A Network of 8,400+ Graduates Since 2005</span>
+      <h1>Stay connected, share career opportunities &amp; help the new generation.</h1>
+      <p>Find batchmates by graduation year and expertise, explore vacancies from alumni companies, and contribute to the B40 Student Scholarship Fund.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-gold" href="#direktori">Find Graduates</a>
+        <a class="btn" href="#kerjaya" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)">Alumni Job Board</a>
+      </div>
+    </div>
+
+    <aside class="fund-card" aria-live="polite">
+      <div style="font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#93c5fd">Alumni Scholarship Fund 2026</div>
+      <div class="fund-top">
+        <strong class="fund-amt" id="fundRaised">RM 142,800</strong>
+        <span style="font-size:13.5px;color:#dbeafe">of the RM target 200,000 (<b id="fundPct">71.4%</b>)</span>
+      </div>
+      <div class="bar-track" role="progressbar" id="fundBarRole" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="Scholarship Fund Progress">
+        <div class="bar-fill" id="fundBar" style="width:71.4%"></div>
+      </div>
+      <div style="font-size:13px;color:#cbd5e1"><b id="donorCount">314</b> contributors · Sponsoring 20 undergraduates this year.</div>
+      <div class="pledge-row" id="pledgeRow">
+        <button type="button" class="pledge-chip" data-amt="50">RM 50</button>
+        <button type="button" class="pledge-chip on" data-amt="100">RM 100</button>
+        <button type="button" class="pledge-chip" data-amt="250">RM 250</button>
+        <button type="button" class="pledge-chip" data-amt="500">RM 500</button>
+      </div>
+      <button type="button" class="btn btn-gold" id="pledgeBtn">Record a Donation Pledge of RM 100 (Demo)</button>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section id="direktori">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <h2>Graduate Directory</h2>
+          <p>Filter by graduation year, field of expertise or career mentor availability.</p>
+        </div>
+        <span style="font-size:13.5px;font-weight:700;color:var(--royal)" id="dirCount">Showing 9 graduates</span>
+      </div>
+
+      <div class="fbar">
+        <input type="search" id="alSearch" placeholder="Search name, company or position..." aria-label="Find Graduates">
+        <select id="alYear" aria-label="Filter by graduation year">
+          <option value="">All Years</option>
+          <option value="2024">Cohort 2024</option>
+          <option value="2022">Cohort 2022</option>
+          <option value="2020">Cohort 2020</option>
+          <option value="2018">Cohort 2018</option>
+          <option value="2016">Cohort 2016</option>
+        </select>
+        <select id="alField" aria-label="Filter field">
+          <option value="">All Fields</option>
+          <option value="Teknologi Maklumat">Information Technology</option>
+          <option value="Kejuruteraan">Engineering</option>
+          <option value="Kewangan">Finance</option>
+          <option value="Perubatan">Medical</option>
+          <option value="Keusahawanan">Entrepreneurship</option>
+        </select>
+        <label><input type="checkbox" id="alMentor"> Mentor Available</label>
+      </div>
+
+      <div class="dir-grid" id="dirGrid"></div>
+    </div>
+  </section>
+
+  <section id="kerjaya" style="background:#eef2f9;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <h2>Vacancy Board from Alumni</h2>
+          <p>Career and internship opportunities shared directly by senior graduates and company founders.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap" id="jobFilters">
+          <button type="button" class="btn btn-sm btn-p" data-jtype="Semua">All</button>
+          <button type="button" class="btn btn-sm" data-jtype="Sepenuh Masa">Full Time</button>
+          <button type="button" class="btn btn-sm" data-jtype="Hibrid">Hybrid</button>
+          <button type="button" class="btn btn-sm" data-jtype="Latihan Industri">Internship</button>
+        </div>
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>Persatuan Alumni Wawasan Malaysia</strong> · Cyberjaya, Selangor</div>
+    <div>Sample portal with fictional data · Secretariat: alumni@wawasan.contoh</div>
+  </div>
+</footer>
+
+<dialog id="actionDlg" closedby="any" aria-labelledby="dlgH">
+  <div class="dlg-hd">
+    <h3 id="dlgH" style="font-size:18px">Contact</h3>
+    <button type="button" class="dlg-x" id="dlgX" aria-label="Close">&times;</button>
+  </div>
+  <div class="dlg-bd" id="dlgB"></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const ALUMNI = [
+    {id:'a1', name:'Ir. Syafiqah binti Azhar', yr:'2016', field:'Kejuruteraan', role:'Pengurus Projek Tenaga Solar', org:'SinarGrid Sdn Bhd', loc:'Petaling Jaya', mentor:true, color:'#1d4ed8', bio:'Berpengalaman 9 tahun dalam kejuruteraan elektrik & tenaga boleh baharu. Sedia membimbing graduan ke arah status Jurutera Profesional (Ir.).'},
+    {id:'a2', name:'Haziq Daniel bin Razak', yr:'2020', field:'Teknologi Maklumat', role:'Jurutera Perisian Kanan', org:'AwanPay Malaysia', loc:'Bangsar South, KL', mentor:true, color:'#0f766e', bio:'Membina sistem pembayaran FPX berprestasi tinggi menggunakan Go, TypeScript dan PostgreSQL.'},
+    {id:'a3', name:'Dr. Nurul Imani binti Kamal', yr:'2018', field:'Perubatan', role:'Pegawai Perubatan (Kesihatan Awam)', org:'Hospital Putrajaya', loc:'Putrajaya', mentor:true, color:'#be123c', bio:'Aktif dalam kesihatan komuniti dan penyelidikan epidemiologi.'},
+    {id:'a4', name:'Jason Lim Wei Jie', yr:'2018', field:'Kewangan', role:'Penganalisis Pelaburan', org:'Amanah Modal Berhad', loc:'KLCC, Kuala Lumpur', mentor:false, color:'#4338ca', bio:'Menyelia portfolio ekuiti ASEAN dan pelaporan ESG korporat.'},
+    {id:'a5', name:'Aina Sofea binti Mazlan', yr:'2022', field:'Teknologi Maklumat', role:'Pereka Produk (UI/UX)', org:'Studio Reka Digital', loc:'Georgetown, Pulau Pinang', mentor:true, color:'#7c3aed', bio:'Fokus pada sistem reka bentuk mudah akses dan penyelidikan pengguna.'},
+    {id:'a6', name:'Muhammad Farhan bin Idris', yr:'2016', field:'Keusahawanan', role:'Pengasas Bersama', org:'KopiRakyat Roastery', loc:'Shah Alam', mentor:true, color:'#b45309', bio:'Mengembangkan rangkaian 12 cawangan kopi tempatan dan perniagaan F&B.'},
+    {id:'a7', name:'Kavitha a/p Muniandy', yr:'2020', field:'Kejuruteraan', role:'Jurutera R&D Semikonduktor', org:'MicroChip Penang', loc:'Bayan Lepas', mentor:false, color:'#0369a1', bio:'Terlibat dalam ujian automasi cip dan kebolehpercayaan perkakasan.'},
+    {id:'a8', name:'Amirul Aiman bin Salleh', yr:'2024', field:'Teknologi Maklumat', role:'Penganalisis Data Junior', org:'DataLaju Analytics', loc:'Cyberjaya', mentor:false, color:'#059669', bio:'Graduan cemerlang Sains Data 2024, meminati Python dan papan pemuka BI.'},
+    {id:'a9', name:'Siti Hajar binti Othman', yr:'2022', field:'Kewangan', role:'Akauntan Bertauliah (ACCA)', org:'Prima Audit Partners', loc:'Johor Bahru', mentor:true, color:'#334155', bio:'Membantu PKS dalam pematuhan e-Invois dan pengurusan aliran tunai.'}
+  ];
+
+  const JOBS = [
+    {id:'j1', title:'Jurutera Perisian Full-Stack (Laravel / Vue)', company:'AwanPay Malaysia', type:'Hibrid', loc:'Bangsar South, KL', sal:'RM 4,800 – RM 7,200', postedBy:'Haziq Daniel (Kohort 2020)', desc:'Membina API pembayaran dan papan pemuka pedagang. Terbuka kepada graduan 1–3 tahun pengalaman.'},
+    {id:'j2', title:'Jurutera Projek Solar (Graduan Baharu)', company:'SinarGrid Sdn Bhd', type:'Sepenuh Masa', loc:'Petaling Jaya', sal:'RM 3,600 – RM 4,500', postedBy:'Ir. Syafiqah (Kohort 2016)', desc:'Menyelia pemasangan solar komersial dan penyediaan lukisan teknikal.'},
+    {id:'j3', title:'Latihan Industri: UI/UX & Reka Bentuk Web', company:'Studio Reka Digital', type:'Latihan Industri', loc:'Pulau Pinang / Jarak Jauh', sal:'Elaun RM 1,200 / bln', postedBy:'Aina Sofea (Kohort 2022)', desc:'Tempoh 3–6 bulan. Bimbingan terus bersama pasukan produk dan peluang serapan tetap.'},
+    {id:'j4', title:'Eksekutif Akaun & e-Invois', company:'Prima Audit Partners', type:'Sepenuh Masa', loc:'Johor Bahru', sal:'RM 3,800 – RM 5,000', postedBy:'Siti Hajar (Kohort 2022)', desc:'Mengurus akaun penuh pelanggan PKS dan persediaan pematuhan LHDN.'}
+  ];
+
+  let fundRaised = 142800;
+  const fundGoal = 200000;
+  let donors = 314;
+  let selectedPledge = 100;
+  let activeJobType = 'Semua';
+
+  const $ = (id) => document.getElementById(id);
+  const dlg = $('actionDlg');
+
+  function toast(m){
+    const t = $('toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2300);
+  }
+  function initials(name){
+    return name.replace(/^(Ir\.|Dr\.)\s*/,'').split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
+  }
+
+  function updateFundUI(){
+    const pct = Math.min(100, (fundRaised / fundGoal) * 100);
+    $('fundRaised').textContent = 'RM ' + fundRaised.toLocaleString('en-MY');
+    $('fundPct').textContent = pct.toFixed(1) + '%';
+    $('fundBar').style.width = pct.toFixed(1) + '%';
+    $('fundBarRole').setAttribute('aria-valuenow', String(Math.round(pct)));
+    $('donorCount').textContent = donors;
+    $('pledgeBtn').textContent = `Rekod Ikrar Sumbangan RM ${selectedPledge} (Demo)`;
+  }
+
+  function renderDirectory(){
+    const q = $('alSearch').value.trim().toLowerCase();
+    const yr = $('alYear').value;
+    const fld = $('alField').value;
+    const mOnly = $('alMentor').checked;
+
+    const list = ALUMNI.filter(a => {
+      if(yr && a.yr !== yr) return false;
+      if(fld && a.field !== fld) return false;
+      if(mOnly && !a.mentor) return false;
+      if(q && !(a.name + ' ' + a.role + ' ' + a.org + ' ' + a.loc).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    $('dirCount').textContent = `Menunjukkan ${list.length} daripada ${ALUMNI.length} graduan`;
+    if(!list.length){
+      $('dirGrid').innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;text-align:center;color:var(--muted)">Tiada graduan sepadan dengan penapis dipilih.</div>`;
+      return;
+    }
+
+    $('dirGrid').innerHTML = list.map(a => `
+      <article class="al-card">
+        <div class="al-top">
+          <div class="avatar" style="background:${a.color}">${initials(a.name)}</div>
+          <div>
+            <h3>${a.name}</h3>
+            <small>${a.role} · ${a.org}</small>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tg">Kohort ${a.yr}</span>
+          <span class="tg">${a.field}</span>
+          ${a.mentor ? '<span class="tg mentor">Mentor ✓</span>' : ''}
+        </div>
+        <div style="font-size:13px;color:var(--muted)">Lokasi: ${a.loc}</div>
+        <button type="button" class="btn btn-sm" data-alumni="${a.id}" style="margin-top:auto">Lihat Profil &amp; Hubungi</button>
+      </article>
+    `).join('');
+  }
+
+  function renderJobs(){
+    const list = activeJobType === 'Semua' ? JOBS : JOBS.filter(j => j.type === activeJobType);
+    $('jobsGrid').innerHTML = list.map(j => `
+      <article class="job-card">
+        <div class="job-top">
+          <div>
+            <h3 style="font-size:17px">${j.title}</h3>
+            <div style="font-size:14px;font-weight:700;color:var(--muted)">${j.company}</div>
+          </div>
+          <span class="job-sal">${j.sal}</span>
+        </div>
+        <div class="job-meta">
+          <span class="tg">${j.type}</span>
+          <span>📍 ${j.loc}</span>
+        </div>
+        <p style="font-size:14px;color:var(--muted)">${j.desc}</p>
+        <div class="job-ft">
+          <small style="color:var(--muted)">Dikongsi oleh: <b>${j.postedBy}</b></small>
+          <button type="button" class="btn btn-p btn-sm" data-job="${j.id}">Mohon Rujukan</button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function openModal(title, html){
+    $('dlgH').textContent = title;
+    $('dlgB').innerHTML = html;
+    dlg.returnValue = '';
+    dlg.showModal();
+  }
+
+  $('pledgeRow').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-amt]');
+    if(!b) return;
+    selectedPledge = Number(b.dataset.amt);
+    document.querySelectorAll('#pledgeRow .pledge-chip').forEach(x => x.classList.toggle('on', x === b));
+    updateFundUI();
+  });
+
+  $('pledgeBtn').addEventListener('click', () => {
+    fundRaised += selectedPledge;
+    donors += 1;
+    updateFundUI();
+    toast(`Terima kasih! Ikrar RM ${selectedPledge} direkodkan (mod demo).`);
+  });
+
+  ['alSearch','alYear','alField','alMentor'].forEach(id => {
+    $(id).addEventListener('input', renderDirectory);
+    $(id).addEventListener('change', renderDirectory);
+  });
+
+  $('jobFilters').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-jtype]');
+    if(!b) return;
+    activeJobType = b.dataset.jtype;
+    document.querySelectorAll('#jobFilters button').forEach(x => x.classList.toggle('btn-p', x === b));
+    renderJobs();
+  });
+
+  $('dirGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-alumni]');
+    if(!btn) return;
+    const a = ALUMNI.find(x => x.id === btn.dataset.alumni);
+    if(!a) return;
+    openModal(a.name, `
+      <div style="font-size:14px;color:var(--muted)"><b>${a.role}</b> di ${a.org} · Kohort ${a.yr} · ${a.loc}</div>
+      <p style="font-size:14.5px">${a.bio}</p>
+      <form id="msgAlForm" style="display:grid;gap:10px;padding-top:8px;border-top:1px solid var(--line)">
+        <strong style="font-size:14px">${a.mentor ? 'Hantar Permintaan Sesi Mentor' : 'Hantar Mesej Rangkaian'}</strong>
+        <input type="text" required placeholder="Nama &amp; Kohort anda">
+        <textarea rows="3" required placeholder="Tulis mesej ringkas..."></textarea>
+        <button type="submit" class="btn btn-p">Hantar Mesej (Demo)</button>
+      </form>
+    `);
+    $('msgAlForm').onsubmit = (ev) => {
+      ev.preventDefault();
+      dlg.close('sent');
+      toast('Mesej dihantar kepada ' + a.name);
+    };
+  });
+
+  $('jobsGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-job]');
+    if(!btn) return;
+    const j = JOBS.find(x => x.id === btn.dataset.job);
+    if(!j) return;
+    openModal('Mohon Rujukan: ' + j.title, `
+      <div style="font-size:14px;color:var(--muted)"><b>${j.company}</b> · ${j.loc} · ${j.sal}</div>
+      <p style="font-size:13.5px;color:var(--muted)">Permohonan anda akan dirujuk melalui ${j.postedBy}.</p>
+      <form id="applyForm" style="display:grid;gap:10px">
+        <input type="text" required placeholder="Nama penuh &amp; Tahun Graduasi">
+        <input type="email" required placeholder="E-mel rasmi anda">
+        <input type="url" placeholder="Pautan LinkedIn / Portfolio (pilihan)">
+        <button type="submit" class="btn btn-p">Hantar Permohonan (Demo)</button>
+      </form>
+    `);
+    $('applyForm').onsubmit = (ev) => {
+      ev.preventDefault();
+      dlg.close('applied');
+      toast('Permohonan rujukan berjaya dihantar!');
+    };
+  });
+
+  $('dlgX').addEventListener('click', () => dlg.close('cancel'));
+  dlg.addEventListener('click', (e) => {
+    const r = dlg.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close('backdrop');
+  });
+
+  updateFundUI();
+  renderDirectory();
+  renderJobs();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>komuniti-alumni.html</b> · one file (HTML + CSS + JS) · <b>24 KB</b> · <b>0</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Scholarship fund bar</li><li>Filter directory</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>Graduate directory filtered by year &amp; field</li><li>Vacancy Board from Alumni</li><li>Scholarship fund progress bar</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#16a34a"></i>Light</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity only, suitable for old phones.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="w">backdrop-filter ⚠️</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsive)</span><span class="">&lt;dialog&gt;</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">setTimeout</span><span class="">dialog.showModal()</span><span class="">Intl (toLocaleString)</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>progress</td><td><code>h-2 rounded-full bg-gray-200 &gt; div</code></td><td><code>.progress &gt; .progress-bar</code></td></tr><tr><td>search</td><td><code>border rounded-lg px-3 py-2</code></td><td><code>.input-group</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/komuniti-alumni.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="komuniti-alumni">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

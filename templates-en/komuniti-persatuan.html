@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "komuniti-persatuan" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/komuniti-persatuan.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persatuan Harmoni — Member Portal, Fee Check, AGM Minutes &amp; Motions</title>
+<style>
+:root{
+  --bg:#f4f7f6;
+  --surface:#ffffff;
+  --ink:#132a27;
+  --muted:#4c6562;
+  --line:#d9e5e2;
+  --teal:#0f766e;
+  --teal-dark:#115e59;
+  --teal-soft:#e6f6f4;
+  --gold:#b45309;
+  --gold-soft:#fef3c7;
+  --ok:#15803d;
+  --ok-soft:#dcfce7;
+  --err:#b91c1c;
+  --err-soft:#fee2e2;
+  --shadow:0 10px 28px rgba(19,42,39,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.58;overflow-x:clip;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+
+/* Nav */
+nav{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:18px}
+.crest{
+  width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+  color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;
+}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1}
+nav ul{display:flex;gap:20px;list-style:none;font-size:14px;font-weight:600;color:var(--muted)}
+nav ul a{text-decoration:none;color:inherit}
+nav ul a:hover{color:var(--teal)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 16px;border-radius:11px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;
+}
+.btn-p{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn-p:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+.btn-sm{padding:7px 12px;font-size:13px}
+
+/* Hero */
+.hero{
+  background:linear-gradient(155deg,#0f3d39 0%,#115e59 62%,#0f766e 100%);
+  color:#fff;padding:44px 0 42px;
+}
+.hero-g{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center}
+.pill{
+  display:inline-block;padding:5px 12px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+  font-size:12.5px;font-weight:700;color:#ccfbf1;
+}
+.hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;margin:12px 0}
+.hero p{color:#d1fae5;max-width:56ch;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;padding:15px;
+}
+.kpi b{display:block;font-size:24px;color:#fff}
+.kpi small{font-size:12.5px;color:#ccfbf1}
+
+/* Sections */
+section{padding:46px 0}
+.sec-h{margin-bottom:22px}
+.sec-h h2{font-size:clamp(23px,3.4vw,31px);margin-bottom:5px}
+.sec-h p{color:var(--muted);max-width:60ch}
+
+/* Fee checker */
+.panel{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:20px;
+  padding:22px;box-shadow:var(--shadow);
+}
+.search-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.search-bar input{
+  flex:1;min-width:210px;padding:11px 14px;border-radius:12px;
+  border:1.5px solid var(--line);font-size:15px;
+}
+.search-bar input:focus{outline:none;border-color:var(--teal)}
+.sample-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.sample-chip{
+  border:1px solid var(--line);background:var(--bg);border-radius:999px;
+  padding:4px 11px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--teal-dark);
+}
+.sample-chip:hover{background:var(--teal-soft);border-color:var(--teal)}
+
+.member-card{
+  border:1.5px solid var(--line);border-radius:16px;padding:18px;background:#fafcfb;
+  display:grid;gap:14px;
+}
+.mc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  font-size:12.5px;font-weight:800;
+}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.err{background:var(--err-soft);color:var(--err)}
+.badge.warn{background:var(--gold-soft);color:var(--gold)}
+
+.ledger{width:100%;border-collapse:collapse;font-size:14px}
+.ledger th,.ledger td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.ledger th{font-size:12px;text-transform:uppercase;color:var(--muted)}
+
+/* Minutes + Calendar 2-col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.minit-list,.event-list,.usul-list{display:grid;gap:12px}
+.item-card{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.item-card h3{font-size:16px;margin-bottom:3px}
+.item-card small{color:var(--muted);font-size:13px;display:block}
+.date-pill{
+  min-width:62px;text-align:center;background:var(--teal-soft);color:var(--teal-dark);
+  border-radius:12px;padding:8px 10px;font-weight:800;line-height:1.15;flex:none;
+}
+.date-pill span{display:block;font-size:20px}
+.date-pill small{font-size:11px;text-transform:uppercase;color:var(--teal)}
+
+/* Motion form */
+.usul-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.form-g{display:grid;gap:13px}
+.f{display:grid;gap:5px}
+.f label{font-size:13px;font-weight:800;color:var(--ink)}
+.f input,.f select,.f textarea{
+  width:100%;min-width:0;padding:10px 12px;border-radius:11px;
+  border:1.5px solid var(--line);background:#fff;font-size:14.5px;
+}
+.f textarea{resize:vertical;min-height:84px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--teal)}
+.usul-item{
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;
+  display:grid;gap:6px;
+}
+.usul-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+
+footer{background:#0f2b28;color:#a7c4c0;padding:26px 0;font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Native Dialog */
+dialog{
+  margin:auto;padding:0;border:0;border-radius:18px;
+  width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 28px);
+  background:#fff;color:var(--ink);box-shadow:0 24px 64px rgba(15,43,40,.35);
+  overflow:auto;
+}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(15,43,40,.56);backdrop-filter:blur(3px);overflow:hidden}
+.dlg-hd{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;
+}
+.dlg-bd{padding:20px;display:grid;gap:12px;font-size:14.5px}
+.dlg-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+.minit-doc{display:grid;gap:12px;line-height:1.65}
+.minit-doc h4{font-size:15px;color:var(--teal-dark);border-bottom:1px solid var(--line);padding-bottom:4px}
+
+#toast{
+  position:fixed;left:50%;bottom:20px;transform:translate(-50%,110px);
+  background:#132a27;color:#fff;padding:10px 18px;border-radius:12px;
+  font-size:14px;font-weight:700;z-index:60;transition:transform .25s ease;
+}
+#toast.on{transform:translate(-50%,0)}
+
+@media print{
+  nav,header,main,footer,#toast,.no-print{display:none!important}
+  dialog[open]{position:static;box-shadow:none;width:100%;max-height:none;overflow:visible}
+  dialog::backdrop{display:none}
+}
+@media (max-width:900px){
+  .hero-g,.two-col,.usul-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  nav ul{display:none}
+  .panel{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={"# / # AJK hadir":"# / # committee members present","# AJK + # wakil IPD setempat":"# committee members + # local police representatives","# April # · Balai Raya Taman Harmoni":"# April # · Taman Harmoni Community Hall","# Dis #":"# Dec #","# Februari #":"# February #","# Februari # · Bilik Gerakan Rukun Tetangga":"# February # · Neighbourhood Watch Room","# Jun":"# June","# Jun # · Dewan Komuniti Harmoni":"# June # · Harmoni Community Hall","# Mei #":"# May #","# Usul":"# Proposals","# ahli hadir (kuorum mencukupi)":"# members present (quorum met)","#. Cadangan menaik taraf palang automatik (boom gate) di pintu masuk utama diluluskan untuk dibentang dalam AGM Jun #.":"#. A proposal to upgrade the automatic boom gate at the main entrance was approved to be presented at the June # AGM.","#. Jadual rondaan sukarela hujung minggu diselaraskan bersama Skim Rondaan Sukarela (SRS).":"#. The weekend volunteer patrol schedule was coordinated with the Voluntary Patrol Scheme (SRS).","#. Laporan Kewangan — baki akaun semasa RM# dengan kadar kutipan yuran #%.":"#. Financial reports — baki akaun semasa RM# dengan kadar kutipan yuran #%.","#. Pelantikan dua juruaudit dalaman baharu bagi sesi #–#.":"#. Appointment of two new internal auditors for the #–# session.","#. Pelarasan yuran tahunan kepada RM#/tahun bermula # bagi menampung kos selenggara CCTV dan pondok pengawal.":"#. Annual fee adjusted to RM#/year from # to cover CCTV and guard house maintenance.","#. Penambahan # unit kamera CCTV HD berkuasa solar di simpang keluar utama.":"#. Adding # solar-powered HD CCTV cameras at the main exit junction.","#. Penetapan tarikh Mesyuarat Agung Tahunan ke-# pada # Jun # jam #:# pagi.":"#. The date of Annual General Meeting no. # was set for # June # at #:# am.","#. Pengesahan Minit AGM ke-# dicadangkan oleh Encik Roslan dan disokong oleh Puan Azlina.":"#. Confirmation of the minutes of AGM no. # was proposed by Encik Roslan and seconded by Puan Azlina.","#. Penyata kewangan diaudit bagi tahun berakhir # Disember # diterima sebulat suara.":"#. The audited financial statement for the year ended # December # was accepted unanimously.","#. Semakan # titik gelap di Lorong Harmoni # dan #.":"#. Checks on # dark spots along Lorong Harmoni # and #.","#:# pagi · Balai Raya · Anjuran Biro Kebajikan":"#:# am · Community hall · Organised by the Welfare Bureau","#:# pagi · Dataran Harmoni":"#:# am · Dataran Harmoni","#:# pagi · Dewan Komuniti (Sarapan disediakan)":"#:# am · Community Hall (Breakfast provided)","#:# pagi · Padang Taman Harmoni":"#:# am · Padang Taman Harmoni",".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.","1. Ucapan aluan Pengerusi — merakamkan penghargaan atas penyertaan gotong-royong Ramadan.":"1. Chairman's welcome speech — recorded appreciation for taking part in the Ramadan community clean-up.","<!-- Seksyen":"<!-- Sections","Baca / Cetak":"Read / Print","Baki RM # perlu dijelaskan sebelum # Jun":"A balance of RM # must be paid before # June","Balai Raya Taman Harmoni":"Taman Harmoni Community Hall","Bayaran Sebahagian (Baki RM #)":"Partial Payment (Balance RM #)","Bayaran baki RM # boleh dibuat ke Akaun Persatuan (Bank Contoh: #-#-#) dengan rujukan":"The balance of RM # can be paid to the Association Account (Bank Contoh: #-#-#) with the reference","Belum Dijelaskan":"Not Settled","Berdaftar":"Registered","Bilik Gerakan Rukun Tetangga":"Neighbourhood Watch Room","CSS templat disalin":"Template CSS copied","Cetak":"Print","Contoh: AH-#, Encik Roslan, atau No. #":"Example: AH-#, Encik Roslan, or No. #","Contoh: Cadangan pemasangan lampu solar di taman permainan":"Example: Proposal to install solar lights at the playground","Contoh: Puan Noraini · No. # Jalan Harmoni #":"Example: Puan Noraini · No. # Jalan Harmoni #","Daftar Hadir":"Register Attendance","Dewan Komuniti Harmoni":"Harmoni Community Hall","Dicadang oleh":"Proposed by","Dicadang oleh: Encik Daniel · No. #":"Proposed by: Encik Daniel · No. #","Dicadang oleh: Encik Roslan · No. #":"Proposed by: Encik Roslan · No. #","Dicadang oleh: Puan Salmah · No. #":"Proposed by: Puan Salmah · No. #","Dicadang oleh: Ujian":"Proposed by: Test","Disediakan oleh Setiausaha Kehormat Persatuan Penduduk Taman Harmoni · Dokumen contoh rekaan.":"Prepared by the Honorary Secretary of the Taman Harmoni Residents' Association · Fictional sample document.","Encik Hafizuddin bin Omar (Naib Pengerusi)":"Encik Hafizuddin bin Omar (Vice Chairman)","Gagal salin":"Copy failed","Gotong-Royong Perdana & Pembersihan Longkang":"Big Community Clean-Up & Drain Cleaning","HTML + CSS footer disalin":"HTML + CSS footer copied","HTML + CSS header.hero disalin":"HTML + CSS header.hero copied","HTML + CSS main disalin":"HTML + CSS play copied","HTML + CSS nav disalin":"HTML + CSS nav copied","Hari Keluarga & Sukaneka Kanak-Kanak":"Family Day & Children's Games","JS seksyen main disalin (# baris)":"JS for section play copied (# lines)","JS templat disalin":"Template JS copied","Jadual kutipan sampah pukal setiap hujung bulan":"Bulky waste collection schedule at each month end","Jumlah":"Total","Jun":"June","Kebersihan & Landskap":"Cleanliness & Landscape","Kehadiran":"Attendance","Kehadiran anda telah direkodkan!":"Your attendance has been recorded!","Keluar":"Out","Keselamatan & Pondok Pengawal":"Security & Guard House","Kewangan & Yuran":"Finance & Fees","Laluan belakang surau agak gelap selepas jam #:# malam dan kerap dilalui pelajar sekolah.":"The lane behind the prayer room is rather dark after #:# pm and often used by schoolchildren.","Lunas":"Paid","Lunas (# Feb # · Resit #R#-#)":"Paid (# Feb # · Receipt #R#-#)","Lunas (# Jan # · Resit #R#-#)":"Paid (# Jan # · Receipt #R#-#)","Lunas (# Mac # · Resit #R#-#)":"Paid (# Mar # · Receipt #R#-#)","Mei":"May","Mempercepatkan rekod resit automatik dan meningkatkan kadar kutipan tahunan.":"Speeding up automatic receipt records and raising the annual collection rate.","Memudahkan penduduk membuang perabot lama secara teratur tanpa longgokan di tepi jalan.":"Makes it easy for residents to dispose of old furniture in an orderly way without roadside piles.","Mesyuarat Agung Tahunan (AGM) ke-#":"Annual General Meeting (AGM) No.-#","Minit Mesyuarat":"Meeting Minutes","Minit Mesyuarat AJK Bil. #/#":"Minutes of Committee Meeting No. #/#","Minit Mesyuarat Agung Tahunan (AGM) ke-#":"Minutes of the Annual General Meeting (AGM) No.-#","Minit Mesyuarat Khas Keselamatan & CCTV":"Minutes of the Special Security & CCTV Meeting","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Navigasi utama":"Main Navigation","No Ahli atau nama":"Member no. or name","Nyatakan sebab usul ini penting untuk kesejahteraan ahli...":"State why this motion matters for members' welfare...","Pemasangan lampu LED solar di laluan pejalan kaki":"Solar LED lamps installed on the walkway","Pendaftaran kehadiran dibatalkan":"Attendance registration cancelled","Pengerusi":"Chairman","Perkara":"Item","Pilihan bayaran yuran melalui QR DuitNow":"Fee payment options with DuitNow QR","Ringkasan Perbincangan & Keputusan":"Discussion Summary & Decisions","Salin CSS":"Copy CSS","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Saringan Kesihatan Percuma & Derma Darah":"Free Health Screening & Blood Donation","Seksyen":"Sections","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Sila cuba No. Ahli contoh seperti AH-#, AH-#, AH-# atau AH-#.":"Please try No. Sample members such as AH-#, AH-#, AH-# or AH-#.","Status / Rujukan":"Status / Reference","Tahun":"Year","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","Tempat":"Place","Tertunggak (RM #)":"Outstanding (RM #)","Tiada rekod ditemui untuk":"No records found for","Tiada rekod ditemui untuk \"":"No records found for \"","Tuan Haji Ismail bin Salleh (Pengerusi)":"Tuan Haji Ismail bin Salleh (Chairman)","Tutup":"Close","Ujian":"Test","Usul AGM":"AGM motions","Usul AGM berjaya direkodkan!":"AGM motion recorded successfully!","Yuran Tahunan":"Annual Fee","Yuran Tahunan (Ansuran #/#)":"Annual Fee (Instalment #/#)","Yuran Tahunan + Khairat Komuniti":"Annual Fee + Community Welfare Fund","Yuran Tahunan + Tabung Keselamatan":"Annual Fee + Security Fund","baris)":"row)","dari":"from","disalin":"copied","hanya":"only","huraian":"description","main":"play","nama":"name","seksyen":"sections","tajuk":"title","tarikh":"date","templat":"templates","unit":"units","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+
+<nav aria-label="Main Navigation">
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <span class="crest" aria-hidden="true">PH</span>
+      <span>Persatuan Harmoni<small>Residents &amp; Taman Harmoni Cooperative</small></span>
+    </a>
+    <ul>
+      <li><a href="#yuran">Fee Check</a></li>
+      <li><a href="#minit">Minutes &amp; Calendar</a></li>
+      <li><a href="#usul">AGM motions</a></li>
+    </ul>
+    <a class="btn btn-p btn-sm" href="#yuran">Check Fees</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <span class="pill">No. ROS registration: PPM-012-10-000000 (Fictional)</span>
+      <h1>Official Portal for Members, Fees &amp; General Meetings (AGM).</h1>
+      <p>Check annual and security fee status, read or print archived meeting minutes, follow the community clean-up calendar and submit AGM motions online.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-p" href="#yuran" style="background:#fff;color:var(--teal-dark);border-color:#fff">Check Fee Status</a>
+        <a class="btn" href="#usul" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)">Submit AGM Proposal</a>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>418</b><small>Registered family members</small></div>
+      <div class="kpi"><b>86%</b><small>Fee collection 2026</small></div>
+      <div class="kpi"><b>14 June</b><small>Date of Annual AGM No.-12</small></div>
+      <div class="kpi"><b>RM38,450</b><small>Welfare Fund Balance</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="yuran">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Member Fee Status Check</h2>
+        <p>Enter No. A member, name or house address to check the annual fee (RM120/year) and security fund payment status.</p>
+      </div>
+
+      <div class="panel">
+        <form class="search-bar" id="feeForm">
+          <input type="text" id="feeQuery" value="AH-001" placeholder="Example: AH-001, Encik Roslan, or No. 14" aria-label="Member no. or name">
+          <button type="submit" class="btn btn-p">Check Records</button>
+        </form>
+        <div class="sample-chips">
+          <span>Try sample data:</span>
+          <button type="button" class="sample-chip" data-sample="AH-001">AH-001 (Paid)</button>
+          <button type="button" class="sample-chip" data-sample="AH-002">AH-002 (Overdue)</button>
+          <button type="button" class="sample-chip" data-sample="AH-003">AH-003 (Partial)</button>
+          <button type="button" class="sample-chip" data-sample="AH-004">AH-004 (Paid)</button>
+        </div>
+
+        <div id="feeResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="minit" style="background:#eef4f2;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap two-col">
+      <div>
+        <div class="sec-h">
+          <h2>Meeting Minutes Archive</h2>
+          <p>Click "Read / Print" to open the official meeting minutes.</p>
+        </div>
+        <div class="minit-list" id="minitList"></div>
+      </div>
+
+      <div>
+        <div class="sec-h">
+          <h2>Community Activity Calendar</h2>
+          <p>Click "Register Attendance" to mark your attendance for the selected activity.</p>
+        </div>
+        <div class="event-list" id="eventList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="usul">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Annual General Meeting (AGM) Proposal Form</h2>
+        <p>Members' suggestions and proposals received no later than 7 days before the AGM will be listed in the official agenda.</p>
+      </div>
+
+      <div class="usul-grid">
+        <form class="panel form-g" id="usulForm">
+          <h3 style="font-size:18px">Submit a New Proposal</h3>
+          <div class="f">
+            <label for="uNama">Proposer's Name &amp; No. Houses</label>
+            <input type="text" id="uNama" required placeholder="Example: Puan Noraini · No. 22 Jalan Harmoni 3">
+          </div>
+          <div class="f">
+            <label for="uKat">Proposal Category</label>
+            <select id="uKat">
+              <option value="Keselamatan &amp; Pondok Pengawal">Security &amp; Guard House</option>
+              <option value="Kebersihan &amp; Landskap">Cleanliness &amp; Landscape</option>
+              <option value="Kewangan &amp; Yuran">Finance &amp; Fees</option>
+              <option value="Kebajikan &amp; Khairat Kematian">Welfare &amp; Funeral Aid</option>
+              <option value="Kemudahan Surau &amp; Dewan">Prayer Room &amp; Hall Facilities</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="uTajuk">Motion Title</label>
+            <input type="text" id="uTajuk" required placeholder="Example: Proposal to install solar lights at the playground">
+          </div>
+          <div class="f">
+            <label for="uHuraian">Description &amp; Short Rationale</label>
+            <textarea id="uHuraian" required placeholder="State why this motion matters for members&#x27; welfare..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-p">Submit Proposal to the Secretariat</button>
+        </form>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h3 style="font-size:18px">Motions Accepted (AGM Agenda)</h3>
+            <span class="badge ok" id="usulCount">3 Proposals</span>
+          </div>
+          <div class="usul-list" id="usulList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>Persatuan Penduduk Taman Harmoni</strong> · Section 9, Bandar Baru Bangi, Selangor</div>
+    <div>Sample portal with fictional data · Secretary: setiausaha@harmoni.contoh</div>
+  </div>
+</footer>
+
+<dialog id="minitDlg" closedby="any" aria-labelledby="mdTitle">
+  <div class="dlg-hd">
+    <div>
+      <h3 id="mdTitle" style="font-size:17px">Meeting Minutes</h3>
+      <small id="mdSub" style="color:var(--muted)"></small>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center" class="no-print">
+      <button type="button" class="btn btn-p btn-sm" id="mdPrint">Print</button>
+      <button type="button" class="dlg-x" id="mdClose" aria-label="Close">&times;</button>
+    </div>
+  </div>
+  <div class="dlg-bd" id="mdBody"></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const MEMBERS = [
+    {
+      id:'AH-001', name:'Encik Roslan bin Ahmad', unit:'No. 14, Jalan Harmoni 2', status:'Lunas', badge:'ok',
+      arrears:0,
+      history:[
+        {yr:'2026', item:'Yuran Tahunan + Tabung Keselamatan', amt:'RM 120.00', st:'Lunas (12 Jan 2026 · Resit #R26-019)'},
+        {yr:'2025', item:'Yuran Tahunan + Tabung Keselamatan', amt:'RM 120.00', st:'Lunas (05 Feb 2025 · Resit #R25-044)'},
+        {yr:'2024', item:'Yuran Tahunan', amt:'RM 100.00', st:'Lunas (18 Jan 2024 · Resit #R24-011)'}
+      ]
+    },
+    {
+      id:'AH-002', name:'Puan Farah Nadia binti Zulkifli', unit:'No. 8, Jalan Harmoni 5', status:'Tertunggak (RM 120)', badge:'err',
+      arrears:120,
+      history:[
+        {yr:'2026', item:'Yuran Tahunan + Tabung Keselamatan', amt:'RM 120.00', st:'Belum Dijelaskan'},
+        {yr:'2025', item:'Yuran Tahunan + Tabung Keselamatan', amt:'RM 120.00', st:'Lunas (19 Mac 2025 · Resit #R25-118)'}
+      ]
+    },
+    {
+      id:'AH-003', name:'Encik Tan Wei Ming', unit:'No. 31, Jalan Harmoni 1', status:'Bayaran Sebahagian (Baki RM 60)', badge:'warn',
+      arrears:60,
+      history:[
+        {yr:'2026', item:'Yuran Tahunan (Ansuran 1/2)', amt:'RM 60.00 / RM 120.00', st:'Baki RM 60.00 perlu dijelaskan sebelum 30 Jun'},
+        {yr:'2025', item:'Yuran Tahunan + Tabung Keselamatan', amt:'RM 120.00', st:'Lunas (02 Feb 2025 · Resit #R25-032)'}
+      ]
+    },
+    {
+      id:'AH-004', name:'Encik Subramaniam a/l Krishnan', unit:'No. 5, Lorong Harmoni 4B', status:'Lunas', badge:'ok',
+      arrears:0,
+      history:[
+        {yr:'2026', item:'Yuran Tahunan + Khairat Komuniti', amt:'RM 150.00', st:'Lunas (04 Jan 2026 · Resit #R26-004)'},
+        {yr:'2025', item:'Yuran Tahunan + Khairat Komuniti', amt:'RM 150.00', st:'Lunas (10 Jan 2025 · Resit #R25-009)'}
+      ]
+    }
+  ];
+
+  const MINUTES = [
+    {
+      id:'m1', title:'Minit Mesyuarat AJK Bil. 2/2026', date:'18 April 2026', place:'Balai Raya Taman Harmoni',
+      chair:'Tuan Haji Ismail bin Salleh (Pengerusi)', attendance:'11 / 12 AJK hadir',
+      agenda:[
+        '1. Ucapan aluan Pengerusi — merakamkan penghargaan atas penyertaan gotong-royong Ramadan.',
+        '2. Laporan Kewangan — baki akaun semasa RM38,450.00 dengan kadar kutipan yuran 86%.',
+        '3. Cadangan menaik taraf palang automatik (boom gate) di pintu masuk utama diluluskan untuk dibentang dalam AGM Jun 2026.',
+        '4. Penetapan tarikh Mesyuarat Agung Tahunan ke-12 pada 14 Jun 2026 jam 9:00 pagi.'
+      ]
+    },
+    {
+      id:'m2', title:'Minit Mesyuarat Agung Tahunan (AGM) ke-11', date:'15 Jun 2025', place:'Dewan Komuniti Harmoni',
+      chair:'Tuan Haji Ismail bin Salleh', attendance:'146 ahli hadir (kuorum mencukupi)',
+      agenda:[
+        '1. Pengesahan Minit AGM ke-10 dicadangkan oleh Encik Roslan dan disokong oleh Puan Azlina.',
+        '2. Penyata kewangan diaudit bagi tahun berakhir 31 Disember 2024 diterima sebulat suara.',
+        '3. Pelarasan yuran tahunan kepada RM120/tahun bermula 2025 bagi menampung kos selenggara CCTV dan pondok pengawal.',
+        '4. Pelantikan dua juruaudit dalaman baharu bagi sesi 2025–2027.'
+      ]
+    },
+    {
+      id:'m3', title:'Minit Mesyuarat Khas Keselamatan & CCTV', date:'22 Februari 2026', place:'Bilik Gerakan Rukun Tetangga',
+      chair:'Encik Hafizuddin bin Omar (Naib Pengerusi)', attendance:'9 AJK + 2 wakil IPD setempat',
+      agenda:[
+        '1. Semakan 4 titik gelap di Lorong Harmoni 3 dan 4.',
+        '2. Penambahan 2 unit kamera CCTV HD berkuasa solar di simpang keluar utama.',
+        '3. Jadual rondaan sukarela hujung minggu diselaraskan bersama Skim Rondaan Sukarela (SRS).'
+      ]
+    }
+  ];
+
+  const EVENTS = [
+    {id:'ev1', day:'17', mon:'Mei', title:'Gotong-Royong Perdana & Pembersihan Longkang', meta:'8:00 pagi · Padang Taman Harmoni', joined:false},
+    {id:'ev2', day:'14', mon:'Jun', title:'Mesyuarat Agung Tahunan (AGM) ke-12', meta:'9:00 pagi · Dewan Komuniti (Sarapan disediakan)', joined:true},
+    {id:'ev3', day:'28', mon:'Jun', title:'Saringan Kesihatan Percuma & Derma Darah', meta:'9:30 pagi · Balai Raya · Anjuran Biro Kebajikan', joined:false},
+    {id:'ev4', day:'19', mon:'Jul', title:'Hari Keluarga & Sukaneka Kanak-Kanak', meta:'8:30 pagi · Dataran Harmoni', joined:false}
+  ];
+
+  const USULS = [
+    {nama:'Encik Roslan · No. 14', kat:'Keselamatan & Pondok Pengawal', tajuk:'Pemasangan lampu LED solar di laluan pejalan kaki', huraian:'Laluan belakang surau agak gelap selepas jam 7:30 malam dan kerap dilalui pelajar sekolah.', tarikh:'2 Mei 2026'},
+    {nama:'Puan Salmah · No. 19', kat:'Kebersihan & Landskap', tajuk:'Jadual kutipan sampah pukal setiap hujung bulan', huraian:'Memudahkan penduduk membuang perabot lama secara teratur tanpa longgokan di tepi jalan.', tarikh:'5 Mei 2026'},
+    {nama:'Encik Daniel · No. 27', kat:'Kewangan & Yuran', tajuk:'Pilihan bayaran yuran melalui QR DuitNow', huraian:'Mempercepatkan rekod resit automatik dan meningkatkan kadar kutipan tahunan.', tarikh:'8 Mei 2026'}
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const dlg = $('minitDlg');
+
+  function toast(m){
+    const t = $('toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200);
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function checkFee(q){
+    const k = q.trim().toLowerCase();
+    const found = MEMBERS.find(m =>
+      m.id.toLowerCase() === k || m.name.toLowerCase().includes(k) || m.unit.toLowerCase().includes(k)
+    );
+    if(!found){
+      $('feeResult').innerHTML = `<div class="member-card"><strong>Tiada rekod ditemui untuk "${esc(q)}".</strong><small style="color:var(--muted)">Sila cuba No. Ahli contoh seperti AH-001, AH-002, AH-003 atau AH-004.</small></div>`;
+      return;
+    }
+    $('feeResult').innerHTML = `
+      <div class="member-card">
+        <div class="mc-top">
+          <div>
+            <small style="color:var(--teal);font-weight:800">${found.id}</small>
+            <h3 style="font-size:19px">${found.name}</h3>
+            <small style="color:var(--muted)">${found.unit}</small>
+          </div>
+          <span class="badge ${found.badge}">${found.status}</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="ledger">
+            <thead><tr><th>Tahun</th><th>Perkara</th><th>Jumlah</th><th>Status / Rujukan</th></tr></thead>
+            <tbody>
+              ${found.history.map(h => `<tr><td><b>${h.yr}</b></td><td>${h.item}</td><td>${h.amt}</td><td>${h.st}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${found.arrears > 0 ? `<div style="font-size:13.5px;color:var(--err);background:var(--err-soft);padding:10px 12px;border-radius:10px">Bayaran baki RM ${found.arrears}.00 boleh dibuat ke Akaun Persatuan (Bank Contoh: 1234-5678-9000) dengan rujukan <b>${found.id}</b>.</div>` : ''}
+      </div>
+    `;
+  }
+
+  function renderMinutes(){
+    $('minitList').innerHTML = MINUTES.map(m => `
+      <article class="item-card">
+        <div>
+          <h3>${m.title}</h3>
+          <small>${m.date} · ${m.place}</small>
+        </div>
+        <button type="button" class="btn btn-sm" data-minit="${m.id}">Baca / Cetak</button>
+      </article>
+    `).join('');
+  }
+
+  function renderEvents(){
+    $('eventList').innerHTML = EVENTS.map(ev => `
+      <article class="item-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="date-pill"><span>${ev.day}</span><small>${ev.mon}</small></div>
+          <div>
+            <h3>${ev.title}</h3>
+            <small>${ev.meta}</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm ${ev.joined ? 'btn-p' : ''}" data-join="${ev.id}">
+          ${ev.joined ? 'Berdaftar ✓' : 'Daftar Hadir'}
+        </button>
+      </article>
+    `).join('');
+  }
+
+  function renderUsuls(){
+    $('usulCount').textContent = USULS.length + ' Usul';
+    $('usulList').innerHTML = USULS.map(u => `
+      <article class="usul-item">
+        <div class="usul-meta">
+          <strong style="color:var(--teal-dark)">${esc(u.kat)}</strong>
+          <span>${esc(u.tarikh)}</span>
+        </div>
+        <strong style="font-size:15.5px">${esc(u.tajuk)}</strong>
+        <p style="font-size:13.5px;color:var(--muted)">${esc(u.huraian)}</p>
+        <small style="color:var(--muted)">Dicadang oleh: ${esc(u.nama)}</small>
+      </article>
+    `).join('');
+  }
+
+  $('feeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    checkFee($('feeQuery').value);
+  });
+  document.querySelectorAll('[data-sample]').forEach(b => {
+    b.addEventListener('click', () => {
+      $('feeQuery').value = b.dataset.sample;
+      checkFee(b.dataset.sample);
+    });
+  });
+
+  $('minitList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-minit]');
+    if(!btn) return;
+    const m = MINUTES.find(x => x.id === btn.dataset.minit);
+    if(!m) return;
+    $('mdTitle').textContent = m.title;
+    $('mdSub').textContent = `${m.date} · ${m.place}`;
+    $('mdBody').innerHTML = `
+      <div class="minit-doc">
+        <div style="background:var(--bg);padding:12px 14px;border-radius:12px;font-size:13.5px">
+          <div><strong>Pengerusi:</strong> ${m.chair}</div>
+          <div><strong>Kehadiran:</strong> ${m.attendance}</div>
+          <div><strong>Tempat:</strong> ${m.place}</div>
+        </div>
+        <h4>Ringkasan Perbincangan &amp; Keputusan</h4>
+        <ol style="padding-left:20px;display:grid;gap:8px">
+          ${m.agenda.map(a => `<li>${a.replace(/^\d+\.\s*/,'')}</li>`).join('')}
+        </ol>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)">
+          Disediakan oleh Setiausaha Kehormat Persatuan Penduduk Taman Harmoni · Dokumen contoh rekaan.
+        </div>
+      </div>
+    `;
+    dlg.returnValue = '';
+    dlg.showModal();
+  });
+
+  $('mdClose').addEventListener('click', () => dlg.close('close'));
+  $('mdPrint').addEventListener('click', () => window.print());
+  dlg.addEventListener('click', (e) => {
+    const r = dlg.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close('backdrop');
+  });
+
+  $('eventList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-join]');
+    if(!btn) return;
+    const ev = EVENTS.find(x => x.id === btn.dataset.join);
+    if(!ev) return;
+    ev.joined = !ev.joined;
+    renderEvents();
+    toast(ev.joined ? 'Kehadiran anda telah direkodkan!' : 'Pendaftaran kehadiran dibatalkan');
+  });
+
+  $('usulForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    USULS.unshift({
+      nama:$('uNama').value.trim(),
+      kat:$('uKat').value,
+      tajuk:$('uTajuk').value.trim(),
+      huraian:$('uHuraian').value.trim(),
+      tarikh:new Date().toLocaleDateString('ms-MY',{day:'numeric',month:'short',year:'numeric'})
+    });
+    $('usulForm').reset();
+    renderUsuls();
+    toast('Usul AGM berjaya direkodkan!');
+  });
+
+  checkFee('AH-001');
+  renderMinutes();
+  renderEvents();
+  renderUsuls();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>komuniti-persatuan.html</b> · one file (HTML + CSS + JS) · <b>26 KB</b> · <b>0</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Activity &amp; minutes tabs</li><li>Check fees</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>Sample member fee status check</li><li>Meeting minutes archive + activity calendar</li><li>AGM proposal form (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#16a34a"></i>Light</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity only, suitable for old phones.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="w">backdrop-filter ⚠️</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media print</span><span class="">@media (responsive)</span><span class="">&lt;dialog&gt;</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">setTimeout</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/komuniti-persatuan.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="komuniti-persatuan">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

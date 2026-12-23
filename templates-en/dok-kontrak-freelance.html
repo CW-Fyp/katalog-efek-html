@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "dok-kontrak-freelance" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/dok-kontrak-freelance.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Project Agreement A4 — Editable Freelance Contract Template</title>
+<style>
+:root{
+  --bg:#e2e8f0;
+  --paper:#ffffff;
+  --ink:#1e293b;
+  --muted:#64748b;
+  --line:#cbd5e1;
+  --brand:#1e293b;
+  --accent:#0f4c81;
+  --warn-bg:#fffbeb;
+  --warn-bd:#d97706;
+  --warn-ink:#92400e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.58;padding-bottom:44px;overflow-x:clip;
+}
+button,input{font:inherit;color:inherit}
+
+/* Sticky Toolbar */
+.bar{
+  position:sticky;top:0;z-index:20;background:#fff;border-bottom:1.5px solid var(--line);
+  padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.bar-title{font-weight:900;font-size:15px;color:var(--brand);margin-right:auto}
+.fee-ctrl{
+  display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;
+  padding:5px 10px;border-radius:10px;font-size:13px;font-weight:700;
+}
+.fee-ctrl input{
+  width:96px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;
+  background:#fff;font-weight:800;text-align:right;
+}
+.btn{
+  padding:8px 14px;border-radius:9px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer;
+}
+.btn-p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-p:hover{background:#0b3a63}
+
+.notice-bar{
+  background:var(--warn-bg);border-bottom:1.5px solid var(--warn-bd);color:var(--warn-ink);
+  padding:10px 16px;font-size:13px;text-align:center;
+}
+
+/* A4 Paper Container (responsive on mobile, exact A4 on print) */
+.sheet-wrap{padding:20px 14px}
+.paper{
+  width:100%;max-width:210mm;min-height:297mm;margin:0 auto;
+  background:var(--paper);box-shadow:0 12px 38px rgba(15,23,42,.15);
+  padding:18mm 17mm 16mm;font-size:10.5pt;position:relative;
+}
+[contenteditable]{border-radius:4px;transition:outline-color .15s ease}
+[contenteditable]:hover{outline:1.5px dashed #93c5fd;outline-offset:2px}
+[contenteditable]:focus{outline:2px solid var(--accent);outline-offset:2px;background:#f8fafc}
+
+/* Document typography */
+.doc-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;
+  border-bottom:3px solid var(--accent);padding-bottom:12px;margin-bottom:16px;
+}
+.doc-head h1{font-size:18pt;letter-spacing:.02em;color:var(--accent);line-height:1.15}
+.doc-head small{display:block;color:var(--muted);font-size:9.5pt;margin-top:3px}
+.doc-meta{text-align:right;font-size:9.5pt;color:var(--muted)}
+.doc-meta b{color:var(--ink)}
+
+.doc-disclaimer{
+  background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--warn-bd);
+  padding:8px 11px;font-size:8.8pt;color:#475569;margin-bottom:16px;
+}
+
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.party{
+  border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fafcff;
+}
+.party h4{
+  font-size:8.5pt;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:4px;
+}
+
+.clause{margin-bottom:15px}
+.clause h2{
+  font-size:11.5pt;color:var(--accent);border-bottom:1px solid #e2e8f0;
+  padding-bottom:4px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;
+}
+.clause p,.clause li{font-size:10pt;color:#334155}
+.clause ol,.clause ul{padding-left:18px;display:grid;gap:5px}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th,td{padding:7px 9px;border:1px solid var(--line);font-size:9.8pt;text-align:left;vertical-align:top}
+th{background:#f1f5f9;color:var(--brand);font-size:8.8pt;text-transform:uppercase;letter-spacing:.05em}
+.num{text-align:right;white-space:nowrap}
+.del-btn{border:0;background:none;color:#dc2626;cursor:pointer;font-weight:800;font-size:13px}
+.add-row{
+  margin-top:6px;border:1.5px dashed #93c5fd;background:#eff6ff;color:var(--accent);
+  padding:5px 12px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+
+/* Signatures */
+.sigs{
+  margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  page-break-inside:avoid;
+}
+.sig-box{
+  border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:8px;
+}
+.sig-box h4{font-size:9pt;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.sig-line{height:54px;border-bottom:1.5px solid #475569;margin-top:6px}
+.sig-meta{font-size:9.2pt;color:#334155;display:grid;gap:3px}
+
+.doc-foot{
+  margin-top:22px;padding-top:8px;border-top:1px solid var(--line);
+  font-size:8.5pt;color:var(--muted);text-align:center;
+}
+
+#toast{
+  position:fixed;left:50%;bottom:20px;transform:translate(-50%,110px);
+  background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;
+  font-size:14px;font-weight:700;z-index:60;transition:transform .25s ease;
+}
+#toast.on{transform:translate(-50%,0)}
+
+@media (max-width:720px){
+  .paper{padding:18px 15px;min-height:auto}
+  .parties,.sigs{grid-template-columns:1fr}
+  .doc-meta{text-align:left}
+  .paper table{display:block;overflow-x:auto;max-width:100%}
+}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;padding:0}
+  .bar,.notice-bar,.add-row,.no-print,#toast{display:none!important}
+  .sheet-wrap{padding:0}
+  .paper{
+    width:100%;max-width:none;min-height:auto;margin:0;padding:0;
+    box-shadow:none;font-size:10pt;
+  }
+  [contenteditable]:hover,[contenteditable]:focus{outline:0;background:transparent}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={"# Disember #":"# December #","# hari":"# days","# minggu bekerja":"# working weeks",". Kedua-dua pihak digalakkan menyemak setiap klausa bersama penasihat undang-undang sebelum menandatangani kontrak bernilai tinggi.":". Both parties are encouraged to review every clause with a legal adviser before signing a high-value contract.",".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.","<!-- Seksyen":"<!-- Sections","Anggaran":"Estimate","Borang Tempahan & Integrasi WhatsApp":"Booking Form & WhatsApp Integration","Borang pertanyaan pelanggan berserta pautan mesej WhatsApp automatik dan pengesahan e-mel":"Customer enquiry form with an automatic WhatsApp link and email validation","CSS templat disalin":"Template CSS copied","Dokumen ini disediakan sebagai templat rujukan pentadbiran projek dan":"This document is provided as a project administration reference template and","Gagal salin":"Copy failed","HTML + CSS div.bar disalin":"HTML + CSS div.bar copied","HTML + CSS div.notice-bar disalin":"HTML + CSS div.notice-bar copied","HTML + CSS div.sheet-wrap disalin":"HTML + CSS div.sheet-wrap copied","JS seksyen div.bar disalin (# baris)":"JS for section div.bar copied (# lines)","JS seksyen div.sheet-wrap disalin (# baris)":"JS for section div.sheet-wrap copied (# lines)","JS templat disalin":"Template JS copied","Jadual skop & nilai projek dikembalikan ke contoh":"Project scope & value table reset to the sample","Jumlah nilai projek dalam RM":"Total project value in RM","Keluar":"Out","Keupayaan mengemas kini harga, gambar produk dan pengumuman tanpa kod":"Ability to update prices, product images and announcements without code","Laman Utama, Tentang Kami, Katalog Menu, Galeri & Hubungi (mesra mudah alih #px–#px)":"Home, About Us, Menu Catalogue, Gallery & Contact (mobile-friendly #px–#px)","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Modul Tambahan":"Extra Modules","Nota Penafian":"Disclaimer","Nyatakan perincian fungsi dan serahan...":"State the features and deliverables in detail...","Padam baris":"Delete row","Panel Kemas Kini Kandungan (CMS)":"Content Update Panel (CMS)","Pengoptimuman SEO Asas & Pelancaran":"Basic SEO Optimisation & Launch","Pihak Kedua menyediakan sokongan pembaikan pepijat teknikal secara percuma selama":"The Second Party provides free technical bug-fix support for","Reka Bentuk UI/UX Responsif":"Responsive UI/UX Design","Salin CSS":"Copy CSS","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Seksyen":"Sections","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","Tempoh Pelaksanaan":"Implementation Period","Tetapan tajuk meta, peta laman, sijil SSL HTTPS dan muat naik ke hosting klien":"Set up meta titles, sitemap, SSL HTTPS and upload to the client's hosting","Waranti Pepijat":"Bug Warranty","baris)":"row)","bermula dari tarikh deposit Fasa 1 diterima bersama bahan lengkap (logo, teks dan gambar) daripada Pihak Pertama.":"starting from the date the Phase 1 deposit is received with complete materials (logo, text and images) from the First Party.","dari":"from","disalin":"copied","hanya":"only","seksyen":"sections","selepas tarikh pelancaran rasmi (tidak meliputi kerosakan akibat suntingan pihak ketiga).":"after the official launch date (not covering damage from third-party edits).","templat":"templates","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+
+<div class="bar">
+  <span class="bar-title">📄 Web Project Agreement A4 (Editable)</span>
+  <label class="fee-ctrl">Project Value (RM):
+    <input type="number" id="feeInput" value="6000" min="0" step="100" aria-label="Total project value in RM">
+  </label>
+  <button type="button" class="btn" id="resetBtn">Reset Example</button>
+  <button type="button" class="btn btn-p" id="printBtn">🖨 Print / Save PDF</button>
+</div>
+
+<div class="notice-bar" role="note">
+  <strong>Important Disclaimer:</strong> Reference template only — <strong>not legal advice</strong>. Click any text on the A4 sheet below to edit it before printing the PDF.
+</div>
+
+<div class="sheet-wrap">
+  <article class="paper" id="contractDoc">
+    <header class="doc-head">
+      <div>
+        <h1 contenteditable="true">WEBSITE DEVELOPMENT AGREEMENT</h1>
+        <small contenteditable="true">Freelance / Digital Agency Service Agreement</small>
+      </div>
+      <div class="doc-meta">
+        <div>Reference no.: <b contenteditable="true">PKW-2026-018</b></div>
+        <div>Date: <b contenteditable="true" id="docDate"></b></div>
+        <div>Offer Validity: <b contenteditable="true">14 days</b></div>
+      </div>
+    </header>
+
+    <div class="doc-disclaimer">
+      <strong>Disclaimer:</strong> This document is provided as a project administration reference template and is <strong>not legal advice</strong>. Both parties are encouraged to review every clause with a legal adviser before signing a high-value contract.
+    </div>
+
+    <div class="parties">
+      <section class="party">
+        <h4>First Party (Client)</h4>
+        <div contenteditable="true">
+          <strong>Kopi Rimba Enterprise</strong><br>
+          Representative: Encik Khairul Anwar bin Majid<br>
+          Registration No.: 202303001122 (fictional)<br>
+          Address: No. 9, Jalan Ampang Hilir, 55000 Kuala Lumpur<br>
+          Email / Tel: khairul@kopirimba.contoh · 012-000 1122
+        </div>
+      </section>
+      <section class="party">
+        <h4>Second Party (Developer / Freelancer)</h4>
+        <div contenteditable="true">
+          <strong>Studio Web Ariff Digital</strong><br>
+          Representative: Muhammad Ariff bin Zaini<br>
+          Registration No.: 202403008899 (fictional)<br>
+          Address: Cyber 10, 63000 Cyberjaya, Selangor<br>
+          Email / Tel: ariff@webdigital.contoh · 019-000 8899
+        </div>
+      </section>
+    </div>
+
+    <section class="clause">
+      <h2>1. Scope of Work &amp; Project Deliverables</h2>
+      <p contenteditable="true" style="margin-bottom:8px">The Second Party agrees to design and develop a website for the First Party according to the following deliverables:</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th>
+            <th>Deliverables / Modules</th>
+            <th>Scope Details</th>
+            <th class="no-print" style="width:40px"></th>
+          </tr>
+        </thead>
+        <tbody id="scopeBody"></tbody>
+      </table>
+      <button type="button" class="add-row no-print" id="addScopeBtn">+ Add Scope Item</button>
+    </section>
+
+    <section class="clause">
+      <h2>2. Project Value &amp; Payment Schedule (50% / 30% / 20%)</h2>
+      <p>The agreed total project fee is <strong id="feeHeadline">RM 6,000.00</strong> (Malaysian Ringgit) and shall be paid in the following three stages:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Payment Phase</th>
+            <th>Percentage</th>
+            <th>Release Terms</th>
+            <th class="num">Total (rm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phase 1 — Initial Deposit</strong></td>
+            <td>50%</td>
+            <td contenteditable="true">On signing the agreement (before work starts)</td>
+            <td class="num"><strong id="p50">3,000.00</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Phase 2 — Staging Stage Review</strong></td>
+            <td>30%</td>
+            <td contenteditable="true">After the design &amp; main features are shown at a test link</td>
+            <td class="num"><strong id="p30">1,800.00</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Phase 3 — Full Launch &amp; Handover</strong></td>
+            <td>20%</td>
+            <td contenteditable="true">Before files/domain are officially moved to the production server</td>
+            <td class="num"><strong id="p20">1,200.00</strong></td>
+          </tr>
+          <tr style="background:#f8fafc">
+            <td colspan="3"><strong>PROJECT GRAND TOTAL</strong></td>
+            <td class="num"><strong id="pTot">6,000.00</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p contenteditable="true" style="font-size:9.2pt;color:var(--muted)">Second Party Account Details: Bank Contoh Berhad · No. Account: 1200-8899-0011 (Studio Web Ariff Digital). Invoices must be settled within 7 working days of the claim date.</p>
+    </section>
+
+    <section class="clause">
+      <h2>3. Timeline &amp; Revision Limit</h2>
+      <ol contenteditable="true">
+        <li><strong>Implementation Period:</strong> An estimated <strong>4 working weeks</strong> from the date the Phase 1 deposit is received together with complete materials (logo, text and images) from the First Party.</li>
+        <li><strong>Revision Limit:</strong> This package covers a maximum of <strong>two (2) rounds of design revisions</strong> at the design stage and <strong>two (2) rounds of small adjustments</strong> at the staging stage.</li>
+        <li><strong>Extra Scope / Changes Beyond the Limit:</strong> Any new features outside the schedule in Section 1 or changes beyond the limit will be quoted separately at a rate of <strong>RM 120.00 / hour</strong> or through a scope change document (Change Request).</li>
+        <li><strong>Late Feedback:</strong> If feedback or materials from the First Party are delayed beyond 10 working days, the project completion date will be extended proportionally.</li>
+      </ol>
+    </section>
+
+    <section class="clause">
+      <h2>4. Intellectual Property, Warranty &amp; Termination</h2>
+      <ol contenteditable="true">
+        <li><strong>Transfer of Ownership:</strong> Copyright in the source code and visual assets made for this project transfers fully to the First Party only after full payment (100%).</li>
+        <li><strong>Bug Warranty:</strong> The Second Party provides free technical bug-fix support for <strong>30 days</strong> after the official launch date (not covering damage from third-party edits).</li>
+        <li><strong>Confidentiality:</strong> Both parties agree to keep passwords, business data and confidential information shared during the project secret.</li>
+        <li><strong>Project Cancellation:</strong> If the First Party cancels the project midway, the Phase 1 deposit is not refundable and payment for completed work must be settled pro rata.</li>
+      </ol>
+    </section>
+
+    <section class="sigs">
+      <div class="sig-box">
+        <h4>First Party's Signature (Client)</h4>
+        <div class="sig-line"></div>
+        <div class="sig-meta" contenteditable="true">
+          <div>Name: Encik Khairul Anwar bin Majid</div>
+          <div>Position: Manager, Kopi Rimba Enterprise</div>
+          <div>Date: _______________________</div>
+          <div>Official Company Stamp (if applicable)</div>
+        </div>
+      </div>
+      <div class="sig-box">
+        <h4>Second Party's Signature (Developer)</h4>
+        <div class="sig-line"></div>
+        <div class="sig-meta" contenteditable="true">
+          <div>Name: Muhammad Ariff bin Zaini</div>
+          <div>Position: Founder, Studio Web Ariff Digital</div>
+          <div>Date: _______________________</div>
+          <div>Official Business Stamp</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-foot">
+      Web Project Agreement · Reference template only (not legal advice) · All names &amp; registration numbers are fictional.
+    </footer>
+  </article>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const DEFAULT_SCOPES = [
+    ['Reka Bentuk UI/UX Responsif', 'Laman Utama, Tentang Kami, Katalog Menu, Galeri & Hubungi (mesra mudah alih 390px–1280px)'],
+    ['Borang Tempahan & Integrasi WhatsApp', 'Borang pertanyaan pelanggan berserta pautan mesej WhatsApp automatik dan pengesahan e-mel'],
+    ['Panel Kemas Kini Kandungan (CMS)', 'Keupayaan mengemas kini harga, gambar produk dan pengumuman tanpa kod'],
+    ['Pengoptimuman SEO Asas & Pelancaran', 'Tetapan tajuk meta, peta laman, sijil SSL HTTPS dan muat naik ke hosting klien']
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const scopeBody = $('scopeBody');
+
+  function toast(m){
+    const t = $('toast'); t.textContent = m; t.classList.add('on');
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200);
+  }
+  function fmt(n){
+    return Number(n).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+
+  function addScopeRow(title, detail){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="idx"></td>
+      <td contenteditable="true"><strong>${title}</strong></td>
+      <td contenteditable="true">${detail}</td>
+      <td class="no-print" style="text-align:center"><button type="button" class="del-btn" aria-label="Padam baris">✕</button></td>
+    `;
+    scopeBody.appendChild(tr);
+    renumber();
+  }
+
+  function renumber(){
+    Array.from(scopeBody.rows).forEach((r, i) => {
+      r.cells[0].textContent = String(i + 1);
+    });
+  }
+
+  function updatePayments(){
+    const total = Math.max(0, Number($('feeInput').value) || 0);
+    const f1 = total * 0.50;
+    const f2 = total * 0.30;
+    const f3 = total - f1 - f2;
+    $('feeHeadline').textContent = 'RM ' + fmt(total);
+    $('p50').textContent = fmt(f1);
+    $('p30').textContent = fmt(f2);
+    $('p20').textContent = fmt(f3);
+    $('pTot').textContent = fmt(total);
+  }
+
+  function loadDefaults(){
+    scopeBody.innerHTML = '';
+    DEFAULT_SCOPES.forEach(s => addScopeRow(s[0], s[1]));
+    $('feeInput').value = 6000;
+    updatePayments();
+  }
+
+  scopeBody.addEventListener('click', (e) => {
+    if(e.target.classList.contains('del-btn')){
+      e.target.closest('tr').remove();
+      renumber();
+    }
+  });
+
+  $('addScopeBtn').addEventListener('click', () => {
+    addScopeRow('Modul Tambahan', 'Nyatakan perincian fungsi dan serahan...');
+  });
+  $('feeInput').addEventListener('input', updatePayments);
+  $('printBtn').addEventListener('click', () => window.print());
+  $('resetBtn').addEventListener('click', () => {
+    loadDefaults();
+    toast('Jadual skop & nilai projek dikembalikan ke contoh');
+  });
+
+  $('docDate').textContent = new Date().toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'});
+  loadDefaults();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>dok-kontrak-freelance.html</b> · one file (HTML + CSS + JS) · <b>17 KB</b> · <b>0</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Clean A4 layout</li><li>Edit directly</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>A4 web project contract document contenteditable</li><li>50/30/20% payment schedule + signature space + PDF print</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#16a34a"></i>Light</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity only, suitable for old phones.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media print</span><span class="">@media (responsive)</span><span class="">contenteditable</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">setTimeout</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">innerHTML (template string)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/dok-kontrak-freelance.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="dok-kontrak-freelance">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "shopping" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/shopping.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segar — Shopping Page (Light Effects Demo)</title>
+<style>
+/* Halaman kedai gaya segar hijau + pastel. Efek ringan sahaja. */
+:root{--gr:#0f9d58;--gr2:#18c26e;--grbg:#e7f7ee;--ink:#14201a;--ink2:#56645c;--ink3:#93a199;--line:#e5ece8;--bg:#f6faf7;--card:#fff;
+  --or:#ff7a2f;--pk:#ff5c8a;--yl:#ffcc33;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.w{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* HEADER */
+.hd{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd .w{display:flex;align-items:center;gap:20px;height:72px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:var(--gr);letter-spacing:-.03em}
+.lg i{font-style:normal;display:inline-block;animation:goyang 3s ease-in-out infinite;transform-origin:bottom}
+@keyframes goyang{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.loc{font-size:12px;color:var(--ink2);line-height:1.2}.loc b{display:block;color:var(--ink);font-size:13.5px}
+.srch{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:0 6px 0 14px;height:46px;transition:border-color .25s}
+.srch:focus-within{border-color:var(--gr)}
+.srch input{flex:1;border:0;background:none;font:inherit;font-size:14px;outline:none;min-width:0}
+.srch button{background:var(--gr);color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;font-size:13px}
+.hd .sp{flex:1}
+.ib{position:relative;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:19px;transition:background .2s}
+.ib:hover{background:var(--bg)}
+.cartbtn{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:0 16px 0 12px;height:46px;font-weight:700;font-size:14px}
+.cartbtn .n{background:var(--yl);color:var(--ink);border-radius:9px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.cartbtn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.12)}}
+
+/* kategori — scroll snap */
+.cats{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:18px 0 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px 8px 8px;font-size:14px;font-weight:600;transition:all .25s var(--ease)}
+.cat span{width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:16px;transition:transform .3s var(--ease)}
+.cat:hover span{transform:rotate(-12deg) scale(1.1)}
+.cat.on{background:var(--gr);color:#fff;border-color:var(--gr)}.cat.on span{background:rgba(255,255,255,.2)}
+
+/* banner karusel */
+.banners{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:16px 0 24px}
+.car{position:relative;border-radius:26px;overflow:hidden;height:250px}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.sl h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.04em;line-height:1.05;max-width:340px}
+.sl p{margin:8px 0 18px;font-size:14.5px;opacity:.85}
+.sl .em{font-size:150px;line-height:1;animation:apung 4s ease-in-out infinite}
+@keyframes apung{50%{transform:translateY(-12px) rotate(4deg)}}
+.sl .bb{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:12px;transition:transform .25s var(--ease)}
+.sl .bb:hover{transform:translateY(-2px)}
+.sl .ring{position:absolute;right:30px;width:230px;height:230px;border-radius:50%;border:30px solid rgba(255,255,255,.35)}
+.dots{position:absolute;left:40px;bottom:18px;display:flex;gap:6px}
+.dots button{width:8px;height:8px;border-radius:99px;background:rgba(20,32,26,.25);transition:width .35s var(--ease),background .3s}
+.dots button.on{width:26px;background:var(--ink)}
+.side-b{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.sb{border-radius:22px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
+.sb b{font-size:18px;letter-spacing:-.02em;display:block}.sb small{font-size:13px;opacity:.8}
+.sb .em{font-size:60px;transition:transform .4s var(--ease)}.sb:hover .em{transform:scale(1.15) rotate(-10deg)}
+
+/* flash deal */
+.flash{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff1e8,#ffe6ef);border-radius:18px;padding:12px 18px;margin-bottom:24px;flex-wrap:wrap}
+.flash b{font-size:17px}
+.flash .bolt{font-size:22px;display:inline-block;animation:kilat 1.2s ease-in-out infinite}
+@keyframes kilat{50%{transform:scale(1.25) rotate(-12deg)}}
+.timer{display:flex;gap:4px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer span{background:var(--ink);color:#fff;border-radius:8px;padding:4px 8px;font-size:14px}
+.flash .sp{flex:1}.flash a{font-weight:700;font-size:14px;color:var(--or)}
+
+/* LAYOUT utama */
+.layout{display:grid;grid-template-columns:250px 1fr;gap:24px;padding-bottom:60px}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;align-self:start;position:sticky;top:90px}
+.fg{border-bottom:1px solid var(--line);padding:14px 0}.fg:first-child{padding-top:0}.fg:last-child{border:0;padding-bottom:0}
+.fg h4{font-size:14px;margin-bottom:10px}
+.ck{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:5px 0;cursor:pointer;color:var(--ink2)}
+.ck .bx{width:20px;height:20px;border-radius:6px;border:2px solid #cfd9d3;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.ck .bx svg{width:12px}.ck path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s var(--ease)}
+.ck.on .bx{background:var(--gr);border-color:var(--gr)}.ck.on path{stroke-dashoffset:0}
+.ck.on{color:var(--ink)}
+.ck small{margin-left:auto;color:var(--ink3);font-size:12px}
+.range{position:relative;height:6px;border-radius:9px;background:var(--line);margin:18px 6px 12px}
+.range i{position:absolute;left:15%;right:30%;top:0;bottom:0;background:var(--gr);border-radius:9px}
+.range b{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--gr);transform:translate(-50%,-50%)}
+.rl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
+.stars-f{display:flex;flex-direction:column;gap:4px}
+
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.top h3{font-size:20px;letter-spacing:-.02em}.top small{color:var(--ink3);font-size:13px;margin-left:6px;font-weight:500}
+.top .sp{flex:1}
+.view{position:relative;display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.view button{position:relative;z-index:1;width:36px;height:32px;border-radius:9px;font-size:15px;transition:color .25s}
+.view .k{position:absolute;top:3px;left:3px;width:36px;height:32px;border-radius:9px;background:var(--grbg);transition:transform .35s var(--ease)}
+.sort{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{display:flex;align-items:center;gap:6px;background:var(--grbg);color:var(--gr);font-size:12.5px;font-weight:700;border-radius:99px;padding:5px 8px 5px 12px;animation:masuk .35s var(--ease)}
+.chip button{width:18px;height:18px;border-radius:50%;background:rgba(15,157,88,.15);font-size:11px;line-height:1}
+@keyframes masuk{from{opacity:0;transform:scale(.8)}}
+
+/* GRID produk */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;position:relative;transition:transform .3s var(--ease),border-color .3s;opacity:0;transform:translateY(14px)}
+.pc.in{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .3s}
+.pc:hover{transform:translateY(-5px);border-color:#cfe6d8}
+.pc .im{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:72px;position:relative;overflow:hidden;margin-bottom:10px}
+.pc .im .e1,.pc .im .e2{position:absolute;transition:transform .45s var(--ease),opacity .35s}
+.pc .im .e2{opacity:0;transform:scale(.6) rotate(20deg)}
+.pc:hover .im .e1{opacity:0;transform:scale(1.3) rotate(-15deg)}
+.pc:hover .im .e2{opacity:1;transform:none}
+.tagp{position:absolute;left:10px;top:10px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;z-index:1}
+.heart{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;color:#c3ccc7;z-index:1;transition:transform .2s}
+.heart.on{color:var(--pk);animation:degup .45s var(--ease)}
+@keyframes degup{40%{transform:scale(1.35)}}
+.pc .nm{font-size:14px;font-weight:600;line-height:1.3;height:36px;overflow:hidden}
+.pc .meta{font-size:12px;color:var(--ink3);margin:4px 0 8px;display:flex;gap:6px;align-items:center}
+.pc .meta .st{color:#f5a300}
+.pc .row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pc .pr b{font-size:17px;letter-spacing:-.02em}.pc .pr s{display:block;font-size:12px;color:var(--ink3);line-height:1}
+/* butang tambah → stepper */
+.addw{position:relative;height:38px;width:38px;transition:width .35s var(--ease)}
+.addw.has{width:100px}
+.addb{position:absolute;inset:0;border-radius:12px;background:var(--gr);color:#fff;font-size:20px;font-weight:600;transition:opacity .25s,transform .25s var(--ease)}
+.addb:hover{transform:scale(1.06)}
+.stp{position:absolute;inset:0;border-radius:12px;background:var(--grbg);display:flex;align-items:center;justify-content:space-between;opacity:0;pointer-events:none;transition:opacity .25s}
+.addw.has .addb{opacity:0;pointer-events:none}.addw.has .stp{opacity:1;pointer-events:auto}
+.stp button{width:32px;height:38px;color:var(--gr);font-size:18px;font-weight:700}
+.stp span{font-weight:800;font-size:14px;color:var(--gr)}
+/* mod senarai */
+.grid.list{grid-template-columns:1fr 1fr}
+.grid.list .pc{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.grid.list .pc .im{margin:0;font-size:56px}
+
+/* skeleton */
+.sk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px}
+.sk div{border-radius:12px;background:#eef3f0;position:relative;overflow:hidden}
+.sk div::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:shim 1.2s ease-in-out infinite}
+@keyframes shim{to{transform:translateX(100%)}}
+
+/* item terbang */
+.fly{position:fixed;z-index:80;font-size:42px;pointer-events:none;left:0;top:0}
+
+/* LACI TROLI */
+.ov{position:fixed;inset:0;background:rgba(20,32,26,.4);opacity:0;pointer-events:none;transition:opacity .35s;z-index:90}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:#fff;z-index:91;transform:translateX(105%);transition:transform .5s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:19px}
+.x{width:36px;height:36px;border-radius:50%;background:var(--bg);font-size:16px;transition:transform .3s var(--ease)}.x:hover{transform:rotate(90deg)}
+.ship{padding:16px 22px;background:var(--grbg);font-size:13px}
+.ship .tr{height:8px;border-radius:9px;background:#fff;margin-top:8px;overflow:hidden}
+.ship .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--gr2));transform-origin:left;transform:scaleX(var(--v,0));transition:transform .6s var(--ease)}
+.items{flex:1;overflow:auto;padding:10px 22px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);animation:masuk .35s var(--ease)}
+.it .ti{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:30px;flex:none}
+.it div{flex:1;font-size:13.5px}.it small{color:var(--ink3);display:block}
+.it b{font-size:14px}
+.empty{text-align:center;color:var(--ink3);padding:50px 0;font-size:14px}
+.empty span{font-size:50px;display:block;margin-bottom:10px;animation:apung 3s ease-in-out infinite}
+.df{padding:18px 22px;border-top:1px solid var(--line)}
+.df .tot{display:flex;justify-content:space-between;font-size:15px;margin-bottom:14px}.df .tot b{font-size:20px}
+.co{width:100%;height:52px;border-radius:14px;background:var(--gr);color:#fff;font-weight:800;font-size:15px}
+
+.paused,.paused *{animation-play-state:paused!important}
+footer{text-align:center;color:var(--ink3);font-size:12.5px;padding:10px 0 30px}
+
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}.filters{display:none}.banners{grid-template-columns:1fr}.side-b{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .loc,.hd .ib{display:none}
+}
+@media(max-width:620px){
+  .hd .w{flex-wrap:wrap;height:auto;padding:12px 16px;gap:10px}.srch{order:3;max-width:none;flex-basis:100%}.w{padding:0 14px}
+  .grid,.grid.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.list .pc{display:block}
+  .car{height:200px}.sl{padding:22px}.sl .em{font-size:84px}.sl .ring{display:none}.dots{left:22px}
+  .side-b{grid-template-columns:1fr}.cartbtn .lbl{display:none}.pc .im{font-size:56px}
+  .addw.has{width:84px}.stp button{width:26px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pc{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={"# biji":"# pcs","# · # biji":"# · # pcs","# · # buku":"# · # books","# · # sikat":"# · # bunches",".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.","1 buku":"1 books","1 sikat":"1 bunches","<!-- Seksyen":"<!-- Sections","Alpukat Hass Premium":"Premium Hass Avocado","Baru":"New","Brokoli Tanah Tinggi":"Highland Broccoli","Buah":"Fruit","Buang":"Remove","CSS templat disalin":"Template CSS copied","Cari buah, sayur, susu, roti…":"Search fruit, vegetables, milk, bread…","Gagal salin":"Copy failed","HTML + CSS aside.filters disalin":"HTML + CSS aside.filters copied","HTML + CSS div#cats.cats disalin":"HTML + CSS div#cats.cats copied","HTML + CSS div.flash disalin":"HTML + CSS div.flash copied","HTML + CSS footer disalin":"HTML + CSS footer copied","HTML + CSS header.hd disalin":"HTML + CSS header.hd copied","HTML + CSS section disalin":"HTML + CSS section copied","HTML + CSS section.banners disalin":"HTML + CSS section.banners copied","Hantar ke":"Send to","JS seksyen div#cats.cats disalin (# baris)":"JS for section div#cats.cats copied (# lines)","JS seksyen div.flash disalin (# baris)":"JS for section div.flash copied (# lines)","JS seksyen header.hd disalin (# baris)":"JS for section header.hd copied (# lines)","JS seksyen section disalin (# baris)":"JS for section section copied (# lines)","JS seksyen section.banners disalin (# baris)":"JS for section section.banners copied (# lines)","JS templat disalin":"Template JS copied","Jus Epal Asli":"Fresh Apple Juice","Kegemaran":"Favourites","Keju Cheddar Matang":"Mature Cheddar Cheese","Keluar":"Out","Lobak Merah Organik":"Organic Carrots","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Oren Mandarin Manis":"Sweet Mandarin Oranges","Organik":"Organic","Pisang Berangan Organik":"Organic Berangan Bananas","Roti":"Bread","Roti Sourdough Artisan":"Artisan Sourdough Bread","Salin CSS":"Copy CSS","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Sayur":"Vegetables","Seksyen":"Sections","Semua":"All","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Senarai":"List","Slaid #":"Slides #","Slaid 1":"Slides 1","Strawberi Cameron":"Cameron Strawberries","Suka":"Like","Susu Segar Penuh Krim":"Fresh Full Cream Milk","Tahniah!":"Congratulations!","Tambah":"Add","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","Telur Ayam Gred A":"Grade A Chicken Eggs","Tembikai Merah Tanpa Biji":"Seedless Watermelon","Tempatan":"Local","Tenusu":"Dairy","Troli":"Cart","Troli masih kosong":"Cart is still empty","Tutup":"Close","baris)":"row)","dari":"from","disalin":"copied","hanya":"only","karusel: dot ikut scroll, auto-gerak const sl":"carousel: dot ikut scroll, auto-gerak const sl","lagi untuk penghantaran PERCUMA":"more for FREE delivery","penghantaran PERCUMA dibuka":"FREE delivery unlocked","seksyen":"sections","templat":"templates","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+<header class="hd"><div class="w">
+  <a href="#" class="lg"><i>🥬</i>segar</a>
+  <div class="loc">Deliver to<b>Bandar Baru, JB ▾</b></div>
+  <label class="srch">🔍<input placeholder="Search fruit, vegetables, milk, bread…"><button>Search</button></label>
+  <div class="sp"></div>
+  <button class="ib" aria-label="Favourites">♡</button>
+  <button class="cartbtn" id="cartBtn">🧺 <span class="lbl">Cart</span> <span class="n" id="cn">0</span></button>
+</div></header>
+
+<main class="w">
+  <div class="cats" id="cats">
+    <button class="cat on"><span>🛒</span>All</button><button class="cat"><span>🍎</span>Fruit</button><button class="cat"><span>🥦</span>Vegetables</button>
+    <button class="cat"><span>🥩</span>Meat</button><button class="cat"><span>🐟</span>Seafood</button><button class="cat"><span>🥛</span>Dairy</button>
+    <button class="cat"><span>🍞</span>Bread</button><button class="cat"><span>🥤</span>Drinks</button><button class="cat"><span>🍫</span>Snacks</button><button class="cat"><span>🧴</span>Houses</button>
+  </div>
+
+  <section class="banners">
+    <div class="car">
+      <div class="slides" id="slides">
+        <div class="sl" style="background:#c9f2d9"><div><h2>Fresh fruit straight from the farm</h2><p>25% off all local fruit.</p><a href="#" class="bb">Buy now →</a></div><span class="ring"></span><span class="em">🍉</span></div>
+        <div class="sl" style="background:#ffe1cc"><div><h2>Breakfast ready in 5 minutes</h2><p>Bread, eggs &amp; milk — buy 2 get 1 free.</p><a href="#" class="bb">View set →</a></div><span class="ring"></span><span class="em">🥐</span></div>
+        <div class="sl" style="background:#e1e4ff"><div><h2>Delivered within 1 hour</h2><p>For the Johor Bahru area &amp; surroundings.</p><a href="#" class="bb">Check area →</a></div><span class="ring"></span><span class="em">🛵</span></div>
+      </div>
+      <div class="dots" id="dots"><button class="on" aria-label="Slides 1"></button><button aria-label="Slides 2"></button><button aria-label="Slides 3"></button></div>
+    </div>
+    <div class="side-b">
+      <a href="#" class="sb" style="background:#fff3c4"><div><b>New user</b><small>RM10 off your first order</small></div><span class="em">🎁</span></a>
+      <a href="#" class="sb" style="background:#ffd9e5"><div><b>Fresh Member+</b><small>A year of free delivery</small></div><span class="em">💚</span></a>
+    </div>
+  </section>
+
+  <div class="flash"><span class="bolt">⚡</span><b>Flash deal</b><span style="font-size:13px;color:var(--ink2)">ends In</span>
+    <div class="timer" id="timer"><span>02</span>:<span>14</span>:<span>37</span></div><div class="sp"></div><a href="#">See all →</a></div>
+
+  <div class="layout">
+    <aside class="filters">
+      <div class="fg"><h4>Category</h4>
+        <div class="ck on" data-f="Buah"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>Fruit<small>124</small></div>
+        <div class="ck" data-f="Sayur"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>Vegetables<small>98</small></div>
+        <div class="ck on" data-f="Tenusu"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>Dairy<small>56</small></div>
+        <div class="ck" data-f="Roti"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>Bread<small>41</small></div>
+      </div>
+      <div class="fg"><h4>Price</h4><div class="range"><i></i><b style="left:15%"></b><b style="left:70%"></b></div><div class="rl"><span>RM 3</span><span>RM 35</span></div></div>
+      <div class="fg"><h4>Features</h4>
+        <div class="ck" data-f="Organik"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>🌱 Organic</div>
+        <div class="ck" data-f="Halal"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>✅ Certified halal</div>
+        <div class="ck" data-f="Tempatan"><span class="bx"><svg viewBox="0 0 14 14"><path d="M2 7.5 L5.5 11 L12 3"/></svg></span>🇲🇾 Local products</div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="top"><h3>Picks for you<small>48 products</small></h3><div class="sp"></div>
+        <div class="view" id="view"><span class="k"></span><button class="on" data-v="grid" aria-label="Grid">▦</button><button data-v="list" aria-label="List">☰</button></div>
+        <button class="sort">Sort: Most popular ▾</button></div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+  <footer>Demo UI · Segar (fictional brand) · HTML + CSS + a little JS · No library</footer>
+</main>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer">
+  <div class="dh"><h3>Your cart 🧺</h3><button class="x" id="x" aria-label="Close">✕</button></div>
+  <div class="ship" id="ship">Add <b id="need">RM 60.00</b> more for FREE delivery<div class="tr"><i id="shipbar"></i></div></div>
+  <div class="items" id="items"><div class="empty"><span>🧺</span>Cart is still empty</div></div>
+  <div class="df"><div class="tot"><span>Subtotal</span><b id="tot">RM 0.00</b></div><button class="co">Continue to payment →</button></div>
+</aside>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P=[
+    ['Tembikai Merah Tanpa Biji','🍉','🍈','#ffe3e3',12.9,15.9,'-20%','#ff5c8a','4.8','1kg'],
+    ['Pisang Berangan Organik','🍌','🌴','#fff6cc',5.5,null,'Organik','#0f9d58','4.7','1 sikat'],
+    ['Alpukat Hass Premium','🥑','🥗','#e3f5d9',9.9,12.5,'-21%','#ff5c8a','4.6','2 biji'],
+    ['Susu Segar Penuh Krim','🥛','🐄','#e8f0ff',7.2,null,'Baru','#3b6cff','4.9','1L'],
+    ['Strawberi Cameron','🍓','🧁','#ffe0e8',14.9,18.9,'Hot','#ff7a2f','4.8','250g'],
+    ['Roti Sourdough Artisan','🍞','🥪','#fbecd9',11.5,null,null,null,'4.5','1 buku'],
+    ['Telur Ayam Gred A','🥚','🍳','#fff3e0',13.8,14.9,'-7%','#ff5c8a','4.7','30 biji'],
+    ['Brokoli Tanah Tinggi','🥦','🥗','#dff5e6',6.9,null,'Tempatan','#0f9d58','4.6','500g'],
+    ['Keju Cheddar Matang','🧀','🍕','#fff4c7',18.9,22.0,'-14%','#ff5c8a','4.8','200g'],
+    ['Oren Mandarin Manis','🍊','🧃','#ffe9d6',8.5,null,null,null,'4.4','1kg'],
+    ['Lobak Merah Organik','🥕','🍲','#ffe6d4',4.2,5.0,'Organik','#0f9d58','4.5','1kg'],
+    ['Jus Epal Asli','🧃','🍏','#eaf7d9',6.5,null,'Baru','#3b6cff','4.3','1L']];
+  // skeleton dulu → kemudian produk (macam loading sebenar)
+  const grid=$('#grid');grid.innerHTML=Array(8).fill('<div class="sk"><div style="aspect-ratio:1;margin-bottom:10px"></div><div style="height:14px;width:80%;margin-bottom:8px"></div><div style="height:12px;width:50%;margin-bottom:12px"></div><div style="height:32px"></div></div>').join('');
+  const render=()=>{grid.innerHTML=P.map((p,i)=>`<div class="pc" style="transition-delay:${i*50}ms">
+      ${p[6]?`<span class="tagp" style="background:${p[7]}1f;color:${p[7]}">${p[6]}</span>`:''}<button class="heart" aria-label="Suka">♥</button>
+      <div class="im" style="background:${p[3]}"><span class="e1">${p[1]}</span><span class="e2">${p[2]}</span></div>
+      <div><div class="nm">${p[0]}</div><div class="meta"><span class="st">★</span>${p[8]} · ${p[9]}</div>
+      <div class="row"><div class="pr"><b>RM${p[4].toFixed(2)}</b>${p[5]?`<s>RM${p[5].toFixed(2)}</s>`:''}</div>
+      <div class="addw" data-i="${i}"><button class="addb" aria-label="Tambah">+</button><div class="stp"><button data-d="-1">−</button><span>1</span><button data-d="1">+</button></div></div></div></div></div>`).join('');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.pc').forEach(c=>c.classList.add('in'))));
+    $$('.heart').forEach(h=>h.onclick=()=>h.classList.toggle('on'));
+    $$('.addw').forEach(w=>{const i=+w.dataset.i;
+      w.querySelector('.addb').onclick=e=>{w.classList.add('has');setQty(i,1);fly(w.closest('.pc').querySelector('.im'),P[i][1])};
+      w.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{const n=(cart[i]||0)+ +b.dataset.d;setQty(i,n);if(n<=0)w.classList.remove('has');else if(b.dataset.d==='1')fly(w.closest('.pc').querySelector('.im'),P[i][1])})});
+  };
+  setTimeout(render,reduce?0:1100);
+  // troli
+  const cart={};const cn=$('#cn'),cb=$('#cartBtn');
+  const setQty=(i,n)=>{if(n<=0)delete cart[i];else cart[i]=n;const w=document.querySelector(`.addw[data-i="${i}"]`);if(w)w.querySelector('.stp span').textContent=n;draw()};
+  const draw=()=>{const ks=Object.keys(cart);let count=0,sum=0;
+    $('#items').innerHTML=ks.length?ks.map(k=>{const p=P[k],q=cart[k];count+=q;sum+=q*p[4];
+      return `<div class="it"><span class="ti" style="background:${p[3]}">${p[1]}</span><div>${p[0]}<small>${q} × RM${p[4].toFixed(2)}</small></div><b>RM${(q*p[4]).toFixed(2)}</b></div>`}).join(''):'<div class="empty"><span>🧺</span>Troli masih kosong</div>';
+    cn.textContent=count;$('#tot').textContent='RM '+sum.toFixed(2);
+    const need=Math.max(0,60-sum);$('#need').textContent='RM '+need.toFixed(2);$('#shipbar').style.setProperty('--v',Math.min(1,sum/60));
+    $('#ship').firstChild.textContent=need?'Tambah ':'🎉 Tahniah! ';$('#ship').childNodes[2].textContent=need?' lagi untuk penghantaran PERCUMA':' — penghantaran PERCUMA dibuka';
+    $('#need').style.display=need?'':'none'};
+  // item terbang ke troli (Web Animations API, transform sahaja)
+  const fly=(fromEl,emoji)=>{if(reduce){bump();return}const a=fromEl.getBoundingClientRect(),b=cb.getBoundingClientRect();
+    const f=document.createElement('span');f.className='fly';f.textContent=emoji;document.body.appendChild(f);
+    const x0=a.left+a.width/2-21,y0=a.top+a.height/2-25,x1=b.left+b.width/2-21,y1=b.top+b.height/2-25;
+    f.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-80}px) scale(1.2)`,offset:.45},{transform:`translate(${x1}px,${y1}px) scale(.3)`,opacity:.6}],{duration:750,easing:'cubic-bezier(.5,0,.5,1)'}).onfinish=()=>{f.remove();bump()}};
+  const bump=()=>{cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')};
+  // laci
+  const open=v=>{$('#drawer').classList.toggle('on',v);$('#ov').classList.toggle('on',v)};
+  cb.onclick=()=>open(true);$('#x').onclick=()=>open(false);$('#ov').onclick=()=>open(false);
+  // kategori
+  $$('.cat').forEach(c=>c.onclick=()=>{$('.cat.on').classList.remove('on');c.classList.add('on')});
+  // penapis + chip
+  const chips=()=>{$('#chips').innerHTML=[...$$('.ck.on')].map(c=>`<span class="chip">${c.dataset.f}<button data-f="${c.dataset.f}" aria-label="Buang">✕</button></span>`).join('');
+    $$('#chips button').forEach(b=>b.onclick=()=>{document.querySelector(`.ck[data-f="${b.dataset.f}"]`).classList.remove('on');chips()})};
+  $$('.ck').forEach(c=>c.onclick=()=>{c.classList.toggle('on');chips()});chips();
+  // paparan grid/senarai
+  const view=$('#view'),k=view.querySelector('.k');
+  view.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{k.style.transform=`translateX(${i*36}px)`;grid.classList.toggle('list',b.dataset.v==='list')});
+  // karusel: dot ikut scroll, auto-gerak
+  const sl=$('#slides'),dots=[...$$('#dots button')];
+  sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);dots.forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
+  dots.forEach((d,i)=>d.onclick=()=>sl.scrollTo({left:i*sl.clientWidth}));
+  let cur=0;if(!reduce)setInterval(()=>{if(document.hidden||sl.closest('.paused'))return;cur=(Math.round(sl.scrollLeft/sl.clientWidth)+1)%3;sl.scrollTo({left:cur*sl.clientWidth})},4500);
+  // pemasa flash
+  let t=2*3600+14*60+37;const tm=$('#timer');
+  setInterval(()=>{t=t>0?t-1:0;const h=String(Math.floor(t/3600)).padStart(2,'0'),m=String(Math.floor(t%3600/60)).padStart(2,'0'),s=String(t%60).padStart(2,'0');tm.innerHTML=`<span>${h}</span>:<span>${m}</span>:<span>${s}</span>`},1000);
+  const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)));
+  $$('.banners,.flash').forEach(e=>pio.observe(e));
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>shopping.html</b> · one file (HTML + CSS + JS) · <b>27 KB</b> · <b>7</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Scroll-snap categories</li><li>Banner carousel + dots</li><li>Flash timer</li><li>Skeleton shimmer</li><li>Item flies to the cart (WAAPI)</li><li>Drawer cart</li><li>Free delivery bar</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>Filter + chips</li><li>Grid/list</li><li>Cart: add, quantity, total</li><li>Auto carousel</li><li>Flash sale timer</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#d97706"></i>Medium</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">ada SVG/@property/banyak animasi serentak; dijeda bila luar skrin.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">scroll-snap</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="">cubic-bezier</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsive)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">IntersectionObserver</span><span class="">requestAnimationFrame</span><span class="">setInterval</span><span class="">setTimeout</span><span class="">Web Animations API</span><span class="">matchMedia</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>carousel</td><td><code>flex overflow-x-auto snap-x snap-mandatory</code></td><td><code>.carousel .slide</code></td></tr><tr><td>offcanvas</td><td><code>fixed bottom-0 translate-y-full transition</code></td><td><code>.offcanvas .offcanvas-bottom</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr><tr><td>button</td><td><code>px-4 py-2 rounded-lg hover:-translate-y-0.5 transition</code></td><td><code>.btn .btn-primary</code></td></tr><tr><td>progress</td><td><code>h-2 rounded-full bg-gray-200 &gt; div</code></td><td><code>.progress &gt; .progress-bar</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/shopping.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="shopping">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

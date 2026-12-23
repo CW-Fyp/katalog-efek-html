@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "penuh-acara" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/penuh-acara.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TiketKita — Concert &amp; Conference Platform, Seat Selection &amp; Organiser Check-In</title>
+<style>
+:root{
+  --brand:#7c3aed;
+  --brand-d:#6d28d9;
+  --acc:#06b6d4;
+  --gold:#f59e0b;
+  --bg:#090b14;
+  --sf:#131726;
+  --sf2:#1a2035;
+  --ink:#f8fafc;
+  --mu:#94a3b8;
+  --ln:#262f4a;
+  --ok:#10b981;
+  --bd:#f43f5e;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font:15px/1.6 "Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-width:0}
+a{color:#67e8f9}
+svg{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+
+.rolebar{background:#05070e;color:#cbd5e1;font-size:12.5px;padding:7px 14px;border-bottom:1px solid var(--ln)}
+.rolebar .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rbtns{display:flex;gap:6px;flex-wrap:wrap}
+.rbtns button{border:1px solid var(--ln);background:var(--sf);color:#e2e8f0;border-radius:999px;padding:4px 11px;font:600 12px inherit;cursor:pointer}
+.rbtns button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+header.top{position:sticky;top:0;z-index:30;background:rgba(9,11,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.navin{max-width:1200px;margin:0 auto;padding:0 18px;min-height:66px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--acc));color:#fff;font-size:18px}
+nav.links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+nav.links a{text-decoration:none;color:#e2e8f0;font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px;white-space:nowrap}
+nav.links a:hover{background:var(--sf2)}
+nav.links a.on{background:var(--brand);color:#fff}
+.badge-n{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--acc);color:#04141a;font-size:11px;font-weight:800;margin-left:4px}
+.burger{display:none;margin-left:auto;border:1px solid var(--ln);background:var(--sf);color:#fff;border-radius:10px;width:42px;height:40px;font-size:20px;cursor:pointer}
+@media(max-width:900px){
+  .burger{display:grid;place-items:center}
+  nav.links{display:none;position:absolute;left:0;right:0;top:66px;background:var(--sf);flex-direction:column;align-items:stretch;padding:12px 18px 18px;border-bottom:1px solid var(--ln)}
+  nav.links.open{display:flex}
+}
+
+main{min-height:66vh;padding:24px 0 56px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.1;letter-spacing:-.03em}
+h2{font-size:clamp(20px,3vw,28px);letter-spacing:-.02em;margin-bottom:6px}
+h3{font-size:17px}
+.sub{color:var(--mu);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:10px 17px;font:700 14px inherit;background:var(--brand);color:#fff;cursor:pointer;text-decoration:none;min-height:42px;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.acc{background:var(--acc);color:#04141a}
+.btn.gold{background:var(--gold);color:#1c1404}
+.btn.o{background:transparent;color:#e2e8f0;border:1.5px solid var(--ln)}.btn.o:hover{border-color:var(--acc);color:#fff}
+.btn.d{background:var(--bd)}
+.btn.s{padding:6px 12px;min-height:34px;font-size:13px;border-radius:9px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(124,58,237,.22);color:#ddd6fe}
+.pill.ok{background:rgba(16,185,129,.2);color:#6ee7b7}
+.pill.gold{background:rgba(245,158,11,.22);color:#fcd34d}
+.pill.bd{background:rgba(244,63,94,.22);color:#fda4af}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:18px;min-width:0}
+.card.ho{transition:transform .2s,border-color .2s}.card.ho:hover{transform:translateY(-4px);border-color:var(--brand)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr))}
+.g2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g4{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.mt{margin-top:16px}.mb{margin-bottom:14px}.mu{color:var(--mu)}.sm{font-size:13px}
+
+/* Hero gelap neon */
+.hero{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 85% 20%,rgba(6,182,212,.28),transparent 45%),radial-gradient(circle at 15% 80%,rgba(124,58,237,.35),transparent 50%),#11162a;border:1px solid var(--ln);padding:clamp(26px,4.5vw,52px);display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center;margin-bottom:26px}
+.cd-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.cd-box{background:rgba(255,255,255,.06);border:1px solid var(--ln);border-radius:14px;padding:12px 8px;text-align:center}
+.cd-box b{display:block;font-size:24px;color:var(--acc)}
+.cd-box span{font-size:11.5px;color:var(--mu)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+
+/* Poster SVG kad */
+.ev-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.ev-art{position:relative;aspect-ratio:16/10;overflow:hidden}
+.ev-art .et{position:absolute;left:12px;top:12px;background:rgba(9,11,20,.82);color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.ev-bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+
+/* Peta Tempat Duduk Interaktif */
+.stage-bar{background:linear-gradient(90deg,var(--brand),var(--acc));color:#fff;text-align:center;font-weight:800;letter-spacing:.14em;font-size:12.5px;padding:10px;border-radius:12px 12px 40px 40px;margin-bottom:18px;box-shadow:0 10px 26px rgba(124,58,237,.35)}
+.seat-grid{display:grid;gap:8px;justify-items:center}
+.seat-row{display:flex;gap:7px;align-items:center;flex-wrap:nowrap}
+.seat-lbl{width:22px;font-size:12px;font-weight:800;color:var(--mu);text-align:center}
+.seat{width:34px;height:32px;border-radius:8px 8px 4px 4px;border:1.5px solid var(--ln);background:var(--sf2);color:#e2e8f0;font:700 11px inherit;cursor:pointer;transition:transform .12s,background .12s}
+.seat.vip{border-color:#f59e0b;color:#fde68a}
+.seat.gold{border-color:#06b6d4;color:#a5f3fc}
+.seat.sel{background:var(--ok);border-color:var(--ok);color:#022c22;transform:scale(1.08)}
+.seat.sold{background:#1f2433;border-color:#1f2433;color:#475569;cursor:not-allowed;text-decoration:line-through}
+@media(max-width:520px){.seat{width:28px;height:28px;font-size:10px}.seat-row{gap:4px}}
+
+/* Pas e-Tiket */
+.pass{background:linear-gradient(135deg,#181e36,#111526);border:1.5px dashed var(--acc);border-radius:18px;padding:18px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+
+/* Chips & borang */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{border:1.5px solid var(--ln);background:var(--sf);color:#e2e8f0;border-radius:999px;padding:6px 14px;font:700 13px inherit;cursor:pointer;min-height:36px}
+.chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+label.f{display:block;font-weight:700;font-size:13.5px;margin-bottom:11px;color:#e2e8f0}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;background:#0c1020;color:#fff;min-height:42px}
+:is(input,select,textarea):user-invalid{border-color:var(--bd)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 12px}
+
+/* Jadual responsif @container */
+.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:min(520px,78vh);container-type:inline-size;border:1px solid var(--ln);border-radius:14px;background:var(--sf)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+caption{text-align:left;padding:12px 14px;font-weight:800;font-size:14px;background:var(--sf2);border-bottom:1px solid var(--ln)}
+thead{position:sticky;inset-block-start:0;z-index:1}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:middle}
+thead th{background:#0e1222;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);white-space:nowrap}
+tbody th{position:sticky;inset-inline-start:0;background:var(--sf);font-weight:700}
+@container (width < 600px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{margin:10px;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+  tbody th{position:static;background:var(--sf2);border-bottom:1px solid var(--ln)}
+  td{display:flex;justify-content:space-between;gap:12px;text-align:right;border-bottom:1px solid #1e2640}
+  td::before{content:attr(data-label) ": ";font-weight:700;color:var(--mu);text-align:left}
+}
+
+dialog{margin:auto;border:0;border-radius:18px;padding:22px;width:min(580px,94vw);max-height:90vh;overflow:auto;background:var(--sf);color:#fff;border:1px solid var(--ln);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog[open]{display:block}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(3,5,12,.76);overflow:hidden;overscroll-behavior:contain}
+
+.kpi b{display:block;font-size:28px;color:var(--acc)}
+.kpi span{font-size:13px;color:var(--mu);font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--acc);color:#04141a;padding:11px 18px;border-radius:12px;z-index:99;font-weight:800;font-size:13.5px}
+footer.ft{background:#05070e;color:var(--mu);padding:28px 0;font-size:13.5px;border-top:1px solid var(--ln);margin-top:26px}
+@media print{
+  .rolebar,header.top,footer.ft,.np{display:none!important}
+  body{background:#fff;color:#000}
+  .pass,.card{background:#fff;color:#000;border-color:#000}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={"# pembancuh kopi tempatan, pameran ilustrasi, bengkel latte art dan muzik akustik.":"# local coffee roasters, an illustration show, a latte art workshop and acoustic music.","# penceramah industri berkongsi masa depan web, PHP #, prestasi frontend dan integrasi AI praktikal.":"# industry speakers share the future of the web, PHP #, frontend performance and practical AI integration.","#-#-# · #:# malam":"#-#-# · #:# night","#-#-# · #:# pagi":"#-#-# · #:# morning","#:# malam":"#:# pm","#:# pagi":"#:# am","(Kerusi":"(Seats","(Platform acara & tiket rekaan untuk templat)":"(Fictional event & ticket platform for the template)",".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.","<!-- Seksyen":"<!-- Sections","ACARA SOROTAN TERDEKAT":"NEAREST FEATURED EVENT","AWAL#":"EARLY#","Acara":"Events","Acara & Konsert Akan Datang":"Upcoming Events & Concerts","Acara (#)":"Events (#)","Acara Aktif":"Active Events","Acara baharu diterbitkan!":"New event published!","Akaun Aktif":"Active Account","Awam":"Public","Baki":"Balance","Baki # kerusi":"# seats left","Batal Masuk":"Cancel Entry","Bayar & Jana Pas QR Sekarang":"Pay & Generate QR Pass Now","Beli tiket":"Buy tickets","Belum":"Not yet","Belum Masuk":"Not Entered","Belum ada tiket dalam dompet anda.":"No tickets in your wallet yet.","Bengkel":"Workshop","Bengkel Intensif PHP # & Keselamatan SQL":"PHP # & SQL Security Intensive Workshop","Bengkel praktikal bina sistem tempahan selamat dari sifar hingga deploy ke cPanel.":"A hands-on workshop building a secure booking system from zero to cPanel deployment.","Bengkel · Baki # kerusi":"Workshop · # seats left","Bermula":"Starts","Buka Portal Penganjur":"Open Organiser Portal","CSS templat disalin":"Template CSS copied","CSV Hadirin":"Attendee CSV","Cari konsert, KLCC, bengkel…":"Search concerts, KLCC, workshops…","Carta kerusi terjual":"Seats sold chart","Cetak E-Tiket":"Print E-Ticket","Check-In berjaya":"Check-in successful","Cipta Acara Baharu":"Create New Event","Data demo diset semula":"Demo data reset","Dewan Filharmonik KL":"KL Philharmonic Hall","Dipilih":"Selected","Diskaun AWAL# (#%)":"AWAL# Discount (#%)","Dompet E-Tiket":"E-Ticket Wallet","Dompet E-Tiket Saya":"My E-Ticket Wallet","E-Sukan":"E-Sports","E-Sukan · Baki # kerusi":"E-Sports · # seats left","E-Tiket":"E-Ticket","E-mel":"Email","Emel":"Email","Festival Kopi Artisan & Seni Kraf":"Artisan Coffee & Craft Festival","Festival · Baki # kerusi":"Festival · # seats left","Gagal salin":"Copy failed","Harga Standard (MYR)":"Standard Price (MYR)","Hari":"Day","Hasil Jualan Tiket":"Ticket Sales Revenue","Imbas kod tiket hadirin, pantau jualan kerusi dan terbitkan acara baharu.":"Scan attendee tickets, monitor seat sales and publish new events.","JS templat disalin":"Template JS copied","Jam":"Hour","Jumlah":"Total","Jumlah Dibayar":"Total Paid","Kata Laluan":"Password","Kategori":"Category","Kaunter Imbas / Sahkan Kod Tiket":"Scan Counter / Verify Ticket Code","Kejohanan E-Sukan Kampus Kebangsaan":"National Campus E-Sports Championship","Keluar":"Out","Kembali ke senarai acara":"Back to event list","Kerusi":"Seats","Kerusi Terjual Mengikut Acara":"Seats Sold by Event","Kerusi terjual":"Seats sold","Kerusi terjual, kod QR & status check-in disimpan secara langsung dalam localStorage.":"Sold seats, QR codes & check-in status are stored live in localStorage.","Klik":"Click","Klik \"Pilih Kerusi\" untuk membuka pelan tempat duduk interaktif.":"Click \"Choose Seats\" to open the interactive seating plan.","Klik kod cepat":"Click a quick code","Klik mana-mana kerusi kosong di sebelah untuk mula memilih tempat duduk.":"Click any empty seat beside to start choosing.","Kod":"Code","Kod Promo (cuba: AWAL#)":"Promo Code (try: AWAL#)","Kod tidak sah":"Invalid code","Kod tiket":"Ticket Code","Konsert":"Concert","Konsert langsung # kumpulan muzik indie tempatan dengan pentas pencahayaan sinematik #°.":"A live concert by # local indie music groups with a cinematic #° lighting stage.","Konsert · Baki # kerusi":"Concert · # seats left","Lihat Semua Acara":"View All Events","Log Keluar":"Log Out","Log Masuk":"Log In","Log Masuk TiketKita":"TiketKita Login","Lokasi":"Location","Maksimum # kerusi setiap transaksi":"Maximum # seats per transaction","Masa":"Time","Masuk":"Log in","Masuk Portal Penganjur":"Enter the Organiser Portal","Masuk sebagai Pembeli (Farah)":"Enter as Buyer (Farah)","Minit":"Minute","Mod Demo Hidup":"Live Demo Mode","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Nama":"Name","Nama Acara":"Event name","Nama Pemegang Tiket":"Ticket Holder's Name","PENTAS UTAMA / SKRIN":"MAIN STAGE / SKRIN","Paparan Awam":"Public View","Pas Dikeluarkan":"Passes Issued","Pas QR":"QR Pass","Pembeli":"Buyer","Pembeli (Farah)":"Buyer (Farah)","Pemegang":"Holder","Pementasan teater klasik Nusantara dengan orkestra secara langsung dan busana tradisi.":"A classic Nusantara theatre staging with a live orchestra and traditional dress.","Penerangan":"Description","Penganjur":"Organiser","Penganjur & Check-In":"Organiser & Check-In","Penganjur Acara":"Event Organiser","Peringkat akhir # pasukan IPT terbaik dengan hadiah terkumpul RM#.":"The final round for the best # university teams with a total prize of RM#.","Persidangan":"Conference","Persidangan · Baki # kerusi":"Conference · # seats left","Pilih Acara & Kerusi":"Choose an Event & Seats","Pilih Kerusi":"Choose Seats","Pilih Kerusi: Malam Gemilang Indie KL #…":"Choose Seats: Malam Gemilang Indie KL #…","Pilih kerusi sebenar → jana E-Tiket QR → imbas Check-In dalam Portal Penganjur!":"Choose real seats → generate a QR E-Ticket → scan Check-In in the Organiser Portal!","Pilih zon VIP, Gold atau Standard terus pada pelan dewan interaktif. Setiap pembelian mengunci kerusi sebenar dan sedia diimbas di kaunter penganjur.":"Choose VIP, Gold or Standard zones right on the interactive hall plan. Every purchase locks a real seat and is ready to scan at the organiser's counter.","Portal Penganjur":"Organiser Portal","Portal Penganjur & Check-In Langsung":"Live Organiser Portal & Check-In","Portal Penganjur & Kaunter Check-In":"Organiser Portal & Check-In Counter","Promo Pembelian Awal · Kod: AWAL# (Diskaun #%)":"Early Purchase Promo · Code: AWAL# (#% Discount)","Ringkasan Pembelian Tiket":"Ticket Purchase Summary","Ringkasan acara untuk halaman awam…":"Event summary for the public page…","SAH!":"VALID!","SVG / canvas (tiada kelas khas)":"SVG / canvas (no special class)","Saat":"Seconds","Sah · Belum Check-In":"Valid · Not checked in","Sahkan Masuk":"Confirm Entry","Salin CSS":"Copy CSS","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Seksyen":"Sections","Semua":"All","Semua # Acara":"All # Events","Semua Acara":"All Events","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Senarai Tiket & Status Kehadiran":"Ticket List & Attendance Status","Set Semula Demo":"Reset Demo","Sidang Pembangun Web & AI Malaysia":"Malaysia Web & AI Developer Conference","Status check-in dibatalkan":"Check-in status cancelled","Subjumlah":"Subtotal","Sudah Check-In":"Checked In","Sudah check-in sebelum ini":"Already checked in before this","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","Tapis ikut kategori atau cari lokasi acara.":"Filter by category or search by event location.","Tarikh":"Date","Teater":"Theatre","Teater Muzikal Puteri Gunung":"Puteri Gunung Musical Theatre","Teater · Baki # kerusi":"Theatre · # seats left","Tempah tempat duduk langsung & terima E-Tiket QR serta-merta":"Book live seats & get a QR E-Ticket instantly","Terbitkan Acara":"Publish Event","Terjual":"Sold","Teruskan":"Continue","Tiada acara ditemui.":"No events found.","Tidak":"No","Tiket":"Tickets","Tindakan":"Action","Tukar ke":"Switch to","Tunjukkan kod QR di pintu masuk atau cuba imbas kod tiket ini di":"Show the QR code at the entrance or try scanning this ticket code at","Tutup":"Close","Utama":"Home","Ya":"Yes","acara":"events","baris)":"row)","berjaya dijana!":"generated successfully!","cth: Malam Jazz Kuala Lumpur":"E.g.: Malam Jazz Kuala Lumpur","dari":"from","di bar atas atau beli kerusi dahulu untuk melihat pas masuk digital anda.":"in the top bar or buy seats first to see your digital entry pass.","di bar atas untuk mengimbas tiket hadirin dan cipta acara baharu.":"in the top bar to scan attendee tickets and create new events.","dibenarkan masuk pada":"allowed in at","dipilih":"selected","disalin":"copied","hanya":"only","harga":"price","kerusi":"seats","kerusi)":"seats)","kod":"code","kosong":"empty","lokasi":"location","main":"play","masuk":"login","nama":"name","penganjur":"organiser","ringkas":"simple","seksyen":"sections","sel":"tue","sel?":"tue?","sudah daftar masuk pada":"already checked in on","sudah terjual":"already sold","tarikh":"date","templat":"templates","tidak dijumpai dalam sistem.":"not found in the system.","tiket":"ticket","untuk membuka pelan tempat duduk interaktif.":"to open the interactive seating plan.","utama":"home","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+<noscript>The full TiketKita site template needs JavaScript.</noscript>
+<div id="app"></div>
+<script>
+(()=>{
+'use strict';
+const DB_KEY='tiketkita-full-v1', SESS_KEY='tiketkita-sess-v1';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>'TK-'+Math.floor(1000+Math.random()*8999);
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+const rm=n=>'RM '+Number(n||0).toLocaleString('en-MY');
+
+function posterSVG(c1,c2,label){
+  return `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(label)}">
+    <defs><linearGradient id="pg-${c1.slice(1)}-${label.length}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="480" height="300" fill="url(#pg-${c1.slice(1)}-${label.length})"/>
+    <circle cx="390" cy="60" r="85" fill="#fff" opacity=".1"/>
+    <circle cx="70" cy="250" r="110" fill="#000" opacity=".2"/>
+    <g stroke="#fff" stroke-opacity=".16" fill="none"><circle cx="240" cy="150" r="60"/><circle cx="240" cy="150" r="105"/><line x1="0" y1="220" x2="480" y2="130"/></g>
+  </svg>`;
+}
+
+function qrSVG(code){
+  let h=2166136261;
+  for(let i=0;i<code.length;i++){h^=code.charCodeAt(i);h=Math.imul(h,16777619)}
+  let rects='';
+  for(let r=0;r<11;r++)for(let c=0;c<11;c++){
+    const corner=(r<3&&c<3)||(r<3&&c>7)||(r>7&&c<3);
+    h=(Math.imul(h,1664525)+1013904223)>>>0;
+    if(corner||((h>>>28)&1))rects+=`<rect x="${c*9+10}" y="${r*9+10}" width="8" height="8" rx="1.2" fill="#090b14"/>`;
+  }
+  return `<svg viewBox="0 0 120 120" width="104" height="104" role="img" aria-label="Kod QR ${esc(code)}"><rect width="120" height="120" rx="12" fill="#fff"/>${rects}</svg>`;
+}
+
+function seed(){
+  return {
+    users:[
+      {id:'u1',nama:'Farah Nabila',email:'farah@contoh.my',pass:'demo123',role:'user'},
+      {id:'u2',nama:'Penganjur Acara',email:'penganjur@contoh.my',pass:'admin123',role:'admin'}
+    ],
+    acara:[
+      {id:'e1',nama:'Malam Gemilang Indie KL 2026',kat:'Konsert',tarikh:addDays(9),masa:'8:00 malam',lokasi:'Zepp Kuala Lumpur',c1:'#7c3aed',c2:'#ec4899',harga:{VIP:180,Gold:120,Standard:75},sold:['A1','A2','A5','B3','B4','C2','C3','D5','F4'],ringkas:'Konsert langsung 5 kumpulan muzik indie tempatan dengan pentas pencahayaan sinematik 360°.'},
+      {id:'e2',nama:'Sidang Pembangun Web & AI Malaysia',kat:'Persidangan',tarikh:addDays(15),masa:'9:00 pagi',lokasi:'KLCC Convention Centre',c1:'#0f766e',c2:'#0284c7',harga:{VIP:260,Gold:160,Standard:90},sold:['A3','A4','B2','C5','D1','D2'],ringkas:'12 penceramah industri berkongsi masa depan web, PHP 8, prestasi frontend dan integrasi AI praktikal.'},
+      {id:'e3',nama:'Bengkel Intensif PHP 8.2 & Keselamatan SQL',kat:'Bengkel',tarikh:addDays(20),masa:'9:30 pagi',lokasi:'Cyberjaya Tech Hub',c1:'#1e40af',c2:'#7c3aed',harga:{VIP:190,Gold:130,Standard:80},sold:['A1','B1','C4'],ringkas:'Bengkel praktikal bina sistem tempahan selamat dari sifar hingga deploy ke cPanel.'},
+      {id:'e4',nama:'Festival Kopi Artisan & Seni Kraf',kat:'Festival',tarikh:addDays(12),masa:'10:00 pagi',lokasi:'REXKL, Kuala Lumpur',c1:'#9a3412',c2:'#f59e0b',harga:{VIP:95,Gold:60,Standard:35},sold:['A2','C1','F1','F2'],ringkas:'40 pembancuh kopi tempatan, pameran ilustrasi, bengkel latte art dan muzik akustik.'},
+      {id:'e5',nama:'Teater Muzikal Puteri Gunung',kat:'Teater',tarikh:addDays(28),masa:'8:30 malam',lokasi:'Panggung Bandaraya',c1:'#9f1239',c2:'#4c1d95',harga:{VIP:220,Gold:150,Standard:85},sold:['A4','A5','B5','C6'],ringkas:'Pementasan teater klasik Nusantara dengan orkestra secara langsung dan busana tradisi.'},
+      {id:'e6',nama:'Kejohanan E-Sukan Kampus Kebangsaan',kat:'E-Sukan',tarikh:addDays(18),masa:'11:00 pagi',lokasi:'Axiata Arena Bukit Jalil',c1:'#0891b2',c2:'#4f46e5',harga:{VIP:140,Gold:85,Standard:45},sold:['A1','A2','A3','B1','B2','D4'],ringkas:'Peringkat akhir 16 pasukan IPT terbaik dengan hadiah terkumpul RM50,000.'}
+    ],
+    tiket:[
+      {kod:'TK-4819',acaraId:'e1',acaraNama:'Malam Gemilang Indie KL 2026',tarikh:addDays(9),lokasi:'Zepp Kuala Lumpur',email:'farah@contoh.my',nama:'Farah Nabila',kerusi:['B3','B4'],jumlah:360,checkin:false,masaMasuk:''},
+      {kod:'TK-7290',acaraId:'e2',acaraNama:'Sidang Pembangun Web & AI Malaysia',tarikh:addDays(15),lokasi:'KLCC Convention Centre',email:'daniel@contoh.my',nama:'Daniel Wong',kerusi:['A3'],jumlah:260,checkin:true,masaMasuk:'09:14 pagi'}
+    ]
+  };
+}
+
+let db;
+try{db=JSON.parse(localStorage.getItem(DB_KEY))}catch{db=null}
+if(!db||!db.acara){db=seed();save()}
+function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(db))}catch{}}
+function me(){const id=localStorage.getItem(SESS_KEY);return id?db.users.find(u=>u.id===id)||null:null}
+function setSess(id){try{if(id)localStorage.setItem(SESS_KEY,id);else localStorage.removeItem(SESS_KEY)}catch{}}
+
+let st={kat:'Semua',q:'',picked:[],promo:'',navOpen:false,orgTab:'checkin',scanMsg:''};
+
+function toast(m){
+  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),2600);
+}
+
+function openModal(title,bodyHtml,onSub){
+  const d=document.createElement('dialog');
+  d.setAttribute('closedby','any');
+  d.setAttribute('aria-labelledby','tdlg-h');
+  d.innerHTML=`<div class="row sp mb"><h1 id="tdlg-h" style="font-size:20px;margin:0">${esc(title)}</h1><form method="dialog"><button class="btn s o" value="cancel" type="submit" aria-label="Tutup">✕</button></form></div>${bodyHtml}`;
+  document.body.appendChild(d);
+  if(!('closedBy' in HTMLDialogElement.prototype)){
+    const out=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
+    let dn=false;d.addEventListener('pointerdown',e=>{dn=out(e)});d.addEventListener('pointerup',e=>{if(dn&&out(e))d.close()});
+  }
+  d.addEventListener('close',()=>{d.returnValue='';d.remove()});
+  if(onSub){const fm=d.querySelector('form[data-mf]');if(fm)fm.addEventListener('submit',e=>{e.preventDefault();if(onSub(Object.fromEntries(new FormData(fm)))!==false)d.close()})}
+  d.showModal();
+}
+
+function seatTier(code){const r=code[0];return(r==='A'||r==='B')?'VIP':(r==='C'||r==='D')?'Gold':'Standard'}
+function route(){
+  const h=(location.hash||'#utama').replace(/^#\/?/,'');
+  if(h.startsWith('kerusi-'))return{page:'kerusi',id:h.slice(7)};
+  if(h.startsWith('acara-'))return{page:'detail',id:h.slice(6)};
+  return{page:h||'utama',id:''};
+}
+
+function render(){
+  const rt=route(), u=me(), app=document.getElementById('app');
+  const myTix=u?db.tiket.filter(t=>t.email===u.email).length:0;
+  let body='';
+  if(rt.page==='utama')body=viewHome();
+  else if(rt.page==='acara')body=viewEvents();
+  else if(rt.page==='detail')body=viewDetail(rt.id);
+  else if(rt.page==='kerusi')body=viewSeats(rt.id);
+  else if(rt.page==='tiket')body=viewWallet(u);
+  else if(rt.page==='masuk')body=viewAuth(u);
+  else if(rt.page==='penganjur')body=viewOrg(u);
+  else body=viewHome();
+
+  app.innerHTML=`
+  <div class="rolebar">
+    <div class="in">
+      <span>🎟️ <b>Mod Demo Hidup</b> · Pilih kerusi sebenar → jana E-Tiket QR → imbas Check-In dalam Portal Penganjur!</span>
+      <div class="rbtns">
+        <button type="button" data-role="guest" class="${!u?'on':''}">Awam</button>
+        <button type="button" data-role="user" class="${u&&u.role==='user'?'on':''}">Pembeli (Farah)</button>
+        <button type="button" data-role="admin" class="${u&&u.role==='admin'?'on':''}">Penganjur &amp; Check-In</button>
+      </div>
+    </div>
+  </div>
+  <header class="top">
+    <div class="navin">
+      <a class="logo" href="#utama"><b>🎟</b><span>TiketKita</span></a>
+      <button type="button" class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+      <nav class="links${st.navOpen?' open':''}">
+        <a href="#utama" class="${rt.page==='utama'?'on':''}">Utama</a>
+        <a href="#acara" class="${rt.page==='acara'||rt.page==='detail'||rt.page==='kerusi'?'on':''}">Acara (${db.acara.length})</a>
+        <a href="#tiket" class="${rt.page==='tiket'?'on':''}">Dompet E-Tiket${myTix?`<span class="badge-n">${myTix}</span>`:''}</a>
+        ${u&&u.role==='admin'?`<a href="#penganjur" class="${rt.page==='penganjur'?'on':''}">Portal Penganjur</a>`:''}
+        <a href="#masuk" class="${rt.page==='masuk'?'on':''}">${u?esc(u.nama.split(' ')[0]):'Log Masuk'}</a>
+      </nav>
+    </div>
+  </header>
+  <main><div class="wrap">${body}</div></main>
+  <footer class="ft">
+    <div class="wrap row sp">
+      <div><b style="color:#fff">TiketKita Live</b> (Platform acara &amp; tiket rekaan untuk templat)<br>Kerusi terjual, kod QR &amp; status check-in disimpan secara langsung dalam localStorage.</div>
+      <div class="row"><a href="#acara">Acara</a> · <a href="#tiket">E-Tiket</a> · <a href="#penganjur">Check-In</a> · <button type="button" class="btn s o" id="resetBtn">Set Semula Demo</button></div>
+    </div>
+  </footer>`;
+  bind(rt);
+}
+
+function evCard(e){
+  const left=48-e.sold.length;
+  return `<article class="card ho ev-card">
+    <div class="ev-art">${posterSVG(e.c1,e.c2,e.nama)}<span class="et">${esc(e.kat)} · Baki ${left} kerusi</span></div>
+    <div class="ev-bd">
+      <span class="sm" style="color:var(--acc);font-weight:700">📅 ${esc(e.tarikh)} · ${esc(e.masa)}</span>
+      <h3>${esc(e.nama)}</h3>
+      <span class="sm mu">📍 ${esc(e.lokasi)}</span>
+      <p class="sm mu">${esc(e.ringkas)}</p>
+      <div class="row sp" style="margin-top:auto;padding-top:10px">
+        <div><span class="sm mu">Bermula</span><div style="font-size:19px;font-weight:800;color:#fff">${rm(e.harga.Standard)}</div></div>
+        <a class="btn s acc" href="#kerusi-${e.id}">Pilih Kerusi →</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function viewHome(){
+  const ft=db.acara[0];
+  return `
+  <section class="hero">
+    <div>
+      <span class="pill gold">🔥 Promo Pembelian Awal · Kod: AWAL20 (Diskaun 20%)</span>
+      <h1 style="margin-top:12px">Tempah tempat duduk langsung &amp; terima E-Tiket QR serta-merta</h1>
+      <p class="mu" style="margin:12px 0 18px">Pilih zon VIP, Gold atau Standard terus pada pelan dewan interaktif. Setiap pembelian mengunci kerusi sebenar dan sedia diimbas di kaunter penganjur.</p>
+      <div class="row"><a class="btn acc" href="#kerusi-${ft.id}">Pilih Kerusi: ${esc(ft.nama.slice(0,26))}…</a><a class="btn o" href="#acara">Lihat Semua Acara</a></div>
+    </div>
+    <div class="card" style="background:rgba(19,23,38,.88)">
+      <span class="pill">ACARA SOROTAN TERDEKAT</span>
+      <h3 class="mt">${esc(ft.nama)}</h3>
+      <p class="sm mu">📍 ${esc(ft.lokasi)} · ${esc(ft.tarikh)}</p>
+      <div class="cd-row" id="cdBox">
+        <div class="cd-box"><b id="cdD">09</b><span>Hari</span></div>
+        <div class="cd-box"><b id="cdH">14</b><span>Jam</span></div>
+        <div class="cd-box"><b id="cdM">32</b><span>Minit</span></div>
+        <div class="cd-box"><b id="cdS">18</b><span>Saat</span></div>
+      </div>
+      <div class="row sp sm"><span class="mu">Kerusi terjual: <b>${ft.sold.length} / 48</b></span><span style="color:var(--ok);font-weight:700">Baki ${48-ft.sold.length} kerusi</span></div>
+    </div>
+  </section>
+
+  <div class="row sp mb"><div><h2>Acara &amp; Konsert Akan Datang</h2><p class="sub" style="margin:0">Klik "Pilih Kerusi" untuk membuka pelan tempat duduk interaktif.</p></div><a class="btn o s" href="#acara">Semua ${db.acara.length} Acara →</a></div>
+  <div class="grid">${db.acara.slice(0,6).map(evCard).join('')}</div>`;
+}
+
+function viewEvents(){
+  const q=st.q.trim().toLowerCase();
+  const list=db.acara.filter(e=>(st.kat==='Semua'||e.kat===st.kat)&&(!q||(e.nama+' '+e.lokasi+' '+e.kat).toLowerCase().includes(q)));
+  return `
+  <div class="row sp mb">
+    <div><h2>Semua Acara (${list.length})</h2><p class="sub" style="margin:0">Tapis ikut kategori atau cari lokasi acara.</p></div>
+    <input type="search" id="evQ" placeholder="Cari konsert, KLCC, bengkel…" value="${esc(st.q)}" style="padding:9px 13px;border:1.5px solid var(--ln);border-radius:11px;background:var(--sf);color:#fff;min-width:220px;font:inherit">
+  </div>
+  <div class="chips">${['Semua','Konsert','Persidangan','Bengkel','Festival','Teater','E-Sukan'].map(k=>`<button type="button" data-kat="${k}" class="${st.kat===k?'on':''}">${k}</button>`).join('')}</div>
+  <div class="grid">${list.length?list.map(evCard).join(''):'<div class="card">Tiada acara ditemui.</div>'}</div>`;
+}
+
+function viewDetail(id){return viewSeats(id)}
+
+function viewSeats(id){
+  const e=db.acara.find(x=>x.id===id)||db.acara[0];
+  const u=me();
+  const rows=['A','B','C','D','E','F'];
+  const sub=st.picked.reduce((s,c)=>s+e.harga[seatTier(c)],0);
+  const disc=st.promo.trim().toUpperCase()==='AWAL20'?Math.round(sub*0.2):0;
+  const tot=Math.max(0,sub-disc);
+
+  return `
+  <p class="mb"><a href="#acara">← Kembali ke senarai acara</a></p>
+  <div class="g2" style="grid-template-columns:1.35fr 1fr">
+    <div class="card">
+      <div class="row sp mb">
+        <div><span class="pill">${esc(e.kat)}</span><h2 style="margin:6px 0 2px">${esc(e.nama)}</h2><span class="sm mu">📅 ${esc(e.tarikh)} · ${esc(e.masa)} · 📍 ${esc(e.lokasi)}</span></div>
+      </div>
+      <div class="stage-bar">PENTAS UTAMA / SKRIN</div>
+      <div class="seat-grid">
+        ${rows.map(r=>`<div class="seat-row">
+          <span class="seat-lbl">${r}</span>
+          ${[1,2,3,4,5,6,7,8].map(n=>{
+            const code=r+n, sold=e.sold.includes(code), sel=st.picked.includes(code), tier=seatTier(code).toLowerCase();
+            return `<button type="button" class="seat ${tier} ${sold?'sold':sel?'sel':''}" data-seat="${code}" ${sold?'disabled':''} aria-label="Kerusi ${code} ${seatTier(code)} ${sold?'sudah terjual':sel?'dipilih':'kosong'}">${code}</button>`;
+          }).join('')}
+        </div>`).join('')}
+      </div>
+      <div class="row mt" style="justify-content:center;font-size:12.5px">
+        <span class="pill gold">VIP (A-B): ${rm(e.harga.VIP)}</span>
+        <span class="pill" style="background:rgba(6,182,212,.2);color:#a5f3fc">Gold (C-D): ${rm(e.harga.Gold)}</span>
+        <span class="pill">Standard (E-F): ${rm(e.harga.Standard)}</span>
+        <span class="pill ok">Dipilih</span>
+        <span class="pill bd">Terjual</span>
+      </div>
+    </div>
+
+    <div class="card" style="align-self:start;position:sticky;top:82px">
+      <h3 class="mb">Ringkasan Pembelian Tiket</h3>
+      ${st.picked.length?`
+        <div class="row mb">${st.picked.map(c=>`<span class="pill ok">${c} (${seatTier(c)} · ${rm(e.harga[seatTier(c)])})</span>`).join('')}</div>
+      `:'<p class="sm mu mb">Klik mana-mana kerusi kosong di sebelah untuk mula memilih tempat duduk.</p>'}
+      <form id="buyForm" data-eid="${e.id}">
+        <label class="f">Nama Pemegang Tiket<input name="nama" required value="${u?esc(u.nama):''}" placeholder="Farah Nabila"></label>
+        <label class="f">E-mel E-Tiket<input name="email" type="email" required value="${u?esc(u.email):''}" placeholder="farah@contoh.my"></label>
+        <label class="f">Kod Promo (cuba: AWAL20)<input name="promo" id="promoIn" value="${esc(st.promo)}" placeholder="AWAL20"></label>
+        <div style="background:#0c1020;border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:14px;font-size:14px">
+          <div class="row sp"><span>Subjumlah (${st.picked.length} kerusi)</span><b>${rm(sub)}</b></div>
+          ${disc?`<div class="row sp" style="color:var(--ok)"><span>Diskaun AWAL20 (20%)</span><b>−${rm(disc)}</b></div>`:''}
+          <div class="row sp mt" style="padding-top:8px;border-top:1px solid var(--ln);font-size:16px"><b>Jumlah</b><b style="color:var(--acc)">${rm(tot)}</b></div>
+        </div>
+        <button class="btn acc" type="submit" style="width:100%" ${st.picked.length?'':'disabled'}>Bayar &amp; Jana Pas QR Sekarang</button>
+      </form>
+    </div>
+  </div>`;
+}
+
+function viewWallet(u){
+  if(!u)return `<div class="card"><h2>Dompet E-Tiket Saya</h2><p class="sub">Klik <b>Pembeli (Farah)</b> di bar atas atau beli kerusi dahulu untuk melihat pas masuk digital anda.</p><a class="btn acc" href="#acara">Pilih Acara &amp; Kerusi</a></div>`;
+  const list=db.tiket.filter(t=>t.email===u.email);
+  return `
+  <div class="row sp mb np"><div><h2>🎫 Dompet E-Tiket (${list.length})</h2><p class="sub" style="margin:0">Tunjukkan kod QR di pintu masuk atau cuba imbas kod tiket ini di <b>Portal Penganjur</b>!</p></div><button type="button" class="btn o s" onclick="window.print()">🖨️ Cetak E-Tiket</button></div>
+  ${list.length?`<div style="display:grid;gap:16px">${list.map(t=>`<article class="pass">
+    <div>
+      <div class="row mb"><span class="pill gold">${esc(t.kod)}</span>${t.checkin?`<span class="pill ok">✓ Sudah Daftar Masuk (${esc(t.masaMasuk)})</span>`:'<span class="pill">Sah · Belum Check-In</span>'}</div>
+      <h3 style="font-size:20px">${esc(t.acaraNama)}</h3>
+      <p class="sm mu" style="margin:6px 0">📅 ${esc(t.tarikh)} · 📍 ${esc(t.lokasi)}<br>👤 Pemegang: <b style="color:#fff">${esc(t.nama)}</b> · 💺 Kerusi: <b style="color:var(--acc)">${esc(t.kerusi.join(', '))}</b></p>
+      <div style="font-weight:800;color:var(--gold)">Jumlah Dibayar: ${rm(t.jumlah)}</div>
+    </div>
+    <div style="text-align:center">${qrSVG(t.kod)}<div class="sm mu" style="font-family:monospace;margin-top:4px">${esc(t.kod)}</div></div>
+  </article>`).join('')}</div>`:'<div class="card">Belum ada tiket dalam dompet anda. <a href="#acara">Beli tiket →</a></div>'}`;
+}
+
+function viewAuth(u){
+  if(u)return `<div class="card" style="max-width:480px;margin:0 auto"><h2>Akaun Aktif</h2><p class="sub">${esc(u.nama)} (${esc(u.email)} · ${u.role==='admin'?'Penganjur':'Pembeli'})</p><div class="row"><a class="btn acc" href="${u.role==='admin'?'#penganjur':'#tiket'}">Teruskan</a><button type="button" class="btn o" id="logoutBtn">Log Keluar</button></div></div>`;
+  return `<form class="card" id="loginForm" style="max-width:450px;margin:0 auto"><h2>Log Masuk TiketKita</h2><p class="sub">Pembeli: <code>farah@contoh.my / demo123</code><br>Penganjur: <code>penganjur@contoh.my / admin123</code></p><label class="f">E-mel<input name="email" type="email" required value="farah@contoh.my"></label><label class="f">Kata Laluan<input name="pass" type="password" required value="demo123"></label><button class="btn acc" type="submit" style="width:100%">Masuk</button></form>`;
+}
+
+function viewOrg(u){
+  if(!u||u.role!=='admin')return `<div class="card"><h2>Portal Penganjur &amp; Kaunter Check-In</h2><p class="sub">Tukar ke <b>Penganjur &amp; Check-In</b> di bar atas untuk mengimbas tiket hadirin dan cipta acara baharu.</p><button type="button" class="btn acc" data-role="admin">Buka Portal Penganjur</button></div>`;
+  const totRev=db.tiket.reduce((s,t)=>s+Number(t.jumlah||0),0);
+  const inCount=db.tiket.filter(t=>t.checkin).length;
+  const maxS=Math.max(10,...db.acara.map(e=>e.sold.length));
+  return `
+  <div class="row sp mb">
+    <div><h2>🎛️ Portal Penganjur &amp; Check-In Langsung</h2><p class="sub" style="margin:0">Imbas kod tiket hadirin, pantau jualan kerusi dan terbitkan acara baharu.</p></div>
+    <div class="row"><button type="button" class="btn acc s" id="newEvBtn">+ Cipta Acara Baharu</button><button type="button" class="btn o s" id="expCsv">⬇️ CSV Hadirin</button></div>
+  </div>
+  <div class="g4 mb">
+    <div class="card kpi"><b>${rm(totRev)}</b><span>Hasil Jualan Tiket</span></div>
+    <div class="card kpi"><b>${db.tiket.length}</b><span>Pas Dikeluarkan</span></div>
+    <div class="card kpi"><b style="color:var(--ok)">${inCount} / ${db.tiket.length}</b><span>Sudah Check-In</span></div>
+    <div class="card kpi"><b>${db.acara.length}</b><span>Acara Aktif</span></div>
+  </div>
+
+  <div class="card mb" style="border-color:var(--acc)">
+    <h3 class="mb">📷 Kaunter Imbas / Sahkan Kod Tiket</h3>
+    <form class="row" id="scanForm">
+      <input name="kod" placeholder="Masukkan kod tiket (cth: TK-4819)" required style="flex:1;min-width:200px;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;background:#0c1020;color:#fff;font:inherit">
+      <button class="btn acc" type="submit">✓ Sahkan Masuk</button>
+    </form>
+    <div class="row mt sm"><span class="mu">Klik kod cepat:</span>${db.tiket.map(t=>`<button type="button" class="btn s o" data-qscan="${t.kod}">${t.kod} (${t.checkin?'✓':'Belum'})</button>`).join('')}</div>
+    ${st.scanMsg?`<div class="mt" style="padding:10px 12px;border-radius:10px;background:rgba(16,185,129,.16);color:#6ee7b7;font-weight:700">${esc(st.scanMsg)}</div>`:''}
+  </div>
+
+  <div class="card mb">
+    <h3 class="mb">Kerusi Terjual Mengikut Acara</h3>
+    <svg viewBox="0 0 640 150" role="img" aria-label="Carta kerusi terjual">
+      ${db.acara.slice(0,6).map((e,i)=>{
+        const h=Math.max(10,Math.round((e.sold.length/maxS)*90));
+        const x=18+i*104;
+        return `<g><rect x="${x}" y="${112-h}" width="56" height="${h}" rx="7" fill="${i%2?'#06b6d4':'#7c3aed'}"/><text x="${x+28}" y="${105-h}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${e.sold.length}</text><text x="${x+28}" y="134" text-anchor="middle" font-size="10.5" fill="#94a3b8">${esc(e.kat)}</text></g>`;
+      }).join('')}
+    </svg>
+  </div>
+
+  <div tabindex="0" role="region" aria-labelledby="cap-hadir" class="table-wrapper">
+    <table>
+      <caption id="cap-hadir">Senarai Tiket &amp; Status Kehadiran</caption>
+      <thead><tr><th>Kod</th><th>Hadirin</th><th>Acara</th><th>Kerusi</th><th>Jumlah</th><th>Status</th><th>Tindakan</th></tr></thead>
+      <tbody>
+        ${db.tiket.map(t=>`<tr>
+          <th>${esc(t.kod)}</th>
+          <td data-label="Hadirin">${esc(t.nama)}<br><span class="sm mu">${esc(t.email)}</span></td>
+          <td data-label="Acara">${esc(t.acaraNama)}</td>
+          <td data-label="Kerusi"><b>${esc(t.kerusi.join(', '))}</b></td>
+          <td data-label="Jumlah">${rm(t.jumlah)}</td>
+          <td data-label="Status">${t.checkin?`<span class="pill ok">✓ Masuk ${esc(t.masaMasuk)}</span>`:'<span class="pill gold">Belum Masuk</span>'}</td>
+          <td data-label="Tindakan"><button type="button" class="btn s ${t.checkin?'o':'acc'}" data-tcin="${t.kod}">${t.checkin?'Batal Masuk':'Check-In'}</button></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function doScan(kod){
+  const k=kod.trim().toUpperCase();
+  const t=db.tiket.find(x=>x.kod===k);
+  if(!t){st.scanMsg='❌ Kod tiket '+k+' tidak dijumpai dalam sistem.';toast('Kod tidak sah');render();return}
+  if(t.checkin){st.scanMsg='⚠️ Tiket '+k+' ('+t.nama+') sudah daftar masuk pada '+t.masaMasuk+'.';toast('Sudah check-in sebelum ini');render();return}
+  t.checkin=true;t.masaMasuk=new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'});
+  save();st.scanMsg='✅ SAH! '+t.nama+' (Kerusi '+t.kerusi.join(', ')+') dibenarkan masuk pada '+t.masaMasuk+'.';
+  toast('Check-In berjaya: '+t.kod);render();
+}
+
+function bind(rt){
+  const app=document.getElementById('app');
+  app.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>{
+    const r=b.dataset.role;setSess(r==='guest'?'':r==='user'?'u1':'u2');
+    toast(r==='guest'?'Paparan Awam':r==='admin'?'Masuk Portal Penganjur':'Masuk sebagai Pembeli (Farah)');
+    if(r==='admin')location.hash='#penganjur'; else render();
+  }));
+  const bg=app.querySelector('#burgerBtn');if(bg)bg.addEventListener('click',()=>{st.navOpen=!st.navOpen;render()});
+  const rst=app.querySelector('#resetBtn');if(rst)rst.addEventListener('click',()=>{localStorage.removeItem(DB_KEY);localStorage.removeItem(SESS_KEY);db=seed();st.picked=[];save();toast('Data demo diset semula');location.hash='#utama';render()});
+
+  const eq=app.querySelector('#evQ');if(eq)eq.addEventListener('input',()=>{st.q=eq.value;render();const el=document.getElementById('evQ');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}});
+  app.querySelectorAll('[data-kat]').forEach(b=>b.addEventListener('click',()=>{st.kat=b.dataset.kat;render()}));
+
+  /* Pilih kerusi */
+  app.querySelectorAll('[data-seat]').forEach(b=>b.addEventListener('click',()=>{
+    const c=b.dataset.seat;
+    if(st.picked.includes(c))st.picked=st.picked.filter(x=>x!==c);
+    else if(st.picked.length>=6){toast('Maksimum 6 kerusi setiap transaksi');return}
+    else st.picked.push(c);
+    render();
+  }));
+  const pi=app.querySelector('#promoIn');
+  if(pi)pi.addEventListener('change',()=>{st.promo=pi.value;render()});
+
+  const bf=app.querySelector('#buyForm');
+  if(bf)bf.addEventListener('submit',e=>{
+    e.preventDefault();if(!st.picked.length)return;
+    const ev=db.acara.find(x=>x.id===bf.dataset.eid);
+    const fd=new FormData(bf);
+    const pr=String(fd.get('promo')||'').trim().toUpperCase();
+    const sub=st.picked.reduce((s,c)=>s+ev.harga[seatTier(c)],0);
+    const tot=pr==='AWAL20'?Math.round(sub*0.8):sub;
+    const em=String(fd.get('email')).trim().toLowerCase();
+    const nm=String(fd.get('nama')).trim();
+    const rec={kod:uid(),acaraId:ev.id,acaraNama:ev.nama,tarikh:ev.tarikh,lokasi:ev.lokasi,email:em,nama:nm,kerusi:[...st.picked],jumlah:tot,checkin:false,masaMasuk:''};
+    ev.sold.push(...st.picked);
+    db.tiket.unshift(rec);
+    st.picked=[];st.promo='';
+    if(!me()){let u=db.users.find(x=>x.email===em);if(!u){u={id:uid(),nama:nm,email:em,pass:'demo123',role:'user'};db.users.push(u)}setSess(u.id)}
+    save();toast('Pas QR '+rec.kod+' berjaya dijana!');location.hash='#tiket';
+  });
+
+  const lf=app.querySelector('#loginForm');
+  if(lf)lf.addEventListener('submit',e=>{
+    e.preventDefault();const fd=new FormData(lf);
+    const u=db.users.find(x=>x.email===String(fd.get('email')).trim().toLowerCase()&&x.pass===String(fd.get('pass')));
+    if(!u){toast('E-mel atau kata laluan salah');return}
+    setSess(u.id);location.hash=u.role==='admin'?'#penganjur':'#tiket';
+  });
+  const lo=app.querySelector('#logoutBtn');if(lo)lo.addEventListener('click',()=>{setSess('');location.hash='#utama';render()});
+
+  /* Penganjur */
+  const sf=app.querySelector('#scanForm');if(sf)sf.addEventListener('submit',e=>{e.preventDefault();doScan(String(new FormData(sf).get('kod')||''))});
+  app.querySelectorAll('[data-qscan]').forEach(b=>b.addEventListener('click',()=>doScan(b.dataset.qscan)));
+  app.querySelectorAll('[data-tcin]').forEach(b=>b.addEventListener('click',()=>{
+    const t=db.tiket.find(x=>x.kod===b.dataset.tcin);if(!t)return;
+    t.checkin=!t.checkin;t.masaMasuk=t.checkin?new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit'}):'';
+    save();toast(t.checkin?'Check-In disahkan':'Status check-in dibatalkan');render();
+  }));
+  const ne=app.querySelector('#newEvBtn');
+  if(ne)ne.addEventListener('click',()=>{
+    openModal('Cipta Acara Baharu',`<form data-mf>
+      <label class="f">Nama Acara<input name="nama" required placeholder="cth: Malam Jazz Kuala Lumpur"></label>
+      <div class="fg">
+        <label class="f">Kategori<select name="kat"><option>Konsert</option><option>Persidangan</option><option>Bengkel</option><option>Festival</option><option>Teater</option><option>E-Sukan</option></select></label>
+        <label class="f">Tarikh<input name="tarikh" type="date" required value="${addDays(25)}"></label>
+      </div>
+      <div class="fg">
+        <label class="f">Lokasi<input name="lokasi" required value="Dewan Filharmonik KL"></label>
+        <label class="f">Harga Standard (MYR)<input name="std" type="number" min="20" value="65" required></label>
+      </div>
+      <label class="f">Penerangan<textarea name="ringkas" rows="2" required placeholder="Ringkasan acara untuk halaman awam…"></textarea></label>
+      <div class="row" style="justify-content:flex-end"><button class="btn acc" type="submit">Terbitkan Acara</button></div>
+    </form>`,fd=>{
+      const s=Number(fd.std);
+      db.acara.unshift({id:'e'+Date.now().toString(36),nama:fd.nama.trim(),kat:fd.kat,tarikh:fd.tarikh,masa:'8:00 malam',lokasi:fd.lokasi.trim(),c1:'#4f46e5',c2:'#06b6d4',harga:{VIP:Math.round(s*2.2),Gold:Math.round(s*1.5),Standard:s},sold:['A1','A2'],ringkas:fd.ringkas.trim()});
+      save();toast('Acara baharu diterbitkan!');render();
+    });
+  });
+  const ec=app.querySelector('#expCsv');
+  if(ec)ec.addEventListener('click',()=>{
+    const rows=[['Kod','Nama','Emel','Acara','Kerusi','Jumlah','CheckIn','Masa'],...db.tiket.map(t=>[t.kod,t.nama,t.email,t.acaraNama,t.kerusi.join(' '),t.jumlah,t.checkin?'Ya':'Tidak',t.masaMasuk])];
+    const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='tiketkita-hadirin.csv';a.click();
+  });
+}
+
+/* Jam kiraan detik halus */
+setInterval(()=>{
+  const sEl=document.getElementById('cdS');
+  if(!sEl)return;
+  const now=new Date();
+  const s=59-now.getSeconds(), m=59-now.getMinutes(), h=23-now.getHours();
+  sEl.textContent=String(s).padStart(2,'0');
+  const mEl=document.getElementById('cdM'), hEl=document.getElementById('cdH');
+  if(mEl)mEl.textContent=String(m).padStart(2,'0');
+  if(hEl)hEl.textContent=String(h).padStart(2,'0');
+},1000);
+
+window.addEventListener('hashchange',()=>{st.navOpen=false;st.picked=[];render();window.scrollTo(0,0)});
+render();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>penuh-acara.html</b> · one file (HTML + CSS + JS) · <b>39 KB</b> · <b>0</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Multi-page #hash</li><li>Live countdown</li><li>Interactive seating plan</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>Choose real VIP/Gold/Standard seats</li><li>Promo code AWAL20 + sold seat lock</li><li>QR SVG E-Ticket Wallet + print</li><li>Organiser check-in scan counter + CRUD (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#d97706"></i>Medium</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">ada SVG/@property/banyak animasi serentak; dijeda bila luar skrin.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="w">backdrop-filter ⚠️</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media print</span><span class="">@media (responsive)</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">setInterval</span><span class="">setTimeout</span><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>chart</td><td><code>SVG / canvas (tiada kelas khas)</code></td><td><code>SVG / canvas (tiada kelas khas)</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/penuh-acara.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="penuh-acara">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

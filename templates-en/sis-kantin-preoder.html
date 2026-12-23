@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "sis-kantin-preoder" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/sis-kantin-preoder.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KantinKu — Canteen Food Pre-Order &amp; E-Wallet System</title>
+<style>
+:root{
+  --bg:#fff7ed;--card:#ffffff;--ink:#431407;--mut:#7c4d3a;--line:#fed7aa;
+  --top:#431407;--brand:#ea580c;--brand2:#c2410c;--soft:#ffedd5;
+  --ok:#15803d;--ok-bg:#dcfce7;--warn:#b45309;--warn-bg:#fef3c7;
+  --info:#0369a1;--info-bg:#e0f2fe;--bad:#b91c1c;--bad-bg:#fee2e2
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+.top{background:var(--top);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo i{font-style:normal;background:var(--brand);width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.top-act{display:flex;gap:8px;flex-wrap:wrap}
+.wrap{max-width:1260px;margin:0 auto;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi small{color:var(--mut);font-size:12px;display:block}
+.kpi b{font-size:23px;display:block;margin-top:2px}
+.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start}
+.stack{display:grid;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card h2{font-size:16.5px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.wallet-card{background:linear-gradient(135deg,#9a3412,#ea580c);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.wallet-card select{width:100%;padding:8px 10px;border:0;border-radius:9px;margin:6px 0 10px;color:var(--ink);font-weight:600}
+.wallet-bal{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.wallet-bal b{font-size:28px;line-height:1}
+.kitchen-list{display:grid;gap:8px}
+.k-item{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fffaf5}
+.k-item .qty{background:var(--brand);color:#fff;font-weight:800;min-width:34px;height:28px;border-radius:999px;display:grid;place-items:center;padding:0 9px;font-size:13px}
+.menu-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+.m-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;display:grid;gap:6px}
+.m-card strong{font-size:13.5px}
+.m-card .pr{color:var(--brand2);font-weight:800;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.p:hover{background:var(--brand2)}
+.btn.sm{padding:5px 9px;font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar input,.bar select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;max-width:100%}
+.bar input{flex:1;min-width:150px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-tunggu{background:var(--warn-bg);color:var(--warn)}
+.b-siap{background:var(--info-bg);color:var(--info)}
+.b-ambil{background:var(--ok-bg);color:var(--ok)}
+.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:430px;container-type:inline-size;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+thead{position:sticky;inset-block-start:0;z-index:2}
+th{background:#fff7ed;color:var(--mut);text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);font-size:11.5px;text-transform:uppercase}
+td,tbody th{padding:10px 11px;border-bottom:1px solid var(--line);background:#fff;font-weight:400;vertical-align:top}
+tbody th{position:sticky;inset-inline-start:0;font-weight:700;z-index:1}
+.acts{display:flex;gap:5px;flex-wrap:wrap}
+@container (width < 600px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:10px;margin:8px;overflow:hidden}
+  tbody th{position:sticky;inset-block-start:0;background:var(--soft);z-index:2}
+  table{--l2:"Menu & Kuantiti";--l3:"Waktu Ambil";--l4:"Jumlah";--l5:"Status";--l6:"Tindakan"}
+  td:nth-child(2)::before{content:var(--l2) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(3)::before{content:var(--l3) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(4)::before{content:var(--l4) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(5)::before{content:var(--l5) ": ";font-weight:700;color:var(--mut)}
+  td:nth-child(6)::before{content:var(--l6) ": ";font-weight:700;color:var(--mut)}
+}
+dialog{margin:auto;border:0;border-radius:16px;padding:20px;max-width:500px;width:calc(100% - 24px);box-shadow:0 24px 60px rgba(67,20,7,.28);color:var(--ink)}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(67,20,7,.52);overflow:hidden;overscroll-behavior:contain}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fgrid label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.fgrid label.full{grid-column:1/-1}
+.fgrid input,.fgrid select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);width:100%}
+.msg-err{background:var(--bad-bg);color:var(--bad);padding:9px 11px;border-radius:9px;font-size:12.5px;font-weight:700;display:none;margin-top:8px}
+.msg-err.show{display:block}
+.d-act{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+@media (max-width:960px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:500px){.fgrid{grid-template-columns:1fr}}
+@media print{.top-act,.menu-strip,.bar,.acts{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={"# pek":"# packs",", baki:#":", balance:#",", harga:#":", price:#",". Sila tambah nilai dahulu.":". Please top up first.",".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.","<!-- Seksyen":"<!-- Sections","Baki e-dompet":"E-wallet balance","Berat":"Heavy","Bihun Sup Utara":"Northern Rice Noodle Soup","Bihun Sup Utara (RM #)":"Northern Rice Noodle Soup (RM #)","CSS templat disalin":"Template CSS copied","Cari kod pesanan, nama pembeli atau menu...":"Search order code, buyer name or menu...","Cari pesanan":"Search orders","Cikgu Roslan (Bilik Guru)":"Cikgu Roslan (Staff Room)","Cikgu Roslan (Bilik Guru) — RM #":"Cikgu Roslan (Staff Room) — RM #","Diambil":"Collected","Disiapkan":"Prepared","Gagal salin":"Copy failed","HTML + CSS header.top disalin":"HTML + CSS header.top copied","HTML + CSS section.card disalin":"HTML + CSS section.card copied","HTML + CSS section.kpis disalin":"HTML + CSS section.kpis copied","JS seksyen header.top disalin (# baris)":"JS for section header.top copied (# lines)","JS seksyen section.card disalin (# baris)":"JS for section section.card copied (# lines)","JS seksyen section.kpis disalin (# baris)":"JS for section section.kpis copied (# lines)","JS templat disalin":"Template JS copied","Jumlah":"Total","Jumlah RM":"Total RM","Keluar":"Out","Kod":"Code","Kuantiti":"Quantity","Kurang minyak":"Less oil","Mee Goreng Mamak":"Mamak Fried Noodles","Mee Goreng Mamak (RM #)":"Mamak Fried Noodles (RM #)","Mee Goreng Mamak × 1":"Mamak Fried Noodles × 1","Menunggu":"Waiting","Milo Ais Kaw":"Extra-Rich Iced Milo","Milo Ais Kaw (RM #)":"Extra-Rich Iced Milo (RM #)","Milo Ais Kaw × 1":"Extra-Rich Iced Milo × 1","Minuman":"Drinks","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Nasi Ayam Hainan":"Hainanese Chicken Rice","Nasi Ayam Hainan (RM #)":"Hainanese Chicken Rice (RM #)","Nasi Ayam Hainan × 1":"Hainanese Chicken Rice × 1","Nasi Lemak Ayam Berempah":"Nasi Lemak with Spiced Chicken","Nasi Lemak Ayam Berempah (RM #)":"Nasi Lemak with Spiced Chicken (RM #)","Nasi Lemak Ayam Berempah × 1":"Nasi Lemak with Spiced Chicken × 1","Nota":"Notes","Pembeli":"Buyer","Pesan":"Order","Pilih akaun e-dompet":"Choose an e-wallet account","Puan Mei Ling (Pejabat Pentadbiran)":"Puan Mei Ling (Administration Office)","Puan Mei Ling (Pejabat Pentadbiran) — RM #":"Puan Mei Ling (Administration Office) — RM #","Rehat # (#:#)":"Break # (#:#)","Ringan":"Light","Ringkasan operasi kantin":"Canteen operations summary","Roti Bakar + Telur Separuh Masak":"Toast + Soft-Boiled Eggs","Roti Bakar + Telur Separuh Masak (RM #)":"Toast + Soft-Boiled Eggs (RM #)","Salin CSS":"Copy CSS","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Sambal asing":"Sambal on the side","Seksyen":"Sections","Selesai":"Done","Semua pesanan telah diambil.":"All orders have been collected.","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Sup lebih":"Extra soup","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","Tapis status":"Filter by status","Tapis waktu ambil":"Filter by pickup time","Tengah Hari (#:#)":"Afternoon (#:#)","Tiada nota":"No notes","Tiada pesanan ditemui.":"No orders found.","Untuk adik juga":"For younger siblings too","Waktu Ambil":"Pickup Time","baki:#":"balance:#","baris)":"row)","cth: Kurang pedas / Tanpa timun":"e.g. Less spicy / No cucumber","dari":"from","disalin":"copied","hanya":"only","harga:#":"price:#","nama":"name","nota":"notes","nota: fd.get":"notes: fd.get","seksyen":"sections","templat":"templates","tidak mencukupi (Baki":"not enough (Balance","waktu":"time","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+<header class="top">
+  <div class="logo"><i>🍱</i><span>KantinKu · Food Pre-Orders &amp; E-Wallet</span></div>
+  <div class="top-act">
+    <button type="button" class="btn p" id="orderBtn">+ Make a Pre-Order</button>
+    <button type="button" class="btn" id="topupBtn">💳 Top Up Credit</button>
+    <button type="button" class="btn" id="printBtn">🖨️ Print for Kitchen</button>
+    <button type="button" class="btn" id="csvBtn">⬇️ CSV export</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" aria-label="Canteen operations summary">
+    <div class="kpi"><small>Total Orders Today</small><b id="kOrders">0</b></div>
+    <div class="kpi"><small>Pack Needs Cooking</small><b id="kCook">0</b></div>
+    <div class="kpi"><small>E-Wallet Balance Selected</small><b id="kBal">RM 0.00</b></div>
+    <div class="kpi"><small>Pre-Order Sales (RM)</small><b id="kSales">RM 0.00</b></div>
+  </section>
+
+  <div class="grid">
+    <div class="stack">
+      <section class="card">
+        <h2>Student / Staff E-Wallet</h2>
+        <div class="wallet-card">
+          <small style="opacity:.9">Choose a Buyer Account</small>
+          <select id="activeUser" aria-label="Choose an e-wallet account"></select>
+          <div class="wallet-bal">
+            <div><small style="opacity:.88">Current Credit Balance</small><br><b id="wBal">RM 0.00</b></div>
+            <button type="button" class="btn sm" id="quickTopup">+ Top-up RM 20</button>
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:var(--mut)">The balance is deducted automatically once the pre-order is confirmed.</p>
+      </section>
+
+      <section class="card">
+        <h2>Automatic Kitchen Summary <span id="cookBadge" class="badge b-tunggu">0 packs</span></h2>
+        <div class="kitchen-list" id="kitchenList"></div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="card">
+        <h2>Daily Canteen Menu (Click for quick order)</h2>
+        <div class="menu-strip" id="menuGrid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Today's Pre-Order List</h2>
+        <div class="bar">
+          <input type="search" id="qSearch" placeholder="Search order code, buyer name or menu..." aria-label="Search orders">
+          <select id="qWaktu" aria-label="Filter by pickup time">
+            <option value="">All pickup times</option>
+            <option value="Rehat 1 (10:00)">Break 1 (10:00)</option>
+            <option value="Rehat 2 (10:30)">Break 2 (10:30)</option>
+            <option value="Tengah Hari (12:45)">Afternoon (12:45)</option>
+          </select>
+          <select id="qStat" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="Menunggu">Waiting</option>
+            <option value="Disiapkan">Prepared</option>
+            <option value="Diambil">Collected</option>
+          </select>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ordCap">
+          <table>
+            <caption id="ordCap" style="text-align:left;padding:8px 11px;font-size:12px;color:var(--mut)">Canteen pre-orders with e-wallet deduction (fictional sample data)</caption>
+            <thead>
+              <tr>
+                <th>Codes &amp; Buyers</th><th>Menu &amp; Quantity</th><th>Pickup Time</th><th>Total</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ordBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<dialog id="orderDlg" closedby="any" aria-labelledby="ordTitle">
+  <h1 id="ordTitle" style="font-size:19px">Pre-Order Food</h1>
+  <form id="orderForm">
+    <div class="fgrid">
+      <label class="full">Buyer Account (E-Wallet)
+        <select name="userId" id="fUser" required></select>
+      </label>
+      <label class="full">Daily Menu
+        <select name="menuId" id="fMenu" required></select>
+      </label>
+      <label>Quantity<input type="number" name="qty" id="fQty" min="1" max="20" value="1" required></label>
+      <label>Pickup Time
+        <select name="waktu">
+          <option value="Rehat 1 (10:00)">Break 1 (10:00)</option>
+          <option value="Rehat 2 (10:30)">Break 2 (10:30)</option>
+          <option value="Tengah Hari (12:45)">Afternoon (12:45)</option>
+        </select>
+      </label>
+      <label class="full">Special Notes<input name="nota" placeholder="e.g. Less spicy / No cucumber"></label>
+    </div>
+    <div style="background:var(--soft);padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;font-weight:700;font-size:14px">
+      <span>Total E-Wallet Deduction</span><span id="ordSum">RM 0.00</span>
+    </div>
+    <div id="ordErr" class="msg-err"></div>
+    <div class="d-act">
+      <button type="button" class="btn" id="cancelOrd">Cancel</button>
+      <button type="submit" class="btn p">Confirm &amp; Pay with Credit</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="topupDlg" closedby="any" aria-labelledby="topTitle">
+  <h1 id="topTitle" style="font-size:19px">Top Up Canteen E-Wallet</h1>
+  <form id="topupForm">
+    <div class="fgrid">
+      <label class="full">Student / Staff Account
+        <select name="userId" id="tUser" required></select>
+      </label>
+      <label class="full">Top-Up Amount (RM)
+        <input type="number" name="amt" min="5" max="500" step="1" value="30" required>
+      </label>
+    </div>
+    <div class="d-act">
+      <button type="button" class="btn" id="cancelTop">Cancel</button>
+      <button type="submit" class="btn p">Credit Balance</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const KEY = 'kantinku_v1';
+const MENUS = [
+  {id:'M1', nama:'Nasi Lemak Ayam Berempah', kat:'Berat', harga:6.50},
+  {id:'M2', nama:'Nasi Ayam Hainan', kat:'Berat', harga:6.00},
+  {id:'M3', nama:'Mee Goreng Mamak', kat:'Berat', harga:5.00},
+  {id:'M4', nama:'Bihun Sup Utara', kat:'Berat', harga:5.50},
+  {id:'M5', nama:'Roti Bakar + Telur Separuh Masak', kat:'Ringan', harga:4.00},
+  {id:'M6', nama:'Milo Ais Kaw', kat:'Minuman', harga:2.50}
+];
+const SEED = {
+  users: [
+    {id:'U1', nama:'Muhammad Danish (5 Cekal)', baki:42.50},
+    {id:'U2', nama:'Aisyah Humaira (4 Bestari)', baki:28.00},
+    {id:'U3', nama:'Cikgu Roslan (Bilik Guru)', baki:65.00},
+    {id:'U4', nama:'Puan Mei Ling (Pejabat Pentadbiran)', baki:35.00}
+  ],
+  orders: [
+    {id:1, kod:'KT-401', userId:'U1', menuId:'M1', qty:1, waktu:'Rehat 1 (10:00)', nota:'Sambal asing', jumlah:6.50, status:'Menunggu'},
+    {id:2, kod:'KT-402', userId:'U2', menuId:'M1', qty:2, waktu:'Rehat 1 (10:00)', nota:'Untuk adik juga', jumlah:13.00, status:'Menunggu'},
+    {id:3, kod:'KT-403', userId:'U3', menuId:'M2', qty:1, waktu:'Tengah Hari (12:45)', nota:'Sup lebih', jumlah:6.00, status:'Disiapkan'},
+    {id:4, kod:'KT-404', userId:'U4', menuId:'M3', qty:1, waktu:'Rehat 2 (10:30)', nota:'Kurang minyak', jumlah:5.00, status:'Menunggu'},
+    {id:5, kod:'KT-405', userId:'U1', menuId:'M6', qty:1, waktu:'Rehat 1 (10:00)', nota:'', jumlah:2.50, status:'Diambil'}
+  ]
+};
+
+let state = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || SEED; } catch { return SEED; } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm = n => 'RM ' + Number(n || 0).toFixed(2);
+const getMenu = id => MENUS.find(m => m.id === id) || MENUS[0];
+const getUser = id => state.users.find(u => u.id === id) || state.users[0];
+const FLOW = ['Menunggu','Disiapkan','Diambil'];
+
+function syncSelects(){
+  const cur = $('#activeUser').value || state.users[0].id;
+  const uOpts = state.users.map(u => `<option value="${esc(u.id)}">${esc(u.nama)} — ${rm(u.baki)}</option>`).join('');
+  $('#activeUser').innerHTML = uOpts;
+  $('#activeUser').value = cur;
+  $('#fUser').innerHTML = uOpts;
+  $('#tUser').innerHTML = uOpts;
+  $('#fMenu').innerHTML = MENUS.map(m => `<option value="${esc(m.id)}">${esc(m.nama)} (${rm(m.harga)})</option>`).join('');
+}
+
+function render(){
+  syncSelects();
+  const activeU = getUser($('#activeUser').value);
+  $('#wBal').textContent = rm(activeU.baki);
+  $('#kBal').textContent = rm(activeU.baki);
+
+  const pendingCook = state.orders.filter(o => o.status !== 'Diambil');
+  const totalCookQty = pendingCook.reduce((a,o) => a + Number(o.qty), 0);
+  $('#kOrders').textContent = state.orders.length;
+  $('#kCook').textContent = totalCookQty;
+  $('#cookBadge').textContent = totalCookQty + ' pek';
+  $('#kSales').textContent = rm(state.orders.reduce((a,o) => a + Number(o.jumlah), 0));
+
+  const kitchenMap = {};
+  pendingCook.forEach(o => {
+    kitchenMap[o.menuId] = (kitchenMap[o.menuId] || 0) + Number(o.qty);
+  });
+  const kEntries = Object.entries(kitchenMap).sort((a,b) => b[1] - a[1]);
+  $('#kitchenList').innerHTML = kEntries.map(([mid, qty]) => {
+    const m = getMenu(mid);
+    return `<div class="k-item"><div><strong>${esc(m.nama)}</strong><div style="font-size:11.5px;color:var(--mut)">${esc(m.kat)}</div></div><span class="qty">${qty}x</span></div>`;
+  }).join('') || '<p style="font-size:13px;color:var(--mut)">Semua pesanan telah diambil.</p>';
+
+  $('#menuGrid').innerHTML = MENUS.map(m => `
+    <div class="m-card">
+      <small style="color:var(--mut);font-size:11px">${esc(m.kat)}</small>
+      <strong>${esc(m.nama)}</strong>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+        <span class="pr">${rm(m.harga)}</span>
+        <button type="button" class="btn sm p" data-pick="${esc(m.id)}">+ Pesan</button>
+      </div>
+    </div>`).join('');
+
+  const q = $('#qSearch').value.trim().toLowerCase();
+  const fw = $('#qWaktu').value;
+  const fs = $('#qStat').value;
+  const list = state.orders.filter(o => {
+    const u = getUser(o.userId), m = getMenu(o.menuId);
+    return (!fw || o.waktu === fw) && (!fs || o.status === fs) &&
+      (!q || `${o.kod} ${u.nama} ${m.nama} ${o.nota}`.toLowerCase().includes(q));
+  });
+
+  $('#ordBody').innerHTML = list.map(o => {
+    const u = getUser(o.userId), m = getMenu(o.menuId);
+    const bc = o.status === 'Diambil' ? 'b-ambil' : o.status === 'Disiapkan' ? 'b-siap' : 'b-tunggu';
+    const idx = FLOW.indexOf(o.status);
+    return `<tr>
+      <th>${esc(o.kod)}<div style="font-size:12px;color:var(--mut);font-weight:400">${esc(u.nama)}</div></th>
+      <td><strong>${esc(m.nama)} × ${o.qty}</strong><div style="font-size:12px;color:var(--mut)">${esc(o.nota || 'Tiada nota')}</div></td>
+      <td>${esc(o.waktu)}</td>
+      <td><strong>${rm(o.jumlah)}</strong></td>
+      <td><span class="badge ${bc}">${esc(o.status)}</span></td>
+      <td><div class="acts">${idx < FLOW.length - 1 ? `<button type="button" class="btn sm p" data-next="${o.id}">→ ${esc(FLOW[idx+1])}</button>` : '<span style="font-size:12px;color:var(--mut)">Selesai</span>'}</div></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--mut)">Tiada pesanan ditemui.</td></tr>';
+}
+
+const orderDlg = $('#orderDlg'), topupDlg = $('#topupDlg');
+const orderForm = $('#orderForm'), topupForm = $('#topupForm');
+
+function updateOrderPreview(){
+  const m = getMenu($('#fMenu').value);
+  const u = getUser($('#fUser').value);
+  const qty = Math.max(1, Number($('#fQty').value || 1));
+  const tot = m.harga * qty;
+  $('#ordSum').textContent = rm(tot);
+  if (tot > u.baki) {
+    $('#ordErr').className = 'msg-err show';
+    $('#ordErr').textContent = `Baki e-dompet ${u.nama} tidak mencukupi (Baki: ${rm(u.baki)}). Sila tambah nilai dahulu.`;
+  } else {
+    $('#ordErr').className = 'msg-err';
+  }
+}
+
+function openOrderModal(menuId){
+  orderForm.reset();
+  $('#fUser').value = $('#activeUser').value;
+  if (menuId) $('#fMenu').value = menuId;
+  updateOrderPreview();
+  orderDlg.showModal();
+}
+
+$('#orderBtn').addEventListener('click', () => openOrderModal());
+$('#topupBtn').addEventListener('click', () => {
+  $('#tUser').value = $('#activeUser').value;
+  topupDlg.showModal();
+});
+$('#quickTopup').addEventListener('click', () => {
+  const u = getUser($('#activeUser').value);
+  u.baki = +(u.baki + 20).toFixed(2);
+  save(); render();
+});
+$('#cancelOrd').addEventListener('click', () => orderDlg.close());
+$('#cancelTop').addEventListener('click', () => topupDlg.close());
+[orderDlg, topupDlg].forEach(d => d.addEventListener('close', () => { d.returnValue = ''; }));
+
+['#fUser','#fMenu','#fQty'].forEach(s => $(s).addEventListener(s === '#fQty' ? 'input' : 'change', updateOrderPreview));
+
+$('#menuGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]');
+  if (b) openOrderModal(b.dataset.pick);
+});
+
+orderForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const fd = new FormData(orderForm);
+  const u = getUser(fd.get('userId'));
+  const m = getMenu(fd.get('menuId'));
+  const qty = Math.max(1, Number(fd.get('qty') || 1));
+  const tot = +(m.harga * qty).toFixed(2);
+  if (tot > u.baki) { updateOrderPreview(); return; }
+  u.baki = +(u.baki - tot).toFixed(2);
+  const maxNo = state.orders.reduce((mx, o) => Math.max(mx, parseInt(o.kod.replace(/\D/g,''), 10) || 400), 400);
+  state.orders.unshift({
+    id: Date.now(),
+    kod: 'KT-' + (maxNo + 1),
+    userId: u.id, menuId: m.id, qty,
+    waktu: fd.get('waktu'),
+    nota: fd.get('nota').trim(),
+    jumlah: tot,
+    status: 'Menunggu'
+  });
+  save(); render(); orderDlg.close();
+});
+
+topupForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const fd = new FormData(topupForm);
+  const u = getUser(fd.get('userId'));
+  const amt = Number(fd.get('amt') || 0);
+  if (amt > 0) {
+    u.baki = +(u.baki + amt).toFixed(2);
+    save(); render();
+  }
+  topupDlg.close();
+});
+
+$('#ordBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-next]');
+  if (!b) return;
+  const o = state.orders.find(x => x.id === +b.dataset.next);
+  if (!o) return;
+  const i = FLOW.indexOf(o.status);
+  if (i < FLOW.length - 1) { o.status = FLOW[i + 1]; save(); render(); }
+});
+
+$('#activeUser').addEventListener('change', render);
+$('#qSearch').addEventListener('input', render);
+$('#qWaktu').addEventListener('change', render);
+$('#qStat').addEventListener('change', render);
+$('#printBtn').addEventListener('click', () => window.print());
+$('#csvBtn').addEventListener('click', () => {
+  const head = ['Kod','Pembeli','Menu','Kuantiti','Waktu Ambil','Jumlah RM','Status','Nota'];
+  const lines = [head.join(','), ...state.orders.map(o => [o.kod,getUser(o.userId).nama,getMenu(o.menuId).nama,o.qty,o.waktu,o.jumlah,o.status,o.nota].map(v => `"${String(v).replace(/"/g,'""')}"`).join(','))];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\n')], {type:'text/csv;charset=utf-8'}));
+  a.download = 'kantinku-pesanan.csv';
+  a.click();
+});
+
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  const outside = (e, d) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  [orderDlg, topupDlg].forEach(d => {
+    let downOut = false;
+    d.addEventListener('pointerdown', e => { downOut = outside(e, d); });
+    d.addEventListener('pointerup', e => { if (downOut && outside(e, d)) d.close(); });
+  });
+}
+
+render();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>sis-kantin-preoder.html</b> · one file (HTML + CSS + JS) · <b>22 KB</b> · <b>0</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Automatic kitchen summary</li><li>Credit balance</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>Pre-order the daily menu + deduct credit</li><li>Automatic count of each menu item for the kitchen</li><li>Add orders &amp; export CSV (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#16a34a"></i>Light</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity only, suitable for old phones.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">transform</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">CSS variables</span><span class="">@media print</span><span class="">@media (responsive)</span><span class="">&lt;dialog&gt;</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>badge</td><td><code>rounded-full px-2 text-xs</code></td><td><code>.badge .rounded-pill</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/sis-kantin-preoder.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="sis-kantin-preoder">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

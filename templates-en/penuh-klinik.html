@@ -1,0 +1,3084 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "penuh-klinik" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/penuh-klinik.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediSentosa — Full Clinic Portal, Booking &amp; Patient Records</title>
+<style>
+:root{
+  --bg:#f3faf9;
+  --surface:#ffffff;
+  --soft:#e3f5f2;
+  --soft2:#d2eeea;
+  --teal:#0f766e;
+  --teal-dark:#0b5d57;
+  --teal-light:#14b8a6;
+  --ink:#0f2e2b;
+  --mut:#4a6b67;
+  --line:#cfe6e3;
+  --accent:#f97316;
+  --accent-dark:#ea580c;
+  --accent-soft:#fff3e8;
+  --ok:#059669;
+  --ok-soft:#e6f7f0;
+  --danger:#dc2626;
+  --danger-soft:#fef2f2;
+  --warn:#b45309;
+  --warn-soft:#fef3c7;
+  --shadow:0 10px 28px rgba(15,46,43,.07);
+  --shadow-lg:0 20px 44px rgba(15,46,43,.12);
+  --radius:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.58;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* Demo Bar */
+.demo-bar{
+  background:var(--ink);
+  color:#e6f7f5;
+  font-size:13px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.demo-bar .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-top:8px;
+  padding-bottom:8px;
+  flex-wrap:wrap;
+}
+.demo-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.demo-label{font-weight:700;color:#99e1d9;margin-right:4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.demo-pill{
+  background:rgba(255,255,255,.1);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;
+  padding:4px 11px;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.demo-pill:hover{background:rgba(255,255,255,.2)}
+.demo-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.demo-reset{
+  background:transparent;
+  color:#ffd6b8;
+  border:1px solid rgba(255,214,184,.4);
+  border-radius:999px;
+  padding:4px 11px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+.demo-reset:hover{background:rgba(249,115,22,.2)}
+
+/* Disclaimer Ribbon */
+.disclaimer-bar{
+  background:var(--accent-soft);
+  color:#7c2d12;
+  border-bottom:1px solid #fed7aa;
+  font-size:12.5px;
+  text-align:center;
+  padding:6px 14px;
+}
+
+/* Sticky Navbar */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:66px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;flex-shrink:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  display:grid;place-items:center;color:#fff;flex-shrink:0;
+  box-shadow:0 6px 14px rgba(15,118,110,.25);
+}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:0;line-height:1.1}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav-links a{
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--mut);
+  transition:background .15s,color .15s;
+  white-space:nowrap;
+}
+.nav-links a:hover{background:var(--soft);color:var(--ink)}
+.nav-links a.active{background:var(--soft);color:var(--teal);font-weight:700}
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.menu-btn{
+  display:none;
+  width:40px;height:40px;border-radius:10px;
+  border:1px solid var(--line);background:#fff;
+  cursor:pointer;place-items:center;
+}
+
+/* Buttons & Badges */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 18px;border-radius:12px;font-weight:700;font-size:14px;
+  border:1.5px solid transparent;cursor:pointer;
+  transition:background .15s,transform .15s,border-color .15s,box-shadow .15s;
+  text-align:center;line-height:1.25;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.22)}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(249,115,22,.24)}
+.btn-accent:hover{background:var(--accent-dark)}
+.btn-outline{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);background:var(--soft)}
+.btn-danger{background:var(--danger-soft);color:var(--danger);border-color:#fecaca}
+.btn-danger:hover{background:#fee2e2}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn-block{width:100%}
+
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;
+  white-space:nowrap;
+}
+.badge-teal{background:var(--soft);color:var(--teal)}
+.badge-ok{background:var(--ok-soft);color:var(--ok)}
+.badge-accent{background:var(--accent-soft);color:var(--accent-dark)}
+.badge-warn{background:var(--warn-soft);color:var(--warn)}
+.badge-danger{background:var(--danger-soft);color:var(--danger)}
+.badge-muted{background:#eef2f2;color:var(--mut)}
+
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:#10b981;
+  box-shadow:0 0 0 0 rgba(16,185,129,.6);
+  animation:pulseRing 1.8s infinite;
+  flex-shrink:0;
+}
+@keyframes pulseRing{70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}}
+
+/* Main Layout */
+main{min-height:calc(100vh - 220px);padding:26px 0 64px}
+.section{margin-top:42px}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:14px;margin-bottom:18px;flex-wrap:wrap;
+}
+.kicker{
+  font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:4px;
+}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.12;letter-spacing:-.025em;margin:0}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0}
+h3{font-size:18px;line-height:1.3;margin:0}
+.lead{color:var(--mut);font-size:16px;margin:10px 0 0;max-width:60ch}
+
+/* Cards & Grids */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Hero */
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.18fr .82fr;
+  gap:24px;
+  align-items:stretch;
+}
+.hero-box{
+  background:linear-gradient(145deg,#ffffff 0%,#e7f7f4 100%);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:var(--shadow);
+}
+.hero-title span{color:var(--teal)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
+}
+.hero-stats strong{display:block;font-size:22px;color:var(--teal)}
+.hero-stats span{font-size:12.5px;color:var(--mut)}
+
+/* Live Queue Card */
+.queue-hero{
+  background:linear-gradient(160deg,var(--ink) 0%,#11443f 100%);
+  color:#fff;
+  border-radius:24px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:var(--shadow-lg);
+}
+.queue-num-box{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;
+  padding:20px;
+  text-align:center;
+  margin:14px 0;
+}
+.queue-num-label{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#99e1d9;font-weight:700}
+.queue-num-big{font-size:clamp(42px,6vw,58px);font-weight:900;letter-spacing:.04em;line-height:1.1;margin:6px 0;color:#fff}
+.queue-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px}
+.queue-meta > div{background:rgba(255,255,255,.08);padding:10px 12px;border-radius:12px}
+.queue-meta small{display:block;color:#a7d9d3;font-size:11.5px}
+
+/* Service & Doctor Cards */
+.svc-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.svc-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--teal-light)}
+.svc-icon{
+  width:48px;height:48px;border-radius:14px;background:var(--soft);
+  display:grid;place-items:center;font-size:24px;flex-shrink:0;
+}
+.svc-price{font-size:20px;font-weight:800;color:var(--teal)}
+.doc-card{display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
+.doc-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.doc-top{display:flex;gap:14px;align-items:center}
+.doc-avatar{width:68px;height:68px;border-radius:18px;overflow:hidden;flex-shrink:0;border:2px solid var(--soft2)}
+.doc-avatar-lg{width:104px;height:104px;border-radius:24px;overflow:hidden;flex-shrink:0;border:3px solid var(--soft2)}
+.stars{color:#f59e0b;letter-spacing:1px;font-size:14px}
+
+/* Emergency Banner */
+.emergency-box{
+  background:linear-gradient(90deg,#fff1f2 0%,#fff7ed 100%);
+  border:1.5px solid #fecaca;
+  border-radius:var(--radius);
+  padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+
+/* Filters & Chips */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.chip{
+  padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);
+  background:#fff;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* Forms */
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:700;color:var(--ink)}
+.input,select.input,textarea.input{
+  width:100%;
+  padding:10px 13px;
+  border-radius:12px;
+  border:1.5px solid var(--line);
+  background:#fff;
+  font-size:14.5px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+textarea.input{min-height:84px;resize:vertical}
+
+/* Stepper & Time Slots */
+.stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.step-item{
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:10px 12px;display:flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:700;color:var(--mut);cursor:pointer;text-align:left;
+}
+.step-item .num{
+  width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--teal);
+  display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0;
+}
+.step-item.active{border-color:var(--teal);color:var(--ink);background:var(--soft)}
+.step-item.active .num{background:var(--teal);color:#fff}
+.step-item.done{border-color:var(--ok);color:var(--ok)}
+.step-item.done .num{background:var(--ok);color:#fff}
+
+.pick-card{
+  border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;
+  cursor:pointer;text-align:left;transition:border-color .15s,background .15s;
+  display:flex;flex-direction:column;gap:6px;
+}
+.pick-card:hover{border-color:var(--teal-light)}
+.pick-card.selected{border-color:var(--teal);background:var(--soft);box-shadow:0 0 0 2px rgba(15,118,110,.15)}
+
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;margin-top:12px}
+.slot-btn{
+  padding:11px 8px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;font-weight:700;font-size:14px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  transition:border-color .15s,background .15s;
+}
+.slot-btn:hover:not(:disabled){border-color:var(--teal);background:var(--soft)}
+.slot-btn.selected{background:var(--teal);border-color:var(--teal);color:#fff}
+.slot-btn:disabled{
+  background:#f1f5f4;color:#94a3a0;border-color:#e2ecea;cursor:not-allowed;
+  text-decoration:line-through;
+}
+.slot-btn small{font-size:10.5px;font-weight:600;text-decoration:none}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #e6f2f0;vertical-align:top}
+th{background:var(--soft);color:var(--ink);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:20px;padding-bottom:8px}
+.tab-btn{
+  padding:9px 15px;border-radius:10px;border:0;background:transparent;
+  font-weight:700;font-size:14px;color:var(--mut);cursor:pointer;
+}
+.tab-btn:hover{background:var(--soft);color:var(--ink)}
+.tab-btn.active{background:var(--teal);color:#fff}
+
+/* KPI */
+.kpi-card{display:flex;flex-direction:column;gap:4px}
+.kpi-card small{font-size:12.5px;color:var(--mut);font-weight:600}
+.kpi-card strong{font-size:28px;color:var(--ink);line-height:1.15}
+
+/* Dialogs (Strict A11y Rules) */
+dialog{
+  border:0;
+  border-radius:20px;
+  padding:0;
+  max-width:620px;
+  width:calc(100% - 28px);
+  max-height:calc(100vh - 36px);
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 24px 60px rgba(15,46,43,.28);
+  overflow:auto;
+}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{
+  background:rgba(15,46,43,.55);
+  backdrop-filter:blur(3px);
+  overflow:hidden;
+  overscroll-behavior:contain;
+}
+.dlg-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2;
+}
+.dlg-body{padding:20px}
+.dlg-foot{
+  display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;
+  padding:14px 20px;border-top:1px solid var(--line);background:#f9fdfc;
+}
+.icon-close{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center;
+}
+.icon-close:hover{background:var(--soft)}
+
+/* Receipt styling */
+.receipt-paper{
+  border:1.5px dashed var(--line);
+  border-radius:14px;
+  padding:18px;
+  background:#fcfffe;
+}
+.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}
+.receipt-total{border-top:2px solid var(--ink);margin-top:8px;padding-top:10px;font-weight:800;font-size:17px}
+
+/* Floating Triage Bot */
+.triage-fab{
+  position:fixed;right:18px;bottom:18px;z-index:50;
+  background:var(--teal);color:#fff;border:0;border-radius:999px;
+  padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer;
+  display:flex;align-items:center;gap:9px;
+  box-shadow:0 12px 30px rgba(15,118,110,.36);
+}
+.triage-fab:hover{background:var(--teal-dark)}
+.triage-panel{
+  position:fixed;right:18px;bottom:76px;z-index:55;
+  width:min(370px,calc(100vw - 24px));
+  max-height:min(540px,calc(100vh - 104px));
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 22px 50px rgba(15,46,43,.24);
+  display:none;flex-direction:column;overflow:hidden;
+}
+.triage-panel.open{display:flex}
+.triage-head{
+  background:var(--ink);color:#fff;padding:13px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.triage-warn{
+  background:#fff7ed;color:#9a3412;font-size:11.5px;
+  padding:7px 12px;border-bottom:1px solid #fed7aa;
+}
+.triage-msgs{
+  padding:12px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;
+  background:#f8fcfb;
+}
+.msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.45}
+.msg-bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg-user{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg-urgent{background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;align-self:flex-start}
+.triage-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);background:#fff}
+.triage-chips button{
+  font-size:12px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);
+  background:var(--soft);color:var(--teal-dark);font-weight:600;cursor:pointer;
+}
+.triage-form{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.triage-form input{flex:1;min-width:0}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;
+  font-size:13.5px;font-weight:600;box-shadow:0 14px 32px rgba(0,0,0,.24);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Footer */
+.site-footer{
+  background:var(--ink);color:#cde8e4;padding:34px 0 24px;font-size:13.5px;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;margin-bottom:20px}
+.site-footer h4{color:#fff;margin:0 0 10px;font-size:14.5px}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;font-size:12.5px;color:#99c7c1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Responsive */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stepper{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  #doc-detail-grid,#book-layout,#admin-queue-grid,#admin-crud-grid{grid-template-columns:1fr !important}
+}
+@media (max-width:740px){
+  .menu-btn{display:grid}
+  .nav-links{
+    display:none;
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:12px 18px;flex-direction:column;align-items:stretch;
+    box-shadow:0 16px 32px rgba(15,46,43,.12);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:10px 12px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .hero-box{padding:22px}
+  .hero-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .hero-stats strong{font-size:18px}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+@media print{
+  body > *:not(#dlg-receipt){display:none !important}
+  #dlg-receipt{
+    display:block !important;position:static !important;
+    max-width:100% !important;width:100% !important;max-height:none !important;
+    box-shadow:none !important;border:0 !important;
+  }
+  #dlg-receipt .dlg-head,#dlg-receipt .dlg-foot{display:none !important}
+}
+</style>
+<style>@media(max-width:480px){.brand{min-width:0;flex-shrink:1;font-size:16px}.brand small{display:none}}</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={"\" ditambah ke katalog!":"\" added to the catalogue!","\" telah dikemas kini!":"\" has been updated!","# (# ulasan)":"# (# reviews)","# Bintang — Baik":"# stars — Good","# Bintang — Kurang Memuaskan":"# stars — Less Memuaskan","# Bintang — Sangat Memuaskan":"# stars — Sangat Memuaskan","# Bintang — Sederhana":"# stars — Medium","# Dis #":"# Dec #","# Dis # • #:#":"# Dec # • #:#","# biji setiap # jam bila demam (selepas makan)":"# pcs every # hours for fever (after meals)","# biji setiap # jam jika sakit tekak":"# pcs every # hours for a sore throat","# daripada # bintang":"# of # stars","# orang":"# people","# slot hari ini":"# slots today","# tahun pengalaman":"# years of experience","#. Butiran Pesakit & Pengesahan":"#. Patient Details & Confirmation","#. Pilih Doktor":"#. Choose a Doctor","#. Pilih Tarikh & Slot Masa Tersedia":"#. Choose an Available Date & Time Slot","(# ulasan)":"(# reviews)","(1 ulasan)":"(1 reviews)","(RM #) bersama":"(RM #) with","(Sedia)":"(Ready)",".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.",".join(' • ')) : 'Pemeriksaan Am":".join(' • ')) : 'General Check-up","1 Bintang — Lemah":"1 stars — Weak","1 giliran":"1 turns","1 selesai":"1 done","1. Pilih Servis Klinik":"1. Choose a Clinic Service","<!-- Seksyen":"<!-- Sections","AKAUN BAHARU":"NEW ACCOUNT","AKSES PANTAS DEMO":"QUICK DEMO ACCESS","AKSES PORTAL":"PORTAL ACCESS","AMARAN KECEMASAN":"EMERGENCY WARNING","APT-# • Giliran A-#":"APT-# • Queue A-#","Ahad":"Sunday","Akaun pesakit berjaya didaftarkan!":"Patient account registered!","Akses Staf & Doktor Diperlukan":"Staff & Doctor Access Required","Aktif":"Active","Aktif: Dr. Amirah Hakim":"Active: Dr. Amirah Hakim","Am / Saringan / Kulit":"Am / Screening / Skin","Anak saya tidak menangis langsung semasa vaksinasi. Sangat sabar dan mesra.":"My child did not cry at all during the vaccination. Very patient and friendly.","Anda telah log keluar.":"You have logged out.","Anggaran":"Estimate","Awam":"Public","BARU":"NEW","Bahasa":"Language","Bahasa Melayu, Inggeris":"Malay, English","Bahasa Melayu, Inggeris, Arab":"Malay, English, Arabic","Bahasa Melayu, Inggeris, Mandarin":"Malay, English, Mandarin","Bahasa Melayu, Inggeris, Tamil":"Malay, English, Tamil","Bahasa Pertuturan":"Languages Spoken","Banyakkan berehat dan minum air secukupnya. Hubungi klinik jika simptom berlarutan.":"Get plenty of rest and drink enough water. Contact the clinic if symptoms continue.","Banyakkan minum air suam dan rehat mencukupi selama # hari. Datang semula jika demam melebihi #°C.":"Drink plenty of water and get enough rest for # days. Come back if the fever passes #°C.","Bar Penukar Mod Demo":"Demo Mode Switcher Bar","Batal":"Cancel","Batal Sunting":"Cancel Edit","Batal Temujanji":"Cancel Appointment","Belum ada rekod rawatan selesai. Apabila doktor melengkapkan rawatan di Portal Admin, preskripsi anda akan muncul di sini serta-merta.":"No completed treatment records yet. When the doctor completes the treatment in the Admin Portal, your prescription will appear here instantly.","Belum ada ulasan.":"No reviews yet.","Belum dipilih":"Not selected","Berjaya log masuk sebagai Doktor / Kaunter.":"Berjaya log masuk sebagai Doktor / Counter.","Berjaya log masuk sebagai Pesakit.":"Logged in as Patient.","Berpengalaman luas dalam penjagaan kesihatan keluarga menyeluruh, pengurusan penyakit kronik serta kesihatan ibu dan wanita.":"Extensive experience in complete family healthcare, chronic disease management and maternal and women's health.","Bilik Rawatan 1":"Treatment Room 1","Bilik Rawatan 1 • Dr. Suresh Nair":"Treatment Room 1 • Dr. Suresh Nair","Buka Rekod Rawatan & Preskripsi":"Open Treatment Records & Prescriptions","Buka menu navigasi":"Open navigation menu","Butiran Pesakit":"Patient Details","CSS templat disalin":"Template CSS copied","Caj Rundingan (RM)":"Consultation Charge (RM)","Caj Rundingan Asas":"Basic Consultation Fee","Caj Ubat / Prosedur (RM)":"Medicine / Procedure Charge (RM)","Cari kod, giliran atau nama pesakit...":"Search code, queue number or patient name...","Cari servis":"Search services","Cari servis (cth. vaksin, kulit)...":"Search services (e.g. vaccines, skin)...","Carta Bar Temujanji Mengikut Servis":"Bar Chart of Appointments by Service","Carta bar jumlah temujanji mengikut servis":"Bar chart of total appointments by service","Catatan":"Notes","Catatan: Semakan susulan kesihatan wanita.":"Note: Follow-up women's health check.","Cetak Resit Lawatan":"Print Visit Receipt","Cipta profil pesakit untuk mengurus temujanji, preskripsi dan resit lawatan.":"Create a patient profile to manage appointments, prescriptions and visit receipts.","Cuba aliran penuh antara Pesakit dan Doktor tanpa menaip kata laluan.":"Try the full flow between Patient and Doctor without typing a password.","Cuti":"Leave","DIREKTORI DOKTOR":"DOCTOR DIRECTORY","DIREKTORI SERVIS":"SERVICE DIRECTORY","Daftar & Masuk Portal":"Register & Enter Portal","Daftar Akaun":"Register Account","Daftar Akaun Pesakit":"Register Patient Account","Data contoh templat — bukan dokumen perubatan atau cukai sebenar.":"Template sample data — bukan dokumen perubatan atau cukai sebenar.","Data demo MediSentosa telah ditetapkan semula.":"MediSentosa demo data has been reset.","Demam ringan # hari dan sakit tekak.":"Mild fever for # days and a sore throat.","Dermatologi & Rawatan Kulit":"Dermatology & Skin Treatment","Dibatalkan":"Cancelled","Dikemas kini masa nyata":"Updated in real time","Dipilih":"Selected","Dirawat oleh":"Treated by","Dis":"Dec","Doktor":"Doctor","Doktor Bertauliah":"Certified Doctors","Doktor Bertauliah & Berpengalaman":"Certified & Experienced Doctors","Doktor Bertugas":"Doctors on Duty","Doktor Merawat":"Treating Doctor","Doktor tidak ditemui":"Doctor not found","Dr. Amirah Hakim • Panggil giliran, tulis preskripsi & urus servis.":"Dr. Amirah Hakim • Call the queue, write prescriptions & manage services.","E-mel":"Email","E-mel atau kata laluan tidak sah. (Kata laluan demo: demo#)":"Invalid email or password. (Demo password: demo#)","Esok":"Tomorrow","Fokus kepada rawatan ekzema, alergi kulit, jerawat kronik dan pendidikan rutin penjagaan kulit berasaskan bukti.":"Focuses on treating eczema, skin allergies, chronic acne and evidence-based skincare routine education.","Gagal salin":"Copy failed","Giliran":"Queue","Giliran anda sekarang! Sila masuk ke bilik doktor.":"It's your turn now! Please enter the doctor's room.","HTML + CSS div.demo-bar disalin":"HTML + CSS div.demo-bar copied","HTML + CSS div.disclaimer-bar disalin":"HTML + CSS div.disclaimer-bar copied","HTML + CSS footer.site-footer disalin":"HTML + CSS footer.site-footer copied","HTML + CSS header.site-header disalin":"HTML + CSS header.site-header copied","Hantar":"Send","Hantar Ulasan":"Send review","Hantar Ulasan Anda":"Send Your Review","Harga Asas (RM)":"Base Price (RM)","Hari Ini":"Today","Helo! Saya Pembantu Triage MediSentosa. Ceritakan simptom ringan anda atau pilih topik di bawah untuk padanan doktor dan semakan slot hari ini.":"Hello! I'm the MediSentosa Triage Assistant. Describe your mild symptoms or choose a topic below for a doctor match and today's slots.","Ikon Emoji":"Emoji Icon","Ikut arahan pada label ubat":"Follow the instructions on the medicine label","Isnin & Ahad":"Monday & Sunday","Isnin – Jumaat":"Monday – Friday","Isnin – Khamis":"Monday – Thursday","JS seksyen div.demo-bar disalin (# baris)":"JS for section div.demo-bar copied (# lines)","JS seksyen header.site-header disalin (# baris)":"JS for section header.site-header copied (# lines)","JS templat disalin":"Template JS copied","JUMLAH DIBAYAR":"TOTAL PAID","Jadual":"Schedule","Jadual Mingguan":"Weekly schedule","Jangkitan Saluran Pernafasan Atas Ringan (URTI)":"Mild Upper Respiratory Tract Infection (URTI)","Jumaat – Sabtu":"Friday – Saturday","Jumlah Hasil Terkumpul":"Total Revenue Collected","Jumlah Temujanji":"Total Appointments","Jun":"June","KAUNTER PANGGILAN GILIRAN":"QUEUE CALL COUNTER","Kami cadangkan":"We suggest","Kanak-kanak":"Children","Kata Laluan":"Password","Kategori":"Category","Ke portal anda":"To your portal","Keluar":"Out","Keluarga":"Family","Kemas Kini Servis":"Update Service","Kembali":"Back","Kembali ke Semua Doktor":"Back to All Doctors","Kepercayaan Komuniti Setempat":"Trusted by the Local Community","Kesihatan Wanita":"Women's Health","Kesihatan Wanita • Dr. Amirah Hakim • # Dis # #:#":"Women's Health • Dr. Amirah Hakim • # Dec # #:#","Klinik Dibuka Sekarang":"Clinic Open Now","Klinik MediSentosa mengendalikan kes rawatan pesakit luar. Untuk sakit dada, strok, sesak nafas atau kecederaan parah, sila terus ke hospital atau dail #.":"Klinik MediSentosa handles outpatient cases. For chest pain, stroke, shortness of breath or serious injury, go straight to hospital or dial #.","Kod / Giliran":"Code / Queue","Kod Tempahan":"Booking Code","Kod seterusnya":"Next code","Komen Rawatan":"Treatment Comment","Kongsikan pengalaman lawatan anda bersama doktor ini...":"Share your visit experience with this doctor...","Kulit":"Skin","Langkah tempahan":"Booking steps","Lawatan Klinik":"Clinic Visit","Lebih Pantas & Telus":"Faster & More Transparent","Lihat # Servis & Harga":"See # Services & Prices","Lihat Semua Doktor":"View All Doctors","Lihat di Portal Pesakit":"View in the Patient Portal","Log Masuk":"Log In","Log Masuk 1-Klik":"1-Click Login","Log Masuk Biasa":"Regular Login","Log Masuk MediSentosa":"MediSentosa Login","Log Masuk Untuk Akses Rekod Anda":"Log In to Access Your Records","Log masuk":"Log in","Log masuk demo Doktor / Kaunter aktif.":"Demo Doctor / Counter login active.","Log masuk demo pesakit aktif.":"Demo patient login active.","Log masuk demo sebagai Doktor / Kaunter.":"Demo login as Doctor / Counter.","Log masuk demo sebagai Pesakit":"Demo login as Patient","Log masuk demo sebagai Pesakit: Nurul Aina Binti Razak":"Demo login as Patient: Nurul Aina Binti Razak","Log masuk: Dr. Amirah Hakim":"Login: Dr. Amirah Hakim","Log masuk: Nurul Aina Binti Razak":"Login: Nurul Aina Binti Razak","Log masuk: Ujian":"Login: Test","Lozenges Pelega Tekak":"Throat Lozenges","MBBS (IMU), Dip. Dermatology • # slot hari ini":"MBBS (IMU), Dip. Dermatology • # slots today","MBBS (IMU), Dip. Dermatology • # tahun pengalaman":"MBBS (IMU), Dip. Dermatology • # years of experience","MBBS (UM), FRACGP • # slot hari ini":"MBBS (UM), FRACGP • # slots today","MBBS (UM), FRACGP • # tahun pengalaman":"MBBS (UM), FRACGP • # years of experience","MBBS (USM), Dip. Occupational Health • # slot hari ini":"MBBS (USM), Dip. Occupational Health • # slots today","MBBS (USM), Dip. Occupational Health • # tahun pengalaman":"MBBS (USM), Dip. Occupational Health • # years of experience","MD (UKM), MRCPCH • # slot hari ini":"MD (UKM), MRCPCH • # slots today","MD (UKM), MRCPCH • # tahun pengalaman":"MD (UKM), MRCPCH • # years of experience","Maaf, slot ini baru sahaja ditempah. Sila pilih slot lain.":"Sorry, this slot was just booked. Please choose another slot.","Mac":"Mar","Masa Dipilih":"Selected Time","Masuk Demo (doktor@medisentosa.my)":"Enter Demo (doktor@medisentosa.my)","Masuk Demo (pesakit@medisentosa.my)":"Enter Demo (pesakit@medisentosa.my)","Masukkan e-mel dan kata laluan akaun anda atau guna log masuk demo 1-klik di sebelah.":"Enter your account email and password or use the 1-click demo login beside.","Mei":"May","Memanggil giliran":"Calling queue number","Memaparkan doktor bertugas untuk servis":"Showing doctors on duty for the service","Menukar jadual untuk":"Changing the schedule for","Menunggu":"Waiting","Mesra kanak-kanak dan memberi tumpuan kepada rawatan jangkitan pernafasan pediatrik, pemantauan tumbesaran serta jadual vaksinasi.":"Child-friendly, focusing on paediatric respiratory infections, growth monitoring and vaccination schedules.","Mod Awam diaktifkan.":"Public Mode activated.","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Nama Anda":"Your name","Nama Penuh":"Full Name","Nama Penuh Pesakit":"Patient's Full Name","Nama Servis":"Service name","Nasihat Doktor":"Doctor's Advice","Nasihat rehat, pemakanan atau tarikh susulan...":"Advice on rest, diet or follow-up date...","Navigasi utama":"Main Navigation","No. Giliran":"Queue no.","No. Pengenalan (Contoh)":"No. Introduction (Sample)","No. Ruj":"No. Ref","No. Telefon":"Phone no.","Nombor Giliran":"Queue number","Nombor Giliran Anda: A-#":"Your Queue Number: A-#","Nombor Seterusnya":"Next Number","Nota & Nasihat Doktor":"Doctor's Notes & Advice","Nota Doktor":"Doctor's Notes","Notis Kecemasan Perubatan":"Medical Emergency Notice","Nurul Aina • Lihat giliran, tukar jadual, baca preskripsi & cetak resit.":"Nurul Aina • See your turn, change the schedule, read prescriptions & print receipts.","Okt":"Oct","PAPAN GILIRAN LANGSUNG":"LIVE QUEUE BOARD","PASUKAN PERUBATAN":"MEDICAL TEAM","PORTAL DOKTOR & KAUNTER":"DOCTOR & COUNTER PORTAL","PORTAL PESAKIT":"PATIENT PORTAL","Padam":"Delete","Pakar dalam saringan pencegahan penyakit tidak berjangkit, tafsiran ujian darah makmal serta rawatan prosedur ringan.":"Expert in preventive screening for non-communicable diseases, interpreting lab blood tests and minor procedures.","Pakej profil kesihatan penuh merangkumi tekanan darah, gula puasa, kolesterol, fungsi hati dan buah pinggang.":"A full health profile package covering blood pressure, fasting sugar, cholesterol, liver and kidney function.","Panggil":"Call","Panggil Pesakit Seterusnya":"Call Next Patient","Panggil Seterusnya":"Call Next","Papan Giliran":"Queue Board","Papan Kaunter":"Counter Board","Papan giliran semasa":"Current queue board","Paracetamol #mg | # biji setiap # jam selepas makan":"Paracetamol #mg | # tablets every # hours after meals","Pediatrik & Imunisasi":"Paediatrics & Immunisation","Pediatrik & Kanak-kanak":"Paediatrics & Children","Pediatrik & Kanak-kanak, Vaksinasi & Imunisasi, Rawatan Luka & Prosedur":"Paediatrics & Children, Vaccination & Immunisation, Wound Care & Procedures","Pelawat Awam":"Public Visitor","Pembantu Triage":"Triage Assistant","Pembantu Triage Awal":"Early Triage Assistant","Pembantu Triage MediSentosa":"MediSentosa Triage Assistant","Pemeriksaan Am":"General Check-up","Pemeriksaan Am (APT-#)":"General Check-up (APT-#)","Pemeriksaan Am, Pediatrik & Kanak-kanak, Saringan Kesihatan, Kesihatan Wanita":"General Check-up, Paediatrics & Children, Health Screening, Women's Health","Pemeriksaan Am, Saringan Kesihatan, Vaksinasi & Imunisasi, Ujian Darah & Makmal, Rawatan Luka & Prosedur":"General Check-up, Health Screening, Vaccination & Immunisation, Blood Tests & Lab, Wound Care & Procedures","Pemeriksaan antenatal awal, rundingan kesihatan hormon, saringan pap smear dan penjagaan ibu.":"Early antenatal check-ups, hormone health consultations, pap smear screening and maternal care.","Pemeriksaan antenatal yang teliti, tidak tergesa-gesa dan sangat membantu.":"Thorough antenatal check-ups, never rushed and very helpful.","Pencegahan":"Prevention","Pencucian luka steril, penukaran balutan pasca pembedahan, penyingkiran jahitan dan nebuliser.":"Sterile wound cleaning, post-surgery dressing changes, stitch removal and nebuliser.","Penerangan":"Description","Penerangan Dr. Amirah sangat jelas dan lembut. Anak dan saya sangat selesa berjumpa beliau.":"Penerangan Dr. Amirah is very clear and gentle. Anak dan saya sangat selesa berjumpa beliau.","Pengambilan sampel darah pantas dengan keputusan terperinci bersama ulasan doktor dalam # jam.":"Quick blood sampling with detailed results and a doctor's review within # hours.","Pengenalan klinik":"About the clinic","Pengurusan Klinik MediSentosa":"Klinik MediSentosa Management","Penilaian":"Assessment","Penilaian ekzema, ruam alergi, jerawat, jangkitan kulat kulit dan pelan penjagaan kulit selamat.":"Assessment of eczema, allergic rashes, acne, fungal skin infections and safe skincare plans.","Penjagaan Kesihatan Keluarga":"Family Healthcare","Penuh":"Full","Perubatan Keluarga & Kesihatan Wanita":"Family Medicine & Women's Health","Pesakit":"Patient","Pesakit Hari Ini":"Patients Today","Pesakit Menunggu":"Patients Waiting","Pesakit baharu?":"New patient?","Pilih Doktor":"Choose a Doctor","Pilih Masa Tersedia":"Choose an Available Time","Pilih Servis":"Choose a Service","Pilih doktor mengikut kepakaran, bahasa pertuturan dan jadual mingguan. Klik mana-mana profil untuk membaca atau menghantar ulasan pesakit.":"Choose doctors by specialty, language and weekly schedule. Click any profile to read or send patient reviews.","Pilih servis, doktor dan slot masa sebenar untuk mendapatkan kod tempahan serta nombor giliran segera.":"Choose a service, doctor and real time slot to get a booking code and queue number right away.","Pilihan slot masa":"Time slot options","Portal Doktor & Kaunter":"Doctor & Counter Portal","Portal Pesakit":"Patient Portal","Preskripsi Ubat":"Medicine Prescription","Preskripsi Ubat (Satu ubat setiap baris: Nama Ubat | Dos & Arahan)":"Medicine Prescription (One per line: Medicine Name | Dose & Instructions)","Profil":"Profile","Profil, Jadual & Ulasan":"Profile, Schedule & Reviews","Prosedur":"Procedure","Pulih":"Recovered","Pulihkan semua temujanji, rekod preskripsi, ulasan dan servis kepada keadaan awal.":"Restore all appointments, prescription records, reviews and services to the original state.","Purata Menunggu":"Average Wait","RESIT RASMI":"OFFICIAL RECEIPT","Rawat & Preskripsi":"Treat & Prescribe","Rawatan":"Treatment","Rawatan Kulit & Alergi":"Skin & Allergy Treatment","Rawatan Kulit & Alergi • Dr. Lim Mei Ling • # Dis # #:#":"Skin & Allergy Treatment • Dr. Lim Mei Ling • # Dec # #:#","Rawatan Kulit & Alergi, Ujian Darah & Makmal":"Skin & Allergy Treatment, Blood Tests & Lab","Rawatan Luka & Prosedur":"Wound Care & Procedures","Rawatan Selesai":"Treatment Completed","Rawatan Selesai • # Dis #":"Treatment Completed • # Dec #","Rawatan Telus Dengan Harga Jelas":"Transparent Treatment at Clear Prices","Rawatan bersama Dr. Amirah Hakim":"Treatment with Dr. Amirah Hakim","Rawatan bersama Dr. Faizal Iskandar":"Treatment with Dr. Faizal Iskandar","Rawatan khusus bayi dan kanak-kanak, semakan tumbesaran, demam kanak-kanak serta nasihat pemakanan.":"Special care for babies and children, growth checks, childhood fevers and nutrition advice.","Resit":"Receipts","Ringkasan Slot Hari Ini":"Today's Slot Summary","Ringkasan Tempahan":"Booking Summary","Ringkasan skop rawatan...":"Summary of treatment scope...","Ruam alergi yang saya alami berbulan-bulan pulih selepas ikut preskripsi Dr. Lim.":"The allergic rash I had for months healed after following the prescription by Dr. Lim.","Ruam kering di bahagian lengan.":"Dry rash on the arm.","Rundingan":"Negotiation","Rundingan doktor untuk demam, batuk, selsema, sakit tekak, gastrik dan pemeriksaan asas kesihatan.":"Doctor consultation for fever, cough, flu, sore throat, gastric problems and basic health checks.","SERVIS UTAMA":"MAIN SERVICES","STATUS GILIRAN LANGSUNG ANDA":"YOUR LIVE QUEUE STATUS","Sabtu":"Saturday","Sahkan & Jana Nombor Giliran":"Confirm & Generate Queue Number","Salin CSS":"Copy CSS","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Saringan":"Screening","Saringan Kesihatan":"Health Screening","Saringan Kesihatan & Perubatan Am":"Health Screening & General Medicine","Saringan Kesihatan • Dr. Suresh Nair":"Health Screening • Dr. Suresh Nair","Saringan kesihatan":"Health Screening","Saringan tahunan dan ujian kolesterol.":"Annual screening and cholesterol test.","Sedang Dilayan":"Now Serving","Sedang berada dalam sesi rawatan doktor":"In a treatment session with the doctor","Sederhana":"Medium","Sejarah Perubatan & Preskripsi Doktor":"Medical History & Doctor's Prescriptions","Sejarah Perubatan & Preskripsi Doktor (#)":"Medical History & Doctor's Prescriptions (#)","Sejarah Perubatan & Preskripsi Doktor (1)":"Medical History & Doctor's Prescriptions (1)","Sekarang Dilayan":"Now Serving","Sekarang dilayan di klinik":"Now serving at the clinic","Seksyen":"Sections","Selamat Datang":"Welcome","Selamat Datang, Nurul Aina Binti Razak":"Welcome, Nurul Aina Binti Razak","Selamat Datang, Ujian":"Welcome, Test","Selamat kembali":"Welcome back","Selamat kembali, Ujian!":"Welcome back, Test!","Selasa – Sabtu":"Tuesday – Saturday","Selesai":"Done","Semak Giliran Saya":"Check My Turn","Semak di Papan Kaunter":"Check on the Counter Board","Semak nombor giliran secara langsung, tukar jadual temujanji, lihat preskripsi doktor dan cetak resit lawatan anda.":"Check your queue number live, change appointments, see the doctor's prescriptions and print your visit receipt.","Semakan susulan kesihatan wanita.":"Women's health follow-up check.","Semua":"All","Semua # Servis":"All # Services","Semua Temujanji":"All Appointments","Semua caj rundingan asas dipaparkan secara telus. Sebarang kemas kini servis di Portal Admin akan dipaparkan di sini serta-merta.":"All basic consultation charges are shown transparently. Any service updates in the Admin Portal appear here instantly.","Semua data demo ditetapkan semula.":"All demo data has been reset.","Semua doktor bertugas":"All doctors on duty","Semua pesakit dalam barisan telah dilayan.":"All patients in the queue have been served.","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Senarai Doktor":"Doctor List","Senarai Menunggu":"Waiting list","Senarai Menunggu (#)":"Waiting List (#)","Senarai Servis Aktif":"Active Service List","Servis":"Service","Servis \"":"Service \"","Servis & Doktor":"Services & Doctors","Servis Disediakan":"Services Offered","Servis Klinik":"Clinic Services","Servis Klinik & Harga Telus":"Clinic Services & Transparent Prices","Servis baharu":"New service","Servis baharu \"":"New service \"","Servis dipadam daripada katalog.":"Service deleted from the catalogue.","Sesuai untuk":"Suitable for","Set Semula Data Demo":"Reset Demo Data","Seterusnya: Butiran Pesakit":"Next: Patient Details","Seterusnya: Pilih Doktor":"Next: Choose a Doctor","Seterusnya: Tarikh & Masa":"Next: Date & Time","Sila kembali ke senarai doktor.":"Please go back to the doctor list.","Sila pilih satu slot masa yang tersedia dahulu.":"Please choose an available time slot first.","Sila pilih slot masa baharu.":"Please choose a new time slot.","Sila pilih slot masa dahulu.":"Please choose a time slot first.","Simpan Perubahan":"Save Changes","Simptom Ringkas / Catatan Tambahan":"Short Symptoms / Extra Notes","Simptom yang dinyatakan memerlukan penilaian kecemasan segera. Sila dail":"The symptoms described need urgent emergency assessment. Please dial","Slot Hari Ini":"Today's Slots","Slot Tersedia Hari Ini":"Slots Available Today","Slot hari ini":"Today's Slots","Slot hari ini (#)":"Today's slots (#)","Slot masa diperlukan.":"A time slot is required.","Slot masa telah dikunci secara automatik dan nombor giliran anda telah dimasukkan ke papan kaunter klinik.":"The time slot is locked automatically and your queue number has been added to the clinic's counter board.","Slot tersedia hari ini":"Slots Available Today","Slot yang bertanda":"Slots marked","Statistik & Data":"Statistics & Data","Sudah ada akaun?":"Already have an account?","Sunting":"Edit","TEMPAHAN DALAM TALIAN":"ONLINE BOOKING","Tafsiran keputusan darah sangat mudah difahami beserta pelan pemakanan praktikal.":"The blood test results were explained very clearly, with a practical meal plan.","Taip simptom ringan atau soalan...":"Type mild symptoms or a question...","Talian Kecemasan: #":"Emergency Line: #","Tambah Servis Baharu":"Add New service","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","Tambah ke Katalog":"Add ke Katalog","Tarikh":"Date","Tarikh & Masa":"Date & Time","Tarikh & Slot":"Date & Slot","Tarikh Baharu":"New Date","Tarikh Lawatan":"Visit Date","Tarikh Selesai":"Completion Date","Tempah":"Book","Tempah Bersama Doktor":"Book With a Doctor","Tempah Lagi":"Book again","Tempah Servis Ini":"Book This Service","Tempah Slot Sekarang":"Book a Slot Now","Tempah Temujanji":"Book an Appointment","Tempah Temujanji Baharu":"Book a New Appointment","Tempah Temujanji Klinik":"Book a Clinic Appointment","Tempah Temujanji Sekarang":"Book an Appointment Now","Tempah sekarang":"Book now","Tempah slot doktor sebenar dalam talian, pantau nombor giliran secara langsung, dan akses rekod preskripsi serta resit digital anda di satu portal.":"Book real doctor slots online, watch your queue number live, and access your prescriptions and digital receipts in one portal.","Tempahan":"Bookings","Tempahan Anda Berjaya!":"Your Booking Was Successful!","Tempoh (minit)":"Duration (minutes)","Tempoh anggaran: # minit":"Estimated duration: # minutes","Temui Pasukan Doktor Kami":"Meet Our Team of Doctors","Temujanji":"Appointments","Temujanji Akan Datang":"Upcoming Appointments","Temujanji Akan Datang (#)":"Upcoming Appointments (#)","Temujanji Akan Datang (1)":"Upcoming Appointments (1)","Temujanji Disahkan":"Appointment Confirmed","Terima kasih! Ulasan anda telah disiarkan.":"Thank you! Ulasan anda telah disiarkan.","Tersedia":"Available","Tetapan Data Demo":"Demo Data Settings","Tiada pesakit menunggu dalam barisan.":"No patients waiting in the queue.","Tiada pesakit sedang dilayan sekarang.":"No patient is being served now.","Tiada rekod ditemui.":"No records found.","Tiada servis sepadan dengan carian anda.":"No services match your search.","Tiada temujanji aktif buat masa ini.":"No active appointments right now.","Tindakan":"Action","Tukar Jadual":"Change Schedule","Tukar Slot":"Change Slot","Tutup pembantu triage":"Close triage assistant","ULASAN PESAKIT":"PATIENT REVIEWS","Ujian":"Test","Ujian Darah & Makmal":"Blood Tests & Lab","Ulasan Pesakit":"Patient Reviews","Untuk masalah kulit/alergi ringan, kami cadangkan":"For mild skin/allergy problems, we suggest","Untuk penjagaan kesihatan wanita, cadangan terbaik ialah":"For women's healthcare, our best suggestion is","Untuk simptom am seperti demam, batuk atau selsema ringan, kami cadangkan":"For general symptoms such as fever, cough or mild flu, we suggest","Urus Servis & Doktor":"Manage Services & Doctors","Urus papan giliran langsung, masukkan rekod rawatan & preskripsi pesakit, serta kemas kini katalog servis klinik.":"Manage the live queue board, enter treatment records & prescriptions, and update the clinic's service catalogue.","Utama":"Home","Vaksin influenza tahunan, pneumokokal, vaksin kanak-kanak serta vaksinasi umrah dan perjalanan.":"Annual influenza vaccine, pneumococcal, childhood vaccines, and umrah and travel vaccinations.","Vaksinasi & Imunisasi":"Vaccination & Immunisation","Vitamin C #mg | # biji sehari selepas sarapan":"Vitamin C #mg | # tablets a day after breakfast","a@b.my • Ujian":"a@b.my • Test","atau guna":"or use","atau pergi ke Jabatan Kecemasan hospital terdekat sekarang juga.":"or go to the nearest hospital Emergency Department right away.","baris)":"row)","berjaya disahkan!":"confirmed successfully!","bersama":"with","cth. Ahmad Zaki":"E.g. Ahmad Zaki","cth. Amirul Hakim":"E.g. Amirul Hakim","cth. Demam sejak semalam, alahan ubat jika ada...":"E.g. Demam sejak semalam, alahan ubat jika ada...","cth. Demam virus ringan / Ekzema setempat":"E.g. Demam virus ringan / Ekzema setempat","cth. Fisioterapi Ringan":"E.g. Fisioterapi Ringan","cth. Nurul Aina Binti Razak":"E.g. Nurul Aina Binti Razak","daftar":"register","dari":"from","daripada # bintang":"out of # stars","di hadapan anda.":"in front of you.","dibatalkan.":"cancelled.","dipulihkan ke senarai menunggu.":"returned to the waiting list.","dis ?":"dec ?","disalin":"copied","ditambah ke katalog!":"added to the catalogue!","ditukar ke":"changed to","doktor":"doctor","giliran":"queue","hanya":"only","kini sedang dilayan.":"is now being served.","lagi":"more","masuk":"login","minit":"minutes","orang":"people","pada tarikh tersebut.":"on that date.","pesakit":"patient","segera.":"immediately.","seksyen":"sections","sel ?":"tue ?","selesai":"done","selesai! Preskripsi & resit kini boleh dilihat di Portal Pesakit.":"done! Preskripsi & resit kini boleh dilihat di Portal Pesakit.","servis":"service","slot":"slots","slot hari ini":"today's Slots","sudah ditempah untuk":"is already booked for","telah dibatalkan dan slot masa dilepaskan.":"has been cancelled and the time slot released.","telah dikemas kini!":"has been updated!","tempah":"book","templat":"templates","ulasan pesakit)":"patient reviews)","ulasan)":"reviews)","utama":"home","“Anak saya tidak menangis langsung semasa vaksinasi. Sangat sabar dan mesra.”":"“My child did not cry at all during the vaccination. Very patient and friendly.”","“Pemeriksaan antenatal yang teliti, tidak tergesa-gesa dan sangat membantu.”":"“Thorough antenatal check-ups, never rushed and very helpful.”","“Penerangan Dr. Amirah sangat jelas dan lembut. Anak dan saya sangat selesa berjumpa beliau.”":"“The explanation from Dr. Amirah is very clear and gentle. My child and I feel very comfortable seeing him.”","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+
+<div class="demo-bar" aria-label="Demo Mode Switcher Bar">
+  <div class="wrap">
+    <div class="demo-group">
+      <span class="demo-label">Demo Mode:</span>
+      <button type="button" class="demo-pill" data-role-switch="public">Public</button>
+      <button type="button" class="demo-pill" data-role-switch="patient">Patient (pesakit@medisentosa.my)</button>
+      <button type="button" class="demo-pill" data-role-switch="admin">Doctor / Counter (doktor@medisentosa.my)</button>
+    </div>
+    <div class="demo-group">
+      <span id="demo-status-text" style="font-size:12px;color:#b2e3dd"></span>
+      <button type="button" class="demo-reset" id="btn-reset-demo">Reset Demo Data</button>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer-bar">
+  <strong>Template Disclaimer:</strong> Template sample data — not real medical advice. For medical emergencies, please dial <strong>999</strong> immediately.
+</div>
+
+<header class="site-header">
+  <div class="wrap nav-inner">
+    <a href="#utama" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>MediSentosa<small>Family Clinic &amp; General Treatment</small></span>
+    </a>
+
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links" id="main-nav">
+        <li><a href="#utama" data-nav="utama">Home</a></li>
+        <li><a href="#servis" data-nav="servis">Service</a></li>
+        <li><a href="#doktor" data-nav="doktor">Doctor</a></li>
+        <li><a href="#tempah" data-nav="tempah">Book</a></li>
+        <li><a href="#pesakit" data-nav="pesakit">Patient Portal</a></li>
+        <li><a href="#admin" data-nav="admin">Counter &amp; Doctor</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <div id="nav-auth-slot"></div>
+      <button type="button" class="menu-btn" id="btn-menu" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="wrap" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Klinik MediSentosa</h4>
+        <p style="margin:0 0 8px;color:#b2dcd7">Transparent, friendly and organised family healthcare — with a live queue system and digital patient records.</p>
+        <p style="margin:0;font-size:12.5px;color:#8cc8c0">No. 18, Jalan Sentosa 2/4, 43000 Kajang, Selangor • Tel: 03-8890 4512</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#servis">Services &amp; Price List</a></li>
+          <li><a href="#doktor">Doctor Directory</a></li>
+          <li><a href="#tempah">Book an Appointment</a></li>
+          <li><a href="#pesakit">Patient Portal</a></li>
+          <li><a href="#admin">Doctor &amp; Counter Portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Operating Hours</h4>
+        <ul>
+          <li>Monday – Friday: 08:00 – 22:00</li>
+          <li>Saturday – Sunday: 09:00 – 20:00</li>
+          <li>Public Holidays: 09:00 – 17:00</li>
+          <li style="color:#fdba74;font-weight:700">Emergency: Dial 999</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MediSentosa (Interactive Template). Template sample data — not real medical advice.</span>
+      <span>100% Offline • Local Storage (localStorage)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Triage Bot -->
+<button type="button" class="triage-fab" id="triage-fab" aria-expanded="false" aria-controls="triage-panel">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M12 8v6M9 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <span>Triage Assistant</span>
+</button>
+
+<aside class="triage-panel" id="triage-panel" aria-label="Early Triage Assistant">
+  <div class="triage-head">
+    <div>
+      <strong style="display:block;font-size:14.5px">MediSentosa Triage Assistant</strong>
+      <small style="color:#99e1d9;font-size:11.5px">Match mild symptoms &amp; check today's slots</small>
+    </div>
+    <button type="button" class="icon-close" id="triage-close" aria-label="Close triage assistant" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)">×</button>
+  </div>
+  <div class="triage-warn">
+    Not a medical diagnosis. For chest pain, shortness of breath, fainting or heavy bleeding — dial <strong>999</strong> immediately.
+  </div>
+  <div class="triage-msgs" id="triage-msgs"></div>
+  <div class="triage-chips" id="triage-chips">
+    <button type="button" data-triage="Demam atau selsema">Fever / Flu</button>
+    <button type="button" data-triage="Masalah ruam kulit">Skin</button>
+    <button type="button" data-triage="Rawatan kanak-kanak">Children</button>
+    <button type="button" data-triage="Saringan kesihatan">Screening</button>
+    <button type="button" data-triage="Semak slot hari ini">Today's Slots</button>
+  </div>
+  <form class="triage-form" id="triage-form">
+    <label for="triage-input" class="sr-only">Type your symptoms</label>
+    <input type="text" id="triage-input" class="input" placeholder="Type mild symptoms or a question..." autocomplete="off">
+    <button type="submit" class="btn btn-primary btn-sm">Send</button>
+  </form>
+</aside>
+
+<!-- Dialog 1: Printable Visit Receipt -->
+<dialog id="dlg-receipt" closedby="any" aria-labelledby="dlg-receipt-title">
+  <div class="dlg-head">
+    <h3 id="dlg-receipt-title">Visit Receipt &amp; Prescription Summary</h3>
+    <button type="button" class="icon-close" data-close-dlg="dlg-receipt" aria-label="Close">×</button>
+  </div>
+  <div class="dlg-body" id="dlg-receipt-body"></div>
+  <div class="dlg-foot">
+    <button type="button" class="btn btn-outline btn-sm" data-close-dlg="dlg-receipt">Close</button>
+    <button type="button" class="btn btn-primary btn-sm" id="btn-print-receipt">Print / Save PDF</button>
+  </div>
+</dialog>
+
+<!-- Dialog 2: Doctor Treatment & Prescription Form -->
+<dialog id="dlg-treatment" closedby="any" aria-labelledby="dlg-treatment-title">
+  <div class="dlg-head">
+    <h3 id="dlg-treatment-title">Doctor's Treatment &amp; Prescription Records</h3>
+    <button type="button" class="icon-close" data-close-dlg="dlg-treatment" aria-label="Close">×</button>
+  </div>
+  <form id="form-treatment">
+    <div class="dlg-body" id="dlg-treatment-body"></div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-outline btn-sm" data-close-dlg="dlg-treatment">Cancel</button>
+      <button type="submit" class="btn btn-primary btn-sm">Save &amp; Finish Treatment</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Dialog 3: Patient Reschedule -->
+<dialog id="dlg-reschedule" closedby="any" aria-labelledby="dlg-reschedule-title">
+  <div class="dlg-head">
+    <h3 id="dlg-reschedule-title">Change Appointment Schedule</h3>
+    <button type="button" class="icon-close" data-close-dlg="dlg-reschedule" aria-label="Close">×</button>
+  </div>
+  <form id="form-reschedule">
+    <div class="dlg-body" id="dlg-reschedule-body"></div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-outline btn-sm" data-close-dlg="dlg-reschedule">Cancel</button>
+      <button type="submit" class="btn btn-primary btn-sm">Confirm New Schedule</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  const STORAGE_KEY = 'medisentosa_portal_v1';
+  const TIME_SLOTS = ['09:00','09:30','10:00','10:30','11:00','11:30','14:00','14:30','15:00','15:30','16:00','16:30','20:00','20:30'];
+
+  function esc(str){
+    return String(str == null ? '' : str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;')
+      .replace(/'/g,'&#39;');
+  }
+
+  function todayStr(offsetDays){
+    const d = new Date();
+    if (offsetDays) d.setDate(d.getDate() + offsetDays);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatDateMY(iso){
+    if (!iso) return '-';
+    const parts = String(iso).split('-');
+    if (parts.length !== 3) return iso;
+    const months = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogs','Sep','Okt','Nov','Dis'];
+    const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+    return `${parseInt(parts[2], 10)} ${months[mIdx]} ${parts[0]}`;
+  }
+
+  function money(n){
+    return 'RM ' + Number(n || 0).toFixed(2);
+  }
+
+  function doctorAvatarSvg(doc){
+    const bg = doc.avatarBg || '#d2eeea';
+    const accent = doc.avatarColor || '#0f766e';
+    const coat = '#ffffff';
+    return `<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="96" height="96" fill="${esc(bg)}"/>
+      <circle cx="48" cy="34" r="18" fill="${esc(doc.skin || '#f3c6a5')}"/>
+      <path d="M29 31c2-14 36-14 38 0-3-8-10-11-19-11s-16 3-19 11Z" fill="${esc(doc.hair || '#1e293b')}"/>
+      <path d="M18 96c2-22 14-31 30-31s28 9 30 31Z" fill="${coat}"/>
+      <path d="M36 66l12 18 12-18" fill="none" stroke="${esc(accent)}" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="38" cy="79" r="4" fill="${esc(accent)}"/>
+      <rect x="54" y="74" width="12" height="7" rx="2" fill="${esc(accent)}" opacity=".2"/>
+      <path d="M43 40q5 4 10 0" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="42" cy="33" r="1.8" fill="#1e293b"/>
+      <circle cx="54" cy="33" r="1.8" fill="#1e293b"/>
+    </svg>`;
+  }
+
+  function createSeedState(){
+    const t0 = todayStr(0);
+    const t1 = todayStr(1);
+    const tPrev = todayStr(-5);
+    return {
+      session: null,
+      clinic: {
+        name: 'Klinik MediSentosa',
+        currentQueue: 'A-002',
+        currentDoctorId: 'dr-amirah',
+        hours: '08:00 – 22:00'
+      },
+      nextAptSeq: 405,
+      nextQueueSeq: 5,
+      users: [
+        { email:'pesakit@medisentosa.my', password:'demo123', name:'Nurul Aina Binti Razak', role:'patient', phone:'012-741 8820', ic:'950412-10-5422' },
+        { email:'doktor@medisentosa.my', password:'demo123', name:'Dr. Amirah Hakim', role:'admin', phone:'03-8890 4512', ic:'MMC-64219' },
+        { email:'hafiz@contoh.my', password:'demo123', name:'Muhammad Hafiz Bin Zainal', role:'patient', phone:'019-332 6104', ic:'910820-08-5119' }
+      ],
+      services: [
+        { id:'svc-am', name:'Pemeriksaan Am', category:'Am', price:45, duration:20, icon:'🩺', desc:'Rundingan doktor untuk demam, batuk, selsema, sakit tekak, gastrik dan pemeriksaan asas kesihatan.', doctorIds:['dr-amirah','dr-suresh'] },
+        { id:'svc-pediatrik', name:'Pediatrik & Kanak-kanak', category:'Keluarga', price:65, duration:25, icon:'👶', desc:'Rawatan khusus bayi dan kanak-kanak, semakan tumbesaran, demam kanak-kanak serta nasihat pemakanan.', doctorIds:['dr-faizal','dr-amirah'] },
+        { id:'svc-saringan', name:'Saringan Kesihatan', category:'Saringan', price:180, duration:45, icon:'❤️', desc:'Pakej profil kesihatan penuh merangkumi tekanan darah, gula puasa, kolesterol, fungsi hati dan buah pinggang.', doctorIds:['dr-suresh','dr-amirah'] },
+        { id:'svc-vaksin', name:'Vaksinasi & Imunisasi', category:'Pencegahan', price:95, duration:20, icon:'💉', desc:'Vaksin influenza tahunan, pneumokokal, vaksin kanak-kanak serta vaksinasi umrah dan perjalanan.', doctorIds:['dr-faizal','dr-suresh'] },
+        { id:'svc-kulit', name:'Rawatan Kulit & Alergi', category:'Kulit', price:85, duration:25, icon:'🧴', desc:'Penilaian ekzema, ruam alergi, jerawat, jangkitan kulat kulit dan pelan penjagaan kulit selamat.', doctorIds:['dr-meiling'] },
+        { id:'svc-wanita', name:'Kesihatan Wanita', category:'Keluarga', price:90, duration:30, icon:'🌸', desc:'Pemeriksaan antenatal awal, rundingan kesihatan hormon, saringan pap smear dan penjagaan ibu.', doctorIds:['dr-amirah'] },
+        { id:'svc-darah', name:'Ujian Darah & Makmal', category:'Saringan', price:120, duration:20, icon:'🧪', desc:'Pengambilan sampel darah pantas dengan keputusan terperinci bersama ulasan doktor dalam 24 jam.', doctorIds:['dr-suresh','dr-meiling'] },
+        { id:'svc-luka', name:'Rawatan Luka & Prosedur', category:'Prosedur', price:60, duration:25, icon:'🩹', desc:'Pencucian luka steril, penukaran balutan pasca pembedahan, penyingkiran jahitan dan nebuliser.', doctorIds:['dr-suresh','dr-faizal'] }
+      ],
+      doctors: [
+        {
+          id:'dr-amirah',
+          name:'Dr. Amirah Hakim',
+          specialty:'Perubatan Keluarga & Kesihatan Wanita',
+          qualifications:'MBBS (UM), FRACGP',
+          languages:'Bahasa Melayu, Inggeris',
+          experience:'11 tahun pengalaman',
+          bio:'Berpengalaman luas dalam penjagaan kesihatan keluarga menyeluruh, pengurusan penyakit kronik serta kesihatan ibu dan wanita.',
+          avatarBg:'#d7f3ef', avatarColor:'#0f766e', skin:'#f0c29e', hair:'#1f2937',
+          schedule:[
+            { day:'Isnin – Jumaat', hours:'09:00 – 17:00' },
+            { day:'Sabtu', hours:'09:00 – 13:00' },
+            { day:'Ahad', hours:'Cuti' }
+          ],
+          reviews:[
+            { id:'rev-1', author:'Siti Rahmah', rating:5, comment:'Penerangan Dr. Amirah sangat jelas dan lembut. Anak dan saya sangat selesa berjumpa beliau.', date:tPrev },
+            { id:'rev-2', author:'Farah Nabila', rating:5, comment:'Pemeriksaan antenatal yang teliti, tidak tergesa-gesa dan sangat membantu.', date:tPrev }
+          ]
+        },
+        {
+          id:'dr-faizal',
+          name:'Dr. Faizal Iskandar',
+          specialty:'Pediatrik & Imunisasi',
+          qualifications:'MD (UKM), MRCPCH',
+          languages:'Bahasa Melayu, Inggeris, Arab',
+          experience:'9 tahun pengalaman',
+          bio:'Mesra kanak-kanak dan memberi tumpuan kepada rawatan jangkitan pernafasan pediatrik, pemantauan tumbesaran serta jadual vaksinasi.',
+          avatarBg:'#e0f2fe', avatarColor:'#0369a1', skin:'#e8b892', hair:'#111827',
+          schedule:[
+            { day:'Isnin – Khamis', hours:'09:00 – 16:30' },
+            { day:'Jumaat – Sabtu', hours:'14:00 – 21:00' },
+            { day:'Ahad', hours:'09:00 – 14:00' }
+          ],
+          reviews:[
+            { id:'rev-3', author:'Azman K.', rating:5, comment:'Anak saya tidak menangis langsung semasa vaksinasi. Sangat sabar dan mesra.', date:tPrev }
+          ]
+        },
+        {
+          id:'dr-meiling',
+          name:'Dr. Lim Mei Ling',
+          specialty:'Dermatologi & Rawatan Kulit',
+          qualifications:'MBBS (IMU), Dip. Dermatology',
+          languages:'Bahasa Melayu, Inggeris, Mandarin',
+          experience:'8 tahun pengalaman',
+          bio:'Fokus kepada rawatan ekzema, alergi kulit, jerawat kronik dan pendidikan rutin penjagaan kulit berasaskan bukti.',
+          avatarBg:'#fef3c7', avatarColor:'#b45309', skin:'#f7d5bc', hair:'#1f2937',
+          schedule:[
+            { day:'Selasa – Sabtu', hours:'09:30 – 17:00' },
+            { day:'Isnin & Ahad', hours:'Cuti' }
+          ],
+          reviews:[
+            { id:'rev-4', author:'Daniel Tan', rating:5, comment:'Ruam alergi yang saya alami berbulan-bulan pulih selepas ikut preskripsi Dr. Lim.', date:tPrev }
+          ]
+        },
+        {
+          id:'dr-suresh',
+          name:'Dr. Suresh Nair',
+          specialty:'Saringan Kesihatan & Perubatan Am',
+          qualifications:'MBBS (USM), Dip. Occupational Health',
+          languages:'Bahasa Melayu, Inggeris, Tamil',
+          experience:'13 tahun pengalaman',
+          bio:'Pakar dalam saringan pencegahan penyakit tidak berjangkit, tafsiran ujian darah makmal serta rawatan prosedur ringan.',
+          avatarBg:'#ede9fe', avatarColor:'#6d28d9', skin:'#d69c72', hair:'#111827',
+          schedule:[
+            { day:'Isnin – Jumaat', hours:'10:00 – 21:00' },
+            { day:'Ahad', hours:'09:00 – 17:00' }
+          ],
+          reviews:[
+            { id:'rev-5', author:'Encik Rosli', rating:5, comment:'Tafsiran keputusan darah sangat mudah difahami beserta pelan pemakanan praktikal.', date:tPrev }
+          ]
+        }
+      ],
+      appointments: [
+        {
+          id:'APT-401', queueNo:'A-001',
+          patientEmail:'pesakit@medisentosa.my', patientName:'Nurul Aina Binti Razak',
+          patientPhone:'012-741 8820', patientIc:'950412-10-5422',
+          serviceId:'svc-am', doctorId:'dr-amirah',
+          date:tPrev, time:'09:30',
+          notes:'Demam ringan 2 hari dan sakit tekak.',
+          status:'Selesai',
+          record:{
+            diagnosis:'Jangkitan Saluran Pernafasan Atas Ringan (URTI)',
+            medicines:[
+              { name:'Paracetamol 500mg', dosage:'2 biji setiap 6 jam bila demam (selepas makan)' },
+              { name:'Lozenges Pelega Tekak', dosage:'1 biji setiap 4 jam jika sakit tekak' }
+            ],
+            doctorNotes:'Banyakkan minum air suam dan rehat mencukupi selama 2 hari. Datang semula jika demam melebihi 38.5°C.',
+            consultationFee:45,
+            medicineFee:18,
+            totalFee:63,
+            completedAt:tPrev + ' 10:05',
+            attendedBy:'Dr. Amirah Hakim'
+          }
+        },
+        {
+          id:'APT-402', queueNo:'A-002',
+          patientEmail:'hafiz@contoh.my', patientName:'Muhammad Hafiz Bin Zainal',
+          patientPhone:'019-332 6104', patientIc:'910820-08-5119',
+          serviceId:'svc-saringan', doctorId:'dr-suresh',
+          date:t0, time:'09:30',
+          notes:'Saringan tahunan dan ujian kolesterol.',
+          status:'Sedang Dilayan',
+          record:null
+        },
+        {
+          id:'APT-403', queueNo:'A-003',
+          patientEmail:'pesakit@medisentosa.my', patientName:'Nurul Aina Binti Razak',
+          patientPhone:'012-741 8820', patientIc:'950412-10-5422',
+          serviceId:'svc-wanita', doctorId:'dr-amirah',
+          date:t0, time:'10:30',
+          notes:'Semakan susulan kesihatan wanita.',
+          status:'Menunggu',
+          record:null
+        },
+        {
+          id:'APT-404', queueNo:'A-004',
+          patientEmail:'hafiz@contoh.my', patientName:'Muhammad Hafiz Bin Zainal',
+          patientPhone:'019-332 6104', patientIc:'910820-08-5119',
+          serviceId:'svc-kulit', doctorId:'dr-meiling',
+          date:t1, time:'11:00',
+          notes:'Ruam kering di bahagian lengan.',
+          status:'Menunggu',
+          record:null
+        }
+      ]
+    };
+  }
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw){
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.services) && Array.isArray(parsed.doctors) && Array.isArray(parsed.appointments)){
+          return parsed;
+        }
+      }
+    }catch(_e){}
+    const seed = createSeedState();
+    saveState(seed);
+    return seed;
+  }
+
+  function saveState(next){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); }catch(_e){}
+  }
+
+  let state = loadState();
+
+  // Ephemeral UI state
+  const ui = {
+    svcCat: 'Semua',
+    svcQuery: '',
+    docSpec: 'Semua',
+    bookStep: 1,
+    book: { serviceId:'svc-am', doctorId:'dr-amirah', date:todayStr(0), time:'', name:'', email:'', phone:'', ic:'', notes:'' },
+    lastBookedId: null,
+    adminTab: 'queue',
+    adminSearch: '',
+    adminStatus: 'Semua',
+    editSvcId: null,
+    treatAptId: null,
+    reschedAptId: null,
+    reschedDate: todayStr(0),
+    reschedTime: '',
+    triageMsgs: [
+      { type:'bot', html:'Helo! Saya Pembantu Triage MediSentosa. Ceritakan simptom ringan anda atau pilih topik di bawah untuk padanan doktor dan semakan slot hari ini.' }
+    ]
+  };
+
+  const appEl = document.getElementById('app');
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+  }
+
+  function getService(id){ return state.services.find(s => s.id === id) || null; }
+  function getDoctor(id){ return state.doctors.find(d => d.id === id) || null; }
+  function getApt(id){ return state.appointments.find(a => a.id === id) || null; }
+
+  function docAvgRating(doc){
+    if (!doc.reviews || !doc.reviews.length) return 5.0;
+    const sum = doc.reviews.reduce((a, r) => a + Number(r.rating || 5), 0);
+    return (sum / doc.reviews.length);
+  }
+
+  function getBookedTimes(doctorId, date, excludeAptId){
+    const set = new Set();
+    state.appointments.forEach(a => {
+      if (a.id === excludeAptId) return;
+      if (a.doctorId === doctorId && a.date === date && a.status !== 'Dibatalkan'){
+        set.add(a.time);
+      }
+    });
+    return set;
+  }
+
+  function getOpenSlots(doctorId, date, excludeAptId){
+    const booked = getBookedTimes(doctorId, date, excludeAptId);
+    return TIME_SLOTS.filter(t => !booked.has(t));
+  }
+
+  function statusBadge(status){
+    if (status === 'Sedang Dilayan') return `<span class="badge badge-accent">${esc(status)}</span>`;
+    if (status === 'Menunggu') return `<span class="badge badge-warn">${esc(status)}</span>`;
+    if (status === 'Selesai') return `<span class="badge badge-ok">${esc(status)}</span>`;
+    return `<span class="badge badge-danger">${esc(status)}</span>`;
+  }
+
+  function syncCurrentQueue(){
+    const active = state.appointments.find(a => a.status === 'Sedang Dilayan');
+    if (active){
+      state.clinic.currentQueue = active.queueNo;
+      state.clinic.currentDoctorId = active.doctorId;
+    } else {
+      const waiting = state.appointments.find(a => a.status === 'Menunggu');
+      if (waiting){
+        state.clinic.currentQueue = waiting.queueNo + ' (Sedia)';
+        state.clinic.currentDoctorId = waiting.doctorId;
+      }
+    }
+  }
+
+  // Dialog wiring (strict accessibility + backdrop close fallback)
+  function wireDialog(id){
+    const dlg = document.getElementById(id);
+    if (!dlg) return;
+    dlg.addEventListener('close', () => { dlg.returnValue = ''; });
+    let startedOutside = false;
+    dlg.addEventListener('pointerdown', (e) => {
+      if (e.target !== dlg){ startedOutside = false; return; }
+      const r = dlg.getBoundingClientRect();
+      startedOutside = (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+    });
+    dlg.addEventListener('pointerup', (e) => {
+      if (!startedOutside || e.target !== dlg) return;
+      const r = dlg.getBoundingClientRect();
+      const outside = (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+      startedOutside = false;
+      if (outside) dlg.close();
+    });
+  }
+  ['dlg-receipt','dlg-treatment','dlg-reschedule'].forEach(wireDialog);
+
+  document.addEventListener('click', (e) => {
+    const closeBtn = e.target.closest('[data-close-dlg]');
+    if (closeBtn){
+      const d = document.getElementById(closeBtn.getAttribute('data-close-dlg'));
+      if (d && d.open) d.close();
+    }
+  });
+
+  document.getElementById('btn-print-receipt').addEventListener('click', () => window.print());
+
+  // Demo bar & Header Auth
+  function updateChrome(route){
+    const pills = document.querySelectorAll('[data-role-switch]');
+    const currentRole = !state.session ? 'public' : (state.session.role === 'admin' ? 'admin' : 'patient');
+    pills.forEach(p => p.classList.toggle('active', p.getAttribute('data-role-switch') === currentRole));
+
+    const statusText = document.getElementById('demo-status-text');
+    statusText.textContent = state.session
+      ? `Log masuk: ${state.session.name}`
+      : 'Pelawat Awam';
+
+    const authSlot = document.getElementById('nav-auth-slot');
+    if (state.session){
+      const dashHash = state.session.role === 'admin' ? '#admin' : '#pesakit';
+      authSlot.innerHTML = `
+        <a href="${dashHash}" class="badge badge-teal" title="Ke portal anda">${esc(state.session.name.split(' ')[0])}</a>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-logout">Keluar</button>
+      `;
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        state.session = null;
+        saveState(state);
+        showToast('Anda telah log keluar.');
+        render();
+      });
+    } else {
+      authSlot.innerHTML = `<a href="#masuk" class="btn btn-primary btn-sm">Log Masuk</a>`;
+    }
+
+    const baseRoute = route.startsWith('doktor-') ? 'doktor' : route;
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('data-nav') === baseRoute);
+    });
+  }
+
+  document.querySelectorAll('[data-role-switch]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-role-switch');
+      if (mode === 'public'){
+        state.session = null;
+        saveState(state);
+        showToast('Mod Awam diaktifkan.');
+        if (location.hash === '#pesakit' || location.hash === '#admin') location.hash = '#utama';
+        else render();
+      } else if (mode === 'patient'){
+        const u = state.users.find(x => x.email === 'pesakit@medisentosa.my') || state.users[0];
+        state.session = { email:u.email, name:u.name, role:'patient', phone:u.phone, ic:u.ic };
+        saveState(state);
+        showToast('Log masuk demo sebagai Pesakit: ' + u.name);
+        location.hash = '#pesakit';
+        render();
+      } else if (mode === 'admin'){
+        const u = state.users.find(x => x.email === 'doktor@medisentosa.my');
+        state.session = { email:u.email, name:u.name, role:'admin', phone:u.phone, ic:u.ic };
+        saveState(state);
+        showToast('Log masuk demo sebagai Doktor / Kaunter.');
+        location.hash = '#admin';
+        render();
+      }
+    });
+  });
+
+  document.getElementById('btn-reset-demo').addEventListener('click', () => {
+    state = createSeedState();
+    saveState(state);
+    ui.lastBookedId = null;
+    ui.bookStep = 1;
+    ui.editSvcId = null;
+    showToast('Data demo MediSentosa telah ditetapkan semula.');
+    render();
+  });
+
+  // Mobile Menu
+  const menuBtn = document.getElementById('btn-menu');
+  const navUl = document.getElementById('main-nav');
+  menuBtn.addEventListener('click', () => {
+    const open = navUl.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navUl.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A'){
+      navUl.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Route Helpers
+  function currentRoute(){
+    const h = (location.hash || '#utama').replace(/^#/, '').trim();
+    return h || 'utama';
+  }
+
+  function startBookingWith(opts){
+    if (opts.serviceId && getService(opts.serviceId)){
+      ui.book.serviceId = opts.serviceId;
+      const svc = getService(opts.serviceId);
+      if (svc.doctorIds && svc.doctorIds.length && !opts.doctorId){
+        ui.book.doctorId = svc.doctorIds[0];
+      }
+    }
+    if (opts.doctorId && getDoctor(opts.doctorId)){
+      ui.book.doctorId = opts.doctorId;
+    }
+    ui.book.date = opts.date || todayStr(0);
+    ui.book.time = '';
+    ui.lastBookedId = null;
+    ui.bookStep = opts.step || (opts.serviceId ? 2 : 1);
+    if (location.hash !== '#tempah') location.hash = '#tempah';
+    else render();
+  }
+
+  // VIEWS
+  function renderUtama(){
+    const waitingCount = state.appointments.filter(a => a.status === 'Menunggu').length;
+    const activeApt = state.appointments.find(a => a.status === 'Sedang Dilayan');
+    const activeDoc = getDoctor(activeApt ? activeApt.doctorId : state.clinic.currentDoctorId) || state.doctors[0];
+    const nextQueuePreview = 'A-' + String(state.nextQueueSeq).padStart(3, '0');
+    const featuredSvcs = state.services.slice(0, 4);
+
+    const allReviews = [];
+    state.doctors.forEach(d => {
+      (d.reviews || []).forEach(r => allReviews.push({ ...r, docName: d.name }));
+    });
+
+    appEl.innerHTML = `
+      <section class="hero-grid" aria-label="Pengenalan klinik">
+        <div class="hero-box">
+          <div>
+            <span class="badge badge-ok" style="margin-bottom:14px">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Klinik Dibuka Sekarang • ${esc(state.clinic.hours)}
+            </span>
+          </div>
+          <h1 class="hero-title">Penjagaan Kesihatan Keluarga <span>Lebih Pantas &amp; Telus</span></h1>
+          <p class="lead">Tempah slot doktor sebenar dalam talian, pantau nombor giliran secara langsung, dan akses rekod preskripsi serta resit digital anda di satu portal.</p>
+          <div class="hero-cta">
+            <a href="#tempah" class="btn btn-primary">Tempah Temujanji Sekarang</a>
+            <a href="#servis" class="btn btn-outline">Lihat 8 Servis &amp; Harga</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>${state.doctors.length}</strong><span>Doktor Bertauliah</span></div>
+            <div><strong>${state.services.length}</strong><span>Servis Klinik</span></div>
+            <div><strong>~12 min</strong><span>Purata Menunggu</span></div>
+          </div>
+        </div>
+
+        <aside class="queue-hero" aria-label="Papan giliran semasa">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;font-weight:700;color:#99e1d9">PAPAN GILIRAN LANGSUNG</span>
+            <span class="badge" style="background:rgba(16,185,129,.2);color:#6ee7b7">Dikemas kini masa nyata</span>
+          </div>
+          <div class="queue-num-box">
+            <div class="queue-num-label">Sekarang Dilayan</div>
+            <div class="queue-num-big">${esc(state.clinic.currentQueue)}</div>
+            <div style="font-size:13.5px;color:#cde8e4">Bilik Rawatan 1 • ${esc(activeDoc ? activeDoc.name : 'Doktor Bertugas')}</div>
+          </div>
+          <div class="queue-meta">
+            <div><small>Pesakit Menunggu</small><strong>${waitingCount} orang</strong></div>
+            <div><small>Nombor Seterusnya</small><strong>${esc(nextQueuePreview)}</strong></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <a href="#pesakit" class="btn btn-accent btn-sm" style="flex:1">Semak Giliran Saya</a>
+            <a href="#admin" class="btn btn-sm" style="background:rgba(255,255,255,.12);color:#fff;flex:1">Papan Kaunter</a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="kicker">SERVIS UTAMA</div>
+            <h2>Rawatan Telus Dengan Harga Jelas</h2>
+          </div>
+          <a href="#servis" class="btn btn-outline btn-sm">Semua ${state.services.length} Servis →</a>
+        </div>
+        <div class="grid grid-4">
+          ${featuredSvcs.map(s => `
+            <article class="card svc-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <div class="svc-icon" aria-hidden="true">${esc(s.icon)}</div>
+                  <span class="badge badge-teal">${esc(s.duration)} min</span>
+                </div>
+                <h3>${esc(s.name)}</h3>
+                <p style="font-size:13.5px;color:var(--mut);margin:6px 0 0">${esc(s.desc)}</p>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid #edf5f4">
+                <span class="svc-price">${money(s.price)}</span>
+                <button type="button" class="btn btn-primary btn-sm" data-quick-book-svc="${esc(s.id)}">Tempah</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="kicker">PASUKAN PERUBATAN</div>
+            <h2>Doktor Bertauliah &amp; Berpengalaman</h2>
+          </div>
+          <a href="#doktor" class="btn btn-outline btn-sm">Lihat Semua Doktor →</a>
+        </div>
+        <div class="grid grid-4">
+          ${state.doctors.map(d => {
+            const avg = docAvgRating(d).toFixed(1);
+            const openToday = getOpenSlots(d.id, todayStr(0)).length;
+            return `
+              <article class="card doc-card">
+                <div class="doc-top">
+                  <div class="doc-avatar">${doctorAvatarSvg(d)}</div>
+                  <div style="min-width:0">
+                    <h3 style="font-size:15.5px">${esc(d.name)}</h3>
+                    <div style="font-size:12.5px;color:var(--teal);font-weight:600">${esc(d.specialty)}</div>
+                    <div style="font-size:12px;color:var(--mut);margin-top:2px"><span class="stars">★</span> ${avg} (${d.reviews.length} ulasan)</div>
+                  </div>
+                </div>
+                <div style="font-size:12.5px;color:var(--mut)">${esc(d.qualifications)} • ${openToday} slot hari ini</div>
+                <div style="display:flex;gap:8px;margin-top:auto">
+                  <a href="#doktor-${esc(d.id)}" class="btn btn-outline btn-sm" style="flex:1">Profil</a>
+                  <button type="button" class="btn btn-primary btn-sm" style="flex:1" data-quick-book-doc="${esc(d.id)}">Tempah</button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="kicker">ULASAN PESAKIT</div>
+            <h2>Kepercayaan Komuniti Setempat</h2>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          ${allReviews.slice(0, 3).map(r => `
+            <article class="card">
+              <div class="stars" aria-label="${r.rating} daripada 5 bintang">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+              <p style="margin:8px 0 14px;font-size:14.5px">“${esc(r.comment)}”</p>
+              <div style="font-size:13px;font-weight:700">${esc(r.author)}</div>
+              <div style="font-size:12px;color:var(--mut)">Rawatan bersama ${esc(r.docName)}</div>
+            </article>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="emergency-box">
+          <div>
+            <strong style="color:#991b1b;font-size:16px;display:block">Notis Kecemasan Perubatan</strong>
+            <span style="font-size:13.5px;color:#7f1d1d">Klinik MediSentosa mengendalikan kes rawatan pesakit luar. Untuk sakit dada, strok, sesak nafas atau kecederaan parah, sila terus ke hospital atau dail 999.</span>
+          </div>
+          <span class="badge badge-danger" style="font-size:14px;padding:8px 14px">Talian Kecemasan: 999</span>
+        </div>
+      </section>
+    `;
+
+    appEl.querySelectorAll('[data-quick-book-svc]').forEach(btn => {
+      btn.addEventListener('click', () => startBookingWith({ serviceId: btn.getAttribute('data-quick-book-svc'), step: 2 }));
+    });
+    appEl.querySelectorAll('[data-quick-book-doc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const docId = btn.getAttribute('data-quick-book-doc');
+        const matchingSvc = state.services.find(s => (s.doctorIds || []).includes(docId)) || state.services[0];
+        startBookingWith({ serviceId: matchingSvc ? matchingSvc.id : '', doctorId: docId, step: 3 });
+      });
+    });
+  }
+
+  function renderServis(){
+    const cats = ['Semua', ...Array.from(new Set(state.services.map(s => s.category)))];
+    const q = ui.svcQuery.trim().toLowerCase();
+    const list = state.services.filter(s => {
+      const catOk = ui.svcCat === 'Semua' || s.category === ui.svcCat;
+      const qOk = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.category.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+
+    appEl.innerHTML = `
+      <div class="section-head">
+        <div>
+          <div class="kicker">DIREKTORI SERVIS</div>
+          <h1>Servis Klinik &amp; Harga Telus</h1>
+          <p class="lead">Semua caj rundingan asas dipaparkan secara telus. Sebarang kemas kini servis di Portal Admin akan dipaparkan di sini serta-merta.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;flex:1">
+          ${cats.map(c => `<button type="button" class="chip ${ui.svcCat === c ? 'active' : ''}" data-svc-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+        </div>
+        <div style="min-width:220px;flex:0 1 280px">
+          <label for="svc-search" class="sr-only">Cari servis</label>
+          <input id="svc-search" type="search" class="input" placeholder="Cari servis (cth. vaksin, kulit)..." value="${esc(ui.svcQuery)}">
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        ${list.length ? list.map(s => {
+          const docs = (s.doctorIds || []).map(id => getDoctor(id)).filter(Boolean);
+          return `
+            <article class="card svc-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                  <div class="svc-icon" aria-hidden="true">${esc(s.icon)}</div>
+                  <div style="display:flex;gap:6px">
+                    <span class="badge badge-muted">${esc(s.category)}</span>
+                    <span class="badge badge-teal">${esc(s.duration)} min</span>
+                  </div>
+                </div>
+                <h3>${esc(s.name)}</h3>
+                <p style="font-size:13.5px;color:var(--mut);margin:8px 0 12px">${esc(s.desc)}</p>
+                <div style="font-size:12.5px;color:var(--mut)">
+                  <strong>Doktor:</strong> ${docs.length ? esc(docs.map(d => d.name).join(', ')) : 'Semua doktor bertugas'}
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid #edf5f4">
+                <div>
+                  <small style="display:block;font-size:11px;color:var(--mut)">Caj Rundingan Asas</small>
+                  <span class="svc-price">${money(s.price)}</span>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-book-svc="${esc(s.id)}">Tempah Servis Ini</button>
+              </div>
+            </article>
+          `;
+        }).join('') : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--mut)">Tiada servis sepadan dengan carian anda.</div>`}
+      </div>
+    `;
+
+    appEl.querySelectorAll('[data-svc-cat]').forEach(btn => {
+      btn.addEventListener('click', () => { ui.svcCat = btn.getAttribute('data-svc-cat'); renderServis(); });
+    });
+    const searchEl = document.getElementById('svc-search');
+    searchEl.addEventListener('input', (e) => { ui.svcQuery = e.target.value; renderServis(); const el = document.getElementById('svc-search'); if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+    appEl.querySelectorAll('[data-book-svc]').forEach(btn => {
+      btn.addEventListener('click', () => startBookingWith({ serviceId: btn.getAttribute('data-book-svc'), step: 2 }));
+    });
+  }
+
+  function renderDoktorList(){
+    appEl.innerHTML = `
+      <div class="section-head">
+        <div>
+          <div class="kicker">DIREKTORI DOKTOR</div>
+          <h1>Temui Pasukan Doktor Kami</h1>
+          <p class="lead">Pilih doktor mengikut kepakaran, bahasa pertuturan dan jadual mingguan. Klik mana-mana profil untuk membaca atau menghantar ulasan pesakit.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        ${state.doctors.map(d => {
+          const avg = docAvgRating(d).toFixed(1);
+          const svcs = state.services.filter(s => (s.doctorIds || []).includes(d.id));
+          const openToday = getOpenSlots(d.id, todayStr(0));
+          return `
+            <article class="card doc-card">
+              <div class="doc-top">
+                <div class="doc-avatar" style="width:76px;height:76px">${doctorAvatarSvg(d)}</div>
+                <div style="min-width:0">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                    <h3>${esc(d.name)}</h3>
+                    <span class="badge badge-ok">${openToday.length} slot hari ini</span>
+                  </div>
+                  <div style="color:var(--teal);font-weight:700;font-size:13.5px;margin-top:2px">${esc(d.specialty)}</div>
+                  <div style="font-size:12.5px;color:var(--mut);margin-top:2px">${esc(d.qualifications)} • ${esc(d.experience)}</div>
+                  <div style="font-size:12.5px;margin-top:4px"><span class="stars">★★★★★</span> <strong>${avg}</strong> (${d.reviews.length} ulasan)</div>
+                </div>
+              </div>
+              <p style="margin:0;font-size:13.5px;color:var(--mut)">${esc(d.bio)}</p>
+              <div style="font-size:12.5px;color:var(--ink)">
+                <strong>Bahasa:</strong> ${esc(d.languages)}<br>
+                <strong>Servis:</strong> ${svcs.length ? esc(svcs.map(s => s.name).join(', ')) : 'Pemeriksaan Am'}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+                <a href="#doktor-${esc(d.id)}" class="btn btn-outline btn-sm">Profil, Jadual &amp; Ulasan</a>
+                <button type="button" class="btn btn-primary btn-sm" data-book-doc="${esc(d.id)}">Tempah Bersama Doktor</button>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    appEl.querySelectorAll('[data-book-doc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const docId = btn.getAttribute('data-book-doc');
+        const svc = state.services.find(s => (s.doctorIds || []).includes(docId)) || state.services[0];
+        startBookingWith({ serviceId: svc ? svc.id : '', doctorId: docId, step: 3 });
+      });
+    });
+  }
+
+  function renderDoktorDetail(docId){
+    const d = getDoctor(docId);
+    if (!d){
+      appEl.innerHTML = `<div class="card"><h2>Doktor tidak ditemui</h2><p class="lead">Sila kembali ke senarai doktor.</p><a href="#doktor" class="btn btn-primary" style="margin-top:12px">Senarai Doktor</a></div>`;
+      return;
+    }
+    const avg = docAvgRating(d).toFixed(1);
+    const svcs = state.services.filter(s => (s.doctorIds || []).includes(d.id));
+    const openToday = getOpenSlots(d.id, todayStr(0));
+
+    appEl.innerHTML = `
+      <div style="margin-bottom:14px">
+        <a href="#doktor" class="btn btn-outline btn-sm">← Kembali ke Semua Doktor</a>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.25fr .75fr;align-items:start" id="doc-detail-grid">
+        <div class="grid">
+          <article class="card">
+            <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+              <div class="doc-avatar-lg">${doctorAvatarSvg(d)}</div>
+              <div style="flex:1;min-width:210px">
+                <span class="badge badge-teal" style="margin-bottom:6px">${esc(d.specialty)}</span>
+                <h1 style="font-size:clamp(24px,3vw,32px)">${esc(d.name)}</h1>
+                <div style="font-size:13.5px;color:var(--mut);margin-top:4px">${esc(d.qualifications)} • ${esc(d.experience)}</div>
+                <div style="margin-top:8px;font-size:14px">
+                  <span class="stars">★</span> <strong>${avg}</strong> / 5.0 (${d.reviews.length} ulasan pesakit)
+                </div>
+              </div>
+            </div>
+            <p style="margin:18px 0 14px;font-size:15px">${esc(d.bio)}</p>
+            <div style="display:grid;gap:8px;font-size:13.5px;background:var(--bg);padding:14px;border-radius:14px">
+              <div><strong>Bahasa Pertuturan:</strong> ${esc(d.languages)}</div>
+              <div><strong>Servis Disediakan:</strong> ${svcs.length ? esc(svcs.map(s => `${s.name} (${money(s.price)})`).join(' • ')) : 'Pemeriksaan Am'}</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2 style="font-size:20px;margin-bottom:12px">Ulasan Pesakit (${d.reviews.length})</h2>
+            <div class="grid" style="margin-bottom:20px">
+              ${d.reviews.length ? d.reviews.map(r => `
+                <div style="padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfffe">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <strong>${esc(r.author)}</strong>
+                    <span style="font-size:12px;color:var(--mut)">${esc(formatDateMY(r.date))}</span>
+                  </div>
+                  <div class="stars" style="margin:3px 0">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+                  <p style="margin:4px 0 0;font-size:14px;color:var(--ink)">${esc(r.comment)}</p>
+                </div>
+              `).join('') : '<p style="color:var(--mut)">Belum ada ulasan.</p>'}
+            </div>
+
+            <form id="form-doc-review" style="border-top:1px solid var(--line);padding-top:16px">
+              <h3 style="margin-bottom:12px">Hantar Ulasan Anda</h3>
+              <div class="grid grid-2">
+                <div class="field">
+                  <label for="rev-author">Nama Anda</label>
+                  <input id="rev-author" class="input" required placeholder="cth. Ahmad Zaki" value="${esc(state.session ? state.session.name : '')}">
+                </div>
+                <div class="field">
+                  <label for="rev-rating">Penilaian</label>
+                  <select id="rev-rating" class="input">
+                    <option value="5">5 Bintang — Sangat Memuaskan</option>
+                    <option value="4">4 Bintang — Baik</option>
+                    <option value="3">3 Bintang — Sederhana</option>
+                    <option value="2">2 Bintang — Kurang Memuaskan</option>
+                    <option value="1">1 Bintang — Lemah</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="rev-comment">Komen Rawatan</label>
+                <textarea id="rev-comment" class="input" required placeholder="Kongsikan pengalaman lawatan anda bersama doktor ini..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Hantar Ulasan</button>
+            </form>
+          </article>
+        </div>
+
+        <aside class="card" style="position:sticky;top:84px">
+          <h3 style="margin-bottom:12px">Jadual Mingguan</h3>
+          <div style="display:grid;gap:8px;margin-bottom:16px">
+            ${d.schedule.map(sc => `
+              <div style="display:flex;justify-content:space-between;gap:8px;padding:9px 12px;background:var(--bg);border-radius:10px;font-size:13.5px">
+                <strong>${esc(sc.day)}</strong>
+                <span style="color:var(--mut)">${esc(sc.hours)}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div style="margin-bottom:16px">
+            <strong style="display:block;font-size:13px;margin-bottom:6px">Slot Tersedia Hari Ini (${openToday.length})</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${openToday.slice(0, 6).map(t => `<span class="badge badge-ok">${esc(t)}</span>`).join('')}
+              ${openToday.length > 6 ? `<span class="badge badge-muted">+${openToday.length - 6} lagi</span>` : ''}
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btn-book-this-doc">Tempah Temujanji Sekarang</button>
+        </aside>
+      </div>
+    `;
+
+    // Responsive adjustment for detail grid on mobile
+    if (window.innerWidth <= 860){
+      const g = document.getElementById('doc-detail-grid');
+      if (g) g.style.gridTemplateColumns = '1fr';
+    }
+
+    document.getElementById('btn-book-this-doc').addEventListener('click', () => {
+      const svc = svcs[0] || state.services[0];
+      startBookingWith({ serviceId: svc ? svc.id : '', doctorId: d.id, step: 3 });
+    });
+
+    document.getElementById('form-doc-review').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const author = document.getElementById('rev-author').value.trim();
+      const rating = Math.max(1, Math.min(5, parseInt(document.getElementById('rev-rating').value, 10) || 5));
+      const comment = document.getElementById('rev-comment').value.trim();
+      if (!author || !comment) return;
+      d.reviews.unshift({ id: 'rev-' + Date.now(), author, rating, comment, date: todayStr(0) });
+      saveState(state);
+      showToast('Terima kasih! Ulasan anda telah disiarkan.');
+      renderDoktorDetail(docId);
+    });
+  }
+
+  function renderTempah(){
+    if (ui.lastBookedId){
+      const apt = getApt(ui.lastBookedId);
+      if (apt){
+        const svc = getService(apt.serviceId);
+        const doc = getDoctor(apt.doctorId);
+        appEl.innerHTML = `
+          <div class="card" style="max-width:680px;margin:10px auto;text-align:center;padding:30px">
+            <div style="width:62px;height:62px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:28px;font-weight:900">✓</div>
+            <span class="badge badge-ok">Temujanji Disahkan</span>
+            <h1 style="font-size:28px;margin-top:10px">Tempahan Anda Berjaya!</h1>
+            <p class="lead" style="margin:8px auto 20px">Slot masa telah dikunci secara automatik dan nombor giliran anda telah dimasukkan ke papan kaunter klinik.</p>
+
+            <div class="grid grid-2" style="text-align:left;background:var(--bg);padding:18px;border-radius:16px;margin-bottom:20px">
+              <div><small style="color:var(--mut);display:block">Kod Tempahan</small><strong style="font-size:22px;color:var(--teal)">${esc(apt.id)}</strong></div>
+              <div><small style="color:var(--mut);display:block">Nombor Giliran</small><strong style="font-size:22px;color:var(--accent-dark)">${esc(apt.queueNo)}</strong></div>
+              <div><small style="color:var(--mut);display:block">Servis</small><strong>${esc(svc ? svc.name : '-')} (${money(svc ? svc.price : 0)})</strong></div>
+              <div><small style="color:var(--mut);display:block">Doktor</small><strong>${esc(doc ? doc.name : '-')}</strong></div>
+              <div><small style="color:var(--mut);display:block">Tarikh &amp; Masa</small><strong>${esc(formatDateMY(apt.date))} • ${esc(apt.time)}</strong></div>
+              <div><small style="color:var(--mut);display:block">Pesakit</small><strong>${esc(apt.patientName)}</strong></div>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary" id="btn-go-patient">Lihat di Portal Pesakit</button>
+              <a href="#admin" class="btn btn-outline">Semak di Papan Kaunter</a>
+              <button type="button" class="btn btn-outline" id="btn-book-another">Tempah Lagi</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('btn-go-patient').addEventListener('click', () => {
+          if (!state.session){
+            state.session = { email:apt.patientEmail, name:apt.patientName, role:'patient', phone:apt.patientPhone, ic:apt.patientIc };
+            saveState(state);
+          }
+          location.hash = '#pesakit';
+          render();
+        });
+        document.getElementById('btn-book-another').addEventListener('click', () => {
+          ui.lastBookedId = null;
+          ui.book.time = '';
+          ui.bookStep = 1;
+          renderTempah();
+        });
+        return;
+      }
+    }
+
+    // Ensure valid selections
+    if (!getService(ui.book.serviceId) && state.services.length) ui.book.serviceId = state.services[0].id;
+    const selectedSvc = getService(ui.book.serviceId);
+    const eligibleDocs = state.doctors.filter(d => !selectedSvc || !selectedSvc.doctorIds || !selectedSvc.doctorIds.length || selectedSvc.doctorIds.includes(d.id));
+    if (!eligibleDocs.some(d => d.id === ui.book.doctorId)){
+      ui.book.doctorId = eligibleDocs[0] ? eligibleDocs[0].id : (state.doctors[0] ? state.doctors[0].id : '');
+    }
+    const selectedDoc = getDoctor(ui.book.doctorId);
+
+    if (state.session && state.session.role === 'patient' && !ui.book.name){
+      ui.book.name = state.session.name || '';
+      ui.book.email = state.session.email || '';
+      ui.book.phone = state.session.phone || '';
+      ui.book.ic = state.session.ic || '';
+    }
+
+    const bookedSet = getBookedTimes(ui.book.doctorId, ui.book.date);
+    if (ui.book.time && bookedSet.has(ui.book.time)) ui.book.time = '';
+
+    const steps = [
+      { n:1, label:'Pilih Servis' },
+      { n:2, label:'Pilih Doktor' },
+      { n:3, label:'Tarikh & Slot' },
+      { n:4, label:'Butiran Pesakit' }
+    ];
+
+    let stepBody = '';
+    if (ui.bookStep === 1){
+      stepBody = `
+        <h2 style="font-size:20px;margin-bottom:14px">1. Pilih Servis Klinik</h2>
+        <div class="grid grid-2">
+          ${state.services.map(s => `
+            <button type="button" class="pick-card ${ui.book.serviceId === s.id ? 'selected' : ''}" data-pick-svc="${esc(s.id)}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <strong style="font-size:15px">${esc(s.icon)} ${esc(s.name)}</strong>
+                <span class="badge badge-teal">${money(s.price)}</span>
+              </div>
+              <span style="font-size:13px;color:var(--mut)">${esc(s.desc)}</span>
+              <small style="color:var(--teal);font-weight:700">Tempoh anggaran: ${esc(s.duration)} minit</small>
+            </button>
+          `).join('')}
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:18px">
+          <button type="button" class="btn btn-primary" data-goto-step="2">Seterusnya: Pilih Doktor →</button>
+        </div>
+      `;
+    } else if (ui.bookStep === 2){
+      stepBody = `
+        <h2 style="font-size:20px;margin-bottom:6px">2. Pilih Doktor</h2>
+        <p style="margin:0 0 14px;font-size:13.5px;color:var(--mut)">Memaparkan doktor bertugas untuk servis <strong>${esc(selectedSvc ? selectedSvc.name : '')}</strong>.</p>
+        <div class="grid grid-2">
+          ${eligibleDocs.map(d => {
+            const openCnt = getOpenSlots(d.id, ui.book.date).length;
+            return `
+              <button type="button" class="pick-card ${ui.book.doctorId === d.id ? 'selected' : ''}" data-pick-doc="${esc(d.id)}">
+                <div style="display:flex;gap:12px;align-items:center">
+                  <div class="doc-avatar" style="width:54px;height:54px">${doctorAvatarSvg(d)}</div>
+                  <div>
+                    <strong>${esc(d.name)}</strong>
+                    <div style="font-size:12.5px;color:var(--teal);font-weight:600">${esc(d.specialty)}</div>
+                    <div style="font-size:12px;color:var(--mut)">${openCnt} slot tersedia (${esc(formatDateMY(ui.book.date))})</div>
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:18px;gap:10px">
+          <button type="button" class="btn btn-outline" data-goto-step="1">← Kembali</button>
+          <button type="button" class="btn btn-primary" data-goto-step="3">Seterusnya: Tarikh &amp; Masa →</button>
+        </div>
+      `;
+    } else if (ui.bookStep === 3){
+      stepBody = `
+        <h2 style="font-size:20px;margin-bottom:6px">3. Pilih Tarikh &amp; Slot Masa Tersedia</h2>
+        <p style="margin:0 0 14px;font-size:13.5px;color:var(--mut)">Slot yang bertanda <strong>Penuh</strong> sudah ditempah untuk ${esc(selectedDoc ? selectedDoc.name : '')} pada tarikh tersebut.</p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px">
+          <div class="field" style="margin:0;min-width:190px">
+            <label for="book-date">Tarikh Lawatan</label>
+            <input type="date" id="book-date" class="input" min="${todayStr(0)}" value="${esc(ui.book.date)}">
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="chip ${ui.book.date === todayStr(0) ? 'active' : ''}" data-quick-date="${todayStr(0)}">Hari Ini</button>
+            <button type="button" class="chip ${ui.book.date === todayStr(1) ? 'active' : ''}" data-quick-date="${todayStr(1)}">Esok</button>
+            <button type="button" class="chip ${ui.book.date === todayStr(2) ? 'active' : ''}" data-quick-date="${todayStr(2)}">Lusa</button>
+          </div>
+        </div>
+
+        <div class="slot-grid" role="group" aria-label="Pilihan slot masa">
+          ${TIME_SLOTS.map(t => {
+            const isBooked = bookedSet.has(t);
+            const isSel = ui.book.time === t;
+            return `
+              <button type="button" class="slot-btn ${isSel ? 'selected' : ''}" ${isBooked ? 'disabled' : ''} data-pick-time="${esc(t)}">
+                <span>${esc(t)}</span>
+                <small>${isBooked ? 'Penuh' : (isSel ? 'Dipilih' : 'Tersedia')}</small>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px">
+          <button type="button" class="btn btn-outline" data-goto-step="2">← Kembali</button>
+          <button type="button" class="btn btn-primary" id="btn-step3-next">Seterusnya: Butiran Pesakit →</button>
+        </div>
+      `;
+    } else {
+      stepBody = `
+        <h2 style="font-size:20px;margin-bottom:14px">4. Butiran Pesakit &amp; Pengesahan</h2>
+        <form id="form-book-confirm">
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="bk-name">Nama Penuh Pesakit *</label>
+              <input id="bk-name" class="input" required placeholder="cth. Nurul Aina Binti Razak" value="${esc(ui.book.name)}">
+            </div>
+            <div class="field">
+              <label for="bk-email">E-mel (Untuk Portal Pesakit) *</label>
+              <input id="bk-email" type="email" class="input" required placeholder="pesakit@medisentosa.my" value="${esc(ui.book.email)}">
+            </div>
+            <div class="field">
+              <label for="bk-phone">No. Telefon *</label>
+              <input id="bk-phone" class="input" required placeholder="012-345 6789" value="${esc(ui.book.phone)}">
+            </div>
+            <div class="field">
+              <label for="bk-ic">No. Pengenalan (Contoh)</label>
+              <input id="bk-ic" class="input" placeholder="950412-10-5422" value="${esc(ui.book.ic)}">
+            </div>
+          </div>
+          <div class="field">
+            <label for="bk-notes">Simptom Ringkas / Catatan Tambahan</label>
+            <textarea id="bk-notes" class="input" placeholder="cth. Demam sejak semalam, alahan ubat jika ada...">${esc(ui.book.notes)}</textarea>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:14px;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn btn-outline" data-goto-step="3">← Tukar Slot</button>
+            <button type="submit" class="btn btn-accent">Sahkan &amp; Jana Nombor Giliran</button>
+          </div>
+        </form>
+      `;
+    }
+
+    appEl.innerHTML = `
+      <div class="section-head">
+        <div>
+          <div class="kicker">TEMPAHAN DALAM TALIAN</div>
+          <h1>Tempah Temujanji Klinik</h1>
+          <p class="lead">Pilih servis, doktor dan slot masa sebenar untuk mendapatkan kod tempahan serta nombor giliran segera.</p>
+        </div>
+      </div>
+
+      <div class="stepper" role="navigation" aria-label="Langkah tempahan">
+        ${steps.map(st => `
+          <button type="button" class="step-item ${ui.bookStep === st.n ? 'active' : (ui.bookStep > st.n ? 'done' : '')}" data-goto-step="${st.n}">
+            <span class="num">${ui.bookStep > st.n ? '✓' : st.n}</span>
+            <span>${esc(st.label)}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="grid" style="grid-template-columns:1.45fr .65fr;align-items:start" id="book-layout">
+        <div class="card">${stepBody}</div>
+        <aside class="card" style="background:linear-gradient(180deg,#ffffff,#f3faf9)">
+          <h3 style="margin-bottom:12px">Ringkasan Tempahan</h3>
+          <div style="display:grid;gap:10px;font-size:13.5px">
+            <div><small style="color:var(--mut);display:block">Servis</small><strong>${esc(selectedSvc ? selectedSvc.name : '-')}</strong></div>
+            <div><small style="color:var(--mut);display:block">Doktor</small><strong>${esc(selectedDoc ? selectedDoc.name : '-')}</strong></div>
+            <div><small style="color:var(--mut);display:block">Tarikh</small><strong>${esc(formatDateMY(ui.book.date))}</strong></div>
+            <div><small style="color:var(--mut);display:block">Masa Dipilih</small><strong>${ui.book.time ? esc(ui.book.time) : '<span style="color:var(--warn)">Belum dipilih</span>'}</strong></div>
+            <div style="border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;align-items:center">
+              <span>Caj Rundingan Asas</span>
+              <strong style="font-size:18px;color:var(--teal)">${money(selectedSvc ? selectedSvc.price : 0)}</strong>
+            </div>
+          </div>
+          <p style="margin:12px 0 0;font-size:12px;color:var(--mut)">Kod seterusnya: <strong>APT-${state.nextAptSeq}</strong> • Giliran: <strong>A-${String(state.nextQueueSeq).padStart(3,'0')}</strong></p>
+        </aside>
+      </div>
+    `;
+
+    if (window.innerWidth <= 860){
+      const bl = document.getElementById('book-layout');
+      if (bl) bl.style.gridTemplateColumns = '1fr';
+    }
+
+    appEl.querySelectorAll('[data-goto-step]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = parseInt(btn.getAttribute('data-goto-step'), 10);
+        if (target === 4 && !ui.book.time){
+          showToast('Sila pilih satu slot masa yang tersedia dahulu.');
+          ui.bookStep = 3;
+        } else {
+          ui.bookStep = target;
+        }
+        renderTempah();
+      });
+    });
+
+    appEl.querySelectorAll('[data-pick-svc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.book.serviceId = btn.getAttribute('data-pick-svc');
+        ui.book.time = '';
+        renderTempah();
+      });
+    });
+    appEl.querySelectorAll('[data-pick-doc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.book.doctorId = btn.getAttribute('data-pick-doc');
+        ui.book.time = '';
+        renderTempah();
+      });
+    });
+    const dateInput = document.getElementById('book-date');
+    if (dateInput){
+      dateInput.addEventListener('change', (e) => {
+        ui.book.date = e.target.value || todayStr(0);
+        ui.book.time = '';
+        renderTempah();
+      });
+    }
+    appEl.querySelectorAll('[data-quick-date]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.book.date = btn.getAttribute('data-quick-date');
+        ui.book.time = '';
+        renderTempah();
+      });
+    });
+    appEl.querySelectorAll('[data-pick-time]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.book.time = btn.getAttribute('data-pick-time');
+        renderTempah();
+      });
+    });
+    const next3 = document.getElementById('btn-step3-next');
+    if (next3){
+      next3.addEventListener('click', () => {
+        if (!ui.book.time){ showToast('Sila pilih slot masa dahulu.'); return; }
+        ui.bookStep = 4;
+        renderTempah();
+      });
+    }
+    const form4 = document.getElementById('form-book-confirm');
+    if (form4){
+      form4.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!ui.book.time){ showToast('Slot masa diperlukan.'); ui.bookStep = 3; renderTempah(); return; }
+        if (getBookedTimes(ui.book.doctorId, ui.book.date).has(ui.book.time)){
+          showToast('Maaf, slot ini baru sahaja ditempah. Sila pilih slot lain.');
+          ui.book.time = '';
+          ui.bookStep = 3;
+          renderTempah();
+          return;
+        }
+        const name = document.getElementById('bk-name').value.trim();
+        const email = document.getElementById('bk-email').value.trim().toLowerCase();
+        const phone = document.getElementById('bk-phone').value.trim();
+        const ic = document.getElementById('bk-ic').value.trim() || 'TIADA-IC';
+        const notes = document.getElementById('bk-notes').value.trim();
+        if (!name || !email || !phone) return;
+
+        const aptId = 'APT-' + state.nextAptSeq;
+        const queueNo = 'A-' + String(state.nextQueueSeq).padStart(3, '0');
+        state.nextAptSeq += 1;
+        state.nextQueueSeq += 1;
+
+        const newApt = {
+          id: aptId,
+          queueNo,
+          patientEmail: email,
+          patientName: name,
+          patientPhone: phone,
+          patientIc: ic,
+          serviceId: ui.book.serviceId,
+          doctorId: ui.book.doctorId,
+          date: ui.book.date,
+          time: ui.book.time,
+          notes,
+          status: 'Menunggu',
+          record: null
+        };
+        state.appointments.push(newApt);
+        if (!state.users.some(u => u.email === email)){
+          state.users.push({ email, password:'demo123', name, role:'patient', phone, ic });
+        }
+        saveState(state);
+        ui.book = { ...ui.book, name, email, phone, ic, notes:'' };
+        ui.lastBookedId = aptId;
+        showToast(`Tempahan ${aptId} (${queueNo}) berjaya disahkan!`);
+        renderTempah();
+      });
+    }
+  }
+
+  function renderAuth(isRegister){
+    appEl.innerHTML = `
+      <div class="grid grid-2" style="max-width:860px;margin:14px auto;align-items:start">
+        <div class="card">
+          <div class="kicker">${isRegister ? 'AKAUN BAHARU' : 'AKSES PORTAL'}</div>
+          <h1 style="font-size:26px;margin-bottom:6px">${isRegister ? 'Daftar Akaun Pesakit' : 'Log Masuk MediSentosa'}</h1>
+          <p style="font-size:13.5px;color:var(--mut);margin:0 0 18px">
+            ${isRegister ? 'Cipta profil pesakit untuk mengurus temujanji, preskripsi dan resit lawatan.' : 'Masukkan e-mel dan kata laluan akaun anda atau guna log masuk demo 1-klik di sebelah.'}
+          </p>
+
+          <form id="auth-form">
+            ${isRegister ? `
+              <div class="field"><label for="au-name">Nama Penuh</label><input id="au-name" class="input" required placeholder="cth. Amirul Hakim"></div>
+              <div class="field"><label for="au-phone">No. Telefon</label><input id="au-phone" class="input" required placeholder="012-889 1020"></div>
+            ` : ''}
+            <div class="field"><label for="au-email">E-mel</label><input id="au-email" type="email" class="input" required placeholder="pesakit@medisentosa.my"></div>
+            <div class="field"><label for="au-pass">Kata Laluan</label><input id="au-pass" type="password" class="input" required placeholder="demo123"></div>
+            <div id="auth-err" style="color:var(--danger);font-size:13px;font-weight:600;margin-bottom:10px"></div>
+            <button type="submit" class="btn btn-primary btn-block">${isRegister ? 'Daftar &amp; Masuk Portal' : 'Log Masuk'}</button>
+          </form>
+
+          <p style="margin:14px 0 0;font-size:13.5px;text-align:center;color:var(--mut)">
+            ${isRegister
+              ? 'Sudah ada akaun? <a href="#masuk" style="color:var(--teal);font-weight:700">Log Masuk</a>'
+              : 'Pesakit baharu? <a href="#daftar" style="color:var(--teal);font-weight:700">Daftar Akaun</a>'}
+          </p>
+        </div>
+
+        <div class="card" style="background:linear-gradient(180deg,#ffffff,#e7f7f4)">
+          <div class="kicker">AKSES PANTAS DEMO</div>
+          <h2 style="font-size:20px;margin-bottom:10px">Log Masuk 1-Klik</h2>
+          <p style="font-size:13.5px;color:var(--mut);margin:0 0 16px">Cuba aliran penuh antara Pesakit dan Doktor tanpa menaip kata laluan.</p>
+          <div class="grid">
+            <button type="button" class="pick-card" id="quick-login-patient">
+              <span class="badge badge-teal" style="width:fit-content">Portal Pesakit</span>
+              <strong>pesakit@medisentosa.my</strong>
+              <span style="font-size:12.5px;color:var(--mut)">Nurul Aina • Lihat giliran, tukar jadual, baca preskripsi &amp; cetak resit.</span>
+            </button>
+            <button type="button" class="pick-card" id="quick-login-admin">
+              <span class="badge badge-accent" style="width:fit-content">Portal Doktor &amp; Kaunter</span>
+              <strong>doktor@medisentosa.my</strong>
+              <span style="font-size:12.5px;color:var(--mut)">Dr. Amirah Hakim • Panggil giliran, tulis preskripsi &amp; urus servis.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('quick-login-patient').addEventListener('click', () => {
+      const u = state.users.find(x => x.email === 'pesakit@medisentosa.my');
+      state.session = { email:u.email, name:u.name, role:'patient', phone:u.phone, ic:u.ic };
+      saveState(state);
+      showToast('Berjaya log masuk sebagai Pesakit.');
+      location.hash = '#pesakit';
+      render();
+    });
+    document.getElementById('quick-login-admin').addEventListener('click', () => {
+      const u = state.users.find(x => x.email === 'doktor@medisentosa.my');
+      state.session = { email:u.email, name:u.name, role:'admin', phone:u.phone, ic:u.ic };
+      saveState(state);
+      showToast('Berjaya log masuk sebagai Doktor / Kaunter.');
+      location.hash = '#admin';
+      render();
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('au-email').value.trim().toLowerCase();
+      const pass = document.getElementById('au-pass').value;
+      const errEl = document.getElementById('auth-err');
+      if (isRegister){
+        const name = document.getElementById('au-name').value.trim();
+        const phone = document.getElementById('au-phone').value.trim();
+        if (state.users.some(u => u.email === email)){
+          errEl.textContent = 'E-mel ini sudah didaftarkan. Sila log masuk.';
+          return;
+        }
+        const nu = { email, password:pass, name, role:'patient', phone, ic:'BARU-' + String(Date.now()).slice(-4) };
+        state.users.push(nu);
+        state.session = { email:nu.email, name:nu.name, role:'patient', phone:nu.phone, ic:nu.ic };
+        saveState(state);
+        showToast('Akaun pesakit berjaya didaftarkan!');
+        location.hash = '#pesakit';
+        render();
+      } else {
+        const u = state.users.find(x => x.email === email && x.password === pass);
+        if (!u){
+          errEl.textContent = 'E-mel atau kata laluan tidak sah. (Kata laluan demo: demo123)';
+          return;
+        }
+        state.session = { email:u.email, name:u.name, role:u.role, phone:u.phone, ic:u.ic };
+        saveState(state);
+        showToast('Selamat kembali, ' + u.name + '!');
+        location.hash = u.role === 'admin' ? '#admin' : '#pesakit';
+        render();
+      }
+    });
+  }
+
+  function openReceiptDialog(aptId){
+    const apt = getApt(aptId);
+    if (!apt || !apt.record) return;
+    const svc = getService(apt.serviceId);
+    const doc = getDoctor(apt.doctorId);
+    const rec = apt.record;
+
+    document.getElementById('dlg-receipt-body').innerHTML = `
+      <div class="receipt-paper">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1.5px solid var(--line);padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap">
+          <div>
+            <strong style="font-size:19px;color:var(--teal);display:block">Klinik MediSentosa</strong>
+            <small style="color:var(--mut)">No. 18, Jalan Sentosa 2/4, 43000 Kajang, Selangor • 03-8890 4512</small>
+          </div>
+          <div style="text-align:right">
+            <span class="badge badge-ok">RESIT RASMI</span>
+            <div style="font-size:12px;color:var(--mut);margin-top:4px">No. Ruj: <strong>${esc(apt.id)}</strong></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="gap:8px;font-size:13px;margin-bottom:14px">
+          <div><span style="color:var(--mut)">Pesakit:</span> <strong>${esc(apt.patientName)}</strong></div>
+          <div><span style="color:var(--mut)">Tarikh Selesai:</span> <strong>${esc(rec.completedAt)}</strong></div>
+          <div><span style="color:var(--mut)">No. Giliran:</span> <strong>${esc(apt.queueNo)}</strong></div>
+          <div><span style="color:var(--mut)">Doktor Merawat:</span> <strong>${esc(rec.attendedBy || (doc ? doc.name : '-'))}</strong></div>
+        </div>
+
+        <div style="background:var(--bg);padding:12px;border-radius:12px;margin-bottom:14px;font-size:13.5px">
+          <div><strong>Diagnosis:</strong> ${esc(rec.diagnosis)}</div>
+          <div style="margin-top:6px"><strong>Preskripsi Ubat:</strong></div>
+          <ul style="margin:6px 0 0;padding-left:18px">
+            ${(rec.medicines || []).map(m => `<li><strong>${esc(m.name)}</strong> — ${esc(m.dosage)}</li>`).join('')}
+          </ul>
+          ${rec.doctorNotes ? `<div style="margin-top:8px;color:var(--mut)"><strong>Nasihat Doktor:</strong> ${esc(rec.doctorNotes)}</div>` : ''}
+        </div>
+
+        <div class="receipt-row"><span>Rundingan (${esc(svc ? svc.name : 'Rawatan')})</span><span>${money(rec.consultationFee)}</span></div>
+        <div class="receipt-row"><span>Ubat-ubatan &amp; Prosedur</span><span>${money(rec.medicineFee)}</span></div>
+        <div class="receipt-row receipt-total"><span>JUMLAH DIBAYAR</span><span style="color:var(--teal)">${money(rec.totalFee)}</span></div>
+        <p style="margin:12px 0 0;font-size:11.5px;color:var(--mut);text-align:center">Data contoh templat — bukan dokumen perubatan atau cukai sebenar.</p>
+      </div>
+    `;
+    document.getElementById('dlg-receipt').showModal();
+  }
+
+  function openRescheduleDialog(aptId){
+    const apt = getApt(aptId);
+    if (!apt) return;
+    ui.reschedAptId = aptId;
+    ui.reschedDate = apt.date;
+    ui.reschedTime = apt.time;
+    renderRescheduleBody();
+    document.getElementById('dlg-reschedule').showModal();
+  }
+
+  function renderRescheduleBody(){
+    const apt = getApt(ui.reschedAptId);
+    if (!apt) return;
+    const doc = getDoctor(apt.doctorId);
+    const booked = getBookedTimes(apt.doctorId, ui.reschedDate, apt.id);
+    if (ui.reschedTime && booked.has(ui.reschedTime)) ui.reschedTime = '';
+
+    const body = document.getElementById('dlg-reschedule-body');
+    body.innerHTML = `
+      <p style="margin:0 0 12px;font-size:14px">Menukar jadual untuk <strong>${esc(apt.id)} (${esc(apt.queueNo)})</strong> bersama <strong>${esc(doc ? doc.name : '')}</strong>.</p>
+      <div class="field">
+        <label for="rs-date">Tarikh Baharu</label>
+        <input type="date" id="rs-date" class="input" min="${todayStr(0)}" value="${esc(ui.reschedDate)}">
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">Pilih Masa Tersedia</div>
+      <div class="slot-grid">
+        ${TIME_SLOTS.map(t => {
+          const dis = booked.has(t);
+          const sel = ui.reschedTime === t;
+          return `<button type="button" class="slot-btn ${sel ? 'selected' : ''}" ${dis ? 'disabled' : ''} data-rs-time="${esc(t)}"><span>${esc(t)}</span><small>${dis ? 'Penuh' : 'Tersedia'}</small></button>`;
+        }).join('')}
+      </div>
+    `;
+    document.getElementById('rs-date').addEventListener('change', (e) => {
+      ui.reschedDate = e.target.value || todayStr(0);
+      ui.reschedTime = '';
+      renderRescheduleBody();
+    });
+    body.querySelectorAll('[data-rs-time]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.reschedTime = btn.getAttribute('data-rs-time');
+        renderRescheduleBody();
+      });
+    });
+  }
+
+  document.getElementById('form-reschedule').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const apt = getApt(ui.reschedAptId);
+    if (!apt) return;
+    if (!ui.reschedTime){ showToast('Sila pilih slot masa baharu.'); return; }
+    apt.date = ui.reschedDate;
+    apt.time = ui.reschedTime;
+    saveState(state);
+    document.getElementById('dlg-reschedule').close();
+    showToast(`Jadual ${apt.id} ditukar ke ${formatDateMY(apt.date)} (${apt.time}).`);
+    render();
+  });
+
+  function renderPesakit(){
+    if (!state.session){
+      appEl.innerHTML = `
+        <div class="card" style="max-width:560px;margin:24px auto;text-align:center;padding:30px">
+          <div class="kicker">PORTAL PESAKIT</div>
+          <h1 style="font-size:28px;margin-bottom:8px">Log Masuk Untuk Akses Rekod Anda</h1>
+          <p class="lead" style="margin:0 auto 20px">Semak nombor giliran secara langsung, tukar jadual temujanji, lihat preskripsi doktor dan cetak resit lawatan anda.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary" id="btn-demo-patient">Masuk Demo (pesakit@medisentosa.my)</button>
+            <a href="#masuk" class="btn btn-outline">Log Masuk Biasa</a>
+            <a href="#daftar" class="btn btn-outline">Daftar Akaun</a>
+          </div>
+        </div>
+      `;
+      document.getElementById('btn-demo-patient').addEventListener('click', () => {
+        const u = state.users.find(x => x.email === 'pesakit@medisentosa.my');
+        state.session = { email:u.email, name:u.name, role:'patient', phone:u.phone, ic:u.ic };
+        saveState(state);
+        showToast('Log masuk demo pesakit aktif.');
+        render();
+      });
+      return;
+    }
+
+    const email = state.session.email;
+    const myApts = state.appointments.filter(a => a.patientEmail === email);
+    const upcoming = myApts.filter(a => a.status === 'Menunggu' || a.status === 'Sedang Dilayan');
+    const history = myApts.filter(a => a.status === 'Selesai').reverse();
+    const cancelled = myApts.filter(a => a.status === 'Dibatalkan');
+
+    const activeQueueApt = upcoming.find(a => a.status === 'Sedang Dilayan') || upcoming[0];
+    let turnsAhead = 0;
+    if (activeQueueApt && activeQueueApt.status === 'Menunggu'){
+      const waitingList = state.appointments.filter(a => a.status === 'Menunggu');
+      const idx = waitingList.findIndex(a => a.id === activeQueueApt.id);
+      turnsAhead = idx >= 0 ? idx + (state.appointments.some(a => a.status === 'Sedang Dilayan') ? 1 : 0) : 0;
+    }
+
+    appEl.innerHTML = `
+      <div class="section-head">
+        <div>
+          <div class="kicker">PORTAL PESAKIT</div>
+          <h1>Selamat Datang, ${esc(state.session.name)}</h1>
+          <p class="lead">${esc(state.session.email)} • ${esc(state.session.phone || '')}</p>
+        </div>
+        <a href="#tempah" class="btn btn-primary">+ Tempah Temujanji Baharu</a>
+      </div>
+
+      ${activeQueueApt ? `
+        <div class="card" style="background:linear-gradient(135deg,#0f2e2b,#13524c);color:#fff;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div>
+            <span class="badge" style="background:rgba(255,255,255,.15);color:#99e1d9;margin-bottom:6px">STATUS GILIRAN LANGSUNG ANDA</span>
+            <h2 style="color:#fff;font-size:24px">Nombor Giliran Anda: ${esc(activeQueueApt.queueNo)}</h2>
+            <p style="margin:4px 0 0;color:#cde8e4;font-size:14px">
+              Sekarang dilayan di klinik: <strong>${esc(state.clinic.currentQueue)}</strong> •
+              ${activeQueueApt.status === 'Sedang Dilayan'
+                ? '<strong style="color:#fde68a">Giliran anda sekarang! Sila masuk ke bilik doktor.</strong>'
+                : `Anggaran <strong>${turnsAhead} giliran</strong> di hadapan anda.`}
+            </p>
+          </div>
+          <div>${statusBadge(activeQueueApt.status)}</div>
+        </div>
+      ` : ''}
+
+      <section>
+        <h2 style="font-size:21px;margin-bottom:14px">Temujanji Akan Datang (${upcoming.length})</h2>
+        <div class="grid grid-2">
+          ${upcoming.length ? upcoming.map(a => {
+            const svc = getService(a.serviceId);
+            const doc = getDoctor(a.doctorId);
+            return `
+              <article class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+                  <strong style="color:var(--teal)">${esc(a.id)} • Giliran ${esc(a.queueNo)}</strong>
+                  ${statusBadge(a.status)}
+                </div>
+                <h3>${esc(svc ? svc.name : '-')}</h3>
+                <div style="font-size:13.5px;color:var(--mut);margin:6px 0 12px">
+                  <div>Doktor: <strong>${esc(doc ? doc.name : '-')}</strong></div>
+                  <div>Tarikh &amp; Masa: <strong>${esc(formatDateMY(a.date))} • ${esc(a.time)}</strong></div>
+                  ${a.notes ? `<div>Catatan: ${esc(a.notes)}</div>` : ''}
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  ${a.status === 'Menunggu' ? `
+                    <button type="button" class="btn btn-outline btn-sm" data-resched="${esc(a.id)}">Tukar Jadual</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-cancel-apt="${esc(a.id)}">Batal Temujanji</button>
+                  ` : `<span style="font-size:12.5px;color:var(--accent-dark);font-weight:700">Sedang berada dalam sesi rawatan doktor</span>`}
+                </div>
+              </article>
+            `;
+          }).join('') : `<div class="card" style="grid-column:1/-1;color:var(--mut)">Tiada temujanji aktif buat masa ini. <a href="#tempah" style="color:var(--teal);font-weight:700">Tempah sekarang →</a></div>`}
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 style="font-size:21px;margin-bottom:14px">Sejarah Perubatan &amp; Preskripsi Doktor (${history.length})</h2>
+        <div class="grid">
+          ${history.length ? history.map(a => {
+            const svc = getService(a.serviceId);
+            const rec = a.record || {};
+            return `
+              <article class="card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+                  <div>
+                    <span class="badge badge-ok" style="margin-bottom:4px">Rawatan Selesai • ${esc(formatDateMY(a.date))}</span>
+                    <h3>${esc(svc ? svc.name : 'Lawatan Klinik')} (${esc(a.id)})</h3>
+                    <div style="font-size:13px;color:var(--mut)">Dirawat oleh <strong>${esc(rec.attendedBy || '-')}</strong></div>
+                  </div>
+                  <div style="text-align:right">
+                    <div style="font-size:18px;font-weight:800;color:var(--teal)">${money(rec.totalFee)}</div>
+                    <button type="button" class="btn btn-primary btn-sm" style="margin-top:6px" data-open-receipt="${esc(a.id)}">Cetak Resit Lawatan</button>
+                  </div>
+                </div>
+                <div style="background:var(--bg);padding:14px;border-radius:14px;font-size:13.5px">
+                  <div><strong>Diagnosis:</strong> ${esc(rec.diagnosis || '-')}</div>
+                  <div style="margin-top:8px"><strong>Preskripsi Ubat:</strong></div>
+                  <ul style="margin:4px 0 0;padding-left:18px">
+                    ${(rec.medicines || []).map(m => `<li><strong>${esc(m.name)}</strong> — ${esc(m.dosage)}</li>`).join('')}
+                  </ul>
+                  ${rec.doctorNotes ? `<div style="margin-top:8px;color:var(--mut)"><strong>Nota Doktor:</strong> ${esc(rec.doctorNotes)}</div>` : ''}
+                </div>
+              </article>
+            `;
+          }).join('') : `<div class="card" style="color:var(--mut)">Belum ada rekod rawatan selesai. Apabila doktor melengkapkan rawatan di Portal Admin, preskripsi anda akan muncul di sini serta-merta.</div>`}
+        </div>
+      </section>
+
+      ${cancelled.length ? `
+        <section class="section">
+          <h3 style="margin-bottom:10px;color:var(--mut)">Temujanji Dibatalkan (${cancelled.length})</h3>
+          <div class="grid grid-3">
+            ${cancelled.map(a => {
+              const svc = getService(a.serviceId);
+              return `<div class="card" style="opacity:.78;padding:14px"><strong>${esc(a.id)}</strong> • ${esc(svc ? svc.name : '')}<div style="font-size:12.5px;color:var(--mut)">${esc(formatDateMY(a.date))} ${esc(a.time)}</div></div>`;
+            }).join('')}
+          </div>
+        </section>
+      ` : ''}
+    `;
+
+    appEl.querySelectorAll('[data-resched]').forEach(btn => {
+      btn.addEventListener('click', () => openRescheduleDialog(btn.getAttribute('data-resched')));
+    });
+    appEl.querySelectorAll('[data-cancel-apt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const apt = getApt(btn.getAttribute('data-cancel-apt'));
+        if (!apt) return;
+        apt.status = 'Dibatalkan';
+        syncCurrentQueue();
+        saveState(state);
+        showToast(`Temujanji ${apt.id} telah dibatalkan dan slot masa dilepaskan.`);
+        renderPesakit();
+      });
+    });
+    appEl.querySelectorAll('[data-open-receipt]').forEach(btn => {
+      btn.addEventListener('click', () => openReceiptDialog(btn.getAttribute('data-open-receipt')));
+    });
+  }
+
+  // Treatment Dialog for Doctor/Admin
+  function openTreatmentDialog(aptId){
+    const apt = getApt(aptId);
+    if (!apt) return;
+    ui.treatAptId = aptId;
+    const svc = getService(apt.serviceId);
+    const doc = getDoctor(apt.doctorId);
+    const rec = apt.record;
+    const defaultMeds = rec && rec.medicines && rec.medicines.length
+      ? rec.medicines.map(m => `${m.name} | ${m.dosage}`).join('\n')
+      : 'Paracetamol 500mg | 2 biji setiap 6 jam selepas makan\nVitamin C 500mg | 1 biji sehari selepas sarapan';
+
+    document.getElementById('dlg-treatment-body').innerHTML = `
+      <div style="background:var(--bg);padding:12px 14px;border-radius:12px;margin-bottom:14px;font-size:13.5px">
+        <strong>${esc(apt.patientName)}</strong> (${esc(apt.id)} • Giliran ${esc(apt.queueNo)})<br>
+        <span style="color:var(--mut)">Servis: ${esc(svc ? svc.name : '-')} • Doktor: ${esc(doc ? doc.name : '-')}</span>
+        ${apt.notes ? `<div style="margin-top:4px;color:var(--ink)"><strong>Simptom:</strong> ${esc(apt.notes)}</div>` : ''}
+      </div>
+
+      <div class="field">
+        <label for="tr-diag">Diagnosis Klinikal *</label>
+        <input id="tr-diag" class="input" required placeholder="cth. Demam virus ringan / Ekzema setempat" value="${esc(rec ? rec.diagnosis : '')}">
+      </div>
+      <div class="field">
+        <label for="tr-meds">Preskripsi Ubat (Satu ubat setiap baris: Nama Ubat | Dos &amp; Arahan) *</label>
+        <textarea id="tr-meds" class="input" required style="min-height:92px">${esc(defaultMeds)}</textarea>
+      </div>
+      <div class="field">
+        <label for="tr-notes">Nota &amp; Nasihat Doktor</label>
+        <textarea id="tr-notes" class="input" placeholder="Nasihat rehat, pemakanan atau tarikh susulan...">${esc(rec ? rec.doctorNotes : 'Banyakkan berehat dan minum air secukupnya. Hubungi klinik jika simptom berlarutan.')}</textarea>
+      </div>
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="tr-cfee">Caj Rundingan (RM)</label>
+          <input id="tr-cfee" type="number" min="0" step="1" class="input" required value="${esc(rec ? rec.consultationFee : (svc ? svc.price : 45))}">
+        </div>
+        <div class="field">
+          <label for="tr-mfee">Caj Ubat / Prosedur (RM)</label>
+          <input id="tr-mfee" type="number" min="0" step="1" class="input" required value="${esc(rec ? rec.medicineFee : 25)}">
+        </div>
+      </div>
+    `;
+    document.getElementById('dlg-treatment').showModal();
+  }
+
+  document.getElementById('form-treatment').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const apt = getApt(ui.treatAptId);
+    if (!apt) return;
+    const diag = document.getElementById('tr-diag').value.trim();
+    const medsRaw = document.getElementById('tr-meds').value.trim();
+    const notes = document.getElementById('tr-notes').value.trim();
+    const cfee = Math.max(0, Number(document.getElementById('tr-cfee').value) || 0);
+    const mfee = Math.max(0, Number(document.getElementById('tr-mfee').value) || 0);
+    if (!diag) return;
+
+    const medicines = medsRaw.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+      const parts = line.split('|');
+      return {
+        name: (parts[0] || '').trim(),
+        dosage: (parts[1] || 'Ikut arahan pada label ubat').trim()
+      };
+    });
+
+    const doc = getDoctor(apt.doctorId);
+    const now = new Date();
+    const hhmm = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+
+    apt.status = 'Selesai';
+    apt.record = {
+      diagnosis: diag,
+      medicines,
+      doctorNotes: notes,
+      consultationFee: cfee,
+      medicineFee: mfee,
+      totalFee: cfee + mfee,
+      completedAt: todayStr(0) + ' ' + hhmm,
+      attendedBy: doc ? doc.name : (state.session ? state.session.name : 'Doktor Bertugas')
+    };
+
+    syncCurrentQueue();
+    saveState(state);
+    document.getElementById('dlg-treatment').close();
+    showToast(`Rawatan ${apt.id} selesai! Preskripsi & resit kini boleh dilihat di Portal Pesakit.`);
+    render();
+  });
+
+  function renderAdmin(){
+    if (!state.session || state.session.role !== 'admin'){
+      appEl.innerHTML = `
+        <div class="card" style="max-width:580px;margin:24px auto;text-align:center;padding:30px">
+          <div class="kicker">PORTAL DOKTOR &amp; KAUNTER</div>
+          <h1 style="font-size:28px;margin-bottom:8px">Akses Staf &amp; Doktor Diperlukan</h1>
+          <p class="lead" style="margin:0 auto 20px">Urus papan giliran langsung, masukkan rekod rawatan &amp; preskripsi pesakit, serta kemas kini katalog servis klinik.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button type="button" class="btn btn-accent" id="btn-demo-admin">Masuk Demo (doktor@medisentosa.my)</button>
+            <a href="#masuk" class="btn btn-outline">Log Masuk Biasa</a>
+          </div>
+        </div>
+      `;
+      document.getElementById('btn-demo-admin').addEventListener('click', () => {
+        const u = state.users.find(x => x.email === 'doktor@medisentosa.my');
+        state.session = { email:u.email, name:u.name, role:'admin', phone:u.phone, ic:u.ic };
+        saveState(state);
+        showToast('Log masuk demo Doktor / Kaunter aktif.');
+        render();
+      });
+      return;
+    }
+
+    const tabs = [
+      { id:'queue', label:'Papan Giliran' },
+      { id:'apts', label:'Semua Temujanji' },
+      { id:'crud', label:'Urus Servis & Doktor' },
+      { id:'stats', label:'Statistik & Data' }
+    ];
+
+    let tabHtml = '';
+
+    if (ui.adminTab === 'queue'){
+      const active = state.appointments.find(a => a.status === 'Sedang Dilayan');
+      const waiting = state.appointments.filter(a => a.status === 'Menunggu');
+      const doneToday = state.appointments.filter(a => a.status === 'Selesai');
+
+      tabHtml = `
+        <div class="grid" style="grid-template-columns:1fr 1.35fr;align-items:start" id="admin-queue-grid">
+          <div class="card" style="background:linear-gradient(155deg,#0f2e2b,#13524c);color:#fff">
+            <span class="badge" style="background:rgba(255,255,255,.15);color:#99e1d9">KAUNTER PANGGILAN GILIRAN</span>
+            <div style="font-size:48px;font-weight:900;margin:10px 0 4px">${esc(active ? active.queueNo : state.clinic.currentQueue)}</div>
+            ${active ? `
+              <div style="font-size:15px;font-weight:700">${esc(active.patientName)} (${esc(active.id)})</div>
+              <div style="font-size:13px;color:#cde8e4;margin:4px 0 16px">
+                ${esc(getService(active.serviceId)?.name || '-')} • ${esc(getDoctor(active.doctorId)?.name || '-')}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-accent btn-sm" data-open-treat="${esc(active.id)}">Buka Rekod Rawatan &amp; Preskripsi</button>
+                <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,.14);color:#fff" id="btn-call-next">Panggil Seterusnya →</button>
+              </div>
+            ` : `
+              <p style="color:#cde8e4;font-size:14px;margin:6px 0 16px">Tiada pesakit sedang dilayan sekarang.</p>
+              <button type="button" class="btn btn-accent" id="btn-call-next">Panggil Pesakit Seterusnya →</button>
+            `}
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <h3>Senarai Menunggu (${waiting.length})</h3>
+              <span class="badge badge-ok">${doneToday.length} selesai</span>
+            </div>
+            ${waiting.length ? `
+              <div class="grid" style="gap:10px">
+                ${waiting.map(a => {
+                  const svc = getService(a.serviceId);
+                  const doc = getDoctor(a.doctorId);
+                  return `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fcfffe">
+                      <div>
+                        <strong style="color:var(--teal)">${esc(a.queueNo)}</strong> • <strong>${esc(a.patientName)}</strong> <span style="font-size:12px;color:var(--mut)">(${esc(a.id)})</span>
+                        <div style="font-size:12.5px;color:var(--mut)">${esc(svc ? svc.name : '-')} • ${esc(doc ? doc.name : '-')} • ${esc(formatDateMY(a.date))} ${esc(a.time)}</div>
+                      </div>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button type="button" class="btn btn-outline btn-sm" data-call-specific="${esc(a.id)}">Panggil</button>
+                        <button type="button" class="btn btn-primary btn-sm" data-open-treat="${esc(a.id)}">Rawat &amp; Preskripsi</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : '<p style="color:var(--mut);margin:0">Semua pesakit dalam barisan telah dilayan.</p>'}
+          </div>
+        </div>
+      `;
+    } else if (ui.adminTab === 'apts'){
+      const q = ui.adminSearch.trim().toLowerCase();
+      const rows = state.appointments.filter(a => {
+        const stOk = ui.adminStatus === 'Semua' || a.status === ui.adminStatus;
+        const qOk = !q || a.id.toLowerCase().includes(q) || a.queueNo.toLowerCase().includes(q) || a.patientName.toLowerCase().includes(q);
+        return stOk && qOk;
+      }).slice().reverse();
+
+      tabHtml = `
+        <div class="filter-bar">
+          <input id="adm-search" type="search" class="input" style="max-width:290px" placeholder="Cari kod, giliran atau nama pesakit..." value="${esc(ui.adminSearch)}">
+          ${['Semua','Menunggu','Sedang Dilayan','Selesai','Dibatalkan'].map(st => `
+            <button type="button" class="chip ${ui.adminStatus === st ? 'active' : ''}" data-adm-st="${esc(st)}">${esc(st)}</button>
+          `).join('')}
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kod / Giliran</th>
+                <th>Pesakit</th>
+                <th>Servis &amp; Doktor</th>
+                <th>Tarikh &amp; Masa</th>
+                <th>Status</th>
+                <th>Tindakan</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.length ? rows.map(a => {
+                const svc = getService(a.serviceId);
+                const doc = getDoctor(a.doctorId);
+                return `
+                  <tr>
+                    <td><strong>${esc(a.id)}</strong><br><span style="font-size:12px;color:var(--teal);font-weight:700">${esc(a.queueNo)}</span></td>
+                    <td><strong>${esc(a.patientName)}</strong><br><small style="color:var(--mut)">${esc(a.patientPhone)}</small></td>
+                    <td>${esc(svc ? svc.name : '-')}<br><small style="color:var(--mut)">${esc(doc ? doc.name : '-')}</small></td>
+                    <td>${esc(formatDateMY(a.date))}<br><strong>${esc(a.time)}</strong></td>
+                    <td>${statusBadge(a.status)}</td>
+                    <td>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        ${a.status !== 'Selesai' && a.status !== 'Dibatalkan' ? `<button type="button" class="btn btn-primary btn-sm" data-open-treat="${esc(a.id)}">Rawat</button>` : ''}
+                        ${a.status === 'Selesai' ? `<button type="button" class="btn btn-outline btn-sm" data-adm-receipt="${esc(a.id)}">Resit</button>` : ''}
+                        ${a.status === 'Menunggu' ? `<button type="button" class="btn btn-danger btn-sm" data-adm-cancel="${esc(a.id)}">Batal</button>` : ''}
+                        ${a.status === 'Dibatalkan' ? `<button type="button" class="btn btn-outline btn-sm" data-adm-restore="${esc(a.id)}">Pulih</button>` : ''}
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join('') : `<tr><td colspan="6" style="text-align:center;color:var(--mut)">Tiada rekod ditemui.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else if (ui.adminTab === 'crud'){
+      const editing = ui.editSvcId ? getService(ui.editSvcId) : null;
+      tabHtml = `
+        <div class="grid" style="grid-template-columns:1fr 1.25fr;align-items:start" id="admin-crud-grid">
+          <div class="card">
+            <h3 style="margin-bottom:12px">${editing ? 'Kemas Kini Servis' : 'Tambah Servis Baharu'}</h3>
+            <form id="form-svc-crud">
+              <div class="field">
+                <label for="sv-name">Nama Servis *</label>
+                <input id="sv-name" class="input" required placeholder="cth. Fisioterapi Ringan" value="${esc(editing ? editing.name : '')}">
+              </div>
+              <div class="grid grid-2">
+                <div class="field">
+                  <label for="sv-cat">Kategori *</label>
+                  <input id="sv-cat" class="input" required placeholder="Am / Saringan / Kulit" value="${esc(editing ? editing.category : 'Am')}">
+                </div>
+                <div class="field">
+                  <label for="sv-icon">Ikon Emoji</label>
+                  <input id="sv-icon" class="input" value="${esc(editing ? editing.icon : '🩺')}">
+                </div>
+                <div class="field">
+                  <label for="sv-price">Harga Asas (RM) *</label>
+                  <input id="sv-price" type="number" min="0" step="1" class="input" required value="${esc(editing ? editing.price : 70)}">
+                </div>
+                <div class="field">
+                  <label for="sv-dur">Tempoh (minit) *</label>
+                  <input id="sv-dur" type="number" min="10" step="5" class="input" required value="${esc(editing ? editing.duration : 25)}">
+                </div>
+              </div>
+              <div class="field">
+                <label for="sv-desc">Penerangan *</label>
+                <textarea id="sv-desc" class="input" required placeholder="Ringkasan skop rawatan...">${esc(editing ? editing.desc : '')}</textarea>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="submit" class="btn btn-primary btn-sm">${editing ? 'Simpan Perubahan' : '+ Tambah ke Katalog'}</button>
+                ${editing ? `<button type="button" class="btn btn-outline btn-sm" id="btn-cancel-edit-svc">Batal Sunting</button>` : ''}
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px">Senarai Servis Aktif (${state.services.length})</h3>
+            <p style="font-size:12.5px;color:var(--mut);margin:0 0 12px">Any price added or changed appears straight away on the <strong>#servis</strong> and <strong>#tempah</strong> pages.</p>
+            <div class="grid" style="gap:10px">
+              ${state.services.map(s => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px">
+                  <div style="min-width:0">
+                    <strong>${esc(s.icon)} ${esc(s.name)}</strong>
+                    <div style="font-size:12px;color:var(--mut)">${esc(s.category)} • ${money(s.price)} • ${esc(s.duration)} min</div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-shrink:0">
+                    <button type="button" class="btn btn-outline btn-sm" data-edit-svc="${esc(s.id)}">Sunting</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-del-svc="${esc(s.id)}">Padam</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      const totalApts = state.appointments.length;
+      const doneApts = state.appointments.filter(a => a.status === 'Selesai');
+      const totalRev = doneApts.reduce((sum, a) => sum + Number(a.record?.totalFee || 0), 0);
+      const todayCnt = state.appointments.filter(a => a.date === todayStr(0) && a.status !== 'Dibatalkan').length;
+
+      // Bar chart data by service
+      const counts = state.services.map(s => ({
+        name: s.name,
+        short: s.name.split(' ')[0],
+        count: state.appointments.filter(a => a.serviceId === s.id && a.status !== 'Dibatalkan').length
+      }));
+      const maxVal = Math.max(1, ...counts.map(c => c.count));
+      const chartW = 640, chartH = 220, padL = 36, padB = 46, padT = 20, padR = 16;
+      const plotW = chartW - padL - padR;
+      const plotH = chartH - padT - padB;
+      const barW = Math.min(44, (plotW / Math.max(1, counts.length)) * 0.62);
+
+      const barsSvg = counts.map((c, idx) => {
+        const step = plotW / Math.max(1, counts.length);
+        const x = padL + idx * step + (step - barW) / 2;
+        const h = (c.count / maxVal) * plotH;
+        const y = padT + plotH - h;
+        return `
+          <g>
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="6" fill="#0f766e"/>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f2e2b">${c.count}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${(chartH - 18).toFixed(1)}" text-anchor="middle" font-size="11" fill="#4a6b67">${esc(c.short.slice(0, 10))}</text>
+          </g>
+        `;
+      }).join('');
+
+      tabHtml = `
+        <div class="grid grid-4" style="margin-bottom:20px">
+          <div class="card kpi-card"><small>Pesakit Hari Ini</small><strong>${todayCnt}</strong></div>
+          <div class="card kpi-card"><small>Jumlah Temujanji</small><strong>${totalApts}</strong></div>
+          <div class="card kpi-card"><small>Rawatan Selesai</small><strong>${doneApts.length}</strong></div>
+          <div class="card kpi-card"><small>Jumlah Hasil Terkumpul</small><strong style="color:var(--teal)">${money(totalRev)}</strong></div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px">
+          <h3 style="margin-bottom:12px">Carta Bar Temujanji Mengikut Servis</h3>
+          <div style="overflow-x:auto">
+            <svg viewBox="0 0 ${chartW} ${chartH}" style="width:100%;max-width:680px;height:auto" role="img" aria-label="Carta bar jumlah temujanji mengikut servis">
+              <line x1="${padL}" y1="${padT + plotH}" x2="${chartW - padR}" y2="${padT + plotH}" stroke="#cfe6e3" stroke-width="1.5"/>
+              ${barsSvg}
+            </svg>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <h3>Tetapan Data Demo</h3>
+            <p style="margin:4px 0 0;font-size:13.5px;color:var(--mut)">Pulihkan semua temujanji, rekod preskripsi, ulasan dan servis kepada keadaan awal.</p>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-admin-reset">Set Semula Data Demo</button>
+        </div>
+      `;
+    }
+
+    appEl.innerHTML = `
+      <div class="section-head">
+        <div>
+          <div class="kicker">PORTAL DOKTOR &amp; KAUNTER</div>
+          <h1>Pengurusan Klinik MediSentosa</h1>
+        </div>
+        <span class="badge badge-teal">Aktif: ${esc(state.session.name)}</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        ${tabs.map(t => `<button type="button" class="tab-btn ${ui.adminTab === t.id ? 'active' : ''}" data-admin-tab="${t.id}">${esc(t.label)}</button>`).join('')}
+      </div>
+
+      ${tabHtml}
+    `;
+
+    if (window.innerWidth <= 860){
+      const qg = document.getElementById('admin-queue-grid');
+      if (qg) qg.style.gridTemplateColumns = '1fr';
+      const cg = document.getElementById('admin-crud-grid');
+      if (cg) cg.style.gridTemplateColumns = '1fr';
+    }
+
+    appEl.querySelectorAll('[data-admin-tab]').forEach(btn => {
+      btn.addEventListener('click', () => { ui.adminTab = btn.getAttribute('data-admin-tab'); renderAdmin(); });
+    });
+
+    // Queue handlers
+    const btnNext = document.getElementById('btn-call-next');
+    if (btnNext){
+      btnNext.addEventListener('click', () => {
+        const nextWait = state.appointments.find(a => a.status === 'Menunggu');
+        if (!nextWait){ showToast('Tiada pesakit menunggu dalam barisan.'); return; }
+        state.appointments.forEach(a => { if (a.status === 'Sedang Dilayan') a.status = 'Menunggu'; });
+        nextWait.status = 'Sedang Dilayan';
+        syncCurrentQueue();
+        saveState(state);
+        showToast(`Memanggil giliran ${nextWait.queueNo} (${nextWait.patientName}).`);
+        renderAdmin();
+      });
+    }
+    appEl.querySelectorAll('[data-call-specific]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const apt = getApt(btn.getAttribute('data-call-specific'));
+        if (!apt) return;
+        state.appointments.forEach(a => { if (a.status === 'Sedang Dilayan') a.status = 'Menunggu'; });
+        apt.status = 'Sedang Dilayan';
+        syncCurrentQueue();
+        saveState(state);
+        showToast(`Giliran ${apt.queueNo} kini sedang dilayan.`);
+        renderAdmin();
+      });
+    });
+    appEl.querySelectorAll('[data-open-treat]').forEach(btn => {
+      btn.addEventListener('click', () => openTreatmentDialog(btn.getAttribute('data-open-treat')));
+    });
+
+    // All appointments handlers
+    const admSearch = document.getElementById('adm-search');
+    if (admSearch){
+      admSearch.addEventListener('input', (e) => {
+        ui.adminSearch = e.target.value;
+        renderAdmin();
+        const el = document.getElementById('adm-search');
+        if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      });
+    }
+    appEl.querySelectorAll('[data-adm-st]').forEach(btn => {
+      btn.addEventListener('click', () => { ui.adminStatus = btn.getAttribute('data-adm-st'); renderAdmin(); });
+    });
+    appEl.querySelectorAll('[data-adm-receipt]').forEach(btn => {
+      btn.addEventListener('click', () => openReceiptDialog(btn.getAttribute('data-adm-receipt')));
+    });
+    appEl.querySelectorAll('[data-adm-cancel]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const apt = getApt(btn.getAttribute('data-adm-cancel'));
+        if (!apt) return;
+        apt.status = 'Dibatalkan';
+        syncCurrentQueue();
+        saveState(state);
+        showToast(`Temujanji ${apt.id} dibatalkan.`);
+        renderAdmin();
+      });
+    });
+    appEl.querySelectorAll('[data-adm-restore]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const apt = getApt(btn.getAttribute('data-adm-restore'));
+        if (!apt) return;
+        apt.status = 'Menunggu';
+        saveState(state);
+        showToast(`Temujanji ${apt.id} dipulihkan ke senarai menunggu.`);
+        renderAdmin();
+      });
+    });
+
+    // CRUD handlers
+    const crudForm = document.getElementById('form-svc-crud');
+    if (crudForm){
+      crudForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById('sv-name').value.trim(),
+          category: document.getElementById('sv-cat').value.trim() || 'Am',
+          icon: document.getElementById('sv-icon').value.trim() || '🩺',
+          price: Math.max(0, Number(document.getElementById('sv-price').value) || 0),
+          duration: Math.max(10, Number(document.getElementById('sv-dur').value) || 20),
+          desc: document.getElementById('sv-desc').value.trim()
+        };
+        if (!payload.name || !payload.desc) return;
+        if (ui.editSvcId){
+          const target = getService(ui.editSvcId);
+          if (target) Object.assign(target, payload);
+          ui.editSvcId = null;
+          showToast(`Servis "${payload.name}" telah dikemas kini!`);
+        } else {
+          state.services.push({
+            id: 'svc-' + Date.now(),
+            ...payload,
+            doctorIds: state.doctors.map(d => d.id)
+          });
+          showToast(`Servis baharu "${payload.name}" ditambah ke katalog!`);
+        }
+        saveState(state);
+        renderAdmin();
+      });
+    }
+    const btnCancelEdit = document.getElementById('btn-cancel-edit-svc');
+    if (btnCancelEdit){
+      btnCancelEdit.addEventListener('click', () => { ui.editSvcId = null; renderAdmin(); });
+    }
+    appEl.querySelectorAll('[data-edit-svc]').forEach(btn => {
+      btn.addEventListener('click', () => { ui.editSvcId = btn.getAttribute('data-edit-svc'); renderAdmin(); });
+    });
+    appEl.querySelectorAll('[data-del-svc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.services.length <= 1){ showToast('Sekurang-kurangnya 1 servis perlu dikekalkan.'); return; }
+        const id = btn.getAttribute('data-del-svc');
+        state.services = state.services.filter(s => s.id !== id);
+        if (ui.editSvcId === id) ui.editSvcId = null;
+        saveState(state);
+        showToast('Servis dipadam daripada katalog.');
+        renderAdmin();
+      });
+    });
+
+    const btnAdmReset = document.getElementById('btn-admin-reset');
+    if (btnAdmReset){
+      btnAdmReset.addEventListener('click', () => {
+        state = createSeedState();
+        saveState(state);
+        showToast('Semua data demo ditetapkan semula.');
+        render();
+      });
+    }
+  }
+
+  // Floating Triage Bot
+  const triageFab = document.getElementById('triage-fab');
+  const triagePanel = document.getElementById('triage-panel');
+  const triageMsgsEl = document.getElementById('triage-msgs');
+  const triageInput = document.getElementById('triage-input');
+
+  function renderTriageMsgs(){
+    triageMsgsEl.innerHTML = ui.triageMsgs.map((m, idx) => {
+      const cls = m.type === 'user' ? 'msg msg-user' : (m.type === 'urgent' ? 'msg msg-urgent' : 'msg msg-bot');
+      let actionHtml = '';
+      if (m.bookSvcId){
+        actionHtml = `<div style="margin-top:8px"><button type="button" class="btn btn-primary btn-sm" data-triage-book="${idx}">Tempah Slot Sekarang →</button></div>`;
+      }
+      return `<div class="${cls}">${m.html}${actionHtml}</div>`;
+    }).join('');
+    triageMsgsEl.scrollTop = triageMsgsEl.scrollHeight;
+
+    triageMsgsEl.querySelectorAll('[data-triage-book]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const m = ui.triageMsgs[parseInt(btn.getAttribute('data-triage-book'), 10)];
+        if (!m) return;
+        triagePanel.classList.remove('open');
+        triageFab.setAttribute('aria-expanded', 'false');
+        startBookingWith({ serviceId: m.bookSvcId, doctorId: m.bookDocId, date: todayStr(0), step: 3 });
+      });
+    });
+  }
+
+  function handleTriageQuery(rawText){
+    const text = rawText.trim();
+    if (!text) return;
+    ui.triageMsgs.push({ type:'user', html: esc(text) });
+    const q = text.toLowerCase();
+
+    if (/sakit dada|sesak nafas|pengsan|pendarahan|strok|kecemasan|999/.test(q)){
+      ui.triageMsgs.push({
+        type:'urgent',
+        html:'<strong>AMARAN KECEMASAN:</strong> Simptom yang dinyatakan memerlukan penilaian kecemasan segera. Sila dail <strong>999</strong> atau pergi ke Jabatan Kecemasan hospital terdekat sekarang juga.'
+      });
+    } else if (/kulit|ruam|gatal|ekzema|jerawat|alergi/.test(q)){
+      const svc = getService('svc-kulit') || state.services[0];
+      const doc = getDoctor('dr-meiling') || state.doctors[0];
+      const slots = getOpenSlots(doc.id, todayStr(0));
+      ui.triageMsgs.push({
+        type:'bot',
+        bookSvcId: svc.id, bookDocId: doc.id,
+        html:`Untuk masalah kulit/alergi ringan, kami cadangkan <strong>${esc(svc.name)}</strong> (${money(svc.price)}) bersama <strong>${esc(doc.name)}</strong>.<br>Slot hari ini (${slots.length}): <strong>${esc(slots.slice(0,4).join(', ') || 'Penuh')}</strong>.`
+      });
+    } else if (/anak|bayi|kanak|pediatrik|vaksin/.test(q)){
+      const svc = getService(q.includes('vaksin') ? 'svc-vaksin' : 'svc-pediatrik') || state.services[0];
+      const doc = getDoctor('dr-faizal') || state.doctors[0];
+      const slots = getOpenSlots(doc.id, todayStr(0));
+      ui.triageMsgs.push({
+        type:'bot',
+        bookSvcId: svc.id, bookDocId: doc.id,
+        html:`Kami cadangkan <strong>${esc(svc.name)}</strong> (${money(svc.price)}) bersama <strong>${esc(doc.name)}</strong>.<br>Slot hari ini (${slots.length}): <strong>${esc(slots.slice(0,4).join(', ') || 'Penuh')}</strong>.`
+      });
+    } else if (/saringan|darah|kolesterol|checkup|ujian/.test(q)){
+      const svc = getService(q.includes('darah') ? 'svc-darah' : 'svc-saringan') || state.services[0];
+      const doc = getDoctor('dr-suresh') || state.doctors[0];
+      const slots = getOpenSlots(doc.id, todayStr(0));
+      ui.triageMsgs.push({
+        type:'bot',
+        bookSvcId: svc.id, bookDocId: doc.id,
+        html:`Sesuai untuk <strong>${esc(svc.name)}</strong> (${money(svc.price)}) bersama <strong>${esc(doc.name)}</strong>.<br>Slot hari ini (${slots.length}): <strong>${esc(slots.slice(0,4).join(', ') || 'Penuh')}</strong>.`
+      });
+    } else if (/wanita|hamil|mengandung|antenatal/.test(q)){
+      const svc = getService('svc-wanita') || state.services[0];
+      const doc = getDoctor('dr-amirah') || state.doctors[0];
+      const slots = getOpenSlots(doc.id, todayStr(0));
+      ui.triageMsgs.push({
+        type:'bot',
+        bookSvcId: svc.id, bookDocId: doc.id,
+        html:`Untuk penjagaan kesihatan wanita, cadangan terbaik ialah <strong>${esc(svc.name)}</strong> (${money(svc.price)}) bersama <strong>${esc(doc.name)}</strong>.<br>Slot hari ini: <strong>${esc(slots.slice(0,4).join(', ') || 'Penuh')}</strong>.`
+      });
+    } else if (/slot|hari ini|kosong|masa/.test(q)){
+      const lines = state.doctors.map(d => {
+        const s = getOpenSlots(d.id, todayStr(0));
+        return `• <strong>${esc(d.name)}</strong>: ${s.length} slot (${esc(s.slice(0,3).join(', ') || 'Penuh')})`;
+      }).join('<br>');
+      ui.triageMsgs.push({
+        type:'bot',
+        bookSvcId: state.services[0].id, bookDocId: state.doctors[0].id,
+        html:`<strong>Ringkasan Slot Hari Ini (${esc(formatDateMY(todayStr(0)))}):</strong><br>${lines}`
+      });
+    } else {
+      const svc = getService('svc-am') || state.services[0];
+      const doc = getDoctor('dr-amirah') || state.doctors[0];
+      const slots = getOpenSlots(doc.id, todayStr(0));
+      ui.triageMsgs.push({
+        type:'bot',
+        bookSvcId: svc.id, bookDocId: doc.id,
+        html:`Untuk simptom am seperti demam, batuk atau selsema ringan, kami cadangkan <strong>${esc(svc.name)}</strong> (${money(svc.price)}) bersama <strong>${esc(doc.name)}</strong>.<br>Slot tersedia hari ini: <strong>${esc(slots.slice(0,4).join(', ') || 'Penuh')}</strong>.`
+      });
+    }
+    renderTriageMsgs();
+  }
+
+  triageFab.addEventListener('click', () => {
+    const open = triagePanel.classList.toggle('open');
+    triageFab.setAttribute('aria-expanded', String(open));
+    if (open){ renderTriageMsgs(); triageInput.focus(); }
+  });
+  document.getElementById('triage-close').addEventListener('click', () => {
+    triagePanel.classList.remove('open');
+    triageFab.setAttribute('aria-expanded', 'false');
+  });
+  document.getElementById('triage-chips').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-triage]');
+    if (btn) handleTriageQuery(btn.getAttribute('data-triage'));
+  });
+  document.getElementById('triage-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleTriageQuery(triageInput.value);
+    triageInput.value = '';
+  });
+
+  // Main Router
+  function render(){
+    const route = currentRoute();
+    updateChrome(route);
+
+    if (route === 'utama') renderUtama();
+    else if (route === 'servis') renderServis();
+    else if (route === 'doktor') renderDoktorList();
+    else if (route.startsWith('doktor-')) renderDoktorDetail(route.slice(7));
+    else if (route === 'tempah') renderTempah();
+    else if (route === 'masuk') renderAuth(false);
+    else if (route === 'daftar') renderAuth(true);
+    else if (route === 'pesakit') renderPesakit();
+    else if (route === 'admin') renderAdmin();
+    else renderUtama();
+
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>penuh-klinik.html</b> · one file (HTML + CSS + JS) · <b>136 KB</b> · <b>1</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Multi-page #hash</li><li>Live queue board</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>Book an empty slot</li><li>Patient portal</li><li>Doctor/counter portal</li><li>Printed PDF receipt</li><li>Bot triage (localStorage)</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#d97706"></i>Medium</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">ada SVG/@property/banyak animasi serentak; dijeda bila luar skrin.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">@keyframes</span><span class="">transition</span><span class="">transform</span><span class="">linear-gradient</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="w">backdrop-filter ⚠️</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media print</span><span class="">@media (responsive)</span><span class="">&lt;dialog&gt;</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">setTimeout</span><span class="">localStorage</span><span class="">dialog.showModal()</span><span class="">Date</span><span class="">form submit</span><span class="">innerHTML (template string)</span><span class="">classList.toggle</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>dialog</td><td><code>&lt;dialog&gt; + backdrop:bg-black/60</code></td><td><code>.modal + data-bs-toggle=&quot;modal&quot;</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>table</td><td><code>w-full text-left divide-y</code></td><td><code>.table .table-hover</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/penuh-klinik.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="penuh-klinik">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>

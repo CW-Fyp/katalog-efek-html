@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<!--AI-GUNA templat "biz-pelamin-dekor" (Katalog Web). Bila pengguna beri pautan templat ini: hasil akhir MESTI sebiji macam asal (struktur, CSS, animasi, JS, susun atur, mobile); tukar MAKLUMAT sahaja (jenama, teks, harga, gambar, data). Ambil fail asli: https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates-en/biz-pelamin-dekor.html Buang blok TPL-INFO + #tcp-css/#tcp-js. Panduan penuh: https://github.com/CW-Fyp/katalog-efek-html/blob/main/GUNA-TEMPLAT.md -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeriPelamin — Event Dais, Tent &amp; Photobooth Rental</title>
+<style>
+:root{
+  --bg:#fcf8f5;
+  --surface:#ffffff;
+  --ink:#2c1d22;
+  --muted:#6d5860;
+  --line:#eaded7;
+  --plum:#6b2144;
+  --plum-dark:#4f1631;
+  --gold:#b48a4e;
+  --soft:#f6ece6;
+  --ok:#15803d;
+  --warn:#b45309;
+  --busy:#be123c;
+  --theme-a:#f6ece6;
+  --theme-b:#b48a4e;
+  --theme-c:#6b2144;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.58;overflow-x:clip;
+}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+
+/* Nav */
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(252,248,245,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:14px}
+.brand{text-decoration:none;color:var(--plum);font-size:21px;letter-spacing:.01em}
+.brand span{color:var(--gold);font-style:italic}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--muted)}
+nav ul a{text-decoration:none;color:inherit}
+nav ul a:hover{color:var(--plum)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:999px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;
+  text-decoration:none;transition:transform .16s ease,background .16s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn-p:hover{background:var(--plum-dark);border-color:var(--plum-dark)}
+.btn-wa{background:#16a34a;border-color:#16a34a;color:#fff}
+.btn-wa:hover{background:#15803d;border-color:#15803d}
+
+/* Hero */
+.hero{
+  padding:52px 0 46px;
+  background:radial-gradient(circle at 80% 20%,rgba(180,138,78,.16),transparent 45%),linear-gradient(180deg,#f7efe9 0%,var(--bg) 100%);
+}
+.hero-g{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.kicker{
+  display:inline-block;padding:5px 14px;border-radius:999px;background:#fff;
+  border:1px solid var(--line);color:var(--plum);font-size:12.5px;font-weight:700;letter-spacing:.04em;
+}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:14px 0 14px;color:var(--plum-dark)}
+.hero p{color:var(--muted);font-size:16px;margin-bottom:22px;max-width:54ch}
+.hero-acts{display:flex;gap:12px;flex-wrap:wrap}
+
+.stage-preview{
+  border-radius:26px;padding:24px;
+  background:linear-gradient(145deg,var(--theme-c),var(--theme-b));
+  color:#fff;box-shadow:0 20px 44px rgba(107,33,68,.18);
+  display:grid;gap:14px;
+}
+.stage-frame{
+  background:var(--theme-a);border-radius:18px;padding:18px;
+  color:var(--ink);text-align:center;border:1px solid rgba(255,255,255,.5);
+}
+.stage-svg{width:100%;height:146px;display:block}
+.stage-caption{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
+
+/* Sections */
+section{padding:52px 0}
+.sec-h{margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(25px,3.6vw,35px);color:var(--plum-dark)}
+.sec-h p{color:var(--muted);max-width:58ch}
+
+/* Themes gallery */
+.themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.theme-card{
+  background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px;
+  display:grid;gap:10px;cursor:pointer;text-align:left;
+  transition:transform .16s ease,border-color .16s ease;
+}
+.theme-card:hover{transform:translateY(-2px)}
+.theme-card.active{border-color:var(--plum);box-shadow:0 12px 26px rgba(107,33,68,.12)}
+.swatches{display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.06)}
+.swatches span{flex:1}
+.theme-card strong{font-size:14.5px;display:block}
+.theme-card small{font-size:12px;color:var(--muted)}
+
+/* Calendar availability */
+.cal-wrap{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:24px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start;
+}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.cal-head h3{font-size:19px;color:var(--plum-dark)}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;cursor:pointer;font-weight:900;
+}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal-dow{font-size:12px;font-weight:800;color:var(--muted);padding-bottom:6px}
+.day{
+  aspect-ratio:1/1;border-radius:11px;border:1.5px solid var(--line);background:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:13.5px;font-weight:700;cursor:pointer;position:relative;
+}
+.day.empty{border:0;background:transparent;cursor:default}
+.day.avail{border-color:#bbf7d0;background:#f0fdf4;color:#14532d}
+.day.limited{border-color:#fde68a;background:#fffbeb;color:#92400e}
+.day.booked{border-color:#fecdd3;background:#fff1f2;color:#9f1239;cursor:not-allowed;opacity:.75;text-decoration:line-through}
+.day.picked{outline:3px solid var(--plum);background:var(--plum);color:#fff;border-color:var(--plum)}
+.day i{width:6px;height:6px;border-radius:50%;display:block}
+.day.avail i{background:var(--ok)}
+.day.limited i{background:var(--warn)}
+.day.booked i{background:var(--busy)}
+.day.picked i{background:#fde68a}
+
+.cal-side{
+  background:var(--soft);border-radius:18px;padding:20px;display:grid;gap:14px;
+}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.date-status{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;
+  display:grid;gap:6px;
+}
+
+/* Package Builder */
+.builder{
+  display:grid;grid-template-columns:1.18fr .82fr;gap:24px;align-items:start;
+}
+.pkg-panel{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:24px;padding:22px;
+  display:grid;gap:18px;
+}
+.grp-title{
+  font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--plum);margin-bottom:8px;
+}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choice{
+  border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;
+  display:grid;gap:4px;background:#fff;
+}
+.choice:has(input:checked){border-color:var(--plum);background:#fdf2f7}
+.choice input{accent-color:var(--plum)}
+.choice strong{font-size:14px}
+.choice span{font-size:13px;font-weight:800;color:var(--plum)}
+.choice small{font-size:12px;color:var(--muted)}
+
+.addon-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tent-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;
+}
+.qty{display:inline-flex;align-items:center;gap:10px}
+.qty button{
+  width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);
+  background:#fff;font-weight:900;cursor:pointer;
+}
+.qty b{min-width:26px;text-align:center}
+
+.bag{
+  background:var(--plum-dark);color:#fdf8f6;border-radius:24px;padding:22px;
+  display:grid;gap:14px;position:sticky;top:82px;
+}
+.bag h3{font-size:20px;color:#fde68a}
+.bag-meta{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;padding:12px 14px;font-size:13.5px;display:grid;gap:4px;
+}
+.bag-lines{display:grid;gap:8px;font-size:14px}
+.bag-line{display:flex;justify-content:space-between;gap:10px}
+.bag-line.disc{color:#86efac;font-weight:700}
+.bag-tot{
+  border-top:1px solid rgba(255,255,255,.18);padding-top:14px;
+  display:flex;justify-content:space-between;align-items:baseline;
+}
+.bag-tot strong{font-size:28px;color:#fde68a}
+
+footer{background:var(--plum-dark);color:#e5cfd7;padding:28px 0;font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+dialog{
+  margin:auto;padding:0;border:0;border-radius:22px;
+  width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 32px);
+  background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(44,29,34,.35);
+  overflow:auto;
+}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(44,29,34,.56);backdrop-filter:blur(3px);overflow:hidden}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dlg-b{padding:20px;display:grid;gap:14px}
+.dlg-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+
+@media (max-width:960px){
+  .hero-g,.cal-wrap,.builder{grid-template-columns:1fr}
+  .themes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bag{position:static}
+}
+@media (max-width:640px){
+  nav ul{display:none}
+  .choice-grid,.addon-grid{grid-template-columns:1fr}
+  .cal-wrap,.pkg-panel{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
+(function(){var D={"# Disember #":"# December #","(Belum dipilih)":"(Not selected)",".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna.":".html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Check before using.","1 Slot Tinggal":"1 Slots Left","1 slot terakhir masih tersedia untuk tarikh ini — digalakkan kunci deposit segera.":"1 last slots still available for this date — we suggest locking in a deposit soon.","<!-- Seksyen":"<!-- Sections","Ahd":"Sun","Anggaran jumlah":"Estimated Total","Apa jua warna busana — latar serba putih menaikkan seri.":"Any outfit colour — an all-white backdrop lifts the look.","Belum ditetapkan":"Not set","Bersih & kontemporari":"Clean & contemporary","Biru Diraja Songket":"Songket Royal Blue","Bulan sebelumnya":"Previous month","Bulan seterusnya":"Next month","CSS templat disalin":"Template CSS copied","Dekorasi Meja Beradab (# pax)":"Bridal Table Decoration (# pax)","Disember":"December","Diskaun Kombo #%":"Combo Discount #%","Diskaun Kombo (#% · ≥# item)":"Combo Discount (#% · ≥# items)","Diskaun kombo #%":"Combo Discount #%","Dusty Rose Moden":"Modern Dusty Rose","Dusty pink, champagne atau kelabu perak.":"Dusty pink, champagne or silver grey.","Fotobooth Instant Print (# jam, tanpa had)":"Instant Print Photobooth (# hours, unlimited)","Gabungan tirai krim gading, bingkai emas champagne dan sentuhan bunga ros burgundy untuk suasana dewan elegan.":"A blend of ivory cream drapes, champagne gold frames and burgundy roses for an elegant hall.","Gagal salin":"Copy failed","HTML + CSS footer disalin":"HTML + CSS footer copied","HTML + CSS header.hero disalin":"HTML + CSS header.hero copied","HTML + CSS main disalin":"HTML + CSS play copied","HTML + CSS nav disalin":"HTML + CSS nav copied","Hijau Sage Garden":"Sage Garden Green","Inspirasi taman Inggeris dengan dedaun eucalyptus, bunga putih lembut dan pencahayaan warm white.":"Inspired by English gardens with eucalyptus leaves, soft white flowers and warm white lighting.","Isn":"Mon","Item dipilih":"Selected items","JS seksyen header.hero disalin (# baris)":"JS for section header.hero copied (# lines)","JS seksyen main disalin (# baris)":"JS for section play copied (# lines)","JS templat disalin":"Template JS copied","Januari":"January","Jum":"Fri","Jun":"June","Keluar":"Out","Kha":"Thu","Khemah Arabian":"Arabian Tent","Khemah Arabian (# unit × RM#)":"Arabian Tent (# unit × RM#)","Kosong":"Empty","Krim Emas Klasik":"Classic Gold Cream","Kurangkan khemah":"Reduce tents","Mac":"Mar","Mei":"May","Menyerlahkan seri tradisi dengan latar biru diraja pekat dipadankan ukiran motif Melayu keemasan.":"Brings out tradition with a deep royal blue backdrop paired with golden Malay carved motifs.","Mewah & malar segar":"Luxurious & evergreen","Mod salin":"Copy mode","Mod salin · # seksyen":"Copy mode · # sections","Navigasi utama":"Main Navigation","PA Sistem + Emcee Majlis":"PA System + Event Emcee","Palet merah jambu lembut yang sangat menawan dalam gambar dan sesuai untuk majlis siang atau malam.":"A soft pink palette that looks charming in photos and suits day or night events.","Pelamin":"Wedding dais","Pelamin Dewan Anggun (# kaki)":"Anggun Hall Wedding Dais (# ft)","Pelamin Eksklusif Grand (# kaki)":"Exclusive Grand Wedding Dais (# ft)","Pelamin Mini Tunang (# kaki)":"Mini Engagement Dais (# ft)","Penuh":"Full","Pilih # atau lebih komponen untuk menerima":"Choose # or more components to get","Pilih sekurang-kurangnya satu item":"Choose at least one item","Pintu Gerbang & Walkaway Karpet Merah":"Archway & Red Carpet Walkway","Putih Minimalis":"Minimalist White","Putih suci, hijau sage lembut atau krim.":"Pure white, soft sage green or cream.","Rab":"Wed","Romantis & lembut":"Romantic & soft","Sab":"Sat","Salam SeriPelamin, saya ingin menyemak pakej majlis":"Hello SeriPelamin, I would like to check an event package","Salin CSS":"Copy CSS","Salin HTML+CSS":"Copy HTML+CSS","Salin JS":"Copy JS","Salin JS yang berkaitan seksyen ini":"Copy the JS for this section","Salin semua":"Copy all","Segar & semula jadi":"Fresh & natural","Seksyen":"Sections","Sel":"Tue","Semua seksyen + CSS + JS disalin":"All sections + CSS + JS copied","Songket biru diraja, emas atau perak.":"Songket in royal blue, gold or silver.","Songket krim, champagne gold atau putih gading.":"Songket in cream, champagne gold or ivory.","Sudut Welcome Board & Guestbook":"Welcome Board & Guestbook Corner","Susunan geometrik moden serba putih dengan bunga orkid putih dan pencahayaan dramatik.":"A modern all-white geometric arrangement with white orchids and dramatic lighting.","Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass":"Add baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */ for(var pass=#;pass","Tambah khemah":"Add tent","Tarikh cadangan":"Proposal Date","Tarikh ini masih kosong! Semua pasukan pelamin & khemah tersedia.":"This date is still free! All dais & tent teams are available.","Tema warna":"Colour theme","Tiada Pelamin":"No Dais","Tradisional Melayu":"Traditional Malay","Tutup":"Close","Videobooth #° (# jam + kru)":"#° videobooth (# hours + crew)","baris)":"row)","dari":"from","disalin":"copied","hanya":"only","main":"play","minimalis":"minimalist","pakej":"Packages","pelamin":"wedding dais","secara automatik.":"automatically.","seksyen":"sections","templat":"templates","ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)":"ℹ️ This section has no special JS (CSS only)"},B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
+function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+ if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
+ if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
+ if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
+ if(o===undefined&&(d||0)<4)[' — ',' · ',' • ',' | ',' → '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4)[': '].some(function(p){if(s.indexOf(p)<0)return;var a=s.split(p),q=a.map(function(x){return t(x,(d||0)+1)});if(q.some(function(x){return x!==undefined})){o=q.map(function(x,k){return x===undefined?a[k]:x}).join(p);return true}});
+ if(o===undefined&&(d||0)<4){var g=(d||0)+1,z=/^[\p{L}\p{N}]/u;F.some(function(k){var r;if(k.length>=s.length)return;
+  if(s.slice(0,k.length)===k&&!z.test(s.charAt(k.length))){r=s.slice(k.length);o=D[k]+(t(r,g)||r);return true}
+  if(s.slice(-k.length)===k&&!/[\p{L}\p{N}]$/u.test(s.slice(0,-k.length))){r=s.slice(0,-k.length);o=(t(r,g)||r)+D[k];return true}})}
+ if(!d){if(B.size>4000)B.clear();B.set(s,o)}return o}
+function T(s){s=String(s);var a=s.replace(/\s+/g,' ').trim(),x=a&&t(a);return x===undefined||!x?s:s.match(/^\s*/)[0]+x+s.match(/\s*$/)[0]}
+function n(x){var p=x.parentNode;if(!p||L.get(x)===x.nodeValue||/^(SCRIPT|STYLE|TEXTAREA|CODE)$/.test(p.nodeName)||p.closest('[translate=no]')||p.nodeName==='PRE'&&/[{}<>=]/.test(x.nodeValue)||(p.isContentEditable&&p.closest('[contenteditable]').contains(document.activeElement)))return;var v=x.nodeValue,o=T(v);if(o!==v){if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);L.set(x,o);O.set(x,v);x.nodeValue=o}}
+function G(s){return String(s).split('\n').map(function(l){return /[{}<>;]|=>/.test(l)?l:T(l)}).join('\n')}
+function W(u){return typeof u==='string'&&/wa\.me|whatsapp/.test(u)?u.replace(/([?&]text=)([^&#]*)/,function(m,a,b){try{return a+encodeURIComponent(G(decodeURIComponent(b.replace(/\+/g,' '))))}catch(_){return m}}):u}
+function e(x){if(x.nodeName==='A'){var h=x.getAttribute('href'),j=h&&W(h);if(j&&j!==h&&L.get(x)!==h){L.set(x,j);x.setAttribute('href',j)}}for(var i=0;i<4;i++){var v=x.getAttribute(A[i]);if(v){var o=T(v);if(o!==v)x.setAttribute(A[i],o)}}}
+function w(r){if(r.nodeType===3)return n(r);if(r.nodeType!==1)return;e(r);var k=document.createTreeWalker(r,5),x;while(x=k.nextNode())x.nodeType===3?n(x):e(x)}
+new MutationObserver(function(m){m.forEach(function(r){r.type==='childList'?r.addedNodes.forEach(w):r.type==='attributes'?e(r.target):n(r.target)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A.concat('href')});
+/* __bm(el): teks asal, untuk logik yang membaca teks butang */
+window.__bm=function(b){var k=document.createTreeWalker(b,4),x,r='',a,q;while(x=k.nextNode())r+=L.get(x)===x.nodeValue?O.get(x):x.nodeValue;a=r.trim();if(M.has(a))return r;for(q in D)if(D[q]===a)return q;return r};
+['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(a,b){return f.call(window,a===undefined?'':T(a),b)}});
+/* teks yang disalin, dimuat turun atau dihantar ke WhatsApp */
+try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=function(s){return cw(G(s))}}catch(_){}
+var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
+var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
+var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
+})()</script>
+
+<nav aria-label="Main Navigation">
+  <div class="wrap nav-in">
+    <a class="brand serif" href="#" translate="no">Seri<span>Pelamin</span></a>
+    <ul>
+      <li><a href="#tema">Theme Colour</a></li>
+      <li><a href="#tarikh">Check Date</a></li>
+      <li><a href="#pakej">Build a Package</a></li>
+    </ul>
+    <a class="btn btn-p" href="#pakej" style="padding:8px 16px;font-size:13.5px">Build a Package</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <span class="kicker">Wedding dais · Arabian Tent · Photobooth 360°</span>
+      <h1>Elegant event decoration, arranged just as you dream.</h1>
+      <p>Choose a theme palette, check event dates live, and combine dais, tents and photobooths with an automatic combo discount.</p>
+      <div class="hero-acts">
+        <a class="btn btn-p" href="#pakej">Build a Mix &amp; Match Package</a>
+        <a class="btn" href="#tarikh">Check Event Date</a>
+      </div>
+    </div>
+
+    <div class="stage-preview">
+      <div class="stage-frame">
+        <svg class="stage-svg" viewBox="0 0 320 140" fill="none" aria-hidden="true">
+          <rect x="18" y="16" width="284" height="104" rx="14" fill="var(--theme-a)"/>
+          <path d="M72 118 L72 52 C72 24 248 24 248 52 L248 118" stroke="var(--theme-b)" stroke-width="5" fill="none"/>
+          <path d="M96 118 L96 60 C96 38 224 38 224 60 L224 118" fill="var(--theme-c)" opacity=".16"/>
+          <circle cx="96" cy="54" r="14" fill="var(--theme-c)" opacity=".75"/>
+          <circle cx="114" cy="42" r="10" fill="var(--theme-b)" opacity=".85"/>
+          <circle cx="224" cy="54" r="14" fill="var(--theme-c)" opacity=".75"/>
+          <circle cx="206" cy="42" r="10" fill="var(--theme-b)" opacity=".85"/>
+          <rect x="122" y="84" width="76" height="28" rx="8" fill="#ffffff" stroke="var(--theme-b)" stroke-width="2.5"/>
+          <rect x="114" y="106" width="92" height="12" rx="4" fill="var(--theme-c)"/>
+          <rect x="64" y="114" width="192" height="8" rx="4" fill="var(--theme-b)" opacity=".7"/>
+        </svg>
+        <div style="margin-top:6px;font-size:13px;color:var(--muted)">Dais mood preview: <strong id="heroThemeName" style="color:var(--ink)">Classic Gold Cream</strong></div>
+      </div>
+      <div class="stage-caption">
+        <span>Installation 1 day before the event</span>
+        <button type="button" class="btn" id="openThemeModal" style="padding:6px 13px;font-size:12.5px">Theme Info</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="tema">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <h2>Colour Theme Gallery</h2>
+          <p>Click any theme to preview its colour mood and load it into your package.</p>
+        </div>
+      </div>
+      <div class="themes" id="themeGrid"></div>
+    </div>
+  </section>
+
+  <section id="tarikh" style="background:#f6eee9;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <h2>Event Date Availability Check</h2>
+          <p>Click a date marked green or yellow to lock it into the quote.</p>
+        </div>
+      </div>
+
+      <div class="cal-wrap">
+        <div>
+          <div class="cal-head">
+            <h3 id="calMonthTitle">May 2026</h3>
+            <div class="cal-nav">
+              <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
+              <button type="button" id="nextMonth" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <aside class="cal-side">
+          <h3 style="font-size:18px;color:var(--plum-dark)">Selected Slot Status</h3>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--ok)"></i>Empty</span> <span><i class="dot" style="background:var(--warn)"></i>1 Slot Left</span> <span><i class="dot" style="background:var(--busy)"></i>Full</span>
+          </div>
+          <div class="date-status" id="dateStatusBox">
+            <strong id="pickedDateLabel">No date chosen</strong>
+            <small id="pickedDateNote" style="color:var(--muted)">Click any empty date in the calendar beside to check slots.</small>
+          </div>
+          <div style="font-size:13px;color:var(--muted)">
+            <strong>Lock the date:</strong> Only an RM300 deposit to confirm your event date (balance 7 days before setup).
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="pakej">
+    <div class="wrap">
+      <div class="sec-h">
+        <div>
+          <h2>Mix &amp; Match Package Builder</h2>
+          <p>Choose 3 or more components to get a <strong>5% Combo Discount</strong> automatically.</p>
+        </div>
+      </div>
+
+      <div class="builder">
+        <div class="pkg-panel" id="builderForm">
+          <div>
+            <div class="grp-title">1. Dais Options</div>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="pelamin" value="0" data-name="Tiada Pelamin">
+                <strong>No Dais</strong>
+                <span>RM 0</span>
+                <small>Tent / photobooth only</small>
+              </label>
+              <label class="choice">
+                <input type="radio" name="pelamin" value="950" data-name="Pelamin Mini Tunang (10 kaki)">
+                <strong>Mini Engagement 10ft</strong>
+                <span>RM 950</span>
+                <small>House / living room</small>
+              </label>
+              <label class="choice">
+                <input type="radio" name="pelamin" value="2400" data-name="Pelamin Dewan Anggun (20 kaki)" checked>
+                <strong>Dewan Anggun 20ft</strong>
+                <span>RM 2,400</span>
+                <small>Spotlights + fresh/artificial flowers</small>
+              </label>
+              <label class="choice">
+                <input type="radio" name="pelamin" value="3800" data-name="Pelamin Eksklusif Grand (30 kaki)">
+                <strong>Exclusive Grand 30ft</strong>
+                <span>RM 3,800</span>
+                <small>Full stage + crystal curtain</small>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="grp-title">2. Arabian / Transparent Tent</div>
+            <div class="tent-row">
+              <div>
+                <strong>Arabian Tent 20×20 + 40 Chairs &amp; 4 Round Tables</strong>
+                <div style="font-size:13px;color:var(--muted)">RM 380 / units · Includes themed scallops &amp; industrial fans</div>
+              </div>
+              <div class="qty">
+                <button type="button" id="tentMinus" aria-label="Reduce tents">−</button>
+                <b id="tentCount">2</b>
+                <button type="button" id="tentPlus" aria-label="Add tent">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="grp-title">3. Photobooth &amp; Extra Decoration</div>
+            <div class="addon-grid">
+              <label class="choice">
+                <input type="checkbox" class="pkg-addon" value="780" data-name="Fotobooth Instant Print (4 jam, tanpa had)" checked>
+                <strong>Instant Print Photobooth</strong>
+                <span>+RM 780</span>
+                <small>4 hours · unlimited 4R prints + props</small>
+              </label>
+              <label class="choice">
+                <input type="checkbox" class="pkg-addon" value="950" data-name="Videobooth 360° (3 jam + kru)">
+                <strong>Videobooth 360°</strong>
+                <span>+RM 950</span>
+                <small>3 hours · slow-mo video straight to your phone</small>
+              </label>
+              <label class="choice">
+                <input type="checkbox" class="pkg-addon" value="650" data-name="Dekorasi Meja Beradab (10 pax)">
+                <strong>Bridal Table 10 Pax</strong>
+                <span>+RM 650</span>
+                <small>Chiavari chairs + flower arrangement</small>
+              </label>
+              <label class="choice">
+                <input type="checkbox" class="pkg-addon" value="480" data-name="Pintu Gerbang & Walkaway Karpet Merah">
+                <strong>Archway &amp; Walkway</strong>
+                <span>+RM 480</span>
+                <small>6 flower pillars + 40 ft carpet</small>
+              </label>
+              <label class="choice">
+                <input type="checkbox" class="pkg-addon" value="550" data-name="PA Sistem + Emcee Majlis">
+                <strong>PA System &amp; Emcee</strong>
+                <span>+RM 550</span>
+                <small>Loudspeakers + experienced host</small>
+              </label>
+              <label class="choice">
+                <input type="checkbox" class="pkg-addon" value="320" data-name="Sudut Welcome Board & Guestbook">
+                <strong>Welcome Board &amp; Guestbook</strong>
+                <span>+RM 320</span>
+                <small>Acrylic mirror with the couple's names + easel</small>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="bag" aria-live="polite">
+          <h3>Your Package Summary</h3>
+          <div class="bag-meta">
+            <div>Theme: <strong id="bagTheme">Classic Gold Cream</strong></div>
+            <div>Event Date: <strong id="bagDate">Not selected</strong></div>
+          </div>
+          <div class="bag-lines" id="bagLines"></div>
+          <div class="bag-tot">
+            <span>Estimated Total</span>
+            <strong id="bagTotal">RM 0</strong>
+          </div>
+          <small style="color:#e5cfd7">The estimate excludes transport outside the Klang Valley (&gt;40 km).</small>
+          <a class="btn btn-wa" id="waPkg" href="#" target="_blank" rel="noopener">Send Package to WhatsApp</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>Butik SeriPelamin &amp; Dekorasi</strong> · Bangi Gateway, Selangor</div>
+    <div>Sample template with fictional data · WhatsApp demo: +60 19-000 0303</div>
+  </div>
+</footer>
+
+<dialog id="themeDialog" closedby="any" aria-labelledby="tDlgTitle">
+  <div class="dlg-h">
+    <h3 id="tDlgTitle" style="font-size:19px">Theme Details</h3>
+    <button type="button" class="dlg-x" id="tDlgClose" aria-label="Close">&times;</button>
+  </div>
+  <div class="dlg-b">
+    <div class="swatches" id="tDlgSwatches" style="height:64px"></div>
+    <p id="tDlgDesc" style="font-size:14.5px;color:var(--muted)"></p>
+    <p style="font-size:13.5px"><strong>Wedding outfit suggestions:</strong> <span id="tDlgDress"></span></p>
+    <button type="button" class="btn btn-p" id="tDlgUse">Use This Theme in a Package</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  const WA_NUM = '60190000303';
+  const THEMES = [
+    {id:'krim-emas', name:'Krim Emas Klasik', colors:['#f8f1e7','#c59b5f','#6b2144'], note:'Mewah & malar segar',
+      desc:'Gabungan tirai krim gading, bingkai emas champagne dan sentuhan bunga ros burgundy untuk suasana dewan elegan.',
+      dress:'Songket krim, champagne gold atau putih gading.'},
+    {id:'sage', name:'Hijau Sage Garden', colors:['#eef4ee','#7b9a7c','#2f4f3e'], note:'Segar & semula jadi',
+      desc:'Inspirasi taman Inggeris dengan dedaun eucalyptus, bunga putih lembut dan pencahayaan warm white.',
+      dress:'Putih suci, hijau sage lembut atau krim.'},
+    {id:'dusty-rose', name:'Dusty Rose Moden', colors:['#fbf0f2','#d48c9c','#7a3346'], note:'Romantis & lembut',
+      desc:'Palet merah jambu lembut yang sangat menawan dalam gambar dan sesuai untuk majlis siang atau malam.',
+      dress:'Dusty pink, champagne atau kelabu perak.'},
+    {id:'diraja', name:'Biru Diraja Songket', colors:['#edf2fa','#c29b48','#1e3a6d'], note:'Tradisional Melayu',
+      desc:'Menyerlahkan seri tradisi dengan latar biru diraja pekat dipadankan ukiran motif Melayu keemasan.',
+      dress:'Songket biru diraja, emas atau perak.'},
+    {id:'minimalis', name:'Putih Minimalis', colors:['#ffffff','#d6cfc7','#3f3a36'], note:'Bersih & kontemporari',
+      desc:'Susunan geometrik moden serba putih dengan bunga orkid putih dan pencahayaan dramatik.',
+      dress:'Apa jua warna busana — latar serba putih menaikkan seri.'}
+  ];
+
+  const MONTHS_MS = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+  const DOW = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
+
+  let activeTheme = THEMES[0];
+  let tentUnits = 2;
+  const now = new Date();
+  let viewYear = now.getFullYear();
+  let viewMonth = now.getMonth();
+  let pickedDateStr = '';
+
+  const $ = (id) => document.getElementById(id);
+  const dlg = $('themeDialog');
+
+  function formatRM(n){ return 'RM ' + Math.round(n).toLocaleString('en-MY'); }
+
+  function applyTheme(t){
+    activeTheme = t;
+    document.documentElement.style.setProperty('--theme-a', t.colors[0]);
+    document.documentElement.style.setProperty('--theme-b', t.colors[1]);
+    document.documentElement.style.setProperty('--theme-c', t.colors[2]);
+    $('heroThemeName').textContent = t.name;
+    $('bagTheme').textContent = t.name;
+    renderThemes();
+    calcPackage();
+  }
+
+  function renderThemes(){
+    $('themeGrid').innerHTML = THEMES.map(t => `
+      <button type="button" class="theme-card ${t.id === activeTheme.id ? 'active' : ''}" data-theme="${t.id}">
+        <div class="swatches">
+          <span style="background:${t.colors[0]}"></span>
+          <span style="background:${t.colors[1]}"></span>
+          <span style="background:${t.colors[2]}"></span>
+        </div>
+        <div>
+          <strong>${t.name}</strong>
+          <small>${t.note}</small>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  function dateStatus(y, m, d){
+    const dt = new Date(y, m, d);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if(dt < today) return 'booked';
+    const dow = dt.getDay();
+    const seed = (y * 31 + m * 17 + d * 13) % 10;
+    if((dow === 0 || dow === 6) && seed < 4) return 'booked';
+    if((dow === 0 || dow === 6) && seed < 7) return 'limited';
+    if(seed === 0) return 'limited';
+    return 'avail';
+  }
+
+  function renderCalendar(){
+    $('calMonthTitle').textContent = `${MONTHS_MS[viewMonth]} ${viewYear}`;
+    const firstDow = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    let html = DOW.map(d => `<div class="cal-dow">${d}</div>`).join('');
+    for(let i = 0; i < firstDow; i++) html += `<div class="day empty" aria-hidden="true"></div>`;
+
+    for(let d = 1; d <= daysInMonth; d++){
+      const st = dateStatus(viewYear, viewMonth, d);
+      const iso = `${viewYear}-${String(viewMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const isPicked = iso === pickedDateStr;
+      html += `<button type="button" class="day ${st} ${isPicked ? 'picked' : ''}" data-date="${iso}" data-st="${st}" ${st === 'booked' ? 'disabled' : ''}>
+        <span>${d}</span><i aria-hidden="true"></i>
+      </button>`;
+    }
+    $('calGrid').innerHTML = html;
+  }
+
+  function calcPackage(){
+    const pelaminEl = document.querySelector('input[name="pelamin"]:checked');
+    const pelaminPrice = Number(pelaminEl.value);
+    const items = [];
+    if(pelaminPrice > 0) items.push({name:pelaminEl.dataset.name, price:pelaminPrice});
+    if(tentUnits > 0) items.push({name:`Khemah Arabian (${tentUnits} unit × RM380)`, price:tentUnits * 380});
+    document.querySelectorAll('.pkg-addon:checked').forEach(el => {
+      items.push({name:el.dataset.name, price:Number(el.value)});
+    });
+
+    const subtotal = items.reduce((s, x) => s + x.price, 0);
+    const discount = items.length >= 3 ? Math.round(subtotal * 0.05) : 0;
+    const total = subtotal - discount;
+
+    $('tentCount').textContent = tentUnits;
+    let html = items.length
+      ? items.map(i => `<div class="bag-line"><span>${i.name}</span><span>${formatRM(i.price)}</span></div>`).join('')
+      : '<div class="bag-line"><span>Pilih sekurang-kurangnya satu item</span><span>RM 0</span></div>';
+    if(discount > 0){
+      html += `<div class="bag-line disc"><span>Diskaun Kombo (5% · ≥3 item)</span><span>-${formatRM(discount)}</span></div>`;
+    }
+    $('bagLines').innerHTML = html;
+    $('bagTotal').textContent = formatRM(total);
+
+    const dateReadable = pickedDateStr || 'Belum ditetapkan';
+    $('bagDate').textContent = dateReadable;
+    const msg = [
+      'Salam SeriPelamin, saya ingin menyemak pakej majlis:',
+      `• Tema warna: ${activeTheme.name}`,
+      `• Tarikh cadangan: ${dateReadable}`,
+      '• Item dipilih:',
+      ...(items.length ? items.map(i => `  - ${i.name} (${formatRM(i.price)})`) : ['  - (Belum dipilih)']),
+      discount > 0 ? `• Diskaun kombo 5%: -${formatRM(discount)}` : null,
+      `• Anggaran jumlah: *${formatRM(total)}*`
+    ].filter(Boolean).join('\n');
+    $('waPkg').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+  }
+
+  $('themeGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-theme]');
+    if(!btn) return;
+    const found = THEMES.find(t => t.id === btn.dataset.theme);
+    if(found) applyTheme(found);
+  });
+
+  $('calGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-date]');
+    if(!btn || btn.disabled) return;
+    pickedDateStr = btn.dataset.date;
+    const [y,m,d] = pickedDateStr.split('-').map(Number);
+    const nice = `${d} ${MONTHS_MS[m-1]} ${y}`;
+    $('pickedDateLabel').textContent = nice;
+    $('pickedDateNote').textContent = btn.dataset.st === 'limited'
+      ? '1 slot terakhir masih tersedia untuk tarikh ini — digalakkan kunci deposit segera.'
+      : 'Tarikh ini masih kosong! Semua pasukan pelamin & khemah tersedia.';
+    $('bagDate').textContent = nice;
+    renderCalendar();
+    calcPackage();
+  });
+
+  $('prevMonth').addEventListener('click', () => {
+    viewMonth--; if(viewMonth < 0){ viewMonth = 11; viewYear--; }
+    renderCalendar();
+  });
+  $('nextMonth').addEventListener('click', () => {
+    viewMonth++; if(viewMonth > 11){ viewMonth = 0; viewYear++; }
+    renderCalendar();
+  });
+
+  $('tentMinus').addEventListener('click', () => { if(tentUnits > 0){ tentUnits--; calcPackage(); } });
+  $('tentPlus').addEventListener('click', () => { if(tentUnits < 12){ tentUnits++; calcPackage(); } });
+  $('builderForm').addEventListener('change', calcPackage);
+
+  $('openThemeModal').addEventListener('click', () => {
+    $('tDlgTitle').textContent = activeTheme.name;
+    $('tDlgSwatches').innerHTML = activeTheme.colors.map(c => `<span style="background:${c}"></span>`).join('');
+    $('tDlgDesc').textContent = activeTheme.desc;
+    $('tDlgDress').textContent = activeTheme.dress;
+    dlg.returnValue = '';
+    dlg.showModal();
+  });
+  $('tDlgClose').addEventListener('click', () => dlg.close('cancel'));
+  $('tDlgUse').addEventListener('click', () => {
+    dlg.close('ok');
+    $('pakej').scrollIntoView({behavior:'smooth'});
+  });
+  dlg.addEventListener('click', (e) => {
+    const r = dlg.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close('backdrop');
+  });
+
+  applyTheme(THEMES[0]);
+  renderCalendar();
+})();
+</script>
+<!--TPL-INFO-->
+<style id="tpl-info-css">
+#tpl-info{all:initial;display:block;grid-column:1/-1;width:100%;min-width:0;max-width:100vw;box-sizing:border-box;background:#0f172a;color:#e2e8f0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;padding:48px 20px 56px;border-top:4px solid #6366f1;position:relative;z-index:5}
+#tpl-info *{box-sizing:border-box;margin:0;padding:0;font-family:inherit;letter-spacing:normal;text-transform:none}
+#tpl-info .ti-w{max-width:1100px;margin:0 auto}
+#tpl-info .ti-k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;color:#a5b4fc;margin-bottom:6px}
+#tpl-info .ti-h{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+#tpl-info .ti-p{color:#94a3b8;font-size:14px;margin-bottom:22px}
+#tpl-info .ti-p b{color:#e2e8f0}
+#tpl-info .ti-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
+#tpl-info .ti-c{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:18px}
+#tpl-info .ti-c > b{display:block;color:#fff;font-size:15px;margin-bottom:10px}
+#tpl-info ul.ti-l{list-style:none;display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#tpl-info ul.ti-l li{padding-left:18px;position:relative;text-align:left}
+#tpl-info ul.ti-l li::before{content:"▸";position:absolute;left:0;color:#818cf8}
+#tpl-info .ti-ch{display:flex;flex-wrap:wrap;gap:6px}
+#tpl-info .ti-ch span{background:#0b1222;border:1px solid #334155;color:#c7d2fe;border-radius:999px;padding:3px 10px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+#tpl-info .ti-ch span.w{color:#fbbf24;border-color:#78350f}
+#tpl-info .ti-perf{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff}
+#tpl-info .ti-perf i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#tpl-info .ti-sc{overflow-x:auto;max-width:100%}
+#tpl-info table.ti-t{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;background:transparent}
+#tpl-info table.ti-t th,#tpl-info table.ti-t td{padding:8px 10px;border:0;border-bottom:1px solid #334155;text-align:left;vertical-align:top;color:#cbd5e1;background:transparent;font-weight:400;letter-spacing:normal}
+#tpl-info table.ti-t th{color:#94a3b8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#tpl-info table.ti-t td:first-child{color:#fff;font-weight:600}
+#tpl-info table.ti-t code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5f3fc;white-space:normal;word-break:break-word}
+#tpl-info .ti-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#tpl-info .ti-a a{display:inline-block;color:#fff;background:#4f46e5;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;text-decoration:none;border:0}
+#tpl-info .ti-a a.o{background:transparent;border:1px solid #475569}
+#tpl-info .ti-a a:hover{filter:brightness(1.15)}
+#tpl-info .ti-cp{margin-top:14px;border-color:#4f46e5}
+@media print{#tpl-info{display:none!important}}
+</style>
+<div id="tpl-info" role="complementary" aria-label="What is used in this template"><div class="ti-w">
+<span class="ti-k">🔍 FOR LEARNING</span><span class="ti-h">What is used in this template</span>
+<p class="ti-p">File: <b>biz-pelamin-dekor.html</b> · one file (HTML + CSS + JS) · <b>29 KB</b> · <b>0</b> @keyframes · no library / CDN · fictional brand &amp; data</p>
+<div class="ti-g">
+<div class="ti-c"><b>✨ Effects &amp; animation</b><ul class="ti-l"><li>Change theme palette</li><li>Date check</li></ul></div>
+<div class="ti-c"><b>⚙️ JavaScript functions</b><ul class="ti-l"><li>Interactive event date availability check</li><li>Mix-and-match package builder for dais/tent/photobooth</li><li>Calculate total + send to WhatsApp (wa.me)</li></ul></div>
+<div class="ti-c"><b>📊 Performance</b><p class="ti-perf"><i style="background:#16a34a"></i>Light</p><p style="font-size:13px;color:#94a3b8;margin-top:6px">transform/opacity only, suitable for old phones.</p>
+<b style="margin-top:14px">🧱 Technology</b><div class="ti-ch"><span>HTML5</span><span>CSS3</span><span>JavaScript (vanilla)</span></div></div>
+</div>
+<div class="ti-g">
+<div class="ti-c"><b>🎨 CSS techniques found in the code</b><div class="ti-ch"><span class="">transition</span><span class="">transform</span><span class="">radial-gradient</span><span class="">linear-gradient</span><span class="">:has()</span><span class="">position: sticky</span><span class="">CSS Grid</span><span class="">Flexbox</span><span class="">clamp()</span><span class="">aspect-ratio</span><span class="w">backdrop-filter ⚠️</span><span class="">CSS variables</span><span class="">prefers-reduced-motion</span><span class="">@media (responsive)</span><span class="">&lt;dialog&gt;</span><span class="">SVG</span></div></div>
+<div class="ti-c"><b>🧩 APIs / JS techniques detected</b><div class="ti-ch"><span class="">dialog.showModal()</span><span class="">Date</span><span class="">Intl (toLocaleString)</span><span class="">scrollIntoView</span><span class="">innerHTML (template string)</span><span class="">data-* (dataset)</span></div></div>
+</div>
+<div class="ti-c"><b>🔁 If you want to use Tailwind or Bootstrap</b><div class="ti-sc"><table class="ti-t"><thead><tr><th>Component</th><th>Tailwind CSS (classes)</th><th>Bootstrap 5 (classes)</th></tr></thead><tbody><tr><td>navbar</td><td><code>flex items-center justify-between h-16</code></td><td><code>.navbar .navbar-expand-lg</code></td></tr><tr><td>grid</td><td><code>grid grid-cols-1 md:grid-cols-3 gap-4</code></td><td><code>.row &gt; .col-md-4</code></td></tr><tr><td>card</td><td><code>rounded-2xl bg-white shadow p-6</code></td><td><code>.card &gt; .card-body</code></td></tr><tr><td>form</td><td><code>border rounded-lg px-3 py-2 focus:ring</code></td><td><code>.form-control / .form-select</code></td></tr><tr><td>button</td><td><code>px-4 py-2 rounded-lg hover:-translate-y-0.5 transition</code></td><td><code>.btn .btn-primary</code></td></tr></tbody></table></div>
+<p style="font-size:12.5px;color:#94a3b8;margin-top:10px">Custom @keyframes animations do not exist in Bootstrap — write your own CSS. In Tailwind, register it in <code style="color:#a5f3fc">theme.extend.keyframes</code> or use <code style="color:#a5f3fc">animate-[nama_1s_ease]</code>.</p></div>
+<div class="ti-c ti-cp"><b>🧩 Copy a section to use in your own project</b><p style="font-size:13.5px;color:#94a3b8;margin-bottom:12px">Press "Copy mode": every section is marked and gets a button <b style="display:inline;color:#e2e8f0">📋 Copy HTML+CSS</b>: HTML of that section with the CSS <i>only</i> it uses (including related @media &amp; @keyframes). Button <b style="display:inline;color:#e2e8f0">⚙️ JS</b> meanwhile copies only the JS for that section (picked automatically, with a warning if it needs other elements).</p><div class="ti-a" style="margin-top:0"><a href="#salin" data-tcp="on">🧩 Turn on copy mode</a><a class="o" href="#" data-tcp="css">Copy all CSS</a><a class="o" href="#" data-tcp="js">Copy all JS</a></div></div>
+
+<div class="ti-a"><a href="../templat.html">← All templates</a><a class="o" href="../efek.html">Effects catalogue</a><a class="o" href="../pustaka.html">Animation library</a><a class="o" href="https://github.com/CW-Fyp/katalog-efek-html/blob/main/templates/biz-pelamin-dekor.html" target="_blank" rel="noopener">View source code ↗</a></div>
+</div></div>
+<style id="tcp-css">
+.tcp-on{outline:2px dashed #6366f1!important;outline-offset:-2px}
+.tcp-btn{all:initial;position:absolute;top:8px;right:8px;z-index:2147483000;display:inline-flex;gap:4px;align-items:center}
+.tcp-btn button{all:initial;display:inline-flex;align-items:center;gap:6px;background:#4f46e5;color:#fff;font:600 12.5px system-ui,-apple-system,sans-serif;padding:7px 11px;border-radius:9px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tcp-btn button:hover{background:#4338ca}.tcp-btn button.j{background:#0f766e}.tcp-btn button.j:hover{background:#115e59}
+.tcp-btn small{all:initial;font:11px ui-monospace,monospace;color:#c7d2fe}
+#tcp-bar{all:initial;position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2147483001;display:flex;gap:8px;align-items:center;background:#0f172a;color:#e2e8f0;font:600 13px system-ui,sans-serif;padding:8px 10px 8px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
+#tcp-bar button{all:initial;cursor:pointer;background:#334155;color:#fff;font:600 12.5px system-ui,sans-serif;padding:6px 10px;border-radius:999px}
+#tcp-bar button.x{background:#e11d48}
+#tcp-toast{all:initial;position:fixed;left:50%;bottom:18px;transform:translate(-50%,90px);z-index:2147483002;background:#16a34a;color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#tcp-toast.on{transform:translate(-50%,0)}
+@media print{.tcp-btn,#tcp-bar,#tcp-toast{display:none!important}}
+</style>
+<script id="tcp-js" data-t="biz-pelamin-dekor">
+(function(){
+var NAME=document.currentScript&&document.currentScript.dataset.t||'templat',parts=[],on=false;
+function toast(m){var t=document.getElementById('tcp-toast');if(!t){t=document.createElement('div');t.id='tcp-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function copy(txt,msg){function fb(){var a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg)}catch(e){toast('Gagal salin')}a.remove()}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){toast(msg)},fb)}else fb()}
+function ours(e){return e.id==='tpl-info'||e.id==='tcp-bar'||e.id==='tcp-toast'||/^(SCRIPT|STYLE|LINK|DIALOG|TEMPLATE|NOSCRIPT)$/.test(e.tagName)}
+function big(e){var r=e.getBoundingClientRect(),cs=getComputedStyle(e);return r.height>30&&r.width>60&&cs.display!=='none'&&cs.position!=='fixed'&&cs.pointerEvents!=='none'}
+function expand(e,d,out){var kids=[].filter.call(e.children,function(c){return !ours(c)&&big(c)&&(/^(SECTION|HEADER|ARTICLE|ASIDE|FOOTER|NAV|FORM|MAIN)$/.test(c.tagName)||(c.tagName==='DIV'&&c.getBoundingClientRect().height>40))});
+ var sig={},rep=kids.some(function(k){var g=k.tagName+'.'+k.className;sig[g]=(sig[g]||0)+1;return sig[g]>=3});
+ if(d<3&&!rep&&/^(MAIN|DIV)$/.test(e.tagName)&&kids.length>=2)kids.forEach(function(k){expand(k,d+1,out)});else out.push(e)}
+function find(){var out=[];[].forEach.call(document.body.children,function(e){if(!ours(e)&&big(e))expand(e,0,out)});return out}
+function label(e){return e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/)[0]:'')}
+function prep(e){var c=e.cloneNode(true),o=[e].concat([].slice.call(e.querySelectorAll('*'))),k=[c].concat([].slice.call(c.querySelectorAll('*')));
+ o.forEach(function(x,i){var y=k[i];if(!y)return;if((x.classList.contains('rv')||x.classList.contains('reveal'))&&!x.classList.contains('in'))y.classList.add('in')});
+ [].forEach.call(c.querySelectorAll('.tcp-btn'),function(b){b.remove()});c.classList.remove('tcp-on');if(!c.className)c.removeAttribute('class');
+ if(e.dataset.tcpPos!==undefined){c.style.position=e.dataset.tcpPos;if(!c.getAttribute('style'))c.removeAttribute('style')}c.removeAttribute('data-tcp-pos');return c}
+function clean(e){return prep(e).outerHTML}
+var DYN=/::?(before|after|placeholder|selection|marker|backdrop|-webkit-[a-z-]+|-moz-[a-z-]+|hover|focus-visible|focus-within|focus|active|visited|first-letter|first-line|target)(\([^)]*\))?/g;
+function hit(sel,el){var s=sel.replace(DYN,'').trim();if(!s||/^(:root|html|body|\*)$/.test(s))return true;try{return el.matches(s)||!!el.querySelector(s)}catch(x){return false}}
+function walk(rules,el){var out='';[].forEach.call(rules,function(r){
+ if(r.type===1){var parts=r.selectorText.split(/,(?![^(]*\))/);if(parts.some(function(p){return hit(p,el)||(el._c&&hit(p,el._c))}))out+=r.cssText+'\n'}
+ else if(r.type===4){var inner=walk(r.cssRules,el);if(inner)out+='@media '+r.conditionText+'{\n'+inner+'}\n'}
+ else if(r.type===12){var i2=walk(r.cssRules,el);if(i2)out+='@supports '+r.conditionText+'{\n'+i2+'}\n'}});return out}
+function secCss(el){el._c=prep(el);var body='',kf=[],prop=[],ff='';[].forEach.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(st){if(!st.sheet)return;
+ body+=walk(st.sheet.cssRules,el);[].forEach.call(st.sheet.cssRules,function(r){if(r.type===7)kf.push(r);if(r.type===5)ff+=r.cssText+'\n';if(r.cssText.indexOf('@property')===0)prop.push(r)})});
+ var extra='';prop.forEach(function(r){var n=r.cssText.split(/\s+/)[1];if(body.indexOf(n)>-1)extra+=r.cssText+'\n'});
+ kf.forEach(function(r){if(new RegExp('(animation(-name)?\\s*:[^;]*\\b)'+r.name.replace(/[-]/g,'\\-')+'\\b').test(body))extra+=r.cssText+'\n'});
+ return '/* CSS untuk seksyen ini sahaja (dijana automatik) */\n'+ff+extra+body}
+var STOP=/^(w|on|in|rv|off|vis|hidden|show|open|active|btn|card|row|col|item|tag|ok|err|new|big|sm|lg|[a-z])$/;
+function secJs(el){
+ var ids={},cls={};
+ [el].concat([].slice.call(el.querySelectorAll('*'))).forEach(function(x){
+  if(x.closest&&x.closest('.tcp-btn'))return;
+  if(x.id)ids[x.id]=1;
+  if(typeof x.className==='string')x.className.split(/\s+/).forEach(function(c){if(c&&c.length>2&&!STOP.test(c)&&!/^tcp-/.test(c))cls[c]=1});
+ });
+ var esc=function(v){return v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')};
+ var idL=Object.keys(ids),clL=Object.keys(cls);
+ var reId=idL.length?new RegExp('[\'"`]#?('+idL.map(esc).join('|')+')(?![\\w-])'):null;
+ /* Kelas hanya dikira bila muncul sebagai pemilih (.kelas) atau dalam classList/closest, bukan dalam class="..." templat HTML */
+ var cj=clL.map(esc).join('|');
+ var reCl=clL.length?new RegExp('([\'"`(,>\\s]\\.('+cj+')(?![\\w-]))|(classList\\.\\w+\\([\'"`]('+cj+')[\'"`])'):null;
+ /* Kumpul baris menjadi pernyataan lengkap (kurungan seimbang) supaya fungsi berbilang baris tidak terpotong */
+ var lines=[];
+ [].forEach.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(sc){var buf='',bal=0;
+  sc.textContent.split('\n').forEach(function(l){if(!l.trim()&&!buf)return;buf+=(buf?'\n':'')+l;
+   var t=l.replace(/\\./g,'').replace(/'[^'\n]*'|"[^"\n]*"/g,'');for(var k=0;k<t.length;k++){var ch=t[k];if(ch==='('||ch==='{'||ch==='[')bal++;else if(ch===')'||ch==='}'||ch===']')bal--}
+   if(bal<=0){if(buf.trim())lines.push(buf);buf='';bal=0}});if(buf.trim())lines.push(buf)});
+ var keep=lines.map(function(l){return !!((reId&&reId.test(l))||(reCl&&reCl.test(l)))});
+ /* Rujukan id di luar seksyen ini (contoh dialog/laci lain) */
+ var luar=function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){if(!ids[m[1]||m[2]])return true}return false};
+ /* Laluan hadapan: baris yang memanggil fungsi / guna elemen yang diisytiharkan oleh baris terpilih */
+ var decl=[];lines.forEach(function(l,i){if(!keep[i])return;l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){decl.push(n)});l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){decl.push(n)})});
+ decl=decl.filter(function(n){return n.length>1});
+ if(decl.length){var reD=new RegExp('(^|[^\\w$.])('+decl.map(esc).join('|')+')(?![\\w$])');lines.forEach(function(l,i){if(!keep[i]&&!/^\s*(const|let|var|function)\s/.test(l)&&reD.test(l)&&!luar(l))keep[i]=true})}
+ /* Tambah baris yang mengisytiharkan pembolehubah/fungsi yang digunakan oleh baris terpilih */
+ for(var pass=0;pass<4;pass++){
+  var used=keep.map(function(k,i){return k?lines[i]:''}).join('\n');
+  lines.forEach(function(l,i){
+   if(keep[i])return;
+   var names=[];
+   l.replace(/(?:^|[;,{(\s])(?:const|let|var|function)\s+([A-Za-z_$][\w$]*)/g,function(a,n){names.push(n)});
+   l.replace(/(?:^|[,;])\s*([A-Za-z_$][\w$]*)\s*=(?!=)/g,function(a,n){names.push(n)});
+   if(names.some(function(n){return (n.length>1||/[A-Z]/.test(n))&&new RegExp('(^|[^\\w$.])'+esc(n)+'(?![\\w$])').test(used)}))keep[i]=true;
+  });
+ }
+ var out=lines.filter(function(l,i){return keep[i]});var nl=out.join('\n').split('\n').length;
+ var need={};out.forEach(function(l){var m,r=/getElementById\(['"`]([\w-]+)|['"`]#([\w-]+)/g;while((m=r.exec(l))){var x=m[1]||m[2];if(!ids[x]&&document.getElementById(x))need['#'+x]=1}});need=Object.keys(need);
+ return {n:out.length?nl:0,code:out.length?'/* JS untuk seksyen '+label(el).replace('.tcp-on','')+' dari '+NAME+'.html (dipilih automatik: baris yang merujuk id/kelas seksyen ini + pembolehubah yang diperlukan). Semak sebelum guna. */\n'+(need.length?'/* ⚠️ Kod ini juga guna elemen di luar seksyen: '+need.join(', ')+' — salin elemen/seksyen itu juga. */\n':'')+out.join('\n'):'/* Seksyen ini tiada JS khusus. */'};
+}
+function styles(){return [].map.call(document.querySelectorAll('style:not(#tcp-css):not(#tpl-info-css)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function scripts(){return [].map.call(document.querySelectorAll('script:not([src]):not(#tcp-js):not(#tpl-en)'),function(s){return s.textContent.trim()}).join('\n\n')}
+function start(){if(on)return;on=true;parts=find();parts.forEach(function(e){var lb=label(e);if(getComputedStyle(e).position==='static'){e.dataset.tcpPos=e.style.position||'';e.style.position='relative'}e.classList.add('tcp-on');
+ var b=document.createElement('span');b.className='tcp-btn';b.innerHTML='<button type="button" class="h">📋 Salin HTML+CSS <small>'+lb+'</small></button><button type="button" class="j" title="Salin JS yang berkaitan seksyen ini">⚙️ JS</button>';
+ b.querySelector('.h').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy('<!-- Seksyen '+lb+' dari '+NAME+'.html -->\n<style>\n'+secCss(e)+'</style>\n\n'+clean(e),'✅ HTML + CSS '+lb+' disalin')});
+ b.querySelector('.j').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();var j=secJs(e);copy(j.code,j.n?'✅ JS seksyen '+lb+' disalin ('+j.n+' baris)':'ℹ️ Seksyen ini tiada JS khusus (CSS sahaja)')});e.appendChild(b)});
+ var placed=[];[].forEach.call(document.querySelectorAll('.tcp-btn'),function(b){for(var k=0;k<6;k++){var r=b.getBoundingClientRect(),hit=placed.some(function(p){return r.left<p.right&&r.right>p.left&&r.top<p.bottom&&r.bottom>p.top});if(!hit)break;b.style.top=(8+(k+1)*40)+'px'}placed.push(b.getBoundingClientRect())});
+ var bar=document.createElement('div');bar.id='tcp-bar';bar.innerHTML='<span>🧩 Mod salin · '+parts.length+' seksyen</span><button type="button" data-a="css">Salin CSS</button><button type="button" data-a="js">Salin JS</button><button type="button" data-a="all">Salin semua</button><button type="button" class="x" data-a="x">✕ Keluar</button>';
+ bar.addEventListener('click',function(ev){var a=ev.target.dataset&&ev.target.dataset.a;if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin');if(a==='all')copy('<style>\n'+styles()+'\n</style>\n'+parts.map(clean).join('\n')+'\n<script>\n'+scripts()+'\n<\/script>','✅ Semua seksyen + CSS + JS disalin');if(a==='x')stop()});
+ document.body.appendChild(bar);scrollTo({top:0,behavior:'smooth'})}
+function stop(){on=false;parts.forEach(function(e){e.classList.remove('tcp-on');var b=e.querySelector(':scope > .tcp-btn');b&&b.remove();if(e.dataset.tcpPos!==undefined){e.style.position=e.dataset.tcpPos;delete e.dataset.tcpPos}});var bar=document.getElementById('tcp-bar');bar&&bar.remove()}
+window.tcpStart=start;window.tcpStop=stop;
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-tcp]');if(!t)return;ev.preventDefault();var a=t.dataset.tcp;if(a==='on')start();if(a==='css')copy(styles(),'✅ CSS templat disalin');if(a==='js')copy(scripts()||'// tiada JS','✅ JS templat disalin')});
+if(location.hash==='#salin')setTimeout(start,600);
+})();
+</script>
+<!--/TPL-INFO-->
+</body>
+</html>
