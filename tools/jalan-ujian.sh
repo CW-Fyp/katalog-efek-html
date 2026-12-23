@@ -28,7 +28,9 @@ rtm
 pustaka2
 lazy
 flow2
-tip_ux"; else SUITE="en_templat
+tip_ux"; else SUITE="menu_kontras
+en_cari
+en_templat
 hash
 sw_segar
 utama

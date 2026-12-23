@@ -1,4 +1,4 @@
-@import url(belajar.css?v=58);
+@import url(belajar.css?v=59);
 .iot-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .iot-flow button{border:2px solid var(--kbfe0dc-g);background:var(--kfff-b);border-radius:14px;padding:12px 6px;cursor:pointer;font-weight:700;font-size:12.5px;display:grid;gap:4px;justify-items:center;transition:.2s}
 .iot-flow button i{font-style:normal;font-size:26px}.iot-flow button.on{border-color:var(--k0f766e-g);background:var(--kefeaff-b);transform:translateY(-3px)}

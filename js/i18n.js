@@ -12147,6 +12147,190 @@
     "Jarak terlalu rapat.": "Spacing too tight.",
     "Baris terlalu panjang.": "Lines too long.",
     "Tukar # dan #": "Swap # and #",
+    "# ringan": "# light",
+    "# sederhana": "# medium",
+    "# berat": "# heavy",
+    "# efek": "# effects",
+    /* ayat penuh yang mengandungi istilah glosari */
+    "Tekan butang untuk memanggil API awam percuma (tanpa kunci) dari pelayar anda. Anda akan melihat permintaan dan respons sebenar.": "Press the button to call a free public API (no key) from your browser. You will see a real request and response.",
+    "Sebelum kod: faham bit, byte, CPU, RAM, fail dan apa yang berlaku bila anda buka sebuah laman web.": "Before code: understand bits, bytes, CPU, RAM, files and what happens when you open a web page.",
+    "Wi-Fi bukan internet: Wi-Fi hanya menyambungkan peranti anda ke penghala. Penghala itulah yang bersambung ke internet.": "Wi-Fi is not the internet: Wi-Fi only connects your devices to the router. It is the router that connects to the internet.",
+    "program ialah senarai arahan; CPU melaksanakannya satu demi satu dengan sangat pantas.": "a program is a list of instructions; the CPU carries them out one by one, very fast.",
+    "Ramai pemula memilih JWT semata-mata kerana ia kedengaran moden, padahal untuk sistem web PHP di cPanel,": "Many beginners choose JWT just because it sounds modern, when for a PHP web system on cPanel,",
+    "(apa yang anda dibenarkan buat?), pilih mekanisme log masuk yang betul dan cegah kebocoran data IDOR.": "(what are you allowed to do?), pick the right login mechanism and prevent IDOR data leaks.",
+    "Pilih peranan pengguna dan tindakan yang cuba dilakukan (atau klik terus mana-mana sel dalam jadual matriks) untuk melihat keputusan pelayan, kod status HTTP dan kod kawalan PHP.": "Pick a user role and the action being attempted (or click any cell in the matrix table) to see the server's decision, the HTTP status code and the PHP guard code.",
+    "Boleh batal sesi serta-merta (log keluar / gantung akaun), tiada rahsia terdedah di JS.": "Sessions can be revoked instantly (logout / suspend account), no secrets exposed in JS.",
+    "Klik setiap langkah untuk memahami apa yang berlaku antara pelayar pelanggan, pelayan PHP anda dan gerbang bayaran.": "Click each step to understand what happens between the customer's browser, your PHP server and the payment gateway.",
+    "Cara sebenar sistem e-dagang dan tempahan menerima bayaran online dengan selamat — tanpa tertipu oleh URL \"Terima Kasih\" yang dipalsukan.": "How e-commerce and booking systems really receive online payments safely — without being fooled by a faked \"Thank You\" page URL.",
+    "salinan di luar pelayan hosting (cth. muat turun mingguan ke Google Drive/NAS).": "copy off the hosting server (e.g. a weekly download to Google Drive/NAS).",
+    "supaya pelawat luar tidak boleh mencetuskan cron dengan membuka URL!": "so outside visitors can't trigger the cron by opening the URL!",
+    "Pilih kekerapan sedia ada atau ubah mana-mana 5 medan di bawah untuk menghasilkan ekspresi Cron, terjemahan Bahasa Melayu dan arahan cPanel siap salin.": "Pick a ready-made frequency or change any of the 5 fields below to produce a Cron expression, a plain-language translation and a cPanel command ready to copy.",
+    "Buka setiap langkah di bawah apabila bersedia memasang Flutter di komputer anda atau cuba terus di pelayar tanpa pemasangan melalui DartPad.": "Open each step below when you're ready to install Flutter on your computer, or try it right in the browser without installing anything, using DartPad.",
+    "ialah rangka kerja (framework) yang menggunakan Dart untuk melukis antara muka aplikasi mudah alih, web dan desktop daripada satu pangkalan kod sahaja.": "is a framework that uses Dart to draw mobile, web and desktop app interfaces from a single codebase.",
+    ". Sesuai untuk latihan kelas atau pelajar yang komputer mereka terhad ruang storan.": ". Good for class practice or students whose computers are short on storage space.",
+    "Satu bahasa untuk bina aplikasi Android, iOS, Web dan Desktop sekali jalan. Fahami asas sintaks Dart dan cuba simulator skrin Flutter di bawah.": "One language for building Android, iOS, web and desktop in one go. Learn the basics of Dart syntax and try the Flutter screen simulator below.",
+    "untuk semak butang, susun atur, borang, navigasi dan API.": "to look up buttons, layout, forms, navigation and API.",
+    "Tukar jenis widget, teks, warna dan ikon di sebelah kiri. Perhatikan bagaimana pratonton skrin telefon dan kod Dart dikemas kini serentak.": "Change the widget type, text, colour and icons on the left. Watch the phone preview and the Dart code update together.",
+    "Pilih satu fungsi daripada laman penuh dan lihat bahagian pelayannya.": "Pick one function of the full sites and see its server side.",
+    "Apa yang mesti berubah apabila laman penuh dalam katalog dijadikan sistem sebenar di cPanel.": "What must change when a full site in the catalogue becomes a real system on cPanel.",
+    "Sesiapa boleh buka DevTools dan ubah data atau peranan admin": "Anyone can open DevTools and change data or the admin role",
+    "Laman penuh dalam katalog menyimpan data dalam pelayar. Itu sesuai untuk": "Full sites in the catalogue store data in the browser. That suits",
+    "Disemak semula di pelayan (PHP), dengan transaksi": "Checked again on the server (PHP), with a transaction",
+    ". Fungsi itu memilih algoritma perlahan (bcrypt/Argon2), menjana garam sendiri dan menyimpan semuanya dalam satu rentetan.": ". The function picks a slow algorithm (bcrypt/Argon2), generates its own salt and stores everything in one string.",
+    "Satu sel = satu nilai atomik; tiada senarai koma dalam satu lajur.": "One cell = one atomic value; no list commas in one column.",
+    "Kunci asing ialah pengawal integriti pada peringkat pangkalan data — ia menghalang rekod \"yatim\" (contoh: pesanan merujuk pelanggan yang sudah tiada).": "A foreign key is an integrity guard at the database level — it prevents \"orphan\" records (for example: an order referring to a customer that no longer exists).",
+    "Pilih satu pola pangkalan data di bawah untuk melihat struktur jadual, hubungan kardinaliti, dan arahan": "Pick a database pattern below to see the table structure, cardinality relationships and ready-to-use commands",
+    "Susun jadual, kunci primer dan kunci asing dengan kemas sebelum menulis baris pertama kod PHP atau SQL — asas sistem web yang tahan lama.": "Organise tables, primary keys and foreign keys neatly before writing the first line of PHP or SQL code — the foundation of a durable web system.",
+    "Demo di halaman ini menggunakan Web Animations API biasa untuk meniru tingkah laku Framer Motion supaya anda faham idea di sebaliknya. Pustaka sebenar mesti dipasang dalam projek React.": "The demos on this page use the plain Web Animations API to imitate Framer Motion's behaviour so you understand the idea behind it. The real library must be installed in a React project.",
+    ") ialah pustaka animasi untuk React. Anda tulis keadaan yang dimahukan (": ") is an animation library for React. You write the state you want (",
+    "Animasi React yang deklaratif: keadaan, spring, stagger dan animasi keluar.": "Declarative React animation: states, springs, stagger and exits.",
+    ", MIT, dimuat dari CDN jsDelivr bila anda tekan butang) dan lihat": ", MIT, loaded from the jsDelivr CDN when you press the button) and see the",
+    "untuk memahami aliran peranti → API → pangkalan data → dashboard, dan": "to understand the flow device → API → database → dashboard, and",
+    "Kamera ialah sensor, pemproses AI ialah pengawal, ia menghantar peristiwa ke pelayan, dan web memaparkan kehadiran. Cuma ia kategori yang paling berat dari segi teknikal, ketepatan dan privasi. Lihat bahagian 7 dan 8.": "The camera is the sensor, the AI processor is the controller, it sends events to the server, and the web shows attendance. It is just the heaviest category in terms of technicality, accuracy and privacy. See sections 7 and 8.",
+    "Perlukan perkakasan pemproses (GPU atau peranti AI pinggir) dan penyelenggaraan model. Kos sebenar biasanya jauh lebih tinggi daripada RFID/QR.": "Needs processing hardware (GPU or an edge AI device) and model maintenance. The real cost is usually far higher than RFID/QR.",
+    "Daftar hadir kelas atau kursus (QR bertukar di skrin projektor); kehadiran mesyuarat; log masuk pelawat/kontraktor di pondok pengawal; kehadiran acara/majlis; pinjaman kunci atau alat bengkel; rondaan pengawal (imbas QR di setiap checkpoint); kehadiran pekerja luar dengan swafoto + lokasi.": "Attendance for a class or course (a rotating QR on the projector screen); meeting attendance; visitor/contractor sign-in at the guardhouse; event/ceremony attendance; borrowing keys or workshop tools; guard patrols (scan a QR at each checkpoint); outdoor staff attendance with a selfie + location.",
+    "Perlu bila mahu broker MQTT sendiri, dashboard masa nyata (WebSocket), atau proses latar (Python/Node) yang sentiasa berjalan.": "Needed when you want your own MQTT broker, a real-time dashboard (WebSocket), or background processes (Python/Node) that run constantly.",
+    "ialah peranti fizikal (sensor, pengimbas, kunci pintu, kamera) yang menghantar data atau menerima arahan melalui internet. Web ialah tempat kita melihat dan mengawalnya. Halaman ini menerangkan apa yang boleh dibuat, bagaimana ia disambung, dan apa yang perlu dijaga, termasuk soalan:": "is a physical device (sensor, scanner, door lock, camera) that sends data or receives commands over the internet. The web is where we see and control it. This page explains what can be built, how it's connected, and what must be looked after, including the question:",
+    "untuk memahami jadual kehadiran dan laporannya.": "to understand the attendance table and its reports.",
+    "bacaan melalui HTTPS POST (suhu, kehadiran, imbasan QR) dan dashboard biasa. Murah dan sudah anda biasa.": "readings over HTTPS POST (temperature, attendance, QR scans) and ordinary dashboards. Cheap and already familiar to you.",
+    "Pengecaman wajah dari CCTV siling biasa selalunya lemah: sudut tinggi, jarak jauh, resolusi rendah, topi/topeng, cahaya belakang. Kamera khas di paras mata di pintu masuk jauh lebih baik.": "Face recognition from an ordinary ceiling CCTV is often weak: a high angle, long distance, low resolution, hats/masks, backlight. A special eye-level camera at the entrance is much better.",
+    "pada kamera, router dan peranti. Kamera dengan kata laluan lalai paling kerap dicerobohi.": "on cameras, routers and devices. Cameras with default passwords are the most often compromised.",
+    "Dashboard yang berubah serta-merta di pelayar": "A dashboard that changes instantly in the browser",
+    "WAAPI, IntersectionObserver (animasi bila muncul), stagger. Bina satu landing page penuh dengan gerakan terarah.": "WAAPI, IntersectionObserver (animate on appear), stagger. Build one landing page with directed movement.",
+    "tiru gerakan yang anda kagumi dengan menyahkodnya: apa durasi, easing, apa yang bergerak dahulu? Kemudian bina semula dari kosong. Ukur dengan DevTools (tab Animations dan Performance).": "imitate movement you admire by decoding it: what's the duration, easing, what moves first? Then rebuild from scratch. Measure with DevTools (Animations and Performance tabs).",
+    "Dirangka oleh animator Disney pada 1930-an dan masih digunakan dalam filem, permainan dan UI. Klik mana-mana pentas untuk ulang.": "Devised by Disney animators in the 1930s and still used in film, games and UI. Click any stage to replay.",
+    "Tiada pemenang mutlak — pilih alat yang paling sesuai dengan saiz projek dan persekitaran hosting anda.": "No absolute winner — pick the tool that fits the project size and your hosting environment.",
+    "MVC (Model–View–Controller) hanyalah cara tersusun membahagikan fail PHP anda supaya SQL, logik bisnes dan HTML tidak bercampur dalam satu fail sepanjang 800 baris.": "MVC (Model–View–Controller) is simply a tidy way of dividing your PHP files so that SQL, business logic and HTML don't get mixed in one 800-line file.",
+    "Jika anda sudah selesa dengan asas PDO, sesi dan CSRF, anda boleh produktif dalam Laravel dalam sebulan:": "If you're already comfortable with PDO basics, sessions and CSRF, you can be productive in Laravel within a month:",
+    "Sudah biasa membina sistem dengan PHP 8.2 + PDO? Lihat bagaimana setiap konsep yang anda sudah kuasai dipetakan terus kepada Laravel — tanpa magik yang mengelirukan.": "Already used to building systems with PHP 8.2 + PDO? See how every concept you've mastered maps directly to Laravel — without confusing magic.",
+    "Dari borang HTML hingga data tersimpan selamat dalam pangkalan data cPanel — lengkap dengan Starter Kit siap muat turun.": "From an HTML form to data safely stored in a cPanel database — complete with a ready-to-download Starter Kit.",
+    "Klik setiap langkah di bawah untuk melihat kod sebenar yang berlaku di pelayan apabila pengguna menghantar borang.": "Click each step below to see the real code that runs on the server when a user submits a form.",
+    "untuk gambar di bawah skrin, dan tetapkan atribut": "for below-the-fold images, and set the attribute",
+    "Sistem yang laju dengan 50 baris data boleh jadi sangat perlahan apabila jadual": "A system that is fast with 50 rows of data can become very slow when the table",
+    "Laman web yang lambat 5 saat kehilangan separuh pelawat telefon sebelum halaman sempat muncul. Lihat kesan imej, indeks pangkalan data dan cache pelayar.": "A website that takes 5 seconds to load loses half its mobile visitors before the page even appears. See the effect of images, database indexes and browser cache.",
+    "Dengan header cache yang tepat, lawatan kedua pelawat memuatkan CSS, JS dan logo terus dari cakera telefon tanpa memuat turun semula dari pelayan.": "With the right cache header, a visitor's second visit loads CSS, JS and the logo straight from the phone's storage without downloading again from the server.",
+    "Elakkan skrip JS berat menyekat benang utama; pecahkan kerja besar dan buang skrip pihak ketiga yang tidak perlu.": "Avoid heavy JS scripts blocking the main thread; split big tasks and remove unnecessary third-party scripts.",
+    "Ubah nilai dan lihat JSON yang perlu disimpan sebagai": "Change the values and see the JSON that needs to be saved as",
+    "PWA (Progressive Web App) ialah laman web yang boleh dipasang di skrin utama dan masih berfungsi tanpa internet. Katalog ini sendiri ialah PWA. Tiga bahan sahaja:": "PWA (Progressive Web App) is a website that can be installed on the home screen and still works without internet. This catalogue is itself a PWA. Just three ingredients:",
+    "Faham manifest, service worker dan strategi cache dengan simulator yang boleh dicuba.": "Understand the manifest, service worker and cache strategies with a simulator you can try.",
+    "Halaman HTML dan data yang kerap berubah": "HTML pages and data that changes often",
+    "Setiap contoh di bawah boleh dijalankan sendiri di pelayar anda.": "Every example below can be run yourself in your browser.",
+    ": komen separuh kod untuk cari bahagian yang salah.": ": comment out half the code to find the faulty part.",
+    "kira wang dalam sen (integer), atau bundarkan semasa paparan dengan": "count money in cents (integer), or round on display with",
+    "Objek dan array dalam kebanyakan bahasa dikongsi melalui rujukan. Salin dengan": "Objects and arrays in most languages are shared by reference. Copy with",
+    ". JavaScript meletakkan mesej di atas; Python di bawah.": ". JavaScript puts the message on top; Python at the bottom.",
+    "Semua pengatur cara pernah ralat. Belajar jenis-jenisnya, cara membaca mesej, kaedah nyahpepijat yang tersusun, dan cara menangani ralat dengan baik.": "Every programmer has hit errors. Learn the types, how to read messages, organised method debugging, and how to handle errors well.",
+    "dan jangan paparkan butiran teknikal (laluan fail, SQL) kepada pengunjung; simpan dalam log. Lihat contoh antara muka di": "and don't show technical details (file paths, SQL) to visitors; keep them in the log. See an interface example in",
+    "Guna indeks sebagai key bila senarai boleh disusun semula": "Use index as the key when the list can be reordered",
+    "ialah ingatan komponen. Bila state berubah, komponen dipaparkan semula. Demo di bawah menggunakan corak sama: satu objek state, satu fungsi render.": "is a component's memory. When state changes, the component renders again. The demo below uses the same pattern: one state object, one render function.",
+    "React ialah pustaka JavaScript untuk membina antara muka dengan idea mudah:": "React is a JavaScript library for building interfaces with a simple idea:",
+    "React perlu langkah binaan (Vite atau Next.js) dan bukan fail HTML tunggal. Laman katalog ini sengaja tidak memakainya. Demo di bawah meniru": "React needs a build step (Vite or Next.js) and isn't a single HTML file. This catalogue deliberately doesn't use it. The demos below imitate",
+    "UI sebagai fungsi data: komponen, props dan state dengan demo yang boleh dicuba.": "UI as a function of data: components, props and state with demos you can try.",
+    "Komponen ialah fungsi yang pulangkan sebahagian UI.": "A component is a function that returns part of the UI.",
+    "ialah input kepada komponen (seperti atribut HTML). Ubah props dan lihat hasilnya.": "are the input to a component (like attributes in HTML). Change the props and see the result.",
+    "Regex wujud dalam hampir semua bahasa: JavaScript, Python, PHP, SQL dan editor kod. Asasnya sama.": "Regex exists in almost every language: JavaScript, Python, PHP, SQL and code editors. The basics are the same.",
+    "Regex (ungkapan nalar) ialah corak untuk mencari, menyemak dan menggantikan teks. Satu baris regex boleh gantikan puluhan baris kod.": "Regex (regular expression) is a pattern for finding, checking and replacing text. One line of regex can replace dozens of lines of code.",
+    "Pilihan anda disimpan dalam pelayar ini sahaja.": "Your choice is saved in the browser only.",
+    "Projek anda ada sejarah commit di GitHub": "Your project has a commit history on GitHub",
+    "dari atas ke bawah. Nama fail dan nombor baris sering ada di situ. Lihat": "from top to bottom. The file name and line number are often there. Look at",
+    "Elakkan janji kosong \"naik nombor 1 dalam seminggu\". SEO mengambil masa berminggu hingga berbulan. Jangan beli pautan atau ulasan palsu; ia boleh menyebabkan laman dihukum.": "Avoid empty promises like \"reach number 1 in a week\". SEO takes weeks to months. Don't buy links or fake reviews; it can get the site penalised.",
+    "Hampir setiap sistem (HR, inventori, kehadiran, POS) ialah antara muka kepada pangkalan data. Faham jadual, SQL, JOIN dan indeks, dan anda boleh membina atau membaiki hampir apa-apa sistem. Semua demo di bawah berjalan dalam halaman ini.": "Almost every system (HR, inventory, attendance, POS) is an interface to a database. Understand tables, SQL, JOIN and indexes, and you can build or fix almost any system. All demos below run on this page.",
+    "Ada di hampir semua cPanel. Pilihan lalai untuk projek anda.": "Available on almost every cPanel. The default choice for your project.",
+    "baris. Tulis SELECT dengan WHERE yang sama dahulu untuk melihat baris yang akan terkesan, dan buat sandaran sebelum operasi besar.": "rows. Write a SELECT with the same WHERE first to see the affected rows, and make a backup before a big operation.",
+    "Satu fail, tiada pelayan. Tidak sesuai untuk banyak penulisan serentak.": "A single file, no server. Not suited to many concurrent writes.",
+    "dan fungsi COUNT/SUM/AVG/MIN/MAX. Tekan Ctrl+Enter untuk jalankan.": "and the COUNT/SUM/AVG/MIN/MAX functions. Press Ctrl+Enter to run.",
+    "untuk sokong semua aksara dan emoji.": "to support all characters and emoji.",
+    "Fahami susunan fail sebenar untuk laman statik HTML, sistem PHP modular cPanel dan REST API — klik setiap fail untuk lihat fungsi dan risikonya.": "Understand the real file layout for a static HTML site, a modular PHP system on cPanel and a REST API — click each file to see its role and risks.",
+    "Pilih jenis projek dan klik mana-mana fail dalam senarai untuk melihat tujuan, contoh kod dan risiko keselamatan.": "Pick a project type and click any file in the list to see its purpose, sample code and security risks.",
+    ": anda menggayakan elemen dengan menggabungkan kelas kecil terus dalam HTML, bukannya menulis CSS berasingan.": ": you style elements by combining small classes right in the HTML instead of writing separate CSS.",
+    "Gayakan terus dalam HTML dengan kelas utiliti. Cuba penterjemah kelas ke CSS.": "Style right in your HTML with utility classes. Try the translator from classes to CSS.",
+    "Teks yang selesa dibaca: 16px ke atas, jarak baris 1.5 kali, dan sekitar 45 hingga 75 aksara satu baris.": "Comfortable text: 16px and up, line spacing 1.5 times, and around 45 to 75 characters per line.",
+    "Teks yang sukar dibaca ialah sebab utama pengguna pergi. Standard WCAG mahu nisbah kontras sekurang-kurangnya": "Hard-to-read text is the main reason users leave. The WCAG standard wants a contrast ratio of at least",
+    "Setiap kali anda ubah satu fail, sesuatu yang lain boleh rosak tanpa disedari. Ujian automatik membuka pelayar sebenar, klik seperti pengguna, dan memberi tahu jika ada yang tidak menjadi. Katalog ini sendiri diuji dengan Playwright sebelum setiap push.": "Every time you change one file, something else can break unnoticed. Automated tests open a real browser, click like a user, and tell you if something doesn't work. This catalogue is itself tested with Playwright before every push.",
+    ". Setiap push dan pull request akan menjalankan ujian di pelayan GitHub, percuma untuk repo awam.": ". Every push and pull request will run the tests on GitHub's servers, free for public repos.",
+    "Elakkan sistem \"rosak semasa viva\" atau pertikaian skop dengan klien — bina kes ujian sistematik, jalankan UAT dan serahkan projek secara profesional.": "Avoid a system that \"breaks during the viva\" or disputes over scope with the client — build systematic test cases, run UAT and hand over the project professionally.",
+    "bagi setiap kes ujian, tambah kes anda sendiri, dan salin jadual Markdown untuk dimasukkan terus ke Bab 5 laporan FYP atau dokumen klien. Data disimpan automatik dalam pelayar (": "for each test case, add your own cases, and copy the Markdown table to paste straight into Chapter 5 of the FYP report or client document. Data is saved automatically in the browser (",
+    "yang sudah diuji import ke pangkalan data kosong.": "that has been tested, import into an empty database.",
+    "Pilih satu fail contoh berbahaya atau sah di bawah (atau ubah sendiri nilai medan) untuk melihat bagaimana pelayan PHP selamat menapis setiap muat naik.": "Pick a dangerous or legitimate sample file below (or change the field values yourself) to see how the PHP server safely filters every upload.",
+    "Satu borang muat naik gambar yang cuai cukup untuk membolehkan penyerang mengambil alih seluruh akaun cPanel. Pelajari 5 lapisan pertahanan wajib.": "One careless image upload form is enough for an attacker to take over an entire cPanel account. Learn the 5 mandatory layers of defence.",
+    "Internet ialah rangkaian kabel dan router yang menghubungkan komputer. Web (WWW) hanyalah salah satu perkhidmatan di atasnya, bersama e-mel, WhatsApp, permainan dalam talian dan lain-lain.": "The internet is a network of cables and routers that connects computers. The Web (WWW) is just one service on top of it, alongside email, WhatsApp, online games and others.",
+    "ialah \"pintu\" pada alamat IP. Web biasa guna port 80 (HTTP) dan 443 (HTTPS); e-mel, SSH dan MySQL ada port masing-masing.": "is a \"door\" on an IP address. The normal web uses port 80 (HTTP) and 443 (HTTPS); email, SSH and MySQL each have their own port.",
+    "? Bagaimana paparan di telefon anda sampai dari komputer di pusat data? Halaman ini menerangkan dari asas hingga mendalam, dengan diagram animasi yang boleh anda klik dan mainkan. Percuma untuk semua orang. Kongsilah kepada sesiapa yang ingin belajar.": "? How does the display on your phone arrive from a computer in a data centre? This page explains from the basics to in-depth, with animation diagrams you can click and play with. Free for everyone. Share it with anyone who wants to learn.",
+    "halaman mengikut siapa anda dan apa dalam pangkalan data (log masuk, troli, dashboard). Perlukan PHP/Node/Python + pangkalan data.": "the page depending on who you are and what's in the database (login, cart, dashboard). They need PHP/Node/Python + a database.",
+    ". HTTPS ialah HTTP yang dibungkus dengan penyulitan (TLS).": ". HTTPS is HTTP wrapped in encryption (TLS).",
+    "Struktur dan kandungan: tajuk, perenggan, pautan, borang. Ibarat rangka dan dinding rumah.": "Structure and content: headings, paragraphs, links, forms. Like the frame and walls of a house.",
+    "(HTML, CSS, JavaScript, imej) yang disimpan pada komputer yang sentiasa hidup dan disambungkan ke internet. Bila anda taip alamat, pelayar anda": "(HTML, CSS, JavaScript, images) stored on a computer that is always on and connected to the internet. When you type an address, your browser",
+    "Inilah sebab pengoptimuman biasa berkesan: kurangkan saiz imej, gabung/kecilkan fail, hidupkan cache, guna CDN, dan jangan biarkan pelayan membuat kerja berat setiap kali (simpan hasil dalam cache).": "This is why common optimisations work: reduce image size, merge/minify files, enable caching, use a CDN, and don't let the server do heavy work every time (keep results in the cache).",
+    "Kerja berterusan pada komputer anda sendiri: bungkus fail ZIP, uji di pelayar, jalankan rutin berjadual dan selaras tugas harian.": "Continuous work on your own computer: packing ZIP files, testing in the browser, running scheduled routines and coordinating daily tasks.",
+    "Kajian pasaran & web, baca dokumen panjang/video/gambar, jana aset visual dan bina prototaip halaman dengan cepat.": "Market & web research, reading long documents/video/images, generating visual assets and building prototype pages quickly.",
+    "Ramai pemula keliru mahu guna alat AI mana. Hakikatnya anda boleh agihkan tugas mengikut kekuatan setiap satu supaya kerja lebih pantas dan kod tidak bercanggah.": "Many beginners aren't sure which AI tool to use. In practice you can split the work by each one's strengths, so it goes faster and the code doesn't clash.",
+    "Gabung data dan fungsi dalam satu jenis.": "Combine data and functions in one type.",
+    "💡 Digunakan dalam IoT dan protokol rangkaian.": "💡 Used in IoT and network protocols.",
+    "Fungsi dan konsep penting C, C++ dan C#. Contoh C dan C++ dikompil dan dijalankan sebenar dengan GCC; C# ditanda \"dijangka\".": "Functions and key concepts of C, C++ and C#. The C and C++ examples are actually compiled and run with GCC; C# is marked \"expected\".",
+    "Fungsi tanpa nama untuk count_if, transform dan sebagainya.": "Anonymous functions for count_if, transform and so on.",
+    "💡 Animasi transform dan opacity sahaja untuk prestasi terbaik.": "💡 Animate transform and opacity only for the best performance.",
+    "Buka DevTools (F12) → Elements → Styles dan ubah nilai secara langsung untuk lihat kesan.": "Open DevTools (F12) → Elements → Styles and change values live to see the effect.",
+    "Sifat CSS penting dengan fungsinya, kod contoh, dan kesan yang anda boleh lihat sendiri.": "The CSS properties that matter, with what it does, example code, and an effect you can see yourself.",
+    "Nak buat butang, senarai, borang, tukar halaman atau panggil API? Cari fungsi atau widget yang tepat di sini bersama kod siap pakai.": "Want to make buttons, lists, forms, change pages or call an API? Find the right function or widget here, with ready-to-use code.",
+    "Jadual ringkas ini membantu pemula tahu nama komponen yang perlu dicari tanpa menghafal ratusan nama dahulu.": "This short table helps beginners know which component names to look for without memorising hundreds first.",
+    "Apa fungsi C# untuk gerakkan watak, kesan perlanggaran, buat butang menu, bunyikan efek dan hasilkan rasa game yang \"hidup\" dalam Unity dan Godot 4.": "Which C# functions move characters, detect collisions, build menu buttons, play effects and make games feel \"alive\" in Unity and Godot 4.",
+    "💡 Gunakan <thead>, <tbody> dan scope pada th untuk aksesibiliti.": "💡 Use <thead>, <tbody> and scope on th for accessibility.",
+    "💡 Jangan letak rahsia dalam komen; pengguna boleh lihat sumber.": "💡 Don't put secrets in comments; users can view the source.",
+    "Setiap tag dan atribut penting: apa fungsinya, contoh kod, dan kesan yang anda nampak (demo hidup).": "Every tag and attribute that matters: what it does, a code example, and the effect you see (live demo).",
+    "Kumpulkan input dan hantar ke pelayan.": "Group inputs and send to the server.",
+    "💡 POST untuk data sensitif; GET untuk carian.": "💡 POST for sensitive data; GET for search.",
+    "dan hasilnya disalin. Kod DOM / fetch / localStorage hanya jalan dalam pelayar, jadi tiada hasil dipaparkan; cubanya dalam": "and the output copied. Code with DOM / fetch / localStorage only runs in the browser, so no output is shown; try it in",
+    "Kod yang tiada kaitan dengan pelayar telah": "Code that has nothing to do with the browser has been",
+    "Setiap fungsi: apa ia buat, contoh kod, dan kesan (output sebenar dijalankan dengan Node.js 22).": "Every function: what it does, a code example, and the effect (real output run with Node.js 22).",
+    "💡 replace() hanya ganti yang pertama (kecuali regex dengan /g).": "💡 replace() only replaces the first one (unless regex with /g).",
+    "Minta data dari pelayan (di pelayar). Nota: contoh di bawah tiada rangkaian.": "Request data from the server (in the browser). Note: the example below has no network.",
+    "💡 Perangkap: typeof null ialah \"object\"; semak senarai dengan Array.isArray().": "💡 Pitfall: typeof null is \"object\"; check lists with Array.isArray().",
+    "dan sesi hanya berfungsi di bawah pelayan, jadi hasilnya tidak dipaparkan.": "and sessions only works under a server, so the output isn't shown.",
+    "Data dari URL dan borang (simulasi di sini).": "Data from the URL and forms (simulated here).",
+    "Fungsi PHP yang paling berguna untuk laman web cPanel: apa fungsinya, kod, dan kesan (output sebenar dengan PHP 8.3).": "The PHP functions most useful for cPanel websites: what it does, code, and the effect (real output with PHP 8.3).",
+    "Selit pemboleh ubah dan ungkapan dalam teks.": "Insert variables and expressions in text.",
+    "💡 Tukar ke nombor dengan int() atau float().": "💡 Convert to a number with int() or float().",
+    "Apa fungsinya, contoh kod, dan kesan (output sebenar yang dijalankan dengan Python 3.13).": "What it does, a code example, and the effect (real output run with Python 3.13).",
+    "💡 Selepas ini jadual ada 6 baris. Sentiasa gunakan pernyataan bersedia (prepared statement) dalam kod sebenar.": "💡 After this the table has 6 rows. Always use prepared statements in real code.",
+    "Klausa dan fungsi SQL yang paling berguna, dijalankan sebenar pada jadual contoh (pelanggan dan jualan, data rekaan).": "The most useful SQL clauses and functions, actually run on a sample table (customers and sales, made-up data).",
+    "Salah satu daripada senarai / dalam julat.": "One of list / within a range.",
+    "Buka tab Network (F12), lihat URL sebenar dan bandingkan dengan lokasi fail.": "Open the Network tab (F12), see the real URL and compare it with the file's location.",
+    "Tampal mesej ralat dari terminal atau console. Kami cari kad yang paling hampir, lengkap dengan punca dan cara betulkan.": "Paste the error message from the terminal or the console. We find the closest card, complete with cause and fix.",
+    "JSON wajib guna petikan berganda untuk kunci dan rentetan; tiada koma berlebih; kadang-kadang respons sebenarnya HTML (halaman ralat).": "JSON must use double quotes for keys and strings; no extra commas; sometimes the response is actually HTML (an error page).",
+    "Salah eja, lupa let/const, skrip dimuat sebelum fail yang mengisytiharkannya, atau pemboleh ubah di dalam fungsi lain.": "Misspelling, forgot let/const, script loaded before the file that declares it, or a variable inside another function.",
+    "Pelayar menyekat laman anda membaca respons daripada domain lain kerana pelayan itu tidak membenarkannya.": "The browser blocks your site from reading a response from another domain because that server doesn't allow it.",
+    "Mesej ralat yang paling biasa dalam JavaScript, Python, PHP, C/C++/C#, pangkalan data, Git, terminal, pelayar dan hos, dengan punca dan cara betulkan.": "The most common error messages in JavaScript, Python, PHP, C/C++/C#, databases, Git, terminal, browsers and hosts, with causes and fixes.",
+    "Baca mesej dari ATAS ke BAWAH untuk nama ralat, dari BAWAH untuk baris kod. Tiga maklumat penting:": "Read the message from TOP to BOTTOM for the error name, from the BOTTOM for the line of code. Three important pieces of information:",
+    "ialah mesej sebenar yang dihasilkan oleh kod di kad itu (Python 3.13, Node 22, PHP 8.3, GCC, Git, SQLite). Mesej": "is a real message produced by the code on that card (Python 3.13, Node 22, PHP 8.3, GCC, Git, SQLite). A message",
+    "Pilih satu laluan di bawah untuk lihat urutan topik, bahasa utama, projek portfolio dan halaman Katalog Web yang sesuai dibuka bersama kelas.": "Choose a path below to see the topic order, main languages, portfolio projects and the Katalog Web pages worth opening with your class.",
+    "Klik setiap format kelas untuk lihat susunan sesi yang sudah dipadankan dengan modul dalam Katalog Web. Aktifkan": "Click a class format to see the order of sessions already matched with modules in Katalog Web. Turn on",
+    "Tunjuk 1 fungsi dalam fail pelajar dan minta mereka terang dalam bahasa sendiri apa akan berlaku jika baris itu dibuang.": "Point to 1 function in the student's file and ask them to explain in their own words what happens if that line is removed.",
+    "Arahkan kursor (hover) ke kad ini: gerakan naik 4px + bayang lembut tanpa menyentuh susun atur sekeliling.": "Point the cursor (hover) at this card: it rises 4px + a soft shadow without touching the surrounding layout.",
+    "Fokus kelas mingguan + projek akhir (~1–1.5 tahun). Paling sesuai untuk profesional bekerja yang mahu naik taraf kemahiran industri.": "Focuses on weekly classes + a final project (~1–1.5 years). Best for working professionals who want to upgrade their industry skills.",
+    "(konsep kecerunan untuk mengurangkan ralat model). Mulakan dengan Python dan eksperimen visual supaya matematik terasa bermakna, bukan sekadar menghafal formula.": "(the concept of gradients for reducing model error). Start with Python and visual experiments so maths feels meaningful, not just memorised formulas.",
+    "Pilih tahap semasa, cabang minat dan matlamat anda. Sistem menjana pelan fokus peribadi berserta senarai semak yang disimpan dalam pelayar (": "Choose your current level, area of interest and goal. The system generates a personal focus plan with a checklist saved in your browser (",
+    "Jawab 4 soalan ringkas untuk mengesahkan peta peralihan dan cabang IT/CS.": "Answer 4 short questions to check your map of transitions and IT/CS branches.",
+    "Tidak perlu tunggu. Pelajar Diploma biasanya sudah kuat membina borang dan sistem praktikal (PHP/HTML/SQL), tetapi cabaran terbesar di Degree ialah": "No need to wait. Diploma students are usually strong at building forms and practical systems (PHP/HTML/SQL), but the biggest challenge in a Degree is",
+    "Di peringkat Degree dan industri, bidang teknologi terbahagi kepada beberapa cabang besar. Klik setiap pengkhususan untuk lihat fokus subjek, bahasa, alat wajib dan jenis kerjaya.": "At Degree level and in industry, technology splits into several big branch areas. Click each specialisation to see its subjects, languages, essential tools and types of career.",
+    "Jangan hanya baca. Taip sendiri dan biar komputer menyemak. Kemajuan disimpan dalam pelayar anda.": "Don't just read. Type it yourself and let the computer check. Progress is saved in your browser.",
+    "Latih naluri nyahpepijat dengan 6 kes ralat dan keselamatan sebenar (PHP, SQL, JS, HTML, CSS).": "Train your debugging instinct with 6 real error and security cases (PHP, SQL, JS, HTML, CSS).",
+    "Pratonton berjalan dalam kotak terasing (sandbox), jadi kod anda tidak boleh mengganggu halaman ini. Misi 1-6 hanya HTML/CSS. Misi 7-10 menjalankan JavaScript anda dalam kotak terasing tanpa akses ke halaman ini, tanpa rangkaian dan tanpa penyimpanan. Jika pratonton tersangkut (contoh gelung tidak berkesudahan), muat semula halaman.": "The preview runs in an isolated box (sandbox), so your code can't disturb this page. Missions 1-6 are HTML/CSS only. Missions 7-10 run your JavaScript in an isolated box with no access to this page, no network and no storage. If the preview hangs (for example an endless loop), reload the page.",
+    "Pilih 1 warna jenama utama. Alat ini membina palet harmoni teori warna dan skala 11 tona (50 hingga 950) yang sedia disalin sebagai pemboleh ubah": "Choose 1 main brand colour. This tool builds colour-theory harmony palettes and an 11-tone scale (50 to 950) ready to copy as variables",
+    "Uji kontras WCAG 2.2, jana palet harmoni dan skala warna 50 hingga 950 daripada satu warna jenama, semak penglihatan buta warna, dan terokai semua 148 warna bernama HTML/CSS.": "Test WCAG 2.2 contrast, generate harmony palettes and 50 to 950 colour scales from one brand colour, check colour-blind vision, and explore all 148 named HTML/CSS colours.",
+    "untuk teks besar (≥24px atau ≥18.66px tebal) dan sempadan UI/ikon, serta": "for large text (≥24px or ≥18.66px bold) and UI borders/icons, and",
+    "Elemen yang difokus tidak boleh ditutup sepenuhnya oleh header melekat, banner kuki, dll.": "The focused element must not be fully covered by a sticky header, a cookie banner and so on.",
+    "Animasi yang baik menerangkan apa yang berlaku (dari mana datang, ke mana pergi), bukan sekadar hiasan. Hover kotak di bawah untuk bandingkan easing & tempoh.": "Good animation explains what's happening (where it came from, where it goes), not just decoration. Hover the boxes below to compare easing & duration.",
+    "UI yang nampak \"profesional\" biasanya datang daripada ruang yang konsisten, hierarki yang jelas dan semua keadaan komponen difikirkan.": "UI that looks \"professional\" usually comes from consistent spacing, a clear hierarchy and every component state being thought through.",
+    "Website cantik yang lambat = pelawat lari. Google juga guna kelajuan (Core Web Vitals) dalam ranking.": "A beautiful but slow website = visitors leave. Google also uses speed (Core Web Vitals) in ranking.",
+    "Kebanyakan website ialah teks. Tipografi yang baik = mudah dibaca, jelas hierarki, dan laju dimuat.": "Most websites are text. Good typography = easy to read, a clear hierarchy, and fast to load.",
+    "(Web Content Accessibility Guidelines) ialah piawaian W3C supaya website boleh digunakan oleh semua orang: orang buta (pembaca skrin), rabun, buta warna, pekak, masalah tangan (papan kekunci sahaja), dan masalah kognitif. Versi stabil terkini ialah": "(Web Content Accessibility Guidelines) is the W3C standard so websites can be used by everyone: blind people (screen reader), low vision, colour-blind, deaf, hand-mobility problems (keyboard only), and cognitive difficulties. The latest stable version is",
+    "Semakan hanya di pelayar (perlu semak di pelayan juga)": "Validation only in the browser (must validate on the server too)",
+    "Apa yang perlu tahu, apa yang wajib, apa yang patut buat dan apa yang patut elak bila bina website. Ringkas, praktikal, dengan alat interaktif (semak kontras, skala tulisan) dan senarai semak yang boleh ditanda. Gabungkan dengan": "What you need to know, what's mandatory, what you should do and what to avoid when building a website. Short, practical, with interactive tools (check contrast, type scale) and checklists you can tick. Combine with",
+    "Salinan dalam cache masih terkini; tiada data dihantar semula.": "The copy in the cache is still current; no data is resent.",
+    "Setiap kod status HTTP (200, 301, 404, 500...) dengan maksud, punca dan tindakan; serta senarai semak lengkap bila \"Internal Server Error\" muncul di cPanel.": "Every HTTP status code (200, 301, 404, 500...) with meaning, cause and action; plus a full checklist for when \"Internal Server Error\" appears on cPanel.",
+    "dalam folder tapak. Ia kerap memberi mesej PHP sebenar dan nombor baris. Ini langkah yang paling penting.": "in the site folder. It often gives the real PHP message and the line number. This is the most important step.",
+    "Idea 10 tip ini daripada satu video pendek “10 design tips for better UX and UI”. Nama hukum UX merujuk": "The idea for these 10 tips comes from a short video, “10 design tips for better UX and UI”. The names of the UX laws refer to",
+    "Animasi yang dilihat sekali itu comel; yang dilihat seratus kali sehari itu lambat.": "Animation seen once is cute; seen a hundred times a day is slow.",
     "Petak #": "Square #",
     "Sambung petak #": "Continue at square #",
     "Mula di petak #": "Start at square #",
@@ -17704,8 +17888,13 @@
     const L = [...root.querySelectorAll('a[href*="templates"]')]; if (root.matches && root.matches('a[href*="templates"]')) L.push(root);
     L.forEach(e => { const h = e.getAttribute('href'); if (en ? TPL.test(h) : e.dataset.bm) { if (en) { e.dataset.bm = h; e.setAttribute('href', h.replace(TPL, '$1templates-en/$2')); } else { e.setAttribute('href', e.dataset.bm); delete e.dataset.bm; } } });
   }
+  /* gambar kecil templat: versi English ada dalam templates-en/thumbs */
+  function gambar(root, en) {
+    const L = [...root.querySelectorAll('img[src*="/thumbs/"]')]; if (root.matches && root.matches('img[src*="/thumbs/"]')) L.push(root);
+    L.forEach(e => { const h = e.getAttribute('src'), x = en ? h.replace(/templates\/thumbs\/([\w-]+)\.jpg/, 'templates-en/thumbs/$1.webp') : h.replace(/templates-en\/thumbs\/([\w-]+)\.webp/, 'templates/thumbs/$1.jpg'); if (x !== h) e.setAttribute('src', x); });
+  }
   function walk(root, en) {
-    pautan(root, en);
+    pautan(root, en); gambar(root, en);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName) || (n.parentNode.closest('code') && !n.parentNode.closest('pre')) ? 3 : 1 });
     let n; const list = []; while ((n = w.nextNode())) list.push(n);
     list.forEach(x => tr(x, en));
@@ -17716,7 +17905,9 @@
     document.documentElement.lang = en ? 'en' : 'ms';
     if (obs) obs.disconnect();
     tajuk = tajuk || document.title; document.title = (en && T(norm(tajuk))) || tajuk;
+    if (window.GQ) GQ.buka(); /* cantumkan ayat yang dipotong butang "?" supaya diterjemah sebagai satu ayat */
     walk(document.body, en);
+    if (window.GQ) GQ.tanda();
     attrs.forEach(a => document.querySelectorAll('[' + a + ']').forEach(el => {
       const k = 'data-o-' + a; if (!el.hasAttribute(k)) el.setAttribute(k, el.getAttribute(a));
       const o = el.getAttribute(k); el.setAttribute(a, (en && T(norm(o))) || o);
@@ -17728,6 +17919,27 @@
     obs.observe(document.body, { childList: true, subtree: true });
     dispatchEvent(new Event('bahasa'));
   }
+  /* Carian dalam mod English: data asal kekal BM, jadi perkataan yang ditaip dipadankan dengan kunci BM yang terjemahannya mengandungi perkataan itu.
+     Hanya teks yang baru ditaip pengguna terlibat, dan 40 padanan terpendek sahaja supaya laju. */
+  const IN = String.prototype.includes, IX = String.prototype.indexOf; let taip = new Map(), pasang = false;
+  const kunci = w => {
+    if (w.length < 3 || w.length > 40 || !/^[\w\s'-]+$/.test(w)) return [];
+    const r = new RegExp('(^|[^a-z])' + w.replace(/[^\w\s]/g, '.'), 'i'), o = [];
+    for (const k in D) if (k.length > 3 && k.length < 60 && !/[#{]/.test(k) && r.test(D[k])) o.push(k);
+    const b = new RegExp('(^|[^a-z])' + w.replace(/[^\w\s]/g, '.') + 's?($|[^a-z])', 'i'), u = o.filter(k => b.test(D[k])); /* perkataan penuh dahulu: "car" jangan kena "card" */
+    return (u.length ? u : o).sort((x, y) => D[x].length - D[y].length).slice(0, 40).map(k => k.toLowerCase());
+  };
+  const ambil = q => typeof q === 'string' && taip.size ? taip.get(q.toLowerCase()) : 0;
+  function carian() {
+    if (pasang) return; pasang = true;
+    addEventListener('input', e => {
+      const t = e.target, v = t.value; taip = new Map();
+      if (document.documentElement.lang !== 'en' || typeof v !== 'string' || t.nodeName !== 'INPUT' || !/^(text|search)$/.test(t.type)) return;
+      const q = v.trim().toLowerCase(); new Set([q, ...q.split(/\s+/)]).forEach(w => { const o = kunci(w); if (o.length) taip.set(w, o); });
+    }, true);
+    String.prototype.includes = function (q, p) { let k; return IN.call(this, q, p) || (!p && !!(k = ambil(q)) && k.some(x => IN.call(this.toLowerCase(), x))); };
+    String.prototype.indexOf = function (q, p) { const i = IX.call(this, q, p); let k, j; if (i < 0 && !p && (k = ambil(q))) { const h = this.toLowerCase(); for (const x of k) if ((j = IX.call(h, x)) > -1) return j; } return i; };
+  }
   window.I18N = { apply, D, tr: T, html, skrip, en: () => document.documentElement.lang === 'en' };
-  apply();
+  carian(); apply();
 })();

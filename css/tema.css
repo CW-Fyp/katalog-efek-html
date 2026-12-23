@@ -17,6 +17,8 @@ html.gelap :is(.pulau,.demo,.wc-prev,.mock,.lbd,.tile .stg,.stage,.arena,.pv,.fx
 :root .sitenav :is(.dk small,.dd-cnt),:root .bs-d summary small{color:inherit}:root :is(.dd-q,.bs-q){border-color:var(--jT);color:var(--jT)}
 :root .sitenav .dg,:root .bs-d,:root .sitenav :is(.dk,.mi):hover{background:var(--jP)}:root .sitenav .dg .mi:hover{background:var(--jW)}:root .sitenav .mi i{border-color:transparent}
 :root .sitenav .dk.on,:root .bs-d[open] summary{background:var(--jA);color:#fff}
+/* item halaman semasa: mesti menang atas warna .mi biasa dan hover */
+:root :is(.sitenav,.bsheet) .mi[aria-current],:root :is(.sitenav,.bsheet) .mi[aria-current]:hover{background:var(--jA);color:#fff}:root :is(.sitenav,.bsheet) .mi[aria-current] small{color:#fff;opacity:1}
 :root .bs-p{color:var(--jT)}:root .bs-x{background:var(--jP);color:var(--jT);text-align:center}:root .bs-d summary::after{border-color:var(--jT)}:root .bs-d[open] summary::after{border-color:#fff}:root .bsheet .bs-b{background:#06180b99}
 :root .bnav{background:var(--jA);box-shadow:none}:root .bnav .bi{color:#fff;font:700 12.5px var(--jF)}:root .bnav :is(.bi.on,.bi.sel){background:var(--jB);color:var(--jTb)}
 :root .scrollbar-fx{background:var(--jA)}

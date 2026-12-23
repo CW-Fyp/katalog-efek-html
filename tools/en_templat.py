@@ -4,6 +4,7 @@ Templat asal (BM) tidak disentuh. Guna: python3 tools/en_templat.py [nama ...]  
 Kamus: tools/en_templat.json ("kamus": BM -> EN, "#" = nombor; "dinamik": teks yang dibina JS bagi setiap templat) + kamus js/i18n.js.
 Teks dalam HTML ditukar terus. Teks yang dibina JS ditukar semasa dipapar oleh skrip kecil #tpl-en, jadi logik asal kekal sama."""
 import glob, html, json, os, re, subprocess, sys
+from html.parser import HTMLParser
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = json.load(open(R + '/tools/en_templat.json', encoding='utf-8'))
 D0 = json.loads(subprocess.run(['node', '-e', "const s=require('fs').readFileSync(process.argv[1],'utf8');const a=s.indexOf('const D = {')+10;const b=s.indexOf('\\n  };',a);console.log(JSON.stringify(eval('('+s.slice(a,b)+'\\n})')))", R + '/js/i18n.js'], capture_output=True, text=True, check=True).stdout)
@@ -47,7 +48,7 @@ def cari0(s):
 def T(s, d=0):
     """terjemahan, atau None"""
     if s in memo: return memo[s]
-    if d > 4 or s in KEKAL or not re.search('[A-Za-z]{2}', s) or re.match(r'[#.][a-z]\S*$|[A-Z]{2,}-\d\S*$', s): return None   # #laluan, .kelas dan kod AHLI-101 kekal
+    if d > 4 or s in KEKAL or not re.search('[A-Za-z]{2}', s) or re.match(r'[#.][a-z]\S*$|[A-Z]{2,}-\d\S*$|[A-Z]{4,}\d+$', s): return None   # #laluan, .kelas dan kod AHLI-101 kekal
     o = cari(s)
     if o is None:
         m = TEPI.match(s)
@@ -100,7 +101,7 @@ def atribut(tag):
 SKRIP = r"""<script id="tpl-en">/* English copy: text built by the script below is shown in English. App logic and saved data stay as they are. */
 (function(){var D=__D__,B=new Map(),L=new WeakMap(),O=new WeakMap(),F=Object.keys(D).filter(function(k){return k.length>3&&k.indexOf('#')<0}).sort(function(a,b){return b.length-a.length}),A=['placeholder','aria-label','title','alt'],N=/\d+(?:[.,]\d+)*/g,E=[/^()([\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u,/^([^\p{L}]+)(\p{L}[\s\S]*)()$/u,/^([^\p{L}]+)(\p{L}[\s\S]*?\p{L}[)"”.!?%…]*)([^\p{L}\p{N}"”)>.!?%…]*[^\p{L}]+)$/u],M=new Set(Object.keys(D)),H=Object.prototype.hasOwnProperty;
 function c(s){if(H.call(D,s))return D[s];var n=s.match(N);if(n){var o=D[s.replace(N,'#')],i=0;if(o!==undefined)return o.replace(/#/g,function(){return n[i++]||'#'}).replace(/(^|[^\d.,\/–-])1 (minute|hour|day|week|month|year|item|person|night|guest|order|ticket|unit)s\b/g,function(_,a,b){return a+'1 '+b})}}
-function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
+function t(s,d){if(!/[a-z]{2}/i.test(s)||/^([#.][a-z]\S*|[A-Z]{2,}-\d\S*|[A-Z]{4,}\d+)$/.test(s))return;if(!d&&B.has(s))return B.get(s);var o=c(s),m,i;
  if(o===undefined&&(m=s.match(/^([^\p{L}\p{N}"“(<#.]*)([\s\S]*?)([^\p{L}\p{N}"”)>.!?%…]*)$/u))&&m[2]&&m[2]!==s&&(d||0)<4){i=t(m[2],(d||0)+1);if(i!==undefined)o=m[1]+i+m[3]}
  if(o===undefined)E.some(function(r){var m=s.match(r),x=m&&c(m[2]);if(x!==undefined&&x!==null){o=m[1]+x+m[3];return true}});
  if(o===undefined&&(d||0)<4&&/[.!?] [^\sa-z]/.test(s)){var a=s.split(/(?<=[.!?]) (?=[^\sa-z])/),q=a.map(function(x){return a.length>1?t(x,(d||0)+1):undefined});if(q.some(function(x){return x!==undefined}))o=q.map(function(x,k){return x===undefined?a[k]:x}).join(' ')}
@@ -125,6 +126,13 @@ try{var cb=navigator.clipboard,cw=cb&&cb.writeText.bind(cb);if(cw)cb.writeText=f
 var Bl=window.Blob;window.Blob=function(p,o){return new Bl(p&&o&&/^text\/(plain|markdown)/.test(o.type||'')?[].map.call(p,function(x){return typeof x==='string'?G(x):x}):p||[],o||{})};window.Blob.prototype=Bl.prototype;
 var wo=window.open;window.open=function(u,a,b){return wo.call(window,W(u),a,b)};
 var tv=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');Object.defineProperty(HTMLTextAreaElement.prototype,'value',{configurable:true,enumerable:true,get:tv.get,set:function(v){tv.set.call(this,this.readOnly?G(v):v)}});
+/* carian: perkataan English yang ditaip turut memadan data asal BM. Hanya untuk teks yang baru ditaip pengguna. */
+var ty='',al=[],SI=String.prototype.includes,SX=String.prototype.indexOf;
+function AL(q){var o=[],r,k;if(q.length>1&&q.length<40&&/^[\w\s'-]+$/.test(q)){r=new RegExp('(^|[^a-z])'+q.replace(/[^\w\s]/g,'.'),'i');for(k in D)if(k.length>2&&SX.call(k,'#')<0&&k.length<80&&r.test(D[k]))o.push(k)}var b=new RegExp('(^|[^a-z])'+q.replace(/[^\w\s]/g,'.')+'s?($|[^a-z])','i'),u=o.filter(function(k){return b.test(D[k])});return(u.length?u:o).map(function(k){return k.toLowerCase()})}
+window.__en=T;window.__ada=function(h,q){h=h.toLowerCase();return SI.call(h,q)||AL(q).some(function(k){return SI.call(h,k)})};
+addEventListener('input',function(e){var v=e.target.value;if(typeof v!=='string'||e.target.type==='password')return;ty=v.trim().toLowerCase();al=AL(ty)},true);
+String.prototype.includes=function(q,p){return SI.call(this,q,p)||!p&&al.length>0&&typeof q==='string'&&q.toLowerCase()===ty&&al.some(function(k){return SI.call(this.toLowerCase(),k)},this)};
+String.prototype.indexOf=function(q,p){var i=SX.call(this,q,p),j;if(i<0&&!p&&al.length&&typeof q==='string'&&q.toLowerCase()===ty)for(var x=0;x<al.length;x++)if((j=SX.call(this.toLowerCase(),al[x]))>-1)return j;return i};
 if(window.CanvasRenderingContext2D)['fillText','strokeText','measureText'].forEach(function(k){var P=CanvasRenderingContext2D.prototype,f=P[k];P[k]=function(){arguments[0]=T(arguments[0]);return f.apply(this,arguments)}})
 })()</script>"""
 
@@ -139,6 +147,19 @@ def petikan(js):
     return {x for x in S if re.search('[A-Za-z]{2}', x)}
 
 TOK = re.compile(r'(<!--.*?-->|<(script|style|pre|code)\b[^>]*>.*?</\2\s*>|<[^>"\']*(?:"[^"]*"[^>"\']*|\'[^\']*\'[^>"\']*)*>)', re.S | re.I)
+def kecil(ps):
+    """kamus kecil {BM: EN} untuk teks yang diterjemah semasa dipapar"""
+    C = {}
+    for a in sorted({norm(html.unescape(a)) for a in ps}):
+        for z in dict.fromkeys((a, TEPI.match(a)[2])):
+            x = T(z)
+            if x and x != z:
+                nz = NO.findall(z)
+                if nz and nz != ['1'] and NO.findall(x) == nz: z, x = NO.sub('#', z), NO.sub('#', x)
+                C.setdefault(z, x)
+    # buang yang sudah tercapai melalui versi tanpa ikon tepi
+    return dict(sorted((k, v) for k, v in C.items() if not (TEPI.match(k)[2] != k and C.get(TEPI.match(k)[2], '\0') in v)))
+
 def jana(f):
     n = os.path.basename(f)[:-5]; s = open(f, encoding='utf-8').read()
     KEKAL.clear(); KEKAL.update(J.get('kekal', {}).get(n, [])); KHAS.clear(); KHAS.update(J.get('khas', {}).get(n, {})); memo.clear(); G = []
@@ -167,26 +188,15 @@ def jana(f):
         out.append(g)
     out.append(s[i:]); r = ''.join(out)
     # kamus kecil untuk teks yang dibina JS
-    C = {}
     ps = petikan(js) | {norm(html.unescape(x)) for x in re.findall(r'\s(?:data-[\w-]+|value)="([^"<>]{2,})"', s)}
-    for a in sorted(ps | set(J['dinamik'].get(n, []))):
-        a = norm(html.unescape(a))
-        if a in statik and a not in ps and a not in js: continue
-        for z in dict.fromkeys((a, TEPI.match(a)[2])):
-            x = T(z)
-            if x and x != z:
-                nz = NO.findall(z)
-                if nz and nz != ['1'] and NO.findall(x) == nz: z, x = NO.sub('#', z), NO.sub('#', x)
-                C.setdefault(z, x)
-    # buang yang sudah tercapai melalui versi tanpa ikon tepi
-    C = {k: v for k, v in C.items() if not (TEPI.match(k)[2] != k and C.get(TEPI.match(k)[2], '\0') in v)}
+    C = kecil(a for a in ps | {norm(html.unescape(x)) for x in J['dinamik'].get(n, [])} if a in ps or a in js or a not in statik)
     r = re.sub('\x01(\\d+)\x01', lambda m: G[int(m[1])], r)
     r = re.sub(r'<html\b([^>]*)\blang="[^"]*"', r'<html\1lang="en"', r, count=1)
     r = r.replace("script:not([src]):not(#tcp-js)", "script:not([src]):not(#tcp-js):not(#tpl-en)")
     for a, b in (('send(b.textContent)', 'send(__bm(b))'), ('cat=b.textContent', 'cat=__bm(b)'), ('t.e.textContent !== s', '__bm(t.e) !== s')): r = r.replace(a, b)
     r = re.sub(r'((?:src|href)=["\'])(img/|audio/|jejakqr)', r'\1../templates/\2', r).replace("register('jejakqr-sw.js", "register('../templates/jejakqr-sw.js")
     if C or '__bm(' in r:
-        k = SKRIP.replace('__D__', json.dumps(dict(sorted(C.items())), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+        k = SKRIP.replace('__D__', json.dumps(C, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
         r = re.sub(r'<body\b[^>]*>', lambda m: m[0] + '\n' + k, r, count=1)
     p = R + '/templates-en/' + n + '.html'
     if SEMAK:
@@ -194,12 +204,44 @@ def jana(f):
     else: os.makedirs(R + '/templates-en', exist_ok=True); open(p, 'w', encoding='utf-8').write(r)
     return statik | set(J['dinamik'].get(n, []))
 
+class Teks(HTMLParser):
+    """teks dan atribut yang nampak pada satu halaman"""
+    def __init__(self): super().__init__(convert_charrefs=True); self.st = 0; self.o = []
+    def handle_starttag(self, t, a):
+        self.st += t in ('script', 'style', 'code', 'textarea'); self.o += [v for k, v in a if v and k in ('placeholder', 'aria-label', 'title', 'alt')]
+    def handle_endtag(self, t): self.st -= t in ('script', 'style', 'code', 'textarea') and self.st > 0
+    def handle_data(self, d): self.st or self.o.append(d)
+
+def pratonton():
+    """Pratonton sistem PHP: satu kamus kecil bagi setiap sistem (pratonton/en/<k>.js), dimuat oleh pratonton.js dalam mod EN sahaja"""
+    baki = {}
+    for k in sorted(os.listdir(R + '/pratonton')):
+        F = sorted(glob.glob(f'{R}/pratonton/{k}/*.html')); ps = set()
+        if not F or k == 'en': continue
+        KEKAL.clear(); KEKAL.update(J['kekal'].get('pratonton/' + k, [])); KHAS.clear(); KHAS.update(J['khas'].get('pratonton/' + k, {})); memo.clear()
+        for f in F: h = Teks(); h.feed(open(f, encoding='utf-8').read()); ps |= {norm(x) for x in h.o}
+        for f in glob.glob(f'{R}/pratonton/{k}/assets/*.js'): ps |= petikan(open(f, encoding='utf-8').read())
+        ps |= {norm(x) for x in petikan(open(R + '/pratonton/pratonton.js', encoding='utf-8').read())}
+        for x in list(ps):
+            if T(x) is not None: continue
+            a = next((x[:i] for i in range(len(x) - 1, 11, -1) if x[i] == ' ' and x[:i] in J['kamus']), None)   # awalan tetap + data ("... di sekitar Muar.")
+            if a: ps.add(a)
+            else: baki.setdefault(NO.sub('#', x), k)
+        js = SKRIP.replace('<script id="tpl-en">', '').replace('</script>', '').replace('__D__', json.dumps(kecil(ps), ensure_ascii=False, separators=(',', ':')))
+        js = js.rstrip()[:-len('})()')] + ';w(document.documentElement);document.documentElement.lang="en"})();\n'
+        p = f'{R}/pratonton/en/{k}.js'
+        if SEMAK:
+            if not os.path.exists(p) or open(p, encoding='utf-8').read() != js: LAPUK.append('pratonton/' + k)
+        else: os.makedirs(R + '/pratonton/en', exist_ok=True); open(p, 'w', encoding='utf-8').write(js)
+    return baki
+
 if __name__ == '__main__':
     pilih = [a for a in sys.argv[1:] if a[0] != '-']; baki = {}
     F = [f for f in sorted(glob.glob(R + '/templates/*.html')) if not pilih or os.path.basename(f)[:-5] in pilih]
     for f in F:
         for a in jana(f): 
             if T(norm(html.unescape(a))) is None: baki.setdefault(NO.sub('#', norm(html.unescape(a))), os.path.basename(f)[:-5])
+    if not pilih: baki.update(pratonton())
     if SEMAK: print(len(F), 'salinan English disemak; lapuk:', LAPUK); sys.exit(bool(LAPUK))
     print(len(F), 'templat English dijana')
     if '--baki' in sys.argv: json.dump(baki, open('/tmp/en_baki.json', 'w'), ensure_ascii=False, indent=0); print(len(baki), 'teks tanpa terjemahan (/tmp/en_baki.json)')

@@ -399,13 +399,23 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
 
+## v9.49 — Menu gelap, bar beban, English lengkap (PHP, gambar kecil, carian, chatbot)
+- **Menu:** item halaman semasa (`.mi[aria-current]`) pernah jadi hijau gelap atas hijau gelap kerana `:root .sitenav .mi{color}` dalam `tema.css` mengalahkan `site.css`. Bar bawah telefon ada masalah sama. Ujian: `menu_kontras`.
+- **Bar beban di kad kategori Efek** (`.nisbah`): dahulu `.meter`, bertembung dengan demo `.meter` dalam `demos.css` lalu kosong. Kini ada petunjuk warna + bilangan ringan/sederhana/berat.
+- **Pratonton PHP English:** `pratonton/en/<k>.js` (dijana oleh `tools/en_templat.py`), dimuat oleh `pratonton/pratonton.js` bila `lang=en`. HTML pratonton tidak digandakan. Terjemahan khusus: `khas`/`kekal` dengan kunci `pratonton/<k>`.
+- **Gambar kecil English:** `templates-en/thumbs/*.webp`, dijana `python3 tools/thumb_en.py [nama]` (perlu pelayan 8770). Jana semula selepas rupa templat berubah.
+- **Carian English:** `includes`/`indexOf` dalam mod EN turut memadan kunci BM bagi perkataan yang baru ditaip (js/i18n.js `carian()`, dan `#tpl-en` dalam templat). `js/search-index-en.json` dijana oleh `build_search.py`.
+- **Chatbot English:** homestay dan penuh-kedai melalui `js` dalam `en_templat.json` (soalan EN dipadan, jawapan EN).
+- **Glosari + terjemahan:** `GQ.buka()` mencantumkan ayat sebelum diterjemah, `GQ.tanda()` pasang semula "?". Jadi kunci kamus mesti ayat PENUH, bukan serpihan.
+- `homestay`: pautan "Log Masuk" kini putih (`#navUser>a`). Ujian baharu: `en_cari`. sw v59.
+
 ## v9.48 — English habis: 207 templat, tajuk tab, komen kod, data contoh
 - **`templates-en/`** = salinan English 207 templat, DIJANA oleh `tools/en_templat.py` daripada `templates/` (jangan sunting terus). Asal BM tidak disentuh. **Selepas ubah atau tambah templat: `python3 tools/en_templat.py [nama]`**, kemudian `--baki` untuk teks yang belum ada terjemahan. `--semak` (dalam ujian `en_templat`) gagal jika salinan lapuk.
 - Kamus: `tools/en_templat.json`. `kamus` = umum (`#` = nombor), `khas` = ikut templat, `kekal` = nama jenama yang tidak diterjemah, `frasa` = ayat yang bercampur tag (`[HTML BM, HTML EN]`), `js` = tukaran terus dalam kod, `dinamik` = teks yang dibina JS.
 - Teks yang dibina JS diterjemah semasa dipaparkan oleh `<script id="tpl-en">`; logik dan data disimpan kekal BM. Logik yang membaca teks butang mesti guna `__bm(el)`. Bahagian yang tak perlu diterjemah: `translate="no"`.
 - Mod EN: `js/i18n.js` (`pautan()`) menukar `templates/X.html` kepada `templates-en/X.html`; `templat.html` guna `TP()` untuk pratonton, tab baharu dan muat turun.
 - `js/komponen-salin.js`: pratonton DAN kod yang disalin ikut bahasa (`I18N.html`, `I18N.skrip`).
-- Kekal BM dengan sengaja: nama orang/tempat/jenama, kod SQL, nama fail dan `#laluan`, contoh untuk alat yang menganalisis teks Melayu (penuh-pintas, penuh-rasapulse), sistem PHP dan gambar kecil templat. Carian/chatbot dalam demo memadan perkataan Melayu.
+- Kekal BM dengan sengaja: nama orang/tempat/jenama, kod SQL, nama fail dan `#laluan`, contoh untuk alat yang menganalisis teks Melayu (penuh-pintas, penuh-rasapulse).
 - sw v58.
 
 ## v9.47 — Hijau + mangga di semua halaman, mod gelap, interaktif, EN penuh, 8 Peraturan API

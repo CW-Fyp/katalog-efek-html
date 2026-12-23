@@ -21,7 +21,8 @@
     const q = norm(inp.value.trim()); if (!q || !idx) { list = []; rs.innerHTML = q ? '' : '<div class="ft">Taip untuk mencari dalam semua halaman dan templat.</div>'; return; }
     const ws = q.split(/\s+/).filter(Boolean); list = padan(ws).slice(0, 14); sel = 0; paint(ws);
   }
-  const muat = () => idx ? Promise.resolve(idx) : fetch('js/search-index.json' + (window.VF || '')).then(r => r.json()).then(d => idx = d);
+  let bhs = '';
+  const muat = () => { const b = document.documentElement.lang === 'en' ? '-en' : ''; return idx && bhs === b ? Promise.resolve(idx) : fetch('js/search-index' + b + '.json' + (window.VF || '')).then(r => r.json()).then(d => { bhs = b; return idx = d; }); };
   function padan(ws) {
     const res = [];
     idx.forEach(pg => pg.s.forEach(s => {

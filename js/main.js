@@ -34,11 +34,11 @@ $('#stats').innerHTML =
 const sel = $('#fcat');
 $('#catgrid').innerHTML = cats.map(c => {
   const fx = $$('.fx', c), n = fx.length;
-  const pc = k => (fx.filter(e => e.dataset.b === k).length / n * 100).toFixed(1);
   sel.insertAdjacentHTML('beforeend', `<option value="${c.id}">${c.dataset.name}</option>`);
+  const b = k => fx.filter(e => e.dataset.b === k).length, w = [['g', 'ringan'], ['y', 'sederhana'], ['r', 'berat']];
   return `<a class="catcard" href="#${c.id}" data-cat="${c.id}"><b>${c.dataset.name}</b><small>${c.dataset.desc}</small>
-    <div class="meter"><i class="g" style="width:${pc('g')}%"></i><i class="y" style="width:${pc('y')}%"></i><i class="r" style="width:${pc('r')}%"></i></div>
-    <div class="n">${n} efek · ${fx.filter(e => e.dataset.b === 'g').length} ringan · ${fx.filter(e => e.dataset.b === 'r').length} berat</div></a>`;
+    <div class="nisbah" aria-hidden="true">${w.map(([k]) => b(k) ? `<i class="${k}" style="flex:${b(k)}"></i>` : '').join('')}</div>
+    <div class="n"><span>${n} efek</span>${w.map(([k, t]) => b(k) ? `<span><i class="${k}"></i>${b(k)} ${t}</span>` : '').join('')}</div></a>`;
 }).join('');
 cats.forEach(c => c.querySelector('h2').insertAdjacentHTML('beforeend', `<small data-c></small>`));
 

@@ -1,6 +1,8 @@
 /* Dipasang pada setiap halaman pratonton: butang simpan tidak berfungsi di sini kerana tiada pelayan PHP. */
 (function () {
   var k = document.currentScript.getAttribute('data-k'), t, jam;
+  /* mod English: kamus dijana oleh tools/en_templat.py */
+  try { if (localStorage.getItem('lang') === 'en') document.write('<script src="../en/' + k + '.js"><\/script>'); } catch (e) { }
   function kata(m) {
     if (!t) { t = document.createElement('div'); t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;font:600 14px/1.45 system-ui,sans-serif;box-shadow:0 12px 30px #0006;width:max-content;max-width:min(88vw,460px);text-align:center'; }
     var d = document.querySelector('dialog[open]'); (d || document.body).appendChild(t);

@@ -7,14 +7,22 @@
   var off = false; try { off = localStorage.getItem('gq-off') === '1'; } catch (e) { }
   document.documentElement.classList.toggle('gq-hide', off);
   var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); };
-  var rx = G.map(function (t) {
-    return t.a.map(function (a) {
+  var rx, bina = function () { var tr = document.documentElement.lang === 'en' && window.I18N && I18N.tr; rx = G.map(function (t) {
+    var n = tr && tr(t.n), A = n ? t.a.concat(n.replace(/\s*\(.*$/, '')) : t.a;
+    return A.map(function (a) {
       var core = '(^|[^\\p{L}\\p{N}_@./-])(' + esc(a) + ')(?![\\p{L}\\p{N}_])';
       return new RegExp(core, a.length <= 3 || /^[A-Z0-9][A-Za-z0-9.]*$/.test(a) && a === a.toUpperCase() ? 'u' : 'iu');
     });
-  });
-  var done = {}, total = 0, MAXP = 3, MAXT = 40;
+  }); };
+  var tandaan = [], done = {}, total = 0, MAXP = 3, MAXT = 40;
+  /* i18n.js: buka() pulangkan nod teks asal sebelum terjemah, tanda() pasang semula butang "?" mengikut bahasa semasa */
+  window.GQ = {
+    buka: function () { hide(); tandaan.forEach(function (t) { var a = t.p[0]; if (a.parentNode) a.parentNode.insertBefore(t.n, a); t.p.forEach(function (x) { x.remove(); }); }); tandaan = []; done = {}; total = 0; },
+    tanda: function () { if (sedia) scan(document.body); }
+  };
+  var sedia = false;
   function scan(root) {
+    bina();
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         if (!n.nodeValue || n.nodeValue.trim().length < 4) return NodeFilter.FILTER_REJECT;
@@ -51,6 +59,7 @@
         pos = h.e;
       });
       f.appendChild(document.createTextNode(txt.slice(pos)));
+      tandaan.push({ n: node, p: [].slice.call(f.childNodes) });
       node.parentNode.replaceChild(f, node); perBlock.set(blk, used + pick.length);
     });
   }
@@ -88,7 +97,7 @@
   addEventListener('resize', place);
   function init() {
     document.body.appendChild(pop);
-    var root = document.body;
+    var root = document.body; sedia = true;
     scan(root);
     var tg = document.createElement('button'); tg.type = 'button'; tg.className = 'gqt'; tg.setAttribute('aria-pressed', off ? 'false' : 'true');
     var lbl = function () { tg.innerHTML = '<span class="gq">?</span> Butang istilah: <b>' + (document.documentElement.classList.contains('gq-hide') ? 'Mati' : 'Hidup') + '</b>'; };
