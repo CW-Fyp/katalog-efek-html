@@ -1,6 +1,6 @@
 # Katalog Web — Efek, Reka Bentuk, Teknologi & Templat
 
-Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://cw-fyp.github.io/katalog-efek-html/
+Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://kataloghtml.unisoc.cc/
 
 | Page | Isi |
 |---|---|

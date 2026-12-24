@@ -31,6 +31,9 @@ with sync_playwright() as p:
     D = [a for k in K for a in k['a'] if a.startswith('direktori-ai')]; ok(len(D) == 5, f'pautan direktori {len(D)}')
     for a in D:
         P = buka(a, 390); n = P.locator('.dcard').all_inner_texts(); cari = P.input_value('#dq'); ok(any(x.startswith(cari) for x in n) and len(n) < 10, a + f' {len(n)}'); ok(not P.e, a); P.context.close()
+    # Kongsi terus dari telefon (navigator.share)
+    c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); c.add_init_script('navigator.share=d=>{window.__s=d;return Promise.resolve()}'); P = c.new_page(); P.goto(B + 'tips.html'); P.wait_for_timeout(700)
+    P.locator('.kongsi button').first.click(); ok(P.evaluate('window.__s.url').endswith('/tips.html') and P.locator('.kongsi button').first.bounding_box()['height'] >= 44, 'butang kongsi'); c.close()
     # English: tiada sisa Bahasa Melayu, penapis masih berfungsi
     c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); c.add_init_script("localStorage.setItem('lang','en')"); P = c.new_page(); P.goto(B + 'addon-claude.html'); P.wait_for_timeout(1200)
     x = P.inner_text('.wrap'); ok('Useful Claude add-ons' in x and '39 tools' in x, 'EN'); m = re.findall(r'\b(?:yang|untuk|dengan|anda|tidak|daripada|berbayar|percuma)\b', x, re.I); ok(not m, f'EN sisa {m[:5]}')

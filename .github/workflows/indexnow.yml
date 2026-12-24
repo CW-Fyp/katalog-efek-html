@@ -1,0 +1,13 @@
+name: Maklumkan enjin carian
+# Beritahu Bing dan enjin lain (IndexNow) tentang halaman yang isinya berubah, selepas laman rasmi dikemas kini.
+on:
+  push: { branches: [main], paths: ['sitemap.xml'] }
+  workflow_dispatch:
+jobs:
+  maklum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: python3 tools/indexnow.py

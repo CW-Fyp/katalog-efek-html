@@ -224,5 +224,5 @@ u.ck{text-decoration:none;display:inline-block;margin-left:6px;width:18px;height
 
 /* kongsi halaman */
 .kongsi{display:flex;justify-content:flex-start;text-align:left;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px;font:600 15px system-ui}.kongsi b{flex-basis:100%}
-.kongsi :is(a,button.copy){display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--k0f766e-g);border-radius:12px;background:var(--kfff-b);color:var(--k0b5a54-t);font:700 15px system-ui;text-decoration:none;cursor:pointer}.kongsi a:hover{background:var(--ke6f6f4-b)}
+.kongsi :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--k0f766e-g);border-radius:12px;background:var(--kfff-b);color:var(--k0b5a54-t);font:700 15px system-ui;text-decoration:none;cursor:pointer}.kongsi a:hover{background:var(--ke6f6f4-b)}
 @media print{.kongsi{display:none}}

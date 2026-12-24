@@ -399,6 +399,11 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
 
+## v9.54 (24 Dis 2026): SEO untuk enjin carian
+- **Alamat rasmi kini `https://kataloghtml.unisoc.cc/`** (arahan pengguna; menggantikan GitHub Pages). `BASE` dalam `tools/build_seo.py`, `tools/tests/seo.py`, `tools/indexnow.py`. Domain ini sahaja dibenarkan dalam repo awam; maklumat peribadi lain kekal dilarang.
+- Punca laman tak keluar: Google belum pernah diberitahu (0 halaman diindeks, tiada Search Console). Kini didaftar + tag pengesahan (`SAH`), sitemap, IndexNow (`.github/workflows/indexnow.yml`, kunci awam `<kunci>.txt`).
+- `lastmod`/`dateModified` benar: `tools/seo_tarikh.json` (cap isi). Senarai statik dalam `#dir` halaman direktori. 21 tajuk ditulis semula ikut perkataan carian. Butang "Kongsi melalui app lain" (navigator.share). Lihat SEO-PANDUAN.md.
+
 ## v9.53 (24 Dis 2026): Add-on Claude yang berguna
 - `addon-claude.html` (menu Tips + index.html, 104 halaman): 39 alat dalam 7 tujuan. HTML statik `.ac-k` (`data-h` P/F/B/S = harga; `data-k` pada `.ac-g` = tujuan). Setiap kad: fungsi, bila guna, bila tak perlu, jenis, label harga, laman rasmi. Penapis tujuan + harga + carian dalam skrip kecil di hujung fail.
 - Harga/pautan disemak di sumber rasmi 24 Dis 2026: 22 percuma, 14 sebahagian percuma, 2 berbayar (Higgsfield, Claude in Chrome), 1 belum disahkan (Slack: dokumentasi rasmi bercanggah tentang pelan Claude). Pengguna mahu alat berbayar kekal dengan nota "Berbayar".

@@ -267,6 +267,7 @@ window.VF = ((document.currentScript || {}).src || '').match(/\?v=.*|$/)[0]; /* 
   if (here !== '404.html') {
     const u = location.origin + location.pathname, U = encodeURIComponent(u), kg = document.createElement('div'); kg.className = 'kongsi';
     kg.innerHTML = `<b>Kongsi halaman ini</b><a href="https://wa.me/?text=${encodeURIComponent(document.title + '\n' + u)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${U}" target="_blank" rel="noopener">Facebook</a><button type="button" class="copy" data-copy="${u}">Salin pautan</button>`;
+    if (navigator.share) { const sb = document.createElement('button'); sb.type = 'button'; sb.textContent = 'Kongsi melalui app lain'; sb.onclick = () => navigator.share({ title: document.title, url: u }).catch(() => {}); kg.querySelector('b').after(sb); }
     (document.querySelector('.topnav .tn-in') || document.querySelector('body > footer, body > .wrap > footer') || [...document.querySelectorAll('body > .wrap, body > main')].pop() || document.body).append(kg);
   }
 
