@@ -399,6 +399,12 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
 
+## v9.53 (24 Dis 2026): Add-on Claude yang berguna
+- `addon-claude.html` (menu Tips + index.html, 104 halaman): 39 alat dalam 7 tujuan. HTML statik `.ac-k` (`data-h` P/F/B/S = harga; `data-k` pada `.ac-g` = tujuan). Setiap kad: fungsi, bila guna, bila tak perlu, jenis, label harga, laman rasmi. Penapis tujuan + harga + carian dalam skrip kecil di hujung fail.
+- Harga/pautan disemak di sumber rasmi 24 Dis 2026: 22 percuma, 14 sebahagian percuma, 2 berbayar (Higgsfield, Claude in Chrome), 1 belum disahkan (Slack: dokumentasi rasmi bercanggah tentang pelan Claude). Pengguna mahu alat berbayar kekal dengan nota "Berbayar".
+- 5 alat yang sudah ada dalam `dir-ai.js` (Codex, Playwright MCP, Figma MCP, Gemini CLI, Ollama) dipautkan melalui `direktori-ai.html?cari=<nama>`; `js/direktori.js` kini membaca `?cari=`.
+- Tukar harga: ubah `data-h`, kelas `.hg` dan teks label serentak. Ujian: `tools/tests/addon_claude.py`.
+
 ## v9.52 — Templat "Layar" (pembentangan kad terbuka)
 - **`slaid-kad-buka`**: kad membesar dari tempatnya memenuhi skrin (`ke()`; undur = sebaliknya). Data slaid dalam `<script id="data">`; suntingan disimpan `localStorage['layar-'+pathname]`. Gambar contoh dilukis kod (`LUKIS`: gunung, laut, teh, gua, sawah, bandar); gambar pengguna dikecilkan ke 1920px.
 - "Muat turun fail" = `ASAL` (salinan dokumen sebelum skrip berjalan, tanpa blok TPL-INFO) + data baharu, jadi fail itu berfungsi tanpa internet. Nota penceramah = `window.open` yang ditulis terus (berfungsi juga dari `file://`). Teks English data contoh melalui `js` dalam `en_templat.json`. Ujian: `slaid_kad`. sw v62.

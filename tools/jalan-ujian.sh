@@ -57,6 +57,7 @@ direktori
 corak_skrol
 butiran_ui
 tip_ux
+addon_claude
 skrin_memuat
 dash_baru
 dash_tekad_arus

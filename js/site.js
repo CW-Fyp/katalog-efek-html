@@ -128,6 +128,7 @@ window.VF = ((document.currentScript || {}).src || '').match(/\?v=.*|$/)[0]; /* 
       ['💡', 'Tip reka bentuk', 'Buat laman lebih kemas', [
         ['tips.html', '💡', 'Semua tip', 'Cari dan tapis ikut topik'],
         ['tip-ux.html', '👆', '10 tip UX & UI', 'Demo sebelum dan selepas'],
+        ['addon-claude.html', '🔌', 'Add-on Claude yang berguna', '39 alat, bila guna dan harga'],
         ['butiran-ui.html', '🔍', '9 butiran UI', 'Biasa lawan kemas'],
         ['belajar-laman-bagus.html', '✨', '10 pelajaran laman bagus', 'Togol untuk lihat bezanya'],
         ['prinsip-animasi.html', '🎞️', '20 prinsip animasi', 'Demo klik dan tuding'],
@@ -302,7 +303,7 @@ window.VF = ((document.currentScript || {}).src || '').match(/\?v=.*|$/)[0]; /* 
 
   /* ===== Kartun penunjuk jalan ===== */
   if (document.querySelector('.wrap.bl') && !document.querySelector('.mascot')) {
-    const tips = { 'mula.html': ['Hai! Mulakan dengan kad Animasi 👇'], 'belajar-anim.html': ['Tekan ▶ Main, lalu baca gelembung cerita.'], 'tip-ux.html': ['Tekan Cuba, banding kiri dan kanan.'], 'makmal-kod.html': ['Pilih satu misi, tulis kod, tekan Semak!'] };
+    const tips = { 'addon-claude.html': ['Pilih tujuan dahulu, kemudian tapis ikut harga.'], 'mula.html': ['Hai! Mulakan dengan kad Animasi 👇'], 'belajar-anim.html': ['Tekan ▶ Main, lalu baca gelembung cerita.'], 'tip-ux.html': ['Tekan Cuba, banding kiri dan kanan.'], 'makmal-kod.html': ['Pilih satu misi, tulis kod, tekan Semak!'] };
     const tp = (tips[here] || ['Selesai baca? Tekan "Topik seterusnya" di bawah.'])[0];
     const mc = document.createElement('div'); mc.className = 'mascot';
     mc.innerHTML = `<button class="mc" aria-label="Kawan pembantu">🦉</button><div class="mt">${tp}</div>`;

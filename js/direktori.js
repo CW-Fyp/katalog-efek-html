@@ -41,5 +41,8 @@
   };
   document.getElementById('dq').oninput = function () { var v = this.value; clearTimeout(t); t = setTimeout(function () { q = v.trim().toLowerCase(); draw(); }, 120); };
   document.getElementById('df').onchange = function () { free = this.checked; draw(); };
+  /* Pautan terus daripada halaman lain: direktori-ai.html?cari=Ollama */
+  var c0 = new URLSearchParams(location.search).get('cari');
+  if (c0) { document.getElementById('dq').value = c0; q = c0.trim().toLowerCase(); setTimeout(function () { root.scrollIntoView(); }, 0); }
   draw();
 })();
