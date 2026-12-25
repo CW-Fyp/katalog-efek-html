@@ -10,4 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
-      - run: python3 tools/indexnow.py
+      - run: python3 tools/diag.py
