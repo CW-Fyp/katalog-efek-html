@@ -408,6 +408,11 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Pepijat dijumpai: medan borang bernama `item` bertembung dengan `form.elements.item()` → guna `namedItem()`.
 - English: `khas` dalam `en_templat.json` untuk perkataan yang maksudnya berbeza (Tawaran = Deals, Palet = Pallets). Ujian: `tools/tests/dash_3d.py` (desktop, telefon, tanpa WebGL).
 
+## v9.55.1 (25 Dis 2026): notis IndexNow lebih tahan
+- Workflow "Maklumkan enjin carian" gagal walaupun laman sudah dikemas kini. Punca (dibuktikan pada 3 pelayan GitHub: 2 disekat, 1 lepas): pelindung anti-bot hosting memberi halaman HTML "semak pelawat" (HTTP 200) kepada sebahagian IP pusat data.
+- `tunggu()` mengenali halaman itu, tidak mengulang atau memintasnya, tunggu ~6 minit (cron cPanel 3 minit), kemudian hantar notis. Keadaan lain direkod dalam log. Jalankan workflow secara manual = hantar semua halaman.
+- Kegagalan workflow ini tidak menjejaskan laman; ia hanya notis kepada Bing dan rakan. Google guna sitemap.
+
 ## v9.54 (24 Dis 2026): SEO untuk enjin carian
 - **Alamat rasmi kini `https://kataloghtml.unisoc.cc/`** (arahan pengguna; menggantikan GitHub Pages). `BASE` dalam `tools/build_seo.py`, `tools/tests/seo.py`, `tools/indexnow.py`. Domain ini sahaja dibenarkan dalam repo awam; maklumat peribadi lain kekal dilarang.
 - Punca laman tak keluar: Google belum pernah diberitahu (0 halaman diindeks, tiada Search Console). Kini didaftar + tag pengesahan (`SAH`), sitemap, IndexNow (`.github/workflows/indexnow.yml`, kunci awam `<kunci>.txt`).

@@ -21,4 +21,8 @@ ok('google-site-verification' in open('index.html').read(), 'tag pengesahan Goog
 K = re.search(r"KUNCI = '(\w+)'", open('tools/indexnow.py').read())[1]; ok(open(K + '.txt').read() == K, 'kunci IndexNow')
 sys.path.insert(0, 'tools'); import indexnow as N; x = '<loc>a</loc><lastmod>1</lastmod><loc>b</loc><lastmod>1</lastmod>'
 ok(N.berubah(x, x) == [] and N.berubah(x, x.replace('<loc>b</loc><lastmod>1', '<loc>b</loc><lastmod>0')) == ['b'] and N.berubah(x, '') == ['a', 'b'], 'indexnow berubah')
+B = iter([(200, '<html>sekatan'), (200, x)]); ok(N.tunggu(x, lambda n: next(B), 3, 0), 'indexnow tunggu berjaya selepas isi lain')
+C = []; ok(N.tunggu(x, lambda n: C.append(n) or (200, '<!DOCTYPE html>\n<html>'), 5, 0) and len(C) == 1, 'indexnow semakan anti-bot: tidak diulang')
+def _r(n): raise OSError('putus')
+ok(not N.tunggu(x, _r, 2, 0) and not N.tunggu(x, lambda n: (200, 'lain'), 2, 0), 'indexnow tunggu tamat tanpa ranap')
 print(f' GAGAL {bad}' if bad else f'SEO OK: {len(T)} halaman'); sys.exit(bool(bad))
