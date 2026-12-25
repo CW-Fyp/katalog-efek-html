@@ -16,6 +16,8 @@ def tunggu(baru, ambil=ambil, kali=20, jeda=30):
             st, isi = ambil(int(time.time()))
             if isi == baru: print('laman rasmi sudah sama, cubaan', i + 1); return True
             nampak = f'HTTP {st}, {len(isi)} aksara, mula {isi[:120]!r}, lastmod terkini {max(peta(isi).values(), default="tiada")}'
+            if isi.lstrip()[:14].lower() == '<!doctype html':   # semakan anti-bot hosting: jangan cuba pintas atau ulang
+                print('hosting menyemak pelayan GitHub; tunggu cron cPanel sahaja'); time.sleep(jeda * 12); return True
         except OSError as e: nampak = repr(e)
         if nampak != akhir: print('belum sama:', nampak, flush=True); akhir = nampak
         time.sleep(jeda)
