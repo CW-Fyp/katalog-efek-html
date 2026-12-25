@@ -108,7 +108,7 @@ window.VF = ((document.currentScript || {}).src || '').match(/\?v=.*|$/)[0]; /* 
         ['idea-ralat.html', '🧯', 'Paparan ralat', 'Idea 404, 500, offline, borang']]],
       ['📄', 'Templat & sistem siap', 'Ambil dan terus guna', [
         ['templat.html?cat=penuh', '🌟', 'Laman penuh', 'Website berbilang halaman yang hidup'],
-        ['templat.html', '📄', 'Semua templat', '210 laman & sistem siap guna'],
+        ['templat.html', '📄', 'Semua templat', '212 laman & sistem siap guna'],
         ['pakej-industri.html', '📦', 'Pakej ikut industri', 'Set lengkap untuk satu bidang'],
         ['sistem-php.html', '🐘', 'Sistem PHP penuh', 'Tonton, muat turun, naik ke cPanel'],
         ['alat-crud-php.html', '⚙️', 'Penjana CRUD PHP', 'Tampal SQL, dapat kod PHP']]],

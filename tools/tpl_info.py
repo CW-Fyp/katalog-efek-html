@@ -233,7 +233,7 @@ def block(name, src):
 {CSS}
 <div id="tpl-info" role="complementary" aria-label="Apa yang digunakan dalam templat ini"><div class="ti-w">
 <span class="ti-k">🔍 UNTUK BELAJAR</span><span class="ti-h">Apa yang digunakan dalam templat ini</span>
-<p class="ti-p">Fail: <b>{esc(name)}.html</b> · satu fail (HTML + CSS + JS) · <b>{kb:.0f} KB</b> · <b>{nkf}</b> @keyframes · {'Three.js + fon dari php-kit/gerak/ (tiada CDN)' if name == 'penuh-gerak' else 'tiada library / CDN'} · jenama &amp; data rekaan</p>
+<p class="ti-p">Fail: <b>{esc(name)}.html</b> · satu fail (HTML + CSS + JS) · <b>{kb:.0f} KB</b> · <b>{nkf}</b> @keyframes · {'Three.js + fon dari php-kit/gerak/ (tiada CDN)' if name == 'penuh-gerak' else 'Three.js dari templates/pustaka/ (fail setempat)' if name.endswith('-3d') else 'tiada library / CDN'} · jenama &amp; data rekaan</p>
 <div class="ti-g">
 <div class="ti-c"><b>✨ Efek &amp; animasi</b><ul class="ti-l">{''.join(f'<li>{esc(x)}</li>' for x in fx)}</ul></div>
 <div class="ti-c"><b>⚙️ Fungsi JavaScript</b><ul class="ti-l">{''.join(f'<li>{esc(x)}</li>' for x in js)}</ul></div>

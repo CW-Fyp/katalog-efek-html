@@ -399,6 +399,15 @@ Pengguna menghantar 5 video; semuanya dibina semula dengan rekaan dan kod sendir
 - Jangan tulis domain sebenar dalam repo awam ini.
 - Keselamatan: blok `# BEGIN katalog` dalam `.htaccess` laman ditulis oleh skrip (baris cPanel dikekalkan): tiada senarai folder, PHP/ini/fail tersembunyi disekat, HTTPS dipaksa, pengepala keselamatan. Tukar peraturan dalam `cpanel_deploy.sh`, bukan di cPanel.
 
+## v9.55 (25 Dis 2026): dua dashboard 3D
+- **`dash-gudang-3d`** (Dermaga) dan **`dash-pejabat-3d`** (Anjung), diilhamkan daripada dua video pengguna; jenama, data dan kod sendiri. 212 templat.
+- **Three.js** (pilihan pengguna, pengecualian kepada peraturan tanpa library): `templates/pustaka/three-3d.min.js` (esbuild, hanya kelas yang diguna, 150 KB gzip) + `LICENSE-three.txt`. Jika fail tiada (templat dimuat turun sendirian), ia diambil dari jsDelivr. Tanpa WebGL, semua halaman lain tetap berfungsi.
+- Bahagian yang sama dalam kedua-dua fail: `pentas()` (kamera, sentuh, pilih, label), `P.padat()` (gabung objek statik: 1182 → 238 lukisan), `borang()`, `csv()`, `muka()`. Ubah di satu fail → salin ke fail satu lagi.
+- Gudang: `langkahSim(dt)` tidak bergantung pada 3D (boleh diuji dalam gelung). Status lori `st` 0–5, kedudukan `p` 0–1 pada `LL` (masuk, undur, keluar). Data `localStorage['dermaga-1']`.
+- Pejabat: `jawab()` = Aira, dikira daripada data (tiada API). `alih()` = satu-satunya jalan tukar peringkat. Kamera bilik dilukis bergilir (`W.cctv`). Data `localStorage['anjung-1']`.
+- Pepijat dijumpai: medan borang bernama `item` bertembung dengan `form.elements.item()` → guna `namedItem()`.
+- English: `khas` dalam `en_templat.json` untuk perkataan yang maksudnya berbeza (Tawaran = Deals, Palet = Pallets). Ujian: `tools/tests/dash_3d.py` (desktop, telefon, tanpa WebGL).
+
 ## v9.54 (24 Dis 2026): SEO untuk enjin carian
 - **Alamat rasmi kini `https://kataloghtml.unisoc.cc/`** (arahan pengguna; menggantikan GitHub Pages). `BASE` dalam `tools/build_seo.py`, `tools/tests/seo.py`, `tools/indexnow.py`. Domain ini sahaja dibenarkan dalam repo awam; maklumat peribadi lain kekal dilarang.
 - Punca laman tak keluar: Google belum pernah diberitahu (0 halaman diindeks, tiada Search Console). Kini didaftar + tag pengesahan (`SAH`), sitemap, IndexNow (`.github/workflows/indexnow.yml`, kunci awam `<kunci>.txt`).

@@ -1,4 +1,4 @@
-@import url(belajar.css?v=69);
+@import url(belajar.css?v=71);
 .sc{background:var(--kfff-b);border:1px solid var(--kcfe7e4-g);border-radius:18px;padding:16px;margin:12px 0}
 .stage{position:relative;width:100%;aspect-ratio:16/8;background:linear-gradient(var(--ke8f4ff-b),var(--kfdf6e3-b));border-radius:14px;overflow:hidden;border:2px solid var(--kcfe7e4-g)}
 .stage .n{position:absolute;text-align:center;font-size:12px;font-weight:700;transform:translate(-50%,-50%);transition:transform .3s}

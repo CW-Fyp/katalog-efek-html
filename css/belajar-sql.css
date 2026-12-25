@@ -1,4 +1,4 @@
-@import url(belajar.css?v=69);
+@import url(belajar.css?v=71);
 .dt{border-collapse:collapse;font-size:13px;background:var(--kfff-b);border:1px solid var(--kcfe7e4-g);border-radius:10px;overflow:hidden}.dt th{background:var(--kefeaff-b);color:var(--k0b5a54-t);padding:6px 10px;text-align:left;font-size:12px;white-space:nowrap}.dt td{padding:6px 10px;border-top:1px solid var(--kf0ecfb-g);white-space:nowrap}
 .dt tr.hl td{background:var(--kfff3d6-b)}.dt tr.ok td{background:var(--ke6f7ec-b)}.dt tr.no td{background:var(--kfdeaea-b);color:var(--ka33-t)}.dt td.nul{color:var(--kaaa-t);font-style:italic}.dt tr.pk td:first-child{font-weight:800;color:var(--k0f766e-t)}
 .twrap{overflow:auto;max-width:100%}

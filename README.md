@@ -24,7 +24,7 @@ Katalog peribadi untuk bina website, dalam Bahasa Melayu. Live: https://katalogh
 | `pustaka.html` | Pustaka animasi: 602 demo hidup (termasuk 188 latar & corak, 44 mikro-interaksi, 65 motion graphic) + 210 baris rujukan (Tailwind, Bootstrap, JS API, GSAP, Motion, AOS) |
 | `panduan.html` | Panduan UI/UX, WCAG 2.2, motion design, tipografi & font, warna (penyemak kontras), borang, mudah alih, prestasi, senarai semak |
 | `banding.html` | Satu komponen, 3 cara: 14 komponen dalam CSS biasa, Tailwind dan Bootstrap, dengan demo hidup |
-| `templat.html` | 210 templat satu-fail dalam 19 kategori (Wizard Cadangan, Pratonton Responsif 390px/1280px, Penukar Warna `:root`, Kegemaran ★; 26 sistem ada fail SQL dalam `templates/sql/`) |
+| `templat.html` | 212 templat satu-fail dalam 19 kategori (Wizard Cadangan, Pratonton Responsif 390px/1280px, Penukar Warna `:root`, Kegemaran ★; 26 sistem ada fail SQL dalam `templates/sql/`) |
 
 Tiada library luar dan tiada proses build: HTML, CSS dan JavaScript biasa.
 
@@ -62,7 +62,7 @@ reka-bentuk.html  Gaya, palet, font, corak layout (data: js/design.js)
 teknologi.html    Katalog teknologi (data: js/tech.js)
 templat.html      Galeri templat (thumbnail: templates/thumbs/)
 pustaka.html      Pustaka animasi (js/pustaka-data.js, js/pustaka.js, css/pustaka.css)
-templates/        210 templat, satu fail setiap satu (+ 26 fail templates/sql/*.sql)
+templates/        212 templat, satu fail setiap satu (+ 26 fail templates/sql/*.sql)
 banding.html      Satu komponen 3 cara (js/banding-data.js, css/tw-banding.css)
 GUNA-TEMPLAT.md   Peraturan guna templat untuk projek sebenar (sebiji macam asal, maklumat sahaja berubah)
 sistem-php.html   Tonton + muat turun 14 sistem PHP penuh dan 5 kit (data: js/sistem-php-data.js, halaman: pratonton/)

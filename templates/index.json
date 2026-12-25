@@ -1,6 +1,6 @@
 {
  "arahan": "Bila pengguna beri pautan mana-mana templat: hasil akhir sebiji macam asal, tukar maklumat sahaja. Lihat GUNA-TEMPLAT.md.",
- "jumlah": 210,
+ "jumlah": 212,
  "templat": [
   {
    "fail": "penuh-pelancongan",
@@ -1256,6 +1256,50 @@
    "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dashboard-cerah.html",
    "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dashboard-cerah.html",
    "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dashboard-cerah.jpg"
+  },
+  {
+   "fail": "dash-pejabat-3d",
+   "nama": "Anjung — Pejabat 3D dan jualan",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Ungu lembut + 3D, siang dan malam",
+   "penerangan": "Pejabat maya 3D dengan 8 bilik, staf bergerak, 4 kamera bilik dan pembantu Aira yang terbang ke meja staf. Papan jualan seret dan lepas, kenalan, tugasan dan laporan.",
+   "ciri": [
+    "Pejabat 3D 8 bilik",
+    "Pembantu Aira",
+    "Papan jualan seret",
+    "Mod siang dan malam"
+   ],
+   "warna": [
+    "#5a3fd6",
+    "#cfc6f5",
+    "#f0b878",
+    "#37a862"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dash-pejabat-3d.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dash-pejabat-3d.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dash-pejabat-3d.jpg"
+  },
+  {
+   "fail": "dash-gudang-3d",
+   "nama": "Dermaga — Dashboard gudang 3D",
+   "kategori": "Dashboard & Sistem",
+   "gaya": "Biru kobalt + 3D low-poly",
+   "penerangan": "Tapak gudang 3D langsung: lori masuk pagar, mengundur ke dok, forklift memunggah dan stok berubah sendiri. Klik lori untuk nampak muatan. Ada halaman stok, lori, dok, forklift, pasukan dan laporan.",
+   "ciri": [
+    "Gudang 3D hidup",
+    "Lori mengundur ke dok",
+    "Stok ikut penghantaran",
+    "Klik untuk nampak muatan"
+   ],
+   "warna": [
+    "#2340cf",
+    "#eceefb",
+    "#6b3fc4",
+    "#f0a526"
+   ],
+   "pautan": "https://cw-fyp.github.io/katalog-efek-html/templates/dash-gudang-3d.html",
+   "asal_raw": "https://raw.githubusercontent.com/CW-Fyp/katalog-efek-html/main/templates/dash-gudang-3d.html",
+   "thumbnail": "https://cw-fyp.github.io/katalog-efek-html/templates/thumbs/dash-gudang-3d.jpg"
   },
   {
    "fail": "dash-tekad",
